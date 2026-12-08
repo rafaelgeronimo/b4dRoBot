@@ -22,18 +22,18 @@ const DEFAULT_API = "https://slack.com";
 const REQUEST_TIMEOUT_MS = 20_000;
 const UPLOAD_TIMEOUT_MS = 120_000;
 // Slack accepts files up to 1 GB; past this a reply's file would hold a delivery for minutes, so the
-// person gets the "stays in Pi Bot" notice instead.
+// person gets the "stays in b4dRoBot" notice instead.
 const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
 const CONNECT_WS_TIMEOUT_MS = 15_000;
 const DEFAULT_BACKOFF_MS = 1000;
 const MAX_BACKOFF_MS = 60_000;
 const MAX_TEXT = 3800;
 const MAX_DOWNLOAD_REDIRECTS = 3;
-const MODAL_CALLBACK_ID = "pibot_ask_modal";
-const WHO_BLOCK_ID = "pibot_who_block";
-const WHO_ACTION_ID = "pibot_who_select";
-const MSG_BLOCK_ID = "pibot_msg_block";
-const MSG_ACTION_ID = "pibot_msg_input";
+const MODAL_CALLBACK_ID = "b4drobot_ask_modal";
+const WHO_BLOCK_ID = "b4drobot_who_block";
+const WHO_ACTION_ID = "b4drobot_who_select";
+const MSG_BLOCK_ID = "b4drobot_msg_block";
+const MSG_ACTION_ID = "b4drobot_msg_input";
 
 export const SLACK_CAPABILITIES: ChannelAdapterCapabilities = {
   streaming: "edit",
@@ -389,7 +389,7 @@ function buildSlackBlocks(
         type: "actions",
         elements: row.slice(0, 5).map((button, buttonIndex) => ({
           type: "button",
-          action_id: `pibot_btn_${rowIndex}_${buttonIndex}`,
+          action_id: `b4drobot_btn_${rowIndex}_${buttonIndex}`,
           text: { type: "plain_text", text: button.label.slice(0, 75), emoji: true },
           value: button.data,
           ...(button.data.endsWith(":d")
@@ -409,7 +409,7 @@ function buildModalView(meta: z.infer<typeof ModalMetaSchema>, initialText?: str
     type: "modal",
     callback_id: MODAL_CALLBACK_ID,
     private_metadata: JSON.stringify(meta),
-    title: { type: "plain_text", text: "Pi Bot" },
+    title: { type: "plain_text", text: "b4dRoBot" },
     submit: { type: "plain_text", text: "Send" },
     close: { type: "plain_text", text: "Cancel" },
     blocks: [
@@ -422,7 +422,7 @@ function buildModalView(meta: z.infer<typeof ModalMetaSchema>, initialText?: str
           type: "external_select",
           action_id: WHO_ACTION_ID,
           min_query_length: 0,
-          placeholder: { type: "plain_text", text: "Pi / Bot / Group" },
+          placeholder: { type: "plain_text", text: "RoBot / Bot / Group" },
         },
       },
       {

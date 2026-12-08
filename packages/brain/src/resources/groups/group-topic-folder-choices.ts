@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
-import { matchesFileIdentity } from "@pibot/execution";
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { matchesFileIdentity } from "@b4drobot/execution";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { selectGroupFolder } from "./group-folder-selection.ts";
 

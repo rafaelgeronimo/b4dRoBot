@@ -6,9 +6,9 @@ import {
   type ProviderAuthState,
   ProviderAuthStateSchema,
   StoredProviderSchema,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 
-import { transaction } from "@pibot/storage";
+import { transaction } from "@b4drobot/storage";
 
 type JsonValue = import("zod").z.infer<typeof StoredProviderSchema>["config"][string];
 export interface StoredProvider {

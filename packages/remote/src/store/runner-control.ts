@@ -4,7 +4,7 @@ import {
   PhoneControlGrantSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export class RunnerControlRepo {
   constructor(private readonly db: DatabaseSync) {}

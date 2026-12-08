@@ -1,13 +1,18 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { CredentialTotpSecretSchema, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { assertSafeSecretValue, keyHint, type Redactor, type SecretCipher } from "@pibot/secrets";
+import { CredentialTotpSecretSchema, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import {
+  assertSafeSecretValue,
+  keyHint,
+  type Redactor,
+  type SecretCipher,
+} from "@b4drobot/secrets";
 import { z } from "zod";
 
 const warmConcurrency = 8;
 // Imported connector fields can be empty or whitespace-sensitive. The encrypted envelope
 // distinguishes them from legacy values without widening the host's secret input contract.
-const connectorValuePrefix = "\0pibot-connector-value:";
+const connectorValuePrefix = "\0b4drobot-connector-value:";
 const importedConnectorValue = (scope: string, name: string) =>
   scope === "user-secret" && /^IMPORT_[A-F0-9]{32}_/.test(name);
 const connectorValueSchema = z.union([

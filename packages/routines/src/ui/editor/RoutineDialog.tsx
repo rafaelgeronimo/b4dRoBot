@@ -1,6 +1,6 @@
-import type { Routine, RoutineDraft, RoutinePatch } from "@pibot/protocol";
-import { type Peer, useRpc, useSettings, useSettingsDialog } from "@pibot/renderer-kit";
-import { Button, CloseButton, Icon, IconTile } from "@pibot/ui";
+import type { Routine, RoutineDraft, RoutinePatch } from "@b4drobot/protocol";
+import { type Peer, useRpc, useSettings, useSettingsDialog } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, Icon, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useRemote, useRoutineAction } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

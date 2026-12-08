@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/remote",
+  "name": "@b4drobot/remote",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "exports": {
@@ -16,22 +16,22 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ui.json && tsc --noEmit -p tsconfig.dev.json"
   },
   "dependencies": {
-    "@pibot/runner": "workspace:0.0.0",
-    "@pibot/brain": "workspace:0.0.0",
-    "@pibot/browser-contract": "workspace:0.0.0",
-    "@pibot/i18n": "workspace:0.0.0",
-    "@pibot/protocol": "workspace:0.0.0",
-    "@pibot/protocol-base": "workspace:0.0.0",
-    "@pibot/remote-contract": "workspace:0.0.0",
-    "@pibot/renderer-kit": "workspace:0.0.0",
-    "@pibot/secrets": "workspace:0.0.0",
-    "@pibot/storage": "workspace:0.0.0",
-    "@pibot/ui": "workspace:0.0.0",
+    "@b4drobot/runner": "workspace:0.0.0",
+    "@b4drobot/brain": "workspace:0.0.0",
+    "@b4drobot/browser-contract": "workspace:0.0.0",
+    "@b4drobot/i18n": "workspace:0.0.0",
+    "@b4drobot/protocol": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/remote-contract": "workspace:0.0.0",
+    "@b4drobot/renderer-kit": "workspace:0.0.0",
+    "@b4drobot/secrets": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:0.0.0",
+    "@b4drobot/ui": "workspace:0.0.0",
     "qrcode": "1.5.4",
     "react": "19.3.0",
     "zod": "4.6.5",
-    "@pibot/link": "workspace:0.0.0",
-    "@pibot/execution": "workspace:0.0.0",
+    "@b4drobot/link": "workspace:0.0.0",
+    "@b4drobot/execution": "workspace:0.0.0",
     "undici": "8.10.2",
     "multicast-dns": "7.2.5",
     "ws": "8.22.0"

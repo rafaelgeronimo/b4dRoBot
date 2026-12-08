@@ -27,7 +27,7 @@ export const AuditKindSchema = z.enum([
   "hook.finished",
   "remote.request",
   "remote.changed",
-  // Messaging apps: a connection, person or setting changed; Pi answered an approval from IM.
+  // Messaging apps: a connection, person or setting changed; RoBot answered an approval from IM.
   "channel.changed",
   "channel.request",
   // A Bot read the paired phone (category and item count; never content or codes).
@@ -109,7 +109,7 @@ export const AuditKindSchema = z.enum([
   "group.workflow.step_passed",
   "group.workflow.step_failed",
   "group.workflow.step_blocked",
-  // Maintainers 2026-11-14: Pi Bot merged a plan step's own workspace into the group folder.
+  // Maintainers 2026-11-14: b4dRoBot merged a plan step's own workspace into the group folder.
   "group.workflow.step_merged",
   "group.workflow.disposition",
   "group.workflow.completed",
@@ -129,10 +129,10 @@ export const AuditKindSchema = z.enum([
   "skill.downloaded",
   // A skill runtime approval or outcome. The command and its output stay in the environment log.
   "skill.runtime.prepared",
-  // A command-line program a skill needs: offered, confirmed or declined, installed into Pi Bot's
+  // A command-line program a skill needs: offered, confirmed or declined, installed into b4dRoBot's
   // own folder, failed or removed. Package, version and source only; never the installer output.
   "skill.tool.installed",
-  // The user asked Pi Bot to install Git system-wide (started, then how it ended); the command
+  // The user asked b4dRoBot to install Git system-wide (started, then how it ended); the command
   // text and outcome only, never the installer's output.
   "git.install",
   "memory.changed",
@@ -207,18 +207,18 @@ export const AuditKindSchema = z.enum([
   "run.retention.cleaned",
   "command.logs.prune",
   // An external coding agent (Codex, Claude Agent, …) started or ended a turn, or asked
-  // for a permission that Pi Bot answered. Agent id, isolation and counts only, never content.
+  // for a permission that b4dRoBot answered. Agent id, isolation and counts only, never content.
   "external_agent.started",
   "external_agent.prewarmed",
   "external_agent.permission",
   "external_agent.finished",
-  // The default Pi created, changed, archived or restored a Bot or group (action code, names,
+  // The default RoBot created, changed, archived or restored a Bot or group (action code, names,
   // changed field names), or handed work to one (target name, the task's short title and the
   // receipt's status). Never personas, task text or replies.
   "pi.managed",
   "pi.dispatched",
   "pi.dispatch_model",
-  // The default Pi checked for stuck state (scope and counts per kind only) or repaired one item
+  // The default RoBot checked for stuck state (scope and counts per kind only) or repaired one item
   // (action, target ids, the state before and after, who asked). Never message text or files.
   "pi.health_checked",
   "pi.repaired",
@@ -431,7 +431,7 @@ export const AuditDetailSchema = z.strictObject({
   preauthId: IdSchema.optional(),
   blockedStepId: IdSchema.optional(),
   autoApprove: z.boolean().optional(),
-  // "external_agent" marks what an external agent did through Pi Bot.
+  // "external_agent" marks what an external agent did through b4dRoBot.
   source: z.enum(["chat", "routine", "trial", "external_agent", "acp"]).optional(),
   answeredVia: z.literal("acp").optional(),
   acpClient: z.strictObject({ name: z.string().max(120), version: z.string().max(100) }).optional(),
@@ -489,7 +489,7 @@ export const AuditDetailSchema = z.strictObject({
   edited: z.boolean().optional(),
   /** skill.changed (imported package): how many files and how many of them are runnable. */
   fileCount: count.optional(),
-  /** outputs.migrated: entries moved to .pibot/out and entries left (name taken). */
+  /** outputs.migrated: entries moved to .b4drobot/out and entries left (name taken). */
   movedCount: count.optional(),
   skippedCount: count.optional(),
   /** run.retention.cleaned: requested cutoff and removed record counts. */

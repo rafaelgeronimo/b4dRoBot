@@ -1,4 +1,4 @@
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 import type { ComputerEvents, ComputerMethods } from "./api/computer.ts";
 
 export { ComputerEvents, ComputerMethods } from "./api/computer.ts";

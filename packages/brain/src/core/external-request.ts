@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { MessagesRepo, RunRecoveryRepo, RunsRepo } from "@pibot/storage";
+import { MessagesRepo, RunRecoveryRepo, RunsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../local-service.ts";
 import type { ToolRunContext } from "./local-types.ts";
 

@@ -9,7 +9,7 @@ import {
   ComputerGrantSchema,
   IdSchema,
   type Page,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";
 import { AppBlocklistRepo } from "./app-blocklist.ts";

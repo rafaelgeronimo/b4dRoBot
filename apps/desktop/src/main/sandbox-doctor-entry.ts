@@ -1,7 +1,7 @@
 import { homedir, tmpdir } from "node:os";
-import { linuxIsolationRemedy } from "@pibot/execution";
-import { sandboxDiagnosticMarkdown, sandboxDoctor } from "@pibot/execution/sandbox-doctor";
-import { createTranslator, isolationReasonText, resolveLanguage } from "@pibot/i18n";
+import { linuxIsolationRemedy } from "@b4drobot/execution";
+import { sandboxDiagnosticMarkdown, sandboxDoctor } from "@b4drobot/execution/sandbox-doctor";
+import { createTranslator, isolationReasonText, resolveLanguage } from "@b4drobot/i18n";
 
 /** Print the host-side remedy because the doctor also runs without a graphical session. */
 function sandboxRepairText(
@@ -36,7 +36,7 @@ export async function startSandboxDoctor(env: Readonly<NodeJS.ProcessEnv>, resou
   process.once("SIGTERM", interrupt);
   try {
     process.stdout.write(
-      "Pi Bot 沙箱自检 / Sandbox doctor\n固定诊断规则（仅 example.com）；不读取或改变应用设置。 / Fixed diagnostic profile (example.com only); app settings are not read or changed.\n",
+      "b4dRoBot 沙箱自检 / Sandbox doctor\n固定诊断规则（仅 example.com）；不读取或改变应用设置。 / Fixed diagnostic profile (example.com only); app settings are not read or changed.\n",
     );
     if (process.platform === "win32")
       process.stdout.write(

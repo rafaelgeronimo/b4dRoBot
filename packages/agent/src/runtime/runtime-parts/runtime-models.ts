@@ -1,5 +1,5 @@
-import { defaultModelFor, isRetiredModel } from "@pibot/protocol-base";
-import { isChatGPTPlanProvider } from "@pibot/protocol-base/provider-catalog";
+import { defaultModelFor, isRetiredModel } from "@b4drobot/protocol-base";
+import { isChatGPTPlanProvider } from "@b4drobot/protocol-base/provider-catalog";
 import { chatGPTSubscriptionAccess } from "../../auth/chatgpt-access.ts";
 import { CHATGPT_AGENT_NAME } from "../../auth/chatgpt-login.ts";
 import { testProviderModel } from "../../auth/provider-test.ts";

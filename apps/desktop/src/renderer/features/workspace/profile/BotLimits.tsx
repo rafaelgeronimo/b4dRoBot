@@ -1,6 +1,6 @@
-import type { ExecutionSettings } from "@pibot/protocol";
-import { botPanelStyles as styles, useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import type { ExecutionSettings } from "@b4drobot/protocol";
+import { botPanelStyles as styles, useRpc, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { BudgetEditor } from "../../execution/BudgetEditor.tsx";
 

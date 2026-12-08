@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@pibot/protocol";
+import type { AuditEntry } from "@b4drobot/protocol";
 
 type Pager<T> = {
   sources: Map<string, AuditEntry>;

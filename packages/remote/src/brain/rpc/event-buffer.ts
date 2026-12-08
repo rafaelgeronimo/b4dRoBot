@@ -1,5 +1,11 @@
 import { randomBytes } from "node:crypto";
-import { type BufferedEvent, EventBuffer, Events, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import {
+  type BufferedEvent,
+  EventBuffer,
+  Events,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/protocol";
 /** The kernel buffer limits count only; a remote device must also have a byte budget. */
 export class PhoneEventBuffer extends EventBuffer<typeof Events> {
   /**

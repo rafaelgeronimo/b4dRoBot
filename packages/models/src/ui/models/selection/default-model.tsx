@@ -4,7 +4,7 @@ import {
   type Provider,
   type Settings,
   thinkingLevelsForModel,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import {
   layoutStyles,
   normalizedThinking,
@@ -15,8 +15,8 @@ import {
   useModelOptions,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Combobox } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Combobox } from "@b4drobot/ui";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { requirePeer } from "../../setup/operations.ts";
 import type { Task } from "../providers/provider-form.tsx";

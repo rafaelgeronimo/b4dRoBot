@@ -1,4 +1,4 @@
-import type { Bot, ConnectorCommand, ConnectorTool, ExecutionMode } from "@pibot/protocol-base";
+import type { Bot, ConnectorCommand, ConnectorTool, ExecutionMode } from "@b4drobot/protocol-base";
 import type { LocalService } from "../../local-service.ts";
 import { connectionCommandTools } from "../../runtime/tools/connectors/connection-commands.ts";
 
@@ -120,11 +120,11 @@ export function slashHelpText(
           : "Only reads are available here. Access follows your permission settings."
         : connection
           ? zh
-            ? "读取或向外部服务写入时，Pi Bot 会按权限设置请求确认。"
-            : "Pi Bot may ask before reading or changing data in the connected service."
+            ? "读取或向外部服务写入时，b4dRoBot 会按权限设置请求确认。"
+            : "b4dRoBot may ask before reading or changing data in the connected service."
           : zh
-            ? "访问文件、使用网络或运行命令时，Pi Bot 会按权限设置请求确认。"
-            : "Pi Bot may ask before using files, the network, or commands.";
+            ? "访问文件、使用网络或运行命令时，b4dRoBot 会按权限设置请求确认。"
+            : "b4dRoBot may ask before using files, the network, or commands.";
   const path = `${zh ? "连接" : "Connections"} › ${labels[entry.kind].title}`;
   const toolName = (tool: ConnectorTool) => clipped(tool.title || tool.tool);
   const prefix = commandText(entry);

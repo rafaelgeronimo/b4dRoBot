@@ -1,4 +1,9 @@
-import { EventEnvelopeSchema, type MethodResults, type Port, RpcErrorCodes } from "@pibot/protocol";
+import {
+  EventEnvelopeSchema,
+  type MethodResults,
+  type Port,
+  RpcErrorCodes,
+} from "@b4drobot/protocol";
 
 type Replay = MethodResults["events.resume"];
 interface Attachment {

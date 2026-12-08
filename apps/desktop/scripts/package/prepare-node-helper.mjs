@@ -1,6 +1,6 @@
 // Option a (maintainers 2026-11-14): the separately signed Node every child workload runs on
 // (sandbox hosts, the violation-log supervisor, checkpoint scripts, built-in stdio plugin servers,
-// external-agent adapters). Pi Bot's own executable ships with the RunAsNode fuse off.
+// external-agent adapters). b4dRoBot's own executable ships with the RunAsNode fuse off.
 //
 // Official nodejs.org build, exact version, SHA-256 pinned here (copied from that release's
 // SHASUMS256.txt) and checked before anything is unpacked. Keep NODE_HELPER_VERSION equal to
@@ -45,7 +45,7 @@ export async function prepareNodeHelper(desktop, platform, arch, binDirectory) {
   const expected = DIGESTS[key];
   if (!expected) throw new Error(`No pinned Node helper for ${key}`);
   const name = `node-v${NODE_HELPER_VERSION}-${official}-${arch}`;
-  const cache = join(desktop, "../../.cache/pibot-node", NODE_HELPER_VERSION);
+  const cache = join(desktop, "../../.cache/b4drobot-node", NODE_HELPER_VERSION);
   await mkdir(cache, { recursive: true });
   const archive = join(cache, `${name}.${suffix}`);
   let bytes;
@@ -73,7 +73,7 @@ export async function prepareNodeHelper(desktop, platform, arch, binDirectory) {
     throw new Error(`Node helper checksum mismatch for ${key}`);
   }
   if (downloaded) await writeFile(archive, bytes, { mode: 0o600 });
-  const temporary = await mkdtemp(join(tmpdir(), "pibot-node-helper-"));
+  const temporary = await mkdtemp(join(tmpdir(), "b4drobot-node-helper-"));
   try {
     if (suffix === "zip") await run("unzip", ["-q", archive, "-d", temporary]);
     else await run("tar", ["-xzf", archive, "-C", temporary]);

@@ -11,9 +11,9 @@ import {
   routineRunStatus,
   runErrorText,
   safeAuditText,
-} from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import type { BackgroundCommandRecord, Bot } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { BackgroundCommandRecord, Bot } from "@b4drobot/protocol";
 import type { useStatusText, useText } from "../../runtime/context.tsx";
 import type { AvatarLook } from "../../ui/avatar.tsx";
 import type { useTimeText } from "../../ui/time.ts";

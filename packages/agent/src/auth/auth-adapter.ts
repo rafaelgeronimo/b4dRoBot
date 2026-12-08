@@ -1,5 +1,5 @@
+import { isChatGPTPlanProvider } from "@b4drobot/protocol-base/provider-catalog";
 import type { ApiKeyAuth, CredentialStore } from "@earendil-works/pi-ai";
-import { isChatGPTPlanProvider } from "@pibot/protocol-base/provider-catalog";
 import { AgentError } from "../core/errors.ts";
 import type { AgentAuthPorts, CloudMaterial } from "../core/types.ts";
 import { chatGPTSubscriptionAccess } from "./chatgpt-access.ts";
@@ -60,11 +60,11 @@ export function oauthStore(ports: AgentAuthPorts): CredentialStore {
 
 export function cloudAuth(ports: AgentAuthPorts, id: string): ApiKeyAuth {
   return {
-    name: "Pi Bot cloud credential",
+    name: "b4dRoBot cloud credential",
     async check({ signal }) {
       signal.throwIfAborted();
       return ports.mode(id) === "cloud" && ports.has(id)
-        ? { type: "api_key", source: "Pi Bot" }
+        ? { type: "api_key", source: "b4dRoBot" }
         : undefined;
     },
     async resolve({ signal }) {
@@ -80,7 +80,7 @@ export function cloudAuthResult(material: CloudMaterial) {
     auth:
       material.providerId === "cloudflare-ai-gateway"
         ? {
-            apiKey: "pibot-gateway",
+            apiKey: "b4drobot-gateway",
             headers: {
               "cf-aig-authorization": `Bearer ${material.apiKey}`,
               authorization: null,
@@ -91,6 +91,6 @@ export function cloudAuthResult(material: CloudMaterial) {
           ? { apiKey: material.apiKey }
           : {},
     env: material.env,
-    source: "Pi Bot",
+    source: "b4dRoBot",
   };
 }

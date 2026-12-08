@@ -14,7 +14,7 @@ function deferred() {
 }
 
 async function withTempRoot<T>(run: (root: string) => Promise<T>): Promise<T> {
-  const dir = await mkdtemp(join(tmpdir(), "pibot-search-files-"));
+  const dir = await mkdtemp(join(tmpdir(), "b4drobot-search-files-"));
   try {
     return await run(dir);
   } finally {

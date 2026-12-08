@@ -1,6 +1,6 @@
 import { posix, win32 } from "node:path";
-import { containsPath } from "@pibot/policy";
-import { RpcError, type Workplaces, WorkspaceSnapshotSchema } from "@pibot/protocol-base";
+import { containsPath } from "@b4drobot/policy";
+import { RpcError, type Workplaces, WorkspaceSnapshotSchema } from "@b4drobot/protocol-base";
 import type { ExecutionTargets } from "./execution-targets.ts";
 
 export async function runnerWorkplace(

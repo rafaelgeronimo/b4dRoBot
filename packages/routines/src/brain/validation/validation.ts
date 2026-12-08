@@ -1,14 +1,14 @@
 import { lstat, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { AgentRuntime } from "@pibot/agent";
-import type { LocalService } from "@pibot/brain/kit";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { LocalService } from "@b4drobot/brain/kit";
 import {
   connectorPreauthIssue,
   explicitWorkplace,
   requireImageModel,
   routineSelectionFor,
-} from "@pibot/brain/kit";
-import { containsPath, isPublicRoutineDomain, siteCovers } from "@pibot/policy";
+} from "@b4drobot/brain/kit";
+import { containsPath, isPublicRoutineDomain, siteCovers } from "@b4drobot/policy";
 import {
   type Bot,
   canonicalImageModelId,
@@ -17,10 +17,10 @@ import {
   type RoutineDraftInput,
   RoutineDraftSchema,
   RpcError,
-} from "@pibot/protocol";
-import { cronFieldIssue } from "@pibot/routines-contract";
-import { CronInputError, scanFolder, validateCron } from "@pibot/scheduler";
-import { AppBlocklistRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { cronFieldIssue } from "@b4drobot/routines-contract";
+import { CronInputError, scanFolder, validateCron } from "@b4drobot/scheduler";
+import { AppBlocklistRepo, BotsRepo } from "@b4drobot/storage";
 import { routinePreauthKey } from "../../store/index.ts";
 import { catalogTools, isLocalCalendar, usableConnection } from "../triggers/app-read.ts";
 import { presetCall } from "../triggers/connection-checks.ts";
@@ -208,7 +208,7 @@ export function retainedPreauth(old: Routine | undefined, input: { botId: string
 
 export async function validateRoutineTriggers(
   local: LocalService,
-  triggers: import("@pibot/protocol").RoutineDraft["triggers"],
+  triggers: import("@b4drobot/protocol").RoutineDraft["triggers"],
   minimum: number,
   signal: AbortSignal,
 ) {

@@ -1,5 +1,5 @@
-import { approvalCountdown, approvalDeadline } from "@pibot/client-core";
-import type { Approval } from "@pibot/protocol";
+import { approvalCountdown, approvalDeadline } from "@b4drobot/client-core";
+import type { Approval } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 import { useSharedText, useText } from "../../runtime/context.tsx";
 

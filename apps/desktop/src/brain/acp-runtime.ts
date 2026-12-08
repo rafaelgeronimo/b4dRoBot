@@ -4,7 +4,7 @@ import {
   type AcpRpcPort,
   type AcpRuntimePort,
   createAcpRuntime,
-} from "@pibot/acp";
+} from "@b4drobot/acp";
 import {
   type AcpLifecycleEvent,
   createPeer,
@@ -14,7 +14,7 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export interface DesktopAcpRuntime {
   peer: Peer<typeof Methods, typeof Events>;

@@ -1,11 +1,11 @@
-import type { Peer } from "@pibot/renderer-kit";
+import type { Peer } from "@b4drobot/renderer-kit";
 import {
   SettingsLine,
   SettingsRow,
   SettingsSection,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useCallback, useEffect } from "react";
 import { useConnectorRead } from "../shell/remote.ts";
 import { ConnectorFeedback } from "./ConnectorFeedback.tsx";

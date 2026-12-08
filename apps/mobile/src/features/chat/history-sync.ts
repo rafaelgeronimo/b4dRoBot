@@ -1,4 +1,4 @@
-import { type Message, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Message, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { ChatTarget } from "../../transport/link-port.ts";
 import type { Caller } from "./controls/scope.ts";
 

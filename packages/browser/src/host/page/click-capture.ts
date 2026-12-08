@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import { z } from "zod";
 import type { Cdp } from "../cdp.ts";
 

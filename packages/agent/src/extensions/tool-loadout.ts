@@ -187,7 +187,7 @@ type Declared = Parameters<typeof declarationsEqual>[0];
 
 /**
  * The transcript's tool declarations as this request may replay them: only tools visible now.
- * Pi 1.1.0 declares tools in system-message deltas, not a request.tools array; filtering an
+ * RoBot 1.1.0 declares tools in system-message deltas, not a request.tools array; filtering an
  * addition also invalidates its later removal on native-delta APIs. The persisted transcript
  * stays intact; only this request's copy changes.
  *

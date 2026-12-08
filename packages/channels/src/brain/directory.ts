@@ -1,4 +1,4 @@
-import type { ChannelAlias, ChannelPerson, ChannelTarget } from "@pibot/channels-contract";
+import type { ChannelAlias, ChannelPerson, ChannelTarget } from "@b4drobot/channels-contract";
 import { z } from "zod";
 import type { SuggestionItem } from "./adapters/types.ts";
 import type { ChannelKernelPort } from "./context.ts";
@@ -208,7 +208,7 @@ export class ChannelDirectory {
     return scored.slice(0, 50).map((s) => s.item);
   }
 
-  /** Finds an existing Pi Bot group with the exact same unordered member Bot ID set. */
+  /** Finds an existing b4dRoBot group with the exact same unordered member Bot ID set. */
   async findGroupByMembers(
     botIds: string[],
     signal: AbortSignal,

@@ -1,9 +1,9 @@
-import { decidePortable } from "@pibot/policy/portable";
+import { decidePortable } from "@b4drobot/policy/portable";
 import {
   type OfflineRunnerReceipt,
   RunnerBackgroundPageSchema,
   RunnerBackgroundSnapshotSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import type { PhoneRunnerClient } from "./runner-client.ts";
 import type { OfflineRunnerDeps } from "./runner-tools.ts";

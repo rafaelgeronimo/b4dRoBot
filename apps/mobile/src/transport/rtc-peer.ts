@@ -11,8 +11,8 @@ import {
   RtcStateSchema,
   rtcCandidateType,
   rtcPathStats,
-} from "@pibot/link";
-import { StunUrlSchema } from "@pibot/protocol";
+} from "@b4drobot/link";
+import { StunUrlSchema } from "@b4drobot/protocol";
 import { RTCPeerConnection } from "react-native-webrtc";
 import { z } from "zod";
 import { MobileDataChannel } from "./rtc-channel.ts";
@@ -116,7 +116,7 @@ class MobileRtcPeer implements RtcPeerLike {
     this.active();
     if (this.channel) throw new Error("rtc_channel_exists");
     this.channel = new MobileDataChannel(
-      this.rtc.createDataChannel("pibot-link", { ordered: true }),
+      this.rtc.createDataChannel("b4drobot-link", { ordered: true }),
       this.close,
       (state) => this.diagnose("channel", state),
     );

@@ -3,7 +3,7 @@ import type {
   KernelMethodResults,
   KernelMethods,
   RunOriginRecord,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export interface RpcRequestContext {
   signal: AbortSignal;
   source?: "acp";

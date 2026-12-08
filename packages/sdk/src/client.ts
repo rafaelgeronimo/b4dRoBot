@@ -7,7 +7,7 @@ import {
   Methods,
   type Peer,
   type Port,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import { createRunEventStream, type RunEventStreamOptions } from "./run-event-stream.ts";
 
@@ -41,7 +41,7 @@ export interface CallOptions {
 
 export type ProductPeer = Peer<typeof Methods, typeof Events>;
 
-export interface PiBotClient {
+export interface B4dRoBotClient {
   listBots(
     params?: KernelMethodParams["bots.list"],
     options?: CallOptions,
@@ -74,7 +74,7 @@ export interface PiBotClient {
   dispose(): void;
 }
 
-function createClient(peer: ProductPeer, ownsPeer: boolean): PiBotClient {
+function createClient(peer: ProductPeer, ownsPeer: boolean): B4dRoBotClient {
   const lifetime = new AbortController();
   const subscriptions = new Set<() => void>();
   let disposed = false;
@@ -106,7 +106,7 @@ function createClient(peer: ProductPeer, ownsPeer: boolean): PiBotClient {
     return unsubscribe;
   }
 
-  const client: PiBotClient = {
+  const client: B4dRoBotClient = {
     async listBots(params = {}, options) {
       const value = await peer.call(
         "bots.list",
@@ -183,7 +183,10 @@ function createClient(peer: ProductPeer, ownsPeer: boolean): PiBotClient {
 }
 
 /** Creates and owns a product Peer over an already connected local or authenticated link Port. */
-export function createPiBotClient(port: Port, options: { timeoutMs?: number } = {}): PiBotClient {
+export function createB4dRoBotClient(
+  port: Port,
+  options: { timeoutMs?: number } = {},
+): B4dRoBotClient {
   const timeoutMs =
     options.timeoutMs === undefined ? undefined : TimeoutSchema.parse(options.timeoutMs);
   const peer = createPeer(port, {
@@ -195,6 +198,6 @@ export function createPiBotClient(port: Port, options: { timeoutMs?: number } = 
 }
 
 /** Wraps an existing Peer (for example apps/cli headless) without taking ownership of it. */
-export function createPiBotClientFromPeer(peer: ProductPeer): PiBotClient {
+export function createB4dRoBotClientFromPeer(peer: ProductPeer): B4dRoBotClient {
   return createClient(peer, false);
 }

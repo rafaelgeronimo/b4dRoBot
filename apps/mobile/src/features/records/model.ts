@@ -1,4 +1,4 @@
-import { isInternalAudit } from "@pibot/client-core";
+import { isInternalAudit } from "@b4drobot/client-core";
 import {
   type AuditEntry,
   AuditEntrySchema,
@@ -8,7 +8,7 @@ import {
   Methods,
   type RoutineHistoryView,
   RoutineHistoryViewSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 
 /**

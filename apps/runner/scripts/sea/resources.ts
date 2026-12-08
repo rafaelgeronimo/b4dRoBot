@@ -104,7 +104,7 @@ export async function copyRuntimeResources(
     );
   // The runner's command analyzer loads the same parser as the desktop from resources/wasm.
   await mkdir(join(resources, "wasm"), { recursive: true });
-  const policy = await packageDirectory(deployed, "@pibot/policy");
+  const policy = await packageDirectory(deployed, "@b4drobot/policy");
   for (const [name, file] of [
     ["web-tree-sitter", "web-tree-sitter.wasm"],
     ["tree-sitter-bash", "tree-sitter-bash.wasm"],

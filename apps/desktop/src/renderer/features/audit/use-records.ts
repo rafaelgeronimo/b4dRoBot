@@ -1,6 +1,6 @@
-import { type AuditFilter, type AuditRange, auditCutoff } from "@pibot/client-core";
-import type { AuditEntry, MethodParams } from "@pibot/protocol";
-import { type Peer, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { type AuditFilter, type AuditRange, auditCutoff } from "@b4drobot/client-core";
+import type { AuditEntry, MethodParams } from "@b4drobot/protocol";
+import { type Peer, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTimelineDay } from "../chat/messages/MessageTime.tsx";
 import { type ActivityEntry, mergeActivity, runActivity } from "./activity.ts";

@@ -1,6 +1,6 @@
-import { nextGroupRoundLimit, type PiHealthItem, type PiHealthReport } from "@pibot/protocol";
-import { approvalStyles as styles, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, Icon, type IconName } from "@pibot/ui";
+import { nextGroupRoundLimit, type PiHealthItem, type PiHealthReport } from "@b4drobot/protocol";
+import { approvalStyles as styles, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon, type IconName } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import own from "./health-card.module.css";
 import lively from "./lively.module.css";
@@ -23,7 +23,7 @@ function since(at: string, language: "zh" | "en") {
   return hours < 48 ? format.format(-hours, "hour") : format.format(-Math.round(hours / 24), "day");
 }
 
-/** The default Pi's health checks in this reply: one compact list card each (live). */
+/** The default RoBot's health checks in this reply: one compact list card each (live). */
 export function HealthReports({ messageId }: { messageId: string }) {
   const { peer } = useRpc();
   const [reports, setReports] = useState<PiHealthReport[]>([]);
@@ -125,8 +125,8 @@ function HealthReportCard({ report }: { report: PiHealthReport }) {
                       {t(`piHealth.outcome.${outcome}`)}
                     </p>
                   ) : item.actions.length ? (
-                    // A tap asks Pi for exactly this fix (program-carried, never ids in text);
-                    // Pi then shows its usual repair card.
+                    // A tap asks RoBot for exactly this fix (program-carried, never ids in text);
+                    // RoBot then shows its usual repair card.
                     <div className={own.fixes}>
                       <small>{t("piHealth.fixLabel")}</small>
                       {item.actions.slice(0, 3).map((action) => (

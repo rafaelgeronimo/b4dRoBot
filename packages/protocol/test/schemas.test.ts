@@ -1,6 +1,6 @@
 // Checks the shared RPC schema matrix at the protocol boundary.
 // Keep the published RPC schemas covered by the existing contract fixtures.
-import { DEFAULT_EXECUTION_LIMITS } from "@pibot/protocol-base";
+import { DEFAULT_EXECUTION_LIMITS } from "@b4drobot/protocol-base";
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import type {
@@ -185,7 +185,7 @@ const model = {
 };
 const bot = {
   id,
-  name: "Pi",
+  name: "RoBot",
   isMain: true,
   category: "chat",
   avatarShape: "blob",
@@ -362,7 +362,7 @@ const sidebarEntry = {
 };
 const sidebarGroup = { id, name: "Team", position: 0, collapsed: false, createdAt: date };
 const team = {
-  format: "pibot-team",
+  format: "b4drobot-team",
   version: 1,
   bots: [
     {
@@ -2308,7 +2308,7 @@ const methodCases = {
     badResult: { unexpected: true },
   },
   "search.query": {
-    params: { query: "Pi" },
+    params: { query: "RoBot" },
     result: { bots: [bot], groups: [group], messages: [message] },
     badParams: { unexpected: true },
     badResult: { unexpected: true },
@@ -2432,7 +2432,7 @@ const methodCases = {
     badResult: {},
   },
   "teams.preview": {
-    params: { file: "/tmp/team.pibot" },
+    params: { file: "/tmp/team.b4drobot" },
     result: {
       previewId: id,
       template: team,
@@ -2787,7 +2787,7 @@ const methodCases = {
           reasonCode: "privilege_escalation_denied",
           toolName: "run_command",
           target: "sudo",
-          botName: "Pi",
+          botName: "RoBot",
         },
         runId: null,
       },
@@ -2866,7 +2866,7 @@ const methodCases = {
   },
   "app.openFeedback": {
     params: {
-      repository: "example/pibot",
+      repository: "example/b4drobot",
       title: "Feedback",
       description: "Synthetic description",
       confirmed: true,
@@ -2876,7 +2876,7 @@ const methodCases = {
     badResult: {},
   },
   "app.openLink": {
-    params: { url: "https://pibot.space" },
+    params: { url: "https://example.com" },
     result: null,
     badParams: { url: "file:///tmp/a" },
     badResult: "bad",
@@ -4053,7 +4053,7 @@ const hostCases = {
     badResult: {},
   },
   "host.teams.read": {
-    params: { file: "/tmp/team.pibot" },
+    params: { file: "/tmp/team.b4drobot" },
     result: "{}",
     badParams: {},
     badResult: 5,
@@ -4061,7 +4061,7 @@ const hostCases = {
   "host.teams.cancel": { params: undefined, result: null, badParams: { file: "x" }, badResult: 5 },
   "host.teams.pickFile": {
     params: {},
-    result: "/tmp/team.pibot",
+    result: "/tmp/team.b4drobot",
     badParams: { file: "x" },
     badResult: 5,
   },
@@ -4618,7 +4618,7 @@ const eventCases = {
         {
           key: `run:${id}`,
           botId: id,
-          botName: "Pi",
+          botName: "RoBot",
           avatar: { shape: "blob", color: "violet", eyes: "marks", image: null },
           kind: "chat",
           title: "Draft the report",

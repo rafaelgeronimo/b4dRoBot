@@ -1,4 +1,4 @@
-import type { BrowserInputEvent, BrowserState } from "@pibot/protocol-base";
+import type { BrowserInputEvent, BrowserState } from "@b4drobot/protocol-base";
 
 /**
  * What the browser capability offers the phone remote (looked up through

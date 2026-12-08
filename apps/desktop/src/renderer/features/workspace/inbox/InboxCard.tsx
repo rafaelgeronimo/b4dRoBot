@@ -1,4 +1,4 @@
-import type { InboxItem } from "@pibot/protocol";
+import type { InboxItem } from "@b4drobot/protocol";
 import {
   locateConversation,
   useAction,
@@ -6,9 +6,9 @@ import {
   useRpc,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { RoutineProposalInbox } from "@pibot/routines/ui";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { RoutineProposalInbox } from "@b4drobot/routines/ui";
+import { Button } from "@b4drobot/ui";
 import type { ComponentProps } from "react";
 import { ApprovalCard } from "../../chat/tools/ApprovalCard.tsx";
 import { UserQuestionCard } from "../../execution/UserQuestionCard.tsx";

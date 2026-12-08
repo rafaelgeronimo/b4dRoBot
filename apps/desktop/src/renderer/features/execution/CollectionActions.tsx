@@ -1,6 +1,6 @@
-import type { ExecutionCollectionChange } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, type IconName, IconTile } from "@pibot/ui";
+import type { ExecutionCollectionChange } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, type IconName, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./execution.module.css";
 import { PopupMenu } from "./PopupMenu.tsx";

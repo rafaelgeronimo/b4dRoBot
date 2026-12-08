@@ -1,7 +1,7 @@
 // Shows a cached external-agent account problem without putting provider errors in the transcript.
-import type { AgentAccountStatus } from "@pibot/external-agents-contract";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { AgentAccountStatus } from "@b4drobot/external-agents-contract";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "../chat.module.css";
 
 export function AgentAccountStatusBand({

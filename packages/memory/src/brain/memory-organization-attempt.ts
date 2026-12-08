@@ -1,6 +1,6 @@
 // Applies one automatic organization draft as proposals and records its actual model route.
 
-import { memoryFailureNeedsSettings, memoryFailureReason } from "@pibot/protocol-base";
+import { memoryFailureNeedsSettings, memoryFailureReason } from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BackgroundTaskHealthRepo,
@@ -9,7 +9,7 @@ import {
   type MemoryOrganizationsRepo,
   memoryMaintenanceUsage,
   SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { dayStart } from "./memory-extraction-attempt.ts";
 import { logMemoryFallback } from "./memory-maintenance-log.ts";
 import { organizationInstruction, parseOrganizationDraft } from "./memory-organization.ts";

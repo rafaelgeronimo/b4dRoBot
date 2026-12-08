@@ -1,6 +1,6 @@
-import { ExternalAgentsCategory } from "@pibot/external-agents/ui";
-import { useT } from "@pibot/renderer-kit";
-import { type RoleCategoryExtension, TeamsUiProvider } from "@pibot/teams/ui";
+import { ExternalAgentsCategory } from "@b4drobot/external-agents/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { type RoleCategoryExtension, TeamsUiProvider } from "@b4drobot/teams/ui";
 import { type ReactNode, useMemo } from "react";
 
 /** New Bot's role browser shows external agents as a category of its own. */

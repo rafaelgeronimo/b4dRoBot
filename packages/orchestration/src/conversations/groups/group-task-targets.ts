@@ -1,6 +1,6 @@
-import { GroupToolError } from "@pibot/brain/orchestration-kit";
-import { type Group, RpcError } from "@pibot/protocol-base";
-import { ConversationsRepo } from "@pibot/storage";
+import { GroupToolError } from "@b4drobot/brain/orchestration-kit";
+import { type Group, RpcError } from "@b4drobot/protocol-base";
+import { ConversationsRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /**

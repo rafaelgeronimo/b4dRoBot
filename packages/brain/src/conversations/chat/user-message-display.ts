@@ -3,7 +3,7 @@ import type {
   MessageForward,
   MessageQuote,
   RunOriginRecord,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /**
  * C7: what a trusted routine confirmation tells the display about the message it queues. The text
@@ -34,11 +34,11 @@ export interface UserMessageDisplay {
     untrustedContext?: true;
   };
   forward?: MessageForward;
-  /** The default Pi sent this message on the person's request (display label only). */
+  /** The default RoBot sent this message on the person's request (display label only). */
   dispatch?: MessageDispatch;
   routineNotice?: RoutineNotice;
   /**
-   * The fix the person tapped on the default Pi's health-check card. The text stays plain words;
+   * The fix the person tapped on the default RoBot's health-check card. The text stays plain words;
    * this carries the exact item and fix for the program (the repair tool reads it), never the model.
    */
   repairRequest?: { check: string; item: string; action: string };
@@ -49,7 +49,7 @@ export interface UserMessageDisplay {
    * asked, so the continuation replies in the chat where the question was shown.
    */
   questionMessageId?: string;
-  /** Internal run origin override (e.g. Pi dispatch); persisted on `runs`, never on message usage. */
+  /** Internal run origin override (e.g. RoBot dispatch); persisted on `runs`, never on message usage. */
   runOrigin?: RunOriginRecord;
 }
 

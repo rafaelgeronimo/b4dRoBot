@@ -3,9 +3,9 @@ import {
   type AgentSetting,
   type ExternalAgentId,
   isNoAskMode,
-} from "@pibot/external-agents-contract";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/external-agents-contract";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import styles from "../agents/agents.module.css";
 import { ConfirmNoAskModeDialog } from "./ConfirmNoAskModeDialog.tsx";
@@ -73,7 +73,7 @@ export function AgentSettingsForm({
   agentId: ExternalAgentId;
   botName: string;
   topic?: boolean;
-  /** A no-ask mode saved before Pi Bot asked for confirmation was not applied. */
+  /** A no-ask mode saved before b4dRoBot asked for confirmation was not applied. */
   needsConfirmation?: boolean;
 }) {
   const t = useT();

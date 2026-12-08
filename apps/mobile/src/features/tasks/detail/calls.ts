@@ -1,4 +1,4 @@
-import { type Message, MessageSchema } from "@pibot/protocol";
+import { type Message, MessageSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { Caller } from "../../chat/controls/scope.ts";
 

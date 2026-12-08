@@ -1,4 +1,4 @@
-import type { BuiltinCatalog, BuiltinRoleView } from "@pibot/protocol";
+import type { BuiltinCatalog, BuiltinRoleView } from "@b4drobot/protocol";
 import { type BuiltinContent, usesSkills } from "./load.ts";
 
 /** The read-only catalog in the UI language, read from the role files. */

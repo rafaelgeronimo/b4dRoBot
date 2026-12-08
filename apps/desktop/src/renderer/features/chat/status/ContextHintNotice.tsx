@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "../chat.module.css";
 
 // Shown only when the brain found this topic past the new model's background compaction

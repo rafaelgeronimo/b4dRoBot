@@ -186,7 +186,7 @@ export async function runtime(root: string, o: Options, ledger: Ledger, signal: 
       startBrain({ ...brainOptions, ...(!o.real ? { executionTarget: fakeExecution(root) } : {}) });
     brain = await start();
     startup = "database";
-    db = new DatabaseSync(join(root, "data", "pibot.db"), { readOnly: true });
+    db = new DatabaseSync(join(root, "data", "b4drobot.db"), { readOnly: true });
     startup = "settings";
     await client.call("settings.set", { language: "zh" });
     await client.call("permissions.set", {
@@ -329,7 +329,7 @@ export async function runtime(root: string, o: Options, ledger: Ledger, signal: 
           await brain?.stop();
           brain = undefined;
           if (seed) {
-            const fixture = new DatabaseSync(join(root, "data", "pibot.db"));
+            const fixture = new DatabaseSync(join(root, "data", "b4drobot.db"));
             try {
               seed(fixture);
             } finally {

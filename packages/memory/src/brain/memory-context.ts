@@ -4,7 +4,7 @@ import {
   type MemoryPromptParts,
   type MemoryPromptRequest,
   requireGroupMember,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   type KernelEvents,
   type KernelMethods,
@@ -13,8 +13,8 @@ import {
   type MemoryOwner,
   type Peer,
   USER_MEMORY_MAX_CHARS,
-} from "@pibot/protocol-base";
-import { MemoriesRepo, MemoryProjectsRepo, memoryStatus } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { MemoriesRepo, MemoryProjectsRepo, memoryStatus } from "@b4drobot/storage";
 import {
   memorySections,
   type RankedMemory,

@@ -1,14 +1,14 @@
-import type { ComputerRunContext } from "@pibot/brain/kit";
-import { auditText } from "@pibot/brain/kit";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
+import { auditText } from "@b4drobot/brain/kit";
 import type {
   ComputerApp,
   ComputerFailure,
   ComputerFailureCode,
   ComputerHandoffMessage,
   ComputerHandoffNotice,
-} from "@pibot/computer-use-contract/full";
-import { RpcError } from "@pibot/computer-use-contract/full";
-import { ChatNoticesRepo, ConversationsRepo, SidebarRepo } from "@pibot/storage";
+} from "@b4drobot/computer-use-contract/full";
+import { RpcError } from "@b4drobot/computer-use-contract/full";
+import { ChatNoticesRepo, ConversationsRepo, SidebarRepo } from "@b4drobot/storage";
 
 import type { ComputerContext } from "../../context.ts";
 import { COMPUTER_RETRY_LIMIT } from "./computer-retry-guard.ts";
@@ -63,7 +63,7 @@ export function handoffMessage(
   return count >= COMPUTER_RETRY_LIMIT ? "retry_limit" : undefined;
 }
 
-/** Permission cards are about Pi Bot itself, so declining one covers every app in the run. */
+/** Permission cards are about b4dRoBot itself, so declining one covers every app in the run. */
 export function declinedKey(message: ComputerHandoffMessage, app: ComputerApp) {
   return ["accessibility", "screen_recording", "screen_recording_not_effective"].includes(message)
     ? message

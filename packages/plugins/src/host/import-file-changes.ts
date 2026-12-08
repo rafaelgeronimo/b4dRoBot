@@ -4,7 +4,7 @@ import {
   type ConnectorImportFileChanges,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 /** Names only: the comparison never reads installed resource contents or plugin-data. */
 export async function importFileChanges(

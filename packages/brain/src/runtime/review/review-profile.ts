@@ -3,8 +3,8 @@ import {
   ReviewProfileSchema,
   RpcError,
   type TaskSummary,
-} from "@pibot/protocol-base";
-import type { ReviewExecutionsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { ReviewExecutionsRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

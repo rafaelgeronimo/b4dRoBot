@@ -7,7 +7,7 @@ try {
   if (isMainThread) {
     if (process.argv.includes("--help")) {
       console.log(
-        "node tools/fake-llm/acceptance/memory/index.ts [--timeout 240]\n--real --base-url URL --model ID --input-price USD/M --output-price USD/M [--cache-read-price USD/M] [--api openai-completions] [--header Name:value] [--cap-usd 0.3]\n密钥只读 PIBOT_EVAL_API_KEY；费用按请求保守预留，重试也计入。第6项固定用假模型验证真实会话/32k切换流程。",
+        "node tools/fake-llm/acceptance/memory/index.ts [--timeout 240]\n--real --base-url URL --model ID --input-price USD/M --output-price USD/M [--cache-read-price USD/M] [--api openai-completions] [--header Name:value] [--cap-usd 0.3]\n密钥只读 B4DROBOT_EVAL_API_KEY；费用按请求保守预留，重试也计入。第6项固定用假模型验证真实会话/32k切换流程。",
       );
     } else
       process.exitCode = await supervise(options(process.argv.slice(2)), process.argv.slice(2));

@@ -6,8 +6,8 @@ import {
   RoutinePreauthInputSchema,
   type RoutineResumeVerification,
   RoutineRunSchema,
-} from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import { completeOnceAppointments } from "./once-completion.ts";
 import { getRoutineRun, requireRoutineRun } from "./record.ts";
 import { RoutineRunWaitingRepo, verifyResume } from "./waiting.ts";

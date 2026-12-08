@@ -1,7 +1,7 @@
 import {
   explicitProviderEndpointVersion,
   supportsProviderEndpointVersion,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { CustomProviderConfig } from "../core/types.ts";
 
 export function customProviderEndpoints({

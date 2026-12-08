@@ -1,6 +1,6 @@
-import { REVEAL_CONFIRMATION_REASON } from "@pibot/policy";
-import { chatReplyTo, messageVisibleText } from "@pibot/protocol-base";
-import { MessagesRepo, RunsRepo } from "@pibot/storage";
+import { REVEAL_CONFIRMATION_REASON } from "@b4drobot/policy";
+import { chatReplyTo, messageVisibleText } from "@b4drobot/protocol-base";
+import { MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

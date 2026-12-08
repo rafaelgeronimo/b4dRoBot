@@ -4,8 +4,8 @@ import type {
   ExecutionTarget,
   FileContext,
   RunCommandOptions,
-} from "@pibot/execution";
-import { ExecError } from "@pibot/execution";
+} from "@b4drobot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   type Params,
   type Peer,
@@ -16,7 +16,7 @@ import {
   RunnerCommandInputSchema,
   type RunnerEvents,
   type RunnerMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export type Call = Peer<RunnerMethods, RunnerEvents>["call"];
 export type Snapshot = ReturnType<typeof RunnerBackgroundSnapshotSchema.parse>;
@@ -32,7 +32,7 @@ export type BeginParams = Params<RunnerMethods, "runner.transfer.begin">;
 export type RemoteTarget = ExecutionTarget & {
   readonly targetId: `runner:${string}`;
   syncPhoneAuthorizations(
-    grants: import("@pibot/protocol-base").PhoneControlGrant[],
+    grants: import("@b4drobot/protocol-base").PhoneControlGrant[],
     signal: AbortSignal,
   ): Promise<void>;
   /** End-to-end liveness probe for transports without a socket-level ping (e.g. WebRTC punch). */

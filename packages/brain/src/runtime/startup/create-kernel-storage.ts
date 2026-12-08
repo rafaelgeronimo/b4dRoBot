@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { createLogger } from "@pibot/observability";
-import { BotsRepo, SecretStore, SettingsRepo } from "@pibot/storage";
+import { createLogger } from "@b4drobot/observability";
+import { BotsRepo, SecretStore, SettingsRepo } from "@b4drobot/storage";
 import { resolvePersonaLanguage } from "../../core/personas/language.ts";
 import { piPersonas } from "../../core/personas/pi.ts";
 import { createBrainRedactor } from "../../core/privacy.ts";

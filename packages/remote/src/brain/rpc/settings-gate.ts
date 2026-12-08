@@ -6,7 +6,7 @@ import {
   type Permissions,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { RemoteKernelPort } from "./port.ts";
 import {
   PHONE_UNLOCK_KEY,

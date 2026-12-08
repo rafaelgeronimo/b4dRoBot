@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { auditText, type CapabilityContext, type ToolRunContext } from "@pibot/brain/kit";
-import { createNetworkFetch } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { MAGPIE_PROVIDER } from "@pibot/protocol-base/provider-catalog";
-import { MessagesRepo, transaction } from "@pibot/storage";
-import type { GenerateVideo } from "@pibot/videos-contract";
+import { auditText, type CapabilityContext, type ToolRunContext } from "@b4drobot/brain/kit";
+import { createNetworkFetch } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { MAGPIE_PROVIDER } from "@b4drobot/protocol-base/provider-catalog";
+import { MessagesRepo, transaction } from "@b4drobot/storage";
+import type { GenerateVideo } from "@b4drobot/videos-contract";
 import { ZodError } from "zod";
 import { isActive, type JobRecord, VideoJobs } from "../store/jobs.ts";
 import { exportVideo, ownerAvailable, videoAttachmentService } from "./delivery.ts";

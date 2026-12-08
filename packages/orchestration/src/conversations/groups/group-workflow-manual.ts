@@ -2,8 +2,8 @@ import {
   type GroupWorkflowDecision,
   type KernelMethodParams,
   RpcError,
-} from "@pibot/protocol-base";
-import { type GroupWorkflowRunRecord, MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { type GroupWorkflowRunRecord, MessagesRepo, transaction } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import { decisionText } from "./group-workflow-decision-text.ts";
 import { pendingManualReviews } from "./group-workflow-manual-evidence.ts";

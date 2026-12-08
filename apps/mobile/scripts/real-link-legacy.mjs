@@ -18,7 +18,7 @@ export async function legacyDesktopLink(repo, root, ref) {
       {
         name: "historical-desktop-link",
         setup(builder) {
-          builder.onResolve({ filter: /^@pibot\/link(?:\/room)?$/ }, (args) => ({
+          builder.onResolve({ filter: /^@b4drobot\/link(?:\/room)?$/ }, (args) => ({
             path: join(
               repo,
               args.path.endsWith("/room")

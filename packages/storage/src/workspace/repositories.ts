@@ -11,7 +11,7 @@ import {
   MessageSchema,
   SettingsSchema,
   UserQuestionPauseSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { BotsRepo } from "../bots/bots.ts";
 import { MemoryDreamRepo } from "../bots/memory-dream.ts";
 import { memoryBudgetDayStart, memoryMaintenanceUsage } from "../bots/memory-maintenance.ts";
@@ -102,7 +102,7 @@ export class SettingsRepo {
       }
     }
     if (!hasDefaultModel) {
-      // Persist even null: changing Pi later must not silently change the app default.
+      // Persist even null: changing RoBot later must not silently change the app default.
       const pi = new BotsRepo(this.db).getMain();
       values.defaultModel =
         pi?.modelProvider && pi.modelId

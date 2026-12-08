@@ -16,7 +16,7 @@ import {
   safetyCode,
   sharedSecret,
   unbase64,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import { z } from "zod";
 import type { Credential } from "./credential.ts";
 import { openPhoneRoom } from "./relay-room.ts";

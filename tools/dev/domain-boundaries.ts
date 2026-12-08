@@ -94,7 +94,7 @@ const problems: string[] = [];
 // Shared clients run in Hermes too: neither the desktop shell nor Node belongs in this package.
 const clientRoot = join(repo, "packages/client-core");
 const clientManifest = JSON.parse(readFileSync(join(clientRoot, "package.json"), "utf8"));
-const clientDependencies = new Set(["@pibot/protocol", "@pibot/i18n"]);
+const clientDependencies = new Set(["@b4drobot/protocol", "@b4drobot/i18n"]);
 for (const dep of Object.keys({
   ...clientManifest.dependencies,
   ...clientManifest.devDependencies,
@@ -121,11 +121,11 @@ const runnerAppDependencies = new Set([
   // 只在 scripts/installer 里用来复用 electron-builder 自带的 NSIS（不引入新的安装器
   // 工具），src/ 不导入，也不进安装包。
   "app-builder-lib",
-  // Build-time only (scripts/sea/windows-version.ts): Pi Bot Runner's version strings and icon on
-  // the SEA pibot.exe. Same version electron-builder already pulls in; never bundled or shipped.
+  // Build-time only (scripts/sea/windows-version.ts): b4dRoBot Runner's version strings and icon on
+  // the SEA b4drobot.exe. Same version electron-builder already pulls in; never bundled or shipped.
   "resedit",
   // The standalone host reuses the computer boundary and a synchronous native image codec.
-  "@pibot/computer",
+  "@b4drobot/computer",
   "@napi-rs/image",
   // Node-only discovery and authenticated WebSocket transport, no brain composition.
   "node-datachannel",
@@ -136,13 +136,13 @@ const runnerAppDependencies = new Set([
   // Proxy auto-config scripts are untrusted code: they run in QuickJS compiled to WebAssembly,
   // never in node:vm inside the runner's process.
   "quickjs-wasi",
-  "@pibot/protocol-base",
-  "@pibot/execution",
+  "@b4drobot/protocol-base",
+  "@b4drobot/execution",
   // Target-local policy facts reuse the desktop parser; never a brain composition.
-  "@pibot/policy",
-  "@pibot/link",
-  "@pibot/runner",
-  "@pibot/secrets",
+  "@b4drobot/policy",
+  "@b4drobot/link",
+  "@b4drobot/runner",
+  "@b4drobot/secrets",
 ]);
 for (const dep of Object.keys({
   ...runnerAppManifest.dependencies,
@@ -155,7 +155,7 @@ for (const file of files(join(runnerAppRoot, "src"))) {
     /from\s+["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|^import\s+["']([^"']+)["']/gm,
   )) {
     const spec = match[1] ?? match[2] ?? match[3] ?? "";
-    const workspacePackage = spec.startsWith("@pibot/")
+    const workspacePackage = spec.startsWith("@b4drobot/")
       ? spec.split("/").slice(0, 2).join("/")
       : spec;
     const allowed =
@@ -272,13 +272,13 @@ const protocolIndependentKernel = new Set([
 for (const name of kernel) {
   const manifest = JSON.parse(readFileSync(join(repo, "packages", name, "package.json"), "utf8"));
   for (const dep of Object.keys({ ...manifest.dependencies, ...manifest.devDependencies }))
-    if (name === "tools" && dep === "@pibot/brain")
-      problems.push("packages/tools: L2 tools must not depend on @pibot/brain");
+    if (name === "tools" && dep === "@b4drobot/brain")
+      problems.push("packages/tools: L2 tools must not depend on @b4drobot/brain");
     else if (
-      capabilities.some((cap) => dep === `@pibot/${cap}` || dep === `@pibot/${cap}-contract`)
+      capabilities.some((cap) => dep === `@b4drobot/${cap}` || dep === `@b4drobot/${cap}-contract`)
     )
       problems.push(`packages/${name}: kernel package depends on capability ${dep}`);
-    else if (protocolIndependentKernel.has(name) && dep === "@pibot/protocol")
+    else if (protocolIndependentKernel.has(name) && dep === "@b4drobot/protocol")
       problems.push(`packages/${name}: kernel package depends on aggregate ${dep}`);
 }
 for (const cap of capabilities) {
@@ -290,10 +290,10 @@ for (const cap of capabilities) {
     )) {
       const spec = match[1] ?? match[2] ?? match[3] ?? "";
       const allowedBrainEntry =
-        spec === "@pibot/brain/kit" ||
-        (cap === "orchestration" && spec === "@pibot/brain/orchestration-kit");
-      if (spec.startsWith("@pibot/brain") && !allowedBrainEntry)
-        problems.push(`${relative(repo, file)}: use @pibot/brain/kit, not ${spec}`);
+        spec === "@b4drobot/brain/kit" ||
+        (cap === "orchestration" && spec === "@b4drobot/brain/orchestration-kit");
+      if (spec.startsWith("@b4drobot/brain") && !allowedBrainEntry)
+        problems.push(`${relative(repo, file)}: use @b4drobot/brain/kit, not ${spec}`);
       if (spec.startsWith(".") && !resolve(dirname(file), spec).startsWith(root))
         problems.push(`${relative(repo, file)}: relative import leaves the package (${spec})`);
       // Entries run in different processes: /brain in the brain, /host in the desktop main process,
@@ -313,19 +313,19 @@ for (const cap of capabilities) {
       // Hard rule 3: packages never import Electron; the desktop app injects its objects.
       if (spec === "electron" || spec.startsWith("electron/"))
         problems.push(`${relative(repo, file)}: packages must not import Electron`);
-      if (entry === "host" && /^@pibot\/(brain|agent|execution|policy)(\/|$)/.test(spec))
+      if (entry === "host" && /^@b4drobot\/(brain|agent|execution|policy)(\/|$)/.test(spec))
         problems.push(`${relative(repo, file)}: the host entry must not load brain code (${spec})`);
       // The renderer half only talks to the brain over RPC: no repositories, no brain packages.
       if (
         entry === "ui" &&
-        /^@pibot\/(brain|storage|agent|execution|policy|scheduler|observability|secrets)(\/|$)/.test(
+        /^@b4drobot\/(brain|storage|agent|execution|policy|scheduler|observability|secrets)(\/|$)/.test(
           spec,
         )
       )
         problems.push(`${relative(repo, file)}: the ui entry must not load brain code (${spec})`);
       if (
         entry !== "ui" &&
-        (spec === "react" || spec.startsWith("react-dom") || spec === "@pibot/renderer-kit")
+        (spec === "react" || spec.startsWith("react-dom") || spec === "@b4drobot/renderer-kit")
       )
         problems.push(
           `${relative(repo, file)}: only the ui entry may use React or the renderer kit`,
@@ -343,7 +343,7 @@ const pluginSdkDependencies = new Set([
   "rollup",
   "rollup-plugin-dts",
   "@typescript/typescript6",
-  "@pibot/protocol-base",
+  "@b4drobot/protocol-base",
   "zod",
 ]);
 for (const dep of Object.keys({
@@ -382,13 +382,12 @@ for (const name of readdirSync(pluginsRoot)) {
   if (!statSync(root).isDirectory()) continue;
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   concretePluginPackages.add(manifest.name);
-  const allowed = new Set(["@pibot/plugin-sdk", "zod"]);
+  const allowed = new Set(["@b4drobot/plugin-sdk", "zod"]);
   // The Gmail plugin's design explicitly permits these Gmail-only protocol clients; not a general plugin escape.
   const gmailClients = {
     imapflow: "2.12.1",
     nodemailer: "10.6.0",
     socks: "2.8.10",
-    undici: "8.10.2",
   };
   if (name === "gmail")
     for (const [dep, version] of Object.entries(gmailClients)) {
@@ -453,7 +452,7 @@ for (const [parent, names] of [
 type Layer = "L1" | "L2" | "L3" | "L4" | "L5" | "cross";
 interface LayerManifest {
   name: string;
-  pibot?: { layer?: string };
+  b4drobot?: { layer?: string };
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
 }
@@ -486,10 +485,10 @@ for (const file of [
   ...packageJsonFiles(join(repo, "sdk")),
 ]) {
   const manifest = JSON.parse(readFileSync(file, "utf8")) as LayerManifest;
-  if (!manifest.name?.startsWith("@pibot/")) continue;
-  const layer = manifest.pibot?.layer as Layer | undefined;
+  if (!manifest.name?.startsWith("@b4drobot/")) continue;
+  const layer = manifest.b4drobot?.layer as Layer | undefined;
   if (!layer || !layerValues.has(layer)) {
-    problems.push(`${relative(repo, file)}: missing or invalid pibot.layer`);
+    problems.push(`${relative(repo, file)}: missing or invalid b4drobot.layer`);
     continue;
   }
   if (layerPackages.has(manifest.name))
@@ -499,55 +498,61 @@ for (const file of [
 const importPattern =
   /from\s+["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|^import\s+["']([^"']+)["']/gm;
 const packageName = (spec: string) => {
-  if (!spec.startsWith("@pibot/")) return undefined;
+  if (!spec.startsWith("@b4drobot/")) return undefined;
   return spec.split("/").slice(0, 2).join("/");
 };
 const adapterImports = new Map<string, ReadonlySet<string>>([
   [
-    "@pibot/brain-app:index.ts",
+    "@b4drobot/brain-app:index.ts",
     new Set([
-      "@pibot/channels",
-      "@pibot/protocol",
-      "@pibot/remote",
-      "@pibot/routines",
-      "@pibot/teams",
+      "@b4drobot/channels",
+      "@b4drobot/protocol",
+      "@b4drobot/remote",
+      "@b4drobot/routines",
+      "@b4drobot/teams",
     ]),
   ],
-  ["@pibot/browser:brain", new Set(["@pibot/brain"])],
-  ["@pibot/browser:host", new Set(["@pibot/i18n"])],
-  ["@pibot/browser:ui", new Set(["@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"])],
-  ["@pibot/computer-use:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/computer-use:host", new Set(["@pibot/i18n", "@pibot/ui"])],
+  ["@b4drobot/browser:brain", new Set(["@b4drobot/brain"])],
+  ["@b4drobot/browser:host", new Set(["@b4drobot/i18n"])],
+  ["@b4drobot/browser:ui", new Set(["@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"])],
+  ["@b4drobot/computer-use:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
+  ["@b4drobot/computer-use:host", new Set(["@b4drobot/i18n", "@b4drobot/ui"])],
   [
-    "@pibot/computer-use:ui",
-    new Set(["@pibot/client-core", "@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"]),
+    "@b4drobot/computer-use:ui",
+    new Set(["@b4drobot/client-core", "@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"]),
   ],
-  ["@pibot/credentials:brain", new Set(["@pibot/brain"])],
+  ["@b4drobot/credentials:brain", new Set(["@b4drobot/brain"])],
   [
-    "@pibot/credentials:ui",
-    new Set(["@pibot/client-core", "@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"]),
+    "@b4drobot/credentials:ui",
+    new Set(["@b4drobot/client-core", "@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"]),
   ],
-  ["@pibot/images:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/videos:brain", new Set(["@pibot/brain"])],
-  ["@pibot/external-agents:brain", new Set(["@pibot/agent", "@pibot/brain"])],
+  ["@b4drobot/images:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
+  ["@b4drobot/videos:brain", new Set(["@b4drobot/brain"])],
+  ["@b4drobot/external-agents:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
   [
-    "@pibot/external-agents:ui",
-    new Set(["@pibot/client-core", "@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"]),
+    "@b4drobot/external-agents:ui",
+    new Set(["@b4drobot/client-core", "@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"]),
   ],
-  ["@pibot/memory:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/models:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/models:ui", new Set(["@pibot/client-core", "@pibot/renderer-kit", "@pibot/ui"])],
-  ["@pibot/import:brain", new Set(["@pibot/brain"])],
-  ["@pibot/office:brain", new Set(["@pibot/brain"])],
-  ["@pibot/office:ui", new Set(["@pibot/renderer-kit", "@pibot/ui"])],
-  ["@pibot/plugins:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/plugins:ui", new Set(["@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"])],
-  ["@pibot/skills:brain", new Set(["@pibot/agent", "@pibot/brain"])],
-  ["@pibot/skills:ui", new Set(["@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"])],
-  ["@pibot/workspaces:brain", new Set(["@pibot/agent", "@pibot/brain", "@pibot/scheduler"])],
+  ["@b4drobot/memory:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
+  ["@b4drobot/models:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
   [
-    "@pibot/workspaces:ui",
-    new Set(["@pibot/client-core", "@pibot/i18n", "@pibot/renderer-kit", "@pibot/ui"]),
+    "@b4drobot/models:ui",
+    new Set(["@b4drobot/client-core", "@b4drobot/renderer-kit", "@b4drobot/ui"]),
+  ],
+  ["@b4drobot/import:brain", new Set(["@b4drobot/brain"])],
+  ["@b4drobot/office:brain", new Set(["@b4drobot/brain"])],
+  ["@b4drobot/office:ui", new Set(["@b4drobot/renderer-kit", "@b4drobot/ui"])],
+  ["@b4drobot/plugins:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
+  ["@b4drobot/plugins:ui", new Set(["@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"])],
+  ["@b4drobot/skills:brain", new Set(["@b4drobot/agent", "@b4drobot/brain"])],
+  ["@b4drobot/skills:ui", new Set(["@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"])],
+  [
+    "@b4drobot/workspaces:brain",
+    new Set(["@b4drobot/agent", "@b4drobot/brain", "@b4drobot/scheduler"]),
+  ],
+  [
+    "@b4drobot/workspaces:ui",
+    new Set(["@b4drobot/client-core", "@b4drobot/i18n", "@b4drobot/renderer-kit", "@b4drobot/ui"]),
   ],
 ]);
 const adapterImportAllowed = (source: string, target: string, sourceRoot: string, file: string) => {
@@ -592,7 +597,7 @@ for (const [name, source] of layerPackages) {
 }
 
 // Runner deploys independently of desktop; its entire workspace closure must remain narrow.
-const runnerPending = ["@pibot/runner-app"];
+const runnerPending = ["@b4drobot/runner-app"];
 const runnerReachable = new Set(runnerPending);
 while (runnerPending.length) {
   const current = layerPackages.get(runnerPending.shift() as string);
@@ -613,11 +618,11 @@ while (runnerPending.length) {
 // electron-vite bundles only the workspace packages named by desktop's direct dependencies.
 // Keep the complete runtime closure explicit so a newly extracted package cannot survive checks
 // yet become an external TypeScript import in the packaged brain process.
-const desktopPackage = layerPackages.get("@pibot/desktop");
-const brainAppPackage = layerPackages.get("@pibot/brain-app");
+const desktopPackage = layerPackages.get("@b4drobot/desktop");
+const brainAppPackage = layerPackages.get("@b4drobot/brain-app");
 if (desktopPackage && brainAppPackage) {
   const desktopDependencies = new Set(Object.keys(desktopPackage.manifest.dependencies ?? {}));
-  const pending = ["@pibot/desktop", "@pibot/brain-app"];
+  const pending = ["@b4drobot/desktop", "@b4drobot/brain-app"];
   const reachable = new Set(pending);
   while (pending.length) {
     const current = layerPackages.get(pending.shift() as string);
@@ -628,7 +633,7 @@ if (desktopPackage && brainAppPackage) {
       pending.push(dependency);
     }
   }
-  reachable.delete("@pibot/desktop");
+  reachable.delete("@b4drobot/desktop");
   for (const dependency of [...reachable].sort())
     if (!desktopDependencies.has(dependency))
       problems.push(
@@ -662,7 +667,7 @@ if (desktopPackage && brainAppPackage) {
     format: "esm",
     logLevel: "silent",
     external: ["electron", ...external],
-    define: { __PIBOT_DEV_BUILD__: "false" },
+    define: { __B4DROBOT_DEV_BUILD__: "false" },
     tsconfig: join(repo, "apps/desktop/tsconfig.json"),
   });
   const required = new Set(
@@ -690,16 +695,16 @@ for (const [name, source] of layerPackages) {
   const sources = ["src", "server"].map((dir) => join(root, dir)).filter((dir) => existsSync(dir));
   for (const file of sources.flatMap((dir) => files(dir))) {
     const text = readFileSync(file, "utf8");
-    if (text.includes("@pibot/brain/orchestration-kit") && name !== "@pibot/orchestration")
+    if (text.includes("@b4drobot/brain/orchestration-kit") && name !== "@b4drobot/orchestration")
       problems.push(
-        `${relative(repo, file)}: only @pibot/orchestration may import brain/orchestration-kit`,
+        `${relative(repo, file)}: only @b4drobot/orchestration may import brain/orchestration-kit`,
       );
     if (source.layer === "L1" || source.layer === "L2")
       for (const match of text.matchAll(importPattern)) {
         const spec = match[1] ?? match[2] ?? match[3] ?? "";
-        if (packageName(spec) === "@pibot/protocol")
+        if (packageName(spec) === "@b4drobot/protocol")
           problems.push(
-            `${relative(repo, file)}: ${source.layer} code must use protocol-base or a capability contract, not @pibot/protocol`,
+            `${relative(repo, file)}: ${source.layer} code must use protocol-base or a capability contract, not @b4drobot/protocol`,
           );
       }
   }
@@ -711,8 +716,8 @@ for (const name of ["link", "relay"]) {
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const allowed =
     name === "link"
-      ? ["@pibot/protocol-base", "@noble/curves", "@noble/ciphers", "@noble/hashes", "zod"]
-      : ["@pibot/link"];
+      ? ["@b4drobot/protocol-base", "@noble/curves", "@noble/ciphers", "@noble/hashes", "zod"]
+      : ["@b4drobot/link"];
   for (const dep of Object.keys(manifest.dependencies ?? {}))
     if (!allowed.includes(dep))
       problems.push(`${relative(repo, root)}: unexpected runtime dependency ${dep}`);
@@ -726,8 +731,8 @@ for (const name of ["link", "relay"]) {
       const spec = match[1] ?? match[2] ?? match[3] ?? "";
       if (spec.startsWith("node:") || spec === "electron" || spec.startsWith("react"))
         problems.push(`${relative(repo, file)}: non-portable runtime import ${spec}`);
-      if (name === "relay" && spec.startsWith("@pibot/") && spec !== "@pibot/link/room")
-        problems.push(`${relative(repo, file)}: relay only imports @pibot/link/room`);
+      if (name === "relay" && spec.startsWith("@b4drobot/") && spec !== "@b4drobot/link/room")
+        problems.push(`${relative(repo, file)}: relay only imports @b4drobot/link/room`);
     }
   }
 }

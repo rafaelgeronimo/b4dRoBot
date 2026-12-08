@@ -1,4 +1,4 @@
-import type { ChannelAccount, ChannelPlatform } from "@pibot/channels-contract";
+import type { ChannelAccount, ChannelPlatform } from "@b4drobot/channels-contract";
 import {
   KeychainErrorCard,
   layoutStyles,
@@ -9,8 +9,8 @@ import {
   SettingsPage,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useContext, useState } from "react";
 import { ConnectWizard } from "./ConnectWizard.tsx";
 import styles from "./channels.module.css";

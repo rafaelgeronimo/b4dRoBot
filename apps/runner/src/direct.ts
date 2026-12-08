@@ -1,9 +1,9 @@
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { Socket } from "node:net";
 import { networkInterfaces } from "node:os";
-import type { SocketLike } from "@pibot/link";
-import { isLanAddress, LAN_SERVICE, lanToken } from "@pibot/link/lan";
-import { parseRunnerAddress } from "@pibot/link/runner-address";
+import type { SocketLike } from "@b4drobot/link";
+import { isLanAddress, LAN_SERVICE, lanToken } from "@b4drobot/link/lan";
+import { parseRunnerAddress } from "@b4drobot/link/runner-address";
 import multicastDns from "multicast-dns";
 import { WebSocket, WebSocketServer } from "ws";
 

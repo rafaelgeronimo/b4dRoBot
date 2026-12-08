@@ -1,6 +1,6 @@
-import type { MethodResults, PersonalTodo } from "@pibot/protocol";
-import { useAction, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import type { MethodResults, PersonalTodo } from "@b4drobot/protocol";
+import { useAction, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { InboxOriginCard } from "./InboxOriginCard.tsx";
 import styles from "./inbox.module.css";

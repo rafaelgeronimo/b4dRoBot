@@ -1,4 +1,4 @@
-import type { PptOperation } from "@pibot/protocol-base/office-ooxml";
+import type { PptOperation } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import type { Element } from "../xml.ts";
 import {

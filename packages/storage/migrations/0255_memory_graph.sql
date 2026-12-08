@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 CREATE TABLE IF NOT EXISTS memory_graph_dirty (
   scope TEXT NOT NULL,
   owner_id TEXT NOT NULL,

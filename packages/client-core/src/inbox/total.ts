@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 /**
  * One definition of "how many things wait for the user", shared by every badge and the inbox

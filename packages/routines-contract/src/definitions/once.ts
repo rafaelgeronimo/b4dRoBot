@@ -3,4 +3,4 @@ export {
   OnceTimeInputSchema,
   type OnceTimeResult,
   OnceTimeResultSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";

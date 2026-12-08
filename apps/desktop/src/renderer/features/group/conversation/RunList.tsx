@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask, Message } from "@pibot/protocol";
-import { BotAvatar, botAvatarLook, useT, waitRpc } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask, Message } from "@b4drobot/protocol";
+import { BotAvatar, botAvatarLook, useT, waitRpc } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import type { GroupSnapshot, PublicRun } from "../data.ts";
 import styles from "../group.module.css";

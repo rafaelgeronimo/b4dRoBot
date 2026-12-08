@@ -1,4 +1,4 @@
-import type { SkillDocumentInput, SkillDraft } from "@pibot/skills-contract/full";
+import type { SkillDocumentInput, SkillDraft } from "@b4drobot/skills-contract/full";
 
 /** "Needs" section kept with the skill, so the Bot (and the user reading it) knows what it touches. */
 function needs(draft: SkillDraft, language: "zh" | "en") {

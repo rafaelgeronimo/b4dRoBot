@@ -1,6 +1,6 @@
-# @pibot/client-core
+# @b4drobot/client-core
 
-桌面和手机共用的客户端逻辑。只依赖 `@pibot/protocol` 与 `@pibot/i18n`，不引入 React、DOM 视图、CSS、Electron 或 Node 模块。公共入口是 `@pibot/client-core`。
+桌面和手机共用的客户端逻辑。只依赖 `@b4drobot/protocol` 与 `@b4drobot/i18n`，不引入 React、DOM 视图、CSS、Electron 或 Node 模块。公共入口是 `@b4drobot/client-core`。
 
 ## 模块与接口
 
@@ -27,6 +27,6 @@
 
 ## 手机主题数据
 
-从 `@pibot/ui/tokens` 导入 `tokens`，结构为 `{ light, dark }`，键是去掉 `--` 的 CSS token 名，值为解析 `var()` 后的字符串；所有公共、浅色、深色变量均保留。CSS 字体、长度、阴影仍是 CSS 字符串，需要手机视图层按 RN 样式语义适配，不能直接把整个对象当作 RN style。
+从 `@b4drobot/ui/tokens` 导入 `tokens`，结构为 `{ light, dark }`，键是去掉 `--` 的 CSS token 名，值为解析 `var()` 后的字符串；所有公共、浅色、深色变量均保留。CSS 字体、长度、阴影仍是 CSS 字符串，需要手机视图层按 RN 样式语义适配，不能直接把整个对象当作 RN style。
 
-唯一来源为 `packages/ui/src/theme/tokens.css`。修改后运行 `pnpm --filter @pibot/ui tokens:generate`；`pnpm lint` 调用生成器的 `--check`，字节不一致即失败。这个子路径只加载纯数据，不加载 React DOM 或 CSS。
+唯一来源为 `packages/ui/src/theme/tokens.css`。修改后运行 `pnpm --filter @b4drobot/ui tokens:generate`；`pnpm lint` 调用生成器的 `--check`，字节不一致即失败。这个子路径只加载纯数据，不加载 React DOM 或 CSS。

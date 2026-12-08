@@ -1,5 +1,5 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../settings/remote.module.css";
 

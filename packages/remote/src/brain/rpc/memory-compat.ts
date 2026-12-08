@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 type Projections = { [K in keyof MethodResults]?: (value: MethodResults[K]) => void };
 type Layered = { layer?: unknown };

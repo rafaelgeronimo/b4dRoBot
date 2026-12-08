@@ -1,5 +1,5 @@
-import type { AutoCheckFolder, AutoCheckSettings } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import type { AutoCheckFolder, AutoCheckSettings } from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 /**

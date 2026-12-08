@@ -1,1 +1,1 @@
-export { PopupMenu } from "@pibot/renderer-kit";
+export { PopupMenu } from "@b4drobot/renderer-kit";

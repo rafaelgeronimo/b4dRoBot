@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { dirname, join, relative, sep } from "node:path";
-import { ExecError } from "@pibot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   captureProject,
   configDependencies,
@@ -8,9 +8,13 @@ import {
   readSource,
   SemanticError,
   type SourceAccess,
-} from "@pibot/execution/semantic";
-import { containsPath } from "@pibot/policy";
-import { type CodeNavigateResult, CodeNavigateResultSchema, RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/execution/semantic";
+import { containsPath } from "@b4drobot/policy";
+import {
+  type CodeNavigateResult,
+  CodeNavigateResultSchema,
+  RpcError,
+} from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { diagnosticVersions } from "./diagnostic-versions.ts";

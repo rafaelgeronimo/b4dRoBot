@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { abortable, connectorDigest } from "@pibot/brain/kit";
-import type { BuiltinAppConnect } from "@pibot/plugins-contract/full";
+import { abortable, connectorDigest } from "@b4drobot/brain/kit";
+import type { BuiltinAppConnect } from "@b4drobot/plugins-contract/full";
 import {
   type Connector,
   type ConnectorConnectionFactory,
@@ -8,8 +8,8 @@ import {
   type ConnectorServer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo, SecretStore } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo, SecretStore } from "@b4drobot/storage";
 import { z } from "zod";
 import type { ConnectorOperationsRepo, ConnectorsRepo, PluginsRepo } from "../../store/index.ts";
 import type { PluginRegistry } from "../apps/registry.ts";
@@ -160,7 +160,7 @@ export class ConnectorAppService {
         for (const item of page.items) {
           if (
             item.sourceKind !== "builtin" ||
-            item.pluginId !== `pibot.${input.appId}` ||
+            item.pluginId !== `b4drobot.${input.appId}` ||
             item.status === "removed"
           )
             continue;
@@ -591,7 +591,7 @@ export class ConnectorAppService {
     return { status: completed.status };
   }
 
-  /** 访问令牌: connections whose single token Pi Bot stores; bounded to the first 200. */
+  /** 访问令牌: connections whose single token b4dRoBot stores; bounded to the first 200. */
   tokens() {
     const items: {
       connectorId: string;

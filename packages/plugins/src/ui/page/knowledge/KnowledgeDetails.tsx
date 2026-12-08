@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import type {
   ConnectorAccess,
   KnowledgeAccount,
@@ -6,10 +6,10 @@ import type {
   KnowledgeSource,
   NotionWriteAction,
   PluginMethodResults,
-} from "@pibot/plugins-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
-import { SettingsFold, useRpc, useSettings, useWorkspace } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile, Switch } from "@pibot/ui";
+} from "@b4drobot/plugins-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
+import { SettingsFold, useRpc, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { useConnectorAction, useConnectorRead } from "../../shell/remote.ts";
 import { ConnectorFeedback } from "../ConnectorFeedback.tsx";

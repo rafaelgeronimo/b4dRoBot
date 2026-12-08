@@ -1,5 +1,5 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { DeliveryEvidenceRecord } from "./DeliveryEvidenceRecord.tsx";
 import { ReviewEvidenceRecord } from "./ReviewEvidenceRecord.tsx";

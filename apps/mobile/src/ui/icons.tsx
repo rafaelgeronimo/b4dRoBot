@@ -1,4 +1,4 @@
-import { iconPaths } from "@pibot/ui/icon-paths";
+import { iconPaths } from "@b4drobot/ui/icon-paths";
 import { Platform } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 

@@ -1,5 +1,5 @@
-import type { Bot, ConnectorAccess, Group } from "@pibot/plugins-contract/full";
-import { type Peer, useT, useWorkspace } from "@pibot/renderer-kit";
+import type { Bot, ConnectorAccess, Group } from "@b4drobot/plugins-contract/full";
+import { type Peer, useT, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback } from "react";
 import { useConnectorPage } from "../shell/remote.ts";
 import { ConnectorFeedback, ConnectorPagination } from "./ConnectorFeedback.tsx";

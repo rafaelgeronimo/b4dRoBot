@@ -8,7 +8,7 @@ import {
   type PluginAuditEvent,
   type PluginHost,
   type PluginSignInProgress,
-} from "@pibot/plugin-sdk";
+} from "@b4drobot/plugin-sdk";
 import { type DouyinOperation, type DouyinResult, runDouyin } from "./cli.ts";
 import {
   DOUYIN_CLI_VERSION,
@@ -23,17 +23,17 @@ const HINTS: Record<string, string> = {
   douyin_device_sdk_unsupported:
     "Douyin's official program cannot sign in on Linux ARM computers (its device component is unavailable there).",
   douyin_linux_pending:
-    "The Douyin connection is not available on Linux in this Pi Bot version yet.",
+    "The Douyin connection is not available on Linux in this b4dRoBot version yet.",
   douyin_data_unavailable:
     "Douyin's plugin storage is unavailable right now. Ask the person to reconnect Douyin in Connections.",
   douyin_download_failed:
-    "Pi Bot could not download Douyin's program. Ask the person to check the network and try again in Connections → Douyin.",
+    "b4dRoBot could not download Douyin's program. Ask the person to check the network and try again in Connections → Douyin.",
   douyin_checksum_mismatch:
     "The downloaded program did not match the official checksum, so it was deleted and nothing ran. Try again later in Connections → Douyin.",
   douyin_archive_invalid:
-    "The downloaded Douyin package had unexpected contents, so Pi Bot refused it and ran nothing.",
+    "The downloaded Douyin package had unexpected contents, so b4dRoBot refused it and ran nothing.",
   douyin_install_changed:
-    "The Douyin program on disk changed since Pi Bot installed it, so it was not run. Tell the person plainly to open Connections → Douyin, delete the program, and download it again.",
+    "The Douyin program on disk changed since b4dRoBot installed it, so it was not run. Tell the person plainly to open Connections → Douyin, delete the program, and download it again.",
   AUTH_REQUIRED:
     "Douyin is not signed in. Tell the person plainly to click the Sign in in Connections button to scan the QR code in Connections → Douyin.",
   AUTH_EXPIRED:
@@ -49,7 +49,7 @@ const HINTS: Record<string, string> = {
   AUTH_PENDING_CONFLICT:
     "A Douyin sign-in is already waiting for confirmation. Let it finish or cancel it first.",
   REQUEST_TIMEOUT: "Douyin did not answer in time. Try again later.",
-  REQUEST_FAILED: "Pi Bot could not reach Douyin. Ask the person to check the network.",
+  REQUEST_FAILED: "b4dRoBot could not reach Douyin. Ask the person to check the network.",
   WRITE_OUTCOME_UNKNOWN: "Douyin did not confirm the result. Check before doing anything again.",
 };
 
@@ -236,8 +236,8 @@ export function createDouyinService(options: {
         ok: true,
         signedOut,
         hint: signedOut
-          ? "Signed out of Douyin and deleted Pi Bot's downloaded program and state."
-          : "Deleted Pi Bot's downloaded program and state; signing out was not possible, so a sign-in may remain in the system keychain until it expires.",
+          ? "Signed out of Douyin and deleted b4dRoBot's downloaded program and state."
+          : "Deleted b4dRoBot's downloaded program and state; signing out was not possible, so a sign-in may remain in the system keychain until it expires.",
       };
     },
   };

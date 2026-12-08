@@ -1,6 +1,6 @@
-import type { ChatReplies, ChatRun, ImageRunHost } from "@pibot/brain/kit";
-import { MessageSchema } from "@pibot/images-contract/full";
-import { MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+import type { ChatReplies, ChatRun, ImageRunHost } from "@b4drobot/brain/kit";
+import { MessageSchema } from "@b4drobot/images-contract/full";
+import { MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import type { ImageAuthorization } from "../artifacts/image-service.ts";
 
 export function retainGeneratedImage(

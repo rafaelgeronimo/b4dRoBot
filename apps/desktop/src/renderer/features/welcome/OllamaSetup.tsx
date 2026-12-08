@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/protocol";
-import { AppSelect, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { AppSelect, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import shared from "../../../../../../packages/renderer-kit/src/widgets/setup/setup.module.css";
 import styles from "./welcome.module.css";
 

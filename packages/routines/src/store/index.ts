@@ -1,4 +1,4 @@
-/** Routines, store entry: the repositories of routine tables (migrations stay in @pibot/storage). */
+/** Routines, store entry: the repositories of routine tables (migrations stay in @b4drobot/storage). */
 export * from "./definitions/preauth.ts";
 export * from "./definitions/routines.ts";
 export * from "./definitions/triggers.ts";

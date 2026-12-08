@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import type { ImageGenerationRequest } from "@pibot/agent";
+import type { ImageGenerationRequest } from "@b4drobot/agent";
 import {
   type ImageGenerationOptions,
   type ImageModelInfo,
   imageGenerationResultCounts,
-} from "@pibot/images-contract/full";
+} from "@b4drobot/images-contract/full";
 import { expect, test, vi } from "vitest";
 import { imageCostCard } from "../src/brain/artifacts/image-cost-card.ts";
 import { generateImageRequests } from "../src/brain/run/image-requests.ts";
 
-vi.mock("@pibot/brain/kit", () => ({
+vi.mock("@b4drobot/brain/kit", () => ({
   AttachmentService: class {
     async prepareOutput(_bot: string, outputs: { name: string }[]) {
       return {

@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { ChangesDiff, DiffHunk, ReviewFinding } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { ChangesDiff, DiffHunk, ReviewFinding } from "@b4drobot/workspaces-contract/full";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import styles from "../changes.module.css";
 import { ChangesIcon } from "../icons.tsx";
@@ -15,7 +15,7 @@ import { OfficeChanges } from "./OfficeChanges.tsx";
 
 /** One file over 400 changed lines starts collapsed. */
 const LARGE_LINES = 400;
-const HINT_KEY = "pibot.changes.commentHint";
+const HINT_KEY = "b4drobot.changes.commentHint";
 
 export interface DiffState {
   data?: ChangesDiff;

@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- A private IM topic needs its own group cycle and task threads. Keep only the binding here;
 -- normal group, run and conversation tables hold the execution state.
 CREATE TABLE IF NOT EXISTS channel_group_scopes (
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS channel_group_scopes (
 CREATE UNIQUE INDEX IF NOT EXISTS channel_group_scopes_active
   ON channel_group_scopes(source_group_id,channel_conversation_id,person_id,topic) WHERE active=1;
 CREATE INDEX IF NOT EXISTS channel_guest_topics_conversation
-  ON channel_guest_topics(pibot_conversation_id);
+  ON channel_guest_topics(b4drobot_conversation_id);
 
 -- Existing runs cannot pick up a newly granted roster or return to a previously revoked one.
 CREATE TRIGGER IF NOT EXISTS channel_group_scopes_added_member AFTER INSERT ON group_members

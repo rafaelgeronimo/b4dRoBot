@@ -20,9 +20,9 @@ import {
 } from "../src/index.ts";
 
 describe("Avatar", () => {
-  it("matches the default Pi body and slanted eye geometry from the design", () => {
-    const html = renderToStaticMarkup(<Avatar label="Pi" />);
-    expect(html).toContain('aria-label="Pi"');
+  it("matches the default RoBot body and slanted eye geometry from the design", () => {
+    const html = renderToStaticMarkup(<Avatar label="RoBot" />);
+    expect(html).toContain('aria-label="RoBot"');
     expect(html).toContain(
       'd="M50 6 C80 6 94 20 94 50 C94 80 80 94 50 94 C20 94 6 80 6 50 C6 20 20 6 50 6 Z"',
     );
@@ -104,7 +104,9 @@ describe("Avatar", () => {
 
   it("state expressions override configured eyes and escape the accessible name", () => {
     expect(renderToStaticMarkup(<Avatar state="blocked" eyes="pixel" />)).not.toContain("h9 v9");
-    expect(renderToStaticMarkup(<Avatar label="<Pi>" />)).toContain('aria-label="&lt;Pi&gt;"');
+    expect(renderToStaticMarkup(<Avatar label="<RoBot>" />)).toContain(
+      'aria-label="&lt;RoBot&gt;"',
+    );
   });
 });
 

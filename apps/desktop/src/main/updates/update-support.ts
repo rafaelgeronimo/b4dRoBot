@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { constants } from "node:fs";
 import { access } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { DesktopUpdateReason } from "@pibot/protocol";
+import type { DesktopUpdateReason } from "@b4drobot/protocol";
 import { installedFromDeb } from "../linux/package-type.ts";
 
 /**
@@ -41,7 +41,7 @@ export async function updateBlocker(options: {
  * Squirrel.Mac installs an update only when it satisfies the running app's designated
  * requirement. An ad-hoc signature's requirement is its own code hash, which no other build can
  * match, so only a certificate-backed signature (Developer ID, Apple Development or the local
- * "Pi Bot Dev") can update in place.
+ * "b4dRoBot Dev") can update in place.
  */
 function stableSignature(bundle: string) {
   return new Promise<boolean>((resolve) => {

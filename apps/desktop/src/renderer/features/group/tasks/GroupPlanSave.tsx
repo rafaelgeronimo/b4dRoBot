@@ -1,8 +1,8 @@
-import { GroupPlanDoneSchema, type Message } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { WorkflowEditorDialog } from "@pibot/skills/ui";
-import type { WorkflowDocument } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { GroupPlanDoneSchema, type Message } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { WorkflowEditorDialog } from "@b4drobot/skills/ui";
+import type { WorkflowDocument } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import type { GroupSnapshot } from "../data.ts";
 import styles from "./group-plan.module.css";

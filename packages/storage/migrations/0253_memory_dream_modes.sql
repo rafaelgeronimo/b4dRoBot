@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 CREATE TABLE IF NOT EXISTS memory_dream_modes (
   run_id TEXT PRIMARY KEY REFERENCES memory_dream_runs(id) ON DELETE CASCADE,
   mode TEXT NOT NULL CHECK(mode IN ('light','full')),

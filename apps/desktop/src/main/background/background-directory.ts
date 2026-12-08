@@ -11,16 +11,16 @@ import {
   unlink,
 } from "node:fs/promises";
 import { join } from "node:path";
-import { sameFile } from "@pibot/execution/file-identity";
-import { BackgroundDescriptorSchema } from "@pibot/protocol/background";
-import { readDescriptor } from "@pibot/sdk/node";
+import { sameFile } from "@b4drobot/execution/file-identity";
+import { BackgroundDescriptorSchema } from "@b4drobot/protocol/background";
+import { readDescriptor } from "@b4drobot/sdk/node";
 import { reserveLoopback } from "./background-loopback.ts";
 import type { WindowsBackgroundSecurity } from "./windows-background-security.ts";
 
 /**
  * sun_path holds 104 bytes on macOS and 108 on Linux, terminator included; a longer path makes
  * listen() fail. The socket stays in the data folder's private runtime directory instead of a
- * short temp path: sandboxed agent commands may write OS temp (only pibot-srt is write-denied),
+ * short temp path: sandboxed agent commands may write OS temp (only b4drobot-srt is write-denied),
  * and a socket replaced there would receive the owner token every client sends; the SDK also
  * accepts no endpoint outside the runtime directory.
  */

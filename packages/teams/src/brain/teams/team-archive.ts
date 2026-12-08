@@ -13,7 +13,7 @@ import {
   scriptLike,
   textOf,
   writeZip,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   localizeTeamJson,
   SKILL_IMPORT_FILE_MAX_BYTES,
@@ -25,11 +25,11 @@ import {
   type TeamSkillReimport,
   type TeamTemplate,
   TeamTemplateSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 /**
- * `.pibot` version 3 has two equivalent forms with the same contents:
- * a zip (what users export and import) and an unpacked `<id>.pibot/` folder (how built-ins are
+ * `.b4drobot` version 3 has two equivalent forms with the same contents:
+ * a zip (what users export and import) and an unpacked `<id>.b4drobot/` folder (how built-ins are
  * kept in the repository). Both become the same entry list, and one reader handles it:
  * `team.json` at the top, each skill as a package folder `skills/<ref>/<folder>/` holding
  * SKILL.md plus scripts/references, or `zh/` and `en/` variants of that for built-ins.

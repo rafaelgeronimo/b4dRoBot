@@ -2,9 +2,9 @@ import {
   type ClaudePluginConfigField,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { SettingsRow, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/plugins-contract/full";
+import { SettingsRow, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import { connectorError } from "../../shell/remote.ts";
 import { DrawerField, SecretInput } from "./DrawerParts.tsx";

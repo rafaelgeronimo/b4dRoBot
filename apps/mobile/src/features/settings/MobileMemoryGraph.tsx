@@ -6,8 +6,8 @@ import {
   memoryGraphRadius,
   memoryGraphShown,
   memoryGraphTone,
-} from "@pibot/client-core";
-import type { MemoryGraphNode } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { MemoryGraphNode } from "@b4drobot/protocol";
 import { useEffect, useMemo, useState } from "react";
 import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Ellipse, G, Line, Text as SvgText } from "react-native-svg";

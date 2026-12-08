@@ -301,7 +301,7 @@ async function replaceFile(
   const mode = await replacementMode(target);
   await createParents(dirname(target), context);
   const parent = await lstat(dirname(target), { bigint: true });
-  const temp = join(dirname(target), `.pibot-${randomUUID()}.tmp`);
+  const temp = join(dirname(target), `.b4drobot-${randomUUID()}.tmp`);
   if ((await writablePath(temp, context.cwd, context.writeRoots, context.denyWriteRoots)) !== temp)
     throw new ExecError("outside_workplace");
   const file = await open(

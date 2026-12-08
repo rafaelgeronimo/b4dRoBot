@@ -1,4 +1,4 @@
-import { type BrowserRecordEvent, BrowserRecordEventSchema } from "@pibot/browser-contract/full";
+import { type BrowserRecordEvent, BrowserRecordEventSchema } from "@b4drobot/browser-contract/full";
 
 const MAX_RECORD = 5000;
 

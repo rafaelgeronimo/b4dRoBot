@@ -1,6 +1,10 @@
-import type { MethodParams, MethodResults, GroupPlanProgress as Progress } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type {
+  MethodParams,
+  MethodResults,
+  GroupPlanProgress as Progress,
+} from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./group-plan.module.css";
 

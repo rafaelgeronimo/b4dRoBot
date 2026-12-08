@@ -1,7 +1,7 @@
 import { stat } from "node:fs/promises";
 import { dirname, extname, sep } from "node:path";
-import { runLaunch } from "@pibot/computer";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { runLaunch } from "@b4drobot/computer";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { shell } from "electron";
 
 /**

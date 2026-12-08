@@ -1,4 +1,4 @@
-import { type Message, Methods, PI_DISPATCH_TOOLS, type PiDispatch } from "@pibot/protocol";
+import { type Message, Methods, PI_DISPATCH_TOOLS, type PiDispatch } from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { useRuntime, useSharedText } from "../../../runtime/context.tsx";
@@ -26,7 +26,7 @@ export function handedOut(message: Message, liveTool?: string) {
 }
 
 /**
- * The default Pi's hand-off receipts under its reply, as on the desktop: who did the task, how it
+ * The default RoBot's hand-off receipts under its reply, as on the desktop: who did the task, how it
  * ended, a short excerpt and the outputs, and a way into that topic. Live while it is working.
  */
 export function DispatchReceiptCards({ messageId }: { messageId: string }) {
@@ -105,7 +105,7 @@ function DispatchReceipt({ item }: { item: PiDispatch }) {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Icon name={ICONS[item.status]} color={tone} size={16} />
           <Text style={{ flex: 1, fontSize: 15, fontWeight: "600", color: colors.text }}>
-            {t(`dispatch.title.${item.status}`, { target: item.targetName, pi: "Pi" })}
+            {t(`dispatch.title.${item.status}`, { target: item.targetName, pi: "RoBot" })}
           </Text>
         </View>
         {rows.map(([label, value]) => (

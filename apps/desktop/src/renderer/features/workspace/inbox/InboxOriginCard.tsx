@@ -1,4 +1,4 @@
-import type { InboxItem } from "@pibot/protocol";
+import type { InboxItem } from "@b4drobot/protocol";
 import {
   BotAvatar,
   locateConversation,
@@ -7,8 +7,8 @@ import {
   useRpc,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button, type IconName, IconTile, type Tone } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./inbox.module.css";
 

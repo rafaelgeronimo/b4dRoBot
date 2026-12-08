@@ -1,4 +1,4 @@
-import type { ConnectionToken } from "@pibot/plugins-contract/full";
+import type { ConnectionToken } from "@b4drobot/plugins-contract/full";
 import {
   isKeychainError,
   isKeychainErrorKey,
@@ -9,8 +9,8 @@ import {
   useRpc,
   useRpcEvent,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useConnectorRead } from "../../shell/remote.ts";
 import { toolName } from "./ConnectionPanel.tsx";
@@ -26,7 +26,7 @@ export type TokensSlot = (controls: {
 }) => ReactNode;
 
 /**
- * 访问令牌: one dialog for every token Pi Bot keeps for connections
+ * 访问令牌: one dialog for every token b4dRoBot keeps for connections
  * and commands. Tokens a connection carries (typed when connecting or brought over) are listed
  * here; the ones the person added come from the credentials capability through `secrets`.
  */

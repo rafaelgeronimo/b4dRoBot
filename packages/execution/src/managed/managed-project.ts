@@ -77,16 +77,16 @@ async function ignoreContainer(path: string, check: () => Promise<void>) {
       .toString("utf8")
       .split("\n")
       .map((line) => line.replace(/\r? *$/, ""));
-    const rule = lines.lastIndexOf(".pibot");
+    const rule = lines.lastIndexOf(".b4drobot");
     // A later negative pattern can re-include the container; the final rule must win.
     const negative = lines.findLastIndex((line) => line.startsWith("!"));
     if (rule >= 0 && rule > negative) return;
     await check();
     const eol = buffer.includes(Buffer.from("\r\n")) ? "\r\n" : "\n";
     const separator = buffer.length && buffer[buffer.length - 1] !== 10 ? eol : "";
-    if (buffer.length + Buffer.byteLength(`${separator}.pibot${eol}`) > MAX_IGNORE_BYTES)
+    if (buffer.length + Buffer.byteLength(`${separator}.b4drobot${eol}`) > MAX_IGNORE_BYTES)
       throw new ManagedExecError("managed_exclude_unsafe");
-    await handle.writeFile(`${separator}.pibot${eol}`);
+    await handle.writeFile(`${separator}.b4drobot${eol}`);
     await handle.sync();
     await check();
     const after = await lstat(path, { bigint: true });
@@ -112,7 +112,7 @@ export async function prepareManagedProject(
     const info = await directory(join(git.path, "info"), project.check);
     const heldInfo = await holdManagedPaths([root, git, info], signal, authorize);
     try {
-      const container = await directory(join(root.path, ".pibot"), heldInfo.check);
+      const container = await directory(join(root.path, ".b4drobot"), heldInfo.check);
       const heldContainer = await holdManagedPaths([root, git, info, container], signal, authorize);
       try {
         const parent = await directory(join(container.path, "wt"), heldContainer.check);

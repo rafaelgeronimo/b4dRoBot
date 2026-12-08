@@ -1,5 +1,5 @@
-import { approvalExplanation, approvalText } from "@pibot/client-core";
-import type { Approval, MethodParams } from "@pibot/protocol";
+import { approvalExplanation, approvalText } from "@b4drobot/client-core";
+import type { Approval, MethodParams } from "@b4drobot/protocol";
 import { View } from "react-native";
 import { useLanguage, useSharedText } from "../../../runtime/context.tsx";
 import { Button, ListCard } from "../../../ui/controls.tsx";

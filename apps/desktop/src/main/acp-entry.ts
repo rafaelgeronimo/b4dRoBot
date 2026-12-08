@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
-import { acpAttachError, attachAcp } from "@pibot/sdk/node";
-import { resolveDataDir } from "@pibot/storage/data-dir";
+import { acpAttachError, attachAcp } from "@b4drobot/sdk/node";
+import { resolveDataDir } from "@b4drobot/storage/data-dir";
 import { bundleIdentity } from "../shared/bundle-identity.ts";
 
 /** Loaded before GUI/background setup; this process owns only the stdio/socket pipe. */
@@ -44,9 +44,9 @@ export async function startAcpEntry(options: {
     const code = acpAttachError(error);
     const hint =
       code === "app_not_running"
-        ? " (open Pi Bot first, or use pibot acp --data for standalone mode)"
+        ? " (open b4dRoBot first, or use b4drobot acp --data for standalone mode)"
         : "";
-    process.stderr.write(`pibot acp: ${code}${hint}\n`);
+    process.stderr.write(`b4drobot acp: ${code}${hint}\n`);
     return 1;
   } finally {
     process.off("SIGINT", interrupt);

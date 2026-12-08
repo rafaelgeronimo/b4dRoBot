@@ -7,7 +7,7 @@ import {
   BuiltinPlanSelectionSchema,
   CategorySchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const label = z.string().max(200);

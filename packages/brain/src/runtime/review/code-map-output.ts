@@ -1,6 +1,6 @@
-import { SemanticError } from "@pibot/execution/semantic";
-import { type CodeMapResult, CodeMapResultSchema } from "@pibot/protocol-base";
-import type { CodeMapEntryRow } from "@pibot/storage";
+import { SemanticError } from "@b4drobot/execution/semantic";
+import { type CodeMapResult, CodeMapResultSchema } from "@b4drobot/protocol-base";
+import type { CodeMapEntryRow } from "@b4drobot/storage";
 
 const MAX_FILES = 200;
 const MAX_SYMBOLS_PER_FILE = 5;

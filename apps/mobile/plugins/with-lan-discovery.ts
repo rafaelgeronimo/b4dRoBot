@@ -12,7 +12,7 @@ export const withLanDiscovery: ConfigPlugin = (config) => {
   return withInfoPlist(config, (next) => {
     const services = next.modResults.NSBonjourServices;
     next.modResults.NSBonjourServices = [
-      ...new Set([...(Array.isArray(services) ? services : []), "_pibot-link._tcp"]),
+      ...new Set([...(Array.isArray(services) ? services : []), "_b4drobot-link._tcp"]),
     ];
     next.modResults.NSAppTransportSecurity = {
       ...(next.modResults.NSAppTransportSecurity as Record<string, unknown>),

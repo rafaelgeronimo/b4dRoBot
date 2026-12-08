@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol-base";
+import type { Bot } from "@b4drobot/protocol-base";
 import { artifactCreationMethod } from "./artifact-detail.ts";
 import { workQualityPrompts } from "./prompts/work-quality.ts";
 

@@ -5,9 +5,9 @@ import {
   type PathEvent,
   type PathLatency,
   pathLatencyDisplayChanged,
-} from "@pibot/link";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { DiagnosticRemoteLink, EndpointRegistrySource } from "@pibot/protocol-base";
+} from "@b4drobot/link";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { DiagnosticRemoteLink, EndpointRegistrySource } from "@b4drobot/protocol-base";
 import {
   type DeviceLatency,
   type DeviceView,
@@ -17,8 +17,8 @@ import {
   RemoteSessionUpdateSchema,
   type RemoteWakeReason,
   relayReasonFromFailure,
-} from "@pibot/remote-contract";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/remote-contract";
+import { transaction } from "@b4drobot/storage";
 import { PhoneBrowser } from "../browser/phone-browser.ts";
 import { pushScope, roomScope } from "../link/identity.ts";
 import type { EndpointIdentity, LinkSession, RemoteLinkPort } from "../link/port.ts";

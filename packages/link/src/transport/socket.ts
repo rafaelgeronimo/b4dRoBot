@@ -53,7 +53,7 @@ export interface SocketOptions {
    * room pings more often than the 25 s default; a socket silent for two intervals and 10 s is dead.
    */
   heartbeatMs?: number;
-  /** Strictly local RTT sample in ms measured from each `pibot:ping` / `pibot:pong` heartbeat. */
+  /** Strictly local RTT sample in ms measured from each `b4drobot:ping` / `b4drobot:pong` heartbeat. */
   onRtt?: (sampleMs: number) => void;
 }
 /** Fixed diagnostic code for a WebSocket close event: `close_<code>` for a valid close code. */
@@ -133,7 +133,7 @@ export function connectRelay(options: SocketOptions) {
     const pendingPings: number[] = [];
     // WebSocket frames over TCP are strictly ordered; keep a bounded FIFO of ping send times.
     const sendPing = (target: SocketLike) => {
-      target.send("pibot:ping");
+      target.send("b4drobot:ping");
       if (pendingPings.length >= 4) pendingPings.shift();
       pendingPings.push(monotonicNow());
     };
@@ -210,7 +210,7 @@ export function connectRelay(options: SocketOptions) {
       settleProbes(true);
       try {
         if (typeof event.data === "string") {
-          if (event.data === "pibot:pong") {
+          if (event.data === "b4drobot:pong") {
             const sentAt = pendingPings.shift();
             if (sentAt !== undefined) {
               try {
@@ -221,9 +221,9 @@ export function connectRelay(options: SocketOptions) {
             }
             return;
           }
-          if (event.data !== "pibot:online" && event.data !== "pibot:offline")
+          if (event.data !== "b4drobot:online" && event.data !== "b4drobot:offline")
             throw new LinkError("invalid_control_frame");
-          options.onPresence?.(event.data === "pibot:online");
+          options.onPresence?.(event.data === "b4drobot:online");
           return;
         }
         const frame =

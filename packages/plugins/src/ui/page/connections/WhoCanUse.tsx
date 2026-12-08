@@ -1,5 +1,5 @@
-import { SettingsRow, SettingsSection, useT } from "@pibot/renderer-kit";
-import { Switch } from "@pibot/ui";
+import { SettingsRow, SettingsSection, useT } from "@b4drobot/renderer-kit";
+import { Switch } from "@b4drobot/ui";
 import type { ComponentProps, ReactNode } from "react";
 import styles from "./drawer.module.css";
 import { FacePicker } from "./Faces.tsx";

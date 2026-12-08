@@ -1,5 +1,5 @@
-import { SettingsLine, SettingsRow, useRpc, useSettings, useTask } from "@pibot/renderer-kit";
-import { SegmentedControl } from "@pibot/ui";
+import { SettingsLine, SettingsRow, useRpc, useSettings, useTask } from "@b4drobot/renderer-kit";
+import { SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { backgroundPreferencesEditable } from "../../../shared/background-presentation.ts";
 import { requirePeer } from "../settings/operations.ts";
@@ -21,7 +21,7 @@ export function LoginStartRow({ disabled: outerDisabled }: { disabled: boolean }
   const [snapshot, setSnapshot] = useState(initialBackgroundSnapshot);
   const controller = useRef<BackgroundSettingsState | undefined>(undefined);
   // Static rendering (tests) has no window; the choice then shows only the window setting.
-  const bridge = typeof window === "undefined" ? undefined : window.pibot?.background;
+  const bridge = typeof window === "undefined" ? undefined : window.b4drobot?.background;
   const available =
     !!bridge &&
     typeof bridge.serviceState === "function" &&

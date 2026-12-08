@@ -4,9 +4,9 @@ import {
   GroupPlanSchema,
   type GroupVerification,
   RpcError,
-} from "@pibot/protocol-base";
-import type { GroupWorkflowStepRecord } from "@pibot/storage";
-import { groupPlanText } from "@pibot/teams-contract/i18n";
+} from "@b4drobot/protocol-base";
+import type { GroupWorkflowStepRecord } from "@b4drobot/storage";
+import { groupPlanText } from "@b4drobot/teams-contract/i18n";
 import type { WorkflowProgress } from "./group-workflow-progress.ts";
 import {
   implementationOwners,

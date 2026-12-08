@@ -1,4 +1,4 @@
-import type { GroupConversation } from "@pibot/client-core";
+import type { GroupConversation } from "@b4drobot/client-core";
 import type { MessageFocusController } from "../../chat/messages/use-message-focus.ts";
 
 export function groupFocusController(controller: GroupConversation): MessageFocusController {

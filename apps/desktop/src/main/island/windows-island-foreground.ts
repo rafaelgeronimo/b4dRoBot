@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { win32 } from "node:path";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 const MAX_INT64 = 0x7fff_ffff_ffff_ffffn;
 
@@ -36,7 +36,7 @@ export async function grantIslandForeground(
     "$ErrorActionPreference = 'Stop'",
     "[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)",
     "try {",
-    "  $asm = [AppDomain]::CurrentDomain.DefineDynamicAssembly([Reflection.AssemblyName]::new('PiBotIslandWin32'), [Reflection.Emit.AssemblyBuilderAccess]::Run)",
+    "  $asm = [AppDomain]::CurrentDomain.DefineDynamicAssembly([Reflection.AssemblyName]::new('B4dRoBotIslandWin32'), [Reflection.Emit.AssemblyBuilderAccess]::Run)",
     "  $mod = $asm.DefineDynamicModule('M')",
     "  $tb = $mod.DefineType('U32', 'Public,Abstract,Sealed')",
     "  $attrs = [Reflection.MethodAttributes]'Public,Static,PinvokeImpl'",

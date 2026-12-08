@@ -115,7 +115,7 @@ describe("live tool catalog reads", () => {
       ["read_file", "connector_discover", "office_create", "inspect_image"].sort(),
     );
     expect(new Set(registration.tools.map((entry) => entry.name)).size).toBe(4);
-    const policy = registration.handlers.get("pibot-policy")?.get("tool_call")?.[0];
+    const policy = registration.handlers.get("b4drobot-policy")?.get("tool_call")?.[0];
     const registered = registration.tools.find((entry) => entry.name === "read_file");
     expect(policy).toBeDefined();
     expect(registered).toBeDefined();

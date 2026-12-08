@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { ComputerRunContext, HostCall } from "@pibot/brain/kit";
+import type { ComputerRunContext, HostCall } from "@b4drobot/brain/kit";
 import {
   COMPUTER_TASK_GRANT_MS,
   type ComputerApp,
@@ -8,8 +8,13 @@ import {
   type ComputerGrantDuration,
   type HostComputerMethods,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
-import { type AuditRepo, ComputerGrantsRepo, computerTokenHash, transaction } from "@pibot/storage";
+} from "@b4drobot/computer-use-contract/full";
+import {
+  type AuditRepo,
+  ComputerGrantsRepo,
+  computerTokenHash,
+  transaction,
+} from "@b4drobot/storage";
 
 /** A grant held by one run: the database row (hash only) and the raw token, in memory only. */
 export interface RunGrant {

@@ -4,8 +4,8 @@ import type {
   GroupVerification,
   GroupVerificationRules,
   VerificationKind,
-} from "@pibot/protocol-base";
-import { canVerifyKind, verificationKind } from "@pibot/teams-contract";
+} from "@b4drobot/protocol-base";
+import { canVerifyKind, verificationKind } from "@b4drobot/teams-contract";
 import { implementationAuthors } from "./group-verification-facts.ts";
 
 export function selectVerifiers(
@@ -34,7 +34,7 @@ export function selectVerifiers(
     if (authorRoles.includes("tutor")) return "learning";
     return authorRoles.some((role) => role && content.has(role)) ? "content" : kind;
   });
-  // Code first: the notes and reports that come with a code change (change notes under .pibot/out)
+  // Code first: the notes and reports that come with a code change (change notes under .b4drobot/out)
   // are checked by the same QA and reviewer rather than needing a research specialist the group
   // may not have.
   const ordered = [...new Set(kinds)].sort((a, b) => Number(b === "code") - Number(a === "code"));

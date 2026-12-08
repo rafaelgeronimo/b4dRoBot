@@ -1,6 +1,6 @@
-import { ConnectorAllowedSiteSchema } from "@pibot/plugins-contract/full";
-import { SettingsFold, SettingsLine, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import { ConnectorAllowedSiteSchema } from "@b4drobot/plugins-contract/full";
+import { SettingsFold, SettingsLine, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./connections/drawer.module.css";
 import connectorStyles from "./connectors.module.css";

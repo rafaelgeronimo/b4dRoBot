@@ -4,13 +4,13 @@ import { chmod, lstat, mkdir, open, opendir, realpath, rename, rm, rmdir } from 
 import { basename, dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
-import { abortable, folderEntries, type PackageFile, packagePath } from "@pibot/brain/kit";
+import { abortable, folderEntries, type PackageFile, packagePath } from "@b4drobot/brain/kit";
 import {
   envExampleFilter,
   RpcError,
   RpcErrorCodes,
   SKILL_PACKAGE_VERIFY_TIMEOUT_MS,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 import { SharedSkillPackagesRepo } from "../../store/index.ts";
 

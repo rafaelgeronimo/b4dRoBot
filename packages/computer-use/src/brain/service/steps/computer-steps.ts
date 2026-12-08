@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { lstat, mkdir, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { type ComputerRunContext, imageDimensions } from "@pibot/brain/kit";
+import { type ComputerRunContext, imageDimensions } from "@b4drobot/brain/kit";
 import {
   type ComputerApp,
   type ComputerStep,
@@ -20,8 +20,8 @@ import {
   RpcErrorCodes,
   THUMBNAIL_BYTES,
   type ThumbnailContentSchema,
-} from "@pibot/computer-use-contract/full";
-import { ComputerSettingsRepo, ComputerStepsRepo } from "@pibot/storage";
+} from "@b4drobot/computer-use-contract/full";
+import { ComputerSettingsRepo, ComputerStepsRepo } from "@b4drobot/storage";
 import type { z } from "zod";
 import type { ComputerContext } from "../../context.ts";
 

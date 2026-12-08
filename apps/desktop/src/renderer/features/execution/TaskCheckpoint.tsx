@@ -1,7 +1,7 @@
-import { toolNameKey } from "@pibot/client-core";
-import type { ExecutionCheckpoint } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { toolNameKey } from "@b4drobot/client-core";
+import type { ExecutionCheckpoint } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./execution.module.css";
 

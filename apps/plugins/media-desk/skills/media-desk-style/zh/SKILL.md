@@ -2,8 +2,8 @@
 name: media-desk-style
 description: "从用户粘贴的样稿提炼可复用的写作风格卡，或从 15 种博主风格预设中选择并定制写作声音（不含外部账号抓取）。"
 metadata:
-  pibot-name: "写作风格提炼"
-  pibot-version: "1"
+  b4drobot-name: "写作风格提炼"
+  b4drobot-version: "1"
 ---
 
 # 写作风格提炼与预设（自媒体工作台）

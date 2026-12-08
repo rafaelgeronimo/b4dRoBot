@@ -1,9 +1,9 @@
 // The standard PAC functions (Netscape's original set, as browsers implement them). They run inside
 // the QuickJS sandbox next to the untrusted script; only DNS and the local address come from the
-// host, through `__pibotResolve` and `__pibotMyIp`, both answered from values resolved beforehand.
+// host, through `__b4drobotResolve` and `__b4drobotMyIp`, both answered from values resolved beforehand.
 export const PAC_HELPERS = String.raw`
-var __pibotWeekdays = "SUNMONTUEWEDTHUFRISAT";
-var __pibotMonths = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC";
+var __b4drobotWeekdays = "SUNMONTUEWEDTHUFRISAT";
+var __b4drobotMonths = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC";
 function alert() {}
 function isPlainHostName(host) {
   return String(host).indexOf(".") < 0;
@@ -17,18 +17,18 @@ function localHostOrDomainIs(host, hostdom) {
   return host == hostdom || String(hostdom).lastIndexOf(host + ".", 0) === 0;
 }
 function dnsResolve(host) {
-  return __pibotResolve(String(host));
+  return __b4drobotResolve(String(host));
 }
 function isResolvable(host) {
-  return __pibotResolve(String(host)) !== null;
+  return __b4drobotResolve(String(host)) !== null;
 }
 function myIpAddress() {
-  return __pibotMyIp;
+  return __b4drobotMyIp;
 }
 function dnsDomainLevels(host) {
   return String(host).split(".").length - 1;
 }
-function __pibotAddr(ip) {
+function __b4drobotAddr(ip) {
   var bytes = String(ip).split(".");
   return (((bytes[0] & 0xff) << 24) | ((bytes[1] & 0xff) << 16) | ((bytes[2] & 0xff) << 8) | (bytes[3] & 0xff)) >>> 0;
 }
@@ -40,8 +40,8 @@ function isInNet(ipaddr, pattern, maskstr) {
   } else if (test[1] > 255 || test[2] > 255 || test[3] > 255 || test[4] > 255) {
     return false;
   }
-  var mask = __pibotAddr(maskstr);
-  return ((__pibotAddr(ipaddr) & mask) >>> 0) === ((__pibotAddr(pattern) & mask) >>> 0);
+  var mask = __b4drobotAddr(maskstr);
+  return ((__b4drobotAddr(ipaddr) & mask) >>> 0) === ((__b4drobotAddr(pattern) & mask) >>> 0);
 }
 function shExpMatch(url, pattern) {
   pattern = String(pattern).replace(/[.+^$(){}|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".");
@@ -49,7 +49,7 @@ function shExpMatch(url, pattern) {
 }
 function weekdayRange() {
   function day(name) {
-    var i = __pibotWeekdays.indexOf(String(name).toUpperCase());
+    var i = __b4drobotWeekdays.indexOf(String(name).toUpperCase());
     return i >= 0 && i % 3 === 0 ? i / 3 : -1;
   }
   var argc = arguments.length;
@@ -66,7 +66,7 @@ function weekdayRange() {
 }
 function dateRange() {
   function month(name) {
-    var i = __pibotMonths.indexOf(String(name).toUpperCase());
+    var i = __b4drobotMonths.indexOf(String(name).toUpperCase());
     return i >= 0 && i % 3 === 0 ? i / 3 : -1;
   }
   var argc = arguments.length;

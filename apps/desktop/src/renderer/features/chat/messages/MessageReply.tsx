@@ -1,7 +1,7 @@
-import { messageShownText } from "@pibot/client-core";
-import { type Message, type MessageQuote, messageForward, messageQuote } from "@pibot/protocol";
-import { revealFileLabel, useNavigation, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button, Icon, IconButton, IconTile } from "@pibot/ui";
+import { messageShownText } from "@b4drobot/client-core";
+import { type Message, type MessageQuote, messageForward, messageQuote } from "@b4drobot/protocol";
+import { revealFileLabel, useNavigation, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconButton, IconTile } from "@b4drobot/ui";
 import {
   createContext,
   type KeyboardEvent,

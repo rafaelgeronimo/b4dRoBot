@@ -4,16 +4,16 @@ import type {
   ChannelPairing,
   ChannelPerson,
   ChannelTarget,
-} from "@pibot/channels-contract";
-import type { Bot, Group } from "@pibot/protocol";
+} from "@b4drobot/channels-contract";
+import type { Bot, Group } from "@b4drobot/protocol";
 import {
   Overlay,
   SettingsEmpty,
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./channels.module.css";
 import { channelPersonName, channelPersonNameHint, channelPlatformApp } from "./names.ts";
@@ -68,8 +68,8 @@ export function PeopleAndGroups({
   const accountMap = new Map(accounts.map((a) => [a.id, a]));
   const botMap = new Map(bots.map((b) => [b.id, b]));
   const groupMap = new Map(groups.map((g) => [g.id, g]));
-  const piBot = bots.find((b) => b.isMain);
-  const nonPiBots = bots.filter((b) => !b.isMain);
+  const b4dRoBot = bots.find((b) => b.isMain);
+  const nonB4dRoBots = bots.filter((b) => !b.isMain);
   const platformName = (accountId: string) => {
     const account = accountMap.get(accountId);
     return account ? t(`channels.platform.${account.platform}`) : "";
@@ -86,7 +86,7 @@ export function PeopleAndGroups({
   const scopeLabel = (person: ChannelPerson) => {
     if (person.allowed === null) return t("channels.people.allowedAll");
     if (!person.allowed.length) return t("channels.people.allowedPi");
-    const names = [piBot?.name ?? "Pi", ...person.allowed.map(targetName)];
+    const names = [b4dRoBot?.name ?? "RoBot", ...person.allowed.map(targetName)];
     const sep = language === "zh" ? "、" : ", ";
     return t("channels.people.allowed", { list: names.join(sep) });
   };
@@ -314,7 +314,7 @@ export function PeopleAndGroups({
           <div className={styles.wizardBody}>
             <p className={styles.stepText}>{t("channels.people.editHint")}</p>
             <div className={styles.checkList}>
-              {nonPiBots.map((bot) => {
+              {nonB4dRoBots.map((bot) => {
                 const key = `bot:${bot.id}`;
                 return (
                   <label key={key} className={styles.checkItem}>

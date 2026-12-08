@@ -1,4 +1,4 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import {
   RpcError,
   RpcErrorCodes,
@@ -6,8 +6,8 @@ import {
   type SkillContract,
   type WorkflowDocument,
   WorkflowDocumentSchema,
-} from "@pibot/skills-contract/full";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/skills-contract/full";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WorkflowDeliveryEditor } from "./WorkflowDeliveryEditor.tsx";
 import { EditorField, EditorSection } from "./WorkflowEditorParts.tsx";

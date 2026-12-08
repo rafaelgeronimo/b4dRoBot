@@ -1,6 +1,6 @@
-import type { Bot } from "@pibot/protocol";
-import { botPanelStyles as panelStyles, useT } from "@pibot/renderer-kit";
-import { IconTile } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { botPanelStyles as panelStyles, useT } from "@b4drobot/renderer-kit";
+import { IconTile } from "@b4drobot/ui";
 import { useBuiltinCatalog } from "./shared.tsx";
 
 /** Which built-in role (and version) a Bot was made from; a mark only, never synced. */

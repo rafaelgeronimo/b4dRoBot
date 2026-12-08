@@ -6,14 +6,14 @@ import {
   type KernelMethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   costRaise,
   MessagesRepo,
   RunEventsRepo,
   RunRecoveryRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { continuationKey } from "../continuation/continuation-keys.ts";
 import {
@@ -30,7 +30,7 @@ import { eventBackedRun, type ResumePlan, retryDmRun } from "./retry-service.ts"
  * resume plan, so every guard of `runs.retry` applies unchanged (latest run, topic idle, group
  * and task state, session readable, model available) and a second click returns the same run.
  * What differs: the new run keeps the interrupted run's budget root (ledger and execution
- * journal), the model gets Pi Bot's note on the calls with an unknown outcome, and a workflow run
+ * journal), the model gets b4dRoBot's note on the calls with an unknown outcome, and a workflow run
  * stays the same workflow. Permissions are judged again by the new run's own policy checks.
  *
  * `raiseBudget`: the same resume for a workflow run stopped at its cost cap, with the cap

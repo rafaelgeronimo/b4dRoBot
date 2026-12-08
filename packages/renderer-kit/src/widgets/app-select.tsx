@@ -1,4 +1,4 @@
-import { Combobox, type ComboboxOption } from "@pibot/ui";
+import { Combobox, type ComboboxOption } from "@b4drobot/ui";
 import { useComboboxText } from "./model-options.ts";
 
 export function AppSelect({

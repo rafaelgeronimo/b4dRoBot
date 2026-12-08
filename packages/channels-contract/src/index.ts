@@ -1,4 +1,4 @@
-import type { Params, Result } from "@pibot/protocol-base";
+import type { Params, Result } from "@b4drobot/protocol-base";
 import type { ChannelMethods } from "./api/methods.ts";
 
 export * from "./api/entities.ts";

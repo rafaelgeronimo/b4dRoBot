@@ -3,13 +3,17 @@ import { statSync } from "node:fs";
 import { lstat, mkdir, open, readdir, readlink, realpath, rm, stat } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { AGENT_PLACEHOLDER_PATHS, type ExecutionTarget, managedIdentity } from "@pibot/execution";
-import type { Logger } from "@pibot/observability";
-import { containsPath } from "@pibot/policy";
-import { watchTree } from "@pibot/scheduler";
-import { ReviewFindingsRepo, RunFileChangesRepo, transaction } from "@pibot/storage";
-import type { Events, Methods, Peer } from "@pibot/workspaces-contract/full";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import {
+  AGENT_PLACEHOLDER_PATHS,
+  type ExecutionTarget,
+  managedIdentity,
+} from "@b4drobot/execution";
+import type { Logger } from "@b4drobot/observability";
+import { containsPath } from "@b4drobot/policy";
+import { watchTree } from "@b4drobot/scheduler";
+import { ReviewFindingsRepo, RunFileChangesRepo, transaction } from "@b4drobot/storage";
+import type { Events, Methods, Peer } from "@b4drobot/workspaces-contract/full";
 import {
   type FolderPresence,
   type ObservedPath,
@@ -121,22 +125,24 @@ export interface RunChangesDeps {
   retentionDays?: () => number;
 }
 
-/** Ignored for "this turn": Git internals, Pi Bot's own files and dependency trees. */
+/** Ignored for "this turn": Git internals, b4dRoBot's own files and dependency trees. */
 export function turnIgnored(path: string) {
   return (
     path === ".git" ||
     path.startsWith(".git/") ||
     // The Bot home's own command logs (when home is the working folder) are not user changes;
-    // `.pibot/out` holds the user's deliverables and is shown like any other folder.
+    // `.b4drobot/out` holds the user's deliverables and is shown like any other folder.
     // The folder itself must stay visible too, or a watch never descends into it (Linux
-    // acceptance 2026-11-20: twelve files a command wrote into .pibot/out were never seen).
-    (path.startsWith(".pibot/") && path !== ".pibot/out" && !path.startsWith(".pibot/out/")) ||
+    // acceptance 2026-11-20: twelve files a command wrote into .b4drobot/out were never seen).
+    (path.startsWith(".b4drobot/") &&
+      path !== ".b4drobot/out" &&
+      !path.startsWith(".b4drobot/out/")) ||
     path.split("/").includes("node_modules") ||
     // npm's own cache and logs: an agent's MCP servers start through npx with only the
     // variables the agent passes on, so npm writes .cache/npm/_logs into the Bot home and every
     // turn showed "changed 2 files" (Mac acceptance 2026-12-06).
     /(?:^|\/)\.cache\/npm(?:\/|$)/.test(path) ||
-    /(?:^|\/)\.pibot-[0-9a-f-]{36}\.tmp$/.test(path) ||
+    /(?:^|\/)\.b4drobot-[0-9a-f-]{36}\.tmp$/.test(path) ||
     // Windows acceptance: every PowerShell run rewrites its own startup cache in the Bot home,
     // which then showed up as "changed 1 file" after each approved command.
     /(?:^|\/)AppData\/Local\/Microsoft\/Windows\/PowerShell\/StartupProfileData-[A-Za-z]+$/.test(
@@ -679,7 +685,7 @@ export class RunChanges {
 }
 
 /**
- * Mac acceptance 2026-11-20: a script that wrote twelve files into `.pibot/out` was recorded with
+ * Mac acceptance 2026-11-20: a script that wrote twelve files into `.b4drobot/out` was recorded with
  * none of them while the system's file-event service was overloaded, so nothing reached the chat.
  * Events can arrive late or be dropped; a bounded listing against the "before" one adds every file
  * that did not exist before the run's first command. Edits to existing files still rely on events.

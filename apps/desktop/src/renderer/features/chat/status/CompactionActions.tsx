@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { RpcError } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { RpcError } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../chat.module.css";
 

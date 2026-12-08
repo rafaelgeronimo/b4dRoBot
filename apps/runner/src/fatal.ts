@@ -8,9 +8,9 @@ const MODULES = [
   "ws",
   "undici",
   "multicast-dns",
-  "@pibot/link",
-  "@pibot/runner",
-  "@pibot/execution",
+  "@b4drobot/link",
+  "@b4drobot/runner",
+  "@b4drobot/execution",
 ];
 const FIXED_CODE = /^[A-Za-z][A-Za-z0-9_]{1,63}$/;
 

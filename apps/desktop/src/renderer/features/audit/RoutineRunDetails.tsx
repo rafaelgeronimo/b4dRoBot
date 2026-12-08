@@ -3,11 +3,11 @@ import {
   routineRunStatus,
   runOriginFacts,
   safeAuditText,
-} from "@pibot/client-core";
-import type { RoutineHistoryView } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { routineSummary } from "@pibot/routines/ui";
-import { Chip, Icon, StatusDot } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { RoutineHistoryView } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { routineSummary } from "@b4drobot/routines/ui";
+import { Chip, Icon, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef } from "react";
 import { useRunReceipt } from "../receipt/receipt-store.ts";
 import { RunLogButton } from "../run-log/Viewer.tsx";

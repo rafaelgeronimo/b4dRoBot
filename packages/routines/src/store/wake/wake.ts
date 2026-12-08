@@ -4,7 +4,7 @@ import {
   IdSchema,
   RoutineTriggerInputSchema,
   RoutineTriggerStateSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 /** What routines contribute to brain standby: their triggers and runs still due. Metadata only. */
 export class RoutineWakeRepo {

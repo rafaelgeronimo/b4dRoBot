@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { DeliveryProvenance } from "@pibot/brain/orchestration-kit";
+import type { DeliveryProvenance } from "@b4drobot/brain/orchestration-kit";
 import type { GroupService } from "./group-service.ts";
 import { planReplacementChain } from "./group-workflow-lineage.ts";
 import { workflowOf } from "./group-workflow-snapshot.ts";

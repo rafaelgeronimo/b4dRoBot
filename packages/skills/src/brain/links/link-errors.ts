@@ -1,5 +1,5 @@
-import { PublicDownloadError } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/skills-contract/full";
+import { PublicDownloadError } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/skills-contract/full";
 import { importError } from "../service/skill-import.ts";
 
 export const linkError = (reason: string) => new RpcError(RpcErrorCodes.unsupported, reason);

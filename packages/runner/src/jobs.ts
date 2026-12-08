@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { BackgroundJob, ExecutionTarget } from "@pibot/execution";
-import { RunnerJobRegistrySchema, RunnerTargetIdSchema } from "@pibot/protocol-base";
+import type { BackgroundJob, ExecutionTarget } from "@b4drobot/execution";
+import { RunnerJobRegistrySchema, RunnerTargetIdSchema } from "@b4drobot/protocol-base";
 
 const MAX_JOBS = 64;
 type JobRecord = ReturnType<typeof RunnerJobRegistrySchema.parse>["jobs"][number];

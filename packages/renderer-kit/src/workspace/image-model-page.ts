@@ -1,4 +1,4 @@
-import { canonicalImageModelId, type ImageModelInfo } from "@pibot/protocol";
+import { canonicalImageModelId, type ImageModelInfo } from "@b4drobot/protocol";
 import type { Peer } from "../rpc/context.ts";
 
 export async function selectedImageModel(

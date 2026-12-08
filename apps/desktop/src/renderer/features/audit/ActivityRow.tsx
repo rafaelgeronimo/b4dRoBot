@@ -1,4 +1,4 @@
-import type { AuditEntry, Bot } from "@pibot/protocol";
+import type { AuditEntry, Bot } from "@b4drobot/protocol";
 import type { ActivityEntry } from "./activity.ts";
 import { commandKey } from "./pager.ts";
 import { RoutineRunRow } from "./RoutineRunRow.tsx";

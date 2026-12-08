@@ -9,7 +9,7 @@ export function lanSocket(
   signal: AbortSignal,
   /** Host-specific abandonment, only after frames are detached and the close deadline expires. */
   retire?: (reason: "close_timeout" | "never_opened") => void,
-  /** Strictly local RTT sample in ms measured from each `pibot:ping` / `pibot:pong` heartbeat. */
+  /** Strictly local RTT sample in ms measured from each `b4drobot:ping` / `b4drobot:pong` heartbeat. */
   onRtt?: (sampleMs: number) => void,
 ) {
   const lifetime = new AbortController();
@@ -61,13 +61,13 @@ export function lanSocket(
   };
   const message = (event: SocketEvent) => {
     if (lifetime.signal.aborted) return;
-    if (event.data === "pibot:ping") {
-      socket.send("pibot:pong");
+    if (event.data === "b4drobot:ping") {
+      socket.send("b4drobot:pong");
       seen = Date.now();
       settleProbes(true);
       return;
     }
-    if (event.data === "pibot:pong") {
+    if (event.data === "b4drobot:pong") {
       seen = Date.now();
       settleProbes(true);
       const sentAt = pendingPings.shift();
@@ -95,7 +95,7 @@ export function lanSocket(
   const timer = setInterval(() => {
     if (Date.now() - seen > 30_000) return stop();
     try {
-      socket.send("pibot:ping");
+      socket.send("b4drobot:ping");
       if (pendingPings.length >= 4) pendingPings.shift();
       pendingPings.push(monotonicNow());
     } catch {
@@ -148,7 +148,7 @@ export function lanSocket(
         stop();
       }, timeoutMs);
       try {
-        socket.send("pibot:ping");
+        socket.send("b4drobot:ping");
         if (pendingPings.length >= 4) pendingPings.shift();
         pendingPings.push(monotonicNow());
       } catch {

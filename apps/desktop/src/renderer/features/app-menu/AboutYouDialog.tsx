@@ -1,5 +1,5 @@
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useState } from "react";
 import { MemoryGraph } from "../workspace/memory/graph/MemoryGraph.tsx";
 import { MemoryScopeView } from "../workspace/memory/settings/MemoryScopeView.tsx";

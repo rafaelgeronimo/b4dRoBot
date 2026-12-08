@@ -30,7 +30,7 @@ function requestText(body: Record<string, unknown>) {
 }
 
 function read<T>(f: Fixture, query: (db: DatabaseSync) => T) {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
   try {
     return query(db);
   } finally {

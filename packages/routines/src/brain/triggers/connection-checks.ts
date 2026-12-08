@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { ConnectionCheckId, ConnectorTool } from "@pibot/protocol";
+import type { ConnectionCheckId, ConnectorTool } from "@b4drobot/protocol";
 import type { JSONType } from "zod";
 
 /**

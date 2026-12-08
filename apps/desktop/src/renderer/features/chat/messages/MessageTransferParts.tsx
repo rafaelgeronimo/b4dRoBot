@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/protocol";
-import { BotAvatar, useT, type useWorkspace } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { BotAvatar, useT, type useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon } from "@b4drobot/ui";
 import type { Dispatch, SetStateAction } from "react";
 import styles from "./message-actions.module.css";
 

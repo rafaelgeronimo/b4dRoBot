@@ -6,9 +6,9 @@ import {
   ChannelNotifySettingsSchema,
   type ChannelTarget,
   DEFAULT_NOTIFY_EVENTS,
-} from "@pibot/channels-contract";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/channels-contract";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage";
 import { parseTarget, type Row, targetKey } from "./rows.ts";
 
 const DEFAULT_NOTIFY: ChannelNotifySettings = {

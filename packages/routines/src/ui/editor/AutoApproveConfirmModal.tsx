@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "../shell/routines.module.css";
 

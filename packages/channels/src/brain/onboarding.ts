@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { ChannelPlatform, ChannelTarget } from "@pibot/channels-contract";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import type { ChannelPlatform, ChannelTarget } from "@b4drobot/channels-contract";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import { z } from "zod";
 import type {
   ChannelAccountRecord,
@@ -48,7 +48,7 @@ const CreatedGroupSchema = z.object({ id: z.string(), name: z.string() });
 
 /**
  * Owner DM interactive cards for:
- * 1. Pending IM group onboarding (bind to a new or existing Pi Bot group + confirm directors).
+ * 1. Pending IM group onboarding (bind to a new or existing b4dRoBot group + confirm directors).
  * 2. Unauthorized stranger DM pairing requests (throttled to 1/hour per stranger).
  */
 export class OnboardingCards {
@@ -102,7 +102,7 @@ export class OnboardingCards {
   }
 
   /**
-   * Sends an interactive onboarding card to the owner's DM the first time Pi is addressed in a
+   * Sends an interactive onboarding card to the owner's DM the first time RoBot is addressed in a
    * pending IM group (throttled to at most once per hour per group).
    */
   async notifyPendingGroup(
@@ -182,7 +182,7 @@ export class OnboardingCards {
   }
 
   /**
-   * Sends a pending pairing confirmation card to the owner's DM when a stranger DMs Pi.
+   * Sends a pending pairing confirmation card to the owner's DM when a stranger DMs RoBot.
    * Throttled: at most 1 owner notification per stranger per hour.
    */
   async notifyStrangerPairing(

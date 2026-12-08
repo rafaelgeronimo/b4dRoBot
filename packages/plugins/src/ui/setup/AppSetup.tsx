@@ -2,7 +2,7 @@ import {
   type BuiltinApp,
   type Connector,
   newConnectionDefaults,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
@@ -11,8 +11,8 @@ import {
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Icon, IconTile, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon, IconTile, SegmentedControl } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import { ConnectorPanel } from "../page/ConnectorPanel.tsx";
 import { DrawerField, DrawerHero, SecretInput } from "../page/connections/DrawerParts.tsx";

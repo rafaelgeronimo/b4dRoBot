@@ -10,7 +10,7 @@ import {
   type TeamOverlay,
   type View,
   type WorkspaceOverlay,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
 import { useStartupDisplay } from "./startup-display.tsx";

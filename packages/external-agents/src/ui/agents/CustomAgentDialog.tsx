@@ -1,6 +1,6 @@
-import { type CustomAgent, CustomAgentSchema } from "@pibot/external-agents-contract";
-import { hostPlatform, Overlay, useT } from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+import { type CustomAgent, CustomAgentSchema } from "@b4drobot/external-agents-contract";
+import { hostPlatform, Overlay, useT } from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import { AgentTagInput } from "./AgentTagInput.tsx";
 import styles from "./agents.module.css";

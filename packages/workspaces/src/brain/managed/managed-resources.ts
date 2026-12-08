@@ -5,9 +5,9 @@ import type {
   WorkspaceLocal as LocalService,
   ToolRunContext,
   WorkspaceTopics as TopicWorkplaceService,
-} from "@pibot/brain/kit";
-import { BotsRepo, GroupsRepo } from "@pibot/storage";
-import { type ChangesTarget, RpcError, type Run } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/brain/kit";
+import { BotsRepo, GroupsRepo } from "@b4drobot/storage";
+import { type ChangesTarget, RpcError, type Run } from "@b4drobot/workspaces-contract/full";
 import { WorktreeScmService } from "../changes/git/worktree-scm.ts";
 import { FileCheckpointService } from "../changes/write/file-checkpoints.ts";
 import type { GroupMemberWorktrees } from "../groups/group-member-worktrees.ts";
@@ -178,7 +178,7 @@ export function createManagedResources(
         const scope = await local.changes.scope(target, signal);
         if (owner.getStore() !== undefined && owner.getStore() !== scope.botId)
           managedError("managed_source_changed");
-        // A working folder Pi Bot may not manage (one inside a protected location such as
+        // A working folder b4dRoBot may not manage (one inside a protected location such as
         // ~/.claude) still lets the conversation branch; only file restores need it, and the
         // caller refuses those (maintainers 2026-11-18: 小译's folder blocked retry with no files).
         const managed = await authority.read(scope, signal).then(

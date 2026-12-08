@@ -1,4 +1,4 @@
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   ExecError,
   type GitConfigurationCallRequirement,
@@ -7,12 +7,12 @@ import {
   knownConfigurationFileRequestMatches,
   publishGitConfiguration,
   verifyHooksPathConfiguration,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   GIT_CONFIGURATION_CONFIRMATION_REASON,
   GIT_HOOKS_PATH_CONFIRMATION_REASON,
-} from "@pibot/policy";
-import { type AuditDetail, gitConfigurationNeedsConfirmation } from "@pibot/protocol-base";
+} from "@b4drobot/policy";
+import { type AuditDetail, gitConfigurationNeedsConfirmation } from "@b4drobot/protocol-base";
 import type { PreparedTool } from "../../core/local-types.ts";
 import type { LocalRun } from "./local-run.ts";
 

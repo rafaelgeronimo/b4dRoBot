@@ -1,5 +1,5 @@
-import type { ChatDependencyNotice } from "@pibot/protocol-base";
-import { ChatNoticesRepo } from "@pibot/storage";
+import type { ChatDependencyNotice } from "@b4drobot/protocol-base";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

@@ -6,7 +6,7 @@ import {
   GroupsRepo,
   GroupTasksRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionScope } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";
@@ -28,7 +28,7 @@ export function readonlyRoots(
 /** Reconstruct current authority from trusted origin IDs, never from user draft input. */
 export function draftContext(
   local: LocalService,
-  view: import("@pibot/protocol-base").DraftView,
+  view: import("@b4drobot/protocol-base").DraftView,
   payload: DraftPayload,
 ): ToolRunContext {
   const db = local.deps.db;

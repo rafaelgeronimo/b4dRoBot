@@ -7,12 +7,12 @@ import {
   MAX_LIVE_ISLAND_OPACITY,
   MIN_COMPUTER_USE_ISLAND_OPACITY,
   MIN_LIVE_ISLAND_OPACITY,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 
-export const LIVE_ISLAND_STATE = "pibot-island:state";
-export const LIVE_ISLAND_READY = "pibot-island:ready";
-export const LIVE_ISLAND_ACTION = "pibot-island:action";
+export const LIVE_ISLAND_STATE = "b4drobot-island:state";
+export const LIVE_ISLAND_READY = "b4drobot-island:ready";
+export const LIVE_ISLAND_ACTION = "b4drobot-island:action";
 
 const line = z.string().min(1).max(400);
 export const IslandAvatarSchema = z.strictObject({

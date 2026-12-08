@@ -1,4 +1,4 @@
-import type { LocalToolPorts } from "@pibot/agent";
+import type { LocalToolPorts } from "@b4drobot/agent";
 import type { MemoryRecallObservation, PersonalMemoryPort } from "../memory/port.ts";
 
 function toolBrief(tool: string, input: unknown): string {

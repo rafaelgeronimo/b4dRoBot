@@ -4,8 +4,8 @@ import {
   type AcpGroupSnapshot,
   type KernelMethodParams,
   RpcError,
-} from "@pibot/protocol-base";
-import { type GroupAcpRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { type GroupAcpRepo, transaction } from "@b4drobot/storage";
 import { GroupAcpTopics } from "./group-acp-topics.ts";
 import type { GroupService } from "./group-service.ts";
 import { deliveryReviewComplete } from "./group-workflow-delivery-review.ts";

@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { ChangeCommit, ChangesDiff, ChangesTurn } from "@pibot/workspaces-contract/full";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { ChangeCommit, ChangesDiff, ChangesTurn } from "@b4drobot/workspaces-contract/full";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DiffState } from "./diff/DiffView.tsx";
 import { fromChangeFile, fromTurnFile, type ListFile } from "./model.ts";

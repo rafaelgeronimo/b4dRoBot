@@ -1,20 +1,18 @@
-// Lists model providers from pi and the Pi Bot gateway presets.
+// Lists model providers from pi and the b4dRoBot gateway presets.
 // `./env-api-keys` (add-only patch) has no SDK imports; `./compat` would load pi-ai and typebox.
-import { findEnvKeys } from "@earendil-works/pi-ai/env-api-keys";
-import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
+
 // Subpath: reached from the owner's env sanitizer before the brain fork.
 import {
   CHATGPT_CODEX_PROVIDER,
   CHATGPT_PLAN_PROVIDER,
   CHATGPT_PLAN_PROVIDERS,
   MAGPIE_PROVIDER,
-  MODELGO_PROVIDER,
   providerFamily,
   providerPlan,
-  sponsorProvider,
-} from "@pibot/protocol-base/provider-catalog";
+} from "@b4drobot/protocol-base/provider-catalog";
+import { findEnvKeys } from "@earendil-works/pi-ai/env-api-keys";
+import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
 import type { ProviderCatalogEntry } from "../core/types.ts";
-import { MODELGO_MODELS } from "./modelgo.ts";
 
 const groups: Partial<Record<ProviderCatalogEntry["group"], string[]>> = {
   common: [
@@ -45,11 +43,9 @@ const cloudAuth = new Set([
   "cloudflare-ai-gateway",
 ]);
 // Only synthetic values are queried: findEnvKeys otherwise consults the inherited environment.
-const syntheticEnv = new Proxy<Record<string, string>>({}, { get: () => "pibot-discovery" });
+const syntheticEnv = new Proxy<Record<string, string>>({}, { get: () => "b4drobot-discovery" });
 
 export function providerEnvNames(id: string): string[] {
-  const sponsor = sponsorProvider(id);
-  if (sponsor) return [sponsor.envVarName];
   return findEnvKeys(id, syntheticEnv) ?? [];
 }
 
@@ -104,16 +100,6 @@ export function listProviderCatalog(): ProviderCatalogEntry[] {
         available: true,
       },
     );
-  entries.push({
-    id: MODELGO_PROVIDER.id,
-    name: MODELGO_PROVIDER.name,
-    group: "common",
-    auth: "apiKey",
-    modelCount: MODELGO_MODELS.length,
-    baseUrl: MODELGO_PROVIDER.baseUrl,
-    envVarName: MODELGO_PROVIDER.envVarName,
-    available: true,
-  });
   for (const [id, name] of [
     [MAGPIE_PROVIDER.id, MAGPIE_PROVIDER.name],
     ["ollama", "Ollama"],

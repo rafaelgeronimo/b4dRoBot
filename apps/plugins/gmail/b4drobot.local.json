@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "gmail",
+  "order": 60,
+  "card": {
+    "name": {
+      "zh": "Gmail",
+      "en": "Gmail"
+    },
+    "category": "documents",
+    "platforms": ["darwin", "win32", "linux"],
+    "description": {
+      "zh": "读取、搜索和发送 Gmail 邮件",
+      "en": "Read, search, draft, and send Gmail messages"
+    },
+    "modes": [
+      {
+        "id": "app-password",
+        "auth": "bearer",
+        "capability": {
+          "zh": "应用专用密码",
+          "en": "App password"
+        },
+        "help": {
+          "zh": "先开启 Google 两步验证，再生成 16 位应用专用密码（不是登录密码）。密码保存在连接 → 访问令牌中，可随时更新。",
+          "en": "Enable Google 2-Step Verification, then create a 16-character app password (not your sign-in password). It is saved under Connections → Access tokens, where you can update it."
+        },
+        "documentationUrl": "https://support.google.com/accounts/answer/185833"
+      }
+    ]
+  },
+  "mcp": {
+    "presets": {
+      "app-password": {
+        "id": "gmail",
+        "transport": "stdio",
+        "fixedService": "gmail",
+        "env": {
+          "GMAIL_LOGIN_MODE": "app_password"
+        },
+        "auth": {
+          "kind": "bearer",
+          "credential": {
+            "target": "env",
+            "name": "GMAIL_CREDENTIAL"
+          }
+        },
+        "networkDomains": ["imap.gmail.com:993", "smtp.gmail.com:465"]
+      }
+    },
+    "readOnlyTools": ["list_labels", "search_messages", "read_message", "read_thread"],
+    "disabledTools": [],
+    "draftBindings": [],
+    "toolDescriptions": {},
+    "requiresToken": ["app-password"],
+    "trusted": {
+      "stdio": {}
+    }
+  }
+}

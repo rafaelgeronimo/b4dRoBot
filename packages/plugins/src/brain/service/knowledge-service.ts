@@ -3,8 +3,8 @@ import { lstat, realpath } from "node:fs/promises";
 import { basename, isAbsolute } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { isDeepStrictEqual } from "node:util";
-import { abortable, type BrainHost, type RegisterRpc } from "@pibot/brain/kit";
-import { fileIdentity } from "@pibot/execution";
+import { abortable, type BrainHost, type RegisterRpc } from "@b4drobot/brain/kit";
+import { fileIdentity } from "@b4drobot/execution";
 import {
   type EventPayloads,
   type KnowledgeAccount,
@@ -17,8 +17,8 @@ import {
   type PluginMethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { transaction } from "@b4drobot/storage";
 import type { KnowledgeRepo } from "../../store/index.ts";
 import { knowledgeMissing } from "../../store/knowledge.ts";
 import { inspectLocalFolder } from "../knowledge/local-index.ts";

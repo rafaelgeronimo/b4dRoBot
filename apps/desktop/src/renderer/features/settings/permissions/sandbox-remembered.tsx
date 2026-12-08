@@ -1,6 +1,6 @@
-import { systemServiceLabel } from "@pibot/client-core";
-import { SettingsLinkRow, SettingsRow, SettingsSection, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { systemServiceLabel } from "@b4drobot/client-core";
+import { SettingsLinkRow, SettingsRow, SettingsSection, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 
 export function SandboxRemembered({
   disabled,

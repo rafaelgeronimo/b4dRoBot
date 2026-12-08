@@ -1,7 +1,7 @@
-import type { IsolationStatus } from "@pibot/execution";
-import { runnerDeviceId, safetyCode, unbase64 } from "@pibot/link";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+import type { IsolationStatus } from "@b4drobot/execution";
+import { runnerDeviceId, safetyCode, unbase64 } from "@b4drobot/link";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import type { DeviceRecord } from "../../store/index.ts";
 import { pushScope, roomScope, savedRemoteIdentity } from "../link/identity.ts";
 import type { RemoteLinkPort } from "../link/port.ts";

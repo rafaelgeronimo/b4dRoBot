@@ -1,5 +1,5 @@
 // Schema fixtures for the saved-account contracts, spread into schemas.test.ts.
-import type { Credential } from "@pibot/protocol-base";
+import type { Credential } from "@b4drobot/protocol-base";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const date = "2026-10-09T00:00:00.000Z";

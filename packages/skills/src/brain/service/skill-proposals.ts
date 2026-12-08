@@ -1,6 +1,6 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { SkillProposalContext } from "@pibot/brain/kit";
-import { redactValue } from "@pibot/brain/kit";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { SkillProposalContext } from "@b4drobot/brain/kit";
+import { redactValue } from "@b4drobot/brain/kit";
 import {
   type MethodParams,
   type MethodResults,
@@ -8,8 +8,8 @@ import {
   type SkillDocumentInput,
   type SkillProposal,
   SkillProposeInputSchema,
-} from "@pibot/skills-contract/full";
-import { MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { MessagesRepo, transaction } from "@b4drobot/storage";
 import { SkillProposalsRepo } from "../../store/index.ts";
 import type { SkillService } from "./skill-service.ts";
 

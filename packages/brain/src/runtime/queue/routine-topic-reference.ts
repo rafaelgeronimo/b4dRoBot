@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { MessagesRepo, RunsRepo } from "@pibot/storage";
+import { MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 
 function clip(text: string, limit: number) {

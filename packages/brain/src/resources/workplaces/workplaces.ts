@@ -2,8 +2,8 @@ import { realpath, stat } from "node:fs/promises";
 import { hostname } from "node:os";
 import { basename, isAbsolute, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { samePathSpelling, windowsHostNames, windowsPathName } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
+import { samePathSpelling, windowsHostNames, windowsPathName } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
 import {
   type ExecutionLocationTarget,
   type FolderSelection,
@@ -13,7 +13,7 @@ import {
   RpcError,
   type WorkingFolder,
   type Workplaces,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -22,7 +22,7 @@ import {
   TopicFoldersRepo,
   TopicsRepo,
   WorkplacesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { BrainHost } from "../../index.ts";
 import type { ExecutionTargets } from "./execution-targets.ts";
@@ -464,7 +464,7 @@ export class WorkplaceService {
             gone.push({ id: folder.id, name: folder.name });
             continue;
           }
-          // A folder deleted or moved outside Pi Bot is a state the person can fix (pick another
+          // A folder deleted or moved outside b4dRoBot is a state the person can fix (pick another
           // folder), not a program error: "internal" left the chat showing only "couldn't load".
           throw new RpcError(-32602, "workplace_folder_missing");
         }

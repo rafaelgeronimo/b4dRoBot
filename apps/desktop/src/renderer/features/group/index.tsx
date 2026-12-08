@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type GroupTopic, HANDOFF_LIMIT, nextGroupRoundLimit, RpcError } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type GroupTopic, HANDOFF_LIMIT, nextGroupRoundLimit, RpcError } from "@b4drobot/protocol";
 import {
   BotAvatar,
   FolderPicker,
@@ -9,9 +9,9 @@ import {
   useRpc,
   useT,
   waitRpc,
-} from "@pibot/renderer-kit";
-import { Button, GroupAvatar, Icon, IconButton, Switch } from "@pibot/ui";
-import { ChangesLinkContext, ChangesPane, useChatChanges } from "@pibot/workspaces/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, GroupAvatar, Icon, IconButton, Switch } from "@b4drobot/ui";
+import { ChangesLinkContext, ChangesPane, useChatChanges } from "@b4drobot/workspaces/ui";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useDisplayConversation } from "../../app/startup-display.tsx";
 import { AutoCheckFolderMenu } from "../autocheck/AutoCheckFolderMenu.tsx";
@@ -52,7 +52,7 @@ const EMPTY_DISPLAY_MESSAGES = [] as const;
 
 function dismissedUsage() {
   try {
-    return localStorage.getItem("pibot.group.usage.dismissed") === "true";
+    return localStorage.getItem("b4drobot.group.usage.dismissed") === "true";
   } catch {
     return false;
   } // A blocked preference store should leave the notice visible.
@@ -81,7 +81,7 @@ export function GroupChat({
   useEffect(() => controller.start(), [controller]);
   useDisplayConversation({
     groupId,
-    name: "Pi Bot",
+    name: "b4dRoBot",
     messages: EMPTY_DISPLAY_MESSAGES,
     ready: false,
     failed: !data.loading && !data.group,
@@ -462,7 +462,7 @@ export function GroupChat({
             onClick={() => {
               setUsage(false);
               try {
-                localStorage.setItem("pibot.group.usage.dismissed", "true");
+                localStorage.setItem("b4drobot.group.usage.dismissed", "true");
               } catch {
                 /* Keep this session’s dismissal when storage is unavailable. */
               }

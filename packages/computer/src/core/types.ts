@@ -1,4 +1,8 @@
-import type { ComputerDelivery, ComputerPointerKind, ComputerUiAction } from "@pibot/protocol-base";
+import type {
+  ComputerDelivery,
+  ComputerPointerKind,
+  ComputerUiAction,
+} from "@b4drobot/protocol-base";
 
 export type Platform = "darwin" | "win32" | "linux";
 export interface Point {
@@ -85,7 +89,7 @@ export interface WindowInfo {
   z?: number;
 }
 
-/** Element as the driver reports it, before Pi Bot's redaction and filtering. */
+/** Element as the driver reports it, before b4dRoBot's redaction and filtering. */
 export interface RawElement {
   token?: string;
   index: number;

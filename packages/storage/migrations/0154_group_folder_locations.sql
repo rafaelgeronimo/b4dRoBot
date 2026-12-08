@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 -- A path is meaningful only on its device; preserve IDs used by workspace foreign keys.
 CREATE TABLE group_folders_locations (
   id TEXT PRIMARY KEY,

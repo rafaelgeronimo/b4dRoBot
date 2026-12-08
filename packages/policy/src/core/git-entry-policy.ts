@@ -1,4 +1,4 @@
-import type { GitEntryFacts } from "@pibot/protocol-base";
+import type { GitEntryFacts } from "@b4drobot/protocol-base";
 import type { PolicyTrace } from "./explain.ts";
 import type { EvaluationInput, PolicyResult } from "./types.ts";
 

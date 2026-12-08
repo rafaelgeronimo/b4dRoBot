@@ -1,5 +1,5 @@
-import { useSettingsDialog, useT } from "@pibot/renderer-kit";
-import { CloseButton } from "@pibot/ui";
+import { useSettingsDialog, useT } from "@b4drobot/renderer-kit";
+import { CloseButton } from "@b4drobot/ui";
 import { type ReactNode, useId } from "react";
 import styles from "./connectors.module.css";
 

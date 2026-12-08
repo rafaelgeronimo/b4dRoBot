@@ -1,4 +1,4 @@
-import type { ConnectorRemoteTool } from "@pibot/plugin-sdk";
+import type { ConnectorRemoteTool } from "@b4drobot/plugin-sdk";
 
 export const inspirationTools: readonly ConnectorRemoteTool[] = [
   {

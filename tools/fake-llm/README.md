@@ -5,7 +5,7 @@
 
 例行任务：`pnpm acceptance:routines` 每次加载当前工作区的真实brain、锁定pi SDK与本机HTTP模型，用独立临时SQLite/文件/native watcher先演练原13场景，再用新Worker跑暂停到期folder回归，合14行。两个Worker分别5分钟上限、真实exit后清根，全部成功才打印；可用 `node tests/e2e/routines/index.ts pause-folders` 单跑新回归。覆盖真实写/唯一闸门、held/parked/聊天与自动群、旧owner退出恢复、missed/暂停/away、托盘适配/dev边界；停启断言必须新run恰加1/新文件/真实模型事实，不能拿旧终态充通过。fetch/Socket限fixture并计数，结果只含结构统计；不操作用户当前应用、账号或电源，Electron/OS端口替身不代表实机验收。
 
-`pnpm build && pnpm acceptance:routines:artifacts` 核对生产dev handler消除、13迁移字节、当前平台rg/两个WASM资源、精确运行依赖及打包配置；资源准备仅写build out，不签名或启动应用。完整安装包由root合并后用 `PIBOT_SIGN_IDENTITY=adhoc pnpm app:package` 另验。这两个入口不是Vitest单元测试。
+`pnpm build && pnpm acceptance:routines:artifacts` 核对生产dev handler消除、13迁移字节、当前平台rg/两个WASM资源、精确运行依赖及打包配置；资源准备仅写build out，不签名或启动应用。完整安装包由root合并后用 `B4DROBOT_SIGN_IDENTITY=adhoc pnpm app:package` 另验。这两个入口不是Vitest单元测试。
 
 ## 运行入口
 
@@ -31,7 +31,7 @@ brain.stop 拒绝时不恢复 fetch、不关闭尚可能被使用的资源，留
 原 CLI 入口保持兼容：
 
 ```sh
-PIBOT_TOOLS_DIR=/private/tmp/pibot-t9-fixture-logs pnpm fake-llm --scenario collaboration --port 8000
+B4DROBOT_TOOLS_DIR=/private/tmp/b4drobot-t9-fixture-logs pnpm fake-llm --scenario collaboration --port 8000
 ```
 
 这里只启动假服务。负责人需另行使用独立测试数据目录和合成凭据操作窗口；本任务没有启动窗口。
@@ -47,13 +47,13 @@ CLI 请使用新建的临时日志目录，退出后由负责人清理；不要�
 
 | Bot 名称（群内唯一） | 自定义模型 ID | 上下文/最大输出 | 角色 |
 |---|---|---|---|
-| 统筹（脚本中主 Pi） | coordinator | 32768 / 2048 | 群统筹 |
+| 统筹（脚本中主 RoBot） | coordinator | 32768 / 2048 | 群统筹 |
 | 研究员 | researcher | 32768 / 2048 | 研究任务与 ask_bot 答复 |
 | 写手 | writer | 32768 / 2048 | 写作、ask_bot、显式 @ |
 
 三个模型都用本项假服务 `/v1`、`openai-completions`、合成 Key、思考 off。
 先在没有模型时建立两个 Bot，再显式设置名字/模型，避免人设请求消耗协作剧本。
-脚本登记本库合成厂商后经 `settings.set.defaultModel` 设置 coordinator/off，再逐 Bot 配置；普通默认保存不改 Pi，也不使用欢迎双写标记。两库厂商 UUID 不同，团队导入的失效模型按第二库应用默认回退，不依赖 Pi 或随机模型。
+脚本登记本库合成厂商后经 `settings.set.defaultModel` 设置 coordinator/off，再逐 Bot 配置；普通默认保存不改 RoBot，也不使用欢迎双写标记。两库厂商 UUID 不同，团队导入的失效模型按第二库应用默认回退，不依赖 RoBot 或随机模型。
 这些名字和 ID 是验收固定夹具，不是按任意同名 Bot、系统 prompt 或 UUID 自动路由。
 聊天 fixture 对全局回复和各 model route 应用 `tool-discovery.ts::withToolDiscovery`；例行任务演练在替换回复路由时复用同一 helper。调用方注入当前真实 `toolLoadGroup`，分组工具前插入经过正常权限闸门的 `tool_discover`，不改生产工具可见性或授权。纯回复变换不直接依赖 brain，保持工具入口的 `erasableSyntaxOnly` 编译边界。
 `assign_task` / `ask_bot` 参数使用群内唯一名字，后端真实校验成员及执行者身份；线程 ID 来自真实任务记录。

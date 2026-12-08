@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Add memory type, source, evidence refs, confidence, supersedes lineage, permission suggestion
 -- and cheap feedback counters without breaking earlier releases.
 ALTER TABLE scoped_memories ADD COLUMN memory_type TEXT CHECK(memory_type IN ('preference','semantic','episodic','procedural','constraint'));

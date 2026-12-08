@@ -1,5 +1,5 @@
-import { toRoutineRunView } from "@pibot/protocol";
-import type { InboxSource } from "@pibot/storage";
+import { toRoutineRunView } from "@b4drobot/protocol";
+import type { InboxSource } from "@b4drobot/storage";
 import { RoutineProposalsRepo, RoutineRunsRepo, RoutinesRepo } from "../store/index.ts";
 
 const MISSED =

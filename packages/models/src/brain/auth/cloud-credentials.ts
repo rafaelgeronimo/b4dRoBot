@@ -2,9 +2,9 @@ import { createPrivateKey } from "node:crypto";
 import { constants } from "node:fs";
 import { open } from "node:fs/promises";
 import { join } from "node:path";
-import type { CloudMaterial } from "@pibot/agent";
-import { abortable, endpoint } from "@pibot/brain/kit";
-import { type CloudConfig, CloudCredentialsSchema, RpcError } from "@pibot/models-contract/full";
+import type { CloudMaterial } from "@b4drobot/agent";
+import { abortable, endpoint } from "@b4drobot/brain/kit";
+import { type CloudConfig, CloudCredentialsSchema, RpcError } from "@b4drobot/models-contract/full";
 import { z } from "zod";
 
 const field = z.string().min(1).max(20000);

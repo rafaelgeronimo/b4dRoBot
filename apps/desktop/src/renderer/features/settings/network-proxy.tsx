@@ -1,4 +1,4 @@
-import { type MethodResults, ProxyAddressSchema } from "@pibot/protocol";
+import { type MethodResults, ProxyAddressSchema } from "@b4drobot/protocol";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
@@ -9,8 +9,8 @@ import {
   useRpc,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { requirePeer, SetupError, writeCredential } from "./operations.ts";
 
@@ -47,11 +47,11 @@ export function NetworkProxySettings({ focus = false }: { focus?: boolean } = {}
   const [address, setAddress] = useState("");
   const [testResult, setTestResult] = useState<MethodResults["network.test"]>();
   // The proxy this computer already uses, offered only while nothing is saved; the user's own
-  // switch or Enter saves it, so Pi Bot never starts routing through it by itself.
+  // switch or Enter saves it, so b4dRoBot never starts routing through it by itself.
   const [suggested, setSuggested] = useState<string>();
   useEffect(() => {
     let live = true;
-    void window.pibot
+    void window.b4drobot
       ?.systemProxy?.()
       .then((value) => {
         if (live && value) setSuggested(value);

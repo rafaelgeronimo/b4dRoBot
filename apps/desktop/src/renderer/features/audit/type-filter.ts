@@ -1,9 +1,9 @@
-import { auditFilters, auditGroup, auditKinds } from "@pibot/client-core";
-import type { AuditCountBucket } from "@pibot/protocol";
+import { auditFilters, auditGroup, auditKinds } from "@b4drobot/client-core";
+import type { AuditCountBucket } from "@b4drobot/protocol";
 
 export const activityTypes = [...auditFilters, "computer", "background"] as const;
 export type ActivityType = (typeof activityTypes)[number];
-const key = "pibot.audit.type.v1";
+const key = "b4drobot.audit.type.v1";
 export function isActivityType(value: unknown): value is ActivityType {
   return activityTypes.some((type) => type === value);
 }

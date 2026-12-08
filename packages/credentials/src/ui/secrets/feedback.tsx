@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "./secrets.module.css";
 
 export function SecretFeedback({

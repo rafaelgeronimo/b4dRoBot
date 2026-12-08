@@ -3,19 +3,19 @@ import {
   type LocalToolResult,
   type ToolEffectClass,
   toolEffectClass,
-} from "@pibot/agent";
+} from "@b4drobot/agent";
 import {
   knownConfigurationFileMatches,
   knownConfigurationFileRequestMatches,
-} from "@pibot/execution";
-import type { AuditKind } from "@pibot/protocol-base";
+} from "@b4drobot/execution";
+import type { AuditKind } from "@b4drobot/protocol-base";
 import {
   type JournalEffectClass,
   TOOL_JOURNAL_IDENTITY_LIMIT,
   type ToolJournalEntry,
   ToolJournalRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { PreparedTool, ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 import { capabilityConnectorEffect } from "../connectors/capability-adapter.ts";

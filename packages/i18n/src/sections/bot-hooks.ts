@@ -1,4 +1,4 @@
-import { SKILL_COMMAND_TEMPLATES } from "@pibot/skills-contract";
+import { SKILL_COMMAND_TEMPLATES } from "@b4drobot/skills-contract";
 
 export const botHooksZh = {
   "hooks.title": "自动操作",
@@ -22,9 +22,9 @@ export const botHooksZh = {
   "skillCommands.skills": "技能",
   "skillCommands.apps": "应用",
   "skillCommands.mcp": "MCP",
-  "skillCommands.piBot.skill": "Pi Bot 的技能",
-  "skillCommands.piBot.app": "Pi Bot 的应用",
-  "skillCommands.piBot.mcp": "Pi Bot 的 MCP",
+  "skillCommands.b4dRoBot.skill": "b4dRoBot 的技能",
+  "skillCommands.b4dRoBot.app": "b4dRoBot 的应用",
+  "skillCommands.b4dRoBot.mcp": "b4dRoBot 的 MCP",
   "skillCommands.more": "加载更多",
   "skillCommands.limit": "在 Bot 的能力面板中查看完整列表。",
   "skillCommands.noMatch": "没有匹配「{query}」的命令",
@@ -57,9 +57,9 @@ export const botHooksEn = {
   "skillCommands.skills": "Skills",
   "skillCommands.apps": "Apps",
   "skillCommands.mcp": "MCP",
-  "skillCommands.piBot.skill": "Pi Bot skills",
-  "skillCommands.piBot.app": "Pi Bot apps",
-  "skillCommands.piBot.mcp": "Pi Bot MCP",
+  "skillCommands.b4dRoBot.skill": "b4dRoBot skills",
+  "skillCommands.b4dRoBot.app": "b4dRoBot apps",
+  "skillCommands.b4dRoBot.mcp": "b4dRoBot MCP",
   "skillCommands.more": "Load more",
   "skillCommands.limit": "See the full list in the Bot's capabilities panel.",
   "skillCommands.noMatch": "No commands match “{query}”",

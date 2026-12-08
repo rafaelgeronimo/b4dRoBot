@@ -5,7 +5,7 @@ import {
   type ReviewFinding,
   ReviewFindingSchema,
   type ReviewFindingStateSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { z } from "zod";
 
 /** A runaway review cannot grow the table (or the sidebar) without bound. */

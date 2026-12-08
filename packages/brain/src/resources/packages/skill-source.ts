@@ -8,7 +8,7 @@ import {
   SKILL_IMPORT_FILE_MAX_BYTES,
   SKILL_IMPORT_MAX_BYTES,
   SKILL_IMPORT_MAX_FILES,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { junkPath, PackageError, packagePath } from "./skill-package.ts";
 import { ZipError } from "./skill-zip.ts";
 

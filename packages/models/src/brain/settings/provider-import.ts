@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   type Bot,
   type CustomProvider,
@@ -13,8 +13,8 @@ import {
   RpcError,
   RpcErrorCodes,
   resolveThinkingLevel,
-} from "@pibot/models-contract/full";
-import { AuditRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/models-contract/full";
+import { AuditRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { type ProviderStore, providerScope } from "../catalog/providers.ts";
 
 const MAX_BOTS = 500;

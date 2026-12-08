@@ -1,4 +1,4 @@
-import { base64Bytes, type ImageContent, ImageContentSchema } from "@pibot/protocol-base";
+import { base64Bytes, type ImageContent, ImageContentSchema } from "@b4drobot/protocol-base";
 import { untilAborted } from "../core/abort.ts";
 
 const UNSUPPORTED = "[image omitted: unsupported format / 已省略图片：格式不支持]";

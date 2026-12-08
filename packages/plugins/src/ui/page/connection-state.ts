@@ -1,4 +1,4 @@
-import type { Connector } from "@pibot/plugins-contract/full";
+import type { Connector } from "@b4drobot/plugins-contract/full";
 
 /** The enabled preference alone does not mean an unavailable connection is running. */
 export function connectorSwitchChecked(connector: Pick<Connector, "enabled" | "status">) {

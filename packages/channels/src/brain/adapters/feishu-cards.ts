@@ -32,7 +32,7 @@ function buttonType(button: OutboundButton): "primary" | "danger" | "default" {
 
 /**
  * Builds a Feishu interactive card payload for replies, approvals, notices, and pickers.
- * Keeps Bot identity in the card header and maps Pi Bot action buttons to card callbacks.
+ * Keeps Bot identity in the card header and maps b4dRoBot action buttons to card callbacks.
  */
 export function buildFeishuCard(
   message: OutboundMessage,
@@ -62,8 +62,8 @@ export function buildFeishuCard(
           text: { tag: "plain_text", content: btn.label },
           type: buttonType(btn),
           value: {
-            pibot_action: btn.data,
-            pibot_card_kind: kind,
+            b4drobot_action: btn.data,
+            b4drobot_card_kind: kind,
           },
         })),
       });
@@ -77,7 +77,7 @@ export function buildFeishuCard(
           tag: "button",
           text: { tag: "plain_text", content: options.whoLabel ?? "找谁" },
           type: "default",
-          value: { pibot_who: "open" },
+          value: { b4drobot_who: "open" },
         },
       ],
     });

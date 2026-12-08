@@ -1,6 +1,6 @@
 // Subpaths: the title strip is part of the first frame, before the full kit / UI index loads.
-import { hostPlatform } from "@pibot/renderer-kit/platform";
-import { Logo } from "@pibot/ui/logo";
+import { hostPlatform } from "@b4drobot/renderer-kit/platform";
+import { Logo } from "@b4drobot/ui/logo";
 import styles from "./titlebar.module.css";
 
 /**
@@ -17,7 +17,7 @@ export const hasTitleStrip = () => {
   const platform = hostPlatform();
   if (platform !== "win32" && platform !== "linux") return false;
   // An older preload without the flag: keep the strip, as before the fallback existed.
-  return window.pibotStartup?.titleOverlay ?? true;
+  return window.b4drobotStartup?.titleOverlay ?? true;
 };
 
 /**
@@ -29,7 +29,7 @@ export function WindowTitleBar() {
   return (
     <div className={styles.strip}>
       <Logo size={14} />
-      <span className={styles.name}>Pi Bot</span>
+      <span className={styles.name}>b4dRoBot</span>
     </div>
   );
 }

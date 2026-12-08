@@ -1,4 +1,4 @@
-import type { Approval, ToolCallRecord } from "@pibot/protocol";
+import type { Approval, ToolCallRecord } from "@b4drobot/protocol";
 import type { ActivityTool } from "./activity-types.ts";
 import { isQuietStep, toolTarget } from "./presentation.ts";
 

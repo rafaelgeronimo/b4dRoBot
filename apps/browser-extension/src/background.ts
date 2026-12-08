@@ -6,8 +6,8 @@ import {
   ExtensionResponseSchema,
   ExtensionStopSchema,
   parseExtensionParams,
-} from "@pibot/browser-contract";
-import { browserScreenshotErrors } from "@pibot/browser-contract/i18n";
+} from "@b4drobot/browser-contract";
+import { browserScreenshotErrors } from "@b4drobot/browser-contract/i18n";
 
 const GROUP_COLOR = "purple";
 /** The toolbar badge while a Bot works: Chrome takes a literal colour, not a theme token. */
@@ -15,11 +15,11 @@ const BADGE_COLOR = "#9159FE";
 const workingBots = new Set<string>();
 /** Display names the desktop sent with open, for the popup (it otherwise knows only ids). */
 const botNames = new Map<string, string>();
-/** Why the native host went away, for the popup: never registered, or Pi Bot closed. */
+/** Why the native host went away, for the popup: never registered, or b4dRoBot closed. */
 let nativeProblem: "host_missing" | "disconnected" | undefined;
 const botGroups = new Map<string, number>();
 const botTabs = new Map<string, Set<number>>();
-let piBotWindow: number | undefined;
+let b4dRoBotWindow: number | undefined;
 const fallbackWindows = new Map<string, number>();
 let nativePort: BrowserPort | undefined;
 let previousWindow: number | undefined;
@@ -31,35 +31,36 @@ function botIdOf(params: Record<string, unknown>): string {
   return String(params.botId ?? error("browser_invalid_request", "botId is required"));
 }
 async function ensureWindow(): Promise<number> {
-  let windowId = piBotWindow;
+  let windowId = b4dRoBotWindow;
   if (windowId !== undefined) {
     try {
       const window = await chrome.windows.get(windowId);
       if (window.id !== undefined) return window.id;
     } catch {
-      piBotWindow = undefined;
+      b4dRoBotWindow = undefined;
     }
   }
   // Chrome stops an idle service worker and this module's memory goes with it; the window the
   // Bots already work in is still there, so find it by its groups before opening another one.
-  const found = await existingPiBotGroups();
+  const found = await existingB4dRoBotGroups();
   const reused = found.find((group) => group.windowId !== undefined)?.windowId;
   if (reused !== undefined) {
-    piBotWindow = reused;
+    b4dRoBotWindow = reused;
     return reused;
   }
   const last = await chrome.windows.getLastFocused();
   previousWindow = last.id;
   const created = await chrome.windows.create({ focused: false, type: "normal" });
   const createdId = created.id;
-  if (createdId === undefined) error("browser_window_unavailable", "Pi Bot window was not created");
+  if (createdId === undefined)
+    error("browser_window_unavailable", "b4dRoBot window was not created");
   windowId = createdId;
-  piBotWindow = createdId;
+  b4dRoBotWindow = createdId;
   if (previousWindow !== undefined) await chrome.windows.update(previousWindow, { focused: true });
   return createdId;
 }
 /**
- * Chrome's tab ids are large; Pi Bot's protocol names a tab "t" plus at most six digits, as the
+ * Chrome's tab ids are large; b4dRoBot's protocol names a tab "t" plus at most six digits, as the
  * built-in browser does. A tab keeps its short name for this browser session.
  */
 const tabRefs = new Map<number, string>();
@@ -80,15 +81,15 @@ chrome.tabs.onRemoved.addListener((tabId: number) => {
   if (ref) tabIds.delete(ref);
   for (const ids of botTabs.values()) ids.delete(tabId);
 });
-/** Tab groups this extension made ("Pi Bot" or "Pi Bot · <name>", in its colour). */
-async function existingPiBotGroups(windowId?: number): Promise<BrowserGroup[]> {
+/** Tab groups this extension made ("b4dRoBot" or "b4dRoBot · <name>", in its colour). */
+async function existingB4dRoBotGroups(windowId?: number): Promise<BrowserGroup[]> {
   if (!chrome.tabGroups) return [];
   try {
     const groups = await chrome.tabGroups.query(windowId === undefined ? {} : { windowId });
     return groups.filter(
       (group) =>
         group.color === GROUP_COLOR &&
-        (group.title === "Pi Bot" || group.title?.startsWith("Pi Bot · ") === true),
+        (group.title === "b4dRoBot" || group.title?.startsWith("b4dRoBot · ") === true),
     );
   } catch {
     // No group lookup: fall back to a new window, as before.
@@ -113,7 +114,7 @@ async function ensureGroup(
     }
     return { windowId, groupId: -1 };
   }
-  const title = botName ? `Pi Bot · ${botName}` : undefined;
+  const title = botName ? `b4dRoBot · ${botName}` : undefined;
   const existing = botGroups.get(botId);
   if (existing !== undefined) {
     try {
@@ -127,7 +128,7 @@ async function ensureGroup(
   }
   // After a service-worker restart the Bot's group is still open under its title: reuse it.
   if (title) {
-    const named = (await existingPiBotGroups(windowId)).find((group) => group.title === title);
+    const named = (await existingB4dRoBotGroups(windowId)).find((group) => group.title === title);
     if (named) {
       botGroups.set(botId, named.id);
       return { windowId, groupId: named.id };
@@ -136,10 +137,10 @@ async function ensureGroup(
   const tabs = await chrome.tabs.query({ windowId });
   const free = tabs.find((tab) => tab.groupId === -1);
   const tab = free ?? (await chrome.tabs.create({ windowId, active: true }));
-  if (tab.id === undefined) error("browser_tab_not_found", "Pi Bot window has no tab");
+  if (tab.id === undefined) error("browser_tab_not_found", "b4dRoBot window has no tab");
   const groupId = await group({ tabIds: [tab.id], createProperties: { windowId } });
   await tabGroups.update(groupId, {
-    title: title ?? "Pi Bot",
+    title: title ?? "b4dRoBot",
     color: GROUP_COLOR,
     collapsed: false,
   });
@@ -158,7 +159,7 @@ async function ensureFallbackWindow(botId: string): Promise<number> {
   }
   const created = await chrome.windows.create({ focused: false, type: "normal" });
   if (created.id === undefined)
-    error("browser_window_unavailable", "Pi Bot window was not created");
+    error("browser_window_unavailable", "b4dRoBot window was not created");
   fallbackWindows.set(botId, created.id);
   // The new window's own blank tab is the Bot's first tab, so no stray tab is left behind.
   const first = created.tabs?.[0]?.id;
@@ -242,7 +243,7 @@ async function callContent(
       if (!(await siteAccess()))
         error(
           "browser_site_access_needed",
-          "Allow Pi Bot to access websites from its toolbar button",
+          "Allow b4dRoBot to access websites from its toolbar button",
         );
       error("browser_page_unavailable", "This page cannot be read (browser or store page)");
     }
@@ -439,7 +440,7 @@ function emit(event: unknown) {
 }
 function connectNative(): BrowserPort {
   if (nativePort) return nativePort;
-  nativePort = chrome.runtime.connectNative("com.pibot.browser");
+  nativePort = chrome.runtime.connectNative("com.b4drobot.browser");
   const openedAt = Date.now();
   nativePort.onMessage.addListener((message: unknown) => {
     void receive(message);
@@ -454,7 +455,7 @@ function connectNative(): BrowserPort {
         ? "host_missing"
         : "disconnected";
     nativePort = undefined;
-    // A connection that held means Pi Bot itself restarted: come back quickly.
+    // A connection that held means b4dRoBot itself restarted: come back quickly.
     if (Date.now() - openedAt > 10_000) reconnectDelay = 2_000;
     scheduleReconnect();
   });
@@ -479,9 +480,9 @@ async function receive(message: unknown) {
   }
 }
 /**
- * Pi Bot can only reach the extension over a connection the extension opens, so it keeps one:
- * at browser start, whenever the worker starts, and again after every disconnect (Pi Bot
- * restarted or quit), backing off to a minute, or five minutes while Pi Bot is not installed.
+ * b4dRoBot can only reach the extension over a connection the extension opens, so it keeps one:
+ * at browser start, whenever the worker starts, and again after every disconnect (b4dRoBot
+ * restarted or quit), backing off to a minute, or five minutes while b4dRoBot is not installed.
  * An alarm retries too, because Chrome stops an idle worker and its timers with it.
  */
 let reconnectDelay = 2_000;
@@ -489,7 +490,10 @@ let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
 function connect() {
   if (nativePort) return;
   try {
-    emit({ event: "hello", payload: { version: __PIBOT_VERSION__, browser: __PIBOT_BROWSER__ } });
+    emit({
+      event: "hello",
+      payload: { version: __B4DROBOT_VERSION__, browser: __B4DROBOT_BROWSER__ },
+    });
   } catch {
     // A failed start reports through onDisconnect, which schedules the next try.
   }
@@ -502,9 +506,9 @@ function scheduleReconnect() {
 }
 chrome.runtime.onInstalled.addListener(connect);
 chrome.runtime.onStartup.addListener(connect);
-void chrome.alarms.create("pibot-reconnect", { periodInMinutes: 1 });
+void chrome.alarms.create("b4drobot-reconnect", { periodInMinutes: 1 });
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === "pibot-reconnect") connect();
+  if (alarm.name === "b4drobot-reconnect") connect();
 });
 connect();
 chrome.runtime.onMessage.addListener(
@@ -540,7 +544,7 @@ async function siteAccess() {
   }
 }
 
-/** What the toolbar popup shows: the connection to Pi Bot and the Bots working here. */
+/** What the toolbar popup shows: the connection to b4dRoBot and the Bots working here. */
 async function popupState(retry: boolean) {
   if (retry) {
     clearTimeout(reconnectTimer);
@@ -548,7 +552,10 @@ async function popupState(retry: boolean) {
   }
   if (!nativePort) {
     try {
-      emit({ event: "hello", payload: { version: __PIBOT_VERSION__, browser: __PIBOT_BROWSER__ } });
+      emit({
+        event: "hello",
+        payload: { version: __B4DROBOT_VERSION__, browser: __B4DROBOT_BROWSER__ },
+      });
     } catch {
       // A missing host is reported through onDisconnect, read below.
     }

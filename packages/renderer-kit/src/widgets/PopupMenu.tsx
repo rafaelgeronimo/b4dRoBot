@@ -1,4 +1,4 @@
-import { Icon, type IconName } from "@pibot/ui";
+import { Icon, type IconName } from "@b4drobot/ui";
 import {
   type CSSProperties,
   type ReactNode,

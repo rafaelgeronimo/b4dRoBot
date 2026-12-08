@@ -6,20 +6,20 @@ import {
   type GitEntryPlan,
   gitEntryPlanCurrent,
   inspectGitEntries,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type CommandAnalysis,
   expandHome,
   GIT_ENTRY_CONFIRMATION_REASON,
   windowsReadShape,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   type GitEntryFacts,
   GitEntryFactsSchema,
   type ResolvedWorkplace,
   RpcError,
-} from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

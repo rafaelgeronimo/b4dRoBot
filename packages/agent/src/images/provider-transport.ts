@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
+import type { ImageContent } from "@b4drobot/protocol-base";
 import type { Usage } from "@earendil-works/pi-ai";
-import type { ImageContent } from "@pibot/protocol-base";
 import { z } from "zod";
 import { AgentError } from "../core/errors.ts";
 import { imageJson, imageUsage, standardImages } from "./image-response.ts";

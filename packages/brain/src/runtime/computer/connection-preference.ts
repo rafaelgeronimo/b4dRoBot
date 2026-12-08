@@ -1,4 +1,4 @@
-import { MessagesRepo, RunsRepo } from "@pibot/storage";
+import { MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { resolvedConnectorCapabilities } from "../tools/connectors/capability-filter.ts";

@@ -1,4 +1,4 @@
-import { IdSchema, PhoneControlGrantsSchema } from "@pibot/protocol-base";
+import { IdSchema, PhoneControlGrantsSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export const RunnerControlViewSchema = z.strictObject({

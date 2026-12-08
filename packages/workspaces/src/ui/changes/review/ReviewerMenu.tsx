@@ -1,5 +1,5 @@
-import { botAvatarLook, useT } from "@pibot/renderer-kit";
-import { Avatar, Chip, IconTile } from "@pibot/ui";
+import { botAvatarLook, useT } from "@b4drobot/renderer-kit";
+import { Avatar, Chip, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { WorkspacePopupMenu } from "../../shell/ports.tsx";
 import styles from "../changes.module.css";

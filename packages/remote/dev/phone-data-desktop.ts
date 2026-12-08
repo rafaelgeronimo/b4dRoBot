@@ -15,7 +15,7 @@ import {
   Events,
   Methods,
   type Port,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { startFakeLlm } from "../../../tools/fake-llm/index.ts";
 import type { Reply } from "../../../tools/fake-llm/scenario.ts";
 import { withToolDiscovery } from "../../../tools/fake-llm/tool-discovery.ts";
@@ -39,7 +39,7 @@ export interface ModelTurn {
 }
 
 export async function startPhoneDataDesktop(script: Reply[]) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-phone-data-probe-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-phone-data-probe-")));
   const dataDir = join(root, "data");
   const turns: ModelTurn[] = [];
   const model = await startFakeLlm({
@@ -128,7 +128,7 @@ export async function startPhoneDataDesktop(script: Reply[]) {
     (v) => v.status === "paired",
   );
   // A second connection only reads; the brain owns every write.
-  const db = new DatabaseSync(join(dataDir, "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(dataDir, "b4drobot.db"), { readOnly: true });
   const desktopId = String(
     (db.prepare("SELECT desktop_id FROM remote_settings").get() as { desktop_id: string })
       .desktop_id,

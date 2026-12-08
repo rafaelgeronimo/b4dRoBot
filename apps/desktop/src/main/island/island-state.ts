@@ -1,7 +1,7 @@
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Logger } from "@pibot/observability";
-import { type LiveIslandPosition, LiveIslandPositionSchema } from "@pibot/protocol";
+import type { Logger } from "@b4drobot/observability";
+import { type LiveIslandPosition, LiveIslandPositionSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 
 const IslandStateFileSchema = z.strictObject({

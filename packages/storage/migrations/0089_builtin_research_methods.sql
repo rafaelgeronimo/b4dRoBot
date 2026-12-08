@@ -12,8 +12,8 @@ SELECT lower(hex(randomblob(4)))||'-'||lower(hex(randomblob(2)))||'-4'||substr(l
        'Built-in research methods moved to roles / 研究方法已移入角色',
        json_object('installationId',p.id,'reasonCode','builtin_methods_migrated'),NULL
 FROM plugin_installations p JOIN bots b ON b.is_main=1
-WHERE p.source_kind='builtin' AND p.plugin_id='pibot.research-methods' AND p.status<>'removed';
+WHERE p.source_kind='builtin' AND p.plugin_id='b4drobot.research-methods' AND p.status<>'removed';
 UPDATE plugin_access SET mode='selected',bots_json='[]',groups_json='[]'
-WHERE installation_id IN (SELECT id FROM plugin_installations WHERE source_kind='builtin' AND plugin_id='pibot.research-methods');
+WHERE installation_id IN (SELECT id FROM plugin_installations WHERE source_kind='builtin' AND plugin_id='b4drobot.research-methods');
 UPDATE plugin_installations SET enabled=0,status='removed',revision=revision+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
-WHERE source_kind='builtin' AND plugin_id='pibot.research-methods' AND status<>'removed';
+WHERE source_kind='builtin' AND plugin_id='b4drobot.research-methods' AND status<>'removed';

@@ -1,4 +1,4 @@
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 import { CredentialEvents, CredentialMethods } from "./api/credentials.ts";
 import { GoogleCompatEvents, GoogleCompatMethods } from "./api/google-compat.ts";
 import { UserSecretEvents, UserSecretMethods } from "./api/user-secrets.ts";

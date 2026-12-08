@@ -2,10 +2,10 @@ import { randomUUID } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { purgeSessionReferences, resolveSessionFile } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import { IdSchema } from "@pibot/protocol-base";
-import { groupSessionFiles } from "@pibot/storage";
+import { purgeSessionReferences, resolveSessionFile } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import { IdSchema } from "@b4drobot/protocol-base";
+import { groupSessionFiles } from "@b4drobot/storage";
 import { z } from "zod";
 
 const reasons = ["topic_archived", "member_removed", "messages_deleted"] as const;

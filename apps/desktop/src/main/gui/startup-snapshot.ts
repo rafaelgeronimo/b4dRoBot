@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, mkdir, open, opendir, realpath, rename, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { type ExactStatIdentity, sameFile } from "@pibot/execution/file-identity";
-import type { Logger } from "@pibot/observability";
-import { createRedactor } from "@pibot/secrets";
+import { type ExactStatIdentity, sameFile } from "@b4drobot/execution/file-identity";
+import type { Logger } from "@b4drobot/observability";
+import { createRedactor } from "@b4drobot/secrets";
 import { StartupSnapshotSchema } from "../../shared/startup-snapshot.ts";
 
 const MAX_BYTES = 512 * 1024;

@@ -1,5 +1,5 @@
-import type { MethodResults } from "@pibot/protocol";
-import { Methods, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
+import { Methods, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import type { MobileKey } from "../../i18n/messages.ts";
 import { useLinkState, useRuntime } from "../../runtime/context.tsx";

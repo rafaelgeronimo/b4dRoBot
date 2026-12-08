@@ -35,7 +35,7 @@ function legacyText(
 
 /**
  * The latest user turn that carries forwarded material, from a captured OpenAI-compatible body.
- * Pi Bot appends its own runtime-state turn after the user's, so "last user turn" is not enough.
+ * b4dRoBot appends its own runtime-state turn after the user's, so "last user turn" is not enough.
  */
 function forwardedUserText(body: Record<string, unknown>) {
   const messages = (body.messages ?? []) as Array<{ role?: string; content?: unknown }>;

@@ -12,8 +12,8 @@ import {
   RoutinePatchSchema,
   RoutineSchema,
   type WorkspaceSnapshot,
-} from "@pibot/protocol";
-import { ConversationsRepo, readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { ConversationsRepo, readPage, transaction } from "@b4drobot/storage";
 import { RoutinePreauthRepo } from "./preauth.ts";
 import { RoutineTriggersRepo } from "./triggers.ts";
 

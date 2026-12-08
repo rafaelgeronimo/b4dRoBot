@@ -1,6 +1,6 @@
-import type { BuiltinApp, PluginInstallation } from "@pibot/plugins-contract/full";
-import { type Peer, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { BuiltinApp, PluginInstallation } from "@b4drobot/plugins-contract/full";
+import { type Peer, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef } from "react";
 import {
   ConnectorFeedback,

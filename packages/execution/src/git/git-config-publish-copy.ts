@@ -134,7 +134,7 @@ export async function editGitConfigurationCopy(
   const program = await configurationGitProgram(input.intent.program, input.process);
   if (!program) throw new ExecError("git_unavailable");
   const tempRoot = await checkedRoot(input.privateTempRoot);
-  const directory = await mkdtemp(join(tempRoot, "pibot-git-config-"));
+  const directory = await mkdtemp(join(tempRoot, "b4drobot-git-config-"));
   const path = join(directory, "config");
   const cleanup = async () => {
     try {

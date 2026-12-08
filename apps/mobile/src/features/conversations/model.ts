@@ -1,4 +1,4 @@
-import type { Bot, Group, Message } from "@pibot/protocol";
+import type { Bot, Group, Message } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { AvatarLook } from "../../ui/avatar.tsx";
 

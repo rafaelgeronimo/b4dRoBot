@@ -1,6 +1,6 @@
-import type { ComputerRunContext } from "@pibot/brain/kit";
-import { type ComputerApp, RpcError, sameAppId } from "@pibot/computer-use-contract/full";
-import type { PolicyResult } from "@pibot/policy";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
+import { type ComputerApp, RpcError, sameAppId } from "@b4drobot/computer-use-contract/full";
+import type { PolicyResult } from "@b4drobot/policy";
 
 import type { ComputerContext } from "../../context.ts";
 

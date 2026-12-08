@@ -1,10 +1,14 @@
 // Scope SDK transport, local endpoint checks, and diagnostics to the current request.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { isIP } from "node:net";
+import { IMPORTED_PROVIDER_PREFIX, parseProviderImportEndpoint } from "@b4drobot/protocol-base";
+import {
+  MAGPIE_PROVIDER,
+  magpieBaseUrl,
+  magpiePort,
+} from "@b4drobot/protocol-base/provider-catalog";
 import type { Api, Model, Provider, StreamOptions, TranscriptContext } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { IMPORTED_PROVIDER_PREFIX, parseProviderImportEndpoint } from "@pibot/protocol-base";
-import { MAGPIE_PROVIDER, magpieBaseUrl, magpiePort } from "@pibot/protocol-base/provider-catalog";
 import { AgentError, mapAgentError } from "../core/errors.ts";
 import { cacheRequestFields } from "./cache-request-fields.ts";
 
@@ -19,7 +23,7 @@ export interface AgentNetwork {
  * Marks a provider whose every request (including auth) uses the global fetch. Only
  * memoryVertex sets it: pi's own Vertex provider exchanges tokens through gaxios/node-fetch.
  */
-const FETCH_ONLY_PROVIDER = Symbol.for("pibot.agent.fetch-only");
+const FETCH_ONLY_PROVIDER = Symbol.for("b4drobot.agent.fetch-only");
 // An enumerable own symbol survives the provider spreads in runtime registration.
 export function markFetchOnly<T extends Provider>(provider: T): T {
   return Object.assign(provider, { [FETCH_ONLY_PROVIDER]: true });
@@ -45,7 +49,7 @@ export function installAgentNetwork(
   proxyUrl?: () => string | undefined,
 ): AgentNetwork {
   const original = globalThis.fetch;
-  const ownership = Symbol.for("pibot.agent.network");
+  const ownership = Symbol.for("b4drobot.agent.network");
   if (Reflect.get(original, ownership)) throw new AgentError("internal");
   const scope = new AsyncLocalStorage<{
     pinnedOrigin?: string;

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { managedWorktreePath } from "@pibot/execution";
-import { type ManagedRecord, transaction } from "@pibot/storage";
-import { type Group, RpcError } from "@pibot/workspaces-contract/full";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import { managedWorktreePath } from "@b4drobot/execution";
+import { type ManagedRecord, transaction } from "@b4drobot/storage";
+import { type Group, RpcError } from "@b4drobot/workspaces-contract/full";
 import { preserveManagedFailure } from "../managed/managed-failure.ts";
 import type { groupWorkplace } from "../runtime.ts";
 import type { GroupMemberWorktrees } from "./group-member-worktrees.ts";
@@ -52,14 +52,14 @@ export async function createMemberWorktree(
   if (owner.registry.count(source.common.path) >= 8) fail("worktree_quota");
   const id = randomUUID(),
     requestId = randomUUID(),
-    parentPath = join(original, ".pibot", "wt"),
+    parentPath = join(original, ".b4drobot", "wt"),
     path = managedWorktreePath(parentPath, original, id, host.paths);
   mark("authority");
   const authority = await groupWorktreeAuthority(
     local,
     context,
     baseline.boundary,
-    // A runner creates .pibot/wt itself on create; until then the path cannot be resolved on
+    // A runner creates .b4drobot/wt itself on create; until then the path cannot be resolved on
     // the runner (target_realpath_unavailable), so the repository root it lives in is checked.
     [host.remote ? original : parentPath, source.common.path],
     signal,
@@ -75,7 +75,7 @@ export async function createMemberWorktree(
       mark("locked");
       if (owner.registry.count(source.common.path) >= 8) fail("worktree_quota");
       owner.audit(context, "create", "started", id);
-      // A runner prepares `.pibot/wt` itself on create and reports its identity afterwards; until
+      // A runner prepares `.b4drobot/wt` itself on create and reports its identity afterwards; until
       // then the allocation holds an identity no folder has, so recovery never trusts it.
       const parent = (await host.project(source, signal, authority.assertAuthorized)) ?? {
         path: parentPath,
@@ -89,7 +89,7 @@ export async function createMemberWorktree(
         sourcePath: original,
         path,
         commonDir: source.common.path,
-        branch: `pibot/worktrees/${id}`,
+        branch: `b4drobot/worktrees/${id}`,
         baseHead: base.head,
         head: null,
         sourceIdentity: source.root,

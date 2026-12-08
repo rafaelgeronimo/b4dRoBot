@@ -1,12 +1,12 @@
 import { createHeadless } from "../../../apps/cli/src/headless.ts";
-import { createPiBotClientFromPeer } from "../src/index.ts";
+import { createB4dRoBotClientFromPeer } from "../src/index.ts";
 
 const [dataDir, text] = process.argv.slice(2);
 if (!dataDir || !text) throw new Error("Usage: local.ts <data-dir> <message>");
 
 const headless = createHeadless(dataDir);
 await headless.ready;
-const client = createPiBotClientFromPeer(headless.client);
+const client = createB4dRoBotClientFromPeer(headless.client);
 
 try {
   const bot = (await client.listBots({ limit: 1 }))[0];

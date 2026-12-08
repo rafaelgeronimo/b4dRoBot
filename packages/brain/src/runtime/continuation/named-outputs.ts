@@ -1,10 +1,10 @@
 // A reply's actual changed files must reach the user without another model request.
 import { realpath, stat } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, relative, resolve, sep } from "node:path";
-import { samePathSpelling, windowsMappedPath } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { FILE_LIMIT, MAX_REPLY_ATTACHMENTS } from "@pibot/protocol-base";
-import { AttachmentsRepo, RunFileChangesRepo } from "@pibot/storage";
+import { samePathSpelling, windowsMappedPath } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { FILE_LIMIT, MAX_REPLY_ATTACHMENTS } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, RunFileChangesRepo } from "@b4drobot/storage";
 import { isOutputDeliverable } from "../../conversations/attachments/output-path.ts";
 import {
   type OutputAttachmentPages,
@@ -160,7 +160,7 @@ export async function attachNamedOutputs(input: {
         .split(sep)
         .some(
           (part, index, parts) =>
-            part === ".cache" || (part === ".pibot" && parts[index + 1] !== "out"),
+            part === ".cache" || (part === ".b4drobot" && parts[index + 1] !== "out"),
         )
     ) {
       skipped.push({ reason: "outside_workspace" });

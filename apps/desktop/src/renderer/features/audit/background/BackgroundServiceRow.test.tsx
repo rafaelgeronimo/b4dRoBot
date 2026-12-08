@@ -1,11 +1,11 @@
-import { BackgroundCommandRecordSchema, BackgroundStopReasonSchema } from "@pibot/protocol";
-import { ThemeProvider } from "@pibot/ui";
+import { BackgroundCommandRecordSchema, BackgroundStopReasonSchema } from "@b4drobot/protocol";
+import { ThemeProvider } from "@b4drobot/ui";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { BackgroundServiceRow } from "./BackgroundServiceRow.tsx";
 
-vi.mock("@pibot/renderer-kit", async () => {
-  const { t } = await import("@pibot/i18n");
+vi.mock("@b4drobot/renderer-kit", async () => {
+  const { t } = await import("@b4drobot/i18n");
   return {
     useSettings: () => ({ t, language: "en" }),
     useRpc: () => ({ peer: undefined }),

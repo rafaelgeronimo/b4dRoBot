@@ -1,4 +1,4 @@
-import type { ComputerPermissions } from "@pibot/computer-use-contract/full";
+import type { ComputerPermissions } from "@b4drobot/computer-use-contract/full";
 import {
   hostPlatform,
   SettingsLine,
@@ -6,8 +6,8 @@ import {
   SettingsSection,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Chip, type IconName, IconTile, type Tone } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import styles from "../computer.module.css";
 import { computerErrorKey } from "../presentation.ts";

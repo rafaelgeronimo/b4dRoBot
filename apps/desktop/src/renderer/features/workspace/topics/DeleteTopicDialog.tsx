@@ -1,5 +1,5 @@
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { topicDeleteError } from "../../chat/topics/use-topic-archive.ts";
 import { Overlay } from "../Overlay.tsx";
 import styles from "../workspace.module.css";

@@ -103,5 +103,5 @@ interface BrowserNamespace {
   };
 }
 declare const chrome: BrowserNamespace;
-declare const __PIBOT_BROWSER__: "chrome" | "edge" | "firefox";
-declare const __PIBOT_VERSION__: string;
+declare const __B4DROBOT_BROWSER__: "chrome" | "edge" | "firefox";
+declare const __B4DROBOT_VERSION__: string;

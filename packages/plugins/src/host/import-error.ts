@@ -1,4 +1,4 @@
-import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 
 export function rejectSymlink(item?: string): never {
   // The brain checks its registered secrets against the complete label. Shortening it here

@@ -8,7 +8,7 @@ import {
   SKILL_IMPORT_MAX_BYTES,
   SKILL_IMPORT_MAX_FILES,
   skillPackagePathSafe,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { type Entry, fromFd, type ZipFile } from "yauzl";
 import { rejectSymlink } from "./import-error.ts";
 

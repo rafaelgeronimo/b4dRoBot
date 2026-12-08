@@ -3,7 +3,7 @@ import {
   type CapabilityId,
   type CapabilityImpl,
   CapabilityImplSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export interface CapabilityResolver {
   resolve(scope: { botId: string; groupId?: string }): ReadonlyMap<CapabilityId, CapabilityImpl>;

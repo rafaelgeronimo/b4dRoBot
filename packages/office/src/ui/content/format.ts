@@ -1,4 +1,4 @@
-import type { OfficeFormat } from "@pibot/office-contract/full";
+import type { OfficeFormat } from "@b4drobot/office-contract/full";
 
 export function officeFormat(name: string): OfficeFormat | undefined {
   const extension = name.split(".").at(-1)?.toLowerCase();

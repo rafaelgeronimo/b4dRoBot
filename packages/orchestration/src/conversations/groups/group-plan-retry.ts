@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { MessagesRepo, RunRecoveryRepo } from "@pibot/storage";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { MessagesRepo, RunRecoveryRepo } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { decisionText } from "./group-workflow-decision-text.ts";

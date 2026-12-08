@@ -1,5 +1,5 @@
-import { CalendarDraftContentSchema } from "@pibot/protocol";
-import { approvalStyles as styles, useSettings } from "@pibot/renderer-kit";
+import { CalendarDraftContentSchema } from "@b4drobot/protocol";
+import { approvalStyles as styles, useSettings } from "@b4drobot/renderer-kit";
 
 export function calendarDraftContent(content: string | undefined) {
   if (content === undefined) return;

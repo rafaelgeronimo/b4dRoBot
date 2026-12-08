@@ -9,8 +9,8 @@ import {
   TEACH_MAX_STEPS,
   type TeachStep,
   TeachStepSchema,
-} from "@pibot/skills-contract/full";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { readPage, transaction } from "@b4drobot/storage";
 
 const columns = `id,bot_id AS botId,started_at AS startedAt,ended_at AS endedAt,steps,status`;
 function parse(row: Record<string, unknown>): Recording {

@@ -1,6 +1,6 @@
-import type { DirectFailure, PathByeReason, PathLatency } from "@pibot/link";
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import type { Port } from "@pibot/protocol-base";
+import type { DirectFailure, PathByeReason, PathLatency } from "@b4drobot/link";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import type { Port } from "@b4drobot/protocol-base";
 import type { DesktopCallHandler } from "./desktop-calls.ts";
 
 export interface Computer {

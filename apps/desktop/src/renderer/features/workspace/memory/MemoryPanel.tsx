@@ -1,7 +1,7 @@
 // Shows Bot memory behavior and recent background extraction in the profile.
-import type { Bot } from "@pibot/protocol";
-import { botPanelStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { IconTile, SegmentedControl, Switch } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { botPanelStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { IconTile, SegmentedControl, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import type { BotUpdate } from "../profile/use-bot-editor.ts";
 import { MemoryFallbackNotice } from "./MemoryFallbackNotice.tsx";

@@ -4,7 +4,7 @@
 //
 // It ships as the release zip itself, not unpacked: the unpacked tree is ~380 files, ~190 of them
 // executables and DLLs (89 MB), which the installer had to decompress and Windows Defender had to
-// scan one by one; installs went from 47 s to 108-143 s. Pi Bot unpacks the zip once, on first
+// scan one by one; installs went from 47 s to 108-143 s. b4dRoBot unpacks the zip once, on first
 // need, into its own cache (packages/execution/src/git/bundled-git.ts), after checking the digest
 // this script writes into mingit.json.
 //
@@ -40,7 +40,7 @@ export async function prepareMinGit(desktop, arch, binDirectory) {
   const entry = MINGIT_DIGESTS[arch];
   if (!entry) throw new Error(`No pinned MinGit for win-${arch}`);
   const [name, expected] = entry;
-  const cache = join(desktop, "../../.cache/pibot-mingit", RELEASE);
+  const cache = join(desktop, "../../.cache/b4drobot-mingit", RELEASE);
   await mkdir(cache, { recursive: true });
   const archive = join(cache, name);
   let bytes;

@@ -1,5 +1,5 @@
-import type { MethodParams, Permissions } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import type { MethodParams, Permissions } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type PermissionUpdate = Omit<MethodParams["permissions.set"], "botId" | "groupId">;

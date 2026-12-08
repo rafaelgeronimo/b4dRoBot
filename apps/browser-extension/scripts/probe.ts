@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { ExtensionMethods } from "../../../packages/browser-contract/src/api/extension.ts";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const HOST_NAME = "com.pibot.browser";
+const HOST_NAME = "com.b4drobot.browser";
 const extensionDir = resolve(import.meta.dirname, "../dist/chrome");
 /** Chrome derives an unpacked extension's id from its manifest key: sha256 of the key, a–p. */
 const { key } = JSON.parse(readFileSync(join(extensionDir, "manifest.json"), "utf8")) as {
@@ -23,7 +23,7 @@ const expectedId = [
 ]
   .map((digit) => String.fromCharCode(97 + Number.parseInt(digit, 16)))
   .join("");
-const work = mkdtempSync(join(process.env.PROBE_TMP ?? tmpdir(), "pibot-ext-"));
+const work = mkdtempSync(join(process.env.PROBE_TMP ?? tmpdir(), "b4drobot-ext-"));
 const profile = join(work, "profile");
 const socketPath = join(work, "host.sock");
 const results: { name: string; ok: boolean; detail: string }[] = [];
@@ -210,7 +210,7 @@ try {
     join(profile, "NativeMessagingHosts", `${HOST_NAME}.json`),
     JSON.stringify({
       name: HOST_NAME,
-      description: "Pi Bot probe host",
+      description: "b4dRoBot probe host",
       path: hostScript,
       type: "stdio",
       allowed_origins: [`chrome-extension://${expectedId}/`],
@@ -271,7 +271,7 @@ try {
     `button=${button} input=${input} select=${select}`,
   );
   if (button) await check("click", { botId, ref: button });
-  if (input) await check("type", { botId, ref: input, text: "你好 Pi Bot" });
+  if (input) await check("type", { botId, ref: input, text: "你好 b4dRoBot" });
   if (select) await check("select", { botId, ref: select, value: "b" });
   await check("scroll", { botId, direction: "down", amount: 600 });
   await check("open", { botId, url: `${base}/two` });
@@ -292,7 +292,7 @@ try {
   );
   record(
     "bot group",
-    JSON.stringify(groups).includes("Pi Bot · 小媒|purple|false"),
+    JSON.stringify(groups).includes("b4dRoBot · 小媒|purple|false"),
     JSON.stringify(groups),
   );
   const listed = (await call("tabs", { botId })).result as { tabs?: { tab: string }[] } | undefined;

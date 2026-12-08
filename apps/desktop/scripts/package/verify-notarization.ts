@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-const APP = "Pi Bot.app";
+const APP = "b4dRoBot.app";
 
 interface Check {
   target: string;
@@ -78,7 +78,7 @@ async function checkCode(target: string, kind: "app" | "dmg"): Promise<Check[]> 
 
 /** The app inside the update zip is what an installed copy swaps in; it must carry the ticket too. */
 async function checkUpdateZip(zip: string): Promise<Check[]> {
-  const folder = await mkdtemp(join(tmpdir(), "pibot-notarization-"));
+  const folder = await mkdtemp(join(tmpdir(), "b4drobot-notarization-"));
   try {
     const extracted = await attempt("/usr/bin/ditto", ["-x", "-k", zip, folder], 10 * 60_000);
     if (!extracted.ok || !existsSync(join(folder, APP)))
@@ -107,7 +107,7 @@ export async function verifyNotarization(directory: string, options: { require?:
     .filter((entry) => entry.endsWith(".dmg"))
     .map((entry) => join(directory, entry));
   const zips = entries
-    .filter((entry) => /^PiBot-.+-mac-.+\.zip$/.test(entry))
+    .filter((entry) => /^B4dRoBot-.+-mac-.+\.zip$/.test(entry))
     .map((entry) => join(directory, entry));
   if (!apps.length) throw new Error(`No ${APP} in ${directory}; package the mac build first.`);
   const signers = await Promise.all(apps.map(signer));

@@ -1,5 +1,5 @@
-import type { Approval } from "@pibot/protocol-base";
-import type { DraftsRepo } from "@pibot/storage";
+import type { Approval } from "@b4drobot/protocol-base";
+import type { DraftsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useT } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useT } from "@b4drobot/renderer-kit";
 import {
   parseSkillMarkdown,
   renderSkillMarkdown,
@@ -7,8 +7,8 @@ import {
   type SkillFileChange,
   type SkillParam,
   validateSkillFields,
-} from "@pibot/skills-contract/full";
-import { Button, Icon } from "@pibot/ui";
+} from "@b4drobot/skills-contract/full";
+import { Button, Icon } from "@b4drobot/ui";
 import { type ReactNode, useId, useState } from "react";
 import { sizeText } from "./presentation.ts";
 import { SkillFileList } from "./SkillFileList.tsx";

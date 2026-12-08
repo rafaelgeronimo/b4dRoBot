@@ -4,7 +4,7 @@ import {
   IdSchema,
   LevelSchema,
   ThinkingLevelSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 
 const hash = z.string().regex(/^[a-f0-9]{16}$/);
@@ -28,7 +28,7 @@ export const BotBaselineSchema = z.strictObject({
         skillId: IdSchema.nullable(),
         folder: z.string().max(64),
         fingerprint: hash,
-        /** `pibot-version` of the copy as installed (absent before skills had versions, or unversioned). */
+        /** `b4drobot-version` of the copy as installed (absent before skills had versions, or unversioned). */
         version: z.number().int().positive().optional(),
       }),
     )

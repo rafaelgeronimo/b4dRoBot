@@ -1,6 +1,6 @@
-import type { Permissions } from "@pibot/protocol";
-import { layoutStyles, SettingsRow, useT } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+import type { Permissions } from "@b4drobot/protocol";
+import { layoutStyles, SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useState } from "react";
 import type { PermissionEditorProps } from "./permission-editor.ts";
 
@@ -9,7 +9,7 @@ type Runtime = NonNullable<Permissions["dockerRuntime"]>;
 export function DockerPermissions({ data, disabled, save }: PermissionEditorProps) {
   const t = useT();
   const [pending, setPending] = useState<Runtime>();
-  const platform = window.pibot.platform;
+  const platform = window.b4drobot.platform;
   const runtimes: { value: Runtime; label: string }[] = [
     { value: "disabled", label: t("docker.disabled") },
     ...(platform === "darwin" ? [{ value: "orbstack" as const, label: "OrbStack" }] : []),

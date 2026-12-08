@@ -1,4 +1,4 @@
-import { type AuditDetail, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { type AuditDetail, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import type { PreparedToolView, ToolResult, ToolRuntime } from "../runtime/tool-runtime.ts";
 
 export async function revealInFolder(

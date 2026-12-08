@@ -16,7 +16,7 @@ import { withToolDiscovery } from "../../../tools/fake-llm/tool-discovery.ts";
 import { toolLoadGroup } from "../product-tool-groups.ts";
 
 const root = resolve(import.meta.dirname, "../../..");
-const temporary = await realpath(await mkdtemp(join(tmpdir(), "pibot-acp-")));
+const temporary = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-acp-")));
 const dataDir = join(temporary, "data");
 const workDir = join(temporary, "workspace");
 await mkdir(workDir);
@@ -41,7 +41,7 @@ const llm = await startFakeLlm({
 const child = spawn(
   process.execPath,
   [
-    "apps/cli/bin/pibot.mjs",
+    "apps/cli/bin/b4drobot.mjs",
     "acp",
     "--data",
     dataDir,
@@ -60,7 +60,7 @@ let approvals = 0;
 let terminals = 0;
 const updates: string[] = [];
 const updateDetails: string[] = [];
-const client = createAcpClient({ name: "Pi Bot ACP stdio acceptance" });
+const client = createAcpClient({ name: "b4dRoBot ACP stdio acceptance" });
 client.onRequest(acpMethods.client.session.requestPermission, ({ params }) => {
   approvals++;
   assert(params.toolCall.toolCallId);
@@ -105,7 +105,7 @@ try {
     },
     clientInfo: { name: "acceptance", version: "1" },
   });
-  assert.equal(initialized.agentInfo?.name, "Pi Bot");
+  assert.equal(initialized.agentInfo?.name, "b4dRoBot");
   const created = await connection.agent.request(acpMethods.agent.session.new, {
     cwd: workDir,
     mcpServers: [],

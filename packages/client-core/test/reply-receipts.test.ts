@@ -1,4 +1,4 @@
-import { attachmentContinuationOf, type Message, MessageSchema } from "@pibot/protocol";
+import { attachmentContinuationOf, type Message, MessageSchema } from "@b4drobot/protocol";
 import { describe, expect, it } from "vitest";
 import { nextReply } from "../src/chat/next-reply.ts";
 import { replyReceiptPositions } from "../src/chat/reply-receipts.ts";

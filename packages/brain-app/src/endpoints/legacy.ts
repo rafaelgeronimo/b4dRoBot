@@ -2,7 +2,7 @@ import type {
   CapabilityManifest,
   EndpointCapabilityDefinition,
   EndpointPresence,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 // Same set as remote-contract's LEGACY_PHONE_CAPABILITIES; this L4 file cannot import upward.
 const LEGACY_PHONE_CAPABILITIES: ReadonlySet<string> = new Set(["phone.media", "phone.sms"]);

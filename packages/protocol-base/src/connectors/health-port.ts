@@ -1,5 +1,5 @@
 /**
- * What the connections capability tells the default Pi's health check about connections that do
+ * What the connections capability tells the default RoBot's health check about connections that do
  * not come up, and the restart it offers (the same one as 测试连接 / "Test connection"). Looked up
  * through `CapabilityContext.ports`; a brain without connections has no such port.
  */

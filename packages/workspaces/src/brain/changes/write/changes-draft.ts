@@ -1,8 +1,8 @@
-import type { AgentRuntime } from "@pibot/agent";
-import { abortable, resolvePersonaLanguage } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
-import type { Redactor } from "@pibot/secrets";
-import { BotsRepo, SettingsRepo } from "@pibot/storage";
+import type { AgentRuntime } from "@b4drobot/agent";
+import { abortable, resolvePersonaLanguage } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
+import type { Redactor } from "@b4drobot/secrets";
+import { BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { type ChangesScope, changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { uncommittedDiff } from "../review/changes-diff.ts";
@@ -75,7 +75,7 @@ export function createCommitDrafter(deps: CommitDrafterDeps) {
   return (service: ChangesService) =>
     async (scope: ChangesScope, paths: string[], signal: AbortSignal) => {
       const bot = new BotsRepo(deps.db).get(scope.botId);
-      // An external agent's changes never go to Pi Bot's own model for a draft.
+      // An external agent's changes never go to b4dRoBot's own model for a draft.
       if (bot?.kind === "agent") throw changesError("changes_draft_unavailable");
       const settings = new SettingsRepo(deps.db).get();
       const available = await abortable(deps.agent.listModels({ availableOnly: true }), signal);

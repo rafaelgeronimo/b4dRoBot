@@ -1,4 +1,4 @@
-import type { PresentationObject } from "@pibot/protocol-base/office-content";
+import type { PresentationObject } from "@b4drobot/protocol-base/office-content";
 import { escapeXml as esc } from "../xml.ts";
 import { click, link } from "./graphics.ts";
 import { presentationImageInfo } from "./image-info.ts";

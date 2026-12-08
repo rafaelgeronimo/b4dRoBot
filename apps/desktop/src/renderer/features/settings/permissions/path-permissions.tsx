@@ -1,5 +1,5 @@
-import { layoutStyles, SettingsRow, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { layoutStyles, SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useId, useState } from "react";
 import { PathImport } from "./path-import.tsx";
 import type { PermissionEditorProps } from "./permission-editor.ts";

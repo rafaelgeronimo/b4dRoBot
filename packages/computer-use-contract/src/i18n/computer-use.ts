@@ -47,7 +47,7 @@ export const computerUseZh = {
   "computerUse.permission.open": "去开启",
   "computerUse.permission.openError": "没能打开系统设置，请手动打开「隐私与安全性」。",
   "computerUse.permission.staleHint":
-    "如果系统设置里已经打开但这里仍显示未开启（常见于更新或重装之后），请在系统设置的列表里先把 Pi Bot 移除，再重新添加。",
+    "如果系统设置里已经打开但这里仍显示未开启（常见于更新或重装之后），请在系统设置的列表里先把 b4dRoBot 移除，再重新添加。",
   "computerUse.permissionStatus.granted": "已开启",
   "computerUse.permissionStatus.denied": "未开启",
   "computerUse.permissionStatus.not_determined": "未开启",
@@ -62,11 +62,11 @@ export const computerUseZh = {
   "computerUse.unavailable.non_interactive_session": "当前会话没有桌面，不能操作电脑。",
   "computerUse.unavailable.wayland_limited":
     "Wayland 下只能有限地操作电脑：截图要确认，按坐标点击受限。",
-  "computerUse.unavailable.driver_missing": "操作电脑的组件没有装好，请重新安装 Pi Bot。",
+  "computerUse.unavailable.driver_missing": "操作电脑的组件没有装好，请重新安装 b4dRoBot。",
   "computerUse.unavailable.helper_unavailable": "读取应用列表所需的系统组件暂时无法启动。",
   "computerUse.unavailable.permission_missing": "请在系统设置中开启辅助功能和屏幕录制权限。",
   "computerUse.unavailable.permission_missing_desktop":
-    "系统没有提供操作电脑需要的显示或输入权限。请确认这个会话有桌面、Pi Bot 可以截屏和模拟输入，然后重新打开 Pi Bot。",
+    "系统没有提供操作电脑需要的显示或输入权限。请确认这个会话有桌面、b4dRoBot 可以截屏和模拟输入，然后重新打开 b4dRoBot。",
   "computerUse.unavailable.runner": "这个执行端不支持操作电脑，或需要升级执行端。",
 
   "computerUse.tool.screenshot": "截图",
@@ -104,17 +104,17 @@ export const computerUseZh = {
   "computerUse.foreground.label": "前台操作确认",
   "computerUse.foreground.ask": "要在前台操作 {app}：{action}。会移动你的鼠标。",
   "computerUse.foreground.allow": "允许",
-  "computerUse.foreground.bringAsk": "「{app}」的窗口现在不在屏幕上。让 Pi Bot 把它拉到前面吗？",
+  "computerUse.foreground.bringAsk": "「{app}」的窗口现在不在屏幕上。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAsk.window_minimized":
-    "「{app}」的窗口已最小化。让 Pi Bot 把它拉到前面吗？",
+    "「{app}」的窗口已最小化。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAsk.window_hidden":
-    "「{app}」的窗口现在没有显示。让 Pi Bot 把它拉到前面吗？",
+    "「{app}」的窗口现在没有显示。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAsk.window_on_other_space.darwin":
-    "「{app}」的窗口现在不在屏幕上（可能在台前调度侧边、另一个桌面或全屏应用里）。让 Pi Bot 把它拉到前面吗？",
+    "「{app}」的窗口现在不在屏幕上（可能在台前调度侧边、另一个桌面或全屏应用里）。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAsk.window_on_other_space.win32":
-    "「{app}」的窗口现在不在屏幕上（可能在另一个虚拟桌面，或被全屏应用挡住）。让 Pi Bot 把它拉到前面吗？",
+    "「{app}」的窗口现在不在屏幕上（可能在另一个虚拟桌面，或被全屏应用挡住）。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAsk.window_on_other_space.linux":
-    "「{app}」的窗口现在不在屏幕上（可能在另一个工作区，或被全屏应用挡住）。让 Pi Bot 把它拉到前面吗？",
+    "「{app}」的窗口现在不在屏幕上（可能在另一个工作区，或被全屏应用挡住）。让 b4dRoBot 把它拉到前面吗？",
   "computerUse.foreground.bringAllow": "拉到前面",
   "computerUse.stepReason.window_on_other_space": "窗口不在当前屏幕上（另一个桌面 / 全屏）",
   "computerUse.stepReason.window_minimized": "窗口已最小化",
@@ -250,7 +250,7 @@ export const computerUseEn: { [K in keyof typeof computerUseZh]: string } = {
   "computerUse.permission.openError":
     "Couldn't open System Settings. Open Privacy & Security yourself.",
   "computerUse.permission.staleHint":
-    "If it is already on in System Settings but still shows off here (common after an update or reinstall), remove Pi Bot from that list and add it again.",
+    "If it is already on in System Settings but still shows off here (common after an update or reinstall), remove b4dRoBot from that list and add it again.",
   "computerUse.permissionStatus.granted": "On",
   "computerUse.permissionStatus.denied": "Off",
   "computerUse.permissionStatus.not_determined": "Off",
@@ -269,11 +269,11 @@ export const computerUseEn: { [K in keyof typeof computerUseZh]: string } = {
   "computerUse.unavailable.wayland_limited":
     "Limited on Wayland: screenshots need confirmation and position clicks are restricted.",
   "computerUse.unavailable.driver_missing":
-    "The computer control component is missing. Reinstall Pi Bot.",
+    "The computer control component is missing. Reinstall b4dRoBot.",
   "computerUse.unavailable.permission_missing":
     "Enable Accessibility and Screen Recording in system settings.",
   "computerUse.unavailable.permission_missing_desktop":
-    "The system is not granting the display or input access computer control needs. Make sure this session has a desktop and that Pi Bot may take screenshots and simulate input, then reopen Pi Bot.",
+    "The system is not granting the display or input access computer control needs. Make sure this session has a desktop and that b4dRoBot may take screenshots and simulate input, then reopen b4dRoBot.",
   "computerUse.unavailable.runner":
     "This runner does not support computer control, or the runner needs to be upgraded.",
 
@@ -314,17 +314,17 @@ export const computerUseEn: { [K in keyof typeof computerUseZh]: string } = {
     "Wants to work in {app} in the foreground: {action}. This moves your mouse.",
   "computerUse.foreground.allow": "Allow",
   "computerUse.foreground.bringAsk":
-    "The window of {app} is not on screen. Let Pi Bot bring it to the front?",
+    "The window of {app} is not on screen. Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAsk.window_minimized":
-    "The window of {app} is minimized. Let Pi Bot bring it to the front?",
+    "The window of {app} is minimized. Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAsk.window_hidden":
-    "The window of {app} is not showing. Let Pi Bot bring it to the front?",
+    "The window of {app} is not showing. Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAsk.window_on_other_space.darwin":
-    "The window of {app} is not on screen (it may be in Stage Manager, on another desktop, or in a full-screen app). Let Pi Bot bring it to the front?",
+    "The window of {app} is not on screen (it may be in Stage Manager, on another desktop, or in a full-screen app). Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAsk.window_on_other_space.win32":
-    "The window of {app} is not on screen (it may be on another virtual desktop or behind a full-screen app). Let Pi Bot bring it to the front?",
+    "The window of {app} is not on screen (it may be on another virtual desktop or behind a full-screen app). Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAsk.window_on_other_space.linux":
-    "The window of {app} is not on screen (it may be on another workspace or behind a full-screen app). Let Pi Bot bring it to the front?",
+    "The window of {app} is not on screen (it may be on another workspace or behind a full-screen app). Let b4dRoBot bring it to the front?",
   "computerUse.foreground.bringAllow": "Bring to front",
   "computerUse.stepReason.window_on_other_space":
     "Window not on the current screen (another desktop / full screen)",

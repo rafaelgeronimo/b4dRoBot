@@ -1,5 +1,10 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type FolderSelection, RpcError, RpcErrorCodes, type RunnerBrowse } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import {
+  type FolderSelection,
+  RpcError,
+  RpcErrorCodes,
+  type RunnerBrowse,
+} from "@b4drobot/protocol";
 import type { RunnerEntry, RunnerPickTarget } from "./runner-folders.ts";
 
 /** One folder as the picker shows it; `home` is the Bot's own folder. */

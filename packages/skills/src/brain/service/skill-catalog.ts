@@ -1,6 +1,6 @@
-import type { BuiltinMethodsPort, RegisterRpc } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes, type SkillLabels } from "@pibot/skills-contract/full";
-import { transaction } from "@pibot/storage";
+import type { BuiltinMethodsPort, RegisterRpc } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes, type SkillLabels } from "@b4drobot/skills-contract/full";
+import { transaction } from "@b4drobot/storage";
 import { SkillCatalogRepo } from "../../store/index.ts";
 import { skillFolder } from "./skill-files.ts";
 import { readImportSource } from "./skill-import.ts";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { LocalService, ToolRunContext } from "@pibot/brain/orchestration-kit";
-import type { ExecutionScope } from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, openDatabase, runMigrations } from "@pibot/storage";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import type { ExecutionScope } from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, openDatabase, runMigrations } from "@b4drobot/storage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ExecutionService } from "./execution-service.ts";
 

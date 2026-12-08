@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { win32 } from "node:path";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import type { PowerShellWorker } from "../background/powershell-worker.ts";
 
 // .NET only: Get-WinUILanguageOverride / Get-UICulture auto-load the International module, and

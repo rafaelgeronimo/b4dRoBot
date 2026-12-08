@@ -6,7 +6,7 @@ import {
   sameFile,
   samePathSpelling,
   windowsMappedPath,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 
 import type { WorkspaceFileAccess } from "../../resources/workplaces/workspace-files.ts";
 

@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Keep run-bound proof links separate from the handoff JSON older clients read.
 CREATE TABLE IF NOT EXISTS group_acceptance_evidence (
   task_id TEXT NOT NULL REFERENCES group_tasks(id) ON DELETE CASCADE,

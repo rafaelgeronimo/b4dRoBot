@@ -29,7 +29,7 @@ for await (const line of createInterface({ input: process.stdin })) {
   const request = JSON.parse(line);
   if (request.id === undefined) continue;
   let response;
-  if (request.method === "initialize") response = { protocolVersion: request.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: "pibot-fake-calendar", version: "1" } };
+  if (request.method === "initialize") response = { protocolVersion: request.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: "b4drobot-fake-calendar", version: "1" } };
   else if (request.method === "tools/list") response = { tools };
   else if (request.method === "tools/call") {
     await appendFile(process.env.CALLS_FILE, "call:" + JSON.stringify(request.params) + "\n");

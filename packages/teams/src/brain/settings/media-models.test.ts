@@ -1,5 +1,5 @@
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { createRedactor } from "@pibot/secrets";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { createRedactor } from "@b4drobot/secrets";
 import { expect, it } from "vitest";
 import { readMediaModels } from "./media-models.ts";
 

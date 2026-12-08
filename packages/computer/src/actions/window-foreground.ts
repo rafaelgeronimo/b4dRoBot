@@ -1,5 +1,5 @@
 import { setTimeout } from "node:timers/promises";
-import type { HostComputerParams } from "@pibot/protocol-base";
+import type { HostComputerParams } from "@b4drobot/protocol-base";
 import {
   type Call,
   forgetRunningApps,

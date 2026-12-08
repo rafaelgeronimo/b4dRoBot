@@ -1,5 +1,5 @@
-import type { MethodResults } from "@pibot/protocol";
-import { type Peer, type View, waitRpc } from "@pibot/renderer-kit";
+import type { MethodResults } from "@b4drobot/protocol";
+import { type Peer, type View, waitRpc } from "@b4drobot/renderer-kit";
 
 interface RunOwnership {
   routineId: string | null;

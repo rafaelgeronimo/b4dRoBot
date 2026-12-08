@@ -1,8 +1,8 @@
 import { lstat, realpath, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { pluginInstallTools, RpcError } from "@pibot/plugins-contract/full";
-import { BotsRepo } from "@pibot/storage";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { pluginInstallTools, RpcError } from "@b4drobot/plugins-contract/full";
+import { BotsRepo } from "@b4drobot/storage";
 import type { ConnectorService } from "./connector-service.ts";
 
 /** Convert model input into a trusted selection only after checking this run's local workplace. */

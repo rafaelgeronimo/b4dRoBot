@@ -1,5 +1,5 @@
-import type { BrowserEnvironment, BrowserRunScope } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/browser-contract/full";
+import type { BrowserEnvironment, BrowserRunScope } from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/browser-contract/full";
 
 type Owner = Pick<BrowserRunScope, "botId" | "runId">;
 interface Lease {

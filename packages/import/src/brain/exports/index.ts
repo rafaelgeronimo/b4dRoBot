@@ -1,7 +1,7 @@
 // Use the same decoding pass for preview and import so conversation counts cannot drift.
 import { createHash } from "node:crypto";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { ExportDetails } from "@pibot/import-contract";
+import type { ExportDetails } from "@b4drobot/import-contract";
 import {
   type ImportAdapter,
   ImportFailure,

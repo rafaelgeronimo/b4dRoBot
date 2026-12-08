@@ -1,5 +1,5 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/skills-contract/full";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/skills-contract/full";
 import type { SkillRuntimeService, SkillRuntimeTarget } from "./skill-runtime.ts";
 import type { SkillService } from "./skill-service.ts";
 import type { SkillToolService } from "./skill-tools.ts";

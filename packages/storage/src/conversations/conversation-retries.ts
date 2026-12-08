@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { ConversationRetryReceiptSchema } from "@pibot/protocol-base";
+import { ConversationRetryReceiptSchema } from "@b4drobot/protocol-base";
 import { RunsRepo } from "../runs/runs.ts";
 import { MessagesRepo } from "../workspace/repositories.ts";
 

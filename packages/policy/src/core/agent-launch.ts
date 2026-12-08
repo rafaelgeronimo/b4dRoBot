@@ -1,4 +1,4 @@
-import type { PermissionsSettings } from "@pibot/protocol-base";
+import type { PermissionsSettings } from "@b4drobot/protocol-base";
 import { createPolicyTrace } from "./explain.ts";
 import type { PolicyResult } from "./types.ts";
 

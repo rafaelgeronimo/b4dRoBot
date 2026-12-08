@@ -5,7 +5,7 @@ import {
   REFERENCE_MEMORY_ENTRIES,
   RESIDENT_MEMORY_CHARS,
   RESIDENT_MEMORY_ENTRIES,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { AuditRepo } from "../permissions/audit.ts";
 

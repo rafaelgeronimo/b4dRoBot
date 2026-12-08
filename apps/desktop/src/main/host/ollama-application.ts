@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { join, posix } from "node:path";
-import type { HostParams, HostResults } from "@pibot/protocol";
+import type { HostParams, HostResults } from "@b4drobot/protocol";
 
 type Options = {
   platform: NodeJS.Platform;

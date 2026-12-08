@@ -43,7 +43,7 @@ function numbering(d: WordDocument, key: string, ordered: boolean) {
     xml = d.pkg.xml(part);
   const matches = d.all(xml, "abstractNum").filter((n) => {
     const name = d.child(n, "name");
-    return name && d.attr(name, "val") === `PiBot:${key}`;
+    return name && d.attr(name, "val") === `B4dRoBot:${key}`;
   });
   if (matches.length) {
     const abstract = one(matches),
@@ -87,7 +87,7 @@ function numbering(d: WordDocument, key: string, ordered: boolean) {
     "abstractNum",
     { abstractNumId: abstract },
     d.tag("multiLevelType", { val: "multilevel" }) +
-      d.tag("name", { val: `PiBot:${key}` }) +
+      d.tag("name", { val: `B4dRoBot:${key}` }) +
       levels,
   );
   const firstNum = d.all(xml, "num")[0];

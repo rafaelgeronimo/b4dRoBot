@@ -1,4 +1,4 @@
-import { type CodeAnalysis, CodeAnalysisSchema } from "@pibot/protocol-base";
+import { type CodeAnalysis, CodeAnalysisSchema } from "@b4drobot/protocol-base";
 
 /** Old or damaged optional facts do not invalidate otherwise readable history. */
 export function readCodeAnalysis(value: unknown): CodeAnalysis | undefined {

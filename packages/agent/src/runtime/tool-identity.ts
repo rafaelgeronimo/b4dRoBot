@@ -18,7 +18,7 @@ export function toolVersion(value: unknown): string {
 }
 export function localToolIdentity(tool: LocalToolDefinition) {
   return {
-    id: tool.id ?? `pibot:${tool.name}`,
+    id: tool.id ?? `b4drobot:${tool.name}`,
     name: tool.name,
     schemaVersion: toolVersion(tool.parameters),
     implementationVersion: tool.implementationVersion ?? "1",

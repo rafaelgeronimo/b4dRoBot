@@ -3,9 +3,9 @@ import { constants } from "node:fs";
 import { link, open, rename, unlink } from "node:fs/promises";
 import { createConnection, createServer, type Server, type Socket } from "node:net";
 import { dirname, join } from "node:path";
-import type { IsolationStatus } from "@pibot/execution";
-import { sameFile as sameEntity } from "@pibot/execution/file-identity";
-import { type ComputerStatus, ComputerStatusSchema } from "@pibot/protocol-base";
+import type { IsolationStatus } from "@b4drobot/execution";
+import { sameFile as sameEntity } from "@b4drobot/execution/file-identity";
+import { type ComputerStatus, ComputerStatusSchema } from "@b4drobot/protocol-base";
 import { parseIsolation } from "./isolation.ts";
 
 type StateBase = {

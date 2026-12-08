@@ -2,8 +2,8 @@ import {
   CONNECTOR_INPUT_LANGUAGE,
   DEFAULT_EXECUTION_LIMITS,
   type PreparedConnector,
-} from "@pibot/protocol-base";
-import { openDatabase, runMigrations } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { openDatabase, runMigrations } from "@b4drobot/storage";
 import { describe, expect, it, vi } from "vitest";
 import { BudgetService } from "../../queue/budget-service.ts";
 import type { LocalRun } from "../local-run.ts";

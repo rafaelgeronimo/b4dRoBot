@@ -1,13 +1,13 @@
 // The whole health check: every rule, the person's scope, names for people, a stable order and
 // a bounded page. Deterministic for the same state, so the repair's re-check compares like with like.
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { BotsRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { BotsRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import {
   PI_HEALTH_KINDS,
   PI_HEALTH_PAGE,
   type PiHealthItem,
   type PiHealthKind,
-} from "@pibot/teams-contract";
+} from "@b4drobot/teams-contract";
 import { connectionItems, planItems, roundItems, taskItems } from "./detect-groups.ts";
 import { approvalItems, backgroundItems, runItems, topicItems } from "./detect-runs.ts";
 import { type DraftItem, liveState } from "./live.ts";
@@ -93,7 +93,7 @@ export interface HealthPage {
   items: PiHealthItem[];
   /** Items in scope after this page. */
   more: number;
-  /** Counts per kind of everything in scope (the audit entry and Pi's summary). */
+  /** Counts per kind of everything in scope (the audit entry and RoBot's summary). */
   counts: { kind: PiHealthKind; count: number }[];
   total: number;
 }

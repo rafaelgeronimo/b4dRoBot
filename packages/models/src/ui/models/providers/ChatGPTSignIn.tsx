@@ -1,4 +1,4 @@
-import { CHATGPT_CODEX_PROVIDER, type Provider } from "@pibot/models-contract/full";
+import { CHATGPT_CODEX_PROVIDER, type Provider } from "@b4drobot/models-contract/full";
 import {
   KeychainErrorCard,
   setupStyles as styles,
@@ -6,8 +6,8 @@ import {
   useRpc,
   useT,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, Chip, IconTile, TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile, TextField } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import { requirePeer, writeCredential } from "../../setup/operations.ts";
 import css from "./plan-signin.module.css";

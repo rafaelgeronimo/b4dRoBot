@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/acp",
+  "name": "@b4drobot/acp",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L4"
   },
   "exports": {
@@ -14,9 +14,9 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "2.0.2",
-    "@pibot/acp-schemas": "workspace:0.0.0",
-    "@pibot/execution": "workspace:*",
-    "@pibot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/acp-schemas": "workspace:0.0.0",
+    "@b4drobot/execution": "workspace:*",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
     "zod": "4.6.5"
   }
 }

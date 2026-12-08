@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import type { Logger } from "@pibot/observability";
-import type { LiveIslandPosition } from "@pibot/protocol";
-import tokens from "@pibot/ui/tokens.css?raw";
+import type { Logger } from "@b4drobot/observability";
+import type { LiveIslandPosition } from "@b4drobot/protocol";
+import tokens from "@b4drobot/ui/tokens.css?raw";
 import { BrowserWindow, ipcMain, nativeTheme, screen, session } from "electron";
 import {
   IslandActionSchema,
@@ -13,7 +13,7 @@ import {
 } from "../../shared/live-island.ts";
 import { islandState } from "./island-state.ts";
 
-const PARTITION = "pibot-island";
+const PARTITION = "b4drobot-island";
 // The first frame before the preload reports the pill's laid-out size.
 const INITIAL = { width: 644, height: 72 };
 const TOP_GAP = 6;

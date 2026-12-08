@@ -9,9 +9,9 @@ import {
   requestPermissionParams,
   type SessionUpdate,
   sessionNotification,
-} from "@pibot/acp-schemas";
-import { ConnectorStartError } from "@pibot/execution";
-import type { AgentSessionOptions, ExternalAgentId } from "@pibot/external-agents-contract";
+} from "@b4drobot/acp-schemas";
+import { ConnectorStartError } from "@b4drobot/execution";
+import type { AgentSessionOptions, ExternalAgentId } from "@b4drobot/external-agents-contract";
 import type { AgentPreferences } from "../../store/index.ts";
 import { maskAccount } from "../privacy/account-mask.ts";
 import { AcpClosedError, AcpConnection, AcpRemoteError } from "./acp-connection.ts";
@@ -69,7 +69,7 @@ export interface OpenInput {
   preferences: AgentPreferences;
   /** Agent-specific `_meta` for session/new and session/load (Claude: its own sandbox off). */
   sessionMeta?: Record<string, unknown>;
-  /** Pi Bot's default mode when the user picked none (Claude: "default", which asks). */
+  /** b4dRoBot's default mode when the user picked none (Claude: "default", which asks). */
   defaultMode?: string;
   signal: AbortSignal;
 }
@@ -77,7 +77,7 @@ export interface OpenInput {
 /**
  * Everything that shapes the process or its boundary: program, adapter (its versioned folder and
  * read roots), environment, the agent's allowances (agent + custom command), folders, isolation,
- * and the Bot and group whose Pi Bot folders the sandbox may open as write roots.
+ * and the Bot and group whose b4dRoBot folders the sandbox may open as write roots.
  */
 function launchSignature(input: OpenInput) {
   const launch = input.launch;
@@ -95,7 +95,7 @@ function launchSignature(input: OpenInput) {
   ]);
 }
 
-/** Pi Bot's MCP bridge as the sessions see it: a token per session, revoked when it ends. */
+/** b4dRoBot's MCP bridge as the sessions see it: a token per session, revoked when it ends. */
 export interface SessionBridge {
   open(key: TopicKey): { token: string; servers: unknown[] } | undefined;
   revoke(token: string): void;
@@ -357,7 +357,7 @@ export class AgentSessions {
               fs: { readTextFile: false, writeTextFile: false },
               terminal: false,
             },
-            clientInfo: { name: "pibot", title: "Pi Bot", version: this.deps.version },
+            clientInfo: { name: "b4drobot", title: "b4dRoBot", version: this.deps.version },
           },
           deadline(input.signal, limit(INITIALIZE_MS, this.deps.platform)),
         ),
@@ -412,7 +412,7 @@ export class AgentSessions {
   private update(session: AgentSession, update: SessionUpdate, agentId: string) {
     const options = applyOptionUpdate(session.options, update);
     if (!options) {
-      // Updates before the turn listener exists are session/load replay: history Pi Bot has.
+      // Updates before the turn listener exists are session/load replay: history b4dRoBot has.
       session.turn?.update(update);
       return;
     }

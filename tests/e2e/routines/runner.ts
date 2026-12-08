@@ -20,7 +20,7 @@ export async function runM3Acceptance(
 ) {
   const results: AcceptanceResult[] = [];
   const exercise = async (name: string, action: (f: M3Fixture) => Promise<void>) => {
-    if (process.env.PIBOT_M3_CASE && process.env.PIBOT_M3_CASE !== name) return;
+    if (process.env.B4DROBOT_M3_CASE && process.env.B4DROBOT_M3_CASE !== name) return;
     let f: M3Fixture | undefined;
     let step = "fixture";
     let failure: Error | undefined;

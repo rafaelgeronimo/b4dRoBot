@@ -1,6 +1,13 @@
-import type { BuiltinPlan } from "@pibot/protocol";
-import { Overlay, useAction, useNavigation, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { BuiltinPlan } from "@b4drobot/protocol";
+import {
+  Overlay,
+  useAction,
+  useNavigation,
+  useRpc,
+  useT,
+  useWorkspace,
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./builtin.module.css";
 import { builtinError, permissionLines, RoleAvatar, useBuiltinCatalog } from "./shared.tsx";

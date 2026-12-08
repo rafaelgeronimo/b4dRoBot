@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/credentials-contract/full";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/credentials-contract/full";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 export function secretReadError(error: unknown) {

@@ -1,6 +1,6 @@
-import type { GroupTask, Run } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@pibot/storage";
-import { BackgroundContinuationsRepo } from "@pibot/storage";
+import type { GroupTask, Run } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@b4drobot/storage";
+import { BackgroundContinuationsRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 export function taskWithBackgroundState(

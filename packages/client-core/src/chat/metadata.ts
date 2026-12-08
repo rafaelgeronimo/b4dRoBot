@@ -1,4 +1,4 @@
-import { type Bot, canonicalImageModelId, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Bot, canonicalImageModelId, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { readMainBot } from "./main-bot.ts";
 import type { ChatSession } from "./session.ts";
 

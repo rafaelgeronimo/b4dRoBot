@@ -1,4 +1,4 @@
-import { Icon } from "@pibot/ui";
+import { Icon } from "@b4drobot/ui";
 import styles from "./permissions/permissions.module.css";
 
 /** A collapsible block heading with its item count ("12+" while more pages exist). */

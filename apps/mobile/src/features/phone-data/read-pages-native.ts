@@ -4,8 +4,8 @@ import {
   phoneDataError,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { pibotAndroid } from "../../../modules/pibot-android/index.ts";
+} from "@b4drobot/protocol";
+import { b4drobotAndroid } from "../../../modules/b4drobot-android/index.ts";
 import { nativeWait } from "../../runtime/native-wait.ts";
 
 // Codes the Kotlin side raises on purpose (PhoneReadPages.kt); anything else is a generic failure.
@@ -46,11 +46,12 @@ async function step<T>(operation: Promise<T>, request: AbortSignal, timeoutMs: n
   throw new RpcError(RpcErrorCodes.unsupported, "phone_failed");
 }
 
-export const nativeReadPages = pibotAndroid?.beginPhonePage
+export const nativeReadPages = b4drobotAndroid?.beginPhonePage
   ? {
       supported: async (kind: "calls" | "notifications", signal: AbortSignal) =>
-        !!pibotAndroid &&
-        (await nativeWait(pibotAndroid.readPagePermission(kind), signal, 5000)) !== "unsupported",
+        !!b4drobotAndroid &&
+        (await nativeWait(b4drobotAndroid.readPagePermission(kind), signal, 5000)) !==
+          "unsupported",
       async read(kind: "calls" | "notifications", input: unknown, parent: AbortSignal) {
         // The overall limit counts as a timeout, the caller's abort as an abort.
         const deadline = new AbortController();
@@ -64,7 +65,7 @@ export const nativeReadPages = pibotAndroid?.beginPhonePage
           });
         try {
           signal.throwIfAborted();
-          const native = pibotAndroid;
+          const native = b4drobotAndroid;
           if (!native) return phoneDataError("unsupported_platform");
           if ((await timed(native.readPagePermission(kind), 5000)) !== "granted")
             return phoneDataError("phone_permission_denied");

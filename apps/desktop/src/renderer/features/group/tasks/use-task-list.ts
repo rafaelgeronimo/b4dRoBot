@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask, MethodResults } from "@pibot/protocol";
-import { waitRpc } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask, MethodResults } from "@b4drobot/protocol";
+import { waitRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 export type TaskOrigin = "all" | "user" | "coordinator";

@@ -36,10 +36,13 @@ async function verifySignature(application: string, signal?: AbortSignal): Promi
   });
   if (/^Signature=adhoc\r?$/m.test(stderr)) return "ad-hoc";
   const authority =
-    /^Authority=(Developer ID Application: .+|Apple Development: .+|Pi Bot Dev)\r?$/m.exec(
+    /^Authority=(Developer ID Application: .+|Apple Development: .+|b4dRoBot Dev)\r?$/m.exec(
       stderr,
     )?.[1];
-  assert.ok(authority, "Expected ad-hoc, Developer ID, Apple Development or Pi Bot Dev signature");
+  assert.ok(
+    authority,
+    "Expected ad-hoc, Developer ID, Apple Development or b4dRoBot Dev signature",
+  );
   const { stdout: requirement } = await promisify(execFile)(
     "/usr/bin/codesign",
     ["-d", "-r-", application],
@@ -47,7 +50,7 @@ async function verifySignature(application: string, signal?: AbortSignal): Promi
   );
   assert.match(
     requirement,
-    /^designated => .*\bidentifier "app\.pibot\.desktop"/m,
+    /^designated => .*\bidentifier "app\.b4drobot\.desktop"/m,
     "The designated requirement must contain the application ID",
   );
   return authority;
@@ -61,7 +64,7 @@ export async function verifyMacPackage(
 ): Promise<void> {
   const signature = await verifySignature(application, signal);
   await verifyPackageFuses(application, mode);
-  verifyTargetBinary(join(application, "Contents", "MacOS", "Pi Bot"), "darwin", arch);
+  verifyTargetBinary(join(application, "Contents", "MacOS", "b4dRoBot"), "darwin", arch);
   const resources = join(application, "Contents", "Resources");
   const daemon = join(resources, "cua-driver");
   accessSync(daemon, constants.X_OK);
@@ -89,7 +92,7 @@ export async function verifyMacPackage(
   const archive = join(resources, "app.asar");
   for (const plugin of ["calendar", "contacts", "douyin"])
     assert(
-      existsSync(join(resources, "plugins", plugin, "pibot.json")),
+      existsSync(join(resources, "plugins", plugin, "b4drobot.json")),
       `Missing declarative plugin: ${plugin}`,
     );
   const files = listPackage(archive, { isPack: false }).map((file) => file.replaceAll("\\", "/"));
@@ -107,8 +110,8 @@ export async function verifyMacPackage(
     "out/main/plugin-calendar-server.js",
     "out/main/plugin-contacts-server.js",
     "out/main/plugin-douyin-server.js",
-    // The `pibot` MCP relay external agents start.
-    "out/main/pibot-mcp-bridge.js",
+    // The `b4drobot` MCP relay external agents start.
+    "out/main/b4drobot-mcp-bridge.js",
     "out/preload/index.cjs",
     "out/renderer/index.html",
   ];
@@ -123,7 +126,7 @@ export async function verifyMacPackage(
   );
   verifySemanticLibraries(archive, files);
   const manifest = JSON.parse(extractFile(archive, "package.json").toString());
-  assert.equal(manifest.pibotBuildMode, mode, "Wrong package mode");
+  assert.equal(manifest.b4drobotBuildMode, mode, "Wrong package mode");
   assert.equal(manifest.main, "./out/main/index.js");
 
   const migrations = readdirSync(join(desktop, "../../packages/storage/migrations"))
@@ -152,9 +155,9 @@ export async function verifyMacPackage(
     );
   }
   const plist = readFileSync(join(application, "Contents", "Info.plist"), "utf8");
-  assert(plist.includes("app.pibot.desktop"), "Wrong application ID");
-  assert(plist.includes("Pi Bot"), "Wrong product name");
-  assert.match(plist, new RegExp(`<key>PiBotBuildMode</key>\\s*<string>${mode}</string>`));
+  assert(plist.includes("app.b4drobot.desktop"), "Wrong application ID");
+  assert(plist.includes("b4dRoBot"), "Wrong product name");
+  assert.match(plist, new RegExp(`<key>B4dRoBotBuildMode</key>\\s*<string>${mode}</string>`));
   if (mode === "release")
     assert(plist.includes("<key>ElectronAsarIntegrity</key>"), "Missing ASAR integrity metadata");
   assert.deepEqual(
@@ -247,7 +250,7 @@ export async function verifyMacPackage(
 
   // Extract without loading application code: inspect Node's dependency search
   // paths in an isolated tree so missing files cannot be masked by the worktree.
-  const temporary = mkdtempSync(join(tmpdir(), "pibot-package-check-"));
+  const temporary = mkdtempSync(join(tmpdir(), "b4drobot-package-check-"));
   let packageCount = 0;
   try {
     extractAll(archive, temporary);
@@ -335,7 +338,7 @@ export async function verifyMacPackage(
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const application = process.argv[2];
-  if (!application) throw new Error("Usage: node scripts/verify-mac-package.ts <Pi Bot.app>");
+  if (!application) throw new Error("Usage: node scripts/verify-mac-package.ts <b4dRoBot.app>");
   await verifyMacPackage(
     resolve(application),
     undefined,

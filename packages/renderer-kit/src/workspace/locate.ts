@@ -1,4 +1,4 @@
-import type { Bot, Group } from "@pibot/protocol";
+import type { Bot, Group } from "@b4drobot/protocol";
 import type { View } from "../navigation/context.ts";
 import type { Peer } from "../rpc/context.ts";
 import { optional } from "./actions.ts";

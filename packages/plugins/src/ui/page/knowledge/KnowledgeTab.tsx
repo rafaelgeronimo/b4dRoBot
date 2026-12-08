@@ -5,9 +5,9 @@ import type {
   KnowledgeKind,
   KnowledgeSource,
   KnowledgeTargets,
-} from "@pibot/plugins-contract/full";
-import { useSettings } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/plugins-contract/full";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useConnectorAction } from "../../shell/remote.ts";
 import { ConnectorFeedback } from "../ConnectorFeedback.tsx";

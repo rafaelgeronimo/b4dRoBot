@@ -1,5 +1,5 @@
-import { AutoCheckCommandsSchema } from "@pibot/protocol";
-import type { useT } from "@pibot/renderer-kit";
+import { AutoCheckCommandsSchema } from "@b4drobot/protocol";
+import type { useT } from "@b4drobot/renderer-kit";
 
 /** Text area → 1–3 single-line commands (blank lines dropped); undefined when invalid. */
 export function parseCommands(text: string): string[] | undefined {

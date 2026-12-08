@@ -1,5 +1,5 @@
-import type { RunReceipt } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import type { RunReceipt } from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 interface Entry {

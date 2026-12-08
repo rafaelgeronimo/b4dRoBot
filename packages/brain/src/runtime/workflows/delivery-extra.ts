@@ -1,5 +1,5 @@
 import pathApi from "node:path";
-import type { Acceptance, Deliverable, DeliveryItem } from "@pibot/protocol-base";
+import type { Acceptance, Deliverable, DeliveryItem } from "@b4drobot/protocol-base";
 import {
   citationEvidence,
   type DeliverySources,

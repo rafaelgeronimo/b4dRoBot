@@ -1,4 +1,4 @@
-/* Changes sidebar. Colors come only from @pibot/ui tokens; tints are color-mix of them. */
+/* Changes sidebar. Colors come only from @b4drobot/ui tokens; tints are color-mix of them. */
 .pane {
   position: relative;
   flex: 1;

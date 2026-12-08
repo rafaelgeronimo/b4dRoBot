@@ -7,10 +7,10 @@ import {
   type RoutinePatch,
   RoutineTriggerInputSchema,
   WorkflowBindingSchema,
-} from "@pibot/protocol";
-import { FolderPicker, type Peer, useRpc, useSettings } from "@pibot/renderer-kit";
-import { cronFieldIssue } from "@pibot/routines-contract";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { FolderPicker, type Peer, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { cronFieldIssue } from "@b4drobot/routines-contract";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { usePages } from "../page/paging.ts";
 import { useRoutinePermissions } from "../preauth/PreauthEditor.tsx";
@@ -58,7 +58,7 @@ export interface RoutineEditorProps {
   botId?: string;
   disabled?: boolean;
   submitLabel?: string;
-  onceRequest?: import("@pibot/protocol").OnceTimeInput;
+  onceRequest?: import("@b4drobot/protocol").OnceTimeInput;
   onSubmit(draft: RoutineDraft, options?: RoutineSubmitOptions): Promise<void>;
   onDirtyChange?(dirty: boolean): void;
   onDraftChange?(draft: RoutineDraft): void;

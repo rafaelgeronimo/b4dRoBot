@@ -1,6 +1,6 @@
-import type { BrowserDiagnostics } from "@pibot/browser-contract/full";
-import { type Peer, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { BrowserDiagnostics } from "@b4drobot/browser-contract/full";
+import { type Peer, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { useBrowserUiPorts } from "../../shell/ports.tsx";
 import styles from "../pane/bot-browser.module.css";

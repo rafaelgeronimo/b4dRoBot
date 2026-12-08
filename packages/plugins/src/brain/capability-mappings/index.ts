@@ -1,4 +1,4 @@
-import type { Connector, ConnectorTool, PluginInstallation } from "@pibot/plugins-contract/full";
+import type { Connector, ConnectorTool, PluginInstallation } from "@b4drobot/plugins-contract/full";
 import type { PluginRegistry } from "../apps/registry.ts";
 import { browserMapping } from "./browser.ts";
 import { filesReadMapping } from "./files-read.ts";

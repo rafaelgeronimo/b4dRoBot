@@ -1,7 +1,7 @@
 // Lets a built-in API-key provider use a model newer than the pinned catalog, by its id.
-import { AddedModelIdSchema, type ModelInfo, type Provider } from "@pibot/models-contract/full";
-import { setupStyles as styles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, TextField } from "@pibot/ui";
+import { AddedModelIdSchema, type ModelInfo, type Provider } from "@b4drobot/models-contract/full";
+import { setupStyles as styles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, TextField } from "@b4drobot/ui";
 import { useState } from "react";
 import { requirePeer, SetupError, writeCredential } from "../../setup/operations.ts";
 import detailStyles from "./provider-detail.module.css";

@@ -3,7 +3,7 @@ import {
   ExportDetailsSchema,
   ImportProjectKeySchema,
   type ImportSource,
-} from "@pibot/import-contract";
+} from "@b4drobot/import-contract";
 import { z } from "zod";
 
 import { ImportFailure } from "../store/failure.ts";

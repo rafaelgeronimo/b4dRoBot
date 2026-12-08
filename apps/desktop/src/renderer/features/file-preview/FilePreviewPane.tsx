@@ -1,7 +1,7 @@
-import { OfficeOpenControl, OfficePreviewPane, OfficeSheetTabs } from "@pibot/office/ui";
-import { previewKind } from "@pibot/protocol";
-import { RevealFileButton, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { OfficeOpenControl, OfficePreviewPane, OfficeSheetTabs } from "@b4drobot/office/ui";
+import { previewKind } from "@b4drobot/protocol";
+import { RevealFileButton, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { ViewerProps } from "./engine.ts";
 import { PreviewBoundary } from "./PreviewBoundary.tsx";
@@ -9,7 +9,7 @@ import styles from "./preview.module.css";
 import type { OpenFile, ReadingState } from "./state.ts";
 import { usePreviewFile } from "./use-preview-file.ts";
 
-const OfficeViewer = lazy(() => import("@pibot/office/ui/viewer"));
+const OfficeViewer = lazy(() => import("@b4drobot/office/ui/viewer"));
 const PdfViewer = lazy(() => import("./PdfViewer.tsx"));
 const TextViewer = lazy(() => import("./TextViewer.tsx"));
 const CodeViewer = lazy(() => import("./CodeViewer.tsx"));

@@ -1,4 +1,4 @@
-import type { OfficeCell, OfficeContent } from "@pibot/office-contract/full";
+import type { OfficeCell, OfficeContent } from "@b4drobot/office-contract/full";
 
 // Mirrors OfficeContentSchema bounds so callers get office_content_limit instead of a generic
 // schema error after the worker has already produced the document.

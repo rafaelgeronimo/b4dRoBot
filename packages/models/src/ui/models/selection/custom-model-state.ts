@@ -1,4 +1,4 @@
-import type { CustomModel, CustomModelCapabilities } from "@pibot/models-contract/full";
+import type { CustomModel, CustomModelCapabilities } from "@b4drobot/models-contract/full";
 
 export interface ModelRow {
   rowId: string;

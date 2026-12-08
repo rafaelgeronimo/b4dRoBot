@@ -34,10 +34,10 @@ const SKILL = [
   "name: periodic-brief",
   'description: "用一个文件夹的资料写周期简报。"',
   "metadata:",
-  `  pibot-name: "${NAME}"`,
-  '  pibot-version: "1"',
-  `  pibot-params: ${JSON.stringify(JSON.stringify([{ name: "主题", default: "本期进展" }]))}`,
-  `  pibot-contract: ${JSON.stringify(JSON.stringify(CONTRACT))}`,
+  `  b4drobot-name: "${NAME}"`,
+  '  b4drobot-version: "1"',
+  `  b4drobot-params: ${JSON.stringify(JSON.stringify([{ name: "主题", default: "本期进展" }]))}`,
+  `  b4drobot-contract: ${JSON.stringify(JSON.stringify(CONTRACT))}`,
   "---",
   "",
   `# ${NAME}`,
@@ -92,7 +92,7 @@ async function settled(f: Fixture, conversationId: string, messageId: string) {
  * round, and a draft that stays failing after the two allowed rounds (交付未通过).
  */
 export async function runWorkflowProbe(root: string) {
-  const folder = `.pibot/out/${NAME}/${today()}`;
+  const folder = `.b4drobot/out/${NAME}/${today()}`;
   const brief = `${folder}/简报.md`;
   const incomplete = "# 周期简报\n\n## 结论摘要\n- 收入增长 [1]\n";
   const complete = `${incomplete}\n| 指标 | 数值 |\n| --- | --- |\n| 收入 | 120 |\n\n## 来源\n[1] 资料/sales.csv\n`;
@@ -127,8 +127,8 @@ export async function runWorkflowProbe(root: string) {
       from: "folder",
     });
     assert(preview, "技能预览");
-    assert.equal(preview.document.version, 1, "导入保留 pibot-version");
-    assert(preview.document.contract, "导入保留 pibot-contract");
+    assert.equal(preview.document.version, 1, "导入保留 b4drobot-version");
+    assert(preview.document.contract, "导入保留 b4drobot-contract");
     const skill = await f.client.call("skills.import", { previewId: preview.previewId });
 
     const listed = await f.client.call("skills.workflows", { botId: f.researcher.id });

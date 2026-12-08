@@ -6,7 +6,7 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { RemoteKernelEvent, RemoteKernelPort } from "./port.ts";
 
 interface Pending {
@@ -14,7 +14,7 @@ interface Pending {
   reject(error: unknown): void;
   cleanup(): void;
 }
-const prefix = "pibot-capability:";
+const prefix = "b4drobot-capability:";
 /**
  * Private loopback reaches the same Peer/handler wrapper as the desktop, after its redaction.
  * `owner` tags this loopback's requests; messaging apps put a second loopback in front of the

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import { screen } from "electron";
 import { createWindow } from "../window/window.ts";
 import { desktopState } from "./desktop-state.ts";

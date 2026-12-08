@@ -9,7 +9,7 @@ describe("createZip", () => {
   it.skipIf(process.platform === "win32")(
     "produces an archive that a standard unzip tool can read back",
     () => {
-      const dir = mkdtempSync(join(tmpdir(), "pibot-zip-"));
+      const dir = mkdtempSync(join(tmpdir(), "b4drobot-zip-"));
       try {
         const zip = join(dir, "out.zip");
         const entries = [

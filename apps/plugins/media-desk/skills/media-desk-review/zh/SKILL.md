@@ -2,8 +2,8 @@
 name: media-desk-review
 description: "基于用户提供的发布数据（手动粘贴或 CSV）与改稿前后对比，做内容复盘并提炼经确认后生效的写作规则。"
 metadata:
-  pibot-name: "内容复盘与规则沉淀"
-  pibot-version: "1"
+  b4drobot-name: "内容复盘与规则沉淀"
+  b4drobot-version: "1"
 ---
 
 # 内容复盘与规则沉淀（自媒体工作台）

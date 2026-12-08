@@ -1,7 +1,7 @@
 import { mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { IMAGE_LIMIT, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { resolveAttachmentPath } from "@pibot/storage";
+import { IMAGE_LIMIT, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { resolveAttachmentPath } from "@b4drobot/storage";
 import { imageDimensions } from "./image-dimensions.ts";
 
 export function invalidAttachment(): never {

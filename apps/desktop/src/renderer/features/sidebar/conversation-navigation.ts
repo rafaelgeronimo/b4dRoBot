@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type Bot,
   type Group,
@@ -6,7 +6,7 @@ import {
   RpcError,
   RpcErrorCodes,
   type SidebarEntry,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   locateConversation,
   optional,
@@ -14,7 +14,7 @@ import {
   type Summary,
   type View,
   waitRpc,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 
 interface Source {
   query: string;

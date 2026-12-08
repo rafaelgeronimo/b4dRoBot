@@ -5,7 +5,7 @@ import {
   type AutoCheckSettings,
   AutoCheckSettingsSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const StoredCommandsSchema = z.array(AutoCheckCommandSchema).max(3);

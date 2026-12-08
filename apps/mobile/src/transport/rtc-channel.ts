@@ -1,4 +1,4 @@
-import { DATA_CHANNEL_FRAGMENT, type DataChannelEvent, type DataChannelLike } from "@pibot/link";
+import { DATA_CHANNEL_FRAGMENT, type DataChannelEvent, type DataChannelLike } from "@b4drobot/link";
 import type { RTCPeerConnection } from "react-native-webrtc";
 
 type NativeChannel = ReturnType<RTCPeerConnection["createDataChannel"]>;

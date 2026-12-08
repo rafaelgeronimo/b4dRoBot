@@ -8,7 +8,7 @@ import { fail, projectRoot } from "./process.ts";
 
 /**
  * A and B comparison for prompt changes: same task set, one conversation each, then a table.
- * The model calls are made by `pibot run` (which needs a real provider); this file only drives it,
+ * The model calls are made by `b4drobot run` (which needs a real provider); this file only drives it,
  * parses the JSON lines and adds up the numbers. Nothing here reaches the network by itself.
  */
 const USAGE = `用法 / usage:
@@ -16,7 +16,7 @@ const USAGE = `用法 / usage:
   pnpm eval report <dir> [<dir> ...]
 
 provider flags: --base-url <url> --model <id> --api <provider>
-密钥走环境变量 PIBOT_EVAL_API_KEY，不放命令行（会进 shell 历史和进程列表）。`;
+密钥走环境变量 B4DROBOT_EVAL_API_KEY，不放命令行（会进 shell 历史和进程列表）。`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -68,8 +68,8 @@ async function runSuite() {
   const dataDir = resolve(require(values.data, "--data"));
   const outDir = resolve(require(values.out, "--out"));
   const group = values.group ?? "run";
-  const apiKey = process.env.PIBOT_EVAL_API_KEY;
-  if (!apiKey) throw new Error("缺少 PIBOT_EVAL_API_KEY / missing PIBOT_EVAL_API_KEY");
+  const apiKey = process.env.B4DROBOT_EVAL_API_KEY;
+  if (!apiKey) throw new Error("缺少 B4DROBOT_EVAL_API_KEY / missing B4DROBOT_EVAL_API_KEY");
   if (!values["base-url"] || !values.model)
     throw new Error("缺少 --base-url 或 --model / missing --base-url or --model");
 
@@ -145,7 +145,7 @@ async function runTask(
   const file = join(outDir, `${group}-${order}-${task.id}.jsonl`);
   // Repeat the whole suite in order on one conversation, including the stateful tasks.
   const args = [
-    "apps/cli/bin/pibot.mjs",
+    "apps/cli/bin/b4drobot.mjs",
     "run",
     "--data",
     dataDir,
@@ -193,9 +193,9 @@ function call(args: string[], apiKey: string, hardMs: number) {
     // The key is the one variable the child needs: leaving the eval ones in place would hand them
     // to the brain, to a Bot's commands and to anything they start.
     const env: NodeJS.ProcessEnv = { ...process.env };
-    for (const name of ["PIBOT_EVAL_API_KEY", "OPENROUTER_API_KEY", "PIBOT_API_KEY"])
+    for (const name of ["B4DROBOT_EVAL_API_KEY", "OPENROUTER_API_KEY", "B4DROBOT_API_KEY"])
       delete env[name];
-    env.PIBOT_API_KEY = apiKey;
+    env.B4DROBOT_API_KEY = apiKey;
     const child = spawn(process.execPath, args, {
       cwd: projectRoot,
       // The key reaches the child through its environment, never through argv.

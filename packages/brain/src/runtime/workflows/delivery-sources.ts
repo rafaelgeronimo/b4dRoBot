@@ -1,6 +1,6 @@
 import { resolve as pathResolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { RunFileChangesRepo, RunReceiptRepo, RunRecoveryRepo, RunsRepo } from "@pibot/storage";
+import { RunFileChangesRepo, RunReceiptRepo, RunRecoveryRepo, RunsRepo } from "@b4drobot/storage";
 import type { DeliverySources } from "./delivery-citations.ts";
 import type { WorkflowRun } from "./workflow-prepare.ts";
 

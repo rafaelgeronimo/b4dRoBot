@@ -1,11 +1,11 @@
-import type { AgentRuntime } from "@pibot/agent";
+import type { AgentRuntime } from "@b4drobot/agent";
 import {
   type Bot,
   type ImageGenerationOptions,
   type ImageMode,
   type ModelInfo,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { PreparedAttachments } from "../../conversations/attachments/attachments.ts";
 import { abortable } from "../../core/abort.ts";
 

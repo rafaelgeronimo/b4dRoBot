@@ -1,9 +1,9 @@
-import type { MemoryOwner } from "@pibot/protocol-base";
+import type { MemoryOwner } from "@b4drobot/protocol-base";
 import type { RankedMemory } from "../memory-recall.ts";
 import type { SemanticFailure } from "./model-file.ts";
 
 export interface Work {
-  load: { input: { archive: string }; output: true };
+  load: { input: { directory: string }; output: true };
   index: { input: { database: string }; output: boolean };
   rank: {
     input: { database: string; owners: readonly MemoryOwner[]; query: string };

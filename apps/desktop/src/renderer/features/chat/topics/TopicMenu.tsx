@@ -1,4 +1,4 @@
-import { useT } from "@pibot/renderer-kit";
+import { useT } from "@b4drobot/renderer-kit";
 import { Topics } from "../../workspace/topics/Topics.tsx";
 import { TopicPopover } from "./TopicPopover.tsx";
 import type { useTopicTitle } from "./use-topic-title.ts";

@@ -1,6 +1,6 @@
-import type { MemorySemanticStatus, MethodParams } from "@pibot/protocol";
-import { AppSelect, SettingsLine, SettingsRow, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile, Switch } from "@pibot/ui";
+import type { MemorySemanticStatus, MethodParams } from "@b4drobot/protocol";
+import { AppSelect, SettingsLine, SettingsRow, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile, Switch } from "@b4drobot/ui";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import styles from "../workspace/memory/settings/memory-settings.module.css";
 import menu from "./app-menu.module.css";

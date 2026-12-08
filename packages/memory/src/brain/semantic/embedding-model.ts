@@ -5,8 +5,8 @@ import { normalizeVector } from "./vector-normalize.ts";
 const rows = 250_000;
 const dimensions = 256;
 
-export async function loadEmbeddingModel(archive: string, signal: AbortSignal) {
-  const files = await readModel(archive, signal);
+export async function loadEmbeddingModel(directory: string, signal: AbortSignal) {
+  const files = await readModel(directory, signal);
   const tokenizer = files.get("tokenizer.json");
   const weights = files.get("model.safetensors");
   if (!tokenizer || !weights) throw new SemanticError("checksum");

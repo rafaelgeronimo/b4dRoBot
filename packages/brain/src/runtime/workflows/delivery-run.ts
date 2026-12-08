@@ -1,6 +1,6 @@
 // The existing run owns bounded delivery correction, including injected group handoff checks.
-import type { Logger } from "@pibot/observability";
-import type { DeliveryItem, ReceiptDelivery } from "@pibot/protocol-base";
+import type { Logger } from "@b4drobot/observability";
+import type { DeliveryItem, ReceiptDelivery } from "@b4drobot/protocol-base";
 import type { OfficePort } from "../media/office-port.ts";
 import { checkDelivery, type DeliveryContract, deliveryStatus } from "./delivery-check.ts";
 import type { DeliverySources } from "./delivery-citations.ts";

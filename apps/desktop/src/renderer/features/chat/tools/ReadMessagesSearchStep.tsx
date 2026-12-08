@@ -1,12 +1,12 @@
-import { type ReadMessagesSearchItem, ReadMessagesSearchResultSchema } from "@pibot/protocol";
+import { type ReadMessagesSearchItem, ReadMessagesSearchResultSchema } from "@b4drobot/protocol";
 import {
   approvalStyles as styles,
   useAction,
   useNavigation,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useRef } from "react";
 import { importedTopicLabel } from "../topics/use-topic-title.ts";
 

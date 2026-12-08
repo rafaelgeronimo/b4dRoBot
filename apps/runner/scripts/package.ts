@@ -81,7 +81,7 @@ async function packageTarget(
     throw new Error("Unsafe runner package directory");
   await rm(directory, { recursive: true, force: true });
   await mkdir(directory, { recursive: true });
-  const temporary = await mkdtemp(join(tmpdir(), "pibot-runner-sea-"));
+  const temporary = await mkdtemp(join(tmpdir(), "b4drobot-runner-sea-"));
   try {
     const deployed = join(temporary, "deploy");
     const prepared = await Promise.allSettled([
@@ -90,7 +90,7 @@ async function packageTarget(
         "pnpm",
         [
           "--filter",
-          "@pibot/runner-app",
+          "@b4drobot/runner-app",
           "deploy",
           deployed,
           "--prod",
@@ -133,7 +133,7 @@ async function packageTarget(
       join(resources, "THIRD_PARTY_NOTICES.md"),
     );
     const { main } = await bundleRunner(repo, directory, temporary, versions.app, fixture);
-    const executableName = target.platform === "win32" ? "pibot.exe" : "pibot";
+    const executableName = target.platform === "win32" ? "b4drobot.exe" : "b4drobot";
     const executable = join(directory, executableName);
     const config = join(temporary, "sea-config.json");
     await writeFile(
@@ -152,11 +152,11 @@ async function packageTarget(
     await command(process.execPath, ["--build-sea", config], repo);
     if (target.platform === "win32") await brandWindowsExecutable(executable, repo, versions.app);
     if (target.platform !== "win32") await chmod(executable, 0o755);
-    // macOS ships as Pi Bot Runner.app (LSUIElement tray, login item, permission prompts that name
+    // macOS ships as b4dRoBot Runner.app (LSUIElement tray, login item, permission prompts that name
     // it); a fixture package keeps the bare layout its probes call. One copy of the resources only.
     const macApp = target.platform === "darwin" && !fixture;
-    const bundle = join(directory, "Pi Bot Runner.app");
-    const shippedPath = macApp ? "Pi Bot Runner.app/Contents/MacOS/runner-core" : executableName;
+    const bundle = join(directory, "b4dRoBot Runner.app");
+    const shippedPath = macApp ? "b4dRoBot Runner.app/Contents/MacOS/runner-core" : executableName;
     // The runtime check compares this exact list with the digest built into the executable.
     const resourceList = macApp ? await resourceManifest(directory) : undefined;
     if (macApp) {
@@ -186,13 +186,13 @@ async function packageTarget(
     if (fixture) {
       const wrapper = join(
         directory,
-        target.platform === "win32" ? "pibot-fixture.cmd" : "pibot-fixture",
+        target.platform === "win32" ? "b4drobot-fixture.cmd" : "b4drobot-fixture",
       );
       await writeFile(
         wrapper,
         target.platform === "win32"
-          ? '@echo off\r\nset "PIBOT_RUNNER_FIXTURE=1"\r\n"%~dp0pibot.exe" --pibot-internal runner-fixture %*\r\n'
-          : '#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nPIBOT_RUNNER_FIXTURE=1 exec "$base/pibot" --pibot-internal runner-fixture "$@"\n',
+          ? '@echo off\r\nset "B4DROBOT_RUNNER_FIXTURE=1"\r\n"%~dp0b4drobot.exe" --b4drobot-internal runner-fixture %*\r\n'
+          : '#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nB4DROBOT_RUNNER_FIXTURE=1 exec "$base/b4drobot" --b4drobot-internal runner-fixture "$@"\n',
       );
       if (target.platform !== "win32") await chmod(wrapper, 0o755);
     }
@@ -244,8 +244,8 @@ for (const target of options.targets) {
       version,
       repo,
       makensis: options.makensis,
-      // Single executable: the installer checks for and launches pibot.exe, not the old pibot.cmd.
-      executable: "pibot.exe",
+      // Single executable: the installer checks for and launches b4drobot.exe, not the old b4drobot.cmd.
+      executable: "b4drobot.exe",
     });
   else if (target.platform === "linux")
     await buildLinuxInstallers({

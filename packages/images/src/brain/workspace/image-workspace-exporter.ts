@@ -1,21 +1,21 @@
 import { join } from "node:path";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { auditText, FolderLockError, readManagedImage, ToolTimer } from "@pibot/brain/kit";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { auditText, FolderLockError, readManagedImage, ToolTimer } from "@b4drobot/brain/kit";
 import {
   BinaryWriteError,
   type BinaryWriteReceipt,
   ExecError,
   imageExportFileName,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type ImageDelivery,
   ImageDeliverySchema,
   type ImageWorkspaceDelivery,
   MAX_GENERATED_IMAGES,
-} from "@pibot/images-contract/full";
-import { containsPath } from "@pibot/policy";
-import type { StoredAttachment } from "@pibot/storage";
-import { ImageArtifactsRepo, ToolCallsRepo } from "@pibot/storage";
+} from "@b4drobot/images-contract/full";
+import { containsPath } from "@b4drobot/policy";
+import type { StoredAttachment } from "@b4drobot/storage";
+import { ImageArtifactsRepo, ToolCallsRepo } from "@b4drobot/storage";
 import { authorizeImageWorkspace } from "./image-workspace-authorization.ts";
 import { recordImageWorkspaceDelivery } from "./image-workspace-delivery.ts";
 import { generatedImageSource } from "./image-workspace-source.ts";

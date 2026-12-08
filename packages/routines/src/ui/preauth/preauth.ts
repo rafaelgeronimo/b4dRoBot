@@ -1,4 +1,4 @@
-import type { createTranslator } from "@pibot/i18n";
+import type { createTranslator } from "@b4drobot/i18n";
 import {
   credentialSiteLabel,
   type Permissions,
@@ -6,7 +6,7 @@ import {
   type RoutinePreauthInput,
   RoutinePreauthInputSchema,
   type Workplaces,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 // Policy names a read script by the digest of its text and, for consent pinned to
 // one script, by the file as written; both are scope entries like program names.

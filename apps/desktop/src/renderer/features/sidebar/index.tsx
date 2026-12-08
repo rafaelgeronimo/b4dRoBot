@@ -1,8 +1,12 @@
-import { activeComputerState, computerStateText, useComputerStates } from "@pibot/computer-use/ui";
-import { type MethodResults, RpcError, RpcErrorCodes, type SidebarEntry } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { useRoutineNavigation } from "@pibot/routines/ui";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import {
+  activeComputerState,
+  computerStateText,
+  useComputerStates,
+} from "@b4drobot/computer-use/ui";
+import { type MethodResults, RpcError, RpcErrorCodes, type SidebarEntry } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { useRoutineNavigation } from "@b4drobot/routines/ui";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { useRuntimeHealth } from "../../app/runtime-health.ts";
 import { AppMenu } from "../app-menu/AppMenu.tsx";

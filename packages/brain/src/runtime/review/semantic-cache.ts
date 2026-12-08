@@ -1,4 +1,4 @@
-import type { SemanticFileCache } from "@pibot/execution/semantic";
+import type { SemanticFileCache } from "@b4drobot/execution/semantic";
 import type { ToolRunContext } from "../../core/local-types.ts";
 
 /**

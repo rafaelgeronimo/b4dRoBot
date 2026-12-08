@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol";
+import type { Port } from "@b4drobot/protocol";
 import type { MessagePortMain } from "electron";
 
 export function mainPort(port: MessagePortMain): Port {

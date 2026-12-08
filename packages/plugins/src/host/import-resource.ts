@@ -1,8 +1,8 @@
 import { type BigIntStats, constants } from "node:fs";
 import { lstat, open, realpath } from "node:fs/promises";
 import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path";
-import { looksLikeCredentialValue } from "@pibot/plugins-contract";
-import { envExampleFilter, SKILL_IMPORT_FILE_MAX_BYTES } from "@pibot/plugins-contract/full";
+import { looksLikeCredentialValue } from "@b4drobot/plugins-contract";
+import { envExampleFilter, SKILL_IMPORT_FILE_MAX_BYTES } from "@b4drobot/plugins-contract/full";
 
 export interface ImportResource {
   byteLength: number;

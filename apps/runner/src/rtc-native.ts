@@ -7,7 +7,7 @@ import {
   type RtcPeerLike,
   RtcStateSchema,
   rtcCandidateType,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import type { DataChannel, PeerConnection } from "node-datachannel";
 
 /** One network lifetime owns the native library and drains peers before global cleanup. */
@@ -28,7 +28,7 @@ export function createNativeRunnerRtcFactory(onPeerClose?: () => void) {
     // Native exception text may contain candidate addresses; only fixed diagnostics leave here.
     native.initLogger("Error", () => {});
     return new RunnerRtcPeer(
-      new native.PeerConnection("pibot-runner", {
+      new native.PeerConnection("b4drobot-runner", {
         iceServers: options.stunUrl ? [options.stunUrl] : [],
         disableAutoNegotiation: true,
         maxMessageSize: 64 * 1024,
@@ -162,7 +162,7 @@ class RunnerRtcPeer implements RtcPeerLike {
       if (
         options.role !== "responder" ||
         this.channel ||
-        channel.getLabel() !== "pibot-link" ||
+        channel.getLabel() !== "b4drobot-link" ||
         channel.getProtocol()
       ) {
         this.close();
@@ -195,7 +195,7 @@ class RunnerRtcPeer implements RtcPeerLike {
     return this.channel;
   }
   createDataChannel() {
-    return this.attach(this.peer.createDataChannel("pibot-link", { unordered: false }));
+    return this.attach(this.peer.createDataChannel("b4drobot-link", { unordered: false }));
   }
   async waitDataChannel(channel?: DataChannelLike): Promise<DataChannelLike> {
     if (this.closed) throw new Error("runner_rtc_closed");

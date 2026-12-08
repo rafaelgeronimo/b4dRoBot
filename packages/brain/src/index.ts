@@ -8,8 +8,8 @@ import {
   createAgentRuntime,
   installAgentNetwork,
   sanitizeBrainEnv,
-} from "@pibot/agent";
-import { type AliasFileSystem, fetchImage } from "@pibot/execution";
+} from "@b4drobot/agent";
+import { type AliasFileSystem, fetchImage } from "@b4drobot/execution";
 import {
   type BackgroundPreferences,
   BaseInboxItemSchema,
@@ -37,8 +37,8 @@ import {
   type RunOriginRecord,
   type TeamTemplate,
   type UiNavigation,
-} from "@pibot/protocol-base";
-import type { SecretCipher } from "@pibot/secrets";
+} from "@b4drobot/protocol-base";
+import type { SecretCipher } from "@b4drobot/secrets";
 import {
   AuditRepo,
   BackgroundPreferencesRepo,
@@ -51,7 +51,7 @@ import {
   RunEventsRepo,
   RunsRepo,
   runMigrationsYielding,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { z } from "zod";
 import type { AttachmentHost } from "./conversations/attachments/attachment-types.ts";
 import { registerPreviewRpc } from "./conversations/attachments/file-preview-rpc.ts";
@@ -140,9 +140,9 @@ export interface BrainHost {
     ): Promise<KernelHostResults["host.officeApps"]>;
     open(params: KernelHostParams["host.officeOpen"], signal: AbortSignal): Promise<void>;
   };
-  connectorImports?: import("@pibot/protocol-base").ConnectorImportHost;
+  connectorImports?: import("@b4drobot/protocol-base").ConnectorImportHost;
   confirmConnectorCommand?(
-    input: import("@pibot/protocol-base").ConnectorCommandConfirmation,
+    input: import("@b4drobot/protocol-base").ConnectorCommandConfirmation,
     signal?: AbortSignal,
   ): Promise<{ approved: boolean }>;
   teams?: {
@@ -232,9 +232,9 @@ export interface BrainHost {
 
 export async function startBrain(opts: {
   aliasFileSystem?: AliasFileSystem;
-  executionTarget?: import("@pibot/execution").ExecutionTarget;
+  executionTarget?: import("@b4drobot/execution").ExecutionTarget;
   executionLocation?: {
-    target: import("@pibot/protocol-base").ExecutionLocationTarget;
+    target: import("@b4drobot/protocol-base").ExecutionLocationTarget;
     platform: "darwin" | "linux" | "win32";
   };
   port: Port;
@@ -245,7 +245,7 @@ export async function startBrain(opts: {
   phoneRequestDeviceId?: () => string | undefined;
   channelRequestPlatform?: () => string | undefined;
   channelRequestLabel?: () => string | undefined;
-  acp?: import("@pibot/protocol-base").AcpAttachmentPort;
+  acp?: import("@b4drobot/protocol-base").AcpAttachmentPort;
   host: BrainHost;
   dataDir: string;
   /** The requested spelling for app.getInfo; internals use the canonical data directory. */
@@ -267,7 +267,7 @@ export async function startBrain(opts: {
   backgroundControlIdle?: () => boolean;
   /** L4 implementation supplied by the product composition root. */
   orchestration: OrchestrationFactory;
-  /** Enabled capability packages, in start order (passed by `@pibot/brain-app`). */
+  /** Enabled capability packages, in start order (passed by `@b4drobot/brain-app`). */
   capabilities?: readonly BrainCapability[];
   /** Product-owned protocol and capability data; defaults keep kernel-only probes self-contained. */
   composition?: {
@@ -353,7 +353,7 @@ export async function startBrain(opts: {
     throw new Error("Unsupported platform");
   await mkdir(dataDir, { recursive: true, mode: 0o700 });
   timing.mark("data_dir");
-  const db = openDatabase(join(dataDir, "pibot.db"));
+  const db = openDatabase(join(dataDir, "b4drobot.db"));
   timing.mark("db_open");
   let cleanup: (() => void) | undefined;
   let local: LocalService | undefined;
@@ -1085,7 +1085,7 @@ export async function startBrain(opts: {
       chat.abortRoutine = (id) => owner.abortRun(id);
     };
     capabilities.workplaces.beforeChange = (botId) => chat.queue.pauseBot(botId);
-    // A card's "don't ask again" changed Pi's level; an open permissions tab follows it.
+    // A card's "don't ask again" changed RoBot's level; an open permissions tab follows it.
     capabilities.approvals.levelChanged = (botId) =>
       void capabilities.permissions
         .get(botId)

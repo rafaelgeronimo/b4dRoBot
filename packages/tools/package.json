@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/tools",
+  "name": "@b4drobot/tools",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "exports": {
@@ -20,7 +20,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/execution": "workspace:0.0.0",
-    "@pibot/protocol-base": "workspace:0.0.0"
+    "@b4drobot/execution": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0"
   }
 }

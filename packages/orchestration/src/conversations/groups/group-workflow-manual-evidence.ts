@@ -1,5 +1,5 @@
-import { type GroupWorkflowDecision, RpcError, type WorkflowStep } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord } from "@pibot/storage";
+import { type GroupWorkflowDecision, RpcError, type WorkflowStep } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { deferredManualConfirmation } from "./group-workflow-brief.ts";

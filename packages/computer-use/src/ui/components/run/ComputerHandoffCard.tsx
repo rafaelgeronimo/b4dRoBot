@@ -1,8 +1,8 @@
-import { toolNameKey } from "@pibot/client-core";
-import type { ComputerHandoffNotice } from "@pibot/computer-use-contract/full";
-import type { TranslationKey } from "@pibot/i18n";
-import { BotAvatar, useAction, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import { toolNameKey } from "@b4drobot/client-core";
+import type { ComputerHandoffNotice } from "@b4drobot/computer-use-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { BotAvatar, useAction, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { memo, type ReactNode, useState } from "react";
 import styles from "./computer-handoff.module.css";
 

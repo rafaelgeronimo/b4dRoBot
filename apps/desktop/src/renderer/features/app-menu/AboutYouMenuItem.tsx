@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useMemorySummary } from "../workspace/memory/use-memory-summary.ts";
 import { useOpenMemory } from "../workspace/memory/use-open-memory.ts";
 import styles from "./app-menu.module.css";

@@ -7,7 +7,7 @@ import {
   canonicalImageModelId,
   IdSchema,
   MAX_GENERATED_IMAGES,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { BotsRepo } from "../bots/bots.ts";
 import { AttachmentsRepo } from "../conversations/attachments.ts";
@@ -282,7 +282,10 @@ export class ImageArtifactsRepo {
     const identityKey = createHash("sha256")
       .update(JSON.stringify([sourceRunId, attachmentId]))
       .digest("hex");
-    if (!extension || path !== join(record.target.cwd, `pibot-image-${identityKey}.${extension}`))
+    if (
+      !extension ||
+      path !== join(record.target.cwd, `b4drobot-image-${identityKey}.${extension}`)
+    )
       throw new TypeError("image_receipt_path_invalid");
     return {
       sourceRunId,

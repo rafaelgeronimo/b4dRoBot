@@ -23,7 +23,7 @@ function proxyCommand(port: number) {
   ].join("; ");
   const bridge =
     // biome-ignore lint/suspicious/noTemplateCurlyInString: The fixed shell expands only the host-injected proxy capability.
-    '{ printf "CONNECT %s:%s HTTP/1.1\\r\\nHost: %s:%s\\r\\nProxy-Authorization: Basic %s\\r\\n\\r\\n" "$1" "$2" "$1" "$2" "${PIBOT_HOST_SSH_PROXY_AUTH:?}"; exec /bin/cat <&3; } | ' +
+    '{ printf "CONNECT %s:%s HTTP/1.1\\r\\nHost: %s:%s\\r\\nProxy-Authorization: Basic %s\\r\\n\\r\\n" "$1" "$2" "$1" "$2" "${B4DROBOT_HOST_SSH_PROXY_AUTH:?}"; exec /bin/cat <&3; } | ' +
     `/usr/bin/nc 127.0.0.1 ${port} | ` +
     '{ IFS=" " read -r version status rest; [ "$status" = 200 ] || exit 1; ' +
     'while IFS= read -r line; do case "$line" in ""|?) break;; esac; done; exec /bin/cat; }';

@@ -1,5 +1,5 @@
-import type { LocalToolResult } from "@pibot/agent";
-import type { ComputerInput, ComputerPrepared, HostCall } from "@pibot/brain/kit";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { ComputerInput, ComputerPrepared, HostCall } from "@b4drobot/brain/kit";
 import {
   type ComputerApp,
   type ComputerFailure,
@@ -10,14 +10,14 @@ import {
   type HostComputerMethods,
   sameAppId,
   windowVisibilityReason,
-} from "@pibot/computer-use-contract/full";
+} from "@b4drobot/computer-use-contract/full";
 import type { ComputerExecutionRun } from "../../context.ts";
 import type { VisibilityRecoveryState } from "../run/computer-runs.ts";
 import type { StepInput } from "../steps/computer-steps.ts";
 import { declinedKey, type HandoffAnswer, handoffMessage } from "./computer-handoff.ts";
 import type { computerRetryGuard } from "./computer-retry-guard.ts";
 
-const DISPLAY_APP_ID = "pibot.display";
+const DISPLAY_APP_ID = "b4drobot.display";
 const NOT_HANDLED =
   "用户没有处理，不要再尝试这一步，换个办法或告诉用户做不了 / The user did not handle it. Do not try this step again: try another way or tell the user it cannot be done";
 const STILL_FAILING =

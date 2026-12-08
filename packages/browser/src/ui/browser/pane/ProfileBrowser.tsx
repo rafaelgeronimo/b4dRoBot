@@ -1,7 +1,7 @@
-import type { Bot } from "@pibot/browser-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
-import { botPanelStyles as panelStyles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile, Switch } from "@pibot/ui";
+import type { Bot } from "@b4drobot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
+import { botPanelStyles as panelStyles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import { GoogleCompatConfirm } from "../google/GoogleCompatConfirm.tsx";
 import { useGoogleCompat } from "../google/use-google-compat.ts";

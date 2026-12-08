@@ -1,5 +1,5 @@
-import { sha256Hex } from "@pibot/link";
-import { decideRunnerPortable } from "@pibot/policy/portable";
+import { sha256Hex } from "@b4drobot/link";
+import { decideRunnerPortable } from "@b4drobot/policy/portable";
 import {
   type ApprovalFact,
   type OfflineRunnerReceipt,
@@ -10,7 +10,7 @@ import {
   type RunnerOfflineContext,
   type RunnerPolicyPreparation,
   runnerFileResultSchemas,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import { runOfflineBackground } from "./runner-background.ts";
 import { PhoneRunnerClient, type RunnerWire } from "./runner-client.ts";

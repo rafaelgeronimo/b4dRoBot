@@ -31,9 +31,9 @@ suit a free Apple ID:
 
 | Variable | Default | What it does |
 |---|---|---|
-| `PIBOT_IOS_PUSH=1` | off | Adds the push entitlement so the app can receive background notifications. Needs a paid account and an APNs key. With it off, the device page says background push needs a paid account. |
-| `PIBOT_IOS_SHARE_EXTENSION=1` | off | Adds the share extension, so "Pi Bot" appears in the system share sheet. Needs an App Group, i.e. a paid account. |
-| `EXPO_PUBLIC_IOS_APP_GROUP` | `group.space.pibot.app` | The App Group shared by the app and its share extension. |
+| `B4DROBOT_IOS_PUSH=1` | off | Adds the push entitlement so the app can receive background notifications. Needs a paid account and an APNs key. With it off, the device page says background push needs a paid account. |
+| `B4DROBOT_IOS_SHARE_EXTENSION=1` | off | Adds the share extension, so "b4dRoBot" appears in the system share sheet. Needs an App Group, i.e. a paid account. |
+| `EXPO_PUBLIC_IOS_APP_GROUP` | `group.app.b4drobot.app` | The App Group shared by the app and its share extension. |
 
 Run `expo prebuild --clean` again after changing a variable.
 
@@ -44,7 +44,7 @@ cd apps/mobile
 npx expo run:ios
 ```
 
-Or open `ios/PiBot.xcworkspace` in Xcode and press Run. The simulator has no camera, so pair by
+Or open `ios/B4dRoBot.xcworkspace` in Xcode and press Run. The simulator has no camera, so pair by
 pasting the code instead: on the computer, Settings › Devices › Add device › Phone (scan) › copy
 the pairing code. The simulator cannot receive push notifications. Drag pictures
 into the simulator's Photos to test sharing photos with the computer.
@@ -52,10 +52,10 @@ into the simulator's Photos to test sharing photos with the computer.
 ## 3. Install on your iPhone with a free Apple ID
 
 1. Xcode › Settings › Accounts: sign in with your Apple ID. A **Personal Team** appears.
-2. Open `apps/mobile/ios/PiBot.xcworkspace`, select the **PiBot** target › Signing & Capabilities:
+2. Open `apps/mobile/ios/B4dRoBot.xcworkspace`, select the **B4dRoBot** target › Signing & Capabilities:
    - tick **Automatically manage signing** and pick your Personal Team;
    - if Xcode says the bundle identifier is taken, change it in this local project to one of your
-     own, such as `space.pibot.app.yourname` (leave `app.config.ts` unchanged);
+     own, such as `app.b4drobot.app.yourname` (leave `app.config.ts` unchanged);
    - if Push Notifications or App Groups capabilities appear, one of the switches above is on:
      turn it off and run prebuild again.
 3. Connect the iPhone with a cable and trust this Mac.
@@ -73,14 +73,14 @@ For a build closer to a release (JavaScript bundled into the app, no Metro serve
 - At most three apps signed this way can be installed at once.
 - No background push notifications: alerts still appear while the app is open or was just switched
   away from.
-- No "Share to Pi Bot" (needs the share extension).
+- No "Share to b4dRoBot" (needs the share extension).
 - SMS verification codes cannot be read on iOS at all; when a Bot needs one, it asks you to type it.
 
 ## 4. With a paid developer account
 
-1. Set `PIBOT_IOS_PUSH=1` and upload an APNs key to your Expo project.
+1. Set `B4DROBOT_IOS_PUSH=1` and upload an APNs key to your Expo project.
 2. Create an App Group in the developer portal matching `EXPO_PUBLIC_IOS_APP_GROUP`, enable it for
-   both the app and the share extension, and set `PIBOT_IOS_SHARE_EXTENSION=1`.
+   both the app and the share extension, and set `B4DROBOT_IOS_SHARE_EXTENSION=1`.
 3. Run `expo prebuild --platform ios --clean` again and sign every target with your paid team.
 
 ## Troubleshooting
@@ -92,4 +92,4 @@ For a build closer to a release (JavaScript bundled into the app, no Metro serve
 | "Developer Mode required" | Settings › Privacy & Security › Developer Mode › On, then restart. |
 | Bundle identifier unavailable | Change it in the local Xcode project's Signing & Capabilities only. |
 | App opens to a red error screen about Metro | A Debug build needs the Metro server: run `npx expo start` in `apps/mobile`, or switch the scheme to Release. |
-| The phone can't find the computer | Allow Local Network for Pi Bot in Settings › Privacy & Security › Local Network, and make sure "Allow paired devices to connect" is on in the desktop app's Settings › Devices. |
+| The phone can't find the computer | Allow Local Network for b4dRoBot in Settings › Privacy & Security › Local Network, and make sure "Allow paired devices to connect" is on in the desktop app's Settings › Devices. |

@@ -5,14 +5,14 @@ import {
   hostSshIntent,
   type PreparedHostSsh,
   prepareHostSsh,
-} from "@pibot/execution";
-import { type CommandAnalysis, containsPath, expandHome } from "@pibot/policy";
+} from "@b4drobot/execution";
+import { type CommandAnalysis, containsPath, expandHome } from "@b4drobot/policy";
 import {
   type HostSshFacts,
   HostSshFactsSchema,
   type ResolvedWorkplace,
-} from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

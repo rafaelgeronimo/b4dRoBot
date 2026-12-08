@@ -1,5 +1,5 @@
-import { gitNetworkBranch, gitNetworkURL } from "@pibot/execution";
-import type { MethodParams } from "@pibot/workspaces-contract/full";
+import { gitNetworkBranch, gitNetworkURL } from "@b4drobot/execution";
+import type { MethodParams } from "@b4drobot/workspaces-contract/full";
 import { type ChangesScope, changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { parseStatus } from "./changes-git.ts";

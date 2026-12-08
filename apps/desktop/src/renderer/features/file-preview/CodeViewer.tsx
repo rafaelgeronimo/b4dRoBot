@@ -76,7 +76,7 @@ export default function CodeViewer(props: ViewerProps) {
     const applyTheme = () => {
       const css = getComputedStyle(document.documentElement),
         tokenValue = (name: string) => css.getPropertyValue(name).trim();
-      monaco.editor.defineTheme("pibot-file", {
+      monaco.editor.defineTheme("b4drobot-file", {
         base: document.documentElement.dataset.theme === "dark" ? "vs-dark" : "vs",
         inherit: true,
         rules: [],
@@ -86,7 +86,7 @@ export default function CodeViewer(props: ViewerProps) {
           "editorLineNumber.foreground": tokenValue("--text2"),
         },
       });
-      monaco.editor.setTheme("pibot-file");
+      monaco.editor.setTheme("b4drobot-file");
     };
     applyTheme();
     const observer = new MutationObserver(applyTheme);

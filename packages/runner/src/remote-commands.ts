@@ -1,5 +1,5 @@
-import type { BackgroundProcessRecord, ExecutionTarget } from "@pibot/execution";
-import { ExecError } from "@pibot/execution";
+import type { BackgroundProcessRecord, ExecutionTarget } from "@b4drobot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   RpcError,
   RpcErrorCodes,
@@ -7,7 +7,7 @@ import {
   RunnerBackgroundOrphansSchema,
   RunnerBackgroundSnapshotSchema,
   RunnerOutputChunkSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { remoteJob } from "./remote-jobs.ts";
 import {
   commandInput,

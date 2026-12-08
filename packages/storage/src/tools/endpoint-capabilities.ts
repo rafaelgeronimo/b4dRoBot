@@ -3,7 +3,7 @@ import {
   EndpointAttributesSchema,
   type EndpointCapabilityRow,
   EndpointCapabilityRowSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export class EndpointCapabilitiesRepo {
   constructor(private readonly db: DatabaseSync) {}
   get(endpointId: string, capabilityId: string) {

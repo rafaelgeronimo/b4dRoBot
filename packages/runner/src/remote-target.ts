@@ -1,7 +1,7 @@
 // Adapt the authenticated runner peer to the execution target interface.
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob, ExecutionTarget, GitEntryResult } from "@pibot/execution";
-import { ExecError } from "@pibot/execution";
+import type { BackgroundJob, ExecutionTarget, GitEntryResult } from "@b4drobot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   type CapabilityManifest,
   createPeer,
@@ -15,7 +15,7 @@ import {
   type RunnerMethods,
   runnerEvents,
   runnerMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { createCommandChannel } from "./remote-commands.ts";
 import { createFileChannel } from "./remote-files.ts";
 import { createRemoteManagedGit } from "./remote-managed-git.ts";

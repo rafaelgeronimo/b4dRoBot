@@ -1,11 +1,11 @@
-import { directRunPermissionStatusKey } from "@pibot/i18n";
-import { OutsideCommandPatternSchema } from "@pibot/protocol";
-import { layoutStyles, SettingsRow, useSettings } from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+import { directRunPermissionStatusKey } from "@b4drobot/i18n";
+import { OutsideCommandPatternSchema } from "@b4drobot/protocol";
+import { layoutStyles, SettingsRow, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useEffect, useId, useState } from "react";
 
 /** Covers the macOS / Linux sandbox; Windows commands are unisolated already. */
-const sandboxed = () => window.pibot.platform !== "win32";
+const sandboxed = () => window.b4drobot.platform !== "win32";
 
 /** Strict sandbox: a blocked command is never offered a run outside it, and the list is ignored. */
 export function StrictSandboxRow({ disabled }: { disabled: boolean }) {

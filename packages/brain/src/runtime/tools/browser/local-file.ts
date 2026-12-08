@@ -1,7 +1,10 @@
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { containsPath, type PolicyResult } from "@pibot/policy";
-import { LocalBrowserDocumentExtensionSchema, type WorkspaceSnapshot } from "@pibot/protocol-base";
+import { containsPath, type PolicyResult } from "@b4drobot/policy";
+import {
+  LocalBrowserDocumentExtensionSchema,
+  type WorkspaceSnapshot,
+} from "@b4drobot/protocol-base";
 
 /** Ordinary read consent cannot expand the browser host's workplace-only file boundary. */
 export function localBrowserFileUnavailable(

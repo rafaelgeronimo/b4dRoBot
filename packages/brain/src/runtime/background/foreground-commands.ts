@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob, CommandPromotion } from "@pibot/execution";
-import { type ForegroundCommandState, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BackgroundJob, CommandPromotion } from "@b4drobot/execution";
+import { type ForegroundCommandState, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 
 export interface ForegroundSource {

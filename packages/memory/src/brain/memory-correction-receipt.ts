@@ -1,8 +1,8 @@
 // Adds a persisted, redacted acknowledgement to the reply associated with a correction.
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import { MemoryNotedSchema, memoryNoted as notedIn } from "@pibot/protocol-base";
-import { MessagesRepo } from "@pibot/storage";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import { MemoryNotedSchema, memoryNoted as notedIn } from "@b4drobot/protocol-base";
+import { MessagesRepo } from "@b4drobot/storage";
 
 export function recordCorrectionReceipt(
   db: DatabaseSync,

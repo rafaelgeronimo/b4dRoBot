@@ -1,4 +1,7 @@
-import type { ConnectorCallContext, ConnectorNetworkApproval } from "@pibot/plugins-contract/full";
+import type {
+  ConnectorCallContext,
+  ConnectorNetworkApproval,
+} from "@b4drobot/plugins-contract/full";
 import {
   finalizeConnectorPreview,
   importSavedKeys,
@@ -62,7 +65,7 @@ import {
   connectorDigest,
   type PreparedConnector,
   type SecretUse,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import type {
   CapabilityId,
   ConnectionTarget,
@@ -73,14 +76,14 @@ import type {
   ConnectorStartFailure,
   PluginSignInRequest,
   PluginSignInStatus,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   type ConnectorUpdateSchema,
   connectorStartupSeconds,
   isConnectorPackageRunner,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import type { z } from "zod";
 import type { ConnectorsRepo } from "../../store/index.ts";
 import { PluginRegistry } from "../apps/registry.ts";
@@ -107,8 +110,8 @@ export class ConnectorService {
       selectionId: string;
       sourceDigest: string;
       sourceKind: "json" | "plugin";
-      fileChanges?: import("@pibot/plugins-contract/full").ConnectorImportFileChanges;
-      broughtOver?: import("@pibot/plugins-contract/full").ConnectorImportOrigin;
+      fileChanges?: import("@b4drobot/plugins-contract/full").ConnectorImportFileChanges;
+      broughtOver?: import("@b4drobot/plugins-contract/full").ConnectorImportOrigin;
       expiresAt: string;
     }
   >();
@@ -147,7 +150,7 @@ export class ConnectorService {
   }
 
   availability(
-    target: import("@pibot/plugins-contract/full").ConnectionTarget,
+    target: import("@b4drobot/plugins-contract/full").ConnectionTarget,
     connection: string,
     tool?: string,
   ) {
@@ -159,7 +162,7 @@ export class ConnectorService {
     );
   }
 
-  unavailable(target: import("@pibot/plugins-contract/full").ConnectionTarget) {
+  unavailable(target: import("@b4drobot/plugins-contract/full").ConnectionTarget) {
     return [
       ...this.registry
         .list((this.deps.platform ?? process.platform) as NodeJS.Platform)
@@ -267,13 +270,13 @@ export class ConnectorService {
         !raw.manifest.servers.length ||
         raw.plugin.skills.length
       )
-        throw new RpcError(-32602, "pibot_application_package_required");
+        throw new RpcError(-32602, "b4drobot_application_package_required");
       if (
         !(raw.plugin.applicationCard.platforms as readonly string[]).includes(
           this.deps.platform ?? process.platform,
         )
       )
-        throw new RpcError(-32602, "pibot_application_unsupported_platform");
+        throw new RpcError(-32602, "b4drobot_application_unsupported_platform");
       const previous = this.deps.plugins.findBuiltPlugin(
         raw.manifest.name.en,
         raw.plugin.applicationId,

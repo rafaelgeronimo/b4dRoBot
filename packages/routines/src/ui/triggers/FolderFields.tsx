@@ -1,10 +1,10 @@
-import type { RoutineDraft } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
+import type { RoutineDraft } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
 import styles from "../shell/routines.module.css";
 
 type Trigger = RoutineDraft["triggers"][number];
 
-import { Button, IconTile, SegmentedControl, Switch } from "@pibot/ui";
+import { Button, IconTile, SegmentedControl, Switch } from "@b4drobot/ui";
 import { useRef } from "react";
 import { useRoutineAction } from "../shell/remote.ts";
 export function FolderFields({

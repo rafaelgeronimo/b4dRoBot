@@ -1,5 +1,5 @@
-import type { MethodResults } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import type { MethodResults } from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useCallback } from "react";
 import { useCursorPages } from "../page/cursor-pages.ts";
 

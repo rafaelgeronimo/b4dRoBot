@@ -1,6 +1,6 @@
-import type { AutoCheckFolder } from "@pibot/protocol";
-import { botPanelStyles as panelStyles, useAction, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { AutoCheckFolder } from "@b4drobot/protocol";
+import { botPanelStyles as panelStyles, useAction, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./auto-check.module.css";
 import { parseCommands } from "./commands.ts";

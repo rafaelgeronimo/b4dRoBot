@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask, GroupTaskBrief } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask, GroupTaskBrief } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 
 /**

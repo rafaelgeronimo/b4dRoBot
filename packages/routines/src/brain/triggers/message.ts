@@ -1,10 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type BrainRedactor, redactValue } from "@pibot/brain/kit";
-import type { Message, Routine, RoutineDraft, RoutineRun } from "@pibot/protocol";
+import { type BrainRedactor, redactValue } from "@b4drobot/brain/kit";
+import type { Message, Routine, RoutineDraft, RoutineRun } from "@b4drobot/protocol";
 
 type RoutineTriggerData = NonNullable<Message["routineTrigger"]>;
 
-import { ConversationsRepo, MessagesRepo, transaction } from "@pibot/storage";
+import { ConversationsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import { RoutineRunsRepo } from "../../store/index.ts";
 
 /**

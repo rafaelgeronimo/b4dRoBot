@@ -1,8 +1,8 @@
 // Manages chat admission, conversation selection and durable runs.
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import {
   type AgentErrorCode,
   type AttachmentInput,
@@ -19,7 +19,7 @@ import {
   RpcError,
   RpcErrorCodes,
   type RunOriginRecord,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -34,7 +34,7 @@ import {
   TopicFoldersRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import {
   assertDraftYoloSupported,
@@ -749,7 +749,7 @@ export class ChatService {
           !!this.local?.models?.dispatchModels);
       if (!deferredDispatchModel && effective.modelProvider && this.requireCredentials)
         await abortable(this.requireCredentials(effective.modelProvider), signal);
-      // Pi's dispatch carries no attachments. The queued run owns its live model selection.
+      // RoBot's dispatch carries no attachments. The queued run owns its live model selection.
       const model = deferredDispatchModel
         ? { input: ["text" as const], contextWindow: 0 }
         : await attachmentModelForBot(
@@ -950,7 +950,7 @@ export class ChatService {
     await this.queue.abortTree(runId, { code: "user_stopped" });
   }
   /**
-   * The person's stop (the stop button, or Pi's repair on their request): the intent is recorded
+   * The person's stop (the stop button, or RoBot's repair on their request): the intent is recorded
    * and audited with the run's state, then the run tree is aborted.
    */
   async userStop(runId: string): Promise<void> {

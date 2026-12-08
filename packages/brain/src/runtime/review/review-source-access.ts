@@ -6,9 +6,9 @@ import {
   type SourceAccess,
   semanticHash,
   verifySnapshotRoot,
-} from "@pibot/execution/semantic";
-import { containsPath } from "@pibot/policy";
-import { RpcError, type WorkspaceSnapshot } from "@pibot/protocol-base";
+} from "@b4drobot/execution/semantic";
+import { containsPath } from "@b4drobot/policy";
+import { RpcError, type WorkspaceSnapshot } from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionSources, runPermissions } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";

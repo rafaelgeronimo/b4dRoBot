@@ -1,4 +1,4 @@
-import type { EndpointCapabilityDefinition } from "@pibot/protocol-base";
+import type { EndpointCapabilityDefinition } from "@b4drobot/protocol-base";
 export const desktopComputerUseEndpoint: EndpointCapabilityDefinition = {
   id: "desktop.computer",
   version: 1,

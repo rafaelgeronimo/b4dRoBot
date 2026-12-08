@@ -1,14 +1,14 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { SkillsPort } from "@pibot/brain/kit";
-import { avatarColors, defaultAutoCheckForNewBot, unusedAvatar } from "@pibot/brain/kit";
-import type { TeamTemplate } from "@pibot/protocol";
+import type { SkillsPort } from "@b4drobot/brain/kit";
+import { avatarColors, defaultAutoCheckForNewBot, unusedAvatar } from "@b4drobot/brain/kit";
+import type { TeamTemplate } from "@b4drobot/protocol";
 import {
   BotsRepo,
   GroupsRepo,
   GroupVerificationRulesRepo,
   MessagesRepo,
   SidebarRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { TeamSkillPackage } from "./team-archive.ts";
 
 /**
@@ -68,7 +68,7 @@ export interface CreateTeamInput {
 }
 
 /**
- * The single creation step behind every `.pibot` import — a user's file, a built-in role
+ * The single creation step behind every `.b4drobot` import — a user's file, a built-in role
  * ("new Bot from role"), a built-in group template and the profession flow. Runs inside the
  * caller's transaction: Bots with their role mark, norms and starters plus a fixed
  * self-introduction, then groups with the coordinator's fixed welcome (no model call).

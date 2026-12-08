@@ -12,8 +12,8 @@ import {
   windowsReservedRoot,
   windowsSystemTrees,
   windowsWithin,
-} from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+} from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 
 /** Preserve filesystem failures across the runner RPC without sending exception text. */
 async function workspaceMetadata<T>(read: () => Promise<T>, signal: AbortSignal): Promise<T> {

@@ -1,6 +1,6 @@
-import { groupExecutionText } from "@pibot/client-core";
-import type { GroupExecutionReceipt } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import { groupExecutionText } from "@b4drobot/client-core";
+import type { GroupExecutionReceipt } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { RelaxationDetails } from "./RelaxationDetails.tsx";
 import styles from "./receipt.module.css";
 

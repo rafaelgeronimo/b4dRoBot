@@ -1,5 +1,5 @@
-import type { createTranslator, Language } from "@pibot/i18n";
-import type { NetworkProxyConfig, Settings } from "@pibot/protocol";
+import type { createTranslator, Language } from "@b4drobot/i18n";
+import type { NetworkProxyConfig, Settings } from "@b4drobot/protocol";
 import { createContext, useContext } from "react";
 
 export interface SettingsContextValue {

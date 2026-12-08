@@ -4,30 +4,30 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { AgentError, type AgentRuntime, type OpenSessionOptions } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import type { PolicyResult } from "@pibot/policy";
+import { AgentError, type AgentRuntime, type OpenSessionOptions } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import type { PolicyResult } from "@b4drobot/policy";
 import {
   capabilityToolGroups,
   capabilityToolSpecs,
   createPeer,
   Events,
   Methods,
-} from "@pibot/protocol";
-import { RoutineRunsRepo, RoutinesRepo } from "@pibot/routines/store";
+} from "@b4drobot/protocol";
+import { RoutineRunsRepo, RoutinesRepo } from "@b4drobot/routines/store";
 import {
   BotsRepo,
   ConversationsRepo,
   MessagesRepo,
   openDatabase,
   runMigrations,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { ChatService } from "../../../../packages/brain/src/conversations/chat/chat.ts";
 import { createBrainRedactor } from "../../../../packages/brain/src/core/privacy.ts";
 import { LocalService } from "../../../../packages/brain/src/local-service.ts";
 import { createOrchestrationFactory } from "../../../../packages/orchestration/src/index.ts";
 
-const directory = await mkdtemp("/private/tmp/pibot-bg-drain-");
+const directory = await mkdtemp("/private/tmp/b4drobot-bg-drain-");
 const db = openDatabase(join(directory, "synthetic.db"));
 runMigrations(db, process.argv[2]);
 const logger = { info() {}, warn() {}, error() {} } as Logger;

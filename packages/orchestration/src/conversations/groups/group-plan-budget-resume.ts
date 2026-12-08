@@ -1,6 +1,6 @@
-import type { CollaborationPort } from "@pibot/brain/orchestration-kit";
-import { IdSchema, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { MessagesRepo, RunRecoveryRepo } from "@pibot/storage";
+import type { CollaborationPort } from "@b4drobot/brain/orchestration-kit";
+import { IdSchema, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { MessagesRepo, RunRecoveryRepo } from "@b4drobot/storage";
 import { pendingPlanBudgetResume } from "./group-plan-budget-pending.ts";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";

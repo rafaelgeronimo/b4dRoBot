@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 /**
  * The phone reads the computer's run records for the last 3 days only.

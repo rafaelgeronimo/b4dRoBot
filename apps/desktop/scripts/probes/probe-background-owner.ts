@@ -9,7 +9,7 @@ import { connectBackground } from "../../src/main/background/background-connecti
 import { readDescriptor } from "../../src/main/background/background-directory.ts";
 import { createBackgroundOwnerLifecycle } from "../../src/main/background/background-owner-lifecycle.ts";
 
-const root = await mkdtemp("/private/tmp/pibot-bg-owner-");
+const root = await mkdtemp("/private/tmp/b4drobot-bg-owner-");
 const children: ChildProcess[] = [];
 const passed: string[] = [];
 const wait = async (predicate: () => boolean, limit = 5000) => {
@@ -34,7 +34,7 @@ try {
     const directory = join(root, scenario);
     await mkdir(directory, { mode: 0o700 });
     if (scenario === "init-fail-child")
-      await writeFile(join(directory, ".pibot-routine-test"), "PIBOT_ROUTINE_TEST_ONLY", {
+      await writeFile(join(directory, ".b4drobot-routine-test"), "B4DROBOT_ROUTINE_TEST_ONLY", {
         mode: 0o600,
       });
     const child = fork(entry, [directory, scenario], {

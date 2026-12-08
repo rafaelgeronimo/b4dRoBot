@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
+import { base64Bytes, type ImageContent, ImageContentSchema } from "@b4drobot/protocol-base";
 import type { ContextEvent } from "@earendil-works/pi-coding-agent";
-import { base64Bytes, type ImageContent, ImageContentSchema } from "@pibot/protocol-base";
 import type { GroupContextPart, PromptContext } from "../core/types.ts";
 import { fitGroupHeader } from "./group-header.ts";
 import { STATE_MARKER } from "./volatile-state.ts";

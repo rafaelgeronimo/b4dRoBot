@@ -1,4 +1,4 @@
-import type { DeviceView } from "@pibot/remote-contract";
+import type { DeviceView } from "@b4drobot/remote-contract";
 import {
   SettingsLine,
   SettingsRow,
@@ -6,8 +6,8 @@ import {
   useRpc,
   useSettings,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Switch } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../settings/remote.module.css";
 import { EndpointScope } from "./EndpointScope.tsx";

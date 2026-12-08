@@ -36,7 +36,7 @@ export const botBrowserZh = {
   "googleCompat.cancel": "取消",
   "googleCompat.bannerButton": "打开 Google 兼容模式",
   "botBrowser.googleSigninRefused":
-    "Google 不允许在内嵌的浏览器（包括这个 Bot 浏览器）里登录 Google 账号。这不是你的账号或密码有问题，重试也不会通过。要用 Google 的服务，以后请通过 Pi Bot 的官方 Google 连接；如果是想用 Google 账号登录别的网站，请改用那个网站自己的账号或其他登录方式。",
+    "Google 不允许在内嵌的浏览器（包括这个 Bot 浏览器）里登录 Google 账号。这不是你的账号或密码有问题，重试也不会通过。要用 Google 的服务，以后请通过 b4dRoBot 的官方 Google 连接；如果是想用 Google 账号登录别的网站，请改用那个网站自己的账号或其他登录方式。",
   "botBrowser.takeoverStatus": "已接管 {time} · 登录状态会留在{name}的浏览器里",
   "botBrowser.statusWorking": "{name}正在使用浏览器",
   "botBrowser.statusIdle": "{name}用完了浏览器 · 10 分钟没用会自动关掉页面",
@@ -50,7 +50,7 @@ export const botBrowserZh = {
   "botBrowser.loadFailed":
     "这个页面没有打开（{error}），画面是空白的出错页。检查网络或代理设置后重新加载。",
   "botBrowser.loadBlocked":
-    "这个页面被 Pi Bot 拦下了（{error}），画面是空白的出错页。重新加载试试；还不行就检查联网设置。",
+    "这个页面被 b4dRoBot 拦下了（{error}），画面是空白的出错页。重新加载试试；还不行就检查联网设置。",
   "botBrowser.reloadPage": "重新加载",
   "botBrowser.paused": "画面已暂停",
   "botBrowser.unavailable": "这台电脑上暂时不能显示浏览器画面。",
@@ -96,8 +96,8 @@ export const botBrowserZh = {
   "botBrowser.notice.handBackSignedIn": "{took}（登录了 {sites}）· 已交还给{name}",
   "browserExtension.install.title": "让 Bot 用你的 {browser}？",
   "browserExtension.install.description":
-    "装好后，Bot 可以在你的浏览器里用你已有的登录状态。它在自己的「Pi Bot」标签组里操作，提交表单时遵循你设置的权限。当前任务继续使用 Bot 自带的浏览器。",
-  "browserExtension.install.step.open": "在 {browser} 里打开 Pi Bot Browser 的商店页",
+    "装好后，Bot 可以在你的浏览器里用你已有的登录状态。它在自己的「b4dRoBot」标签组里操作，提交表单时遵循你设置的权限。当前任务继续使用 Bot 自带的浏览器。",
+  "browserExtension.install.step.open": "在 {browser} 里打开 b4dRoBot Browser 的商店页",
   "browserExtension.install.step.add": "在商店页点「添加扩展」",
   "browserExtension.install.step.addFirefox": "点「添加到 Firefox」，再在扩展按钮里允许访问网站",
   "browserExtension.install.step.connect": "装好后会自动连上，之后的任务就用你的浏览器",
@@ -119,7 +119,7 @@ export const botBrowserZh = {
   // Page shown inside the Bot browser instead of a blank one ({host}, {error} are plain).
   "botBrowser.page.privateTitle": "已拦截：没有获准的本机或内网地址",
   "botBrowser.page.privateBody":
-    "{host} 指向这台电脑、内网地址或局域网里的设备。Bot 要打开内网页面（包括解析到内网 IP 的内部域名、路由器管理页等）时会先请你确认（可仅本次允许，或记住并随时撤销）；云元数据地址、Pi Bot 自身内部服务、未确认的内网地址和接管时手动输入的本机地址都不会打开。",
+    "{host} 指向这台电脑、内网地址或局域网里的设备。Bot 要打开内网页面（包括解析到内网 IP 的内部域名、路由器管理页等）时会先请你确认（可仅本次允许，或记住并随时撤销）；云元数据地址、b4dRoBot 自身内部服务、未确认的内网地址和接管时手动输入的本机地址都不会打开。",
   "botBrowser.page.notListedTitle": "已拦截：这个网站不在只允许访问的列表里",
   "botBrowser.page.notListedBody":
     "联网设置只允许访问列表里的网站，{host} 不在其中。需要的话，在设置 · 权限 · 联网里把它加进去。",
@@ -164,7 +164,7 @@ export const botBrowserEn: { [K in keyof typeof botBrowserZh]: string } = {
   "googleCompat.cancel": "Cancel",
   "googleCompat.bannerButton": "Turn on Google compatibility mode",
   "botBrowser.googleSigninRefused":
-    "Google doesn't allow signing in to a Google account from embedded browsers like this Bot browser. It isn't your account or password, and trying again won't get through. To use Google services, connect Google later through Pi Bot's official Google connection; to sign in to another site, use that site's own account or another sign-in option.",
+    "Google doesn't allow signing in to a Google account from embedded browsers like this Bot browser. It isn't your account or password, and trying again won't get through. To use Google services, connect Google later through b4dRoBot's official Google connection; to sign in to another site, use that site's own account or another sign-in option.",
   "botBrowser.takeoverStatus": "Taken over for {time} · Sign-ins stay in {name}'s browser",
   "botBrowser.statusWorking": "{name} is using the browser",
   "botBrowser.statusIdle": "{name} is done with the browser · Pages close after 10 minutes unused",
@@ -180,7 +180,7 @@ export const botBrowserEn: { [K in keyof typeof botBrowserZh]: string } = {
   "botBrowser.loadFailed":
     "This page didn't load ({error}), so the view shows a blank error page. Check the network or proxy settings, then reload.",
   "botBrowser.loadBlocked":
-    "Pi Bot stopped this page ({error}), so the view shows a blank error page. Try reloading; if that doesn't help, check the network settings.",
+    "b4dRoBot stopped this page ({error}), so the view shows a blank error page. Try reloading; if that doesn't help, check the network settings.",
   "botBrowser.reloadPage": "Reload",
   "botBrowser.paused": "View paused",
   "botBrowser.unavailable": "The browser view isn't available on this computer yet.",
@@ -226,8 +226,8 @@ export const botBrowserEn: { [K in keyof typeof botBrowserZh]: string } = {
   "botBrowser.notice.handBackSignedIn": "{took} (signed in to {sites}) · Handed back to {name}",
   "browserExtension.install.title": "Let the Bot use your {browser}?",
   "browserExtension.install.description":
-    "With the extension, Bots can use your existing sign-ins in your browser. They work in their own Pi Bot tab group and follow your permissions when submitting forms. This task continues in the built-in Bot browser.",
-  "browserExtension.install.step.open": "Open Pi Bot Browser’s store page in {browser}",
+    "With the extension, Bots can use your existing sign-ins in your browser. They work in their own b4dRoBot tab group and follow your permissions when submitting forms. This task continues in the built-in Bot browser.",
+  "browserExtension.install.step.open": "Open b4dRoBot Browser’s store page in {browser}",
   "browserExtension.install.step.add": "Choose the store’s add or install button",
   "browserExtension.install.step.addFirefox":
     "Choose “Add to Firefox”, then allow website access from the extension button",
@@ -239,7 +239,7 @@ export const botBrowserEn: { [K in keyof typeof botBrowserZh]: string } = {
     "The store page is open in {browser}. This changes to connected once the extension is added.",
   "browserExtension.install.success": "Your {browser} is connected",
   "browserExtension.install.successNote":
-    "Pi Bot will use it from now on. Change this in Settings › Browser.",
+    "b4dRoBot will use it from now on. Change this in Settings › Browser.",
   "browserExtension.install.failed": "The extension hasn’t connected yet",
   "browserExtension.install.failedNote":
     "If you added it, check that its toolbar button says Connected, or open the store page again. This task continues in the Bot browser.",
@@ -251,7 +251,7 @@ export const botBrowserEn: { [K in keyof typeof botBrowserZh]: string } = {
   "botBrowser.notice.someone": "the Bot",
   "botBrowser.page.privateTitle": "Blocked: a local or private address that wasn't allowed",
   "botBrowser.page.privateBody":
-    "{host} points to this computer, an intranet address, or a device on your local network. Before the Bot opens a private-network page (including internal domains that resolve to a private IP or a router admin page), it asks for your approval (allow for this task or remember and revoke anytime). Cloud metadata endpoints, Pi Bot's own internal services, unapproved private addresses, and local addresses typed during a takeover remain blocked.",
+    "{host} points to this computer, an intranet address, or a device on your local network. Before the Bot opens a private-network page (including internal domains that resolve to a private IP or a router admin page), it asks for your approval (allow for this task or remember and revoke anytime). Cloud metadata endpoints, b4dRoBot's own internal services, unapproved private addresses, and local addresses typed during a takeover remain blocked.",
   "botBrowser.page.notListedTitle": "Blocked: this website isn't on the allowed list",
   "botBrowser.page.notListedBody":
     "Network settings only allow the websites on the list, and {host} isn't one of them. You can add it in Settings · Permissions · Network.",

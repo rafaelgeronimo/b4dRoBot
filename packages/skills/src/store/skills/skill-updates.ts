@@ -4,7 +4,7 @@ import {
   SkillUpdatePendingSchema,
   type SkillUpdatePrevious,
   SkillUpdatePreviousSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 /** Which table the skill lives in: both use their own id space. */
 export type SkillUpdateScope = "bot" | "group";

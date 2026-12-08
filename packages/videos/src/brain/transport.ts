@@ -1,12 +1,12 @@
-import { type NetworkProxy, withPublicDownload } from "@pibot/execution";
+import { type NetworkProxy, withPublicDownload } from "@b4drobot/execution";
 import {
   base64Bytes,
   base64Schema,
   FILE_LIMIT,
   IMAGE_LIMIT,
   type VideoApi,
-} from "@pibot/protocol-base";
-import type { VideoJob } from "@pibot/videos-contract";
+} from "@b4drobot/protocol-base";
+import type { VideoJob } from "@b4drobot/videos-contract";
 import {
   AgnesQueueFull,
   httpErrorText,

@@ -1,8 +1,8 @@
-import { budgetAmount } from "@pibot/client-core";
-import type { GroupPlanCard, GroupPlanProgress as Progress } from "@pibot/protocol";
-import { BotAvatar, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, type DotState, StatusDot } from "@pibot/ui";
-import { useChangesLink } from "@pibot/workspaces/ui";
+import { budgetAmount } from "@b4drobot/client-core";
+import type { GroupPlanCard, GroupPlanProgress as Progress } from "@b4drobot/protocol";
+import { BotAvatar, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, type DotState, StatusDot } from "@b4drobot/ui";
+import { useChangesLink } from "@b4drobot/workspaces/ui";
 import { useEffect, useRef, useState } from "react";
 import { BudgetRaise } from "../../receipt/RunReceipt.tsx";
 import { useRunReceipt } from "../../receipt/receipt-store.ts";

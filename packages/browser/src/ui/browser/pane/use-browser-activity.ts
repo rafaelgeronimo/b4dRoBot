@@ -1,5 +1,5 @@
-import type { BrowserState } from "@pibot/browser-contract/full";
-import { type Peer, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { BrowserState } from "@b4drobot/browser-contract/full";
+import { type Peer, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 /** While the Bot is answering, re-read now and then in case a browser event was missed. */

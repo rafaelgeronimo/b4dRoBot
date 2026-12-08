@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { CheckpointCapture, FileRestore } from "@pibot/workspaces-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { CheckpointCapture, FileRestore } from "@b4drobot/workspaces-contract/full";
 
 export function checkpointNotice(
   capture: CheckpointCapture | undefined,

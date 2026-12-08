@@ -5,10 +5,10 @@ import {
   auditSummary,
   runOriginFacts,
   storedRunOrigin,
-} from "@pibot/client-core";
-import type { AuditEntry } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip, Icon } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { AuditEntry } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { useRunReceipt } from "../receipt/receipt-store.ts";
 import { RunLogButton } from "../run-log/Viewer.tsx";

@@ -39,14 +39,14 @@ export function registerPromptContext(pi: ExtensionAPI, state?: PromptState) {
   pi.on("before_agent_start", (event) => {
     // Both user and custom triggers start a new run in pi 1.7.0. Reset once here,
     // never per turn; custom messages queued into an active run do not fire this hook.
-    delete event.systemPromptOptions.sections.pibot_secrets;
-    delete event.systemPromptOptions.sections.pibot_memory;
-    delete event.systemPromptOptions.sections.pibot_workplace;
-    delete event.systemPromptOptions.sections.pibot_project;
-    delete event.systemPromptOptions.sections.pibot_execution;
-    delete event.systemPromptOptions.sections.pibot_routine;
-    delete event.systemPromptOptions.sections.pibot_routine_resume;
-    delete event.systemPromptOptions.sections.pibot_group;
+    delete event.systemPromptOptions.sections.b4drobot_secrets;
+    delete event.systemPromptOptions.sections.b4drobot_memory;
+    delete event.systemPromptOptions.sections.b4drobot_workplace;
+    delete event.systemPromptOptions.sections.b4drobot_project;
+    delete event.systemPromptOptions.sections.b4drobot_execution;
+    delete event.systemPromptOptions.sections.b4drobot_routine;
+    delete event.systemPromptOptions.sections.b4drobot_routine_resume;
+    delete event.systemPromptOptions.sections.b4drobot_group;
     // SEC: memory, working location, project notes and a workflow skill's text are not system
     // content (they can carry what the Bot read from pages, files or a plugin); they ride in the
     // run's context reference message instead. The deletes above still clear the sections that
@@ -54,13 +54,13 @@ export function registerPromptContext(pi: ExtensionAPI, state?: PromptState) {
     references.reset(contextBlocks(state.current, state.workflowSkill));
     states.reset();
     profile = groupProfile(state.current?.group, state.maxBytes ?? 64000);
-    if (profile) event.systemPromptOptions.sections.pibot_group = profile;
+    if (profile) event.systemPromptOptions.sections.b4drobot_group = profile;
     if (state.current?.availableSecrets)
-      event.systemPromptOptions.sections.pibot_secrets = state.current.availableSecrets;
+      event.systemPromptOptions.sections.b4drobot_secrets = state.current.availableSecrets;
     // Execution state and routine results change between turns (a TODO update bumps the plan
     // version). They ride along as transient messages instead (`RunStates`, `RunReferences`), so
     // a mid-conversation change cannot invalidate the cached prefix that starts with this prompt.
-    event.systemPromptOptions.sections.pibot_state_notice = STATE_NOTICE;
+    event.systemPromptOptions.sections.b4drobot_state_notice = STATE_NOTICE;
   });
   pi.on(
     "before_provider_request",
@@ -106,7 +106,7 @@ export function registerPromptContext(pi: ExtensionAPI, state?: PromptState) {
         canSee: ctx.model?.input.includes("image") === true,
         maxBytes,
       });
-      // Pi Bot's own limits: append-only state messages for every provider (the provider hook sends
+      // b4dRoBot's own limits: append-only state messages for every provider (the provider hook sends
       // them as developer messages on Responses APIs), shown before the user's message.
       const placed = states.apply(messages, state.current);
       stateTexts = placed.texts;

@@ -1,7 +1,7 @@
-import type { ReplyCards } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Icon, IconTile } from "@pibot/ui";
+import type { ReplyCards } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import cardStyles from "./chat-cards.module.css";
 import styles from "./execution.module.css";

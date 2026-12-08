@@ -2,7 +2,7 @@
 
 On this page:
 
-- [About Pi Bot](#about-pi-bot)
+- [About b4dRoBot](#about-b4drobot)
 - [Download and installation](#download-and-installation)
 - [Models and keys](#models-and-keys)
 - [Folders and commands](#folders-and-commands)
@@ -12,16 +12,16 @@ On this page:
 - [Runners and the phone](#runners-and-the-phone)
 - [Other](#other)
 
-## About Pi Bot
+## About b4dRoBot
 
-**What is Pi Bot?**
-Pi Bot is a multi-Bot desktop app that runs on your own computer. It supports macOS, Windows and Linux, and its code is open source under Apache-2.0. Bots can work together in a group, handle files, review code changes and run routines. The desktop app works on its own, with optional Android and runner pairing. See [1 · Getting started](01-getting-started.md) and [6 · Group chats](06-groups.md).
+**What is b4dRoBot?**
+b4dRoBot is a multi-Bot desktop app that runs on your own computer. It supports macOS, Windows and Linux, and its code is open source under Apache-2.0. Bots can work together in a group, handle files, review code changes and run routines. The desktop app works on its own, with optional Android and runner pairing. See [1 · Getting started](01-getting-started.md) and [6 · Group chats](06-groups.md).
 
-**Can Pi Bot work entirely offline?**
+**Can b4dRoBot work entirely offline?**
 Configure Ollama on the same computer to keep model requests on that machine. Features that use the internet, such as web search and connected external apps, still need a network connection. See [9 · Models and keys](09-models-and-keys.md#local-models-and-custom-gateways) and [13 · Privacy and security](13-privacy-and-security.md).
 
-**Can Claude Code or Codex work in Pi Bot?**
-Yes. Coding agents already installed on your computer, such as Claude Code, Codex, Cursor, OpenCode and Antigravity, can join as Bots and share work with other Bots in one group, for example one writes the code and another reviews it. They use their own sign-in and billing, run in Pi Bot's sandbox, have every request judged by Pi Bot's permission rules, and their commands go into the activity records. See [2 · External agents](02-bots-and-roles.md#external-agents).
+**Can Claude Code or Codex work in b4dRoBot?**
+Yes. Coding agents already installed on your computer, such as Claude Code, Codex, Cursor, OpenCode and Antigravity, can join as Bots and share work with other Bots in one group, for example one writes the code and another reviews it. They use their own sign-in and billing, run in b4dRoBot's sandbox, have every request judged by b4dRoBot's permission rules, and their commands go into the activity records. See [2 · External agents](02-bots-and-roles.md#external-agents).
 
 **Can I approve from my phone when I'm away from the computer?**
 Yes. With an Android phone paired, you get a notification when a Bot needs your approval; allow or deny it on the phone and the task on your computer carries on. The phone also shows task progress and lets you message your Bots. See [11 · Phone app](11-phone-app.md#chats-tasks-and-approvals).
@@ -30,7 +30,7 @@ Yes. With an Android phone paired, you get a notification when a Bot needs your 
 The iOS code is open source and shared with the Android app, supporting pairing, chats and Face ID approvals on iPhone. The 0.2.0 iOS build has been submitted for Apple review and TestFlight will open on the website once approved; if you have a Mac with Xcode, you can also build it yourself now. See [11 · Phone app](11-phone-app.md#ios-submitted-for-apple-review-or-build-it-yourself).
 
 **Can I talk to Bots from Telegram, Slack, Feishu, WeCom, DingTalk or Discord?**
-Yes. Connect any of those six platforms in Settings › Remote access › Messaging apps to chat with Pi and other Bots, switch Bots or groups with `/`, send images and files, and tap approvals. Connections go directly from your computer to each platform with no Pi Bot server in between, and only the owner can answer approvals. See [17 · Messaging apps](17-messaging-apps.md).
+Yes. Connect any of those six platforms in Settings › Remote access › Messaging apps to chat with RoBot and other Bots, switch Bots or groups with `/`, send images and files, and tap approvals. Connections go directly from your computer to each platform with no b4dRoBot server in between, and only the owner can answer approvals. See [17 · Messaging apps](17-messaging-apps.md).
 
 ## Download and installation
 
@@ -38,7 +38,7 @@ Yes. Connect any of those six platforms in Settings › Remote access › Messag
 Choose **Window → Reload Window**, or press Command+Shift+R on macOS or Ctrl+Shift+R on Windows and Linux. This reloads the main window while background tasks keep running.
 
 **Which installer should I choose?**
-Choose an installer from the [download page](https://pibot.space/en/download/). On a Mac, use Apple menu → About This Mac to check whether it uses Apple silicon or Intel. Choose EXE for Windows, DEB for Debian or Ubuntu (AppImage for other Linux distributions), and APK for Android. Install a runner on a computer that will only execute delegated work.
+This copy publishes no installers: build them from the source (see the [README](../../../README.md)). Choose EXE for Windows, DEB for Debian or Ubuntu (AppImage for other Linux distributions), and APK for Android. Install a runner on a computer that will only execute delegated work.
 
 **macOS asks about the keychain or cannot verify an older build. What should I do?**
 Starting with 0.2.0, macOS releases are signed and notarized with an Apple Developer ID. When upgrading from an earlier build, choose **Always Allow** if macOS asks for Keychain access, and re-enable Accessibility and Screen Recording in Settings › Computer use. For older unnotarized builds that say macOS cannot verify the app, try opening it once and click **Open Anyway** under System Settings → Privacy & Security. See [1 · Install](01-getting-started.md#macos).
@@ -51,14 +51,14 @@ A working model. The welcome flow offers a recommended route (OpenRouter in Engl
 **Save & test fails and says the key is invalid.**
 Check that you copied the whole key (no extra spaces), that it belongs to this provider, and that the account still has balance or quota. A key just created in the provider's console can take a moment to become active. Paste the new key and **Save & test** again.
 
-**Pi Bot can't reach the model provider.**
-If your network needs a proxy, turn on **Use proxy** in Settings › General › Network proxy (or under **Need a proxy? Set up a network proxy** in the welcome flow), enter the address and click **Test connection**. Pi Bot never uses the system proxy on its own; if this computer is already using one, the address is filled in and takes effect once you turn the switch on.
+**b4dRoBot can't reach the model provider.**
+If your network needs a proxy, turn on **Use proxy** in Settings › General › Network proxy (or under **Need a proxy? Set up a network proxy** in the welcome flow), enter the address and click **Test connection**. b4dRoBot never uses the system proxy on its own; if this computer is already using one, the address is filled in and takes effect once you turn the switch on.
 
 **My ChatGPT plan says "Usage limit reached".**
 The plan's allowance is used up for now. Manage usage in ChatGPT, or save an API key in Settings › Models & API keys › OpenAI and switch the Bot to a model from the **OpenAI** group.
 
 **The work receipt shows the cost as "Unknown".**
-Some providers and custom gateways don't publish pricing, so Pi Bot doesn't estimate and shows how many requests had no pricing.
+Some providers and custom gateways don't publish pricing, so b4dRoBot doesn't estimate and shows how many requests had no pricing.
 
 ## Folders and commands
 
@@ -93,7 +93,7 @@ It is waiting for earlier steps to finish, or for a check result or your confirm
 **What happens to a running command when I pause a group?**
 A command running inside a step is stopped and progress is kept. After **Continue**, the Bot that picks up knows which command was cut off and reruns it. Background services (such as a local preview) aren't affected by the pause; to stop one, click **Stop** on its background command card (see [Pause and continue](06-groups.md#pause-and-continue)).
 
-**Pi Bot says it needs to install Git.**
+**b4dRoBot says it needs to install Git.**
 This card appears on macOS and Linux when Git isn't installed. Click **Install** and follow the prompts (Linux asks for an administrator password), or click **Not now** and group steps take turns instead. The Windows installer includes Git, so there's nothing to install there (see [4 · Git](04-folders-and-changes.md#git)).
 
 ## Routines
@@ -101,8 +101,8 @@ This card appears on macOS and Linux when Git isn't installed. Click **Install**
 **A routine didn't run on time.**
 
 - The computer was asleep: Settings › Routines › **Tasks missed while the computer sleeps** decides what happens (catch up, skip or ask).
-- Pi Bot was quit completely: routines stop by default. Choose **After you quit Pi Bot: Keep running schedules** in Settings › Routines, or **Background only** in Settings › General › Startup so Pi Bot starts in the background when you sign in.
-- **Pause after 7 days away** is on and you haven't opened Pi Bot for more than 7 days.
+- b4dRoBot was quit completely: routines stop by default. Choose **After you quit b4dRoBot: Keep running schedules** in Settings › Routines, or **Background only** in Settings › General › Startup so b4dRoBot starts in the background when you sign in.
+- **Pause after 7 days away** is on and you haven't opened b4dRoBot for more than 7 days.
 - The routine is disabled: check the switch on its card on the Routines page.
 
 **A routine is stuck waiting for me.**
@@ -112,15 +112,15 @@ It's waiting for an approval. Handle it in the Inbox, or add **Preauthorizations
 
 **A runner shows as offline.**
 
-- Make sure the machine is on and the runner is running: `pibot runner status`. On Linux you can also run `systemctl --user status pibot-runner`.
+- Make sure the machine is on and the runner is running: `b4drobot runner status`. On Linux you can also run `systemctl --user status b4drobot-runner`.
 - Both ends must use the same relay, and **Allow paired devices to connect** must be on on the computer.
 - The runner reconnects by itself when the network is back. While it's offline you can't pick its folders and steps waiting for it fail; retry once it's online, or switch to a local folder.
 
 **The pairing code is invalid.**
-Codes expire after 10 minutes and work once. Run `pibot runner pair` again on the runner and copy the whole code.
+Codes expire after 10 minutes and work once. Run `b4drobot runner pair` again on the runner and copy the whole code.
 
 **The phone keeps showing "Computer offline".**
-The computer must be on with Pi Bot running (closing the window is fine, quitting completely isn't), and **Allow paired devices to connect** must be on in Settings › Remote access. If the phone uses a VPN, let Pi Bot bypass it, otherwise only the relay path works. Android battery saving can cut background connections: set the app's Battery setting to Unrestricted, or turn on **Stay connected**.
+The computer must be on with b4dRoBot running (closing the window is fine, quitting completely isn't), and **Allow paired devices to connect** must be on in Settings › Remote access. If the phone uses a VPN, let b4dRoBot bypass it, otherwise only the relay path works. Android battery saving can cut background connections: set the app's Battery setting to Unrestricted, or turn on **Stay connected**.
 
 **A Bot doesn't reply while the computer is offline.**
 That Bot doesn't have offline replies on, or its model can't run on the phone (subscription sign-ins, cloud provider credentials and custom request headers stay on the computer). Check on the computer under Settings › Remote access › this phone › **When this computer is offline**.
@@ -130,8 +130,8 @@ That Bot doesn't have offline replies on, or its model can't run on the phone (s
 **How do I change the language or use dark mode?**
 Switch them right in your avatar menu, or in Settings › General › Language & appearance. The language setting changes menus and buttons only; Bots reply in the language you write to them in.
 
-**Is Pi Bot still running after I close the window?**
+**Is b4dRoBot still running after I close the window?**
 Yes. It keeps running in the tray / menu bar and routines keep running. To quit completely, use **Quit completely** in the tray menu.
 
-**Pi Bot says the system secret store is unavailable.**
-Pi Bot encrypts keys with the system secret store. On Linux that needs a running keyring service (such as GNOME Keyring or KWallet); make sure you're in a desktop session, then restart Pi Bot.
+**b4dRoBot says the system secret store is unavailable.**
+b4dRoBot encrypts keys with the system secret store. On Linux that needs a running keyring service (such as GNOME Keyring or KWallet); make sure you're in a desktop session, then restart b4dRoBot.

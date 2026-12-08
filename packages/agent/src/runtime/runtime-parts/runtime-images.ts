@@ -3,7 +3,7 @@ import {
   canonicalImageModelId,
   ImageContentSchema,
   MAX_ATTACHMENTS,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { AgentError, mapAgentError } from "../../core/errors.ts";
 import type { AgentRuntime } from "../../core/types.ts";
 import { imageInfo } from "../../images/image-catalog.ts";

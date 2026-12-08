@@ -1,6 +1,6 @@
-import { type ChatPeer, readGroupApprovals } from "@pibot/client-core";
-import type { Approval } from "@pibot/protocol";
-import { optional } from "@pibot/renderer-kit";
+import { type ChatPeer, readGroupApprovals } from "@b4drobot/client-core";
+import type { Approval } from "@b4drobot/protocol";
+import { optional } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useGroupApprovals(

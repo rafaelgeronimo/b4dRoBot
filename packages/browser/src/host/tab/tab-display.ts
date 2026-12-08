@@ -1,4 +1,4 @@
-import type { HostBrowserInputEvent } from "@pibot/browser-contract/full";
+import type { HostBrowserInputEvent } from "@b4drobot/browser-contract/full";
 import type { BrowserWindow, Rectangle } from "../platform.ts";
 import type { BotTabOperations } from "../tab.ts";
 import type { BrowserFrame } from "../types.ts";

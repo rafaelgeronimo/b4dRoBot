@@ -1,4 +1,4 @@
-import type { BrainCapability, ImagesPort } from "@pibot/brain/kit";
+import type { BrainCapability, ImagesPort } from "@b4drobot/brain/kit";
 import { ImageArtifactService } from "./artifacts/image-artifact-service.ts";
 import { imageBotName } from "./artifacts/image-name.ts";
 import { requireImageModel } from "./artifacts/image-preflight.ts";

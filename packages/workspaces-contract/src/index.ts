@@ -1,4 +1,4 @@
-import { GroupTopicMethods, type Params, type Payload, type Result } from "@pibot/protocol-base";
+import { GroupTopicMethods, type Params, type Payload, type Result } from "@b4drobot/protocol-base";
 import { type ChangesEvents, ChangesMethods } from "./api/changes.ts";
 import { FileCheckpointMethods } from "./api/file-checkpoints.ts";
 import { ManagedWorktreeMethods } from "./api/managed-worktrees.ts";

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryOwner, MemoryRecallSnapshot } from "@pibot/protocol-base";
+import type { MemoryOwner, MemoryRecallSnapshot } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export interface RecallMemory extends MemoryOwner {

@@ -4,10 +4,10 @@ import {
   useNavigation,
   useRpc,
   useWorkspace,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 
 /**
- * Opens a topic by its conversation id (a `pibot://topic/...` reference or a proposal's source).
+ * Opens a topic by its conversation id (a `b4drobot://topic/...` reference or a proposal's source).
  * The id is model- or database-supplied, so the target is resolved through the existing locale
  * listing before navigating; an unknown one reports instead of leaving the user on a blank page.
  */

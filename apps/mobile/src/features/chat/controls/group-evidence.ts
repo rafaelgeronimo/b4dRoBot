@@ -5,7 +5,7 @@ import {
   PREVIEW_DATA_CHUNK,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { MobileRuntime } from "../../../runtime/runtime.ts";
 import type { Caller } from "./scope.ts";
 
@@ -13,7 +13,7 @@ export type {
   GroupEvidenceCriterion,
   GroupEvidenceSource,
   GroupEvidenceStep,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export function isGroupEvidenceUnavailable(error: unknown) {
   return (

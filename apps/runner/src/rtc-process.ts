@@ -6,7 +6,7 @@ import {
   type DataChannelLike,
   type RtcPeerFactory,
   RtcStateSchema,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import type { RtcRequest } from "./rtc-child.ts";
 
 const CLOSE_MS = 2_000;
@@ -16,7 +16,7 @@ type Request = RtcRequest extends infer T ? (T extends RtcRequest ? Omit<T, "id"
 export function forkRtcChild() {
   const sea = isSea();
   return fork(
-    sea ? "--pibot-internal" : fileURLToPath(new URL("./rtc-child-entry.ts", import.meta.url)),
+    sea ? "--b4drobot-internal" : fileURLToPath(new URL("./rtc-child-entry.ts", import.meta.url)),
     sea ? ["rtc"] : [],
     {
       serialization: "advanced",

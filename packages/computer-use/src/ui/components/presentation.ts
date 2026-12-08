@@ -1,4 +1,4 @@
-import { computerToolKey } from "@pibot/client-core";
+import { computerToolKey } from "@b4drobot/client-core";
 import {
   BOT_BROWSER_APP_ID,
   type ComputerState,
@@ -6,8 +6,8 @@ import {
   RpcError,
   RpcErrorCodes,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
-import type { TranslationKey } from "@pibot/i18n";
+} from "@b4drobot/computer-use-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
 
 /**
  * brain handlers for `computer.*` land in parallel tasks; a missing handler is a temporary
@@ -48,7 +48,7 @@ export function computerErrorKey(error: unknown): TranslationKey {
     : "computerUse.error.failed";
 }
 
-export { computerToolKey } from "@pibot/client-core";
+export { computerToolKey } from "@b4drobot/client-core";
 export const isComputerTool = (tool: string) => computerToolKey(tool) !== undefined;
 
 /** Operating the desktop, not the Bot browser (whose tools share the computer step log). */

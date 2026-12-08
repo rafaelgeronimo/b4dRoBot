@@ -10,7 +10,7 @@ const local = (path) => fileURLToPath(new URL(path, import.meta.url));
 // into a real brain on a temporary data directory; it runs under the probe TypeScript loader.
 // --notify checks the notification decisions, push/local de-duplication and the unlock
 // gate against the desktop's real push sender; same loader, no network.
-// --phone-data runs the Bot's phone tools and share-to-Pi-Bot against a real brain with
+// --phone-data runs the Bot's phone tools and share-to-b4dRoBot against a real brain with
 // the remote capability over the in-memory link, the phone side being the app's own handler.
 // --records runs the phone's run-records sync, log pages and chat targets through the
 // desktop's real phone gateway (allowlist, 3-day window, page caps) on an in-memory wire.
@@ -49,7 +49,7 @@ const filesEntry = `import { runFilesScenario } from ${JSON.stringify(local("../
 import { isPhoneMethod, restrictPhoneParams } from ${JSON.stringify(local("../../../packages/remote/src/brain/rpc/allowlist.ts"))};
 import { previewChunks } from ${JSON.stringify(local("../../../packages/remote/src/brain/rpc/preview-chunks.ts"))};
 export const run = () => runFilesScenario({ isPhoneMethod, restrictPhoneParams }, previewChunks);`;
-const directory = await mkdtemp(join(tmpdir(), "pibot-mobile-probe-"));
+const directory = await mkdtemp(join(tmpdir(), "b4drobot-mobile-probe-"));
 try {
   const outfile = join(directory, "scenario.mjs");
   await build({
@@ -87,7 +87,7 @@ try {
           // The VPN hint (network-hint.ts) reads Expo's network state and the Android module;
           // both load React Native, so the Node scenarios report "no VPN" instead.
           builder.onResolve(
-            { filter: /^expo-network$|modules\/pibot-android\/index\.ts$/ },
+            { filter: /^expo-network$|modules\/b4drobot-android\/index\.ts$/ },
             (args) => ({
               path: args.path.startsWith("expo-network") ? "network" : "android",
               namespace: "native-stub",
@@ -102,7 +102,7 @@ try {
                     'export async function getIpAddressAsync() { return "0.0.0.0"; }',
                     "export function addNetworkStateListener() { return { remove() {} }; }",
                   ].join("\n")
-                : "export const pibotAndroid = null;",
+                : "export const b4drobotAndroid = null;",
             loader: "js",
           }));
         },

@@ -1,6 +1,6 @@
-import type { Bot, Group, MethodResults } from "@pibot/protocol";
-import { useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import type { Bot, Group, MethodResults } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import type { PublicRun } from "../data.ts";
 import styles from "../group.module.css";

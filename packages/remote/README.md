@@ -1,6 +1,6 @@
 # 手机远控桌面能力
 
-入口为 `@pibot/remote/brain`、`/store`、`/ui`，开发夹具只从 `/dev` 显式导入。生产默认装配 @pibot/link 真实适配器；远控仍默认关闭，未启用时不创建长期密钥或中继连接。官方部署地址未配置，用户可填写自建 wss 中继。`kind: development` 的适配器在非开发 brain 被拒绝。
+入口为 `@b4drobot/remote/brain`、`/store`、`/ui`，开发夹具只从 `/dev` 显式导入。生产默认装配 @b4drobot/link 真实适配器；远控仍默认关闭，未启用时不创建长期密钥或中继连接。官方部署地址未配置，用户可填写自建 wss 中继。`kind: development` 的适配器在非开发 brain 被拒绝。
 
 ## 接入点
 
@@ -26,7 +26,7 @@
 
 - `src/brain/rpc/allowlist.ts` 明列方法/事件（含对话控制：话题切换 / 新建、话题工作位置、执行 / 只规划、计划、改动与撤回、YOLO、插话 / 排队、从这里重试、选择卡、整理上下文、运行信息）。参数另外拒绝附件、图片引用、新话题的目录 / 模式、执行预算、群新话题选目录、重试模型切换与扩展授权参数；电脑/登录/草稿审批要求在桌面处理。另有只读预览：`remote.preview.read`（网关对一次 kernel `preview.read` 切片，`rpc/preview-chunks.ts`）、`office.preview`（`limit` ≤ 50）、`changes.diff` / `changes.lines`（只允许 `scope: "turn"`，`count` ≤ 500）；`preview.open` / `office.open` 不开放。
 - `src/brain/rpc/allowlist.ts` 明列方法/事件（含对话控制：话题切换 / 新建、话题工作位置、执行 / 只规划、计划、改动与撤回、YOLO、插话 / 排队、从这里重试、选择卡、整理上下文、运行信息）。参数另外拒绝附件、图片引用、新话题的目录 / 模式、执行预算、群新话题选目录、重试模型切换与扩展授权参数；电脑/登录/草稿审批要求在桌面处理。
-- 手机浏览器：`remote.browser.{frame,stop,takeover,input,navigate}` 只在网关处理，交给每个会话一个的 `src/brain/browser/phone-browser.ts`，再经浏览器能力的 `browser.remote` 端口（`ctx.ports`，类型在 `@pibot/browser-contract`）进入桌面同一个浏览器视图服务。帧拉取式、只留最新；点按以帧比例上传并在这里换算成页面坐标；离开页面、`foreground:false`、网关关闭、30 秒无请求时交还接管。`frame` / `input` 不逐条写 `remote.request`（观看起止与接管交还另记）。
+- 手机浏览器：`remote.browser.{frame,stop,takeover,input,navigate}` 只在网关处理，交给每个会话一个的 `src/brain/browser/phone-browser.ts`，再经浏览器能力的 `browser.remote` 端口（`ctx.ports`，类型在 `@b4drobot/browser-contract`）进入桌面同一个浏览器视图服务。帧拉取式、只留最新；点按以帧比例上传并在这里换算成页面坐标；离开页面、`foreground:false`、网关关闭、30 秒无请求时交还接管。`frame` / `input` 不逐条写 `remote.request`（观看起止与接管交还另记）。
 - 事件只给手机集合，独立序号缓冲最多 200 条/2 MiB payload；离线不缓存 token delta/工具流，重连补终态后重新取历史。过期游标、大响应返回 resumeUnavailable，不取全局桌面缓冲。
 - 每连接 16 个在途请求、内核私有回环 16 个请求，应用明文帧预算 900000 字节，为 link 编码/AEAD 留余量。dispose 不代表已接纳动作被取消，必须等待真实 handler 响应再释放资源。
 - 请求审计 `remote.request` 含 actor=phone、deviceId、固定 method/outcome；桌面管理/推送另记 remote.changed。原工具/审批审计和 policy/permit 路径保留，不将 phone 塞进 user/yolo 授权判据。
@@ -39,7 +39,7 @@
 
 该探针仅验证追加迁移、真实仓储、schema Peer 回环、gateway、去重/未知回执、过滤补发、byte budget、审计回调及撤销；无网络/密钥库/模型，也不启动真实 brain。`dev/transport/memory.ts` 仅供隔离探针，没有加密或身份验证，不能作为端到端安全验收。
 
-`node --import ./tools/dev/ts-hooks.mjs packages/remote/dev/acceptance.ts` 通过真实 brain + @pibot/link + 本机 wrangler（经官方关闭遥测的工具入口）+ 假模型/假 Expo 验证配对、列 Bot、流式、允许真实写审批、停止、拒绝审计、推送与撤销。开发只把 wss://relay.invalid 映射到随机 loopback 端口，不放宽生产 URL 校验。无 GUI 生命周期、宿主唤醒租约、系统钥匙串和三平台窗口/休眠仍需后续验收。
+`node --import ./tools/dev/ts-hooks.mjs packages/remote/dev/acceptance.ts` 通过真实 brain + @b4drobot/link + 本机 wrangler（经官方关闭遥测的工具入口）+ 假模型/假 Expo 验证配对、列 Bot、流式、允许真实写审批、停止、拒绝审计、推送与撤销。开发只把 wss://relay.invalid 映射到随机 loopback 端口，不放宽生产 URL 校验。无 GUI 生命周期、宿主唤醒租约、系统钥匙串和三平台窗口/休眠仍需后续验收。
 
 ## 已完成的 link 对接协议
 

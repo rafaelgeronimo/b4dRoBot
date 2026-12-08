@@ -2,7 +2,7 @@ import type {
   EndpointCapabilityDefinition,
   EndpointCapabilityRow,
   EndpointPresence,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export function endpointCapabilityView(
   row: EndpointCapabilityRow,

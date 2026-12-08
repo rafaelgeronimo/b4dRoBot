@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
-import { chatGPTPlanModels } from "@pibot/agent";
-import { auditProviderName, type BrainCapability, type ModelProvidersPort } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/models-contract/full";
-import { AuditRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+import { chatGPTPlanModels } from "@b4drobot/agent";
+import {
+  auditProviderName,
+  type BrainCapability,
+  type ModelProvidersPort,
+} from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/models-contract/full";
+import { AuditRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { moveChatGPTPlanOffOpenAI } from "../store/index.ts";
 import { ProviderAuth } from "./auth/provider-auth.ts";
 import { registerProviderAuthRpc } from "./auth/provider-auth-rpc.ts";

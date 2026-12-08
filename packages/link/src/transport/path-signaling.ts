@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol-base";
+import type { Port } from "@b4drobot/protocol-base";
 import { utf8 } from "../core/bytes.ts";
 import { type PathControl, PathControlSchema } from "./path-control.ts";
 

@@ -1,5 +1,5 @@
-import type { createTranslator, Language } from "@pibot/i18n";
-import { avatarColors } from "@pibot/renderer-kit";
+import type { createTranslator, Language } from "@b4drobot/i18n";
+import { avatarColors } from "@b4drobot/renderer-kit";
 import { routineTime } from "../format-time.ts";
 import type { RunView } from "./RunHistory.tsx";
 import type { PlannedPoint } from "./timeline-data.ts";

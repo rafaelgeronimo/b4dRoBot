@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { HostComputerGrant } from "@pibot/protocol-base";
+import type { HostComputerGrant } from "@b4drobot/protocol-base";
 import { ComputerError } from "../core/errors.ts";
 
 export interface GrantScope {

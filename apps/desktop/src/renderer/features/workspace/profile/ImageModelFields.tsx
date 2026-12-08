@@ -1,11 +1,11 @@
-import type { ImageModelInfo, Provider } from "@pibot/protocol";
+import type { ImageModelInfo, Provider } from "@b4drobot/protocol";
 import {
   botPanelStyles as panelStyles,
   useComboboxText,
   useNavigation,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Combobox, type ComboboxOption, IconTile } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Combobox, type ComboboxOption, IconTile } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import styles from "../workspace.module.css";
 

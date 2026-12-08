@@ -1,4 +1,4 @@
-import type { CapabilityContext, SkillsPort } from "@pibot/brain/kit";
+import type { CapabilityContext, SkillsPort } from "@b4drobot/brain/kit";
 import { BuiltinMethodTargetsRepo } from "../../store/builtin-methods.ts";
 import type { BuiltinService } from "./service.ts";
 

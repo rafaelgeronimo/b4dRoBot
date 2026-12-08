@@ -1,5 +1,5 @@
+import { officeRenderOutputPath, writeFileTools } from "@b4drobot/protocol-base";
 import type { SessionBeforeCompactEvent } from "@earendil-works/pi-coding-agent";
-import { officeRenderOutputPath, writeFileTools } from "@pibot/protocol-base";
 
 type Message = SessionBeforeCompactEvent["preparation"]["messagesToSummarize"][number];
 // Derived from the tool registrations, like the brain's delivery check.

@@ -1,4 +1,4 @@
-import { BrowserExtensionStatusSchema } from "@pibot/protocol-base";
+import { BrowserExtensionStatusSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export { BrowserExtensionStatusSchema };
@@ -9,7 +9,7 @@ export const BrowserExtensionMethods = {
   "browserExtension.setPreference": {
     params: z.strictObject({
       preference: z.enum(["user", "bot"]),
-      /** "Connect here": take the extension over from another Pi Bot or the main install. */
+      /** "Connect here": take the extension over from another b4dRoBot or the main install. */
       takeOver: z.literal(true).optional(),
     }),
     result: BrowserExtensionStatusSchema,

@@ -1,7 +1,7 @@
 // Arrange the global permissions and command environment settings.
-import { isolationReasonText } from "@pibot/client-core";
-import { PasswordSettings, useCredentialList } from "@pibot/credentials/ui";
-import type { Category, Level } from "@pibot/protocol";
+import { isolationReasonText } from "@b4drobot/client-core";
+import { PasswordSettings, useCredentialList } from "@b4drobot/credentials/ui";
+import type { Category, Level } from "@b4drobot/protocol";
 import {
   layoutStyles,
   SettingsBack,
@@ -11,8 +11,8 @@ import {
   SettingsPage,
   SettingsSection,
   useT,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { CommandProtectionCard } from "./CommandProtectionCard.tsx";
 import { DockerPermissions } from "./docker-permissions.tsx";
@@ -116,13 +116,13 @@ export function PermissionsSettings({ target }: { target?: "passwords" | "direct
         )}
       </>,
       t(
-        window.pibot.platform === "win32"
+        window.b4drobot.platform === "win32"
           ? "permissions.domainsNoteWindows"
           : "permissions.domainsNote",
       ),
     );
   const enabledHosts = Object.values(data?.sshHosts ?? {}).filter((host) => host.enabled).length;
-  const sandboxed = window.pibot.platform !== "win32";
+  const sandboxed = window.b4drobot.platform !== "win32";
   return (
     <div ref={root}>
       <SettingsPage lead={t("permissions.note")}>
@@ -130,7 +130,7 @@ export function PermissionsSettings({ target }: { target?: "passwords" | "direct
         {data && settings.global && (
           <>
             <SettingsSection title={t("permissions.operations")}>
-              {window.pibot.platform === "linux" &&
+              {window.b4drobot.platform === "linux" &&
                 !data.isolation.available &&
                 data.isolation.reason && (
                   <CommandProtectionCard
@@ -149,7 +149,7 @@ export function PermissionsSettings({ target }: { target?: "passwords" | "direct
                   info
                   note={
                     category === "run_command"
-                      ? window.pibot.platform === "win32"
+                      ? window.b4drobot.platform === "win32"
                         ? t("permissions.note.run_command.windows")
                         : data.isolation.available
                           ? t("permissions.isolationOn")

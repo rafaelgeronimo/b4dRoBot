@@ -87,7 +87,7 @@ export const BROWSER_FRAME_FPS = 5;
  * when the overlay hides. The producer keeps at most `BROWSER_FRAME_IN_FLIGHT` unacknowledged
  * frames, so a busy renderer slows the stream instead of queueing memory.
  */
-export const BROWSER_FRAME_CHANNEL = "pibot:browser-frames";
+export const BROWSER_FRAME_CHANNEL = "b4drobot:browser-frames";
 export const BROWSER_FRAME_MAX_BYTES = 512 * 1024;
 export const BROWSER_FRAME_IN_FLIGHT = 2;
 export const BROWSER_FRAME_MIN_INTERVAL_MS = 1000 / BROWSER_FRAME_FPS;

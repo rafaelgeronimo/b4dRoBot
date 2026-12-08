@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { Port } from "@pibot/protocol-base";
-import type { PairedPhone, RemoteLinkPort } from "@pibot/remote/brain";
+import type { Port } from "@b4drobot/protocol-base";
+import type { PairedPhone, RemoteLinkPort } from "@b4drobot/remote/brain";
 
 export function memoryPorts() {
   const a = new Set<(message: unknown) => void>();

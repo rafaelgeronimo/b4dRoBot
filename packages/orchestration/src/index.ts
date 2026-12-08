@@ -2,7 +2,7 @@ import type {
   GroupOrchestrationPort,
   LocalService,
   OrchestrationFactory,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import { createGroupPlanEngine } from "./conversations/groups/group-plan-engine.ts";
 import type { GroupPlanEngine } from "./conversations/groups/group-plans.ts";
 import { registerGroupRpc } from "./conversations/groups/group-rpc.ts";

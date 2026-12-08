@@ -4,7 +4,7 @@ import { join } from "node:path";
 import {
   BackgroundDescriptorSchema,
   BackgroundLoopbackEndpointSchema,
-} from "@pibot/protocol/background";
+} from "@b4drobot/protocol/background";
 import type { z } from "zod";
 
 /** Host capability, not caller-supplied authorization: SDK never shells out to inspect Windows. */

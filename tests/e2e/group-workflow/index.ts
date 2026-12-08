@@ -11,7 +11,7 @@ for (const name of Object.keys(process.env)) {
   if (!["PATH", "TMPDIR", "TMP", "TEMP", "SystemRoot", "WINDIR"].includes(name))
     delete process.env[name];
 }
-const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-group-workflow-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-group-workflow-")));
 try {
   const desktop = createRequire(new URL("../../../apps/desktop/package.json", import.meta.url));
   const vite = createRequire(desktop.resolve("vite/package.json"));

@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { type BrainRedactor, type LocalService, unusedAvatar } from "@pibot/brain/kit";
+import { type BrainRedactor, type LocalService, unusedAvatar } from "@b4drobot/brain/kit";
 import {
   AGENTS,
   type AgentBotSummary,
@@ -15,11 +15,11 @@ import {
   type ExternalAgentId,
   isNoAskMode,
   type KnownAgentId,
-} from "@pibot/external-agents-contract";
-import { type Bot, RpcError } from "@pibot/external-agents-contract/full";
-import { AGENT_COLORS, AGENT_LOGOS } from "@pibot/external-agents-contract/logos";
-import type { Logger } from "@pibot/observability";
-import { BotsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/external-agents-contract";
+import { type Bot, RpcError } from "@b4drobot/external-agents-contract/full";
+import { AGENT_COLORS, AGENT_LOGOS } from "@b4drobot/external-agents-contract/logos";
+import type { Logger } from "@b4drobot/observability";
+import { BotsRepo, transaction } from "@b4drobot/storage";
 import {
   type AgentBotRecord,
   type AgentPreferences,
@@ -42,8 +42,8 @@ import { withMode, withPreferences, withSetting } from "./acp/session-options.ts
 import { type AdapterAgent, AdapterStore, isAdapterAgent } from "./adapters/adapter-install.ts";
 import { CODEX_MANAGED_APPROVALS } from "./adapters/codex-adapter-patch.ts";
 import { CODEX_PROFILE_MODE, codexLauncher } from "./adapters/codex-launch.ts";
-import { pibotMcpServer } from "./bridge/bridge-config.ts";
-import { PibotBridge } from "./bridge/bridge-server.ts";
+import { b4drobotMcpServer } from "./bridge/bridge-config.ts";
+import { B4drobotBridge } from "./bridge/bridge-server.ts";
 import { AgentDelegations } from "./delegation/delegations.ts";
 import {
   agentVersion,
@@ -64,7 +64,7 @@ function unconfirmedMode(agentId: ExternalAgentId, preferences: AgentPreferences
 
 /**
  * The preferences a session opens with: without an unconfirmed no-ask mode, and without a Codex
- * mode saved before Pi Bot hid the ones that cannot run in its sandbox.
+ * mode saved before b4dRoBot hid the ones that cannot run in its sandbox.
  */
 function workingPreferences(
   agentId: ExternalAgentId,
@@ -90,7 +90,7 @@ export interface ServiceDeps extends LaunchDeps {
   optionsChanged?(key: { botId: string; conversationId?: string }): void;
   statusChanged?(
     botId: string,
-    status: import("@pibot/external-agents-contract").AgentAccountStatus,
+    status: import("@b4drobot/external-agents-contract").AgentAccountStatus,
   ): void;
 }
 
@@ -104,11 +104,11 @@ export class ExternalAgentsService {
   readonly sessions: AgentSessions;
   /** Work other Bots handed to an agent Bot, by the agent run doing it. */
   readonly delegations = new AgentDelegations();
-  /** Pi Bot's own MCP server for the agents' sessions. */
-  readonly bridge: PibotBridge;
+  /** b4dRoBot's own MCP server for the agents' sessions. */
+  readonly bridge: B4drobotBridge;
   private readonly accountStatuses = new Map<
     string,
-    import("@pibot/external-agents-contract").AgentAccountStatus
+    import("@b4drobot/external-agents-contract").AgentAccountStatus
   >();
 
   // Keep the last initialize result even after the process idles out.
@@ -120,7 +120,7 @@ export class ExternalAgentsService {
     this.confirmations = new ExternalAgentConfirmationsRepo(deps.db);
     this.adapters = new AdapterStore(deps.dataDir, deps.proxy);
     this.versions = new VersionCache(join(deps.dataDir, "runtimes", "agent-versions.json"));
-    this.bridge = new PibotBridge({
+    this.bridge = new B4drobotBridge({
       platform: deps.platform,
       tempDir: deps.tempDir,
       local: deps.local,
@@ -138,7 +138,7 @@ export class ExternalAgentsService {
             const address = bridge.current;
             if (!address) return undefined;
             const token = bridge.issue(key);
-            const server = pibotMcpServer(address, token);
+            const server = b4drobotMcpServer(address, token);
             if (server) return { token, servers: [server] };
             bridge.revoke(token);
             return undefined;
@@ -255,7 +255,7 @@ export class ExternalAgentsService {
   private detecting?: Promise<AgentDetection>;
 
   /**
-   * The last result at once (memory, else the copy kept in Pi Bot's data) and a background
+   * The last result at once (memory, else the copy kept in b4dRoBot's data) and a background
    * refresh; `onChange` hears a refresh that differs. Without any earlier result it waits.
    */
   async detection(onChange: (result: AgentDetection) => void, refresh = false) {
@@ -400,7 +400,7 @@ export class ExternalAgentsService {
         modelId: null,
         thinkingLevel: "off",
         permissionOverrides: {},
-        // The agent keeps its own memory; Pi Bot must not send these chats to its own model.
+        // The agent keeps its own memory; b4dRoBot must not send these chats to its own model.
         memoryMode: "ask",
         memoryExtraction: false,
       });
@@ -495,13 +495,13 @@ export class ExternalAgentsService {
         ),
         ...(record.agentId === "claude"
           ? {
-              // Claude's own sandbox cannot nest in Pi Bot's; bypass mode stays unavailable.
+              // Claude's own sandbox cannot nest in b4dRoBot's; bypass mode stays unavailable.
               sessionMeta: {
                 claudeCode: {
                   options: CLAUDE_SESSION_OPTIONS,
                 },
               },
-              // "default" asks before edits and commands, so Pi Bot's policy decides them.
+              // "default" asks before edits and commands, so b4dRoBot's policy decides them.
               defaultMode: "default",
             }
           : {}),
@@ -510,7 +510,7 @@ export class ExternalAgentsService {
       return this.sessions.open(options);
     };
     // No retry without Codex's profile: its default mode would start Codex's own sandbox, which
-    // cannot nest in Pi Bot's, and its full-access mode never asks. Failing is the honest result.
+    // cannot nest in b4dRoBot's, and its full-access mode never asks. Failing is the honest result.
     const process = await open();
     this.sessionsRepo.save(key.botId, key.conversationId, {
       sessionId: process.sessionId,
@@ -575,7 +575,7 @@ export class ExternalAgentsService {
   private readonly optionRefreshes = new Map<string, Promise<void>>();
   private readonly lifetime = new AbortController();
 
-  /** No prompt or bridge token: discovery cannot execute a delegated Pi Bot action. */
+  /** No prompt or bridge token: discovery cannot execute a delegated b4dRoBot action. */
   refreshDefaultOptions(record: AgentBotRecord) {
     const options = this.bots.defaults(record.botId).options;
     if (
@@ -680,7 +680,7 @@ export class ExternalAgentsService {
     );
   }
 
-  /** A no-ask mode saved without a confirmation (before 0.1.3 asked), which Pi Bot does not apply. */
+  /** A no-ask mode saved without a confirmation (before 0.1.3 asked), which b4dRoBot does not apply. */
   modeNeedsConfirmation(botId: string, conversationId?: string): boolean {
     const agentId = this.bots.get(botId)?.agentId;
     if (!agentId) return false;
@@ -692,14 +692,14 @@ export class ExternalAgentsService {
   }
 
   /**
-   * Codex under Pi Bot's sandbox (macOS / Linux): its own sandboxed modes (Read-only, Workspace
-   * access, Auto review) fail every command, because Codex's sandbox cannot nest in Pi Bot's
-   * (`sandbox_apply: Operation not permitted`). Pi Bot offers its own permission
+   * Codex under b4dRoBot's sandbox (macOS / Linux): its own sandboxed modes (Read-only, Workspace
+   * access, Auto review) fail every command, because Codex's sandbox cannot nest in b4dRoBot's
+   * (`sandbox_apply: Operation not permitted`). b4dRoBot offers its own permission
    * profile under a readable name.
    */
   private present(botId: string, options: AgentSessionOptions): AgentSessionOptions {
     if (this.bots.get(botId)?.agentId !== "codex") return options;
-    // Native review does not accept per-turn policy overrides. Pi Bot's own review remains available.
+    // Native review does not accept per-turn policy overrides. b4dRoBot's own review remains available.
     const presented = {
       ...options,
       commands: options.commands.filter(({ name }) => !/^review(?:-branch|-commit)?$/.test(name)),
@@ -715,7 +715,7 @@ export class ExternalAgentsService {
         options: [
           {
             ...profile,
-            name: zh ? "Pi Bot 沙箱（命令审批）" : "Pi Bot sandbox (command approvals)",
+            name: zh ? "b4dRoBot 沙箱（命令审批）" : "b4dRoBot sandbox (command approvals)",
           },
         ],
       },

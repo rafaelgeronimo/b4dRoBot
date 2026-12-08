@@ -2,7 +2,7 @@ import {
   type CapabilityToolSpec,
   type EndpointCapabilityDefinition,
   RUNNER_CAPABILITY_VERSIONS,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { ANDROID_PHONE_CAPABILITIES } from "../api/android-capabilities.ts";
 import { phoneTools } from "./index.ts";
 

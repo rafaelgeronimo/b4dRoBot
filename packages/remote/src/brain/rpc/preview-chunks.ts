@@ -8,7 +8,7 @@ import {
   type RemotePreviewRead,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 type Dispatch = (method: "preview.read", params: unknown, signal: AbortSignal) => Promise<unknown>;
 interface Entry {

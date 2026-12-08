@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Messaging apps (Telegram, Feishu, DingTalk, WeCom, Slack, Discord). Credentials live in the
 -- secret store, keyed by account id; message text is never stored here, only ids needed to route
 -- replies and drop duplicates.
@@ -51,25 +51,25 @@ CREATE TABLE IF NOT EXISTS channel_conversations (
   UNIQUE (account_id, platform_chat_id)
 );
 CREATE INDEX IF NOT EXISTS channel_conversations_page ON channel_conversations(account_id, id);
--- Which Pi Bot conversation a platform chat (or one topic/thread in it) talks to, per target.
+-- Which b4dRoBot conversation a platform chat (or one topic/thread in it) talks to, per target.
 CREATE TABLE IF NOT EXISTS channel_threads (
   channel_conversation_id TEXT NOT NULL REFERENCES channel_conversations(id) ON DELETE CASCADE,
   -- '' for the chat itself, otherwise the platform's topic or thread id.
   topic TEXT NOT NULL,
   -- JSON target.
   target TEXT NOT NULL,
-  pibot_conversation_id TEXT NOT NULL,
+  b4drobot_conversation_id TEXT NOT NULL,
   person_id TEXT REFERENCES channel_people(id) ON DELETE CASCADE,
   created_at TEXT NOT NULL,
   PRIMARY KEY (channel_conversation_id, topic, target)
 );
-CREATE INDEX IF NOT EXISTS channel_threads_pibot ON channel_threads(pibot_conversation_id);
--- Platform message id <-> Pi Bot message/run, so a quote-reply finds who wrote the quoted message.
+CREATE INDEX IF NOT EXISTS channel_threads_b4drobot ON channel_threads(b4drobot_conversation_id);
+-- Platform message id <-> b4dRoBot message/run, so a quote-reply finds who wrote the quoted message.
 CREATE TABLE IF NOT EXISTS channel_messages (
   channel_conversation_id TEXT NOT NULL REFERENCES channel_conversations(id) ON DELETE CASCADE,
   platform_message_id TEXT NOT NULL,
   direction TEXT NOT NULL CHECK (direction IN ('in','out')),
-  pibot_conversation_id TEXT,
+  b4drobot_conversation_id TEXT,
   run_id TEXT,
   -- JSON target that wrote (out) or was addressed (in).
   target TEXT,

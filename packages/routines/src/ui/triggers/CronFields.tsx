@@ -1,7 +1,7 @@
-import type { RoutineDraft } from "@pibot/protocol";
-import { AppSelect, DateField, useRpc, useSettings } from "@pibot/renderer-kit";
-import { cronFieldIssue } from "@pibot/routines-contract";
-import { Switch } from "@pibot/ui";
+import type { RoutineDraft } from "@b4drobot/protocol";
+import { AppSelect, DateField, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { cronFieldIssue } from "@b4drobot/routines-contract";
+import { Switch } from "@b4drobot/ui";
 import styles from "../shell/routines.module.css";
 
 type Trigger = RoutineDraft["triggers"][number];
@@ -23,7 +23,7 @@ export function CronFields({
   const { peer } = useRpc();
   const [validation, setValidation] = useState<{
     key: string;
-    issue: import("@pibot/protocol").MethodResults["routines.validateCron"]["issue"];
+    issue: import("@b4drobot/protocol").MethodResults["routines.validateCron"]["issue"];
     minimum: number;
     failed?: boolean;
   }>();

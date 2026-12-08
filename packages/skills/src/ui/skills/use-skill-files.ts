@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useAction, useRpc } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useAction, useRpc } from "@b4drobot/renderer-kit";
 import {
   RpcError,
   RpcErrorCodes,
@@ -7,7 +7,7 @@ import {
   SKILL_DROP_MAX_FILES,
   type SkillFileChange,
   SkillPackageWritePathSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { useCallback, useRef, useState } from "react";
 import { skillError } from "./presentation.ts";
 

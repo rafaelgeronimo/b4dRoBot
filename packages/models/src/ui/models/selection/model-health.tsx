@@ -1,6 +1,6 @@
-import type { ModelInfo, ModelMethodResults, Provider } from "@pibot/models-contract/full";
-import { useRpc, useRpcEvent, useSettings, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ModelInfo, ModelMethodResults, Provider } from "@b4drobot/models-contract/full";
+import { useRpc, useRpcEvent, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 
 type Model = { provider: string; id: string };

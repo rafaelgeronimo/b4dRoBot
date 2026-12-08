@@ -2,24 +2,24 @@ import type { Dirent } from "node:fs";
 import { access, readdir, readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { childNodeRuntime, unpackedPath } from "@pibot/execution";
+import { childNodeRuntime, unpackedPath } from "@b4drobot/execution";
 import {
-  type PiBotPluginManifest,
-  PiBotPluginManifestSchema,
-  type PiBotServerPreset,
+  type B4dRoBotPluginManifest,
+  B4dRoBotPluginManifestSchema,
+  type B4dRoBotServerPreset,
   type Plugin,
   type PluginSkill,
   PluginSkillIdSchema,
   parseClaudePluginManifest,
-} from "@pibot/plugin-sdk";
-import { type ConnectorServer, ConnectorServerSchema } from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugin-sdk";
+import { type ConnectorServer, ConnectorServerSchema } from "@b4drobot/plugins-contract/full";
 
 const MAX_FILE_BYTES = 1024 * 1024;
 const MAX_PLUGIN_FILES = 500;
 
 export interface DeclarativePluginFiles {
   pluginJson: unknown;
-  pibotJson?: unknown;
+  b4drobotJson?: unknown;
   skills: readonly {
     id: string;
     locale: "zh" | "en";
@@ -29,7 +29,7 @@ export interface DeclarativePluginFiles {
 }
 
 function fixedServicePath(
-  name: Extract<PiBotServerPreset, { transport: "stdio" }>["fixedService"],
+  name: Extract<B4dRoBotServerPreset, { transport: "stdio" }>["fixedService"],
 ) {
   const current = new URL(import.meta.url);
   const entry = current.pathname.endsWith(".ts")
@@ -38,7 +38,7 @@ function fixedServicePath(
   return fileURLToPath(entry);
 }
 
-function serverFromPreset(preset: PiBotServerPreset, credentialName?: string): ConnectorServer {
+function serverFromPreset(preset: B4dRoBotServerPreset, credentialName?: string): ConnectorServer {
   const secretNames = credentialName ? [credentialName] : [];
   const credential = preset.auth.credential;
   const value = credentialName ? `${credential?.prefix ?? ""}\${secret:${credentialName}}` : "";
@@ -60,7 +60,7 @@ function serverFromPreset(preset: PiBotServerPreset, credentialName?: string): C
   return ConnectorServerSchema.parse({
     id: preset.id,
     transport: "stdio",
-    // The separately signed helper Node, never Pi Bot's own executable.
+    // The separately signed helper Node, never b4dRoBot's own executable.
     command: childNodeRuntime().executable,
     args: [unpackedPath(fixedServicePath(preset.fixedService))],
     env,
@@ -70,7 +70,7 @@ function serverFromPreset(preset: PiBotServerPreset, credentialName?: string): C
 }
 
 function draftBinding(
-  rules: NonNullable<PiBotPluginManifest["mcp"]>["draftBindings"],
+  rules: NonNullable<B4dRoBotPluginManifest["mcp"]>["draftBindings"],
   tool: string,
   schema: unknown,
   args?: Record<string, unknown>,
@@ -97,15 +97,15 @@ function draftBinding(
   return rule.binding;
 }
 
-/** Shared boundary parser. Imported plugins call it without pibotJson, so trusted fields cannot enter. */
+/** Shared boundary parser. Imported plugins call it without b4drobotJson, so trusted fields cannot enter. */
 export function parseDeclarativePlugin(
   input: DeclarativePluginFiles,
   options: { builtin?: boolean } = {},
 ): Plugin {
   const builtin = options.builtin !== false;
   const claude = parseClaudePluginManifest(input.pluginJson);
-  if (!input.pibotJson) throw new TypeError("Pi Bot metadata is required for builtin plugins");
-  const manifest = PiBotPluginManifestSchema.parse(input.pibotJson);
+  if (!input.b4drobotJson) throw new TypeError("b4dRoBot metadata is required for builtin plugins");
+  const manifest = B4dRoBotPluginManifestSchema.parse(input.b4drobotJson);
   if (!builtin && manifest.mcp?.trusted?.stdio?.outsideSandbox === "always")
     throw new TypeError("outside_sandbox_always_builtin_only");
   if (claude.name && claude.name !== manifest.id)
@@ -222,10 +222,10 @@ async function readJson(path: string) {
 
 async function pluginFiles(
   root: string,
-  pibotManifest = "pibot.json",
+  b4drobotManifest = "b4drobot.json",
 ): Promise<DeclarativePluginFiles> {
   const pluginJson = await readJson(join(root, ".claude-plugin", "plugin.json"));
-  const pibotJson = await readJson(join(root, pibotManifest));
+  const b4drobotJson = await readJson(join(root, b4drobotManifest));
   const skills: DeclarativePluginFiles["skills"][number][] = [];
   const skillsRoot = join(root, "skills");
   let count = 2;
@@ -234,7 +234,7 @@ async function pluginFiles(
     skillEntries = await readdir(skillsRoot, { withFileTypes: true });
   } catch (error) {
     if (error && typeof error === "object" && "code" in error && error.code === "ENOENT")
-      return { pluginJson, pibotJson, skills };
+      return { pluginJson, b4drobotJson, skills };
     throw error;
   }
   for (const skill of skillEntries) {
@@ -269,7 +269,7 @@ async function pluginFiles(
       if (++count > MAX_PLUGIN_FILES) throw new TypeError("Too many plugin files");
     }
   }
-  return { pluginJson, pibotJson, skills };
+  return { pluginJson, b4drobotJson, skills };
 }
 
 export async function loadBuiltinPlugins(
@@ -280,13 +280,13 @@ export async function loadBuiltinPlugins(
     .filter((entry) => entry.isDirectory())
     .map((entry) => join(root, entry.name));
   // apps/plugins also holds importable plugins with their own build (gmail: plugin/ and
-  // dist/, no pibot.json). Only a folder with pibot.json is built in; a built-in folder that is
+  // dist/, no b4drobot.json). Only a folder with b4drobot.json is built in; a built-in folder that is
   // incomplete still fails loudly below. Without this the brain did not start (owner smoke).
   const directories = (
     await Promise.all(
       candidates.map(async (directory) => {
         const localGmail = options.includeLocalGmail === true && basename(directory) === "gmail";
-        const manifest = localGmail ? "pibot.local.json" : "pibot.json";
+        const manifest = localGmail ? "b4drobot.local.json" : "b4drobot.json";
         return (await access(join(directory, manifest)).then(
           () => true,
           () => false,
@@ -299,10 +299,10 @@ export async function loadBuiltinPlugins(
   const loaded = await Promise.all(
     directories.map(async (directory) => {
       const localGmail = options.includeLocalGmail === true && basename(directory) === "gmail";
-      const manifest = localGmail ? "pibot.local.json" : "pibot.json";
+      const manifest = localGmail ? "b4drobot.local.json" : "b4drobot.json";
       return {
         plugin: parseDeclarativePlugin(await pluginFiles(directory, manifest)),
-        order: PiBotPluginManifestSchema.parse(await readJson(join(directory, manifest))).order,
+        order: B4dRoBotPluginManifestSchema.parse(await readJson(join(directory, manifest))).order,
       };
     }),
   );

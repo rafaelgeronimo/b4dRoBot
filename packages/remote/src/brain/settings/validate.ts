@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { RelayUrlSchema, type RemoteSettings } from "@pibot/remote-contract";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { RelayUrlSchema, type RemoteSettings } from "@b4drobot/remote-contract";
 import type { RemoteResources } from "../runtime/context.ts";
 import type { RemoteOptions } from "../runtime/service.ts";
 export function validateSettingsChange(

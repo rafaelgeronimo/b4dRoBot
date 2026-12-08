@@ -2,8 +2,8 @@
 name: media-desk-style
 description: "Extract a reusable writing-style card from user-pasted writing samples, or pick and customize one of 15 built-in creator style presets (no external account scraping)."
 metadata:
-  pibot-name: "Writing Style Extraction"
-  pibot-version: "1"
+  b4drobot-name: "Writing Style Extraction"
+  b4drobot-version: "1"
 ---
 
 # Writing Style Extraction & Presets (Media Desk)

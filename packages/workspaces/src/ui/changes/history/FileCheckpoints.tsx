@@ -1,11 +1,11 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import type {
   ChangesTarget,
   CheckpointCapture,
   FileCheckpoint,
   FileRestore,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { WorkspacePopupMenu as PopupMenu } from "../../shell/ports.tsx";
 import type { ManagedResourcesApi } from "../worktrees/managed-resource-api.ts";

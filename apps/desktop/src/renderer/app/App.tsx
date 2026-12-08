@@ -1,9 +1,9 @@
-import { en, zh } from "@pibot/i18n";
-import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@pibot/renderer-kit";
-import { RoutineOverlay, routineTarget } from "@pibot/routines/ui";
-import { TeamOverlays } from "@pibot/teams/ui";
-import { Card, Logo, ThemeProvider } from "@pibot/ui";
-import { RestoreRequestProvider } from "@pibot/workspaces/ui";
+import { en, zh } from "@b4drobot/i18n";
+import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { RoutineOverlay, routineTarget } from "@b4drobot/routines/ui";
+import { TeamOverlays } from "@b4drobot/teams/ui";
+import { Card, Logo, ThemeProvider } from "@b4drobot/ui";
+import { RestoreRequestProvider } from "@b4drobot/workspaces/ui";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { pickStartupLabels } from "../../shared/startup-labels.ts";
 import type { StartupSnapshot } from "../../shared/startup-snapshot.ts";
@@ -96,7 +96,7 @@ function Routes() {
   useEffect(() => {
     if (!screenReady) return;
     // Effects follow the committed tree; timers also run while the window is hidden.
-    const timer = setTimeout(() => window.postMessage("pibot:first-screen-ready", "*"), 0);
+    const timer = setTimeout(() => window.postMessage("b4drobot:first-screen-ready", "*"), 0);
     return () => clearTimeout(timer);
   }, [screenReady]);
   useEffect(() => {

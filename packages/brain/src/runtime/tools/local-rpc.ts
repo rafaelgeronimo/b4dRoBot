@@ -1,8 +1,8 @@
 // Expose local operations through the validated brain RPC dispatcher.
 import { join } from "node:path";
-import { discoverCommandPaths, listHostSshAliases } from "@pibot/execution";
-import { PI_MANAGER_CATEGORIES, RpcError } from "@pibot/protocol-base";
-import { BotsRepo, transaction } from "@pibot/storage";
+import { discoverCommandPaths, listHostSshAliases } from "@b4drobot/execution";
+import { PI_MANAGER_CATEGORIES, RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, transaction } from "@b4drobot/storage";
 import { registerDraftRpc } from "../../conversations/drafts/drafts.ts";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import { draftYoloScope } from "../../core/draft-yolo.ts";
@@ -180,7 +180,7 @@ export function registerLocalRpc(handle: KernelRegisterRpc, local: LocalService)
     return result;
   });
   handle("permissions.set", (params, { source }) => {
-    // Pi's management and dispatch levels are the person's own switch (this computer or the
+    // RoBot's management and dispatch levels are the person's own switch (this computer or the
     // paired phone); an ACP editor cannot widen them.
     if (
       source === "acp" &&
@@ -241,7 +241,7 @@ export function registerLocalRpc(handle: KernelRegisterRpc, local: LocalService)
       if (modelOptionId && phone) throw new RpcError(-32602, "video_approval_changed");
       if (conversationId && approval?.conversationId !== conversationId)
         throw new RpcError(-32602, "Approval conversation changed");
-      // "Don't ask again" on Pi's cards changes Pi's own level: the person's switch, on this
+      // "Don't ask again" on RoBot's cards changes RoBot's own level: the person's switch, on this
       // computer or the paired phone, never an ACP editor's.
       if (
         remember &&

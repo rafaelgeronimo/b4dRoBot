@@ -1,6 +1,6 @@
 /*
- * The zod schemas that bound every ACP request Pi Bot accepts while it is the agent (editors drive
- * Pi Bot). The SDK owns framing; these remain the input boundary. Shared with the client side
+ * The zod schemas that bound every ACP request b4dRoBot accepts while it is the agent (editors drive
+ * b4dRoBot). The SDK owns framing; these remain the input boundary. Shared with the client side
  * through this package so neither layer depends on the other.
  */
 import { z } from "zod";
@@ -77,28 +77,28 @@ export const loadSession = z.object({
   cwd: absolutePath,
   additionalDirectories: z.array(absolutePath).max(20).optional(),
   mcpServers,
-  // `pibot/autocheck: false` turns automatic checks off in this session's topics (owner
+  // `b4drobot/autocheck: false` turns automatic checks off in this session's topics (owner
   // 2026-11-05: ACP task topics only; the client checks after each turn). The brain keeps the
   // mark only while it runs, so the client sends it on every new and loaded session.
-  _meta: z.object({ "pibot/autocheck": z.boolean().optional() }).nullish(),
+  _meta: z.object({ "b4drobot/autocheck": z.boolean().optional() }).nullish(),
 });
 export const newSession = z.object({
   cwd: absolutePath,
   additionalDirectories: z.array(absolutePath).max(20).optional(),
   mcpServers,
-  // Pi Bot extension: start this session's topics in YOLO. Unknown _meta keys stay ignored.
+  // b4dRoBot extension: start this session's topics in YOLO. Unknown _meta keys stay ignored.
   _meta: z
     .object({
-      "pibot/yolo": z.boolean().optional(),
-      // Start with this Bot (exact name or id) instead of the ACP default: pibot-dev switched to
+      "b4drobot/yolo": z.boolean().optional(),
+      // Start with this Bot (exact name or id) instead of the ACP default: b4drobot-dev switched to
       // 小栈 only after session/new had opened a topic for the default Bot, leaving one empty
       // topic there per task (maintainers 2026-11-04).
-      "pibot/bot": z.string().min(1).max(200).optional(),
-      "pibot/group": z.string().min(1).max(200).optional(),
-      "pibot/autocheck": z.boolean().optional(),
-      // Work in this existing topic instead of opening one (pibot-dev continues a task's
-      // topic). Requires `pibot/bot`; the topic keeps its own YOLO setting and folders.
-      "pibot/topic": z.string().min(1).max(200).optional(),
+      "b4drobot/bot": z.string().min(1).max(200).optional(),
+      "b4drobot/group": z.string().min(1).max(200).optional(),
+      "b4drobot/autocheck": z.boolean().optional(),
+      // Work in this existing topic instead of opening one (b4drobot-dev continues a task's
+      // topic). Requires `b4drobot/bot`; the topic keeps its own YOLO setting and folders.
+      "b4drobot/topic": z.string().min(1).max(200).optional(),
     })
     .nullish(),
 });

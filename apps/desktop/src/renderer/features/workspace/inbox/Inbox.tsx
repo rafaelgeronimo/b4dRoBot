@@ -1,6 +1,6 @@
-import { inboxGroupCount, inboxTotal } from "@pibot/client-core";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, CloseButton, IconTile, PageHeading, pageTone } from "@pibot/ui";
+import { inboxGroupCount, inboxTotal } from "@b4drobot/client-core";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, IconTile, PageHeading, pageTone } from "@b4drobot/ui";
 import {
   type CSSProperties,
   type RefObject,

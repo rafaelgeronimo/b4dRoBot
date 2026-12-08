@@ -5,7 +5,7 @@ import {
   connectorEndpointSite,
   type MethodResults,
   newConnectionDefaults,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   hostPlatform,
   SettingsFold,
@@ -13,8 +13,8 @@ import {
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Chip, Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Chip, Icon, IconTile } from "@b4drobot/ui";
 import { useId } from "react";
 import { ConnectorAccessEditor } from "../page/ConnectorAccessEditor.tsx";
 import { DrawerHero } from "../page/connections/DrawerParts.tsx";

@@ -1,5 +1,5 @@
-import { ComputerHandoffInbox } from "@pibot/computer-use/ui";
-import type { InboxItem } from "@pibot/protocol";
+import { ComputerHandoffInbox } from "@b4drobot/computer-use/ui";
+import type { InboxItem } from "@b4drobot/protocol";
 import {
   locateConversation,
   useAction,
@@ -7,7 +7,7 @@ import {
   useRpc,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 
 type HandoffItem = Extract<InboxItem, { kind: "computer_handoff" }>;
 

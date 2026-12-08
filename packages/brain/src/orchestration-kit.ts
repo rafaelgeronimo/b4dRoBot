@@ -1,17 +1,21 @@
 /**
- * Narrow L4 implementation surface. Only `@pibot/orchestration` may import this entry; ordinary
- * capability packages use `@pibot/brain/kit` and cannot reach queue, retry, budget or workflow
+ * Narrow L4 implementation surface. Only `@b4drobot/orchestration` may import this entry; ordinary
+ * capability packages use `@b4drobot/brain/kit` and cannot reach queue, retry, budget or workflow
  * orchestration internals.
  */
 
 // One canonical file identity encoding for every recorder and checker (execution core/file-identity).
-export { canonicalExistingPathSync, samePathSpelling, windowsDisplayPath } from "@pibot/execution";
+export {
+  canonicalExistingPathSync,
+  samePathSpelling,
+  windowsDisplayPath,
+} from "@b4drobot/execution";
 export {
   type FileIdentity,
   fileIdentity,
   matchesFileIdentity,
   sameFile,
-} from "@pibot/execution/file-identity";
+} from "@b4drobot/execution/file-identity";
 export { invalidAttachment } from "./conversations/attachments/attachment-files.ts";
 export type { PreparedAttachments } from "./conversations/attachments/attachments.ts";
 export { readManagedImage } from "./conversations/attachments/managed-image.ts";

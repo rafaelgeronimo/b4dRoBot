@@ -10,7 +10,7 @@ import {
   OFFICE_RENDER_PIXELS,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { BrowserWindow, ipcMain, session } from "electron";
 
 type Input = HostParams["host.office.render"];

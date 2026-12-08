@@ -1,5 +1,5 @@
-import type { SandboxBlock } from "@pibot/execution";
-import type { Platform } from "@pibot/policy";
+import type { SandboxBlock } from "@b4drobot/execution";
+import type { Platform } from "@b4drobot/policy";
 
 // Output is untrusted: a signature explains a possible cause, never creates block evidence or a
 // permission. Recovery offers depend exclusively on the execution layer's recorded block.

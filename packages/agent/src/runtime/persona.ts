@@ -1,4 +1,4 @@
-import { BotSchema } from "@pibot/protocol-base";
+import { BotSchema } from "@b4drobot/protocol-base";
 
 const persona = BotSchema.pick({ name: true, systemPrompt: true }).extend({
   name: BotSchema.shape.name.trim(),

@@ -104,7 +104,7 @@
   cursor: default;
 }
 /* Model step: four compact pick cards in a 2×2 radio grid, so the chosen route's form starts
-   higher on a laptop screen; the chosen card gets Pi's violet border, wash and ring. */
+   higher on a laptop screen; the chosen card gets RoBot's violet border, wash and ring. */
 .routes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

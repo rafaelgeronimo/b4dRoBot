@@ -2,7 +2,7 @@ import {
   type PhoneControlBody,
   type PhoneControlGrant,
   PhoneControlGrantSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { base64url, LinkError, unbase64, utf8 } from "../core/bytes.ts";
 import { type EndpointKeys, sign, verify } from "../keys/endpoint.ts";
 import { runnerDeviceId } from "../room/runner.ts";
@@ -11,7 +11,7 @@ import { runnerDeviceId } from "../room/runner.ts";
 function signedBytes(b: PhoneControlBody) {
   return utf8(
     JSON.stringify([
-      "pibot-phone-runner-control-v1",
+      "b4drobot-phone-runner-control-v1",
       b.version,
       b.issuer,
       b.phone,

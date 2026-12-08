@@ -1,8 +1,8 @@
 // Owns Bot changes and private topic lifecycle operations.
 import { randomInt } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import {
   type KernelEvents,
   type KernelMethodParams,
@@ -11,7 +11,7 @@ import {
   type Peer,
   RpcError,
   resolveThinkingLevel,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotCleanupRepo,
   BotsRepo,
@@ -20,7 +20,7 @@ import {
   SidebarRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import { businessResult } from "../../core/business-errors.ts";
 import { fallbackPersona } from "../../core/personas/bot.ts";

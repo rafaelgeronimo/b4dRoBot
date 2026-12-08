@@ -1,4 +1,4 @@
-import { useT } from "@pibot/renderer-kit";
+import { useT } from "@b4drobot/renderer-kit";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import styles from "./bot-browser.module.css";
 import { BrowserIcon } from "./icons.tsx";

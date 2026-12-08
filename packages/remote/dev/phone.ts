@@ -15,9 +15,9 @@ import {
   roomTicket,
   sharedSecret,
   unbase64,
-} from "@pibot/link";
-import { openPushRoute } from "@pibot/link/room";
-import { createPeer, Events, Methods } from "@pibot/protocol";
+} from "@b4drobot/link";
+import { openPushRoute } from "@b4drobot/link/room";
+import { createPeer, Events, Methods } from "@b4drobot/protocol";
 import { z } from "zod";
 import { nextMessage } from "../src/brain/link/adapter.ts";
 import { type LinkNetwork, openRoom } from "../src/brain/link/socket.ts";

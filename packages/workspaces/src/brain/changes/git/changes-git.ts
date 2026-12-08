@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { ChangeCommit, DiffHunk } from "@pibot/workspaces-contract/full";
+import type { ChangeCommit, DiffHunk } from "@b4drobot/workspaces-contract/full";
 
-/** Pure parsers for the fixed Git output formats requested by @pibot/execution's read-only runner. */
+/** Pure parsers for the fixed Git output formats requested by @b4drobot/execution's read-only runner. */
 export type ChangeKind =
   | "modified"
   | "added"

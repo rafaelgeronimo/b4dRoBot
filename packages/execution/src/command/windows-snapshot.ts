@@ -7,8 +7,8 @@ import type { ProcessRow } from "./process-tree.ts";
 
 const MAX_OUTPUT = 4 * 1024 * 1024;
 const IDLE_MS = 20_000;
-const END = "PIBOT_SNAPSHOT_END";
-const FAILED = "PIBOT_SNAPSHOT_FAILED";
+const END = "B4DROBOT_SNAPSHOT_END";
+const FAILED = "B4DROBOT_SNAPSHOT_FAILED";
 
 // Both transports use the same read-only query and dispose every WMI object.
 const WINDOWS_SNAPSHOT_SCRIPT = [

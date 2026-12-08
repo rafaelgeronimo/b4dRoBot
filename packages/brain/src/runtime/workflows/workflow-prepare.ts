@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { access, opendir, stat } from "node:fs/promises";
-import type { SkillProvenance } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { SkillProvenance } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import {
   AbsolutePathSchema,
   RpcError,
@@ -10,7 +10,7 @@ import {
   type SkillDocument,
   type WorkflowInput,
   type WorkflowPrecheckFailure,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { abortable } from "../../core/abort.ts";
 import { skillContract } from "../../resources/packages/skill-format.ts";
 import type { WorkspaceFileAccess } from "../../resources/workplaces/workspace-files.ts";

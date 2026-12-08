@@ -4,8 +4,8 @@ import {
   type KernelEventPayloads,
   type LiveActivity,
   type LiveActivityItem,
-} from "@pibot/protocol-base";
-import type { LiveActivityRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { LiveActivityRepo } from "@b4drobot/storage";
 import { auditText } from "../../core/audit-fields.ts";
 
 /** At most two snapshots a second, even when tools or run state change rapidly. */

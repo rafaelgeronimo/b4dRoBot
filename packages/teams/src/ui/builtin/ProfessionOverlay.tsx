@@ -1,13 +1,13 @@
-import type { MethodResults } from "@pibot/protocol";
-import { Overlay, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { Overlay, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { ProfessionFlow } from "./ProfessionFlow.tsx";
 
 /**
  * The welcome wizard's profession step, any time later. The entry moved from
  * Settings · General next to the other way of adding a whole team; since 2026-11-13 that is the
- * .pibot import dialog (sidebar ＋ menu).
+ * .b4drobot import dialog (sidebar ＋ menu).
  */
 export function ProfessionOverlay({ close }: { close(): void }) {
   const t = useT();

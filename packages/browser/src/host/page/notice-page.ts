@@ -1,4 +1,4 @@
-import { createTranslator } from "@pibot/i18n";
+import { createTranslator } from "@b4drobot/i18n";
 
 export type NoticeKind = "private" | "not_listed" | "failed";
 

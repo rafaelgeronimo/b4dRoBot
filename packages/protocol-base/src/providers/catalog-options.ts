@@ -1,42 +1,10 @@
-// Shares Pi Bot provider identities and routing defaults across packages.
+// Shares b4dRoBot provider identities and routing defaults across packages.
 export const MAGPIE_PROVIDER = {
   id: "magpie",
   name: "Magpie",
   defaultPort: 3425,
-  attribution: "magpie-pibot",
+  attribution: "magpie-b4drobot",
 } as const;
-
-export const MODELGO_PROVIDER = {
-  id: "modelgo",
-  name: "ModelGo",
-  baseUrl: "https://api.modelgo.ai/v1",
-  envVarName: "MODELGO_API_KEY",
-  // Sponsorship links carry the sponsor's campaign parameters so in-app visits are counted apart
-  // from the website and README; the API base URL stays plain.
-  websiteUrl:
-    "https://modelgo.ai/?utm_source=pibot&utm_medium=sponsorship&utm_content=app&campaign_id=pibot&ad_group_id=app",
-  docsUrl:
-    "https://modelgo.ai/docs/quickstart/overview/?utm_source=pibot&utm_medium=sponsorship&utm_content=app&campaign_id=pibot&ad_group_id=app",
-} as const;
-
-export interface SponsorProvider {
-  readonly id: string;
-  readonly name: string;
-  readonly baseUrl: string;
-  readonly envVarName: string;
-  readonly websiteUrl: string;
-  readonly docsUrl: string;
-}
-
-export const SPONSOR_PROVIDERS: readonly SponsorProvider[] = [MODELGO_PROVIDER];
-
-export function sponsorProvider(id: string): SponsorProvider | undefined {
-  return SPONSOR_PROVIDERS.find((provider) => provider.id === id);
-}
-
-export function isSponsorProvider(id: string): boolean {
-  return sponsorProvider(id) !== undefined;
-}
 
 export function magpieBaseUrl(port: number): string {
   return `http://127.0.0.1:${port}/v1`;

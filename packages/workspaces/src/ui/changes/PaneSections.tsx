@@ -1,5 +1,5 @@
-import { useRpc, useSettings, useWorkspace } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useRpc, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import { GitInstallCard } from "../git/GitInstallCard.tsx";
 import styles from "./changes.module.css";

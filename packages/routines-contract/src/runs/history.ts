@@ -1,4 +1,4 @@
-import { AvatarImageSchema, IdSchema, PageSchema } from "@pibot/protocol-base";
+import { AvatarImageSchema, IdSchema, PageSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { CanonicalTimeSchema, RoutineRunViewSchema } from "../definitions/entities.ts";
 

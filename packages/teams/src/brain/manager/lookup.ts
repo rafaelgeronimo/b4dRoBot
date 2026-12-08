@@ -1,14 +1,14 @@
 // Names the model gives are matched to the person's Bots and groups; ids win, then one exact name.
 import type { DatabaseSync } from "node:sqlite";
-import type { Bot, Group } from "@pibot/protocol";
-import { BotsRepo, GroupsRepo } from "@pibot/storage";
+import type { Bot, Group } from "@b4drobot/protocol";
+import { BotsRepo, GroupsRepo } from "@b4drobot/storage";
 
 export type Language = "zh" | "en";
 export const say = (language: Language, zh: string, en: string) => (language === "zh" ? zh : en);
 
 const key = (value: string) => value.trim().toLowerCase();
 
-/** All Bots (active first) without the main Pi; bounded like the sidebar. */
+/** All Bots (active first) without the main RoBot; bounded like the sidebar. */
 export function allBots(db: DatabaseSync, includeArchived: boolean): Bot[] {
   return new BotsRepo(db).page({ limit: 200 }, includeArchived);
 }
@@ -62,7 +62,11 @@ export function groupCreation(db: DatabaseSync, refs: readonly string[] = [], re
 }
 
 export function groupCoordinatorRequired(language: Language) {
-  return say(language, "请选一位能统筹的 Pi Bot 成员。", "Choose a Pi Bot member to coordinate.");
+  return say(
+    language,
+    "请选一位能统筹的 b4dRoBot 成员。",
+    "Choose a b4dRoBot member to coordinate.",
+  );
 }
 
 export function allGroups(db: DatabaseSync, includeArchived: boolean): Group[] {

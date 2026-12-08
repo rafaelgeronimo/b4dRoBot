@@ -1,6 +1,6 @@
-import { attachmentContinuationOf } from "@pibot/protocol";
-import { FolderPicker, KeychainErrorCard } from "@pibot/renderer-kit";
-import { Button, Card, IconButton } from "@pibot/ui";
+import { attachmentContinuationOf } from "@b4drobot/protocol";
+import { FolderPicker, KeychainErrorCard } from "@b4drobot/renderer-kit";
+import { Button, Card, IconButton } from "@b4drobot/ui";
 import { ExecutionPanel } from "../../execution/ExecutionPanel.tsx";
 import {
   MemoryNoticesStatus,
@@ -140,7 +140,7 @@ export function renderChatComposer(screen: ChatScreenModel) {
             }}
           />
         )}
-      {/* An external agent has its own model; Pi Bot's model settings do not apply. */}
+      {/* An external agent has its own model; b4dRoBot's model settings do not apply. */}
       {!state.loading &&
         !state.metadataLoading &&
         !model &&

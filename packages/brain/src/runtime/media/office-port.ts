@@ -1,5 +1,5 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { LegacyOfficeFormat, OfficeToolInput } from "@pibot/protocol-base";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { LegacyOfficeFormat, OfficeToolInput } from "@b4drobot/protocol-base";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 export interface BinaryToolRun {

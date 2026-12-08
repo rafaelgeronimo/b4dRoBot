@@ -9,7 +9,7 @@ for (const name of Object.keys(process.env)) {
   if (!["PATH", "TMPDIR", "TMP", "TEMP", "SystemRoot", "WINDIR"].includes(name))
     delete process.env[name];
 }
-const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-group-plan-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-group-plan-")));
 const worker = new Worker(new URL("./worker.ts", import.meta.url), {
   workerData: { root, selected: process.argv[2] },
 });

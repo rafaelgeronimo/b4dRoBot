@@ -1,6 +1,6 @@
-import type { Connector, PluginSummary } from "@pibot/plugins-contract/full";
-import { hostPlatform, useSettings, useWorkspace } from "@pibot/renderer-kit";
-import { Chip, Icon, IconTile } from "@pibot/ui";
+import type { Connector, PluginSummary } from "@b4drobot/plugins-contract/full";
+import { hostPlatform, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
+import { Chip, Icon, IconTile } from "@b4drobot/ui";
 import type { useConnectorOperations } from "../../shell/operations.ts";
 import { useConnectorAction } from "../../shell/remote.ts";
 import { ConnectorFeedback } from "../ConnectorFeedback.tsx";

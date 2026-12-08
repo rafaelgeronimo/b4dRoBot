@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as wait } from "node:timers/promises";
-import type { SocketConstructor } from "@pibot/link";
+import type { SocketConstructor } from "@b4drobot/link";
 import {
   capabilityToolGroups,
   capabilityToolSpecs,
@@ -14,7 +14,7 @@ import {
   Events,
   Methods,
   type Port,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { startFakeLlm } from "../../../tools/fake-llm/index.ts";
 import { withToolDiscovery } from "../../../tools/fake-llm/tool-discovery.ts";
 import { toolLoadGroup } from "../../brain/src/runtime/tools/tool-catalog.ts";
@@ -34,7 +34,7 @@ async function until<T>(read: () => Promise<T>, accept: (v: T) => boolean) {
   throw new Error("acceptance_wait_timeout");
 }
 async function main() {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-remote-real-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-remote-real-")));
   const relay = await startRelay(root);
   const origin = relay.base;
   let brain: Awaited<ReturnType<typeof startBrain>> | undefined;
@@ -215,7 +215,7 @@ async function main() {
     console.log("PASS abort running task");
     stage = "deny";
     await assert.rejects(client.call("settings.set", { language: "en" }));
-    const db = new DatabaseSync(join(root, "data", "pibot.db"), { readOnly: true });
+    const db = new DatabaseSync(join(root, "data", "b4drobot.db"), { readOnly: true });
     try {
       const audits = db.prepare("SELECT detail FROM audit_log WHERE kind='remote.request'").all();
       assert(

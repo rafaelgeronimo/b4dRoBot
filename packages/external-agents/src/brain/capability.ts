@@ -9,8 +9,8 @@ import {
   resolveRunWorkplace,
   runPermissions,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { cleanupAgentPlaceholders } from "@pibot/execution";
+} from "@b4drobot/brain/kit";
+import { cleanupAgentPlaceholders } from "@b4drobot/execution";
 import {
   type AgentDetection,
   agentDescriptor,
@@ -19,9 +19,9 @@ import {
   type ExternalAgentMethodResults,
   isNoAskMode,
   RpcError,
-} from "@pibot/external-agents-contract/full";
-import { agentLaunchPolicy } from "@pibot/policy";
-import { BotsRepo, ConversationsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/external-agents-contract/full";
+import { agentLaunchPolicy } from "@b4drobot/policy";
+import { BotsRepo, ConversationsRepo, transaction } from "@b4drobot/storage";
 import { confirmationSubject } from "../store/index.ts";
 import { AgentStartError } from "./acp/agent-sessions.ts";
 import { agentPlaceholderLedger } from "./acp/launch.ts";
@@ -99,7 +99,7 @@ export function externalAgentsCapability(): BrainCapability {
           logger: ctx.logger,
         }),
       );
-      // Pi Bot's own Bots hand work to an agent Bot (delegate_to_agent).
+      // b4dRoBot's own Bots hand work to an agent Bot (delegate_to_agent).
       const releaseDelegationTools = delegationTools(ctx, service);
       const handle = <K extends Method>(
         method: K,
@@ -346,7 +346,7 @@ export function externalAgentsCapability(): BrainCapability {
             { kind, value, ...(configId ? { configId } : {}), ...(confirmed ? { confirmed } : {}) },
             signal,
           );
-          // A mode decides whether the agent still asks Pi Bot before acting: every switch is
+          // A mode decides whether the agent still asks b4dRoBot before acting: every switch is
           // evidence. Mode ids and the confirmation only; existing kind and fields, so an older
           // phone still reads the audit list.
           if (kind === "mode" && before?.current !== value) {

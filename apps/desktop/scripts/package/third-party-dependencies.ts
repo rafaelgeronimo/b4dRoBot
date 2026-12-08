@@ -5,7 +5,7 @@ import { join } from "node:path";
 /** Main bundles workspace sources; bare third-party imports resolve from desktop at runtime. */
 export function isThirdPartyRuntimeDependency(name: string) {
   return (
-    !name.startsWith("@pibot/") &&
+    !name.startsWith("@b4drobot/") &&
     !name.startsWith(".") &&
     !name.startsWith("/") &&
     !isBuiltin(name) &&
@@ -40,8 +40,11 @@ export function desktopMainInputs(root: string, includeLocalGmail = false) {
     "plugin-contacts-server": join(root, "../plugins/contacts/server/index.ts"),
     "plugin-douyin-server": join(root, "../plugins/douyin/server/index.ts"),
     "plugin-image-inspiration-server": join(root, "../plugins/image-inspiration/server/index.ts"),
-    // The relay an external agent starts as its `pibot` MCP server (helper Node, sandboxed).
-    "pibot-mcp-bridge": join(root, "../../packages/external-agents/src/bridge/pibot-mcp-bridge.ts"),
+    // The relay an external agent starts as its `b4drobot` MCP server (helper Node, sandboxed).
+    "b4drobot-mcp-bridge": join(
+      root,
+      "../../packages/external-agents/src/bridge/b4drobot-mcp-bridge.ts",
+    ),
     // Browser extension native-messaging host (helper Node, binary stdio <-> local endpoint).
     "browser-native-host": join(root, "src/main/browser-extension/browser-native-cli.ts"),
   } as Record<string, string>;
@@ -79,7 +82,7 @@ export function thirdPartyDependencies(manifest: string) {
       ...(file === manifest && Array.isArray(pkg.rendererBundled) ? pkg.rendererBundled : []),
       // Build-time devDependencies whose files are copied into the app (code map grammars:
       // only their .wasm and tags queries ship, via prepare-resources) keep their notice too.
-      ...(Array.isArray(pkg.pibot?.shippedAssets) ? pkg.pibot.shippedAssets : []),
+      ...(Array.isArray(pkg.b4drobot?.shippedAssets) ? pkg.b4drobot.shippedAssets : []),
     ];
     for (const name of [
       ...Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies }),

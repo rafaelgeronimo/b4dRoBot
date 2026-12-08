@@ -1,4 +1,4 @@
-import { CanonicalTimeSchema, IdSchema } from "@pibot/protocol-base";
+import { CanonicalTimeSchema, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { PowerEventSchema, RoutineRunRecordSchema } from "../definitions/entities.ts";
 

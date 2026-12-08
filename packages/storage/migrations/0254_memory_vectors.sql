@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 CREATE TABLE IF NOT EXISTS memory_semantic_settings (
   id INTEGER PRIMARY KEY CHECK(id=1),
   enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),

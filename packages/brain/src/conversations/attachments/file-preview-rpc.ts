@@ -1,6 +1,6 @@
 // Resolve and read preview bytes under the same authority as their source message or run.
 import type { DatabaseSync } from "node:sqlite";
-import type { ExecutionTarget } from "@pibot/execution";
+import type { ExecutionTarget } from "@b4drobot/execution";
 import {
   type KernelMethodParams,
   type KernelMethodResults,
@@ -8,7 +8,7 @@ import {
   previewKind,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { RpcRequestContext } from "../../core/business-rpc.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import { redactValue } from "../../core/privacy.ts";
@@ -16,7 +16,7 @@ import type { BrainHost } from "../../index.ts";
 import { checkedImage, imageMime } from "./attachment-files.ts";
 import { type PreviewSourceDeps, previewSource, previewSourceError } from "./preview-source.ts";
 
-type Handle = <K extends keyof typeof import("@pibot/protocol-base").KernelMethods>(
+type Handle = <K extends keyof typeof import("@b4drobot/protocol-base").KernelMethods>(
   method: K,
   action: (
     params: KernelMethodParams[K],

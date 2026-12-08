@@ -8,7 +8,7 @@ import {
   routineNoticeText,
   runErrorText,
   silentWake,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import {
   agentTurnFacts,
   chatAddition,
@@ -16,7 +16,7 @@ import {
   type Message,
   messageDispatch,
   messageForward,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type ComponentProps, memo, type ReactNode, useCallback, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSharedText, useText } from "../../../runtime/context.tsx";
@@ -226,7 +226,7 @@ function MessageBody({
         onPress={onPress}
       />
     );
-    // A message the default Pi sent here on the person's request: a quiet label above it.
+    // A message the default RoBot sent here on the person's request: a quiet label above it.
     const dispatch = messageDispatch(message);
     const from = dispatch && (
       <Text style={[type.small, { color: colors.text2, alignSelf: "flex-end" }]}>

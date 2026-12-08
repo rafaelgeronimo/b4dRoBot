@@ -1,4 +1,4 @@
-import { createTranslator, failureReasonKey, runErrorText } from "@pibot/i18n";
+import { createTranslator, failureReasonKey, runErrorText } from "@b4drobot/i18n";
 import { describe, expect, it } from "vitest";
 import { connectionUseReasonKey } from "./use-reason-text.ts";
 

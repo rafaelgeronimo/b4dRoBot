@@ -5,7 +5,7 @@ import {
   parseRtcCandidate,
   RtcStateSchema,
   rtcPathStats,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import {
   BRIDGE_BUFFER,
   BRIDGE_FRAGMENT,
@@ -114,7 +114,7 @@ export class RendererRtcPeer {
       !channel.ordered ||
       channel.maxPacketLifeTime !== null ||
       channel.maxRetransmits !== null ||
-      channel.label !== "pibot-link" ||
+      channel.label !== "b4drobot-link" ||
       channel.protocol !== ""
     ) {
       channel.close();
@@ -169,7 +169,7 @@ export class RendererRtcPeer {
         throw new Error("invalid_bridge_operation");
       case "channel":
         if (this.role !== "initiator" || this.channel) throw new Error("invalid_bridge_channel");
-        this.attach(this.rtc.createDataChannel("pibot-link", { ordered: true }));
+        this.attach(this.rtc.createDataChannel("b4drobot-link", { ordered: true }));
         return;
       case "wait":
         if (this.channel?.readyState === "open") return;

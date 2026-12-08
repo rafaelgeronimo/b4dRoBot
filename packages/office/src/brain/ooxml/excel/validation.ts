@@ -1,4 +1,4 @@
-import type { ExcelOperation } from "@pibot/protocol-base/office-ooxml";
+import type { ExcelOperation } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { escapeXml } from "../xml.ts";
 import { area, book, overlaps, sheetPart } from "./model.ts";
@@ -99,8 +99,8 @@ export function validation(
       );
     for (const name of tableNames(pkg)) names.add(name);
     let i = 1;
-    while (names.has(`pibotvalidation${i}`)) i++;
-    f1 = `PiBotValidation${i}`;
+    while (names.has(`b4drobotvalidation${i}`)) i++;
+    f1 = `B4dRoBotValidation${i}`;
     definedName(pkg, f1, v.source);
     type = "list";
   } else {

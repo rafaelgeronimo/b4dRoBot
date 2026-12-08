@@ -1,4 +1,4 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 import { expect, it, vi } from "vitest";
 import { GroupFileBrowser } from "./files.ts";
 
@@ -14,12 +14,12 @@ it("opens a delivered file after its root token arrives even when it is past the
   const browser = new GroupFileBrowser(
     { call } as unknown as ChatPeer,
     "group",
-    ".pibot/out",
+    ".b4drobot/out",
     "home",
   );
   const stop = browser.start();
   try {
-    const opened = browser.openDeliverable(".pibot/out/改动说明.md");
+    const opened = browser.openDeliverable(".b4drobot/out/改动说明.md");
     expect(call.mock.calls.map(([method]) => method)).toEqual(["groups.files.list"]);
     resolveListing({ entries: [], rootToken: "signed-root", cursor: "next-page" });
     await expect(opened).resolves.toBe(true);
@@ -27,7 +27,7 @@ it("opens a delivered file after its root token arrives even when it is past the
       "groups.files.open",
       expect.objectContaining({
         folderId: "home",
-        path: ".pibot/out/改动说明.md",
+        path: ".b4drobot/out/改动说明.md",
         rootToken: "signed-root",
       }),
     );
@@ -45,12 +45,12 @@ it("reports an unavailable deliverable to the caller", async () => {
   const browser = new GroupFileBrowser(
     { call } as unknown as ChatPeer,
     "group",
-    ".pibot/out",
+    ".b4drobot/out",
     "home",
   );
   const stop = browser.start();
   try {
-    await expect(browser.openDeliverable(".pibot/out/改动说明.md")).resolves.toBe(false);
+    await expect(browser.openDeliverable(".b4drobot/out/改动说明.md")).resolves.toBe(false);
     expect(browser.getSnapshot().error).toBe("open");
   } finally {
     stop();

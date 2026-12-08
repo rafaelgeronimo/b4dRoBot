@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 import {
   layoutStyles,
   SettingsLine,
@@ -6,8 +6,8 @@ import {
   useComboboxText,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Combobox, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Combobox, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PermissionEditorProps } from "./permission-editor.ts";
 

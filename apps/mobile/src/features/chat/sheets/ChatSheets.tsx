@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { Sheet } from "../../../ui/sheet.tsx";
 import type { StripSheet } from "../ControlStrip.tsx";
 import type { ChatPage } from "../use-chat-page.ts";

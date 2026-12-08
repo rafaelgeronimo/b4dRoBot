@@ -5,7 +5,7 @@ import {
   GroupsRepo,
   MessagesRepo,
   runMigrations,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { expect, it } from "vitest";
 import { extractionSource } from "../src/brain/memory-extraction.ts";
 

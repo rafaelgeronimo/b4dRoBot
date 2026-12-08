@@ -2,8 +2,8 @@
 name: image-inspiration
 description: "在生成风格化图片（封面、海报、插画、信息图、产品图、界面原型、分镜）之前，先用 inspiration_search 和 inspiration_get 检索本地生图灵感库。"
 metadata:
-  pibot-name: "生图前先查灵感库"
-  pibot-version: "1"
+  b4drobot-name: "生图前先查灵感库"
+  b4drobot-version: "1"
 ---
 
 # 生成风格化图片前先查灵感库
@@ -21,8 +21,8 @@ metadata:
    - 借鉴它的构图层级、留白策略、光源方向、配色关系和媒介质感；
    - 将主体、场景、文字、比例替换成当前用户的真实需求；
    - **不复制**模板中的第三方品牌名、商标、水印、示例人物名或与本次主题无关的文字。
-4. **交给 Pi Bot 的生图流程**
-   - 用户要求出图时，将改写后的提示词交给 Pi Bot 群内的生图 Bot。
+4. **交给 b4dRoBot 的生图流程**
+   - 用户要求出图时，将改写后的提示词交给 b4dRoBot 群内的生图 Bot。
 
 ## 可以直接继续的情况
 

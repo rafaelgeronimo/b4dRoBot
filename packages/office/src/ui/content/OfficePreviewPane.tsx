@@ -1,6 +1,6 @@
-import { type OfficePreview, type PreviewSource, RpcError } from "@pibot/office-contract/full";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { type OfficePreview, type PreviewSource, RpcError } from "@b4drobot/office-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { OfficeContentView } from "./OfficeContentView.tsx";
 import { OfficeOpenControl } from "./OfficeOpenControl.tsx";

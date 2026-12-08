@@ -1,4 +1,4 @@
-import { createRedactor, withNamedRedaction } from "@pibot/secrets";
+import { createRedactor, withNamedRedaction } from "@b4drobot/secrets";
 
 const MAX_VALUES = 1024;
 const MAX_BYTES = 1024 * 1024;

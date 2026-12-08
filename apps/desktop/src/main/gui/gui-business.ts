@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type BackgroundState, type BackgroundWire, EventBuffer, Events } from "@pibot/protocol";
+import { type BackgroundState, type BackgroundWire, EventBuffer, Events } from "@b4drobot/protocol";
 import { type BrowserWindow, MessageChannelMain, type MessagePortMain } from "electron";
 import { createGuiRequestQueue } from "./gui-request-queue.ts";
 
@@ -40,7 +40,7 @@ export function createGuiBusiness(options: {
     const state = options.status();
     if (waiting && !options.window.isDestroyed())
       options.window.webContents.send(
-        "pibot:status",
+        "b4drobot:status",
         statuses.append("brain.status", { state: state === "stopped" ? "starting" : state }),
       );
   };
@@ -63,7 +63,7 @@ export function createGuiBusiness(options: {
       if (current === document) port = undefined;
     });
     channel.port1.start();
-    options.window.webContents.postMessage("pibot:port", { scheduled: true }, [channel.port2]);
+    options.window.webContents.postMessage("b4drobot:port", { scheduled: true }, [channel.port2]);
     publishStatus();
     options.ready();
   };

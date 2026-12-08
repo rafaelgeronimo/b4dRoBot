@@ -1,4 +1,4 @@
-import { GroupSchema, IdSchema } from "@pibot/protocol-base";
+import { GroupSchema, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { PI_HEALTH_KINDS, PI_HEALTH_REASONS, PI_REPAIR_ACTIONS } from "../tools/pi-health.ts";
 
@@ -6,7 +6,7 @@ const name = z.string().min(1).max(200);
 const code = z.string().regex(/^[a-z][a-z0-9_]{0,63}$/);
 
 /**
- * One stuck item of the default Pi's health check, as its list card and the model see it. Ids,
+ * One stuck item of the default RoBot's health check, as its list card and the model see it. Ids,
  * names, states, times and fixed codes only; never message text, file contents or secrets.
  */
 export const PiHealthItemSchema = z.strictObject({
@@ -61,7 +61,7 @@ export const PiHealthReportSchema = z.strictObject({
 export type PiHealthReport = z.infer<typeof PiHealthReportSchema>;
 
 /**
- * The fix the person tapped on the check card, carried by the message it sends to Pi. Set by the
+ * The fix the person tapped on the check card, carried by the message it sends to RoBot. Set by the
  * brain only (never parsed from text), so typed words can never stand in for a tap.
  */
 export const PiRepairRequestSchema = z.strictObject({
@@ -80,7 +80,7 @@ export function messageRepairRequest(message: { usage: unknown } | undefined) {
 
 export const PiHealthMethods = {
   /**
-   * The person taps one of an item's fixes on the check card: Pi gets a plain-words message
+   * The person taps one of an item's fixes on the check card: RoBot gets a plain-words message
    * ("Fix this: … — …") carrying that exact fix, and repairs it with the usual card. Refused for an
    * item or fix the check did not list, and from an editor (ACP).
    */
@@ -88,7 +88,7 @@ export const PiHealthMethods = {
     params: PiRepairRequestSchema,
     result: z.strictObject({ runId: IdSchema }),
   },
-  /** The health checks under one of Pi's replies (the list card), oldest first. */
+  /** The health checks under one of RoBot's replies (the list card), oldest first. */
   "teams.healthReports": {
     params: z.strictObject({ messageId: IdSchema }),
     result: z.array(PiHealthReportSchema).max(10),

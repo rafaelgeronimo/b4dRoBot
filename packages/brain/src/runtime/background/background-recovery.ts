@@ -1,10 +1,10 @@
-import { backgroundRestartUsage } from "@pibot/protocol-base";
+import { backgroundRestartUsage } from "@b4drobot/protocol-base";
 import {
   type BackgroundCommandsRepo,
   ConversationsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 /** Terminal UI state is separate from retained OS cleanup evidence. */

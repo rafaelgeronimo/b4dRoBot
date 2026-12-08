@@ -1,6 +1,13 @@
-import { useComboboxText, useT } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon, IconTile, type IconTileProps, SegmentedControl } from "@pibot/ui";
-import type { ChangesStatus, ChangesTarget } from "@pibot/workspaces-contract/full";
+import { useComboboxText, useT } from "@b4drobot/renderer-kit";
+import {
+  Button,
+  Combobox,
+  Icon,
+  IconTile,
+  type IconTileProps,
+  SegmentedControl,
+} from "@b4drobot/ui";
+import type { ChangesStatus, ChangesTarget } from "@b4drobot/workspaces-contract/full";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import styles from "./changes.module.css";
 import { formatCount } from "./diff/FileList.tsx";

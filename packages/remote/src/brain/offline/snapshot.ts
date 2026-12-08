@@ -1,12 +1,12 @@
-import { phoneSystemPrompt, resolvePersonaLanguage } from "@pibot/brain/kit";
-import { ExecError } from "@pibot/execution";
+import { phoneSystemPrompt, resolvePersonaLanguage } from "@b4drobot/brain/kit";
+import { ExecError } from "@b4drobot/execution";
 import {
   type Bot,
   type EndpointRegistrySource,
   RpcError,
   RpcErrorCodes,
   USER_MEMORY_MAX_CHARS,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   OFFLINE_MAX_BOTS,
   OFFLINE_MAX_GROUPS,
@@ -18,14 +18,14 @@ import {
   type OfflineModel,
   type OfflineSnapshot,
   remoteEndpointCapabilities,
-} from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
 import {
   BotsRepo,
   ConversationsRepo,
   GroupsRepo,
   PermissionsRepo,
   SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { OfflineGrantRecord, RemoteOfflineRepo } from "../../store/index.ts";
 import { legacyThinkingLevel } from "../rpc/thinking-compat.ts";
 import type { RemoteResources } from "../runtime/context.ts";

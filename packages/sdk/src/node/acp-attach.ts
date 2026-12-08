@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Readable, Writable } from "node:stream";
-import { AcpClientSchema } from "@pibot/protocol/background";
+import { AcpClientSchema } from "@b4drobot/protocol/background";
 import { connectBackground } from "./background-connection.ts";
 import { readAcpFrames, writeAcpFrame } from "./stdio-frames.ts";
 

@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useWorkspace } from "@pibot/renderer-kit";
+import type { Bot } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useWorkspace } from "@b4drobot/renderer-kit";
 import { useState } from "react";
 import { useCatalog } from "../profile/catalog.ts";
 
@@ -20,7 +20,7 @@ export function useNewGroup() {
   const byId = new Map(bots.map((bot) => [bot.id, bot]));
   // A catalog refresh can drop a later page. Keep selected chips removable until the RPC rechecks membership.
   const selectedBots = pickedBots.map((bot) => byId.get(bot.id) ?? bot);
-  // An external agent has no Pi Bot planning tools, so it cannot coordinate a group.
+  // An external agent has no b4dRoBot planning tools, so it cannot coordinate a group.
   const coordinators = selectedBots.filter(
     (bot) => bot.category !== "image" && bot.kind !== "agent",
   );

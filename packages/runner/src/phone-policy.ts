@@ -5,7 +5,7 @@ import {
   type RunnerPolicyPreparation,
   RunnerPolicyPreparationSchema,
   RunnerPreparedFactsSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 type Facts = ReturnType<typeof RunnerPreparedFactsSchema.parse>;
 export type PolicyFactSource = (

@@ -1,9 +1,9 @@
 // Generic in-drawer sign-in card for trusted built-in plugins declaring `auth: "plugin"`
 // and `signIn: { kind: "qr" }`. QR data URLs stay strictly in desktop memory: polling runs
 // with an AbortSignal + hard deadline and stops immediately when the drawer closes.
-import type { PluginSignInDeclaration, PluginSignInStatus } from "@pibot/plugins-contract/full";
-import { SettingsLine, SettingsSection, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip, Icon } from "@pibot/ui";
+import type { PluginSignInDeclaration, PluginSignInStatus } from "@b4drobot/plugins-contract/full";
+import { SettingsLine, SettingsSection, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./connectors.module.css";
 
@@ -46,7 +46,7 @@ export function ConnectorSignIn({
   name: string;
   signIn: PluginSignInDeclaration;
   /**
-   * The state Pi Bot last recorded. Shown at once, because the live check may first have to start
+   * The state b4dRoBot last recorded. Shown at once, because the live check may first have to start
    * the plugin and its program (seconds); the live answer replaces it.
    */
   known?: "signed_in" | "signed_out" | "reauth_required";

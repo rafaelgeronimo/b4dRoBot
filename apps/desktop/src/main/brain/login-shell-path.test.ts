@@ -22,10 +22,10 @@ describe("login-shell-path", () => {
     });
 
     // Simulate Node emitting "exit" before stdout finishes delivering the closing marker across chunks.
-    child.stdout.write("__PIBOT_PATH_START__/opt/homebrew/bin:");
+    child.stdout.write("__B4DROBOT_PATH_START__/opt/homebrew/bin:");
     child.emit("exit", 0);
     await new Promise((r) => setTimeout(r, 15));
-    child.stdout.write("/usr/local/bin:/missing/dir__PIBOT_PATH_");
+    child.stdout.write("/usr/local/bin:/missing/dir__B4DROBOT_PATH_");
     child.stdout.end("END__");
 
     expect(await pending).toEqual(["/opt/homebrew/bin", "/usr/local/bin"]);
@@ -39,7 +39,7 @@ describe("login-shell-path", () => {
       checkDir: async () => true,
     });
 
-    child.stdout.write("__PIBOT_PATH_START__/usr/bin:/usr/local/bin__PIBOT_PATH_END__");
+    child.stdout.write("__B4DROBOT_PATH_START__/usr/bin:/usr/local/bin__B4DROBOT_PATH_END__");
     child.emit("exit", 0);
     // Intentionally leave stdout open without emitting "close" (e.g. detached zsh helper).
 

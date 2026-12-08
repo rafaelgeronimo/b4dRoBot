@@ -1,8 +1,8 @@
 // Checks the desktop welcome and settings surfaces in both UI languages.
-import { createTranslator, type Language } from "@pibot/i18n";
-import { ProviderForm, type Task } from "@pibot/models/ui";
-import type { ModelInfo, Provider, Settings, ThinkingLevel } from "@pibot/protocol";
-import { ThemeProvider } from "@pibot/ui";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import { ProviderForm, type Task } from "@b4drobot/models/ui";
+import type { ModelInfo, Provider, Settings, ThinkingLevel } from "@b4drobot/protocol";
+import { ThemeProvider } from "@b4drobot/ui";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WelcomeFlow } from "../welcome/index.tsx";
@@ -12,7 +12,7 @@ import { SettingsScreen } from "./index.tsx";
 
 // Vitest's default CSS stub is empty, including raw CSS imports. Use the actual
 // UI palette here so the preview scoping is checked against the shared source.
-vi.mock("@pibot/ui/tokens.css?raw", async () => {
+vi.mock("@b4drobot/ui/tokens.css?raw", async () => {
   const { readFileSync } = await import("node:fs");
   return {
     default: readFileSync(

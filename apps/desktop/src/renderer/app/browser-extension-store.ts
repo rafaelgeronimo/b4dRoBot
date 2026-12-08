@@ -1,10 +1,10 @@
-import type { BrowserExtensionStatusSchema } from "@pibot/protocol";
+import type { BrowserExtensionStatusSchema } from "@b4drobot/protocol";
 import type { z } from "zod";
 
 type BrowserId = NonNullable<z.infer<typeof BrowserExtensionStatusSchema>["defaultBrowser"]>["id"];
 
 const CHROME_STORE =
-  "https://chromewebstore.google.com/detail/pi-bot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl";
+  "https://chromewebstore.google.com/detail/b4drobot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl";
 
 export const browserExtensionStores: Partial<Record<BrowserId, string>> = {
   chrome: CHROME_STORE,
@@ -12,5 +12,5 @@ export const browserExtensionStores: Partial<Record<BrowserId, string>> = {
   brave: CHROME_STORE,
   chromium: CHROME_STORE,
   ego: CHROME_STORE,
-  firefox: "https://addons.mozilla.org/firefox/addon/pibot-browser/",
+  firefox: "https://addons.mozilla.org/firefox/addon/b4drobot-browser/",
 };

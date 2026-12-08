@@ -1,6 +1,6 @@
-import type { Message } from "@pibot/protocol";
-import { useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { Message } from "@b4drobot/protocol";
+import { useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { Markdown } from "./Markdown.tsx";
 import { useMessageActions } from "./MessageActionsContext.tsx";
 import styles from "./message-actions.module.css";

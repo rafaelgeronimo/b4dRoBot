@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { abortable } from "@pibot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 import {
   type Credential,
   type CredentialCapture,
@@ -10,15 +10,15 @@ import {
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/credentials-contract/full";
-import { assertSafeSecretValue } from "@pibot/secrets";
+} from "@b4drobot/credentials-contract/full";
+import { assertSafeSecretValue } from "@b4drobot/secrets";
 import {
   ApprovalPausesRepo,
   BotsRepo,
   SecretStore,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { z } from "zod";
 import { type SiteCredentialMatch, SiteCredentialsRepo } from "../../store/index.ts";
 import type { CredentialContext } from "../context.ts";

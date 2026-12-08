@@ -1,7 +1,7 @@
 import { win32 } from "node:path";
-import type { PolicyResult } from "@pibot/policy";
-import type { KernelHostParams } from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
+import type { PolicyResult } from "@b4drobot/policy";
+import type { KernelHostParams } from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
 
 const operations: Record<string, [string, string]> = {
   run_command: ["运行命令", "run a command"],

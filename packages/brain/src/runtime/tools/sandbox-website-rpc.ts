@@ -1,5 +1,11 @@
-import { RpcError } from "@pibot/protocol-base";
-import { BotsRepo, ChatNoticesRepo, ConversationsRepo, GroupsRepo, RunsRepo } from "@pibot/storage";
+import { RpcError } from "@b4drobot/protocol-base";
+import {
+  BotsRepo,
+  ChatNoticesRepo,
+  ConversationsRepo,
+  GroupsRepo,
+  RunsRepo,
+} from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { LocalService } from "../../local-service.ts";
 import { isWebsitePermissionDomain } from "./policy-website-notices.ts";

@@ -1,9 +1,9 @@
-// The brain-side sentences of Pi's health check (what the model reads, what the cards say). The
+// The brain-side sentences of RoBot's health check (what the model reads, what the cards say). The
 // list card in the app reads the same reasons from i18n (`piHealth.reason.*`).
 
-import { nextGroupRoundLimit } from "@pibot/protocol";
-import type { PiHealthReason, PiRepairAction } from "@pibot/teams-contract";
-import { piHealthEn, piHealthZh } from "@pibot/teams-contract/i18n";
+import { nextGroupRoundLimit } from "@b4drobot/protocol";
+import type { PiHealthReason, PiRepairAction } from "@b4drobot/teams-contract";
+import { piHealthEn, piHealthZh } from "@b4drobot/teams-contract/i18n";
 import type { Language } from "../manager/lookup.ts";
 
 export function reasonText(reason: PiHealthReason, language: Language): string {

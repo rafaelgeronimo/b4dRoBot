@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createTranslator, resolveLanguage } from "@pibot/i18n";
-import type { Logger } from "@pibot/observability";
+import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
+import type { Logger } from "@b4drobot/observability";
 import {
   BackgroundStateSchema,
   type BackgroundWire,
@@ -13,7 +13,7 @@ import {
   RpcError,
   RpcErrorCodes,
   SettingsSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { app, dialog, ipcMain, nativeTheme } from "electron";
 import { z } from "zod";
 import { STARTUP_PROGRESS_CHANNEL } from "../../shared/startup-progress.ts";
@@ -224,7 +224,7 @@ async function runGuiClient(
     logger: options.logger,
     dataDir: options.dataDir,
     appImage: options.originalEnv.APPIMAGE,
-    channel: options.originalEnv.PIBOT_UPDATE_CHANNEL === "rc" ? "rc" : "stable",
+    channel: options.originalEnv.B4DROBOT_UPDATE_CHANNEL === "rc" ? "rc" : "stable",
     shutdown: shutdownForUpdate,
   });
   let rendererWaiting = false;
@@ -243,7 +243,7 @@ async function runGuiClient(
       options.logger.info(startupLine("gui_renderer_connected"));
     }
   };
-  ipcMain.on("pibot:renderer-ready", ready);
+  ipcMain.on("b4drobot:renderer-ready", ready);
   window.webContents.on("did-navigate", () => {
     rendererWaiting = false;
     business?.reloading();
@@ -328,7 +328,7 @@ async function runGuiClient(
   const stopIslandOpens = islandOpens?.subscribe(openFromIsland);
   window.once("closed", () => {
     startup.signal.removeEventListener("abort", hideForStartupQuit);
-    ipcMain.off("pibot:renderer-ready", ready);
+    ipcMain.off("b4drobot:renderer-ready", ready);
     clearTimeout(islandFocusTimer);
     stopIslandOpens?.();
   });
@@ -429,7 +429,7 @@ async function runGuiClient(
         file: process.execPath,
         args: [
           ...(options.dev ? [app.getAppPath()] : []),
-          "--pibot-background",
+          "--b4drobot-background",
           // Keyring gating waits out a forming login session only for login-item launches.
           GUI_LAUNCH_FLAG,
           // The owner holds the keys; a user's explicit Linux credential store must reach it too.
@@ -717,7 +717,7 @@ async function runGuiClient(
   // Closing (window.ts turns it into hide, to the tray), hiding or minimizing a focused window does
   // not always emit "blur" (macOS close, some Linux window managers, a script's window.close()), so
   // the owner kept the window "in front" and the live island never appeared (acceptance
-  // 2026-11-25). Each of these puts Pi Bot in the background on every platform.
+  // 2026-11-25). Each of these puts b4dRoBot in the background on every platform.
   window.on("hide", backgrounded);
   window.on("minimize", backgrounded);
   window.once("closed", backgrounded);
@@ -733,7 +733,7 @@ async function runGuiClient(
   focused();
   let active = 0;
   const request = z.strictObject({ method: z.string(), params: z.unknown().optional() });
-  ipcMain.handle("pibot:background", async (event, value: unknown) => {
+  ipcMain.handle("b4drobot:background", async (event, value: unknown) => {
     if (
       event.sender !== window.webContents ||
       event.senderFrame !== window.webContents.mainFrame ||
@@ -795,7 +795,7 @@ async function runGuiClient(
       active--;
     }
   });
-  ipcMain.handle("pibot:export-logs", (event) =>
+  ipcMain.handle("b4drobot:export-logs", (event) =>
     event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame
       ? exportLogs(
           window,
@@ -838,7 +838,7 @@ async function runGuiClient(
     if (!islandOpens || !readIslandOpenArgument(argv)) reopen(...argv);
   });
   app.on("activate", () => reopen());
-  // macOS delivers pibot:// links here; Windows / Linux arrive as a second instance.
+  // macOS delivers b4drobot:// links here; Windows / Linux arrive as a second instance.
   app.on("open-url", (event, url) => {
     event.preventDefault();
     if (!isAppUrl(url)) return;
@@ -908,9 +908,9 @@ async function runGuiClient(
     gui.dispose();
     frames.dispose();
     business?.dispose();
-    ipcMain.off("pibot:renderer-ready", ready);
-    ipcMain.removeHandler("pibot:background");
-    ipcMain.removeHandler("pibot:export-logs");
+    ipcMain.off("b4drobot:renderer-ready", ready);
+    ipcMain.removeHandler("b4drobot:background");
+    ipcMain.removeHandler("b4drobot:export-logs");
     if (!window.isDestroyed()) window.destroy();
     finished = true;
   }

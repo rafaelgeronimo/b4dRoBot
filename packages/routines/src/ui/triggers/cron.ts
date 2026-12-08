@@ -60,7 +60,7 @@ export function presetCron(value: CronChoice): string {
   return `${minute} ${hour} ${value.preset === "monthly" ? value.day : "*"} * ${value.preset === "weekdays" ? "1-5" : value.preset === "weekly" ? [...new Set(value.days)].sort().join(",") : "*"}`;
 }
 // Shared with the phone so its proposal summary words a schedule the same way.
-export { cronText } from "@pibot/client-core";
+export { cronText } from "@b4drobot/client-core";
 export function systemTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 }

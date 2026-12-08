@@ -1,5 +1,5 @@
 // Bound older reads while filling in a reply segment that starts outside the current page.
-import { type Message, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Message, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { ChatSession } from "./session.ts";
 
 export const HISTORY_PAGE_SIZE = 50;

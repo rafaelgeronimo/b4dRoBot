@@ -1,11 +1,11 @@
-// pi_health_check: read-only. It lists what is stuck, saves the list for the card under Pi's
+// pi_health_check: read-only. It lists what is stuck, saves the list for the card under RoBot's
 // step and for pi_repair's stale check, and writes one audit entry with counts only.
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { nextGroupRoundLimit } from "@pibot/protocol";
-import type { PiHealthItem } from "@pibot/teams-contract";
-import { piHealthTools } from "@pibot/teams-contract";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { nextGroupRoundLimit } from "@b4drobot/protocol";
+import type { PiHealthItem } from "@b4drobot/teams-contract";
+import { piHealthTools } from "@b4drobot/teams-contract";
 import { PiHealthReportsRepo } from "../../store/pi-health.ts";
 import { findBot, findGroup, type Language, say } from "../manager/lookup.ts";
 import { type HealthScope, healthPage } from "./detect.ts";
@@ -81,7 +81,7 @@ export function piHealthCheck(
   const page = healthPage(ctx, scope, after);
   const report = repo.create({
     id: randomUUID(),
-    piBotId: context.botId,
+    b4dRoBotId: context.botId,
     piRunId: context.runId,
     scopeTargetId: targetId,
     report: {
@@ -97,7 +97,7 @@ export function piHealthCheck(
       botId: context.botId,
       runId: context.runId,
       kind: "pi.health_checked",
-      summary: `Pi health check: ${page.total} stuck / Pi 体检卡住的状态`,
+      summary: `RoBot health check: ${page.total} stuck / RoBot 体检卡住的状态`,
       detail: {
         actor: "user",
         reasonCode: "pi_health_check",

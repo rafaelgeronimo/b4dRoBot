@@ -1,5 +1,5 @@
-import type { LocalToolCall, LocalToolDefinition, LocalToolResult } from "@pibot/agent";
-import { BotsRepo, ConversationToolGroupsRepo } from "@pibot/storage";
+import type { LocalToolCall, LocalToolDefinition, LocalToolResult } from "@b4drobot/agent";
+import { BotsRepo, ConversationToolGroupsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { developmentRole } from "../../core/personas/development-roles.ts";
 import type { LocalService } from "../../local-service.ts";

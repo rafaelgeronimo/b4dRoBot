@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@pibot/protocol-base";
+import type { ModelInfo } from "@b4drobot/protocol-base";
 import { piPrompts } from "./prompts/pi.ts";
 
 export const piPersonas = {
@@ -20,7 +20,7 @@ export function piSystemPrompt(
   model: ModelInfo,
   providerName: string,
   persona: string = piPersonas[language],
-  botName = "Pi",
+  botName = "RoBot",
   capabilities = "",
 ): string {
   const provider = runtimeLabel(providerName, 80);

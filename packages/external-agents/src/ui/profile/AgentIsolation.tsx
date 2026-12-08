@@ -1,6 +1,6 @@
-import type { ExternalAgentMethodResults } from "@pibot/external-agents-contract";
-import { hostPlatform, SettingsRow, SettingsSection, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Switch } from "@pibot/ui";
+import type { ExternalAgentMethodResults } from "@b4drobot/external-agents-contract";
+import { hostPlatform, SettingsRow, SettingsSection, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Switch } from "@b4drobot/ui";
 import styles from "../agents/agents.module.css";
 import { readOnlyLabel } from "../agents/shared.tsx";
 
@@ -22,7 +22,7 @@ export function UnisolatedBadge() {
 }
 
 /**
- * How the agent runs. macOS / Linux: Pi Bot's sandbox, what it may write and reach and the paths
+ * How the agent runs. macOS / Linux: b4dRoBot's sandbox, what it may write and reach and the paths
  * opened for it. Windows has no command sandbox (W3): none of that holds there, so the section
  * says it runs directly on this computer and carries the confirmation and its revoke instead.
  */

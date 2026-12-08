@@ -3,8 +3,8 @@ import { runnerText } from "./messages.ts";
 import type { RunnerRedactor } from "./redactor.ts";
 
 export function takeEnvironmentPassphrase(redactor: RunnerRedactor) {
-  const value = process.env.PIBOT_RUNNER_PASSPHRASE;
-  delete process.env.PIBOT_RUNNER_PASSPHRASE;
+  const value = process.env.B4DROBOT_RUNNER_PASSPHRASE;
+  delete process.env.B4DROBOT_RUNNER_PASSPHRASE;
   if (value) redactor.add(value);
   return value;
 }

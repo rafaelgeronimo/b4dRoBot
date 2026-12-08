@@ -1,10 +1,10 @@
 // A retry consumes its report allowance only when the durable step is actually redispatched.
-import type { WorkflowStep } from "@pibot/protocol-base";
+import type { WorkflowStep } from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { HandoffGate } from "./group-handoffs.ts";
 import { pendingStepQuestion } from "./group-step-question.ts";
 import { attemptAcceptanceUnverified, stepAcceptanceUnverified } from "./group-verdict-evidence.ts";

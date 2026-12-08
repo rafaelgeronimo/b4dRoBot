@@ -1,4 +1,4 @@
-import { browserBlockedReason, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { browserBlockedReason, RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { BotBrowserOperations } from "../bot-browser.ts";
 import { snapshotPage } from "../page/snapshot.ts";
 import type { BotTab } from "../tab.ts";

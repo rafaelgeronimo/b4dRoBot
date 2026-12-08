@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import {
   type ChatAdditionMode,
   chatAddition,
@@ -10,7 +10,7 @@ import {
   type KernelMethods,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ChatAdditionsRepo,
@@ -19,7 +19,7 @@ import {
   MessagesRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";
@@ -55,7 +55,7 @@ export class ChatAdditionService {
       botId: string;
       topicId: string;
       groupId?: string;
-      pending: Promise<import("@pibot/protocol-base").Message>;
+      pending: Promise<import("@b4drobot/protocol-base").Message>;
     }
   >();
   private readonly bots: BotsRepo;
@@ -298,7 +298,7 @@ export class ChatAdditionService {
         return user;
       });
       committed = true;
-      const publish = (updated: import("@pibot/protocol-base").Message) =>
+      const publish = (updated: import("@b4drobot/protocol-base").Message) =>
         this.deps.peer.emit("chat.message", {
           botId,
           conversationId: topicId,
@@ -306,7 +306,7 @@ export class ChatAdditionService {
           messageId: updated.id,
           message: updated,
         });
-      publish(this.messages.get(message.id) as import("@pibot/protocol-base").Message);
+      publish(this.messages.get(message.id) as import("@b4drobot/protocol-base").Message);
       let accepted = false;
       try {
         accepted = (await run.session?.append?.(requestId, mode, input, prepared.images)) ?? false;
@@ -322,7 +322,7 @@ export class ChatAdditionService {
       this.deps.peer.emit("sidebar.changed", {
         conversationKey: groupId ? `group:${groupId}` : `dm:${botId}`,
       });
-      return this.messages.get(requestId) as import("@pibot/protocol-base").Message;
+      return this.messages.get(requestId) as import("@b4drobot/protocol-base").Message;
     } finally {
       if (this.deps.preparing.get(admission) === controller) this.deps.preparing.delete(admission);
       if (!committed) await prepared?.discard();

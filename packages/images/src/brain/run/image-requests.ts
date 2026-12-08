@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { AgentError, mapAgentError } from "@pibot/agent";
+import { AgentError, mapAgentError } from "@b4drobot/agent";
 import type {
   ImageRunHost,
   LocalService,
   PreparedAttachments,
   ToolRunContext,
-} from "@pibot/brain/kit";
-import { AttachmentService, auditText } from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
+import { AttachmentService, auditText } from "@b4drobot/brain/kit";
 import {
   type AgentErrorCode,
   type ImageContent,
@@ -16,8 +16,8 @@ import {
   type ImageMode,
   type ImageModelInfo,
   imageGenerationResultCounts,
-} from "@pibot/images-contract/full";
-import { imageErrorKey, mediaEn, mediaZh } from "@pibot/images-contract/i18n";
+} from "@b4drobot/images-contract/full";
+import { imageErrorKey, mediaEn, mediaZh } from "@b4drobot/images-contract/i18n";
 import type { ImageAuthorization } from "../artifacts/image-service.ts";
 import { imageQualityPrompt } from "./image-quality-prompt.ts";
 import { imageUsage, observedImageUsage, validatedImages } from "./image-run-output.ts";

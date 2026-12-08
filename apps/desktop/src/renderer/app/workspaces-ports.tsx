@@ -1,4 +1,4 @@
-import { type WorkspacesUiPorts, WorkspacesUiProvider } from "@pibot/workspaces/ui";
+import { type WorkspacesUiPorts, WorkspacesUiProvider } from "@b4drobot/workspaces/ui";
 import type { ReactNode } from "react";
 import { PopupMenu } from "../features/execution/PopupMenu.tsx";
 import { ReviewEvidencePanel } from "../features/execution/ReviewEvidencePanel.tsx";

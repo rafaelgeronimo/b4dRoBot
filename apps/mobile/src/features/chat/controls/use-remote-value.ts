@@ -1,4 +1,4 @@
-import type { Events } from "@pibot/protocol";
+import type { Events } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 import { useLinkState } from "../../../runtime/context.tsx";
 import { useAction } from "../../../runtime/use-action.ts";

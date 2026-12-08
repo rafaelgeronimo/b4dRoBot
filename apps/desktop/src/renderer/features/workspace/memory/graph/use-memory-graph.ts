@@ -1,6 +1,6 @@
-import { type MemoryGraphPage, memoryGraphPages } from "@pibot/client-core";
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { type MemoryGraphPage, memoryGraphPages } from "@b4drobot/client-core";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 export type GraphSelection = Pick<MethodParams["memory.graph.list"], "scope" | "ownerId">;

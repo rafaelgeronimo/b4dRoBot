@@ -5,7 +5,7 @@ import {
   type KernelMethodParams,
   type KernelMethodResults,
   RunStopCauseSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { ConversationsRepo } from "../conversations/conversations.ts";
 import { modelOverrideProjection } from "../database/model-override.ts";
 import { GroupHandoffsRepo } from "./group-handoffs.ts";

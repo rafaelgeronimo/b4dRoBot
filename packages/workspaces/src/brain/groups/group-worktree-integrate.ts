@@ -1,6 +1,6 @@
-import { managedIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { RpcError } from "@pibot/workspaces-contract/full";
+import { managedIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/workspaces-contract/full";
 import { groupWorkplace } from "../runtime.ts";
 import type { Active } from "./group-member-worktrees.ts";
 import { groupWorktreeAuthority } from "./group-worktree-authority.ts";
@@ -77,7 +77,7 @@ export async function integrateMemberWorktree(
     local,
     context,
     baseline.boundary,
-    [...scope, join(tree.sourcePath, ".pibot", "wt")],
+    [...scope, join(tree.sourcePath, ".b4drobot", "wt")],
     signal,
     "integrate",
   );
@@ -130,7 +130,7 @@ export async function integrateMemberWorktree(
       const allocation = owner.registry.allocationForTree(tree.id);
       const parent = host.remote
         ? allocation?.identity
-        : await managedIdentity(join(tree.sourcePath, ".pibot", "wt"));
+        : await managedIdentity(join(tree.sourcePath, ".b4drobot", "wt"));
       if (!parent) fail("worktree_allocation_stale");
       await groupWorktreeOperation(
         owner,

@@ -1,6 +1,6 @@
-import { BotAvatar, type Peer, useNavigation, useT, useWorkspace } from "@pibot/renderer-kit";
-import type { Bot } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { BotAvatar, type Peer, useNavigation, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import type { Bot } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useSkillRoutineNavigation } from "../shell/ports.tsx";
 import { skillRoutineInitial } from "../skills/presentation.ts";
 import { DraftEditor } from "./DraftEditor.tsx";

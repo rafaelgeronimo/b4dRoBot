@@ -4,7 +4,7 @@ import {
   type RemotePreviewChunk,
   type RemotePreviewRead,
   RpcError,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { DiffSchema, readTurnDiff, readTurnLines } from "../features/changes/calls.ts";
 import { fetchPreviewFile } from "../features/files/fetch-file.ts";
 import { readOfficePage } from "../features/files/office-calls.ts";

@@ -4,8 +4,8 @@ import {
   IndependentBackgroundMethods,
   type IndependentBackgroundState,
   IndependentBackgroundStateSchema,
-} from "@pibot/protocol";
-import { waitRpc } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { waitRpc } from "@b4drobot/renderer-kit";
 import { backgroundPreferencesEditable } from "../../../shared/background-presentation.ts";
 
 interface Bridge {

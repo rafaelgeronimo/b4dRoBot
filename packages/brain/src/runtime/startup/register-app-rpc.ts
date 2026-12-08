@@ -1,6 +1,6 @@
 // Register application settings and other shared brain RPCs at startup.
 import { readFile as readDependencyManifest } from "node:fs/promises";
-import { PI_VERSION } from "@pibot/agent";
+import { PI_VERSION } from "@b4drobot/agent";
 import {
   AppDependenciesSchema,
   type createPeer,
@@ -9,14 +9,14 @@ import {
   PHONE_COMPAT_LEVEL,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type AuditRepo,
   type BotsRepo,
   RunEventsRepo,
   RunsRepo,
   type SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { startBrain } from "../../index.ts";
 import type { SearchService } from "../../integrations/search/search-service.ts";
@@ -177,7 +177,7 @@ export function registerAppRpc(ctx: StartupContext) {
   ctx.handle("network.test", async () => ctx.network.test(ctx.providerTests.signal));
   ctx.handle("settings.get", async () => ctx.settings.get());
   ctx.handle("settings.set", async (patch, { signal }) => {
-    // Only the dispatch card sets it, together with Pi's own "always" level.
+    // Only the dispatch card sets it, together with RoBot's own "always" level.
     if (patch.piDispatchAutoApprove !== undefined)
       throw new RpcError(RpcErrorCodes.invalidParams, "dispatch_auto_approve_is_from_the_card");
     if (patch.yoloUnisolatedCommandsAt !== undefined || patch.yoloUnisolatedCommands === true)

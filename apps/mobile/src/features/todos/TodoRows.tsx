@@ -1,4 +1,4 @@
-import { PersonalTodoStickers } from "@pibot/protocol";
+import { PersonalTodoStickers } from "@b4drobot/protocol";
 import { Pressable, Text, View } from "react-native";
 import { useSharedText, useText } from "../../runtime/context.tsx";
 import { slopFor, type } from "../../theme/scale.ts";

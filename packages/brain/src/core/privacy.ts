@@ -3,7 +3,7 @@ import {
   type NamedRedactor,
   type Redactor,
   withNamedRedaction,
-} from "@pibot/secrets";
+} from "@b4drobot/secrets";
 
 export type BrainRedactor = NamedRedactor;
 

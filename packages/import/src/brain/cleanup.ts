@@ -1,6 +1,6 @@
 // Resume private batch reclamation without making it part of the latency of a desktop RPC.
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { ImportStatus } from "@pibot/import-contract";
+import type { ImportStatus } from "@b4drobot/import-contract";
 import type { CleanupWork } from "../store/cleanup-work.ts";
 import type { ImportStore } from "../store/index.ts";
 

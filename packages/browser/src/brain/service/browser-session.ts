@@ -4,15 +4,15 @@ import type {
   BrowserEnvironment,
   BrowserRuleInput,
   BrowserRunScope,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   type BrowserPage,
   type BrowserRules,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { PolicyResult } from "@pibot/policy";
-import { recordPolicyStep } from "@pibot/policy";
+} from "@b4drobot/browser-contract/full";
+import type { PolicyResult } from "@b4drobot/policy";
+import { recordPolicyStep } from "@b4drobot/policy";
 import { browserAction } from "./browser-actions.ts";
 import { BrowserLeases } from "./browser-lease.ts";
 
@@ -256,7 +256,7 @@ export class BrowserService {
     const rememberedPrivateOrigins = grants.flatMap((grant) =>
       grant.category === "web" && grant.scope.kind === "private_origin" ? [grant.scope.origin] : [],
     );
-    const pibotServiceEndpoints = this.local.pibotServiceEndpoints?.().slice(0, 64);
+    const b4drobotServiceEndpoints = this.local.b4drobotServiceEndpoints?.().slice(0, 64);
     const proxy = this.local.deps.proxy?.();
     return {
       runId: context.runId,
@@ -279,7 +279,7 @@ export class BrowserService {
           ...this.local.privateNetwork.origins(context.runId),
         ]),
       ].slice(0, 64),
-      ...(pibotServiceEndpoints?.length ? { pibotServiceEndpoints } : {}),
+      ...(b4drobotServiceEndpoints?.length ? { b4drobotServiceEndpoints } : {}),
       googleCompat: this.googleCompat(context.botId),
       userBrowser: this.local.userBrowser.preferred(),
     };
@@ -300,7 +300,7 @@ export class BrowserService {
       proxy: fresh.proxy,
       localPorts: fresh.localPorts,
       privateOrigins: fresh.privateOrigins,
-      pibotServiceEndpoints: fresh.pibotServiceEndpoints,
+      b4drobotServiceEndpoints: fresh.b4drobotServiceEndpoints,
       googleCompat: fresh.googleCompat,
     };
   }
@@ -355,7 +355,7 @@ export class BrowserService {
           ? [grant.scope.origin]
           : [],
       );
-      const pibotServiceEndpoints = this.local.pibotServiceEndpoints?.().slice(0, 64);
+      const b4drobotServiceEndpoints = this.local.b4drobotServiceEndpoints?.().slice(0, 64);
       const rules = {
         ...last,
         allowList: settings.network.allowAll ? null : settings.network.domains,
@@ -378,7 +378,9 @@ export class BrowserService {
                   ...this.local.privateNetwork.origins(last.runId),
                 ]),
               ].slice(0, 64),
-        pibotServiceEndpoints: pibotServiceEndpoints?.length ? pibotServiceEndpoints : undefined,
+        b4drobotServiceEndpoints: b4drobotServiceEndpoints?.length
+          ? b4drobotServiceEndpoints
+          : undefined,
         downloadsDir: settings.levels.write_file === "never" ? null : last.downloadsDir,
       };
       await this.host.call(
@@ -459,12 +461,12 @@ export class BrowserService {
     // A finished run's local-network approvals end with it; user-opened pages keep the ban.
     const privateOrigins =
       last?.runId && this.runs.has(last.runId) ? last.privateOrigins : undefined;
-    const pibotEndpoints = this.local.pibotServiceEndpoints?.().slice(0, 64);
-    const pibotServiceEndpoints = pibotEndpoints?.length ? pibotEndpoints : undefined;
+    const b4drobotEndpoints = this.local.b4drobotServiceEndpoints?.().slice(0, 64);
+    const b4drobotServiceEndpoints = b4drobotEndpoints?.length ? b4drobotEndpoints : undefined;
     if (
       last &&
       JSON.stringify(last.privateOrigins) === JSON.stringify(privateOrigins) &&
-      JSON.stringify(last.pibotServiceEndpoints) === JSON.stringify(pibotServiceEndpoints) &&
+      JSON.stringify(last.b4drobotServiceEndpoints) === JSON.stringify(b4drobotServiceEndpoints) &&
       JSON.stringify(last.localPorts ?? []) === JSON.stringify(localPorts) &&
       JSON.stringify(last.allowList) === JSON.stringify(allowList) &&
       JSON.stringify(last.proxy) === JSON.stringify(proxy) &&
@@ -480,7 +482,7 @@ export class BrowserService {
         allowList,
         proxy,
         privateOrigins,
-        pibotServiceEndpoints,
+        b4drobotServiceEndpoints,
       };
     else {
       rules = {
@@ -491,7 +493,7 @@ export class BrowserService {
         readRoots: [],
         downloadsDir: null,
         localPorts,
-        ...(pibotServiceEndpoints ? { pibotServiceEndpoints } : {}),
+        ...(b4drobotServiceEndpoints ? { b4drobotServiceEndpoints } : {}),
         googleCompat,
       };
     }

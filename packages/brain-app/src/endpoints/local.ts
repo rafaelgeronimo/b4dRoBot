@@ -1,5 +1,5 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
-import type { EndpointCapabilityDefinition } from "@pibot/protocol-base";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import type { EndpointCapabilityDefinition } from "@b4drobot/protocol-base";
 import type { EndpointCapabilityRegistry } from "./registry.ts";
 export function registerLocal(
   registry: EndpointCapabilityRegistry,

@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { emptyActivity, groupActivity } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { emptyActivity, groupActivity } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type ActivityState, LocalActivity } from "../../chat/tools/local-activity.ts";
 

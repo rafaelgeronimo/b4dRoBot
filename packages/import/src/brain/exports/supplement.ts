@@ -1,5 +1,5 @@
 // Keep optional vendor text available to a future explicitly confirmed mapping step.
-import type { MemorySourceLabel } from "@pibot/protocol-base";
+import type { MemorySourceLabel } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { ImportFailure, type ProjectRef } from "../adapter.ts";
 import { claudeProjectKey } from "./claude.ts";

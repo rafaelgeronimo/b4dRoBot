@@ -1,4 +1,4 @@
-import { serveStdio } from "@pibot/plugin-sdk";
+import { serveStdio } from "@b4drobot/plugin-sdk";
 import { getInspiration, searchInspirations } from "./catalog.ts";
 import { inspirationTools } from "./tools.ts";
 

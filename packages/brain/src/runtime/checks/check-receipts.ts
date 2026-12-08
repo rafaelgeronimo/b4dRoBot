@@ -1,4 +1,4 @@
-import type { ExecutionTarget } from "@pibot/execution";
+import type { ExecutionTarget } from "@b4drobot/execution";
 import { checkCoverage, commandKey, verificationCommand } from "./check-commands.ts";
 import { type CheckInputs, checkInputs } from "./check-inputs.ts";
 

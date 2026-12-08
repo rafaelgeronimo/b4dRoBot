@@ -1,4 +1,4 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   type DispatchModel,
   type DispatchModelReason,
@@ -9,8 +9,8 @@ import {
   type ModelInfo,
   magpiePort,
   thinkingLevelsForModel,
-} from "@pibot/models-contract/full";
-import { BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/models-contract/full";
+import { BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { recentModelOutcomes } from "../../store/providers/model-health.ts";
 import type { ProviderAuth } from "../auth/provider-auth.ts";
 import { detectMagpie } from "./magpie.ts";

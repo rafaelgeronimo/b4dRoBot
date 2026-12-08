@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useComboboxText, useT } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon, IconButton } from "@pibot/ui";
-import type { ChangesStatus, ChangesTarget } from "@pibot/workspaces-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useComboboxText, useT } from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon, IconButton } from "@b4drobot/ui";
+import type { ChangesStatus, ChangesTarget } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useId, useRef } from "react";
 import styles from "./GitRemoteActions.module.css";
 import { type GitRemoteState, useGitRemote } from "./use-git-remote.ts";

@@ -70,7 +70,7 @@ const exists = async (path: string) => {
 /**
  * Write denies for hook-capable files. macOS Seatbelt denies a name that does not exist yet.
  * Linux bubblewrap plants a placeholder for a missing deny path: accepted in the topic folder
- * (SRT does the same for its own dangerous names there and Pi Bot hides those), but not in the
+ * (SRT does the same for its own dangerous names there and b4dRoBot hides those), but not in the
  * user's own agent config folder, so missing home entries stay undenied on Linux (a known
  * residual risk).
  */
@@ -118,9 +118,9 @@ async function projectParents(roots: readonly string[]) {
 }
 
 /**
- * The native keychain module shipped with Pi Bot (`@napi-rs/keyring`). An agent may read the
- * login keychain file and can start Pi Bot's own executable as Node; loading this module there
- * would ask the keychain as Pi Bot. Its folders are made unreadable for every agent.
+ * The native keychain module shipped with b4dRoBot (`@napi-rs/keyring`). An agent may read the
+ * login keychain file and can start b4dRoBot's own executable as Node; loading this module there
+ * would ask the keychain as b4dRoBot. Its folders are made unreadable for every agent.
  */
 export function keyringModuleRoots(): string[] {
   const roots: string[] = [];

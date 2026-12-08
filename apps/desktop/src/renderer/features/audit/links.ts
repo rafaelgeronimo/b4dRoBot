@@ -1,5 +1,5 @@
-import type { AuditEntry, Message } from "@pibot/protocol";
-import { locateGroupThread, type Peer, type View } from "@pibot/renderer-kit";
+import type { AuditEntry, Message } from "@b4drobot/protocol";
+import { locateGroupThread, type Peer, type View } from "@b4drobot/renderer-kit";
 import { auditRead } from "./rpc.ts";
 
 /** Only a message with the exact run/tool identity establishes the source; never use the current DM. */

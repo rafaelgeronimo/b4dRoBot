@@ -1,6 +1,6 @@
-import { replyCards } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import { useChatChanges } from "@pibot/workspaces/ui";
+import { replyCards } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useChatChanges } from "@b4drobot/workspaces/ui";
 import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useExecutionWorkspace } from "../../execution/workspace.tsx";
 import { useOfficePreview } from "../../office/preview-context.tsx";
@@ -73,7 +73,7 @@ export function useChatWorkspace({
     enabled: agentBot,
     agentName: state.bot?.name ?? "",
     commands: agentCommands,
-    piBot: skillMenu,
+    b4dRoBot: skillMenu,
     text,
     edit: editText,
     textarea,
@@ -97,7 +97,7 @@ export function useChatWorkspace({
     messages: state.messages,
     topics: execution.topics,
     notices: notices.all,
-    // "/name 帮助" is answered by Pi Bot itself, which does not happen in an agent's topic.
+    // "/name 帮助" is answered by b4dRoBot itself, which does not happen in an agent's topic.
     completion: agentBot ? undefined : skillMenu.helpCompletion,
     completionHidden:
       !visible ||

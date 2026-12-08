@@ -3,12 +3,12 @@ import { AgentError } from "../core/errors.ts";
 import type { LocalToolPorts } from "../core/types.ts";
 import { loadPiSdk } from "../runtime/pi-sdk.ts";
 import type { SessionAdditions } from "../session/session-additions.ts";
+import { activityExtension } from "./b4drobot-activity.ts";
+import { b4drobotAppsExtension, isConnectorTool } from "./b4drobot-apps.ts";
+import { b4drobotCapabilitiesExtension } from "./b4drobot-capabilities.ts";
+import { policyExtension } from "./b4drobot-policy.ts";
+import { toolsExtension } from "./b4drobot-tools.ts";
 import type { CompactionState } from "./compaction.ts";
-import { activityExtension } from "./pibot-activity.ts";
-import { isConnectorTool, pibotAppsExtension } from "./pibot-apps.ts";
-import { pibotCapabilitiesExtension } from "./pibot-capabilities.ts";
-import { policyExtension } from "./pibot-policy.ts";
-import { toolsExtension } from "./pibot-tools.ts";
 import type { PromptState } from "./prompt-context.ts";
 import { ToolLoadout } from "./tool-loadout.ts";
 
@@ -33,28 +33,28 @@ export async function loadLocalExtensions(
   const builtinDefinitions = capabilityDefinitions.length
     ? definitions.filter((tool) => !tool.capabilityImplementation)
     : definitions;
-  // pibot-apps joins the whitelist only when the brain wires connector tools;
+  // b4drobot-apps joins the whitelist only when the brain wires connector tools;
   // the count check below keeps the set exact either way.
   const factories: { name: string; factory: ReturnType<typeof toolsExtension> }[] = [
     {
-      name: "pibot-tools",
+      name: "b4drobot-tools",
       factory: toolsExtension(ports, permits, loadout, builtinDefinitions),
     },
-    { name: "pibot-policy", factory: policyExtension(ports, permits) },
+    { name: "b4drobot-policy", factory: policyExtension(ports, permits) },
     {
-      name: "pibot-activity",
+      name: "b4drobot-activity",
       factory: activityExtension(ports, promptState, compaction, additions),
     },
   ];
   if (capabilityDefinitions.length)
     factories.push({
-      name: "pibot-capabilities",
-      factory: pibotCapabilitiesExtension(ports, permits, loadout, capabilityDefinitions),
+      name: "b4drobot-capabilities",
+      factory: b4drobotCapabilitiesExtension(ports, permits, loadout, capabilityDefinitions),
     });
   if (definitions.some((definition) => isConnectorTool(definition.name)))
     factories.push({
-      name: "pibot-apps",
-      factory: pibotAppsExtension(ports, permits, loadout, definitions),
+      name: "b4drobot-apps",
+      factory: b4drobotAppsExtension(ports, permits, loadout, definitions),
     });
   const toolFactories = factories.map((entry) => entry.name);
   const loader = new DefaultResourceLoader({
@@ -81,19 +81,19 @@ export async function loadLocalExtensions(
   if (
     compaction &&
     !loaded.extensions
-      .find((e) => e.path === "<inline:pibot-activity>")
+      .find((e) => e.path === "<inline:b4drobot-activity>")
       ?.handlers.get("session_before_compact")?.length
   )
     throw new AgentError("internal");
   if (
-    !loaded.extensions.find((e) => e.path === "<inline:pibot-policy>")?.handlers.get("tool_call")
+    !loaded.extensions.find((e) => e.path === "<inline:b4drobot-policy>")?.handlers.get("tool_call")
       ?.length
   )
     throw new AgentError("internal");
   if (
     additions &&
     !loaded.extensions
-      .find((e) => e.path === "<inline:pibot-activity>")
+      .find((e) => e.path === "<inline:b4drobot-activity>")
       ?.handlers.get("agent_before_settle")?.length
   )
     throw new AgentError("internal");

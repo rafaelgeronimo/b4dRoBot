@@ -18,7 +18,7 @@ export interface RunOptions {
   timeoutMs: number;
   /**
    * A synthetic OpenAI-compatible endpoint, so a scripted check needs no configured app data.
-   * `apiKey` comes from `PIBOT_API_KEY` only (filled in by `main.ts`), never from argv.
+   * `apiKey` comes from `B4DROBOT_API_KEY` only (filled in by `main.ts`), never from argv.
    */
   provider?: { baseUrl: string; model: string; apiKey?: string; api: Api; contextWindow: number };
 }
@@ -36,20 +36,20 @@ export type ParsedCommand =
   | { kind: "acp-attach" }
   | { kind: "invalid"; message: string };
 
-export const USAGE = `pibot — headless Pi Bot, developer entry point
+export const USAGE = `b4drobot — headless b4dRoBot, developer entry point
 
 用法 / Usage:
-  pibot run --data <dir> --message <text> [--bot <id|name>] [--new-topic] [--json] [--timeout <seconds>]
-  pibot mcp --data <dir> [--timeout <seconds>] [--base-url <url> --model <id> --api <kind> --context-window <tokens>]
-  pibot acp [--data <dir>] [--timeout <seconds>] [--base-url <url> --model <id> --api <kind> --context-window <tokens>]
+  b4drobot run --data <dir> --message <text> [--bot <id|name>] [--new-topic] [--json] [--timeout <seconds>]
+  b4drobot mcp --data <dir> [--timeout <seconds>] [--base-url <url> --model <id> --api <kind> --context-window <tokens>]
+  b4drobot acp [--data <dir>] [--timeout <seconds>] [--base-url <url> --model <id> --api <kind> --context-window <tokens>]
   MCP: stdio only; list_bots / send_message. 仅显式启动，不监听网络端口。
   ACP: without --data, attach to the running desktop app; --data starts a standalone brain.
        不带 --data 接入正在运行的桌面应用；带 --data 保持独占模式。
   配置假模型 / point at a compatible endpoint:
-  pibot run --data <dir> --message <text> --base-url <url> --model <id> [--api <kind>] [--context-window <tokens>]
+  b4drobot run --data <dir> --message <text> --base-url <url> --model <id> [--api <kind>] [--context-window <tokens>]
 
-  端点密钥只从环境变量读取 / the endpoint key is read from PIBOT_API_KEY only:
-  PIBOT_API_KEY=... pibot run --data <dir> --message <text> --base-url <url> --model <id>
+  端点密钥只从环境变量读取 / the endpoint key is read from B4DROBOT_API_KEY only:
+  B4DROBOT_API_KEY=... b4drobot run --data <dir> --message <text> --base-url <url> --model <id>
 
   数据目录属于本工具独占使用：不要把正在运行的桌面应用的数据目录交给它。
   The data directory must belong to this process alone; never point it at the running app's data.
@@ -84,7 +84,7 @@ export function parseCommand(argv: string[]): ParsedCommand {
     return {
       kind: "invalid",
       message:
-        "--api-key is not supported; export PIBOT_API_KEY instead / 不再接受 --api-key，请用环境变量 PIBOT_API_KEY",
+        "--api-key is not supported; export B4DROBOT_API_KEY instead / 不再接受 --api-key，请用环境变量 B4DROBOT_API_KEY",
     };
 
   let parsed: { values: Record<string, unknown> };

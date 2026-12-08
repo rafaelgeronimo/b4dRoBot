@@ -1,5 +1,5 @@
-import { RtcStateSchema } from "@pibot/link";
-import { StunUrlSchema } from "@pibot/remote-contract";
+import { RtcStateSchema } from "@b4drobot/link";
+import { StunUrlSchema } from "@b4drobot/remote-contract";
 import { z } from "zod";
 
 export const BRIDGE_PEERS = 32;

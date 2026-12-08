@@ -1,4 +1,4 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { ApprovalCard } from "../chat/tools/ApprovalCard.tsx";
 import { useLocalActivity } from "../chat/tools/local-activity.ts";
 

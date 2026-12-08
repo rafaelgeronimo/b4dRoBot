@@ -2,8 +2,8 @@ import type {
   ChannelNotifyEvent,
   ChannelNotifySettings,
   ChannelPlatform,
-} from "@pibot/channels-contract";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+} from "@b4drobot/channels-contract";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import { z } from "zod";
 import type { ChannelConversationRecord } from "../store/index.ts";
 import { splitText } from "./adapters/markdown.ts";
@@ -263,7 +263,7 @@ export class Notices {
     const botName =
       (await this.directory
         .name({ kind: "bot", botId: routine?.botId ?? botId }, this.signal)
-        .catch(() => undefined)) ?? "Pi";
+        .catch(() => undefined)) ?? "RoBot";
 
     // 1. Explicit Routine IM Delivery: post result directly to configured IM chat under Bot identity.
     const imDelivery = routine?.imDelivery;
@@ -357,11 +357,11 @@ export class Notices {
     if (this.rememberSeen(`milestone:${card.id}:${card.status}`)) {
       const milestoneText =
         card.status === "pending"
-          ? `${t["channels.im.notice.group_plan"].replace("{title}", title)}\n${goal}\n（${t["channels.im.openInPiBot"]}）`
+          ? `${t["channels.im.notice.group_plan"].replace("{title}", title)}\n${goal}\n（${t["channels.im.openInB4dRoBot"]}）`
           : `${t["channels.im.notice.group_plan_started"]
               .replace("{title}", title)
               .replace("{goal}", goal)
-              .replace("{steps}", steps)}\n（${t["channels.im.openInPiBot"]}）`;
+              .replace("{steps}", steps)}\n（${t["channels.im.openInB4dRoBot"]}）`;
       await this.sendToMappedImGroups(groupId, conversationId, milestoneText, title);
     }
 
@@ -373,8 +373,8 @@ export class Notices {
     if (!settings.events.group_plan) return;
     const head = t["channels.im.notice.group_plan"].replace("{title}", title);
     const body = settings.summaries
-      ? `${head}\n${goal.slice(0, SUMMARY_CHARS)}\n（${t["channels.im.openInPiBot"]}）`
-      : `${head}（${t["channels.im.openInPiBot"]}）`;
+      ? `${head}\n${goal.slice(0, SUMMARY_CHARS)}\n（${t["channels.im.openInB4dRoBot"]}）`
+      : `${head}（${t["channels.im.openInB4dRoBot"]}）`;
     this.deliver(body);
   }
 
@@ -394,7 +394,7 @@ export class Notices {
       group.name;
 
     if (this.rememberSeen(`milestone:${workflowRunId}:done`)) {
-      const text = `${t["channels.im.notice.group_plan_done"].replace("{title}", group.name)}（${t["channels.im.openInPiBot"]}）`;
+      const text = `${t["channels.im.notice.group_plan_done"].replace("{title}", group.name)}（${t["channels.im.openInB4dRoBot"]}）`;
       await this.sendToMappedImGroups(group.id, conversationId, text, botName, botId);
     }
 
@@ -407,7 +407,7 @@ export class Notices {
     const body =
       settings.summaries && summary
         ? `${head}\n${summary.slice(0, SUMMARY_CHARS)}${summary.length > SUMMARY_CHARS ? "…" : ""}`
-        : `${head}（${t["channels.im.openInPiBot"]}）`;
+        : `${head}（${t["channels.im.openInB4dRoBot"]}）`;
     this.deliver(body);
   }
 
@@ -422,7 +422,7 @@ export class Notices {
     if (!settings.events.background_done) return;
     const bot =
       (await this.directory.name({ kind: "bot", botId }, this.signal).catch(() => undefined)) ??
-      "Pi";
+      "RoBot";
     this.deliver(this.t()["channels.im.notice.background_done"].replace("{bot}", bot));
   }
 
@@ -437,14 +437,14 @@ export class Notices {
     if (!settings.events.background_done) return;
     const bot =
       (await this.directory.name({ kind: "bot", botId }, this.signal).catch(() => undefined)) ??
-      "Pi";
+      "RoBot";
     const head = this.t()["channels.im.notice.background_done"].replace("{bot}", bot);
     this.deliver(settings.summaries && title ? `${head}\n${title}` : head);
   }
 
   private async sendToMappedImGroups(
     groupId: string,
-    pibotConversationId: string,
+    b4drobotConversationId: string,
     markdown: string,
     label: string,
     botId?: string,
@@ -457,7 +457,7 @@ export class Notices {
       seen.add(k);
       destinations.push({ accountId: chat.accountId, chatId: chat.platformChatId, topic: "" });
     }
-    for (const linked of this.repos.conversations.chatsFor(pibotConversationId)) {
+    for (const linked of this.repos.conversations.chatsFor(b4drobotConversationId)) {
       if (linked.conversation.kind !== "group" || linked.conversation.status !== "active") continue;
       const k = `${linked.conversation.accountId}:${linked.conversation.platformChatId}:${linked.topic}`;
       if (seen.has(k)) continue;
@@ -517,7 +517,7 @@ export class Notices {
     const t = this.t();
     const bot =
       (await this.directory.name({ kind: "bot", botId }, this.signal).catch(() => undefined)) ??
-      "Pi";
+      "RoBot";
     const key =
       kind === "run_failed" ? "channels.im.notice.run_failed" : "channels.im.notice.reply_done";
     const head = t[key].replace("{bot}", bot);

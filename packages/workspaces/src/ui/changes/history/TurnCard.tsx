@@ -1,7 +1,7 @@
-import type { ActivityState } from "@pibot/client-core";
-import { PopupMenu, RevealFileButton, useT } from "@pibot/renderer-kit";
-import { IconTile } from "@pibot/ui";
-import type { Message } from "@pibot/workspaces-contract/full";
+import type { ActivityState } from "@b4drobot/client-core";
+import { PopupMenu, RevealFileButton, useT } from "@b4drobot/renderer-kit";
+import { IconTile } from "@b4drobot/ui";
+import type { Message } from "@b4drobot/workspaces-contract/full";
 import { memo, type ReactNode, useMemo } from "react";
 import styles from "../changes.module.css";
 import { useChangesLink } from "../context.ts";

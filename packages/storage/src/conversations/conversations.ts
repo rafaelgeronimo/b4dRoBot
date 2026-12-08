@@ -10,7 +10,7 @@ import {
   type Page,
   PageSchema,
   type Conversation as ProtocolConversation,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { modelOverrideProjection } from "../database/model-override.ts";
 import { readPage } from "../database/paging.ts";
@@ -277,7 +277,7 @@ export class ConversationsRepo {
   }
   /**
    * Without a stored choice the newest topic is current, but never a routine's own topic: Mac
-   * acceptance 2026-11-20, creating a routine (a new, newest topic) pulled the Pi chat away from
+   * acceptance 2026-11-20, creating a routine (a new, newest topic) pulled the RoBot chat away from
    * the topic the user was in. A Bot with only routine topics still gets the newest one.
    */
   private latestChatTopic(botId: string): DmConversation | undefined {

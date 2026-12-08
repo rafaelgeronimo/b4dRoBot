@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor, MemoryPromptRequest } from "@pibot/brain/kit";
-import type { Memory, MemoryOwner, MemoryRecallSnapshot } from "@pibot/protocol-base";
-import { MemoriesRepo, memoryRecallSnapshot, recallMemoryIds } from "@pibot/storage";
+import type { BrainRedactor, MemoryPromptRequest } from "@b4drobot/brain/kit";
+import type { Memory, MemoryOwner, MemoryRecallSnapshot } from "@b4drobot/protocol-base";
+import { MemoriesRepo, memoryRecallSnapshot, recallMemoryIds } from "@b4drobot/storage";
 
 export const MEMORY_RECALL_TOKENS = 2000;
 // Per non-user scope: below this, every active note is injected instead of recalled by keywords.

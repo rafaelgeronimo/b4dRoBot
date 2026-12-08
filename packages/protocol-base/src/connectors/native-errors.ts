@@ -10,14 +10,14 @@ export const ConnectorNativeFailureSchema = z.enum([
   "unsupported_platform",
 ]);
 export type ConnectorNativeFailure = z.infer<typeof ConnectorNativeFailureSchema>;
-export const CONNECTOR_NATIVE_FAILURE_META = "pibot/nativeFailure";
+export const CONNECTOR_NATIVE_FAILURE_META = "b4drobot/nativeFailure";
 
 export const ConnectorNativeDiagnosticsSchema = z.strictObject({
   status: z.number().int().min(0).max(4).nullable(),
   containerCount: z.number().int().min(0).max(2_147_483_647).nullable(),
 });
 export type ConnectorNativeDiagnostics = z.infer<typeof ConnectorNativeDiagnosticsSchema>;
-export const CONNECTOR_NATIVE_DIAGNOSTICS_META = "pibot/nativeDiagnostics";
+export const CONNECTOR_NATIVE_DIAGNOSTICS_META = "b4drobot/nativeDiagnostics";
 /** Accept only fixed numeric diagnostics; never project container names, accounts or text. */
 export function connectorNativeDiagnostics(value: unknown): ConnectorNativeDiagnostics | undefined {
   const parsed = ConnectorNativeDiagnosticsSchema.safeParse(

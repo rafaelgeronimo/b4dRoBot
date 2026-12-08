@@ -4,8 +4,8 @@ import {
   type RoutineSettings,
   RoutineSettingsPatchSchema,
   RoutineSettingsSchema,
-} from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 export class RoutineSettingsRepo {
   constructor(private readonly db: DatabaseSync) {}
   private read(key: string) {

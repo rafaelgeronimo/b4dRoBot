@@ -1,10 +1,10 @@
-import { RoutineDevControlSchema } from "@pibot/protocol";
-import { createRoutineDevControl } from "@pibot/routines/dev";
+import { RoutineDevControlSchema } from "@b4drobot/protocol";
+import { createRoutineDevControl } from "@b4drobot/routines/dev";
 import { createControlSource } from "./control-source.ts";
 
 // This module is reachable only from the serve-time build branch.
 export function devControls(failed: () => void) {
-  const source = createControlSource<import("@pibot/protocol").RoutineDevControl>(
+  const source = createControlSource<import("@b4drobot/protocol").RoutineDevControl>(
     () => undefined,
     failed,
   );

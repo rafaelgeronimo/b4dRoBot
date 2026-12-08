@@ -1,7 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
 
 /** Permission is not completion: preserve the first before-image, then inspect after ACP settles. */
 export function agentFileChanges(local: LocalService, context: ToolRunContext) {

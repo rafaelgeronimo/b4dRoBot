@@ -1,8 +1,8 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { abortable, ConnectorToolError, type ToolRunContext } from "@pibot/brain/kit";
-import { applyEdits, ExecError, textDiff } from "@pibot/execution";
-import { type ApprovalFact, ConnectorCallError } from "@pibot/plugins-contract/full";
-import type { PolicyRequest } from "@pibot/policy";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { abortable, ConnectorToolError, type ToolRunContext } from "@b4drobot/brain/kit";
+import { applyEdits, ExecError, textDiff } from "@b4drobot/execution";
+import { type ApprovalFact, ConnectorCallError } from "@b4drobot/plugins-contract/full";
+import type { PolicyRequest } from "@b4drobot/policy";
 import {
   type CallAuthorization,
   type KnowledgeToolContext,

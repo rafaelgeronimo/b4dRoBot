@@ -1,4 +1,4 @@
-import { PackageError, type RawEntry, redactValue, ZipError } from "@pibot/brain/kit";
+import { PackageError, type RawEntry, redactValue, ZipError } from "@b4drobot/brain/kit";
 import {
   type PermissionsSettings,
   RpcError,
@@ -7,8 +7,8 @@ import {
   type TeamTemplate,
   TeamTemplateSchema,
   tightenOverrides,
-} from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
 import { parseTeamFile } from "../../store/index.ts";
 import {
   isTeamArchive,
@@ -49,8 +49,8 @@ export function teamError(error: unknown): RpcError {
 }
 
 /**
- * The one way a `.pibot` becomes a template: a version-3 entry list (an imported zip or a
- * built-in `<id>.pibot/` folder) or a version-1/2 JSON file, in the UI language, every string
+ * The one way a `.b4drobot` becomes a template: a version-3 entry list (an imported zip or a
+ * built-in `<id>.b4drobot/` folder) or a version-1/2 JSON file, in the UI language, every string
  * redacted before anything else sees it.
  */
 export function parseTeamEntries(

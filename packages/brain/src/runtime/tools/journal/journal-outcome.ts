@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { LocalToolResult } from "@pibot/agent";
-import type { ToolJournalState } from "@pibot/storage";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { ToolJournalState } from "@b4drobot/storage";
 
 export type SettledState = Exclude<ToolJournalState, "started">;
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");

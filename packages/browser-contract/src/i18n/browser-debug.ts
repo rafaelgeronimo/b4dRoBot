@@ -1,4 +1,4 @@
-import { BrowserNetworkConsentText } from "@pibot/protocol-base";
+import { BrowserNetworkConsentText } from "@b4drobot/protocol-base";
 export const browserDebugZh = {
   "browserDebug.secretUseConsent": BrowserNetworkConsentText.zh.use,
   "browserDebug.revealConsent": BrowserNetworkConsentText.zh.reveal,

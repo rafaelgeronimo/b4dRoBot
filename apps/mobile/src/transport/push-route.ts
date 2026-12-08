@@ -1,4 +1,4 @@
-import { openPushRoute, unbase64 } from "@pibot/link";
+import { openPushRoute, unbase64 } from "@b4drobot/link";
 import { z } from "zod";
 import { readCredential } from "./credential.ts";
 

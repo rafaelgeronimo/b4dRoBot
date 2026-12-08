@@ -5,7 +5,7 @@ import type {
   MemoryType,
   MethodParams,
   MethodResults,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export const memoryGraphEdgeKinds: MemoryGraphEdgeKind[] = [
   "revision",

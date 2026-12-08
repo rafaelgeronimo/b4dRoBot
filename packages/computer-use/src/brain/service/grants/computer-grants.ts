@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
-import type { ComputerRunContext } from "@pibot/brain/kit";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
 import {
   abortable,
   allowedByYolo,
   blockedReason,
   computerTarget,
   isComputerTool,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   type Approval,
   type ComputerApp,
@@ -18,16 +18,16 @@ import {
   type ComputerState,
   RpcError,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
-import type { PolicyResult } from "@pibot/policy";
-import { explainPolicyResult } from "@pibot/policy";
+} from "@b4drobot/computer-use-contract/full";
+import type { PolicyResult } from "@b4drobot/policy";
+import { explainPolicyResult } from "@b4drobot/policy";
 import {
   AppBlocklistRepo,
   ApprovalPausesRepo,
   ApprovalsRepo,
   BotComputerAlwaysRepo,
   ComputerGrantsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ComputerContext } from "../../context.ts";
 import { type ComputerRun, ComputerRuns } from "../run/computer-runs.ts";
 import {
@@ -102,11 +102,11 @@ const RUNNER_UNAVAILABLE =
 const IDENTITY_UNAVAILABLE =
   "未能确认已安装应用的身份，尚未生成审批；请使用应用列表中的名称或 ID，不是用户拒绝或审批通道不可用 / No approval was created because the installed app identity could not be verified. Use a name or ID from the app list; this is not a user refusal or an unavailable approval channel";
 /**
- * macOS permissions missing (often after an update changed Pi Bot's signature): no app can be
+ * macOS permissions missing (often after an update changed b4dRoBot's signature): no app can be
  * listed or resolved, so without this the model was told to try other names and every try failed.
  */
 const PERMISSION_MISSING =
-  "这台电脑还没给 Pi Bot 打开「辅助功能」和「屏幕录制」权限，所以不能操作电脑。不要换应用名重试；请告诉用户到「设置 › 操作电脑」按提示在系统设置里打开这两项，打开后再继续 / Pi Bot does not have Accessibility and Screen Recording permission on this computer, so it cannot operate apps. Do not retry with other app names; ask the user to open Settings › Computer use and turn both on in System Settings as prompted, then continue";
+  "这台电脑还没给 b4dRoBot 打开「辅助功能」和「屏幕录制」权限，所以不能操作电脑。不要换应用名重试；请告诉用户到「设置 › 操作电脑」按提示在系统设置里打开这两项，打开后再继续 / b4dRoBot does not have Accessibility and Screen Recording permission on this computer, so it cannot operate apps. Do not retry with other app names; ask the user to open Settings › Computer use and turn both on in System Settings as prompted, then continue";
 const BLOCKED =
   "该应用在不能操作的应用名单里，请换办法 / This app is on the do-not-operate list; use another approach";
 const IDENTITY_LIST_LOADING =

@@ -1,6 +1,6 @@
-import { type MethodParams, RpcError } from "@pibot/protocol";
-import { actionError, Overlay, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+import { type MethodParams, RpcError } from "@b4drobot/protocol";
+import { actionError, Overlay, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../chat.module.css";
 import type { BlockWarning } from "./SandboxNotices.tsx";

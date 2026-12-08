@@ -1,10 +1,10 @@
-import type { BrowserFrameTransport } from "@pibot/browser/host";
+import type { BrowserFrameTransport } from "@b4drobot/browser/host";
 import {
   BROWSER_FRAME_CHANNEL,
   BrowserFrameAckSchema,
   type BrowserFrameMessage,
   browserProfileKey,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type BrowserWindow, MessageChannelMain, type MessagePortMain } from "electron";
 
 /**

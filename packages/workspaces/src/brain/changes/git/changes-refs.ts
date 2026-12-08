@@ -1,5 +1,5 @@
-import type { GitReadOperation, GitWriteOperation } from "@pibot/execution";
-import type { MethodParams } from "@pibot/workspaces-contract/full";
+import type { GitReadOperation, GitWriteOperation } from "@b4drobot/execution";
+import type { MethodParams } from "@b4drobot/workspaces-contract/full";
 import { changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { prepare } from "../write/changes-write.ts";

@@ -1,4 +1,4 @@
-import { DatePicker, type DatePickerLabels, type DatePickerProps } from "@pibot/ui";
+import { DatePicker, type DatePickerLabels, type DatePickerProps } from "@b4drobot/ui";
 import { useMemo } from "react";
 import { useSettings } from "../settings/context.ts";
 

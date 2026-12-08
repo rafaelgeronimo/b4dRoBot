@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

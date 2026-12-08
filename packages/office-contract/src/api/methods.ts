@@ -6,7 +6,7 @@ import {
   OfficeRenderedPagesSchema,
   PreviewFileSchema,
   previewSourceParams,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const revision = z.string().regex(/^[a-f0-9]{64}$/);

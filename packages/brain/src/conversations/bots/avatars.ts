@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { BOT_AVATAR_COLORS, type Bot, RpcError } from "@pibot/protocol-base";
+import { BOT_AVATAR_COLORS, type Bot, RpcError } from "@b4drobot/protocol-base";
 
 // Keep the backend choices aligned with ui/Avatar; brain must not depend on React.
 export const avatarShapes = [

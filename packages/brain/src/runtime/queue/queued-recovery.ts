@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Logger } from "@pibot/observability";
-import type { Run } from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, RunRecoveryRepo } from "@pibot/storage";
+import type { Logger } from "@b4drobot/observability";
+import type { Run } from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, RunRecoveryRepo } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 import { restoreWorkflow } from "../workflows/workflow-recovery.ts";
 import { workflowUserText } from "../workflows/workflow-text.ts";

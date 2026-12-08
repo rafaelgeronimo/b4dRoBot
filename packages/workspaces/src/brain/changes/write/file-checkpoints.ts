@@ -1,14 +1,14 @@
 import { lstat, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { prepareCheckpointRecovery, restoreCheckpointFile } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { type CheckpointRecord, FileCheckpointsRepo } from "@pibot/storage";
+import { prepareCheckpointRecovery, restoreCheckpointFile } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { type CheckpointRecord, FileCheckpointsRepo } from "@b4drobot/storage";
 import {
   type ChangesTarget,
   FileCheckpointSchema,
   type FileRestore,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import {
   isManagedCleanupFailure,
   notifyManagedFailure,

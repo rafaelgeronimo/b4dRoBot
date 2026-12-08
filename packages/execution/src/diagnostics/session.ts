@@ -42,7 +42,7 @@ const diagnosticError = (error: unknown) =>
 /** Owns only disposable fixtures; no database, settings, logins or user workspace are opened. */
 export async function createSandboxDiagnosticSession(options: SandboxDiagnosticOptions) {
   options.signal.throwIfAborted();
-  const base = await realpath(await mkdtemp(join(options.tempDir, "pibot-doctor-")));
+  const base = await realpath(await mkdtemp(join(options.tempDir, "b4drobot-doctor-")));
   let exec: ReturnType<typeof createExec> | undefined;
   let retain = false;
   const dataDir = join(base, "data");

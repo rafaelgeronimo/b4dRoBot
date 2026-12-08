@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { mapAgentError } from "@pibot/agent";
-import type { ChatRun, ImageRunHost, ToolRunContext } from "@pibot/brain/kit";
-import { ChatReplies } from "@pibot/brain/kit";
-import { ImageDeliverySchema } from "@pibot/images-contract/full";
-import { MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+import { mapAgentError } from "@b4drobot/agent";
+import type { ChatRun, ImageRunHost, ToolRunContext } from "@b4drobot/brain/kit";
+import { ChatReplies } from "@b4drobot/brain/kit";
+import { ImageDeliverySchema } from "@b4drobot/images-contract/full";
+import { MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import type { ImageArtifactService } from "../artifacts/image-artifact-service.ts";
 import { imageDeliveryText } from "./image-delivery-text.ts";
 

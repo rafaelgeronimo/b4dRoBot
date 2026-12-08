@@ -1,4 +1,4 @@
-import type { OfficeRenderIssue } from "@pibot/protocol-base";
+import type { OfficeRenderIssue } from "@b4drobot/protocol-base";
 import { descendants, localName, nodeText, type OfficeArchive, type XmlNode } from "./archive.ts";
 import { child, relatedPart } from "./render-parts.ts";
 import { slideReview } from "./slide-review.ts";

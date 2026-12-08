@@ -1,9 +1,9 @@
 import { constants } from "node:fs";
 import { lstat, open, realpath } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import type { PluginSkillInput } from "@pibot/brain/kit";
-import { packagePath, scanSkillPackage } from "@pibot/brain/kit";
-import { sameFile } from "@pibot/execution";
+import type { PluginSkillInput } from "@b4drobot/brain/kit";
+import { packagePath, scanSkillPackage } from "@b4drobot/brain/kit";
+import { sameFile } from "@b4drobot/execution";
 import {
   ClaudePluginSkillSchema,
   IdSchema,
@@ -11,7 +11,7 @@ import {
   SKILL_IMPORT_MAX_BYTES,
   SKILL_IMPORT_MAX_FILES,
   withProgressDeadline,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { z } from "zod";
 
 const descriptorSchema = z.strictObject({
@@ -69,7 +69,7 @@ async function readDescriptor(dataDir: string, installationId: string, signal?: 
   const root = await realpath(requestedRoot);
   const descriptor = descriptorSchema.parse(
     JSON.parse(
-      (await safeRead(root, join(root, ".pibot-plugin.json"), 1024 * 1024, signal)).toString(
+      (await safeRead(root, join(root, ".b4drobot-plugin.json"), 1024 * 1024, signal)).toString(
         "utf8",
       ),
     ),

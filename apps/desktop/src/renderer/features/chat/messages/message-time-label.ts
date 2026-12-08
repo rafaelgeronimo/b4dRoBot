@@ -1,4 +1,4 @@
-import type { Language, TranslationVars } from "@pibot/i18n";
+import type { Language, TranslationVars } from "@b4drobot/i18n";
 
 /** Kept free of renderer-kit so the cached startup screen can draw the same separators. */
 export function messageTimeLabel({

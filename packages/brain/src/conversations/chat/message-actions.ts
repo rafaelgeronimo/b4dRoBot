@@ -1,11 +1,11 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type AgentRuntime, mapAgentError } from "@pibot/agent";
+import { type AgentRuntime, mapAgentError } from "@b4drobot/agent";
 import {
   boundMessageForward,
   type KernelMethodParams,
   type MessageTransferReceipt,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -14,7 +14,7 @@ import {
   MessageTransfersRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
@@ -125,7 +125,7 @@ export class MessageActions {
     if (existing) return existing;
     if (this.translations.size >= 4) throw new RpcError(-32011, "translation_busy");
     const bot = selected.botId ? new BotsRepo(db).get(selected.botId) : undefined;
-    // An external agent's chat never goes to Pi Bot's own model (no default fallback).
+    // An external agent's chat never goes to b4dRoBot's own model (no default fallback).
     if (bot?.kind === "agent") throw new RpcError(-32602, "no_model");
     const model =
       bot?.category !== "image" && bot?.modelProvider && bot.modelId

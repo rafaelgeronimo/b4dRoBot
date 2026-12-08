@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type GroupTask, type Message, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { actionError, useAction, useSettings, useT, waitRpc } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type GroupTask, type Message, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { actionError, useAction, useSettings, useT, waitRpc } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Markdown } from "../../chat/messages/Markdown.tsx";

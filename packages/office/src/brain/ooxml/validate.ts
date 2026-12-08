@@ -1,4 +1,4 @@
-import type { OfficeFormat, OfficeValidation } from "@pibot/protocol-base";
+import type { OfficeFormat, OfficeValidation } from "@b4drobot/protocol-base";
 import { validatePivotPart } from "./excel/validate-pivot.ts";
 import { namespaces } from "./namespaces.ts";
 import {

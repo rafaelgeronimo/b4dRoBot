@@ -7,12 +7,12 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { rulesGuard, type UserBrowser } from "@pibot/browser/host";
-import { inboxTotal } from "@pibot/client-core";
-import { childNodeRuntime, unpackedPath } from "@pibot/execution";
-import { matchesFileIdentity } from "@pibot/execution/file-identity";
-import { createTranslator, resolveLanguage } from "@pibot/i18n";
-import { detectKnowledge, openKnowledgeNote } from "@pibot/plugins/host";
+import { rulesGuard, type UserBrowser } from "@b4drobot/browser/host";
+import { inboxTotal } from "@b4drobot/client-core";
+import { childNodeRuntime, unpackedPath } from "@b4drobot/execution";
+import { matchesFileIdentity } from "@b4drobot/execution/file-identity";
+import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
+import { detectKnowledge, openKnowledgeNote } from "@b4drobot/plugins/host";
 import {
   BackgroundBrainReplySchema,
   type BackgroundPreferences,
@@ -30,8 +30,8 @@ import {
   SettingsSchema,
   type UiNavigation,
   UiNavigationSchema,
-} from "@pibot/protocol";
-import { createPowerLease, type RoutineControl, routineOutbox } from "@pibot/routines/host";
+} from "@b4drobot/protocol";
+import { createPowerLease, type RoutineControl, routineOutbox } from "@b4drobot/routines/host";
 import {
   app,
   dialog,
@@ -143,7 +143,7 @@ export function startBrainHost(options: BrainHostOptions) {
   // The user's own browser lives as long as this process, across brain restarts. Created in
   // the background so startup never waits on it; until then nothing is routed to it.
   // Run the native-messaging bridge on the bundled console Node runtime (unpacked from app.asar)
-  // rather than Pi Bot's GUI-subsystem Electron executable so binary stdio pipes work on Windows.
+  // rather than b4dRoBot's GUI-subsystem Electron executable so binary stdio pipes work on Windows.
   const nativeHost = (() => {
     try {
       const entry = unpackedPath(join(options.outputDir, "browser-native-host.js"));
@@ -270,12 +270,15 @@ export function startBrainHost(options: BrainHostOptions) {
     options.onLiveActivity?.(next === "ready" ? liveActivity : { items: [] });
     options.onStatus?.(next, reason);
     if (rendererReady && options.window && !options.window.isDestroyed()) {
-      options.window.webContents.send("pibot:status", statuses.append("brain.status", { state }));
+      options.window.webContents.send(
+        "b4drobot:status",
+        statuses.append("brain.status", { state }),
+      );
     }
   };
   const deliver = () => {
     if (rendererReady && pendingPort && state === "ready" && options.window) {
-      options.window.webContents.postMessage("pibot:port", null, [pendingPort]);
+      options.window.webContents.postMessage("b4drobot:port", null, [pendingPort]);
       pendingPort = undefined;
       delivered = true;
       deliverNavigation();
@@ -781,9 +784,9 @@ export function startBrainHost(options: BrainHostOptions) {
       options.logger.info("audit background.restart requested");
       return () => replace("restarting");
     },
-    ...(typeof __PIBOT_DEV_BUILD__ !== "undefined" && __PIBOT_DEV_BUILD__
+    ...(typeof __B4DROBOT_DEV_BUILD__ !== "undefined" && __B4DROBOT_DEV_BUILD__
       ? {
-          devControl(control: import("@pibot/protocol").RoutineDevControl) {
+          devControl(control: import("@b4drobot/protocol").RoutineDevControl) {
             if (
               !options.dev ||
               !options.routineTesting ||
@@ -806,10 +809,10 @@ export function startBrainHost(options: BrainHostOptions) {
         throw new Error("brain_unavailable");
       await mainPeer.call("routines.resumeAll", undefined);
     },
-    stageProviderImport(intent: import("@pibot/protocol").ProviderImportIntent) {
+    stageProviderImport(intent: import("@b4drobot/protocol").ProviderImportIntent) {
       return requirePeer().call("providerImport.stage", intent, { timeoutMs: 8_000 });
     },
-    resolveProviderImport(decision: import("@pibot/protocol").ProviderImportDecision) {
+    resolveProviderImport(decision: import("@b4drobot/protocol").ProviderImportDecision) {
       return requirePeer().call("providerImport.resolve", decision, { timeoutMs: 22_000 });
     },
     async diagnostics(signal: AbortSignal) {

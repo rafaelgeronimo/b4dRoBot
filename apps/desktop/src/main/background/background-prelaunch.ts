@@ -1,4 +1,4 @@
-import type { BackgroundWire } from "@pibot/protocol/background";
+import type { BackgroundWire } from "@b4drobot/protocol/background";
 import { type LaunchProgress, launchBackground } from "./background-launch.ts";
 import { createWindowsBackgroundSecurity } from "./windows-background-security.ts";
 

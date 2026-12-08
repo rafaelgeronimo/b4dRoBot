@@ -4,14 +4,14 @@ import {
   type MemoryModelFallback,
   MemorySchema,
   memoryFailureReason,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   MemoryManagementRepo,
   MemoryOrganizationsRepo,
   memoryMaintenanceUsage,
   SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { z } from "zod";
 import { logMemoryAttempt, logMemoryFallback } from "./memory-maintenance-log.ts";
 import { organizationErrorDetails } from "./memory-organization-errors.ts";

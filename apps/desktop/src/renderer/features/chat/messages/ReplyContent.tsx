@@ -1,7 +1,7 @@
-import { replyCitationText } from "@pibot/client-core";
-import { type Message, replyProgressStart } from "@pibot/protocol";
-import { useSettings, useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import { replyCitationText } from "@b4drobot/client-core";
+import { type Message, replyProgressStart } from "@b4drobot/protocol";
+import { useSettings, useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import chatStyles from "../chat.module.css";
 import { imageMessageContent } from "./image-message-content.ts";

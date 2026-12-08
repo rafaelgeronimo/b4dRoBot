@@ -1,4 +1,4 @@
-import type { BrowserInputEvent } from "@pibot/browser-contract/full";
+import type { BrowserInputEvent } from "@b4drobot/browser-contract/full";
 
 const MAX_PENDING = 64;
 

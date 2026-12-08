@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Memory, MemoryOwner } from "@pibot/protocol-base";
-import { MEMORY_SEARCH_LIMIT, type MemoriesRepo, searchMemoryIds } from "@pibot/storage";
+import type { Memory, MemoryOwner } from "@b4drobot/protocol-base";
+import { MEMORY_SEARCH_LIMIT, type MemoriesRepo, searchMemoryIds } from "@b4drobot/storage";
 
 /**
  * memory_get and memory_search live apart from the write service because they must never

@@ -1,7 +1,7 @@
 import { isAbsolute } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { isDeepStrictEqual } from "node:util";
-import { effectiveLevel } from "@pibot/policy";
+import { effectiveLevel } from "@b4drobot/policy";
 import {
   type BotPermissionOverrides,
   type Category,
@@ -13,8 +13,8 @@ import {
   PI_MANAGER_CATEGORIES,
   type PolicyStep,
   RpcError,
-} from "@pibot/protocol-base";
-import { BotsRepo, PermissionsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, PermissionsRepo, transaction } from "@b4drobot/storage";
 
 export class PermissionService {
   readonly repo: PermissionsRepo;
@@ -97,7 +97,7 @@ export class PermissionService {
   }
   async set(params: KernelMethodParams["permissions.set"]): Promise<Permissions> {
     const { botId, groupId, levels, network, pathEntries, dockerRuntime, sshHosts } = params;
-    // Owner decision 2026-11-24: these levels exist only on the default Pi's own page.
+    // Owner decision 2026-11-24: these levels exist only on the default RoBot's own page.
     if (
       PI_MANAGER_CATEGORIES.some((category) => levels?.[category] !== undefined) &&
       (!botId || groupId || !new BotsRepo(this.db).get(botId)?.isMain)

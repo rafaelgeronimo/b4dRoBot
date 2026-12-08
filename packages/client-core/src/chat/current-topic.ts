@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { ChatReadCache } from "./read-cache.ts";
 import type { ChatPeer } from "./types.ts";
 

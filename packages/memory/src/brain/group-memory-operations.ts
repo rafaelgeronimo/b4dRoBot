@@ -1,19 +1,19 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type BrainRedactor, requireGroupMember, type ToolRunContext } from "@pibot/brain/kit";
+import { type BrainRedactor, requireGroupMember, type ToolRunContext } from "@b4drobot/brain/kit";
 import {
   type KernelEvents,
   type KernelMethods,
   type Memory,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   GroupMemoryRepo,
   MemoryUndoRepo,
   memoryStatus,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { type MemoryToolInput, noteValue } from "./memory-input.ts";
 
 interface Dependencies {

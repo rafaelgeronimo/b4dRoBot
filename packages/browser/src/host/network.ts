@@ -10,8 +10,8 @@ import {
   isCloudMetadataHost,
   LocalBrowserDocumentExtensionSchema,
   localServiceTarget,
-  matchesPibotServiceEndpoint,
-} from "@pibot/browser-contract/full";
+  matchesB4drobotServiceEndpoint,
+} from "@b4drobot/browser-contract/full";
 import type { AddressPolicy, Session } from "./platform.ts";
 
 const PASS_SCHEMES = new Set(["data:", "blob:", "about:"]);
@@ -72,7 +72,7 @@ const portOf = (url: URL) =>
 
 /**
  * A private/intranet origin the user allowed (for this run or via a remembered grant), spelled as
- * `scheme://host:port`; ws(s) belong to the page's http(s) origin. Cloud metadata and Pi Bot's own
+ * `scheme://host:port`; ws(s) belong to the page's http(s) origin. Cloud metadata and b4dRoBot's own
  * services are never allowed even if listed.
  */
 export function approvedPrivateOrigin(rules: BrowserRules | undefined, url: URL): boolean {
@@ -80,7 +80,7 @@ export function approvedPrivateOrigin(rules: BrowserRules | undefined, url: URL)
   const host = hostOf(url);
   if (
     isCloudMetadataHost(host) ||
-    matchesPibotServiceEndpoint(host, portOf(url), rules.pibotServiceEndpoints)
+    matchesB4drobotServiceEndpoint(host, portOf(url), rules.b4drobotServiceEndpoints)
   )
     return false;
   const origin = browserPrivateOrigin(url.href);
@@ -212,7 +212,7 @@ export function createNavigationCheck(address: AddressPolicy) {
     if (ownLocalService(rules, href)) return undefined;
     if (
       isCloudMetadataHost(host) ||
-      matchesPibotServiceEndpoint(host, portOf(url), rules.pibotServiceEndpoints)
+      matchesB4drobotServiceEndpoint(host, portOf(url), rules.b4drobotServiceEndpoints)
     )
       return entry("private");
     // An extension cannot constrain the actual socket; private browsing stays in the Bot session.
@@ -274,7 +274,7 @@ export function installSessionRules(session: Session, hooks: SessionHooks, addre
     const host = hostOf(url);
     if (
       isCloudMetadataHost(host) ||
-      matchesPibotServiceEndpoint(host, portOf(url), rules.pibotServiceEndpoints)
+      matchesB4drobotServiceEndpoint(host, portOf(url), rules.b4drobotServiceEndpoints)
     )
       return report("private", host);
     // The user allowed exactly this private/intranet origin (for this run or via a remembered

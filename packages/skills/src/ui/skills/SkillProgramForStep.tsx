@@ -1,4 +1,4 @@
-import type { SkillToolOffer } from "@pibot/skills-contract/full";
+import type { SkillToolOffer } from "@b4drobot/skills-contract/full";
 import { type SkillCliProgram, SkillProgramSetup } from "./SkillProgramSetup.tsx";
 import { useSkillDetailRead } from "./use-skill-detail-read.ts";
 

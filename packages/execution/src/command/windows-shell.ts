@@ -3,7 +3,7 @@ import { win32 } from "node:path";
 import { gitHardening } from "../git/git-program.ts";
 
 /*
- * Fixed, Pi Bot-authored setup that runs before every Windows agent command (the command text
+ * Fixed, b4dRoBot-authored setup that runs before every Windows agent command (the command text
  * itself is unchanged, and policy, audit and approval cards all see the original command).
  *
  * - UTF-8 in and out: a redirected PowerShell otherwise writes in the OEM code page (936 on a
@@ -41,13 +41,13 @@ const ENCODING = [
 // Write-Error's InvocationInfo points at the caller of a dynamic block (Y3), so never format
 // the whole ErrorRecord. Only the first stack frame may locate the user's original source.
 const FORMAT_ERROR = [
-  "function __pibotWriteError($record) {",
+  "function __b4drobotWriteError($record) {",
   "  Write-Output ([string]$record.Exception.Message)",
   "  $frame=([string]$record.ScriptStackTrace -split '\\r?\\n',2)[0]",
   "  if ($frame -match '[:,]\\s*[^0-9\\r\\n]*([0-9]+)[^0-9\\r\\n]*$') {",
   "    $line=0",
-  "    if ([int]::TryParse($Matches[1],[ref]$line) -and $line -ge 1 -and $line -le $__pibotLines.Count) {",
-  "      Write-Output ('{0}: {1}' -f $line,$__pibotLines[$line-1].TrimEnd([char]13))",
+  "    if ([int]::TryParse($Matches[1],[ref]$line) -and $line -ge 1 -and $line -le $__b4drobotLines.Count) {",
+  "      Write-Output ('{0}: {1}' -f $line,$__b4drobotLines[$line-1].TrimEnd([char]13))",
   "    }",
   "  }",
   "  Write-Output ('CategoryInfo: {0}' -f $record.CategoryInfo)",
@@ -57,30 +57,30 @@ const FORMAT_ERROR = [
 const EXIT_STATUS = [
   // A successful last statement wins over an earlier native failure. Real PowerShell errors
   // use 1 rather than an unrelated native program's stale code; explicit exit N bypasses this.
-  "if ($global:__pibotErrors -gt $global:__pibotErrorsBeforeLast) { exit 1 }",
-  "if ($__pibotOk) { exit 0 }",
+  "if ($global:__b4drobotErrors -gt $global:__b4drobotErrorsBeforeLast) { exit 1 }",
+  "if ($__b4drobotOk) { exit 0 }",
   // A suppressed cmdlet error may leave $? false without emitting an ErrorRecord. It must not
   // inherit an earlier native exit code either. Resolve only a literal final pipeline command;
   // variable commands/control flow keep the runtime status captured inside the block.
-  "$__pibotTail=$null",
-  "if ($null -ne $__pibotEnd -and $__pibotEnd.Statements.Count -gt 0) { $__pibotTail=$__pibotEnd.Statements[-1] }",
-  "if ($__pibotExit -and $__pibotTail -is [System.Management.Automation.Language.PipelineAst]) {",
-  "  $__pibotCommand=$__pibotTail.PipelineElements[-1]",
-  "  if ($__pibotCommand -is [System.Management.Automation.Language.CommandAst]) {",
-  "    $__pibotName=$__pibotCommand.GetCommandName()",
-  "    if ($__pibotName) {",
-  "      $__pibotInfo=Get-Command -Name $__pibotName -ErrorAction Ignore | Select-Object -First 1",
-  "      if ($__pibotInfo -is [System.Management.Automation.AliasInfo]) { $__pibotInfo=$__pibotInfo.ResolvedCommand }",
-  "      if ($null -ne $__pibotInfo) {",
-  "        if ($__pibotInfo.CommandType -eq 'Application' -or $__pibotInfo.CommandType -eq 'ExternalScript') { exit $__pibotExit }",
-  "        if ($__pibotFailed) { exit 1 }",
+  "$__b4drobotTail=$null",
+  "if ($null -ne $__b4drobotEnd -and $__b4drobotEnd.Statements.Count -gt 0) { $__b4drobotTail=$__b4drobotEnd.Statements[-1] }",
+  "if ($__b4drobotExit -and $__b4drobotTail -is [System.Management.Automation.Language.PipelineAst]) {",
+  "  $__b4drobotCommand=$__b4drobotTail.PipelineElements[-1]",
+  "  if ($__b4drobotCommand -is [System.Management.Automation.Language.CommandAst]) {",
+  "    $__b4drobotName=$__b4drobotCommand.GetCommandName()",
+  "    if ($__b4drobotName) {",
+  "      $__b4drobotInfo=Get-Command -Name $__b4drobotName -ErrorAction Ignore | Select-Object -First 1",
+  "      if ($__b4drobotInfo -is [System.Management.Automation.AliasInfo]) { $__b4drobotInfo=$__b4drobotInfo.ResolvedCommand }",
+  "      if ($null -ne $__b4drobotInfo) {",
+  "        if ($__b4drobotInfo.CommandType -eq 'Application' -or $__b4drobotInfo.CommandType -eq 'ExternalScript') { exit $__b4drobotExit }",
+  "        if ($__b4drobotFailed) { exit 1 }",
   "        exit 0",
   "      }",
   "    }",
   "  }",
   "}",
-  "if ($__pibotFailed) { exit 1 }",
-  "if ($__pibotExit) { exit $__pibotExit }",
+  "if ($__b4drobotFailed) { exit 1 }",
+  "if ($__b4drobotExit) { exit $__b4drobotExit }",
   "exit 0",
 ].join("\n");
 // Installing a package manager changes the answer; a minute keeps the stat calls off the hot path.
@@ -126,15 +126,15 @@ const psQuote = (value: string) => `'${value.replaceAll("'", "''")}'`;
 
 // The policy accepts only literal cmd queries. Bind the system executable and disable AutoRun.
 const READ_ONLY_CMD = [
-  "$__pibotCmdQueries=$__pibotAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -match '^cmd(?:\\.exe)?$' }, $true)",
-  "foreach ($__pibotQuery in ($__pibotCmdQueries | Sort-Object { $_.Extent.StartOffset } -Descending)) {",
-  "  $head=$__pibotQuery.CommandElements[0].Extent",
+  "$__b4drobotCmdQueries=$__b4drobotAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -match '^cmd(?:\\.exe)?$' }, $true)",
+  "foreach ($__b4drobotQuery in ($__b4drobotCmdQueries | Sort-Object { $_.Extent.StartOffset } -Descending)) {",
+  "  $head=$__b4drobotQuery.CommandElements[0].Extent",
   "  $replacement='& $env:ComSpec'",
-  "  if ($__pibotQuery.CommandElements[1].Extent.Text -ieq '/c') { $replacement+=' /d' }",
-  "  $__pibotCmd=$__pibotCmd.Remove($head.StartOffset,$head.EndOffset-$head.StartOffset).Insert($head.StartOffset,$replacement)",
+  "  if ($__b4drobotQuery.CommandElements[1].Extent.Text -ieq '/c') { $replacement+=' /d' }",
+  "  $__b4drobotCmd=$__b4drobotCmd.Remove($head.StartOffset,$head.EndOffset-$head.StartOffset).Insert($head.StartOffset,$replacement)",
   "}",
-  "if ($__pibotCmdQueries.Count -gt 0) {",
-  "  $__pibotAst=[System.Management.Automation.Language.Parser]::ParseInput($__pibotCmd,[ref]$null,[ref]$null)",
+  "if ($__b4drobotCmdQueries.Count -gt 0) {",
+  "  $__b4drobotAst=[System.Management.Automation.Language.Parser]::ParseInput($__b4drobotCmd,[ref]$null,[ref]$null)",
   "}",
 ];
 
@@ -150,14 +150,14 @@ function readOnlyGit(program: string | undefined) {
         "--no-optional-locks",
         "--no-replace-objects",
       ].join(" ")
-    : "& '__pibotMissingGit'";
+    : "& '__b4drobotMissingGit'";
   return [
-    "function __pibotMissingGit { throw 'git_unavailable' }",
-    "$__pibotGitCommands=$__pibotAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -match '^git(?:\\.exe)?$' }, $true)",
-    "foreach ($__pibotGit in ($__pibotGitCommands | Sort-Object { $_.Extent.StartOffset } -Descending)) {",
-    "  $__pibotElements=$__pibotGit.CommandElements",
-    "  for ($i=1; $i -lt $__pibotElements.Count; $i++) {",
-    "    $element=$__pibotElements[$i]",
+    "function __b4drobotMissingGit { throw 'git_unavailable' }",
+    "$__b4drobotGitCommands=$__b4drobotAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -match '^git(?:\\.exe)?$' }, $true)",
+    "foreach ($__b4drobotGit in ($__b4drobotGitCommands | Sort-Object { $_.Extent.StartOffset } -Descending)) {",
+    "  $__b4drobotElements=$__b4drobotGit.CommandElements",
+    "  for ($i=1; $i -lt $__b4drobotElements.Count; $i++) {",
+    "    $element=$__b4drobotElements[$i]",
     "    if ($element.Extent.Text -ceq '-C') { $i++; continue }",
     "    if ($element.Extent.Text.StartsWith('-')) { continue }",
     "    if ($element -isnot [System.Management.Automation.Language.StringConstantExpressionAst]) { continue }",
@@ -167,76 +167,76 @@ function readOnlyGit(program: string | undefined) {
     "      { $_ -ceq 'log' -or $_ -ceq 'show' } { ' --no-ext-diff --no-textconv --no-show-signature --ignore-submodules=all' }",
     "      default { '' }",
     "    }",
-    "    $__pibotCmd=$__pibotCmd.Insert($element.Extent.EndOffset,[string]$flags)",
+    "    $__b4drobotCmd=$__b4drobotCmd.Insert($element.Extent.EndOffset,[string]$flags)",
     "    break",
     "  }",
-    "  $head=$__pibotElements[0].Extent",
-    `  $__pibotCmd=$__pibotCmd.Remove($head.StartOffset,$head.EndOffset-$head.StartOffset).Insert($head.StartOffset,${psQuote(prefix)})`,
+    "  $head=$__b4drobotElements[0].Extent",
+    `  $__b4drobotCmd=$__b4drobotCmd.Remove($head.StartOffset,$head.EndOffset-$head.StartOffset).Insert($head.StartOffset,${psQuote(prefix)})`,
     "}",
-    "if ($__pibotGitCommands.Count -gt 0) {",
-    "  $__pibotAst=[System.Management.Automation.Language.Parser]::ParseInput($__pibotCmd,[ref]$null,[ref]$null)",
+    "if ($__b4drobotGitCommands.Count -gt 0) {",
+    "  $__b4drobotAst=[System.Management.Automation.Language.Parser]::ParseInput($__b4drobotCmd,[ref]$null,[ref]$null)",
     "}",
   ];
 }
 
 const SCRIPT = (encoded: string, readOnly?: { git?: string }) =>
   [
-    `$__pibotCmd=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${encoded}'))`,
-    "$__pibotLines=$__pibotCmd.Split([char]10)",
-    "$__pibotErrors=$null",
-    "$__pibotAst=[System.Management.Automation.Language.Parser]::ParseInput($__pibotCmd,[ref]$null,[ref]$__pibotErrors)",
-    "if ($__pibotErrors.Count -gt 0) {",
-    "  foreach ($__pibotError in $__pibotErrors) {",
-    "    Write-Output ('{0}:{1}: {2}' -f $__pibotError.Extent.StartLineNumber,$__pibotError.Extent.StartColumnNumber,$__pibotError.Message)",
+    `$__b4drobotCmd=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${encoded}'))`,
+    "$__b4drobotLines=$__b4drobotCmd.Split([char]10)",
+    "$__b4drobotErrors=$null",
+    "$__b4drobotAst=[System.Management.Automation.Language.Parser]::ParseInput($__b4drobotCmd,[ref]$null,[ref]$__b4drobotErrors)",
+    "if ($__b4drobotErrors.Count -gt 0) {",
+    "  foreach ($__b4drobotError in $__b4drobotErrors) {",
+    "    Write-Output ('{0}:{1}: {2}' -f $__b4drobotError.Extent.StartLineNumber,$__b4drobotError.Extent.StartColumnNumber,$__b4drobotError.Message)",
     // The quoted line is the one the model wrote; TrimEnd drops the \r of a CRLF source.
-    "    Write-Output (('  | ' + $__pibotLines[$__pibotError.Extent.StartLineNumber - 1]).TrimEnd([char]13))",
+    "    Write-Output (('  | ' + $__b4drobotLines[$__b4drobotError.Extent.StartLineNumber - 1]).TrimEnd([char]13))",
     "  }",
     "  exit 1",
     "}",
     ...(readOnly ? [...READ_ONLY_CMD, ...readOnlyGit(readOnly.git)] : []),
     FORMAT_ERROR,
-    "$__pibotCapture=[Environment]::NewLine + '$global:__pibotOk=$?; $global:__pibotExit=$LASTEXITCODE' + [Environment]::NewLine",
+    "$__b4drobotCapture=[Environment]::NewLine + '$global:__b4drobotOk=$?; $global:__b4drobotExit=$LASTEXITCODE' + [Environment]::NewLine",
     // PS5.1 resets $? after a function/block call even when it wrote errors. The pipeline
     // counts emitted records synchronously; a same-line marker excludes earlier statements
     // without shifting the user line numbers used by the error formatter.
-    "$__pibotBeforeLast='; $global:__pibotErrorsBeforeLast=$global:__pibotErrors; '",
-    "$__pibotLast=$null",
-    "$__pibotEnd=$__pibotAst.EndBlock",
-    "if ($null -eq $__pibotEnd) { $__pibotEnd=$__pibotAst.ProcessBlock }",
-    "if ($null -eq $__pibotEnd) { $__pibotEnd=$__pibotAst.BeginBlock }",
-    "if ($null -ne $__pibotEnd -and $__pibotEnd.Statements.Count -gt 0) { $__pibotLast=$__pibotEnd.Statements[-1] }",
+    "$__b4drobotBeforeLast='; $global:__b4drobotErrorsBeforeLast=$global:__b4drobotErrors; '",
+    "$__b4drobotLast=$null",
+    "$__b4drobotEnd=$__b4drobotAst.EndBlock",
+    "if ($null -eq $__b4drobotEnd) { $__b4drobotEnd=$__b4drobotAst.ProcessBlock }",
+    "if ($null -eq $__b4drobotEnd) { $__b4drobotEnd=$__b4drobotAst.BeginBlock }",
+    "if ($null -ne $__b4drobotEnd -and $__b4drobotEnd.Statements.Count -gt 0) { $__b4drobotLast=$__b4drobotEnd.Statements[-1] }",
     // The marker assignment itself makes `$?` true. Do not insert it before a last statement
     // that reads `$?`, or a user conditional would observe our bookkeeping instead of its error.
-    "$__pibotReadsQ=$false",
-    "if ($null -ne $__pibotLast) { $__pibotReadsQ=$null -ne $__pibotLast.Find({ param($node) $node -is [System.Management.Automation.Language.VariableExpressionAst] -and $node.VariablePath.UserPath -eq '?' }, $true) }",
-    "$__pibotEndOffset=$__pibotCmd.Length",
-    "if ($null -ne $__pibotEnd -and -not $__pibotEnd.Unnamed) { $__pibotEndOffset=$__pibotEnd.Extent.EndOffset-1 }",
-    "$__pibotSource=$__pibotCmd.Insert($__pibotEndOffset,$__pibotCapture)",
-    "if ($null -ne $__pibotLast -and -not $__pibotReadsQ) { $__pibotSource=$__pibotSource.Insert($__pibotLast.Extent.StartOffset,$__pibotBeforeLast) }",
-    "$__pibotBlock=[ScriptBlock]::Create($__pibotSource)",
-    "$global:__pibotOk=$true",
-    "$global:__pibotExit=0",
+    "$__b4drobotReadsQ=$false",
+    "if ($null -ne $__b4drobotLast) { $__b4drobotReadsQ=$null -ne $__b4drobotLast.Find({ param($node) $node -is [System.Management.Automation.Language.VariableExpressionAst] -and $node.VariablePath.UserPath -eq '?' }, $true) }",
+    "$__b4drobotEndOffset=$__b4drobotCmd.Length",
+    "if ($null -ne $__b4drobotEnd -and -not $__b4drobotEnd.Unnamed) { $__b4drobotEndOffset=$__b4drobotEnd.Extent.EndOffset-1 }",
+    "$__b4drobotSource=$__b4drobotCmd.Insert($__b4drobotEndOffset,$__b4drobotCapture)",
+    "if ($null -ne $__b4drobotLast -and -not $__b4drobotReadsQ) { $__b4drobotSource=$__b4drobotSource.Insert($__b4drobotLast.Extent.StartOffset,$__b4drobotBeforeLast) }",
+    "$__b4drobotBlock=[ScriptBlock]::Create($__b4drobotSource)",
+    "$global:__b4drobotOk=$true",
+    "$global:__b4drobotExit=0",
     "$global:LASTEXITCODE=0",
-    "$global:__pibotErrors=0",
-    "$global:__pibotErrorsBeforeLast=0",
-    "if ($__pibotReadsQ) { $global:__pibotErrorsBeforeLast=[int]::MaxValue }",
-    "$__pibotFailed=$false",
+    "$global:__b4drobotErrors=0",
+    "$global:__b4drobotErrorsBeforeLast=0",
+    "if ($__b4drobotReadsQ) { $global:__b4drobotErrorsBeforeLast=[int]::MaxValue }",
+    "$__b4drobotFailed=$false",
     // Error stream records still distinguish real errors from SilentlyContinue/handled errors.
     "try {",
-    "  . $__pibotBlock 2>&1 | ForEach-Object {",
+    "  . $__b4drobotBlock 2>&1 | ForEach-Object {",
     "    if ($_ -is [System.Management.Automation.ErrorRecord]) {",
     // A native program writing to stderr arrives as an error record in 5.1, but the program may
     // still have succeeded; its exit code is decided below from $LASTEXITCODE.
-    "      if ($_.FullyQualifiedErrorId -like 'NativeCommand*') { Write-Output ([string]$_) } else { $global:__pibotFailed=$true; $global:__pibotErrors++; __pibotWriteError $_ }",
+    "      if ($_.FullyQualifiedErrorId -like 'NativeCommand*') { Write-Output ([string]$_) } else { $global:__b4drobotFailed=$true; $global:__b4drobotErrors++; __b4drobotWriteError $_ }",
     "    } else { $_ }",
     // Format here, inside the pipeline: PS5.1's implicit table formatter holds objects back to
     // size columns, and the `exit` below ended the process first (round-1 VM 2026-11-12:
     // everything after Get-Location was lost). 4096 columns keep long lines whole.
     "  } | Out-String -Stream -Width 4096",
     "} catch {",
-    "  $global:__pibotFailed=$true",
-    "  $global:__pibotOk=$false",
-    "  __pibotWriteError $_",
+    "  $global:__b4drobotFailed=$true",
+    "  $global:__b4drobotOk=$false",
+    "  __b4drobotWriteError $_",
     "}",
     EXIT_STATUS,
   ].join("\n");

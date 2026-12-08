@@ -8,21 +8,21 @@ import {
   prepareGitConfigurationCandidate,
   prepareHooksPathConfiguration,
   verifyHooksPathConfiguration,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type CommandAnalysis,
   classifyGitConfiguration,
   containsPath,
   expandHome,
   type GitConfigurationClassification,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   type GitConfigurationFacts,
   GitConfigurationFactsSchema,
   gitConfigurationNeedsConfirmation,
   type ResolvedWorkplace,
-} from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

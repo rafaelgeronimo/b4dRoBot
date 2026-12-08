@@ -1,5 +1,9 @@
-import { libreOfficeInstalled, libreOfficePlatformSupported } from "@pibot/execution";
-import { legacyOfficeFormat, type OfficeToolInput, officeToolSchemas } from "@pibot/protocol-base";
+import { libreOfficeInstalled, libreOfficePlatformSupported } from "@b4drobot/execution";
+import {
+  legacyOfficeFormat,
+  type OfficeToolInput,
+  officeToolSchemas,
+} from "@b4drobot/protocol-base";
 
 export { officeToolSchemas };
 export const officeDescriptions = {

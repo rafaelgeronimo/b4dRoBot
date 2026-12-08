@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { isChatGPTPlanProvider, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { OfflineDeviceView, OfflineModel } from "@pibot/remote-contract";
-import { BotsRepo } from "@pibot/storage";
+import { isChatGPTPlanProvider, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { OfflineDeviceView, OfflineModel } from "@b4drobot/remote-contract";
+import { BotsRepo } from "@b4drobot/storage";
 import type { OfflineGrantRecord } from "../../store/index.ts";
 import type { RemoteResources } from "../runtime/context.ts";
 
@@ -27,7 +27,7 @@ type Unavailable = NonNullable<OfflineDeviceView["models"][number]["unavailable"
  * against plain SHA-256 values of keys seen elsewhere (Claude review 2026-11-12).
  */
 export const digest = (value: string) =>
-  createHash("sha256").update("pibot.offline.key.v1\0").update(value).digest("hex");
+  createHash("sha256").update("b4drobot.offline.key.v1\0").update(value).digest("hex");
 
 /**
  * Only API-key providers and custom OpenAI/Anthropic-compatible ones go to a phone. A

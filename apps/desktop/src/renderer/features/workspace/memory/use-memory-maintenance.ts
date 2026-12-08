@@ -1,6 +1,6 @@
 // Keeps the maintenance summary scoped to the open view and its live connection.
-import type { MemoryMaintenanceStatus } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { MemoryMaintenanceStatus } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 export function useMemoryMaintenance(botId?: string, enabled = true) {

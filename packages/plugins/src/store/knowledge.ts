@@ -17,8 +17,8 @@ import {
   KnowledgeTargetsSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { readPage, transaction } from "@b4drobot/storage";
 
 type Row = Record<string, unknown>;
 

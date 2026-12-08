@@ -1,5 +1,5 @@
-import { useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Icon, IconTile } from "@pibot/ui";
+import { useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { AppDialog } from "../app-menu/AppDialog.tsx";
 import { ArchivedBots } from "../app-menu/ArchivedBots.tsx";

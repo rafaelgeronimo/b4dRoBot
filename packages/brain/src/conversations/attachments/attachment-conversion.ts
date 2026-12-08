@@ -3,7 +3,7 @@ import {
   legacyOfficeFormat,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { OfficePort } from "../../runtime/media/office-port.ts";
 import { invalidAttachment } from "./attachment-files.ts";

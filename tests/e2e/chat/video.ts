@@ -133,11 +133,11 @@ export async function runVideoScenario(root: string): Promise<AcceptanceResult> 
         toolCalls: [
           {
             name: "write_file",
-            arguments: { path: ".pibot/out/result.mov", content: "Synthetic delivery marker" },
+            arguments: { path: ".b4drobot/out/result.mov", content: "Synthetic delivery marker" },
           },
         ],
       },
-      { text: "The resulting file is .pibot/out/result.mov." },
+      { text: "The resulting file is .b4drobot/out/result.mov." },
     );
     // The only cross-origin successes are explicitly routed to the fake CDN's random local port.
     // A private URL still goes through the production address-validation path.

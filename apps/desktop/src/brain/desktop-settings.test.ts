@@ -1,5 +1,5 @@
-import { createPeer, Events, Methods } from "@pibot/protocol";
-import { DEFAULT_SETTINGS } from "@pibot/storage";
+import { createPeer, Events, Methods } from "@b4drobot/protocol";
+import { DEFAULT_SETTINGS } from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { memoryPorts } from "../test-port.ts";
 import { desktopSettingsPort } from "./desktop-settings.ts";

@@ -1,11 +1,11 @@
-import type { ConnectorStream } from "@pibot/plugins-contract/full";
-import type { SecretStore } from "@pibot/storage";
+import type { ConnectorStream } from "@b4drobot/plugins-contract/full";
+import type { SecretStore } from "@b4drobot/storage";
 import { z } from "zod";
 
 const requestSchema = z.strictObject({
   jsonrpc: z.literal("2.0"),
   id: z.union([z.string().max(128), z.number().safe()]),
-  method: z.literal("pibot/secrets"),
+  method: z.literal("b4drobot/secrets"),
   params: z.strictObject({
     method: z.enum(["get", "set", "delete"]),
     name: z.string().regex(/^[a-z][a-z0-9._-]{0,63}$/),
@@ -56,10 +56,10 @@ export function createPluginSecrets(store: SecretStore, registerSecret?: (value:
 }
 
 /**
- * Multiplexes private `pibot/*` JSON-RPC calls alongside MCP on a trusted stdio stream:
- * - plugin -> host callbacks (`pibot/secrets`, `pibot/oauth-loopback`, `pibot/enabled-tools`,
- *   `pibot/open-external`, `pibot/audit`) never reach the MCP client
- * - host -> plugin requests (such as `pibot/sign-in`) use distinct `pibot-host-*` ids whose
+ * Multiplexes private `b4drobot/*` JSON-RPC calls alongside MCP on a trusted stdio stream:
+ * - plugin -> host callbacks (`b4drobot/secrets`, `b4drobot/oauth-loopback`, `b4drobot/enabled-tools`,
+ *   `b4drobot/open-external`, `b4drobot/audit`) never reach the MCP client
+ * - host -> plugin requests (such as `b4drobot/sign-in`) use distinct `b4drobot-host-*` ids whose
  *   responses are intercepted before the MCP client sees them.
  */
 export function pluginSecretStream(
@@ -88,7 +88,7 @@ export function pluginSecretStream(
     onClose: stream.onClose.bind(stream),
     request(method, params, requestSignal) {
       if (requestSignal.aborted) return Promise.reject(new Error("aborted"));
-      const id = `pibot-host-${++seq}`;
+      const id = `b4drobot-host-${++seq}`;
       return new Promise((resolve, reject) => {
         const onAbort = () => {
           pending.delete(id);
@@ -144,11 +144,11 @@ export function pluginSecretStream(
         }
         if (
           ![
-            "pibot/secrets",
-            "pibot/oauth-loopback",
-            "pibot/enabled-tools",
-            "pibot/open-external",
-            "pibot/audit",
+            "b4drobot/secrets",
+            "b4drobot/oauth-loopback",
+            "b4drobot/enabled-tools",
+            "b4drobot/open-external",
+            "b4drobot/audit",
           ].includes(String(parsed?.method))
         ) {
           listener(message);

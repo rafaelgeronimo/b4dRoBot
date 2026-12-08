@@ -1,7 +1,7 @@
-import { routineRunName, routineRunStatus, safeAuditText } from "@pibot/client-core";
-import type { RoutineHistoryView } from "@pibot/protocol";
-import { avatarColors, avatarEyes, avatarShapes, useSettings } from "@pibot/renderer-kit";
-import { Avatar, Icon, IconTile } from "@pibot/ui";
+import { routineRunName, routineRunStatus, safeAuditText } from "@b4drobot/client-core";
+import type { RoutineHistoryView } from "@b4drobot/protocol";
+import { avatarColors, avatarEyes, avatarShapes, useSettings } from "@b4drobot/renderer-kit";
+import { Avatar, Icon, IconTile } from "@b4drobot/ui";
 import { useId } from "react";
 import styles from "./audit.module.css";
 import { activityMark } from "./marks.ts";

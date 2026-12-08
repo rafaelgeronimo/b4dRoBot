@@ -5,7 +5,7 @@ import {
   type PowerSupplySchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 
 export type PowerSupply = z.infer<typeof PowerSupplySchema>;

@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol-base";
+import type { Port } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   base64url,
@@ -16,7 +16,7 @@ import { type BinaryTransport, encryptedPort } from "../transport/port.ts";
 import { acceptIdentity, identityProof } from "./identity.ts";
 import { decodeRunnerPairCode } from "./runner.ts";
 
-const MAGIC = utf8("pibot-runner-bootstrap-v1:");
+const MAGIC = utf8("b4drobot-runner-bootstrap-v1:");
 const RUNNER_HANDSHAKE_MS = 15_000;
 const proof = z.strictObject({
   name: z.string().max(200),
@@ -197,8 +197,8 @@ export async function connectRunnerSession(options: {
     random: options.random,
     prologue: utf8(
       options.authorizationSignature
-        ? `pibot-phone-runner-session-v1:${options.authorizationSignature}`
-        : "pibot-runner-session-v1",
+        ? `b4drobot-phone-runner-session-v1:${options.authorizationSignature}`
+        : "b4drobot-runner-session-v1",
     ),
     signal: options.signal,
     // A paired relay can be just as slow as the relay used to pair.

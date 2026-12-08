@@ -1,6 +1,6 @@
-import { UnisolatedBadge } from "@pibot/external-agents/ui";
-import { FolderPicker, hostPlatform } from "@pibot/renderer-kit";
-import { ChangesLinkContext, ChangesPane } from "@pibot/workspaces/ui";
+import { UnisolatedBadge } from "@b4drobot/external-agents/ui";
+import { FolderPicker, hostPlatform } from "@b4drobot/renderer-kit";
+import { ChangesLinkContext, ChangesPane } from "@b4drobot/workspaces/ui";
 import { AutoCheckFolderMenu } from "../../autocheck/AutoCheckFolderMenu.tsx";
 import { TasksPane } from "../../execution/TasksPane.tsx";
 import { ExecutionContext } from "../../execution/workspace.tsx";

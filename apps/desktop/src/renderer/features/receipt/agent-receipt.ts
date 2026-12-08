@@ -1,7 +1,7 @@
-import type { ReceiptChip, ReceiptRow, ReceiptSection } from "@pibot/client-core";
-import { formatReceiptDuration, formatUsd } from "@pibot/client-core";
-import type { AgentTurnFacts } from "@pibot/external-agents-contract";
-import type { createTranslator } from "@pibot/i18n";
+import type { ReceiptChip, ReceiptRow, ReceiptSection } from "@b4drobot/client-core";
+import { formatReceiptDuration, formatUsd } from "@b4drobot/client-core";
+import type { AgentTurnFacts } from "@b4drobot/external-agents-contract";
+import type { createTranslator } from "@b4drobot/i18n";
 
 type T = ReturnType<typeof createTranslator>;
 type Money = { amount: number; currency: string };
@@ -13,7 +13,7 @@ const money = (value: Money) =>
     : `${value.amount.toFixed(2)} ${value.currency}`;
 
 /**
- * Maintainers 2026-11-14: an agent turn's receipt says what the agent really reported. Pi Bot made
+ * Maintainers 2026-11-14: an agent turn's receipt says what the agent really reported. b4dRoBot made
  * no model call of its own in that turn, so its cost line ("cost unknown") is replaced by the
  * agent's own figures, and whatever the agent did not report reads "Not reported by <agent>",
  * never zero.
@@ -60,7 +60,7 @@ export function agentReceiptChips(facts: AgentTurnFacts, t: T): ReceiptChip[] {
   return chips;
 }
 
-/** The details section that replaces Pi Bot's own cost section for an agent turn. */
+/** The details section that replaces b4dRoBot's own cost section for an agent turn. */
 export function agentReceiptSection(facts: AgentTurnFacts, t: T): ReceiptSection {
   const missing = new Set(facts.notReported);
   const notReported = t("externalAgents.receipt.notReported", { name: facts.name });

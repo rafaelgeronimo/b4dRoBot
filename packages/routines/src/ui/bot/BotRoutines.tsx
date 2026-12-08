@@ -1,7 +1,12 @@
-import type { Language, TranslationKey, TranslationVars } from "@pibot/i18n";
-import { isIndefinitePause, type Routine } from "@pibot/protocol";
-import { type Peer, botPanelStyles as panelStyles, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile, Switch } from "@pibot/ui";
+import type { Language, TranslationKey, TranslationVars } from "@b4drobot/i18n";
+import { isIndefinitePause, type Routine } from "@b4drobot/protocol";
+import {
+  type Peer,
+  botPanelStyles as panelStyles,
+  useRpc,
+  useSettings,
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile, Switch } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { type RoutineBot, useRoutineBots } from "../editor/use-routine-bot.ts";
 import { usePages } from "../page/paging.ts";

@@ -1,7 +1,7 @@
 // Runs whose row says queued or running while no queue entry owns them (a crashed or killed
 // worker, or state someone edited by hand). Startup recovery settles these after a restart; this is
 // the same settlement for one run while the brain keeps running, on the person's request.
-import { RunEventsRepo, transaction } from "@pibot/storage";
+import { RunEventsRepo, transaction } from "@b4drobot/storage";
 import type { RunQueueOperations } from "./run-queue.ts";
 
 /** `live`: a worker owns it (use the normal stop); `ended`: nothing left to settle. */

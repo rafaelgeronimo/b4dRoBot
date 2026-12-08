@@ -1,4 +1,4 @@
-import { useRpc, useSettings } from "@pibot/renderer-kit";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 export function useRoleName(botId: string) {

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { AgentRuntime } from "@b4drobot/agent";
+import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotSessionsRepo,
@@ -9,7 +9,7 @@ import {
   MessagesRepo,
   RunEventsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import { topicModel } from "../../runtime/models/run-model.ts";

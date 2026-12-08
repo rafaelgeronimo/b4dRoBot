@@ -1,4 +1,4 @@
-import type { ExecutionSettings, TaskSummary, TodoPlan } from "@pibot/protocol";
+import type { ExecutionSettings, TaskSummary, TodoPlan } from "@b4drobot/protocol";
 
 export interface ExecutionTopic {
   botId: string;

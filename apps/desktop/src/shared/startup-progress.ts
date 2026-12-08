@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Main → renderer while the first window attaches; carries identifiers only. */
-export const STARTUP_PROGRESS_CHANNEL = "pibot:startup-progress";
+export const STARTUP_PROGRESS_CHANNEL = "b4drobot:startup-progress";
 
 export const StartupProgressEventSchema = z.strictObject({
   lifecycle: z.enum(["starting", "ready", "stopping", "stopped", "failed"]),

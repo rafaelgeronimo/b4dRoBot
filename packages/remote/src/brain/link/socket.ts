@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { type NetworkProxy, proxyAgent } from "@pibot/execution";
+import { type NetworkProxy, proxyAgent } from "@b4drobot/execution";
 import {
   type BinaryTransport,
   type ConnectProgress,
@@ -10,7 +10,7 @@ import {
   type SocketConstructor,
   type SocketEvent,
   type SocketLike,
-} from "@pibot/link";
+} from "@b4drobot/link";
 
 // undici loads on the first relay socket, not while the brain starts.
 let undiciModule: typeof import("undici") | undefined;

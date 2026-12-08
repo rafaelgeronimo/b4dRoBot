@@ -1,4 +1,4 @@
-import type { PathByeReason } from "@pibot/link";
+import type { PathByeReason } from "@b4drobot/link";
 import {
   isLegacyPhoneMethod,
   type MethodParams,
@@ -8,7 +8,7 @@ import {
   phoneCapabilityForMethod,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { splitDesktopCalls } from "./desktop-calls.ts";
 import type { LinkConnection } from "./link-port.ts";
 import { remotePeer } from "./remote-peer.ts";

@@ -1,4 +1,4 @@
-import type { Skill, SkillDocumentInput } from "@pibot/skills-contract/full";
+import type { Skill, SkillDocumentInput } from "@b4drobot/skills-contract/full";
 
 /**
  * The skill store "teach it once" saves into. Same shape as T9's `SkillService.create`

@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { type Message, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { OfflineUpload } from "@pibot/remote-contract";
+import { type Message, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { OfflineUpload } from "@b4drobot/remote-contract";
 import {
   AuditRepo,
   BotSessionsRepo,
@@ -9,7 +9,7 @@ import {
   MessagesRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { RemoteOfflineRepo } from "../../store/index.ts";
 import type { RemoteResources } from "../runtime/context.ts";
 

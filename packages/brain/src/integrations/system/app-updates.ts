@@ -3,9 +3,10 @@ import {
   type KernelMethodResults,
   ReleaseVersionSchema,
   updateUserAgent,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
-export const UPDATE_MANIFEST_URL = "https://pibot.space/updates/stable.json";
+/** Absent: this build has no update source, so a check never leaves the computer. */
+const UPDATE_MANIFEST_URL = undefined as string | undefined;
 /** A manual check only: neither the manifest nor a version comparison can start an installer. */
 export class AppUpdates {
   private pending?: Promise<KernelMethodResults["app.checkUpdates"]>;
@@ -33,6 +34,7 @@ export class AppUpdates {
   }
   private async load(): Promise<KernelMethodResults["app.checkUpdates"]> {
     const currentVersion = this.options.version.split(":")[0] ?? this.options.version;
+    if (!UPDATE_MANIFEST_URL) return { status: "not_ready", currentVersion };
     const signal = AbortSignal.any([this.options.signal, AbortSignal.timeout(20_000)]);
     try {
       const response = await this.options.fetch(UPDATE_MANIFEST_URL, {

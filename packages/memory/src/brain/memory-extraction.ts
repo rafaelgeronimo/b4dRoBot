@@ -7,8 +7,8 @@ import {
   MemoryScopeSchema,
   type MemoryType,
   MemoryTypeSchema,
-} from "@pibot/protocol-base";
-import { memoryHumanMessageSql } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { memoryHumanMessageSql } from "@b4drobot/storage";
 import { z } from "zod";
 import { deriveLegacyCategory, deriveMemoryType } from "./memory-classification.ts";
 import type { MemoryToolInput } from "./memory-input.ts";

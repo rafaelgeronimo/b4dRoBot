@@ -1,6 +1,6 @@
-import { outputBasename, requestedOutputNames } from "@pibot/brain/orchestration-kit";
-import { type GroupPlan, RpcError } from "@pibot/protocol-base";
-import { ConversationsRepo, MessagesRepo } from "@pibot/storage";
+import { outputBasename, requestedOutputNames } from "@b4drobot/brain/orchestration-kit";
+import { type GroupPlan, RpcError } from "@b4drobot/protocol-base";
+import { ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
 import type { PlanIssue } from "./group-plan-validation.ts";
 import type { GroupService } from "./group-service.ts";
 import { workflowOf } from "./group-workflow-snapshot.ts";

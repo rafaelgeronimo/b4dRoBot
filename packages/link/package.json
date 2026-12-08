@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/link",
+  "name": "@b4drobot/link",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L1"
   },
   "exports": {
@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/protocol-base": "workspace:*",
+    "@b4drobot/protocol-base": "workspace:*",
     "@noble/curves": "2.4.0",
     "@noble/ciphers": "2.4.0",
     "@noble/hashes": "2.4.0",

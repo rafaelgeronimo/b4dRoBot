@@ -1,6 +1,6 @@
-import { auditResult } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
-import type { AuditEntry } from "@pibot/protocol";
+import { auditResult } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
+import type { AuditEntry } from "@b4drobot/protocol";
 import {
   createContext,
   type ReactNode,

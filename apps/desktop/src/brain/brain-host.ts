@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { BrainHost, RoutineHostAdapter } from "@pibot/brain-app";
-import type { Logger } from "@pibot/observability";
+import type { BrainHost, RoutineHostAdapter } from "@b4drobot/brain-app";
+import type { Logger } from "@b4drobot/observability";
 import {
   type HostMethods,
   type HostParams,
@@ -10,20 +10,20 @@ import {
   type RoutineControlSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { type SecretStorageReason, secretStorageReason } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import { type SecretStorageReason, secretStorageReason } from "@b4drobot/secrets";
 import type { z } from "zod";
 import type { createControlSource } from "./control-source.ts";
 
 type RoutineControl = z.infer<typeof RoutineControlSchema>;
 type ControlSource = ReturnType<typeof createControlSource<RoutineControl>>;
 
-export type { BrainHost } from "@pibot/brain-app";
+export type { BrainHost } from "@b4drobot/brain-app";
 
 // `routines` is the routines capability's own host adapter, split off before the kernel sees the host.
 export interface DesktopBrainHost extends BrainHost {
   routines: RoutineHostAdapter;
-  remote: import("@pibot/remote/brain").RemoteHostPort;
+  remote: import("@b4drobot/remote/brain").RemoteHostPort;
   pickFolder(
     signal?: AbortSignal,
     options?: { create?: boolean; defaultPath?: string },
@@ -70,7 +70,9 @@ export function createBrainHost(
   peer: Peer<typeof HostMethods, Record<string, never>>,
   logger: Pick<Logger, "warn">,
   controls?: ControlSource,
-  devControls?: ReturnType<typeof createControlSource<import("@pibot/protocol").RoutineDevControl>>,
+  devControls?: ReturnType<
+    typeof createControlSource<import("@b4drobot/protocol").RoutineDevControl>
+  >,
   onRemoteWake?: (listener: (reason: RemoteWakeReason) => void) => () => void,
 ): DesktopBrainHost {
   let unavailableUntil = 0;
@@ -243,7 +245,7 @@ export function createBrainHost(
         if (!controls) throw new RpcError(RpcErrorCodes.unsupported, "routine_control_unavailable");
         return controls.subscribe(listener);
       },
-      ...(typeof __PIBOT_DEV_BUILD__ !== "undefined" && __PIBOT_DEV_BUILD__ && devControls
+      ...(typeof __B4DROBOT_DEV_BUILD__ !== "undefined" && __B4DROBOT_DEV_BUILD__ && devControls
         ? { onDevControl: devControls.subscribe }
         : {}),
     },

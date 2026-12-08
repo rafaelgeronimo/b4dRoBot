@@ -6,8 +6,8 @@ import {
   LOGIN_FIELD_REASONS,
   type LoginFieldReason,
   type LoginFillResult,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import type { BotBrowser } from "../bot-browser.ts";
 import type { Cdp } from "../cdp.ts";
 import type { BotTab } from "../tab.ts";

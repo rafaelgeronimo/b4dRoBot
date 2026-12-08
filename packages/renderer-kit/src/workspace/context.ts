@@ -7,7 +7,7 @@ import type {
   Message,
   SidebarEntry,
   SidebarGroup,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { createContext, useContext } from "react";
 
 export interface Summary {

@@ -3,8 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as waitForIO } from "node:timers/promises";
-import type { AgentRuntime, AgentRuntimeDeps, BotSession, OpenSessionOptions } from "@pibot/agent";
-import { AgentError, PI_VERSION } from "@pibot/agent";
+import type {
+  AgentRuntime,
+  AgentRuntimeDeps,
+  BotSession,
+  OpenSessionOptions,
+} from "@b4drobot/agent";
+import { AgentError, PI_VERSION } from "@b4drobot/agent";
 import {
   BaseInboxItemSchema,
   type ConnectorTool,
@@ -13,7 +18,7 @@ import {
   KernelEvents,
   KernelMethods,
   type Port,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { credentialsCapability } from "../../credentials/src/brain/index.ts";
@@ -70,8 +75,8 @@ const testComposition = {
   tools: { specs: {}, groups: [] },
   inboxItemSchema: BaseInboxItemSchema,
 } as const;
-vi.mock("@pibot/agent", async (original) => ({
-  ...(await original<typeof import("@pibot/agent")>()),
+vi.mock("@b4drobot/agent", async (original) => ({
+  ...(await original<typeof import("@b4drobot/agent")>()),
   createAgentRuntime: factory,
 }));
 
@@ -152,7 +157,7 @@ describe("T8 brain", () => {
       }),
     );
     guardedFetch = globalThis.fetch;
-    dir = await mkdtemp(join(tmpdir(), "pibot-brain-test-"));
+    dir = await mkdtemp(join(tmpdir(), "b4drobot-brain-test-"));
     const pair = ports();
     wire = pair.wire;
     opened = [];
@@ -307,7 +312,7 @@ describe("T8 brain", () => {
     expect(all.localReply?.content).toContain("/Release notes · Summarize merged changes");
     expect(help.localReply).toMatchObject({ status: "done", runId: null });
     expect(help.localReply?.content).toContain("Connections › Skills");
-    expect(help.localReply?.content).toContain("Pi Bot may ask");
+    expect(help.localReply?.content).toContain("b4dRoBot may ask");
     expect((await history()).map(({ id }) => id)).toEqual([
       all.userMessageId,
       all.assistantMessageId,
@@ -664,7 +669,7 @@ describe("T8 brain", () => {
       Authorization: `Bearer ${testKey}`,
       "X-Company-Key": header,
     });
-    const db = new DatabaseSync(join(dir, "pibot.db"));
+    const db = new DatabaseSync(join(dir, "b4drobot.db"));
     const stored = db.prepare("SELECT config FROM providers WHERE id = 'proxy'").get();
     expect(String(stored?.config)).not.toContain(testKey);
     expect(String(stored?.config)).not.toContain(header);
@@ -829,7 +834,7 @@ describe("T8 brain", () => {
     await expect(
       peer.call("providers.setApiKey", { providerId: "openai", apiKey: testKey }),
     ).rejects.toMatchObject({ code: -32012, message: "secrets_unavailable" });
-    const db = new DatabaseSync(join(dir, "pibot.db"));
+    const db = new DatabaseSync(join(dir, "b4drobot.db"));
     expect(
       db.prepare("SELECT id FROM secrets WHERE scope = 'provider:openai'").get(),
     ).toBeUndefined();

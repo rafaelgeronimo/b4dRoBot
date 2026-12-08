@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor, LocalService, RunQueue } from "@pibot/brain/kit";
-import type { RoutineRun } from "@pibot/protocol";
-import { ApprovalsRepo, AuditRepo, MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+import type { BrainRedactor, LocalService, RunQueue } from "@b4drobot/brain/kit";
+import type { RoutineRun } from "@b4drobot/protocol";
+import { ApprovalsRepo, AuditRepo, MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import { RoutineRunsRepo } from "../../store/index.ts";
 
 export async function cancelRoutineExecution(

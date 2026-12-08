@@ -1,7 +1,7 @@
 // Only unchanged local report files may reuse the last in-run handoff check; everything else rechecks.
 import { createHash } from "node:crypto";
-import { localWorkspaceFiles, type OfficePort } from "@pibot/brain/orchestration-kit";
-import type { DeliveryItem } from "@pibot/protocol-base";
+import { localWorkspaceFiles, type OfficePort } from "@b4drobot/brain/orchestration-kit";
+import type { DeliveryItem } from "@b4drobot/protocol-base";
 import { checkHandoff, handoffPaths } from "./group-handoff-check.ts";
 import type { prepareHandoffCheck } from "./group-handoff-context.ts";
 import { screenshotEvidenceCriterion } from "./group-verdict-evidence.ts";

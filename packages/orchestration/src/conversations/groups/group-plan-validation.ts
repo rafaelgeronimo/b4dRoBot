@@ -1,10 +1,10 @@
-import { flattenInputIssues, inputIssueFacts } from "@pibot/brain/orchestration-kit";
+import { flattenInputIssues, inputIssueFacts } from "@b4drobot/brain/orchestration-kit";
 import {
   type Bot,
   GROUP_PLAN_MAX_CHARS,
   type GroupPlan,
   GroupPlanSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { z } from "zod";
 import { planFieldHint } from "./group-plan-error-hints.ts";
 import { repairGroupPlan } from "./group-plan-repairs.ts";
@@ -99,12 +99,12 @@ export function validateGroupPlan(
         message: `第 ${index + 1} 步的负责人是现在不能运行的外部 Agent（Windows 上需要用户先确认，或这台电脑不能隔离运行它）：交给其他成员 / ${`step ${index + 1}`} owner is an external agent that cannot run here yet (on Windows the user must confirm it first, or it cannot be isolated on this computer): give it to another member`,
       });
     else if (bot.kind === "agent" && "method" in step && step.method)
-      // Pi Bot skill workflows run inside Pi Bot's model loop, which an external agent does not use.
+      // b4dRoBot skill workflows run inside b4dRoBot's model loop, which an external agent does not use.
       issues.push({
         code: "plan_agent_member_method",
         path: ["steps", index, "method"],
         expected: "no method for an external agent's step",
-        message: `第 ${index + 1} 步交给外部 Agent 时不能指定方法（Pi Bot 技能工作流只在 Pi Bot 的模型里运行）：去掉 method / ${`step ${index + 1}`} is owned by an external agent, which cannot run a Pi Bot skill method: drop the method`,
+        message: `第 ${index + 1} 步交给外部 Agent 时不能指定方法（b4dRoBot 技能工作流只在 b4dRoBot 的模型里运行）：去掉 method / ${`step ${index + 1}`} is owned by an external agent, which cannot run a b4dRoBot skill method: drop the method`,
       });
     else owners.push({ stepId: step.id, botId: bot.id });
   });

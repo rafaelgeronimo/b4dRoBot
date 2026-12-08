@@ -2,7 +2,7 @@ import type {
   ComputerFailure,
   ComputerFailureCode,
   ComputerFailureDisposition,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /**
  * Refusals that happen before anything reached the app. Retrying them is safe

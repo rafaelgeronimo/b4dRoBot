@@ -3,7 +3,7 @@ import {
   mentionOptions,
   mentionQuery,
   pickedMentions,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import {
   type Bot,
   type ChatAdditionMode,
@@ -11,9 +11,9 @@ import {
   type Message,
   resolveGroupMentions,
   slashHelpRequest,
-} from "@pibot/protocol";
-import { BotAvatar, useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconButton } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { BotAvatar, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconButton } from "@b4drobot/ui";
 import { type MutableRefObject, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import chatStyles from "../../chat/chat.module.css";
 import {

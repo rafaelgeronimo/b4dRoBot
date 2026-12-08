@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { browserPrivateOrigin } from "@pibot/policy";
-import { BOT_BROWSER_APP_ID, credentialSiteLabel, RpcError } from "@pibot/protocol-base";
-import type { BrowserToolPort, ToolCallView } from "@pibot/tools/runtime";
+import { browserPrivateOrigin } from "@b4drobot/policy";
+import { BOT_BROWSER_APP_ID, credentialSiteLabel, RpcError } from "@b4drobot/protocol-base";
+import type { BrowserToolPort, ToolCallView } from "@b4drobot/tools/runtime";
 import type { PreparedTool } from "../../../core/local-types.ts";
 import { runYolo } from "../../../core/yolo.ts";
 import {
@@ -275,7 +275,7 @@ async function authorizeBlocked(
     return { approved: true };
   }
   // A link or redirect into a private/intranet address (including internal domains resolving to
-  // private IPs) or a hard-denied target (cloud metadata, Pi Bot's own services): always evaluate
+  // private IPs) or a hard-denied target (cloud metadata, b4dRoBot's own services): always evaluate
   // through policy so approvable targets show the card and hard-denied targets explain & audit.
   if (entry.kind === "private" && /^https?:/i.test(entry.url)) {
     const answer = await approveDerived(

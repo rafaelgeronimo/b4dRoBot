@@ -1,5 +1,5 @@
-import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@pibot/storage";
-import { transaction } from "@pibot/storage";
+import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@b4drobot/storage";
+import { transaction } from "@b4drobot/storage";
 import { progressOf } from "./group-workflow-progress.ts";
 import { type WorkflowEngine, workflowOf } from "./group-workflow-snapshot.ts";
 

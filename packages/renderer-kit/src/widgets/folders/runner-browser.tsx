@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { RunnerBrowse } from "@pibot/protocol";
-import { Icon, IconTile } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { RunnerBrowse } from "@b4drobot/protocol";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "../../settings/context.ts";
 import styles from "./folders.module.css";

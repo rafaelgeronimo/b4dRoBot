@@ -1,4 +1,4 @@
-import type { SocketConstructor } from "@pibot/link";
+import type { SocketConstructor } from "@b4drobot/link";
 import Constants from "expo-constants";
 import { getRandomBytes } from "expo-crypto";
 import { AppState, Platform } from "react-native";

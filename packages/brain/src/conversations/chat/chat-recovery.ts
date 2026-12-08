@@ -1,19 +1,19 @@
 import { join } from "node:path";
-import { readSessionRecovery, resolveSessionFile } from "@pibot/agent";
+import { readSessionRecovery, resolveSessionFile } from "@b4drobot/agent";
 import {
   type ChatRecovery,
   CheckpointCaptureSchema,
   type KernelMethodParams,
   RpcError,
   recoverableChatRun,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotSessionsRepo,
   BotsRepo,
   ConversationsRepo,
   MessagesRepo,
   RunEventsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { continuationKey } from "../../runtime/continuation/continuation-keys.ts";
 

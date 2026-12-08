@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { ReviewFinding } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { ReviewFinding } from "@b4drobot/workspaces-contract/full";
 import styles from "../changes.module.css";
 import { ChangesIcon } from "../icons.tsx";
 import { findingRef, severityLabel } from "./comments.ts";

@@ -1,6 +1,6 @@
 import { posix, win32 } from "node:path";
-import type { Platform } from "@pibot/policy";
-import { containsPath } from "@pibot/policy";
+import type { Platform } from "@b4drobot/policy";
+import { containsPath } from "@b4drobot/policy";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 
 export function scanScope(

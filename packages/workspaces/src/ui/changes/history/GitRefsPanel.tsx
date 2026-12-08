@@ -1,5 +1,5 @@
-import { Button, SegmentedControl, TextField } from "@pibot/ui";
-import { GitRefNameSchema, type MethodResults } from "@pibot/workspaces-contract/full";
+import { Button, SegmentedControl, TextField } from "@b4drobot/ui";
+import { GitRefNameSchema, type MethodResults } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import { changesErrorKey } from "../model.ts";
 import type { ChangesPaneModel } from "../use-changes-pane.ts";

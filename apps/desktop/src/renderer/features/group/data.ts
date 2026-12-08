@@ -1,4 +1,4 @@
-import type { ChatPeer, GroupSessionCache } from "@pibot/client-core";
+import type { ChatPeer, GroupSessionCache } from "@b4drobot/client-core";
 import {
   type Bot,
   type Group,
@@ -6,8 +6,8 @@ import {
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { waitRpc } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { waitRpc } from "@b4drobot/renderer-kit";
 import { GroupRunState } from "./conversation/run-state.ts";
 import { subscribeGroupData } from "./data-events.ts";
 import { readGroupBots, readGroupRuns, readGroupTasks } from "./data-reads.ts";

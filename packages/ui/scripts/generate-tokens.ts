@@ -61,5 +61,5 @@ if (arguments_.length > 1 || (arguments_.length === 1 && arguments_[0] !== "--ch
   throw new Error("Usage: node packages/ui/scripts/generate-tokens.ts [--check]");
 if (arguments_[0] === "--check") {
   if (readFileSync(destination, "utf8") !== output)
-    throw new Error("Theme tokens are stale; run pnpm --filter @pibot/ui tokens:generate");
+    throw new Error("Theme tokens are stale; run pnpm --filter @b4drobot/ui tokens:generate");
 } else writeFileSync(destination, output);

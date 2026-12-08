@@ -1,5 +1,5 @@
 // Chat events update the active topic and reconcile missing live rows with persisted history.
-import { chatReplyTo } from "@pibot/protocol";
+import { chatReplyTo } from "@b4drobot/protocol";
 import { appendReplyDelta, preserveLiveReply } from "./reply-delta.ts";
 import type { ChatSession } from "./session.ts";
 import type { ChatEvent } from "./types.ts";

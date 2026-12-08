@@ -1,4 +1,7 @@
-import { BrowserNetworkEntrySchema, type BrowserNetworkSchema } from "@pibot/browser-contract/full";
+import {
+  BrowserNetworkEntrySchema,
+  type BrowserNetworkSchema,
+} from "@b4drobot/browser-contract/full";
 import type { z } from "zod";
 import { z as schema } from "zod";
 import type { Cdp } from "../cdp.ts";

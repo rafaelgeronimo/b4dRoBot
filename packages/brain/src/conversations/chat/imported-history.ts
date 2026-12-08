@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { InitialHistoryMessage } from "@pibot/agent";
+import type { InitialHistoryMessage } from "@b4drobot/agent";
 import { z } from "zod";
 import type { BrainRedactor } from "../../core/privacy.ts";
 

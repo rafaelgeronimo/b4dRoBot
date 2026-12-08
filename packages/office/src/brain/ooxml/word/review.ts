@@ -1,4 +1,4 @@
-import type { WordReviewPage } from "@pibot/protocol-base/office-ooxml";
+import type { WordReviewPage } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { attribute, type Element, elements, leafText, type XmlPart } from "../xml.ts";
 import { W14, W15, WordDocument } from "./document.ts";
@@ -9,7 +9,7 @@ export function wordReview(
   offset: number,
   limit: number,
 ): WordReviewPage {
-  const d = new WordDocument(pkg, "Pi Bot", "");
+  const d = new WordDocument(pkg, "b4dRoBot", "");
   const main = pkg.xml(d.main),
     items: { xml: XmlPart; node: Element }[] = [];
   const comments = d.related("comments"),

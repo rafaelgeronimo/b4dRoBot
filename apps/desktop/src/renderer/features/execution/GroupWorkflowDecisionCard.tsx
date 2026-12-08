@@ -3,9 +3,9 @@ import {
   GroupWorkflowDecisionSchema,
   type Message,
   RpcError,
-} from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardStyles from "./chat-cards.module.css";
 import styles from "./execution.module.css";

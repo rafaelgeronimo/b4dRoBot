@@ -17,8 +17,8 @@ import {
   roomTicket,
   safetyCode,
   sharedSecret,
-} from "@pibot/link";
-import { createPeer, EventBuffer, Events, Methods } from "@pibot/protocol";
+} from "@b4drobot/link";
+import { createPeer, EventBuffer, Events, Methods } from "@b4drobot/protocol";
 import { endpoint } from "../../../../tools/dev/relay/live-socket.ts";
 import { startRuntime } from "../../../../tools/dev/relay/local-runtime.ts";
 import { MobileRuntime } from "../runtime/runtime.ts";
@@ -152,7 +152,7 @@ export async function runRelayScenario() {
         const channel = await establishNoise(session.transport, {
           role: "responder",
           staticSecret: desktop.dhSecret,
-          remoteStatic: (await import("@pibot/link")).dhPublic(phonePublic),
+          remoteStatic: (await import("@b4drobot/link")).dhPublic(phonePublic),
           random: randomBytes,
           signal: session.signal,
           timeoutMs: 25_000,
@@ -217,7 +217,7 @@ export async function runRelayScenario() {
   // Attach immediately: startup failures must not become unhandled rejections.
   void serving.catch(() => {});
   try {
-    await assert.rejects(link.pair("pibot-pair:invalid", "Relay phone", lifetime.signal));
+    await assert.rejects(link.pair("b4drobot-pair:invalid", "Relay phone", lifetime.signal));
     const candidate = await app.preparePair(encodePairing(qr), "Relay phone");
     assert.equal(candidate.id, id);
     assert.equal(candidate.safetyCode, securityCode);

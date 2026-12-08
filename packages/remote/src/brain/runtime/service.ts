@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { type RtcPeerFactory, RunnerDrainError } from "@pibot/link";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { RemoteSettings, RemoteState, RemoteWakeReason } from "@pibot/remote-contract";
-import { RelayUrlSchema } from "@pibot/remote-contract";
-import { transaction } from "@pibot/storage";
+import { type RtcPeerFactory, RunnerDrainError } from "@b4drobot/link";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { RemoteSettings, RemoteState, RemoteWakeReason } from "@b4drobot/remote-contract";
+import { RelayUrlSchema } from "@b4drobot/remote-contract";
+import { transaction } from "@b4drobot/storage";
 import { RemoteDeviceOperations } from "../devices/operations.ts";
 import { remoteIdentity, roomScope } from "../link/identity.ts";
 import type { EndpointIdentity, RemoteLinkPort } from "../link/port.ts";

@@ -4,14 +4,14 @@ import {
   parseSkillFile,
   type SkillsPort,
   skillPackage,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   RpcError,
   RpcErrorCodes,
   SKILL_IMPORT_FILE_MAX_BYTES,
   SKILL_IMPORT_MAX_BYTES,
   SKILL_IMPORT_MAX_FILES,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import type { SkillServices } from "./skill-services.ts";
 
 /** Uses the same own-skill validation, queue, rollback and audit as the editor's import. */

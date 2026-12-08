@@ -1,4 +1,4 @@
-import type { SocketLike } from "@pibot/link";
+import type { SocketLike } from "@b4drobot/link";
 
 export function reportSocketRetired(
   stage: "relay" | "lan",

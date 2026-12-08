@@ -1,4 +1,4 @@
-import { mustAskNow, type PolicyResult } from "@pibot/policy";
+import { mustAskNow, type PolicyResult } from "@b4drobot/policy";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

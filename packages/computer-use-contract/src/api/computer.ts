@@ -18,7 +18,7 @@ import {
   PageSchema,
   ScopedComputerAlwaysSchema,
   ThumbnailContentSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const ok = z.strictObject({ ok: z.literal(true) });

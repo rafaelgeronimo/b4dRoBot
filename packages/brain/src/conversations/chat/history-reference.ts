@@ -1,5 +1,5 @@
-import { formatImportedHistoryReference } from "@pibot/agent";
-import { READ_MESSAGES_REFERENCE } from "@pibot/protocol-base";
+import { formatImportedHistoryReference } from "@b4drobot/agent";
+import { READ_MESSAGES_REFERENCE } from "@b4drobot/protocol-base";
 
 const sourceNames: ReadonlyMap<string, string> = new Map([
   ["chatgpt", "ChatGPT"],

@@ -1,5 +1,5 @@
-import type { BrowserState, RemoteBrowserInput } from "@pibot/protocol";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { BrowserState, RemoteBrowserInput } from "@b4drobot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import { useLinkState, useRuntime, useText } from "../../runtime/context.tsx";
 import { confirmLocally } from "../../runtime/local-auth.ts";

@@ -4,7 +4,7 @@ import {
   type IndependentBackgroundState,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { createBackgroundManagement } from "./background-management.ts";
 
 export async function applyBackgroundPreferences(options: {

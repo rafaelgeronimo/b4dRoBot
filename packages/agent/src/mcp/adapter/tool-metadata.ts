@@ -1,6 +1,6 @@
 // Derived from nicobailon/pi-mcp-adapter@5.3.1 (commit efe943e637e503e10af382d0ace1aec834989c69), MIT.
 // Copyright (c) 2026 Nico Bailon. Full license: packages/agent/src/mcp/adapter/LICENSE.
-// Modified by Pi Bot: host temp directories, global caches and environment switches removed; files and redaction go through Pi Bot ports.
+// Modified by b4dRoBot: host temp directories, global caches and environment switches removed; files and redaction go through b4dRoBot ports.
 // Upstream file: tool-metadata.ts
 import type { McpTool, ServerEntry, ToolMetadata, ToolPrefix } from "./types.ts";
 import {
@@ -13,8 +13,8 @@ import {
 } from "./types.ts";
 import { extractToolAnnotations } from "./utils.ts";
 
-// Cut: MCP resources (Pi Bot round 1 exposes tools only), UI resource/stream/visibility
-// metadata, and state-backed helpers — the Pi Bot connection owns discovery state.
+// Cut: MCP resources (b4dRoBot round 1 exposes tools only), UI resource/stream/visibility
+// metadata, and state-backed helpers — the b4dRoBot connection owns discovery state.
 export function buildToolMetadata(
   tools: McpTool[],
   definition: ServerEntry,

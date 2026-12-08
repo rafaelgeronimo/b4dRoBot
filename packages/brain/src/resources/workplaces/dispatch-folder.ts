@@ -1,9 +1,9 @@
 import { constants } from "node:fs";
 import { access, realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { samePathSpelling } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
+import { samePathSpelling } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
 import { abortable } from "../../core/abort.ts";
 import type { LocalService } from "../../local-service.ts";
 import { workspaceBoundary } from "./workspace-boundary.ts";
@@ -114,7 +114,7 @@ export interface DispatchTopicOptions {
   folder?: DispatchFolder;
   assertCurrent(): void;
   recordWorkplace?(conversationId: string): void;
-  model?: import("@pibot/protocol-base").ModelOverride;
+  model?: import("@b4drobot/protocol-base").ModelOverride;
   recordModels?(conversationId: string): void;
   signal: AbortSignal;
 }

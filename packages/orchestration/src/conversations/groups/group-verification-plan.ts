@@ -4,7 +4,7 @@ import {
   type GroupPlan,
   type GroupVerification,
   TASK_REFERENCE_SEPARATOR,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export function verificationPlan(
   facts: GroupVerification,

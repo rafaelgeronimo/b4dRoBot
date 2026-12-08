@@ -4,7 +4,7 @@ import type {
   fetchPage,
   NetworkProxy,
   RunCommandOptions,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import type {
   AuditDetail,
   BackgroundCommand,
@@ -16,7 +16,7 @@ import type {
   LoginFillResult,
   PermissionsSettings,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { RunWebCache } from "../web/web-cache.ts";
 
 export interface ToolCallView {
@@ -106,7 +106,7 @@ export interface ToolResult {
     backgroundStatus?: "running" | "exited" | "stopped" | "failed";
     /** Program metadata only; never extracted from a text result. */
     errorCode?: string;
-    settingsAction?: import("@pibot/protocol-base").ToolSettingsAction;
+    settingsAction?: import("@b4drobot/protocol-base").ToolSettingsAction;
     resultCount?: number | null;
     fallback?: "browser";
     fallbackReason?: "http_status" | "anti_bot_page" | "js_required";
@@ -115,14 +115,14 @@ export interface ToolResult {
 }
 
 export type BrowserToolInput =
-  | { tool: "browser_network"; args: import("@pibot/protocol-base").BrowserNetworkQuery }
-  | { tool: "browser_request"; args: import("@pibot/protocol-base").BrowserRequest }
-  | { tool: "browser_secret"; args: import("@pibot/protocol-base").BrowserSecret }
+  | { tool: "browser_network"; args: import("@b4drobot/protocol-base").BrowserNetworkQuery }
+  | { tool: "browser_request"; args: import("@b4drobot/protocol-base").BrowserRequest }
+  | { tool: "browser_secret"; args: import("@b4drobot/protocol-base").BrowserSecret }
   | { tool: "browser_diagnostics"; args: { tab?: string; after?: number; limit?: number } }
   | { tool: "browser_inspect"; args: { tab?: string; ref: string; documentId?: string } }
   | { tool: "browser_open"; args: { url: string; newTab?: boolean } }
   | { tool: "browser_snapshot"; args: { tab?: string; maxChars?: number } }
-  | { tool: "browser_click"; args: import("@pibot/protocol-base").BrowserClick }
+  | { tool: "browser_click"; args: import("@b4drobot/protocol-base").BrowserClick }
   | {
       tool: "browser_type";
       args: { ref: string; text: string; submit?: boolean; tab?: string };
@@ -233,7 +233,7 @@ export interface PageExtractResult {
 
 export interface ToolRuntime {
   readonly webFetchCache?: RunWebCache;
-  timing?(callId: string): import("@pibot/protocol-base").ToolTiming | undefined;
+  timing?(callId: string): import("@b4drobot/protocol-base").ToolTiming | undefined;
   readonly context: {
     botId: string;
     runId: string;
@@ -308,12 +308,13 @@ export interface ToolRuntime {
     program: string,
     signal: AbortSignal,
   ): Promise<
-    Extract<import("@pibot/protocol-base").ToolSettingsAction, { kind: "open_skill" }> | undefined
+    | Extract<import("@b4drobot/protocol-base").ToolSettingsAction, { kind: "open_skill" }>
+    | undefined
   >;
   commandFailureGuidance(
     literal: CommandLiteralView | undefined,
     output: string,
-    sandboxBlock?: import("@pibot/execution").SandboxBlock,
+    sandboxBlock?: import("@b4drobot/execution").SandboxBlock,
     outsideSandbox?: boolean,
     sandboxedExecution?: boolean,
     network?: { allowAll: boolean; domains: readonly string[] },
@@ -337,12 +338,12 @@ export interface ToolRuntime {
   ): Promise<ToolResult | undefined>;
   recordSandboxBlock(
     prepared: PreparedToolView,
-    block: import("@pibot/execution").SandboxBlock,
+    block: import("@b4drobot/execution").SandboxBlock,
   ): boolean;
   /** Number of same-command, same-rule sandbox blocks in this run. */
   sandboxBlockRepeatCount?(
     prepared: PreparedToolView,
-    block: import("@pibot/execution").SandboxBlock,
+    block: import("@b4drobot/execution").SandboxBlock,
   ): number;
   /** A one-time permit for the confirmed call, or undefined when it did not ask to leave. */
   /** The line's one result-bearing program (shell analysis), for missing-login hints. */
@@ -356,11 +357,11 @@ export interface ToolRuntime {
   ): { ports: number[]; sockets: string[] } | undefined;
   outsideSandboxPermit(
     prepared: PreparedToolView,
-  ): import("@pibot/execution").OutsideSandboxPermit | undefined;
+  ): import("@b4drobot/execution").OutsideSandboxPermit | undefined;
   auditCommand(phase: "started" | "finished", summary: string, detail: AuditDetail): void;
   prepareForegroundCommand?(prepared: PreparedToolView):
     | {
-        promotion: import("@pibot/execution").CommandPromotion;
+        promotion: import("@b4drobot/execution").CommandPromotion;
         dispose(): void;
       }
     | undefined;
@@ -419,7 +420,7 @@ export interface ToolRuntime {
   postWrite(call: ToolCallView, signal: AbortSignal): Promise<string | undefined>;
   afterEdit(root: string, path: string, signal: AbortSignal): Promise<unknown>;
   markSkillUsed(path: string): string | undefined;
-  /** Pi Bot's note for an enabled skill's SKILL.md read (sibling folders, programs); never throws. */
+  /** b4dRoBot's note for an enabled skill's SKILL.md read (sibling folders, programs); never throws. */
   skillReadNote?(path: string, signal: AbortSignal): Promise<string | undefined>;
   redactAiConfig(path: string, text: string): { ok: true; text: string } | { ok: false };
   extractPdf(

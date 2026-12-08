@@ -1,4 +1,4 @@
-import { runErrorText } from "@pibot/client-core";
+import { runErrorText } from "@b4drobot/client-core";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSharedText, useStatusText, useText } from "../../runtime/context.tsx";

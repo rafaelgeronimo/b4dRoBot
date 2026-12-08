@@ -1,5 +1,5 @@
-import type { GroupTask } from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
+import type { GroupTask } from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
 import type { GroupSnapshot } from "../data.ts";
 import styles from "../group.module.css";
 

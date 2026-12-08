@@ -3,7 +3,7 @@ import { access, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 /** Where a reinstall comes from; the page lists every platform's installer. */
-export const INSTALLER_PAGE_URL = "https://pibot.space/";
+export const INSTALLER_PAGE_URL = "https://github.com/rafaelgeronimo/b4dRoBot";
 
 /**
  * Packaged files the background service cannot start without, relative to resources/.

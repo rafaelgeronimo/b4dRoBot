@@ -3,8 +3,8 @@ import { sign } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 const directory = process.argv[2] ?? "role-catalog";
-const keyPath = process.env.PIBOT_ROLE_CATALOG_KEY;
-if (!keyPath) throw new Error("PIBOT_ROLE_CATALOG_KEY is required");
+const keyPath = process.env.B4DROBOT_ROLE_CATALOG_KEY;
+if (!keyPath) throw new Error("B4DROBOT_ROLE_CATALOG_KEY is required");
 const key = await readFile(keyPath);
 for (const name of ["catalog.json", "catalog.v2.json"]) {
   const catalog = await readFile(`${directory}/${name}`);

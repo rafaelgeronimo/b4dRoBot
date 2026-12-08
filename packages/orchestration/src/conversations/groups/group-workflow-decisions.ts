@@ -4,14 +4,14 @@ import {
   RpcError,
   RpcErrorCodes,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { planStepTitles } from "./group-plan-summary.ts";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import { contextFullReading, stepFailureReason } from "./group-step-failure.ts";

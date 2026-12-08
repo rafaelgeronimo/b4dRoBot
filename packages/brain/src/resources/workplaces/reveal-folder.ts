@@ -1,7 +1,7 @@
 import { lstat, realpath } from "node:fs/promises";
-import { sameFile } from "@pibot/execution";
-import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+import { sameFile } from "@b4drobot/execution";
+import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 /** Resolve only a currently visible record; a remembered path is never authority to open it. */

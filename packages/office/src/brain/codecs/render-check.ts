@@ -1,4 +1,4 @@
-import type { OfficeFormat, OfficeRenderCheck } from "@pibot/protocol-base";
+import type { OfficeFormat, OfficeRenderCheck } from "@b4drobot/protocol-base";
 import {
   descendants,
   localName,

@@ -11,7 +11,7 @@ export function configureChatSearchRedactor(
   db: DatabaseSync,
   redact: (text: string) => string | null = () => null,
 ) {
-  db.function("pibot_chat_search_redact", (value) => {
+  db.function("b4drobot_chat_search_redact", (value) => {
     if (typeof value !== "string" || Buffer.byteLength(value) > MAX_BODY_BYTES) return "";
     const body = redact(value);
     if (body === null) return null;
@@ -136,7 +136,7 @@ export class ChatSearchIndex {
         .all(String(state.after_id), String(state.through_id), CHAT_SEARCH_BATCH_SIZE);
       const insert =
         this.db.prepare(`INSERT INTO chat_search_documents(message_id,scope,body,created_at)
-        SELECT id,scope,pibot_chat_search_redact(content),created_at FROM chat_search_source
+        SELECT id,scope,b4drobot_chat_search_redact(content),created_at FROM chat_search_source
         WHERE id=? AND NOT EXISTS(SELECT 1 FROM chat_search_documents WHERE message_id=?)`);
       const start = performance.now();
       let scanned = 0;
@@ -165,7 +165,7 @@ export class ChatSearchIndex {
       .all(CHAT_SEARCH_BATCH_SIZE);
     const update = this.db.prepare(`UPDATE chat_search_documents
       SET body=CASE WHEN EXISTS(SELECT 1 FROM chat_search_source WHERE id=?)
-        THEN (SELECT pibot_chat_search_redact(content) FROM chat_search_source WHERE id=?) ELSE '' END
+        THEN (SELECT b4drobot_chat_search_redact(content) FROM chat_search_source WHERE id=?) ELSE '' END
       WHERE message_id=? AND body IS NULL`);
     const start = performance.now();
     let scanned = 0;

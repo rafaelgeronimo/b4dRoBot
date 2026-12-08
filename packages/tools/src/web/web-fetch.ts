@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { BlockedPageReason } from "@pibot/execution";
-import { fetchPage as defaultFetchPage, ExecError } from "@pibot/execution";
-import type { AuditDetail } from "@pibot/protocol-base";
+import type { BlockedPageReason } from "@b4drobot/execution";
+import { fetchPage as defaultFetchPage, ExecError } from "@b4drobot/execution";
+import type { AuditDetail } from "@b4drobot/protocol-base";
 import type {
   FetchedPage,
   PageExtractResult,

@@ -1,11 +1,11 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { type Approval, RpcError, type Run } from "@pibot/protocol-base";
+import { type Approval, RpcError, type Run } from "@b4drobot/protocol-base";
 import {
   type ApprovalPause,
   ApprovalPausesRepo,
   MessagesRepo,
   RunRecoveryRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { RESUME_NOTE_CALLS, resumeNote } from "../continuation/resume-note.ts";
 import { restoreWorkflow } from "../workflows/workflow-recovery.ts";
@@ -128,7 +128,7 @@ async function resume(
       root: local.tasks.budgetRoot(run),
       ...approvalPrompt(service, run.id, decision, durationMs),
       ...(workflow ? { workflow } : {}),
-      ...(approval.pibotConfirmation ? { preserveAcpUserTurn: true as const } : {}),
+      ...(approval.b4drobotConfirmation ? { preserveAcpUserTurn: true as const } : {}),
       inserted: (runId) => {
         if (local.approvals.repo.get(id)?.status !== "pending")
           throw new RpcError(-32602, "Approval already answered");

@@ -12,7 +12,7 @@ import {
   IdSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";

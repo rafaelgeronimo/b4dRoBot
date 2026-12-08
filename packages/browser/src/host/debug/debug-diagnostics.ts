@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type BrowserDiagnostics, BrowserDiagnosticsSchema } from "@pibot/browser-contract/full";
+import { type BrowserDiagnostics, BrowserDiagnosticsSchema } from "@b4drobot/browser-contract/full";
 import { z } from "zod";
 import type { Cdp } from "../cdp.ts";
 

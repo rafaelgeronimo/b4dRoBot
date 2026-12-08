@@ -2,10 +2,10 @@ import {
   connectionWriteRememberable,
   effectiveConfirmationMode,
   matchesGrant,
-} from "@pibot/policy";
-import type { ConnectorTool, DraftView, GrantScope } from "@pibot/protocol-base";
-import { RpcError } from "@pibot/protocol-base";
-import type { DraftPayload } from "@pibot/storage";
+} from "@b4drobot/policy";
+import type { ConnectorTool, DraftView, GrantScope } from "@b4drobot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
+import type { DraftPayload } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissions } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";

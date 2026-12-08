@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, Text } from "react-native";

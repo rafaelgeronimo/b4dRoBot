@@ -1,7 +1,11 @@
-import type { LocalToolResult } from "@pibot/agent";
-import { assertPublicWebTarget } from "@pibot/execution";
-import { connectorResultCount, type ImageContent, ImageContentSchema } from "@pibot/protocol-base";
-import { finalizeWebFetch, webFetchInputChars } from "@pibot/tools/web";
+import type { LocalToolResult } from "@b4drobot/agent";
+import { assertPublicWebTarget } from "@b4drobot/execution";
+import {
+  connectorResultCount,
+  type ImageContent,
+  ImageContentSchema,
+} from "@b4drobot/protocol-base";
+import { finalizeWebFetch, webFetchInputChars } from "@b4drobot/tools/web";
 import { auditToolFields } from "../../../core/audit-fields.ts";
 import type { PreparedTool } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
@@ -94,7 +98,7 @@ export async function executeCapabilityConnector(
   if (!capabilitySelectionMatches(run.context, capability.capabilityId, approved.connector.id))
     throw new ConnectorToolError("capability_served_elsewhere");
   if (input.tool === "web_fetch") {
-    // Pi Bot's own fetcher refuses private and loopback targets in exec; an MCP fetch server
+    // b4dRoBot's own fetcher refuses private and loopback targets in exec; an MCP fetch server
     // would not, so the same check runs before it is asked.
     await assertPublicWebTarget(prepared.result.url ?? input.args.url, signal);
     const allowed = await run.allowPage(prepared.call, signal);

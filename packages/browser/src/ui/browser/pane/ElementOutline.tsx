@@ -1,4 +1,4 @@
-import type { BrowserElementSummary } from "@pibot/browser-contract/full";
+import type { BrowserElementSummary } from "@b4drobot/browser-contract/full";
 import { type CSSProperties, type RefObject, useLayoutEffect, useState } from "react";
 import styles from "./bot-browser.module.css";
 import { frameRect } from "./frame-fit.ts";

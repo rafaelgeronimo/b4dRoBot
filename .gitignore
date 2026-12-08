@@ -16,14 +16,14 @@ coverage/
 .composer-current.png
 .claude/worktrees/
 .vscode/
-.pibot/
+.b4drobot/
 .playwright-mcp/
 
-# Firebase / push credentials live outside the repo (~/.pibot); never commit them.
+# Firebase / push credentials live outside the repo (~/.b4drobot); never commit them.
 google-services.json
 GoogleService-Info.plist
 *firebase-adminsdk*.json
-.pibot-dev/
+.b4drobot-dev/
 
 # Wrangler / Miniflare local state (wrangler dev); never committed
 .wrangler/

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { CanonicalTimeSchema } from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+import { CanonicalTimeSchema } from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import { completeOnceAppointments } from "./once-completion.ts";
 export function recoverRoutineRuns(db: DatabaseSync, now = new Date().toISOString()) {
   CanonicalTimeSchema.parse(now);

@@ -1,9 +1,9 @@
-import { OfficeContentSchema, type OfficeFormat } from "@pibot/protocol-base/office-content";
+import { OfficeContentSchema, type OfficeFormat } from "@b4drobot/protocol-base/office-content";
 import {
   ExcelOperationSchema,
   OfficeTextOperationsSchema,
   PptOperationSchema,
-} from "@pibot/protocol-base/office-ooxml";
+} from "@b4drobot/protocol-base/office-ooxml";
 import { z } from "zod";
 
 /** Full argument shapes stay out of the permanent tool list and are returned on request. */

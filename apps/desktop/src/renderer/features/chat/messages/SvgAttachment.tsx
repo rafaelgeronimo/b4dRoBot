@@ -1,6 +1,6 @@
 // Display an SVG as an image using the authorized preview read, with its file card as fallback.
-import type { Attachment } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
+import type { Attachment } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import {
   useCallback,
   useContext,

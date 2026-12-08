@@ -1,4 +1,4 @@
-import { type Methods, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Methods, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   restrictSettingsParams,
   settingsPhoneEvents,
@@ -72,11 +72,11 @@ export const phoneMethods = [
   "runs.retry",
   // The work receipt under a reply and in task detail (counts and labels, no content).
   "runs.receipt",
-  // The default Pi's hand-off receipts under its reply (names, status, a short excerpt).
+  // The default RoBot's hand-off receipts under its reply (names, status, a short excerpt).
   "teams.dispatches",
-  // The default Pi's health-check list card under its reply (ids, names, states, reason codes).
+  // The default RoBot's health-check list card under its reply (ids, names, states, reason codes).
   "teams.healthReports",
-  // A fix tapped on that card (Pi then repairs it with the usual approval card).
+  // A fix tapped on that card (RoBot then repairs it with the usual approval card).
   "teams.healthRepair",
   "approvals.pending",
   "approvals.groupTimeline",
@@ -198,7 +198,7 @@ const phoneReads = new Set<string>([
   "routines.proposals",
   "runs.receipt",
   "teams.dispatches",
-  // The default Pi's health-check list card under its reply (ids, names, states, reason codes).
+  // The default RoBot's health-check list card under its reply (ids, names, states, reason codes).
   "teams.healthReports",
   "approvals.pending",
   "approvals.groupTimeline",

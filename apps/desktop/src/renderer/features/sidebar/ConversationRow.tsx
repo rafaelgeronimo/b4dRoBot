@@ -1,6 +1,6 @@
-import type { AgentErrorCode, Bot, Group, SidebarEntry } from "@pibot/protocol";
-import { BotAvatar, botAvatarLook, groupColor, useSettings, useT } from "@pibot/renderer-kit";
-import { GroupAvatar, Icon } from "@pibot/ui";
+import type { AgentErrorCode, Bot, Group, SidebarEntry } from "@b4drobot/protocol";
+import { BotAvatar, botAvatarLook, groupColor, useSettings, useT } from "@b4drobot/renderer-kit";
+import { GroupAvatar, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import { AgentAccountBadge } from "./AgentAccountBadge.tsx";
 import { firstSentence, messagePreview } from "./preview.ts";

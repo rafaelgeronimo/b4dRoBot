@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type MessageQuote, MessageQuoteSchema, RpcError } from "@pibot/protocol-base";
-import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@pibot/storage";
+import { type MessageQuote, MessageQuoteSchema, RpcError } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
 import { activeGroup, visibleGroupMessage } from "../../core/group-access.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 

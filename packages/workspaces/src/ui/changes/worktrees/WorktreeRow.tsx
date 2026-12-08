@@ -1,5 +1,9 @@
-import { Button, Icon, IconButton, IconTile } from "@pibot/ui";
-import type { ChangesTarget, ManagedWorktree, WorktreeView } from "@pibot/workspaces-contract/full";
+import { Button, Icon, IconButton, IconTile } from "@b4drobot/ui";
+import type {
+  ChangesTarget,
+  ManagedWorktree,
+  WorktreeView,
+} from "@b4drobot/workspaces-contract/full";
 import { useState } from "react";
 import { WorkspaceChangePreview } from "../diff/WorkspaceChangePreview.tsx";
 import { ChangesIcon } from "../icons.tsx";

@@ -24,7 +24,7 @@ if (!Number.isInteger(limit) || limit <= 0 || limit > 100_000)
   fail("--limit 必须是 1–100000 的整数 / --limit must be an integer between 1 and 100000");
 
 const dir = values.data ? resolve(values.data) : join(dataRoot, "default");
-const file = join(dir, "pibot.db");
+const file = join(dir, "b4drobot.db");
 if (!existsSync(file)) {
   fail(`找不到数据库 / no database at ${file}`);
   process.exit(1);

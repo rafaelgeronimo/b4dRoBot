@@ -1,6 +1,6 @@
-import type { BrainCapability, RegisterRpc } from "@pibot/brain/kit";
-import { OFFICE_COMPARE_PORT, type OfficeComparePort } from "@pibot/office-contract";
-import { RpcError, RpcErrorCodes } from "@pibot/workspaces-contract/full";
+import type { BrainCapability, RegisterRpc } from "@b4drobot/brain/kit";
+import { OFFICE_COMPARE_PORT, type OfficeComparePort } from "@b4drobot/office-contract";
+import { RpcError, RpcErrorCodes } from "@b4drobot/workspaces-contract/full";
 import { registerChangesRpc } from "./changes/changes-rpc.ts";
 import { ChangesService } from "./changes/changes-service.ts";
 import { GitSetup } from "./changes/git-setup.ts";

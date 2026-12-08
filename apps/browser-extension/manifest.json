@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Pi Bot Browser",
+  "name": "b4dRoBot Browser",
   "version": "0.0.3.6",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
@@ -28,7 +28,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "extension@pibot.space",
+      "id": "extension@b4drobot.local",
       "strict_min_version": "140.0"
     }
   },

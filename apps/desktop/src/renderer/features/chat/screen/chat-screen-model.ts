@@ -1,5 +1,5 @@
-import type { ChatTarget } from "@pibot/client-core";
-import type { useRpc } from "@pibot/renderer-kit";
+import type { ChatTarget } from "@b4drobot/client-core";
+import type { useRpc } from "@b4drobot/renderer-kit";
 import { useState } from "react";
 import { useMemoryNotices } from "../../workspace/memory/MemoryNotices.tsx";
 import { useChatMessages } from "./use-chat-messages.tsx";

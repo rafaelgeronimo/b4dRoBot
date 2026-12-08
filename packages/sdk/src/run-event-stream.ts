@@ -1,4 +1,4 @@
-import type { RunEventPage, RunEventSummary } from "@pibot/protocol";
+import type { RunEventPage, RunEventSummary } from "@b4drobot/protocol";
 import { z } from "zod";
 
 const StreamOptionsSchema = z.strictObject({

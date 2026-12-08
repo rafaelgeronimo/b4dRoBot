@@ -1,6 +1,6 @@
-import type { Memory, MemoryGraphEdge, MemoryGraphNode, MethodResults } from "@pibot/protocol";
-import { useRpc, useSettings, useTask } from "@pibot/renderer-kit";
-import { Button, CloseButton } from "@pibot/ui";
+import type { Memory, MemoryGraphEdge, MemoryGraphNode, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useSettings, useTask } from "@b4drobot/renderer-kit";
+import { Button, CloseButton } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { MemoryDetails } from "../settings/MemoryDetails.tsx";
 import { graphTone } from "./MemoryGraphPlot.tsx";

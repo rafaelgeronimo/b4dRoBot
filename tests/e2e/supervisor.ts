@@ -54,7 +54,7 @@ export async function runSupervised(
   const deadlineMs = options.deadlineMs ?? 600_000;
   if (!Number.isSafeInteger(deadlineMs) || deadlineMs <= 0 || deadlineMs > 900_000)
     throw new Error("演练总期限必须为 1–900000 毫秒");
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-e2e-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-e2e-")));
   let worker: Worker | undefined;
   let exited = false;
   try {

@@ -1,7 +1,7 @@
 import pathApi from "node:path";
-import type { WorkspaceFileAccess } from "@pibot/brain/orchestration-kit";
-import { deliveryFile } from "@pibot/brain/orchestration-kit";
-import type { DeliveryItem, HandoffSpec } from "@pibot/protocol-base";
+import type { WorkspaceFileAccess } from "@b4drobot/brain/orchestration-kit";
+import { deliveryFile } from "@b4drobot/brain/orchestration-kit";
+import type { DeliveryItem, HandoffSpec } from "@b4drobot/protocol-base";
 
 /** A diagnostic only: inspect exact declared paths in the frozen root, never search or move. */
 export async function diagnoseDeliveryLocations(

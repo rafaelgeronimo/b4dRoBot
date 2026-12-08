@@ -4,7 +4,7 @@ import {
   type LoginFillResult,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { PreparedToolView, ToolResult, ToolRuntime } from "../runtime/tool-runtime.ts";
 import { BROWSER_TAKEOVER_STOP, browserDelay } from "./browser-execute.ts";
 

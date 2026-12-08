@@ -1,4 +1,4 @@
-import type { IconName } from "@pibot/ui";
+import type { IconName } from "@b4drobot/ui";
 
 // One icon per kind of tool so a long step list reads at a glance. Only marks that
 // already exist in packages/ui; a class without a fitting mark keeps the neutral gear rather

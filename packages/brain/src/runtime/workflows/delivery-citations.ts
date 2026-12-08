@@ -1,5 +1,5 @@
 import { dirname, resolve } from "node:path";
-import { CitationSectionNameSchema, type DeliveryItem } from "@pibot/protocol-base";
+import { CitationSectionNameSchema, type DeliveryItem } from "@b4drobot/protocol-base";
 import { sourceDefinitions } from "./delivery-definitions.ts";
 
 export { sourceDigest } from "./delivery-reference.ts";

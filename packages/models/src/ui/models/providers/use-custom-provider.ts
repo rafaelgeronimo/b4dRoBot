@@ -3,8 +3,8 @@ import {
   imageApiRequiresKey,
   type MethodResults,
   type Provider,
-} from "@pibot/models-contract/full";
-import { useRpc, useT } from "@pibot/renderer-kit";
+} from "@b4drobot/models-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 import {
   requirePeer,

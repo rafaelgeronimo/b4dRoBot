@@ -1,5 +1,5 @@
-import type { Message } from "@pibot/protocol";
-import { interruptedRun, RUN_INTERRUPTED } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
+import { interruptedRun, RUN_INTERRUPTED } from "@b4drobot/protocol";
 
 /** Renderer hint for the reply whose run a restart interrupted. */
 export function interruptedMessage(message: Pick<Message, "role" | "status" | "usage">): boolean {

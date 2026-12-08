@@ -1,6 +1,6 @@
-import type { Routine, RoutineDraft, RoutineProposal } from "@pibot/protocol";
-import { type Peer, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Card } from "@pibot/ui";
+import type { Routine, RoutineDraft, RoutineProposal } from "@b4drobot/protocol";
+import { type Peer, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Card } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   RoutineEditor,

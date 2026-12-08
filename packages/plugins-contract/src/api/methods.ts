@@ -26,7 +26,7 @@ import {
   PluginInstallationSchema,
   PluginSignInDeclarationSchema,
   PluginSignInStatusSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // UI <-> brain methods of the connectors capability. Entity schemas stay in protocol-base: the run
@@ -94,7 +94,7 @@ export const PluginSummarySchema = z.strictObject({
   enabled: z.boolean(),
   /** Json = an MCP configuration, directory = a plugin package (the page's two tabs). */
   sourceKind: z.enum(["builtin", "json", "directory"]).optional(),
-  /** Pi Bot application package; shown in Applications while retaining connector permissions. */
+  /** b4dRoBot application package; shown in Applications while retaining connector permissions. */
   application: z.boolean().default(false),
   managedByKnowledge: z.literal(true).optional(),
   applicationPlatforms: z.array(z.enum(["darwin", "win32", "linux"])).default([]),
@@ -234,7 +234,7 @@ export const ConnectorMethods = {
           components: z.array(ClaudePluginComponentSchema).max(300),
           config: z.array(ClaudePluginConfigFieldSchema).max(100),
           skillCount: count,
-          /** A Pi Bot application package's card: its 准备工作 help and documentation link. */
+          /** A b4dRoBot application package's card: its 准备工作 help and documentation link. */
           application: ClaudePluginBundleSchema.shape.applicationCard,
         })
         .optional(),

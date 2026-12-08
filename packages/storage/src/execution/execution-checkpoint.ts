@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type ExecutionCheckpoint, ExecutionCheckpointSchema } from "@pibot/protocol-base";
+import { type ExecutionCheckpoint, ExecutionCheckpointSchema } from "@b4drobot/protocol-base";
 
 export class CheckpointRepo {
   constructor(private readonly db: DatabaseSync) {}

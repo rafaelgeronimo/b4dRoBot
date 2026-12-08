@@ -1,5 +1,5 @@
-import type { KernelHostParams, KernelHostResults } from "@pibot/protocol-base";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { KernelHostParams, KernelHostResults } from "@b4drobot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 
 export interface AttachmentHost {
   image(

@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import styles from "./secrets.module.css";
 

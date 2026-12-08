@@ -1,6 +1,6 @@
 // Keeps background extraction from repeating a write or proposal the topic already handled.
 import type { DatabaseSync } from "node:sqlite";
-import { normalizeMemory } from "@pibot/storage";
+import { normalizeMemory } from "@b4drobot/storage";
 
 const OVERLAP = 0.6;
 const RECENT = 50;

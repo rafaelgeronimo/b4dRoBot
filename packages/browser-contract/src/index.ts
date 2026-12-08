@@ -1,4 +1,4 @@
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 import { BrowserDebugMethods, BrowserEvents, BrowserMethods } from "./api/browser.ts";
 import { BrowserExtensionEvents, BrowserExtensionMethods } from "./api/extension-status.ts";
 

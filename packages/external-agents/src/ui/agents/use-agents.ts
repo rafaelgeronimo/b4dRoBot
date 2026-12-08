@@ -3,8 +3,8 @@ import {
   AgentDetectionSchema,
   type DetectedAgent,
   type ExternalAgentMethodResults,
-} from "@pibot/external-agents-contract";
-import { useNavigation, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+} from "@b4drobot/external-agents-contract";
+import { useNavigation, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 export const AGENTS_REVISION = "externalAgents";
@@ -15,7 +15,7 @@ type Detection = ExternalAgentMethodResults["externalAgents.detect"];
  * take seconds to answer, and the cards should show what was found before, not "Checking…".
  * Programs and versions only; a stale copy is replaced by the fresh answer moments later.
  */
-const CACHE_KEY = "pibot.externalAgents.detection";
+const CACHE_KEY = "b4drobot.externalAgents.detection";
 function cachedDetection(): Detection | undefined {
   try {
     const parsed = AgentDetectionSchema.safeParse(

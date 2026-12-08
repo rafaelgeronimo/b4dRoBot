@@ -1,4 +1,4 @@
-import type { PresentationObject } from "@pibot/protocol-base/office-content";
+import type { PresentationObject } from "@b4drobot/protocol-base/office-content";
 import ExcelJS from "exceljs";
 import PptxGenJS from "pptxgenjs";
 import { DOC_REL, OfficePackage } from "../package.ts";

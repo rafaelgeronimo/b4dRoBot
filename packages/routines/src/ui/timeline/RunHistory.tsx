@@ -1,6 +1,6 @@
-import { AgentErrorCodeSchema, type MethodResults } from "@pibot/protocol";
-import { type Peer, useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, type DotState, StatusDot } from "@pibot/ui";
+import { AgentErrorCodeSchema, type MethodResults } from "@b4drobot/protocol";
+import { type Peer, useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, type DotState, StatusDot } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { routineTime } from "../format-time.ts";
 import { usePages } from "../page/paging.ts";

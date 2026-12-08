@@ -2,10 +2,10 @@ import {
   type LoginFillResult,
   TakeoverToolbarMethods,
   type TakeoverToolbarState,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { contextBridge, ipcRenderer } from "electron";
 
-const CHANNEL = "pibot:takeover-toolbar";
+const CHANNEL = "b4drobot:takeover-toolbar";
 type Fill = { credentialId: string; tab: string; documentId: string };
 async function call(method: keyof typeof TakeoverToolbarMethods, params?: Fill) {
   const schema = TakeoverToolbarMethods[method];
@@ -26,7 +26,7 @@ async function call(method: keyof typeof TakeoverToolbarMethods, params?: Fill) 
   }
 }
 contextBridge.exposeInMainWorld(
-  "pibotTakeover",
+  "b4drobotTakeover",
   Object.freeze({
     getState: () => call("getState") as Promise<TakeoverToolbarState>,
     fill: (params: Fill) => call("fill", params) as Promise<LoginFillResult>,

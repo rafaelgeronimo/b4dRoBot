@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol";
+import type { Port } from "@b4drobot/protocol";
 
 export function memoryPorts(): [Port, Port] {
   const listeners = [new Set<(message: unknown) => void>(), new Set<(message: unknown) => void>()];

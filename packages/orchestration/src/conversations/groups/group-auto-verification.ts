@@ -1,11 +1,11 @@
 // Verification follows durable code contributions so completed plans can resume after a crash.
-import { type GroupVerification, RpcError, type Run } from "@pibot/protocol-base";
+import { type GroupVerification, RpcError, type Run } from "@b4drobot/protocol-base";
 import {
   ChatNoticesRepo,
   GroupVerificationRulesRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { requestVerificationAssignee } from "./group-verification-assignment.ts";
 import {

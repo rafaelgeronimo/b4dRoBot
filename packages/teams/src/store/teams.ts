@@ -11,14 +11,14 @@ import {
   TeamPreviewSchema,
   type TeamTemplate,
   TeamTemplateSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   BotsRepo,
   GroupsRepo,
   GroupVerificationRulesRepo,
   SidebarRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 export function parseTeamFile(text: string): TeamTemplate {
   // The schema applies the per-version limit (1 MB for JSON files, 4 MB for a v3 team.json).
@@ -49,7 +49,7 @@ export class TeamsRepo {
     const ids = group ? group.members.map((m) => m.botId) : (input.botIds ?? []),
       repo = new BotsRepo(this.db);
     return TeamTemplateSchema.parse({
-      format: "pibot-team",
+      format: "b4drobot-team",
       version,
       bots: ids.map((id) => {
         const b = repo.get(id);
@@ -84,7 +84,7 @@ export class TeamsRepo {
               coordinator: group.coordinatorBotId,
               announcement: this.redact(group.announcement),
               autoRoundLimit: group.autoRoundLimit,
-              // Written only when the group has rules: older Pi Bot versions read this file
+              // Written only when the group has rules: older b4dRoBot versions read this file
               // strictly and would refuse an unknown (even empty) field.
               ...(() => {
                 const verification =

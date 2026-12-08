@@ -1,26 +1,26 @@
-// How Codex runs inside Pi Bot's sandbox. Codex's own sandbox cannot nest
-// in Pi Bot's, so its default modes fail every command; its full-access mode never asks.
-// The named profile lets Pi Bot's outer sandbox enforce isolation. The managed ACP adapter
-// asks Pi Bot about commands not already covered by Codex execution rules.
+// How Codex runs inside b4dRoBot's sandbox. Codex's own sandbox cannot nest
+// in b4dRoBot's, so its default modes fail every command; its full-access mode never asks.
+// The named profile lets b4dRoBot's outer sandbox enforce isolation. The managed ACP adapter
+// asks b4dRoBot about commands not already covered by Codex execution rules.
 // The adapter's per-session CODEX_CONFIG does not reach the profile list, so the profile is given
 // as `-c` overrides on the command line by a tiny launcher the adapter starts instead of `codex`.
-// It lives in Pi Bot's data (readable to the agent, never writable) and never touches the user's
+// It lives in b4dRoBot's data (readable to the agent, never writable) and never touches the user's
 // own config.toml.
 import { createHash } from "node:crypto";
 import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const CODEX_PROFILE = "pibot-outer";
+export const CODEX_PROFILE = "b4drobot-outer";
 /** The adapter names each permission profile mode `permission-profile:<id>`. */
 export const CODEX_PROFILE_MODE = `permission-profile:${CODEX_PROFILE}`;
 
 /** Parsed by Codex as TOML, falling back to the raw string; none needs shell quoting inside ''. */
 const OVERRIDES = [
-  `permissions.${CODEX_PROFILE}.description=Pi Bot outer sandbox: Pi Bot isolates the whole Codex process`,
+  `permissions.${CODEX_PROFILE}.description=b4dRoBot outer sandbox: b4dRoBot isolates the whole Codex process`,
   `permissions.${CODEX_PROFILE}.filesystem={":root"="write"}`,
   `permissions.${CODEX_PROFILE}.network={enabled=true}`,
   `default_permissions=${CODEX_PROFILE}`,
-  // Codex's own reviewer could approve a request in Pi Bot's place; every approval is Pi Bot's.
+  // Codex's own reviewer could approve a request in b4dRoBot's place; every approval is b4dRoBot's.
   "approvals_reviewer=user",
 ];
 
@@ -37,7 +37,7 @@ export async function codexLauncher(dataDir: string, program: string) {
     // own config can set a proxy there (Mac acceptance: HTTP(S)_PROXY=127.0.0.1:7890, unreachable
     // inside the sandbox). They get the sandbox's own proxy instead, read here at start; the
     // names are fixed and each value is passed as one argument (printenv), never evaluated.
-    // The policy also drops the private temp names Pi Bot sets for the agent: without TMPPREFIX
+    // The policy also drops the private temp names b4dRoBot sets for the agent: without TMPPREFIX
     // zsh put every here-document in /tmp and the sandbox refused it (Mac acceptance 2026-12-06),
     // and npm in a command wrote its cache and logs outside the agent's folders.
     "for name in HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy NO_PROXY no_proxy TMPPREFIX npm_config_cache npm_config_logs_dir; do",

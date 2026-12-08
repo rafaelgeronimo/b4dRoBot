@@ -1,7 +1,7 @@
 // Helps users connect their browser after a run falls back to the Bot browser.
-import type { BrowserExtensionStatusSchema, ChatNotice } from "@pibot/protocol";
-import { useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { BrowserExtensionStatusSchema, ChatNotice } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import type { z } from "zod";
 import { browserExtensionStores } from "../../../app/browser-extension-store.ts";
@@ -11,7 +11,7 @@ type Status = z.infer<typeof BrowserExtensionStatusSchema>;
 const WAIT_MS = 3 * 60_000;
 const STATUS_POLL_MS = 2_000;
 const STATUS_TIMEOUT_MS = 5_000;
-const dismissedKey = "pibot.browser-extension.install.dismissed";
+const dismissedKey = "b4drobot.browser-extension.install.dismissed";
 
 export function BrowserExtensionInstallCard({
   notice,

@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Tabs } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Tabs } from "@b4drobot/ui";
 import { Fragment, type ReactNode, useState } from "react";
 import { ChatRows, formatQuoteCost, MemoryRows, RoleRows } from "./ContentRows.tsx";
 import styles from "./conversation-import.module.css";

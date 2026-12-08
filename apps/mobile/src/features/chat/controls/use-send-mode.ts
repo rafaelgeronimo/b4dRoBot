@@ -1,4 +1,4 @@
-import type { ChatAdditionMode, ExecutionMode } from "@pibot/protocol";
+import type { ChatAdditionMode, ExecutionMode } from "@b4drobot/protocol";
 import { useState } from "react";
 import { useRuntime } from "../../../runtime/context.tsx";
 import { readMode, setMode } from "./calls.ts";

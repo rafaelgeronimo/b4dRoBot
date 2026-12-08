@@ -1,16 +1,16 @@
 // Owns the ports and shared runtime services of the local brain.
 import { join } from "node:path";
-import type { LocalToolCall, LocalToolPorts } from "@pibot/agent";
+import type { LocalToolCall, LocalToolPorts } from "@b4drobot/agent";
 import {
   createLocalExecutionTarget,
   type ExecutionTarget,
   sensitiveReadBoundary,
   windowsSystemDrive,
   windowsSystemTrees,
-} from "@pibot/execution";
-import { createPolicy, type Policy, type PolicyRequest } from "@pibot/policy";
-import { type ResolvedWorkplace, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { BotsRepo, GroupsRepo, RunsRepo, ToolCallsRepo } from "@pibot/storage";
+} from "@b4drobot/execution";
+import { createPolicy, type Policy, type PolicyRequest } from "@b4drobot/policy";
+import { type ResolvedWorkplace, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { BotsRepo, GroupsRepo, RunsRepo, ToolCallsRepo } from "@b4drobot/storage";
 import { ExternalImages } from "./conversations/attachments/external-images.ts";
 import { DraftService } from "./conversations/drafts/drafts.ts";
 import { abortable } from "./core/abort.ts";
@@ -82,14 +82,14 @@ interface CapabilityToolPolicy {
   binding?: string;
   modelOptions?: NonNullable<PreparedTool["capabilityModelOptions"]>;
   refusal?: string;
-  settingsAction?: import("@pibot/protocol-base").ToolSettingsAction;
+  settingsAction?: import("@b4drobot/protocol-base").ToolSettingsAction;
   refusalText?: string;
   confirmation?: string;
   inspect?(): Promise<{
     prepared?: unknown;
     binding?: string;
     refusalText?: string;
-    facts?: import("@pibot/protocol-base").ApprovalFact[];
+    facts?: import("@b4drobot/protocol-base").ApprovalFact[];
     refusal?: string;
   }>;
 }
@@ -103,7 +103,7 @@ type CapabilityPolicyProvider = (
 ) => CapabilityToolPolicy | Promise<CapabilityToolPolicy>;
 
 export class LocalService {
-  endpoints?: import("@pibot/protocol-base").EndpointCapabilityPort;
+  endpoints?: import("@b4drobot/protocol-base").EndpointCapabilityPort;
   private definitions?: ReturnType<typeof createToolDefinitions>;
   get toolDefinitions() {
     // JSON schema conversion is only needed when a run actually exposes tools to the model.
@@ -393,19 +393,21 @@ export class LocalService {
   readonly yolo: YoloService;
   /** Private/intranet targets a person allowed for one run. */
   readonly privateNetwork = new PrivateNetworkApprovals();
-  private readonly pibotServiceSources = new Set<() => readonly { host: string; port: number }[]>();
-  /** Registers a provider of Pi Bot's own active local/LAN service endpoints (hard-denied in browser). */
-  registerPibotServiceSource(source: () => readonly { host: string; port: number }[]) {
-    this.pibotServiceSources.add(source);
+  private readonly b4drobotServiceSources = new Set<
+    () => readonly { host: string; port: number }[]
+  >();
+  /** Registers a provider of b4dRoBot's own active local/LAN service endpoints (hard-denied in browser). */
+  registerB4drobotServiceSource(source: () => readonly { host: string; port: number }[]) {
+    this.b4drobotServiceSources.add(source);
     return () => {
-      this.pibotServiceSources.delete(source);
+      this.b4drobotServiceSources.delete(source);
     };
   }
-  /** Active Pi Bot own local/LAN service endpoints across registered capabilities. */
-  pibotServiceEndpoints(): { host: string; port: number }[] {
+  /** Active b4dRoBot own local/LAN service endpoints across registered capabilities. */
+  b4drobotServiceEndpoints(): { host: string; port: number }[] {
     const seen = new Set<string>();
     const endpoints: { host: string; port: number }[] = [];
-    for (const source of this.pibotServiceSources) {
+    for (const source of this.b4drobotServiceSources) {
       for (const endpoint of source()) {
         const key = `${endpoint.host.toLowerCase()}:${endpoint.port}`;
         if (seen.has(key)) continue;

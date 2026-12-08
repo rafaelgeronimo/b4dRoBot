@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/execution",
+  "name": "@b4drobot/execution",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L1",
     "shippedAssets": [
       "tree-sitter-c",

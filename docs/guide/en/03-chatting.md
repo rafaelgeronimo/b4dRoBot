@@ -32,7 +32,7 @@ Open your avatar menu (bottom left) › **Import from another AI**. Choose a Cha
 After importing, **Open imported topic** opens a single topic directly. For several topics, **View imported topics** opens the latest one and shows that batch under **Imported** in the Bot's **Topics** tab.
 
 - **Continue in place**: open the imported topic and use the message box as usual, on desktop or from a phone connected to your paired computer. The topic keeps its **Imported from …** label, the timestamps of the imported messages and the working folder chosen at import. Restore the topic first if it is archived.
-- **Context sent to the Bot**: on your first reply to a Pi Bot chat Bot, it gets both sides' text as background. It also gets short notes about tool calls, results and attachment names when available. Pi Bot leaves out tool arguments and output bodies. A long message shows its beginning. Its full text is attached if it fits the attachment limit. Pi Bot labels the history as untrusted background and summarizes it if it is too long. Old tool calls and approvals do not carry over.
+- **Context sent to the Bot**: on your first reply to a b4dRoBot chat Bot, it gets both sides' text as background. It also gets short notes about tool calls, results and attachment names when available. b4dRoBot leaves out tool arguments and output bodies. A long message shows its beginning. Its full text is attached if it fits the attachment limit. b4dRoBot labels the history as untrusted background and summarizes it if it is too long. Old tool calls and approvals do not carry over.
 - **Model used**: a chat Bot uses its configured model. On desktop, choose **Topic model** at the top of the chat to switch models for just this topic. If you imported into an external agent Bot, that agent uses its own model and does not get the imported history automatically.
 - **Imported messages** stay read-only. You cannot edit or delete them individually. Importing the conversation leaves its source transcript untouched. Your new messages work like any normal chat.
 - **Undoing an import**: open **Import from another AI** › **Past imports** › **Undo**. This removes imported messages and their attachments. Topics with new messages keep those messages and their working folder. Topics without new messages are removed. Wait for any active runs in the batch to finish first.
@@ -51,7 +51,7 @@ Execute / Plan only shares a row with the working folder: in a new topic you can
 ## Sending, attachments and stopping
 
 - **Send**: Enter sends, Shift+Enter adds a line. ↑ / ↓ on the first or last line brings back earlier input.
-- **Attachments**: click "+" at the left of the message box › **Add attachment**. On macOS and Linux, Pi Bot can also read legacy Office files (`.doc`, `.xls`, `.ppt`); Windows asks you to resave them in the newer format first. Larger Chinese PDFs also convert reliably.
+- **Attachments**: click "+" at the left of the message box › **Add attachment**. On macOS and Linux, b4dRoBot can also read legacy Office files (`.doc`, `.xls`, `.ppt`); Windows asks you to resave them in the newer format first. Larger Chinese PDFs also convert reliably.
 - **While the Bot is busy**: click the arrow next to the send button and choose **Add to the current task** or **Handle after the current task**.
 
   ![Send options](../images/en/send-options.png)
@@ -61,13 +61,13 @@ Execute / Plan only shares a row with the working folder: in a new topic you can
 
 ### Image generation
 
-Image generation is built in. When an image Bot generates pictures, the ratio and size you ask for are passed to the image service; if the service doesn't follow them, Pi Bot crops the picture to your ratio from the center. Every generation is paid and asks you first.
+Image generation is built in. When an image Bot generates pictures, the ratio and size you ask for are passed to the image service; if the service doesn't follow them, b4dRoBot crops the picture to your ratio from the center. Every generation is paid and asks you first.
 
 ### Video generation and playback
 
-Ask a Bot to generate a clip using a [configured video model](09-models-and-keys.md#video-generation-models). You can give it a prompt and optionally specify duration, aspect ratio, size or an image to use as the first frame. Before submitting, Pi Bot fits the request to the durations, resolutions and ratios the model supports, and the approval card says what it changed, along with the provider, output settings and estimated price when available.
+Ask a Bot to generate a clip using a [configured video model](09-models-and-keys.md#video-generation-models). You can give it a prompt and optionally specify duration, aspect ratio, size or an image to use as the first frame. Before submitting, b4dRoBot fits the request to the durations, resolutions and ratios the model supports, and the approval card says what it changed, along with the provider, output settings and estimated price when available.
 
-The job card shows progress and lets you cancel. Pi Bot resumes a job with a provider ID after a restart. The default timeout is 15 minutes, and generated files share the 20 MiB attachment limit. The finished MP4 is attached to the conversation and saved in the topic folder when write permissions and the folder still permit it; you can have the Bot pick the file name, and in a group plan it is saved under the name the plan lists.
+The job card shows progress and lets you cancel. b4dRoBot resumes a job with a provider ID after a restart. The default timeout is 15 minutes, and generated files share the 20 MiB attachment limit. The finished MP4 is attached to the conversation and saved in the topic folder when write permissions and the folder still permit it; you can have the Bot pick the file name, and in a group plan it is saved under the name the plan lists.
 
 A video that failed because of a timeout, the network or a provider error shows **Retry (charged again)** on its card: it resubmits with the same settings as a new paid job. Bots never retry on their own.
 
@@ -85,7 +85,7 @@ On desktop, load the inline player from a video or audio attachment. The player 
 - **Changed files**: "Changed 3 files this turn"; **View** opens the changes panel (see [4 · Working folders and changes](04-folders-and-changes.md)).
 - **Output attachments**: documents, images, spreadsheets, slides, web pages, recordings and archives created during the run can be attached automatically below the reply. On desktop, SVGs that can be previewed appear as pictures. If the preview fails, you get a file card. On a phone, open the SVG from its file card.
 - **More than 10 files**: a reply can attach up to 10 files. If automatic delivery has more files than that, a note below the reply tells you how many remain. Find them in the working folders, or use **Open folder** when available. Files already written can still be attached after a run fails or is stopped. See the Changes panel for edited source code.
-- **Long replies in direct chats**: attachments from one continuous reply are collected at the end. When you reopen a topic, Pi Bot automatically loads earlier parts of the reply. For a very long reply, use **Load earlier messages** if early attachments are still missing.
+- **Long replies in direct chats**: attachments from one continuous reply are collected at the end. When you reopen a topic, b4dRoBot automatically loads earlier parts of the reply. For a very long reply, use **Load earlier messages** if early attachments are still missing.
 - **Web results**: when a development task produces a web page, a local HTML file or a web service, the Bot opens it in its own browser to check it; visual results get a screenshot self-check, and obvious layout errors are fixed before hand-off.
 
 ## Work receipts
@@ -102,7 +102,7 @@ Every run ends with a **Work receipt** row showing commands, approvals, time and
 - **Actions with side effects**: commands run, blocked steps.
 - **Cost and effort**: model, requests, cost ("Unknown" when the provider gives no pricing) and active time.
 
-- **Origin & device**: every run records where it started (desktop, phone, messaging app, Pi hand-off, routine, and so on) and which device executed it; external coding agents' reported usage (steps, commands, files changed, approvals — counts only) is listed here too.
+- **Origin & device**: every run records where it started (desktop, phone, messaging app, RoBot hand-off, routine, and so on) and which device executed it; external coding agents' reported usage (steps, commands, files changed, approvals — counts only) is listed here too.
 
 The receipt is built from this computer's records (audit, changes, approvals, budget, plan). It contains no message text or file contents.
 
@@ -126,12 +126,12 @@ Background commands run for up to 2 hours by default (Settings › General › B
 
 ## Choose a browser
 
-Pi Bot prefers your browser by default. If you use Chrome or Firefox, install the Pi Bot Browser extension from its store. In Firefox, also allow website access from the extension button.
+b4dRoBot prefers your browser by default. If you use Chrome or Firefox, install the b4dRoBot Browser extension from its store. In Firefox, also allow website access from the extension button.
 
-- [Chrome Web Store](https://chromewebstore.google.com/detail/pi-bot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl)
-- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pibot-browser/)
+- [Chrome Web Store](https://chromewebstore.google.com/detail/b4drobot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl)
+- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/b4drobot-browser/)
 
-Once the extension connects, Bots can use your existing sign-ins in dedicated tabs. Site access and form submissions still follow Pi Bot's permissions and approvals. Pi Bot also recognizes ego lite; with ego lite and Chrome both open, Bots work in your default browser. The extension reconnects by itself after Pi Bot restarts. When the extension is disconnected, tasks continue in the Bot browser. The extension is not yet listed in Microsoft Edge Add-ons. To always use the isolated browser, choose **Use only Pi Bot's built-in Bot browser** in Settings › Browser.
+Once the extension connects, Bots can use your existing sign-ins in dedicated tabs. Site access and form submissions still follow b4dRoBot's permissions and approvals. b4dRoBot also recognizes ego lite; with ego lite and Chrome both open, Bots work in your default browser. The extension reconnects by itself after b4dRoBot restarts. When the extension is disconnected, tasks continue in the Bot browser. The extension is not yet listed in Microsoft Edge Add-ons. To always use the isolated browser, choose **Use only b4dRoBot's built-in Bot browser** in Settings › Browser.
 
 ### The Bot's browser
 

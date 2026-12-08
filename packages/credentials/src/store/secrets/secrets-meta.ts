@@ -3,7 +3,7 @@ import {
   type SecretAssignment,
   type UserSecretMeta,
   UserSecretMetaSchema,
-} from "@pibot/credentials-contract/full";
+} from "@b4drobot/credentials-contract/full";
 
 const columns = `m.name, m.description, m.assignment_json, m.revision,
  m.created_at AS createdAt, m.updated_at AS updatedAt, s.last_used_at AS lastUsedAt,

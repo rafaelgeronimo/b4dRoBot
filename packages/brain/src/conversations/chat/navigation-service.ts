@@ -6,7 +6,7 @@ import {
   type Peer,
   RpcError,
   type SidebarEntry,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BackgroundTaskHealthRepo,
   BotsRepo,
@@ -15,7 +15,7 @@ import {
   type InboxSource,
   SearchRepo,
   SidebarRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { z } from "zod";
 import { businessResult } from "../../core/business-errors.ts";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
@@ -36,7 +36,7 @@ export function registerNavigationRpc(
     peer.emit("sidebar.changed", conversationKey ? { conversationKey } : {});
   handle("sidebar.list", async ({ includeHidden, ...page }) => {
     // The main Bot is always listed, even before its first message (a fresh install showed an
-    // empty sidebar next to an open Pi chat). Creating the row never un-hides it.
+    // empty sidebar next to an open RoBot chat). Creating the row never un-hides it.
     const main = new BotsRepo(db).getMain();
     if (main && !page.before) sidebar.ensure(`dm:${main.id}`);
     return {

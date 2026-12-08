@@ -1,4 +1,4 @@
-import { type BrowserSecretUse, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { type BrowserSecretUse, RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { BotBrowser } from "../bot-browser.ts";
 import type { BotTab } from "../tab.ts";
 

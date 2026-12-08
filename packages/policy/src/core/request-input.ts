@@ -14,7 +14,7 @@ import {
   MAX_COMPUTER_APPS,
   PermissionsSettingsSchema,
   WorkplacesSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { pathApi } from "../paths/paths.ts";
 import { PolicyInputError } from "./errors.ts";
@@ -230,13 +230,13 @@ export function parseInput(input: EvaluationInput, platform: Platform): Evaluati
     throw new PolicyInputError("Invalid command isolation probe");
   if (input.resolveHost !== undefined && typeof input.resolveHost !== "function")
     throw new PolicyInputError("Invalid host resolver");
-  const pibotServiceEndpoints =
-    input.pibotServiceEndpoints === undefined
+  const b4drobotServiceEndpoints =
+    input.b4drobotServiceEndpoints === undefined
       ? undefined
       : z
           .array(z.strictObject({ host: z.string().min(1).max(253), port: LocalPortSchema }))
           .max(64)
-          .parse(input.pibotServiceEndpoints);
+          .parse(input.b4drobotServiceEndpoints);
   if (input.confirmEverySend !== undefined && typeof input.confirmEverySend !== "boolean")
     throw new PolicyInputError("Invalid send confirmation fact");
   const settings = PermissionsSettingsSchema.parse(input.settings);
@@ -307,6 +307,6 @@ export function parseInput(input: EvaluationInput, platform: Platform): Evaluati
     workplace: WorkplacesSchema.parse(input.workplace),
     ...(groupOutputRoots ? { groupOutputRoots } : {}),
     ...(commandReadRoots ? { commandReadRoots } : {}),
-    ...(pibotServiceEndpoints ? { pibotServiceEndpoints } : {}),
+    ...(b4drobotServiceEndpoints ? { b4drobotServiceEndpoints } : {}),
   };
 }

@@ -1,4 +1,4 @@
-import { connectBackground as connect } from "@pibot/sdk/node";
+import { connectBackground as connect } from "@b4drobot/sdk/node";
 import type { WindowsBackgroundSecurity } from "./windows-background-security.ts";
 
 type Args = Parameters<typeof connect>;

@@ -1,5 +1,5 @@
-import type { Logger } from "@pibot/observability";
-import type { CodeMapRepo, WorkplacesRepo } from "@pibot/storage";
+import type { Logger } from "@b4drobot/observability";
+import type { CodeMapRepo, WorkplacesRepo } from "@b4drobot/storage";
 
 /**
  * Deleting a Bot drops its `working_folders` rows, so the paths have to be read before

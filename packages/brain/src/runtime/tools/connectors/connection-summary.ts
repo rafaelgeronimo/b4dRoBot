@@ -1,4 +1,4 @@
-import type { ConnectionAvailability, ConnectionTarget } from "@pibot/protocol-base";
+import type { ConnectionAvailability, ConnectionTarget } from "@b4drobot/protocol-base";
 import type { ConnectorsPort } from "./port.ts";
 
 const reasons: Record<ConnectionAvailability["reason"], string> = {

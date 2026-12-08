@@ -1,5 +1,10 @@
-import { approvalFactText, approvalText, systemServiceLabel } from "@pibot/client-core";
-import { type Approval, type ApprovalFact, isPiManagerCategory, sameAppId } from "@pibot/protocol";
+import { approvalFactText, approvalText, systemServiceLabel } from "@b4drobot/client-core";
+import {
+  type Approval,
+  type ApprovalFact,
+  isPiManagerCategory,
+  sameAppId,
+} from "@b4drobot/protocol";
 import type { useLanguage, useSharedText } from "../../runtime/context.tsx";
 import type { IconName } from "../../ui/icons.tsx";
 
@@ -27,7 +32,7 @@ export function approvalTarget(
   language: ReturnType<typeof useLanguage>,
   shared: ReturnType<typeof useSharedText>,
 ) {
-  // Pi's cards list each change as a labelled row; a target block would repeat the first one.
+  // RoBot's cards list each change as a labelled row; a target block would repeat the first one.
   if (isPiManagerApproval(approval)) return undefined;
   if (approval.command) return approval.command;
   if (approval.url) return approval.url;
@@ -41,7 +46,7 @@ export function approvalTarget(
   return approvalDisplayFact(approval, fact, shared);
 }
 
-/** The default Pi's management, hand-off and repair cards: a lead line and labelled rows. */
+/** The default RoBot's management, hand-off and repair cards: a lead line and labelled rows. */
 export function isPiManagerApproval(approval: Approval) {
   return isPiManagerCategory(approval.category);
 }
@@ -53,12 +58,12 @@ export function isSecuritySettingsApproval(approval: Approval) {
   );
 }
 
-/** "Don't ask again" on Pi's cards sets Pi's own level for that kind to always. */
+/** "Don't ask again" on RoBot's cards sets RoBot's own level for that kind to always. */
 export function piRememberText(approval: Approval, shared: ReturnType<typeof useSharedText>) {
   const category = isPiManagerCategory(approval.category) ? approval.category : "bot_management";
   return shared(`approval.piRemember.${category}`);
 }
-/** The card's lead sentence in the reader's language (only Pi's cards have one). */
+/** The card's lead sentence in the reader's language (only RoBot's cards have one). */
 export function approvalLead(approval: Approval, language: ReturnType<typeof useLanguage>) {
   const text = approvalText(approval, language);
   return "lead" in text ? text.lead : undefined;

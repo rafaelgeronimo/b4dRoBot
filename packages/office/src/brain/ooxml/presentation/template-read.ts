@@ -1,4 +1,4 @@
-import type { PresentationLayouts } from "@pibot/protocol-base/office-content";
+import type { PresentationLayouts } from "@b4drobot/protocol-base/office-content";
 import { DOC_REL, OfficePackage } from "../package.ts";
 import { attribute, type Element } from "../xml.ts";
 import { A, P } from "./parts.ts";

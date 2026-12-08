@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
+import { isChatGPTPlanProvider, isRetiredModel } from "@b4drobot/protocol-base";
 import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
-import { isChatGPTPlanProvider, isRetiredModel } from "@pibot/protocol-base";
 import { AgentError, MemoryDraftBudgetError } from "../core/errors.ts";
 import type {
   AgentRuntime,

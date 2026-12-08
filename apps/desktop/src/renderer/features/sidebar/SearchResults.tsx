@@ -1,4 +1,4 @@
-import type { Bot, Group, Message, MethodResults } from "@pibot/protocol";
+import type { Bot, Group, Message, MethodResults } from "@b4drobot/protocol";
 import {
   BotAvatar,
   locateConversation,
@@ -8,8 +8,8 @@ import {
   useSettings,
   useT,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button, GroupAvatar } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, GroupAvatar } from "@b4drobot/ui";
 import { type ReactNode, useMemo } from "react";
 import { Highlight, searchSnippet, searchText } from "./search-snippet.tsx";
 import styles from "./sidebar.module.css";

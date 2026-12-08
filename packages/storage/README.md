@@ -1,4 +1,4 @@
-# @pibot/storage
+# @b4drobot/storage
 
 纯 Node 的存储层，不依赖 Electron，也不访问 pi 的数据目录。
 
@@ -7,11 +7,11 @@ import { join } from "node:path";
 import {
   BotsRepo, ConversationsRepo, MessagesRepo, openDatabase,
   resolveDataDir, runMigrations, SecretStore, SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 const dataDir = resolveDataDir({ platform, env, homedir, dev });
 // 由调用方创建数据目录，并在 shutdown 时调用 db.close()。
-const db = openDatabase(join(dataDir, "pibot.db"));
+const db = openDatabase(join(dataDir, "b4drobot.db"));
 runMigrations(db);
 const bots = new BotsRepo(db);
 const pi = bots.ensureMainBot(systemPrompt);
@@ -21,14 +21,14 @@ const messages = new MessagesRepo(db);
 const secrets = new SecretStore(db, cipher, redactor);
 ```
 
-- `resolveDataDir` 只使用传入的 platform/env/homedir/dev；Windows 路径用 `path.win32`，其他平台用 `path.posix`，模拟平台时也不受宿主平台影响。`PIBOT_DATA_DIR` 优先；APPDATA 缺失时使用 home 下的 AppData/Roaming。不支持的平台抛错。
+- `resolveDataDir` 只使用传入的 platform/env/homedir/dev；Windows 路径用 `path.win32`，其他平台用 `path.posix`，模拟平台时也不受宿主平台影响。`B4DROBOT_DATA_DIR` 优先；APPDATA 缺失时使用 home 下的 AppData/Roaming。不支持的平台抛错。
 - `openDatabase` 开启 WAL、外键和 5 秒 busy timeout，返回 `DatabaseSync`，不自动迁移。
 - `runMigrations(db, dir?)` 默认从本包 `migrations/` 加载 SQL，按数值版本排序，拒绝重复版本；每个未执行版本及记录在同一个写事务提交。允许跳号（本分支 1/2/3/5），以后补入 0004 也会执行，不按最大版本跳过。打包时需把 SQL 文件复制为资源，并传入资源目录；此包不依赖打包器。
 - Settings：`get()` 返回全部设置和默认值，`set(patch)` 校验后原子保存，`remove(key)` 使该项恢复默认。默认值不要求预先写入表。
-- Bots：`create/get/list/update/remove`；`ensureMainBot(systemPrompt?)` 只在没有主 Bot 时创建 Pi，保留之后的模型、头像和 persona 修改。默认 prompt 为空，具体中英文 persona 由 brain 注入。
+- Bots：`create/get/list/update/remove`；`ensureMainBot(systemPrompt?)` 只在没有主 Bot 时创建 RoBot，保留之后的模型、头像和 persona 修改。默认 prompt 为空，具体中英文 persona 由 brain 注入。
 - Conversations：`create({botId, piSessionFile?})/get/list(botId?)/update/remove`；`ensureDm(botId)` 幂等地取或建私聊。外键删除限制遵循规格，需要调用方先删除消息再删除会话/Bot。
 - Messages：`MessagesRepo(db,dataDir?)` 的 `create/get/update/remove`；`get/list` 批量合入工具和附件元数据。`list(conversationId, {before?, limit?})` 默认返回最近 50 条，旧消息在前。before 是同一会话中的消息 ID（不含该消息）；不存在或属于其他会话的游标返回空列表。时间相同用 SQLite rowid 保持插入顺序。remove 先拒绝仍有工具外键的消息，再按dataDir清理附件副本；无dataDir不得删除带附件的消息。
-- 厂商仓储 ProvidersRepo 已迁至 `@pibot/models/store`，不再由本包导出；厂商 SQL 表的既有迁移仍保留在本包。用法见 `packages/models` 的 `/store` 入口。
+- 厂商仓储 ProvidersRepo 已迁至 `@b4drobot/models/store`，不再由本包导出；厂商 SQL 表的既有迁移仍保留在本包。用法见 `packages/models` 的 `/store` 入口。
 - SecretStore：`set/get` 异步；`has/remove/hint` 同步。scope/name 定位（如 `provider:openai` / `apiKey`），get/hint 缺失时返回 undefined。只有写入或实际解密才检查 cipher 可用性，加密失败保留旧值；hint 保存末尾 4 位，短于 8 字符时为 NULL，其余值只存密文。set/get 均登记 redactor，只有 get 更新 last_used_at，并补齐旧数据的 hint；hint 只查数据库，不解密。
 - 仓储返回 camelCase 字段；Bot、Message 和 Settings 复用 protocol schema/type。记录 ID 自动生成 UUID v4，时间为 UTC ISO 8601。
 - 更新不存在的记录返回 undefined；删除返回是否删除到记录。没有级联删除；业务动作和审计由 brain 在事务里编排。
@@ -68,4 +68,4 @@ const secrets = new SecretStore(db, cipher, redactor);
   授权撤销或审批结束后，该游标仍能翻到下一页；Message 历史保持原来的正序和消息 ID 游标。
 - 工具层负责工具/审批快照脱敏、超时/取消计时器、policy 资格与 grant 写入、审计与事件；仓储不执行系统操作。
 
-直接依赖仅为 `@pibot/protocol-base` 和 `@pibot/secrets`，均锁定 `workspace:0.0.0`；没有新增第三方依赖。
+直接依赖仅为 `@b4drobot/protocol-base` 和 `@b4drobot/secrets`，均锁定 `workspace:0.0.0`；没有新增第三方依赖。

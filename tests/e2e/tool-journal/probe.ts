@@ -238,7 +238,7 @@ export async function runToolJournalProbe(root: string) {
     assert.equal(reply.status, "done");
     assert.equal(await readFile(target, "utf8"), CONTENT);
 
-    const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+    const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
     let rows: Array<Record<string, unknown>>;
     let statuses: string[];
     try {

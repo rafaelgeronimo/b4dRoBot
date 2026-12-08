@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { citationFailureHint, deliveryCorrectionText } from "@pibot/brain/orchestration-kit";
-import type { DeliveryItem, HandoffSpec } from "@pibot/protocol-base";
-import type { HandoffRecord } from "@pibot/storage";
+import { citationFailureHint, deliveryCorrectionText } from "@b4drobot/brain/orchestration-kit";
+import type { DeliveryItem, HandoffSpec } from "@b4drobot/protocol-base";
+import type { HandoffRecord } from "@b4drobot/storage";
 import { handoffUnmet, lightweightHandoff } from "./group-handoff-check.ts";
 import { unverifiedAcceptance } from "./group-verdict-evidence.ts";
 

@@ -3,8 +3,8 @@
  * calls back into, the protocol errors every path throws, and the audit line).
  */
 import type { DatabaseSync } from "node:sqlite";
-import type { SkillsPort } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+import type { SkillsPort } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   type Bot,
   type Events,
@@ -15,10 +15,10 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
-import { AuditRepo } from "@pibot/storage";
-import type { BuiltinChange } from "@pibot/teams-contract";
+} from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
+import { AuditRepo } from "@b4drobot/storage";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import type { BuiltinService } from "../service.ts";
 
 export type Target = { botId: string } | { groupId: string };

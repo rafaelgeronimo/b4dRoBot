@@ -115,7 +115,7 @@ function attach(port: MessagePort) {
 const receive = (event: MessageEvent<unknown>) => {
   if (
     event.source !== window ||
-    event.data !== "pibot:link-bridge-port" ||
+    event.data !== "b4drobot:link-bridge-port" ||
     event.ports.length !== 1
   )
     return;

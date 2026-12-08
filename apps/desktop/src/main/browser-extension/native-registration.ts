@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 // The name the extension connects to (apps/browser-extension, connectNative).
-export const NATIVE_HOST_NAME = "com.pibot.browser";
+export const NATIVE_HOST_NAME = "com.b4drobot.browser";
 export const BROWSERS = ["chrome", "edge", "brave", "chromium", "firefox"] as const;
 /** From the manifest key in apps/browser-extension (sha256 of the key, a–p). */
 /**
@@ -16,7 +16,7 @@ export const CHROME_EXTENSION_IDS = [
   "jfaelafpdicbnlnbngicngehehafpmbk",
   "epolfpffabplnhnkpjlckibfckdfeeib",
 ] as const;
-export const FIREFOX_EXTENSION_ID = "extension@pibot.space";
+export const FIREFOX_EXTENSION_ID = "extension@b4drobot.local";
 export type NativeBrowser = (typeof BROWSERS)[number];
 
 export function nativeManifestPath(
@@ -29,7 +29,7 @@ export function nativeManifestPath(
       home,
       "AppData",
       "Local",
-      "PiBot",
+      "B4dRoBot",
       "NativeMessagingHosts",
       `${NATIVE_HOST_NAME}-${browser}.json`,
     );
@@ -66,7 +66,7 @@ export function nativeManifestPath(
 export function nativeManifest(browser: NativeBrowser, launcher: string) {
   return {
     name: NATIVE_HOST_NAME,
-    description: "Pi Bot browser bridge",
+    description: "b4dRoBot browser bridge",
     path: launcher,
     type: "stdio",
     ...(browser === "firefox"
@@ -123,7 +123,7 @@ export async function nativeManifestLauncher(options: {
       ? manifest.path
       : undefined;
   } catch {
-    // Missing or unreadable: no other Pi Bot's launcher to protect.
+    // Missing or unreadable: no other b4dRoBot's launcher to protect.
     return undefined;
   }
 }

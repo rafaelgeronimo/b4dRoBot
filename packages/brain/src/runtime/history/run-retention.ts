@@ -1,10 +1,14 @@
 import { lstat, opendir, realpath, rm } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { setImmediate as yieldLoop } from "node:timers/promises";
-import { resolveSessionFile } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import { IdSchema, type RunRetentionEstimate, type RunRetentionResult } from "@pibot/protocol-base";
-import { RunRetentionRepo } from "@pibot/storage";
+import { resolveSessionFile } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import {
+  IdSchema,
+  type RunRetentionEstimate,
+  type RunRetentionResult,
+} from "@b4drobot/protocol-base";
+import { RunRetentionRepo } from "@b4drobot/storage";
 import { z } from "zod";
 
 const manifestSchema = z.strictObject({

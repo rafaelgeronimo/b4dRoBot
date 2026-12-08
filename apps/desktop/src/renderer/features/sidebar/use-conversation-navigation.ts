@@ -1,4 +1,4 @@
-import { type useAction, useNavigation, useRpc, useWorkspace } from "@pibot/renderer-kit";
+import { type useAction, useNavigation, useRpc, useWorkspace } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { ConversationNavigation, navigationError } from "./conversation-navigation.ts";
 

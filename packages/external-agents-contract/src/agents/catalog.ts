@@ -1,5 +1,5 @@
 /*
- * The external agents Pi Bot knows how to run and what each one needs from
+ * The external agents b4dRoBot knows how to run and what each one needs from
  * the sandbox. The allowances were measured with each agent running in the sandbox;
  * execution re-checks every entry against its own fixed exception list, so this table can narrow
  * the boundary for an agent but never open a path execution does not already allow it to open.
@@ -63,10 +63,10 @@ export interface AgentDescriptor {
     | { kind: "native"; args: readonly string[] }
     | { kind: "adapter"; adapter: AdapterPackage };
   installUrl: string;
-  /** The terminal command the user runs to sign in; Pi Bot never runs or proxies it. */
+  /** The terminal command the user runs to sign in; b4dRoBot never runs or proxies it. */
   loginCommand: string;
   allowances: Partial<Record<"darwin" | "linux" | "win32", AgentAllowances>>;
-  /** macOS / Linux: Pi Bot explains which commands reach its approval gate. */
+  /** macOS / Linux: b4dRoBot explains which commands reach its approval gate. */
   codexCommandApprovals?: boolean;
   /**
    * Protected folders (home-relative) the agent lists at every turn without needing them: their
@@ -89,7 +89,7 @@ const cursorNetwork = ["api2.cursor.sh", "*.cursor.sh", "cursor.com", "*.cursor.
 /**
  * OpenCode reaches whichever provider the user configured. Its own service and model list, plus
  * the providers the owner uses with it (2026-11-14: OpenRouter, DeepSeek). Another provider needs
- * a custom agent command with its domains, until Pi Bot reads OpenCode's provider settings.
+ * a custom agent command with its domains, until b4dRoBot reads OpenCode's provider settings.
  */
 const opencodeNetwork = [
   "opencode.ai",
@@ -209,7 +209,7 @@ export const AGENTS: readonly AgentDescriptor[] = [
     // Only the unambiguous name: a bare `agent` on PATH may be any program (security review S5).
     commands: ["cursor-agent"],
     // It updates itself in the background into ~/.local/share/cursor-agent, which the sandbox
-    // keeps read-only; the user updates it outside Pi Bot instead (2026-11-14).
+    // keeps read-only; the user updates it outside b4dRoBot instead (2026-11-14).
     launch: { kind: "native", args: ["--sandbox", "disabled", "--disable-auto-update", "acp"] },
     installUrl: "https://cursor.com/cli",
     loginCommand: "cursor-agent login",

@@ -3,7 +3,7 @@ import {
   type RoutineDevControl,
   RoutineDevControlSchema,
   RoutineTimingSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { RoutineDevStateRepo } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 

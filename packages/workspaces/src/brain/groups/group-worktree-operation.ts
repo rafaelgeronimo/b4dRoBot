@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { ManagedGitAuthority, ManagedGitWrite } from "@pibot/execution";
-import type { ManagedRecord } from "@pibot/storage";
+import type { ManagedGitAuthority, ManagedGitWrite } from "@b4drobot/execution";
+import type { ManagedRecord } from "@b4drobot/storage";
 import { isManagedCleanupFailure, preserveManagedFailure } from "../managed/managed-failure.ts";
 import type { WorkspaceOperations } from "./group-worktree-create.ts";
 import type { WorktreeHost } from "./group-worktree-host.ts";

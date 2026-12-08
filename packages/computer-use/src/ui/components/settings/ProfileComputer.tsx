@@ -4,15 +4,15 @@ import type {
   MethodParams,
   Permissions,
   ScopedComputerAlways,
-} from "@pibot/computer-use-contract/full";
+} from "@b4drobot/computer-use-contract/full";
 import {
   PermissionRow,
   botPanelStyles as panelStyles,
   useRpc,
   useRpcEvent,
   useT,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../computer.module.css";
 import { computerErrorKey } from "../presentation.ts";

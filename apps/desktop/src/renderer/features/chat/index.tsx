@@ -1,8 +1,8 @@
-import { SecretsPage } from "@pibot/credentials/ui";
-import { ConnectorsPage } from "@pibot/plugins/ui";
-import { useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { RoutinesPage } from "@pibot/routines/ui";
-import { SkillCopyEditor, SkillDetailExtras, SkillWriter, TeachPage } from "@pibot/skills/ui";
+import { SecretsPage } from "@b4drobot/credentials/ui";
+import { ConnectorsPage } from "@b4drobot/plugins/ui";
+import { useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { RoutinesPage } from "@b4drobot/routines/ui";
+import { SkillCopyEditor, SkillDetailExtras, SkillWriter, TeachPage } from "@b4drobot/skills/ui";
 import { useRef } from "react";
 import { AuditLog } from "../audit/index.tsx";
 import { GroupChat } from "../group/index.tsx";

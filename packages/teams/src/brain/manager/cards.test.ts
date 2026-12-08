@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { BotsRepo, GroupsRepo, runMigrations } from "@pibot/storage";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { BotsRepo, GroupsRepo, runMigrations } from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { groupCard } from "./cards.ts";
 import { groupManage } from "./manage.ts";

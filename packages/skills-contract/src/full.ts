@@ -4,10 +4,10 @@ import {
   type Params,
   type Payload,
   type Result,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { SkillsContractEvents, SkillsContractMethods } from "./index.ts";
 
-export * from "@pibot/protocol-base";
+export * from "@b4drobot/protocol-base";
 export * from "./index.ts";
 export const Methods: typeof KernelMethods & typeof SkillsContractMethods = {
   ...KernelMethods,

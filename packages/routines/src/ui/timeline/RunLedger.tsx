@@ -1,6 +1,6 @@
-import type { RoutineLedgerFile, RoutineLedgerInput } from "@pibot/protocol";
-import { type Peer, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { RoutineLedgerFile, RoutineLedgerInput } from "@b4drobot/protocol";
+import { type Peer, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import { useRemote } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

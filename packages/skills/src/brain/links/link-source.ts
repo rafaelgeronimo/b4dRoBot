@@ -1,6 +1,6 @@
-import { packagePath } from "@pibot/brain/kit";
-import { type NetworkProxy, withPublicDownload } from "@pibot/execution";
-import { SKILL_IMPORT_MAX_BYTES } from "@pibot/skills-contract/full";
+import { packagePath } from "@b4drobot/brain/kit";
+import { type NetworkProxy, withPublicDownload } from "@b4drobot/execution";
+import { SKILL_IMPORT_MAX_BYTES } from "@b4drobot/skills-contract/full";
 import { z } from "zod";
 import { linkError } from "./link-errors.ts";
 

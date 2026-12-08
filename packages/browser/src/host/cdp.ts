@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { WebContents } from "./platform.ts";
 
 export type CdpListener = (params: Record<string, unknown>) => void;

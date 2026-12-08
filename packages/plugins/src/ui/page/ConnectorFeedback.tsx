@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { isKeychainErrorKey, KeychainErrorCard, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { isKeychainErrorKey, KeychainErrorCard, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type OperationRow, operationPending } from "../shell/operations.ts";
 import { connectionFailureCode } from "./connection-state.ts";
 import styles from "./connectors.module.css";

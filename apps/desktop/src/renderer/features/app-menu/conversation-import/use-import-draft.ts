@@ -1,5 +1,5 @@
-import { importProjectTarget, importTargetProject } from "@pibot/protocol";
-import { useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
+import { importProjectTarget, importTargetProject } from "@b4drobot/protocol";
+import { useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   type ConversationList,

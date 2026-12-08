@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import type { AttachmentInput } from "@pibot/protocol-base";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import type { AttachmentInput } from "@b4drobot/protocol-base";
 import {
   ChannelAccountsRepo,
   ChannelConversationsRepo,
@@ -32,7 +32,7 @@ export interface ChannelKernelPort {
   subscribe(listener: (event: ChannelKernelEvent) => void): () => void;
 }
 
-/** What a person typed in a messaging app, as the kernel records it (source badge, Pi's tools). */
+/** What a person typed in a messaging app, as the kernel records it (source badge, RoBot's tools). */
 export interface ChannelDisplay {
   inputOrigin: "channel";
   /** Display-only name for the run receipt, never an authorization identity. */

@@ -1,5 +1,5 @@
-// Option a (maintainers 2026-11-14): no code path may run Pi Bot's own executable as Node.
-// Child Node workloads use the helper resolved by @pibot/execution childNodeRuntime(); the
+// Option a (maintainers 2026-11-14): no code path may run b4dRoBot's own executable as Node.
+// Child Node workloads use the helper resolved by @b4drobot/execution childNodeRuntime(); the
 // package step turns the RunAsNode fuse off. This check fails lint and packaging if any source
 // still sets ELECTRON_RUN_AS_NODE (clearing it, `delete` / `unset`, stays allowed).
 import { readdirSync, readFileSync, statSync } from "node:fs";

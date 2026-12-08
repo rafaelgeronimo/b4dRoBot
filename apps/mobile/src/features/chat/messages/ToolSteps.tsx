@@ -5,8 +5,8 @@ import {
   toolNameKey,
   toolSummaryLabel,
   toolTarget,
-} from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useSharedText, useText } from "../../../runtime/context.tsx";

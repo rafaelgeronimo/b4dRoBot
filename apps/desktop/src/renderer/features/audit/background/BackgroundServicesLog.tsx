@@ -1,6 +1,6 @@
-import type { Bot } from "@pibot/protocol";
-import { useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile, SegmentedControl } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { BackgroundServiceRow } from "./BackgroundServiceRow.tsx";
 import styles from "./background.module.css";

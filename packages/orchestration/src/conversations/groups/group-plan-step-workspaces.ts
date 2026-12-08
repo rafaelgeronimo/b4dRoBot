@@ -1,6 +1,6 @@
-import type { PlanStepWorkspace } from "@pibot/brain/orchestration-kit";
-import type { WorkflowStep } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@pibot/storage";
+import type { PlanStepWorkspace } from "@b4drobot/brain/orchestration-kit";
+import type { WorkflowStep } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { summaryStep } from "./group-workflow-delivery-review.ts";
 import type { StoredWorkflow } from "./group-workflow-snapshot.ts";

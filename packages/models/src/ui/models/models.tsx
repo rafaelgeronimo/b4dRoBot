@@ -1,12 +1,12 @@
 // Coordinates model selection and provider management in Settings.
-import { readMainBot } from "@pibot/client-core";
+import { readMainBot } from "@b4drobot/client-core";
 import {
   type Bot,
   BuiltinVideoProviderIdSchema,
   MAGPIE_PROVIDER,
   type ModelInfo,
   type Provider,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import {
   layoutStyles,
   SettingsBack,
@@ -17,8 +17,8 @@ import {
   useRpcEvent,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { providerIdentity, requirePeer } from "../setup/operations.ts";

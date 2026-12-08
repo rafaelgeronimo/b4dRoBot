@@ -117,7 +117,7 @@ export class Cdp {
       } catch {
         // The app is still starting; the deadline below bounds the wait.
       }
-      if (Date.now() > until) throw new Error(`no Pi Bot renderer on 127.0.0.1:${port}`);
+      if (Date.now() > until) throw new Error(`no b4dRoBot renderer on 127.0.0.1:${port}`);
       await new Promise((resolve) => setTimeout(resolve, 300));
     }
   }

@@ -26,7 +26,7 @@ export type RoutineNonRememberableReason = z.infer<typeof RoutineNonRememberable
 export const RoutineHardLimitCodeSchema = z.enum([
   "privilege_escalation",
   "danger",
-  "pibot_self_data",
+  "b4drobot_self_data",
   "strict_sandbox",
   "unrestricted_computer",
   "external_send_and_spend",

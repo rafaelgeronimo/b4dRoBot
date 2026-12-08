@@ -1,4 +1,4 @@
-import { commandNetwork } from "@pibot/policy";
+import { commandNetwork } from "@b4drobot/policy";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { routineBoundReadOperationHash } from "../unattended/operation.ts";

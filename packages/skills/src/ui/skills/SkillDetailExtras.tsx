@@ -1,5 +1,5 @@
-import type { TranslationKey, TranslationVars } from "@pibot/i18n";
-import { useAction, useNavigation, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
+import type { TranslationKey, TranslationVars } from "@b4drobot/i18n";
+import { useAction, useNavigation, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
 import type {
   SkillCompatibilityEntry,
   SkillImportDetails,
@@ -8,8 +8,8 @@ import type {
   SkillRuntimeStatus,
   SkillUpdatePending,
   SkillUpdateState,
-} from "@pibot/skills-contract/full";
-import { Button, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/skills-contract/full";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import {
   type RuntimeLoadFailure,

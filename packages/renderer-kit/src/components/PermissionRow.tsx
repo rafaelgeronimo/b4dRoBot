@@ -1,4 +1,4 @@
-import { Chip, type IconName, IconTile, SegmentedControl, type Tone } from "@pibot/ui";
+import { Chip, type IconName, IconTile, SegmentedControl, type Tone } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import { useT } from "../settings/context.ts";
 import styles from "../widgets/bot-panel.module.css";

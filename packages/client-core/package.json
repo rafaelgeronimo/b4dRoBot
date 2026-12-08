@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/client-core",
+  "name": "@b4drobot/client-core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "exports": {
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/protocol": "workspace:0.0.0",
-    "@pibot/i18n": "workspace:0.0.0"
+    "@b4drobot/protocol": "workspace:0.0.0",
+    "@b4drobot/i18n": "workspace:0.0.0"
   }
 }

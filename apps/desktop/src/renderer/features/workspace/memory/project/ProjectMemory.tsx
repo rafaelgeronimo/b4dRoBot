@@ -1,5 +1,11 @@
-import { type FolderModel, SettingsPage, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { Icon, IconTile } from "@pibot/ui";
+import {
+  type FolderModel,
+  SettingsPage,
+  useNavigation,
+  useRpc,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../../app-menu/AppDialog.tsx";
 import { MemoryScopeView } from "../settings/MemoryScopeView.tsx";

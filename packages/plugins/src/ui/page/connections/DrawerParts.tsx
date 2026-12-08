@@ -1,5 +1,5 @@
-import { useSettings } from "@pibot/renderer-kit";
-import { Icon, type IconName, Tabs } from "@pibot/ui";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Icon, type IconName, Tabs } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import styles from "./drawer.module.css";
 import { letterTone, monogram } from "./Faces.tsx";
@@ -50,7 +50,7 @@ export interface DrawerTab<T extends string> {
 }
 
 /**
- * The Connections page's segmented tabs, sized for the drawer. The look is the shared @pibot/ui
+ * The Connections page's segmented tabs, sized for the drawer. The look is the shared @b4drobot/ui
  * Tabs (sliding block, muted count); a local copy lost its styles when the page moved to it.
  */
 export function DrawerTabs<T extends string>({

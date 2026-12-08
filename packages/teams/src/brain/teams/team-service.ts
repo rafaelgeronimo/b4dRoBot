@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { BrainHost, RegisterRpc, SkillsPort } from "@pibot/brain/kit";
-import { abortable, redactValue, renderSkillFile, textOf } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { BrainHost, RegisterRpc, SkillsPort } from "@b4drobot/brain/kit";
+import { abortable, redactValue, renderSkillFile, textOf } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   canonicalImageModelId,
   type Events,
@@ -19,9 +19,9 @@ import {
   type TeamSkillReimport,
   type TeamTemplate,
   TeamTemplateSchema,
-} from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
-import { AuditRepo, PermissionsRepo, SettingsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
+import { AuditRepo, PermissionsRepo, SettingsRepo, transaction } from "@b4drobot/storage";
 import { TeamsRepo } from "../../store/index.ts";
 import { buildTeamArchive, type TeamSkillPackage } from "./team-archive.ts";
 import { copyTeamSkills, createTeam, skillCounts } from "./team-create.ts";
@@ -150,12 +150,12 @@ export class TeamService {
       let archive: Buffer;
       let counts: Counts;
       let auditBot = "";
-      let defaultName = "Pi Bot";
+      let defaultName = "b4dRoBot";
       const omitted: TeamSkillReimport[] = [];
       try {
         const base = this.repo.export(input, 3);
         defaultName = this.deps.redactor.redact(
-          base.groups[0]?.name ?? base.bots[0]?.name ?? "Pi Bot",
+          base.groups[0]?.name ?? base.bots[0]?.name ?? "b4dRoBot",
         );
         const refs = new Map(base.bots.map((bot, index) => [bot.ref, `bot-${index + 1}`]));
         const packages: TeamSkillPackage[][] = [];

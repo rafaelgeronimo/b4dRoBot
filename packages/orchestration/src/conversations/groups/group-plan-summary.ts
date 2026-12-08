@@ -1,6 +1,6 @@
-import type { WorkflowStep } from "@pibot/protocol-base";
-import { BotsRepo, type GroupWorkflowStepRecord } from "@pibot/storage";
-import { groupPlanText, localizedPlanStepTitle } from "@pibot/teams-contract/i18n";
+import type { WorkflowStep } from "@b4drobot/protocol-base";
+import { BotsRepo, type GroupWorkflowStepRecord } from "@b4drobot/storage";
+import { groupPlanText, localizedPlanStepTitle } from "@b4drobot/teams-contract/i18n";
 import type { GroupService } from "./group-service.ts";
 import type { WorkflowProgress } from "./group-workflow-progress.ts";
 import type { StoredWorkflow } from "./group-workflow-snapshot.ts";

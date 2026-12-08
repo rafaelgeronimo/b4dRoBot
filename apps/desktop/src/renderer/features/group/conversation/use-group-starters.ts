@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { Bot, Group } from "@pibot/protocol";
-import { useSettings } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Bot, Group } from "@b4drobot/protocol";
+import { useSettings } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type ByLanguage = { zh: string[]; en: string[] };

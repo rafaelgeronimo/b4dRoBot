@@ -1,6 +1,6 @@
-import { type ConnectorCommand, type Skill, slashHelpRequest } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { type ConnectorCommand, type Skill, slashHelpRequest } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import {
   type KeyboardEvent,
   type RefObject,
@@ -334,7 +334,7 @@ export function useSkillCommands(options: {
   ) : null;
   return {
     popup,
-    // An agent Bot's own "/" menu lists these Pi Bot entries above the agent's commands.
+    // An agent Bot's own "/" menu lists these b4dRoBot entries above the agent's commands.
     sections: grouped,
     loading,
     commandText,

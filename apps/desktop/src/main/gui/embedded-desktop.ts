@@ -1,11 +1,11 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveLanguage } from "@pibot/i18n";
-import type { Logger } from "@pibot/observability";
-import { createRoutineHost, type TrayState } from "@pibot/routines/host";
-import type { Redactor } from "@pibot/secrets";
-import { resolveDataDir } from "@pibot/storage";
+import { resolveLanguage } from "@b4drobot/i18n";
+import type { Logger } from "@b4drobot/observability";
+import { createRoutineHost, type TrayState } from "@b4drobot/routines/host";
+import type { Redactor } from "@b4drobot/secrets";
+import { resolveDataDir } from "@b4drobot/storage";
 import { app, ipcMain, nativeTheme, powerMonitor, powerSaveBlocker, screen } from "electron";
 import type { BackgroundPresentation } from "../../shared/background-presentation.ts";
 import { registerBackgroundBridge } from "../background/background-bridge.ts";
@@ -125,7 +125,7 @@ export async function startEmbeddedDesktop(options: {
     logger,
     dataDir,
     appImage: undefined,
-    channel: originalEnv.PIBOT_UPDATE_CHANNEL === "rc" ? "rc" : "stable",
+    channel: originalEnv.B4DROBOT_UPDATE_CHANNEL === "rc" ? "rc" : "stable",
     shutdown: async () => {
       if (quitting) return false;
       quitting = true;
@@ -196,19 +196,19 @@ export async function startEmbeddedDesktop(options: {
   window.on("show", trayWindow);
   window.on("hide", trayWindow);
   let testDirectory: string | undefined;
-  let devModule: typeof import("@pibot/routines/host/dev") | undefined;
-  if (__PIBOT_DEV_BUILD__ && dev && originalEnv.PIBOT_ROUTINE_TEST_DIR) {
-    devModule = await import("@pibot/routines/host/dev");
+  let devModule: typeof import("@b4drobot/routines/host/dev") | undefined;
+  if (__B4DROBOT_DEV_BUILD__ && dev && originalEnv.B4DROBOT_ROUTINE_TEST_DIR) {
+    devModule = await import("@b4drobot/routines/host/dev");
     const normal = resolveDataDir({
       platform: process.platform,
       env: {},
       homedir: homedir(),
       dev: true,
     });
-    if (!originalEnv.PIBOT_DATA_DIR) throw new Error("routine_test_isolation_required");
+    if (!originalEnv.B4DROBOT_DATA_DIR) throw new Error("routine_test_isolation_required");
     testDirectory = await devModule.routineTestDirectory(
       dataDir,
-      originalEnv.PIBOT_ROUTINE_TEST_DIR,
+      originalEnv.B4DROBOT_ROUTINE_TEST_DIR,
       normal,
     );
   }
@@ -338,8 +338,8 @@ export async function startEmbeddedDesktop(options: {
       brain?.rendererReady();
     }
   };
-  ipcMain.on("pibot:renderer-ready", ready);
-  ipcMain.handle("pibot:export-logs", (event) => {
+  ipcMain.on("b4drobot:renderer-ready", ready);
+  ipcMain.handle("b4drobot:export-logs", (event) => {
     if (event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame)
       return "failed";
     return exportLogs(
@@ -358,8 +358,8 @@ export async function startEmbeddedDesktop(options: {
   window.on("closed", () => {
     frames.dispose();
     removeBackground?.();
-    ipcMain.off("pibot:renderer-ready", ready);
-    ipcMain.removeHandler("pibot:export-logs");
+    ipcMain.off("b4drobot:renderer-ready", ready);
+    ipcMain.removeHandler("b4drobot:export-logs");
   });
   if (saved.state.openAtLogin !== undefined)
     void brain.loginItem(saved.state.openAtLogin).catch(() => {

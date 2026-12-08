@@ -1,8 +1,8 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createRequire, flushCompileCache } from "node:module";
 import { join } from "node:path";
-import { sanitizeBrainEnv } from "@pibot/agent/env";
-import { createLogger } from "@pibot/observability";
+import { sanitizeBrainEnv } from "@b4drobot/agent/env";
+import { createLogger } from "@b4drobot/observability";
 import {
   BackgroundBrainRequestSchema,
   BrainBootstrapSchema,
@@ -16,8 +16,8 @@ import {
   type RemoteWakeReason,
   RoutineControlSchema,
   RpcError,
-} from "@pibot/protocol";
-import { createRedactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import { createRedactor } from "@b4drobot/secrets";
 import type { MessagePortMain } from "electron";
 import { pruneCompileCache } from "../shared/bundle-identity.ts";
 import { createDesktopAcp } from "./acp-channel.ts";
@@ -375,7 +375,7 @@ export function startBrainProcess(
         }),
       );
       development =
-        __PIBOT_DEV_BUILD__ && dev && process.env.PIBOT_TRUSTED_ROUTINE_TEST === dataDir
+        __B4DROBOT_DEV_BUILD__ && dev && process.env.B4DROBOT_TRUSTED_ROUTINE_TEST === dataDir
           ? (await import("./dev-controls.ts")).devControls(() => failControl())
           : undefined;
       const {
@@ -411,7 +411,7 @@ export function startBrainProcess(
         platform,
         terminalPath,
         dev,
-        ...(process.env.PIBOT_LOCAL_GMAIL === "1" ? { includeLocalGmail: true } : {}),
+        ...(process.env.B4DROBOT_LOCAL_GMAIL === "1" ? { includeLocalGmail: true } : {}),
       });
     })();
     for (const incoming of pending) receive(incoming);

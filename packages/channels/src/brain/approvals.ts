@@ -1,7 +1,7 @@
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
-import { approvalFactText } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
-import { ApprovalFactSchema, ApprovalSchema } from "@pibot/protocol-base";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
+import { approvalFactText } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
+import { ApprovalFactSchema, ApprovalSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   type ChannelConversationRecord,
@@ -28,7 +28,7 @@ import type { OutboundQueue } from "./outbound.ts";
 // The protocol's own fact shape, so the desktop's wording rules see every field they read.
 const Fact = ApprovalFactSchema;
 const Text = z.object({ title: z.string(), lead: z.string().optional(), facts: z.array(Fact) });
-/** Only what the card shows and how it may be answered; everything else stays in Pi Bot. */
+/** Only what the card shows and how it may be answered; everything else stays in b4dRoBot. */
 const Approval = RememberFields.extend({
   id: z.string(),
   botId: z.string(),
@@ -45,7 +45,7 @@ const Approval = RememberFields.extend({
   modelOptions: z.array(z.unknown()).optional(),
   secretUses: z.array(z.unknown()).optional(),
   rememberOnly: z.string().optional(),
-  pibotConfirmation: z.literal(true).optional(),
+  b4drobotConfirmation: z.literal(true).optional(),
   status: z.string(),
 });
 type Approval = z.infer<typeof Approval>;
@@ -61,7 +61,7 @@ const DEFAULT_REMIND_BEFORE_MS = 2 * 60 * 1000;
 /**
  * Approval cards in the owner's private chats (spec §6a). Only the owner, in a private chat, can
  * answer; steps that need this computer (keys, unlocking, taking over the browser, reviewing a
- * draft, choosing a model) are announced with "open in Pi Bot" instead of buttons.
+ * draft, choosing a model) are announced with "open in b4dRoBot" instead of buttons.
  */
 export class ApprovalCards {
   private readonly reminders = new Map<string, ReturnType<typeof setTimeout>>();
@@ -152,7 +152,7 @@ export class ApprovalCards {
             approvalId: approval.id,
             channelConversationId: chat.id,
             platformMessageId: id,
-            pibotConversationId: approval.conversationId ?? null,
+            b4drobotConversationId: approval.conversationId ?? null,
             allowRun,
             canAnswer: !local,
             canRemember: remember,
@@ -182,7 +182,7 @@ export class ApprovalCards {
       approval.modelOptions?.length ||
       approval.secretUses?.length ||
       approval.rememberOnly ||
-      approval.pibotConfirmation
+      approval.b4drobotConfirmation
     );
   }
   /**
@@ -203,7 +203,7 @@ export class ApprovalCards {
     const t = this.t();
     const factText = createTranslator(this.language());
     const bot =
-      (await this.directory.name({ kind: "bot", botId: approval.botId }, this.signal)) ?? "Pi";
+      (await this.directory.name({ kind: "bot", botId: approval.botId }, this.signal)) ?? "RoBot";
     const text = approval.localized?.[this.language()] ?? {
       title: approval.title,
       facts: approval.facts,
@@ -300,7 +300,7 @@ export class ApprovalCards {
     card: CardRecord,
     choice: ApprovalChoice,
   ): Promise<"channels.im.approval.expired" | "channels.im.approval.oneTimeOnly" | undefined> {
-    const conversationId = card.pibotConversationId;
+    const conversationId = card.b4drobotConversationId;
     if (
       !card.canAnswer ||
       (choice === "round" && (!card.allowRun || !conversationId)) ||
@@ -541,7 +541,7 @@ export class ApprovalCards {
       .filter((c) => c.conversation.kind === "dm");
     if (!cards.length) return;
     const bot =
-      (await this.directory.name({ kind: "bot", botId: approval.botId }, this.signal)) ?? "Pi";
+      (await this.directory.name({ kind: "bot", botId: approval.botId }, this.signal)) ?? "RoBot";
     const text = this.t()["channels.im.approval.reminder"].replace("{bot}", bot);
     for (const card of cards) {
       const connection = this.connection(card.conversation.accountId);

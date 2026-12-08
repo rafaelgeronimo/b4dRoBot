@@ -1,5 +1,5 @@
-import { type ExecutionTopic, nextReply, readGroupApprovals } from "@pibot/client-core";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type ExecutionTopic, nextReply, readGroupApprovals } from "@b4drobot/client-core";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useState } from "react";
 import { useLinkState, useRuntime } from "../../runtime/context.tsx";
 import { useApprovals } from "../approvals/approvals-context.tsx";

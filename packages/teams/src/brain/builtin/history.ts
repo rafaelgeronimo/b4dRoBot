@@ -1,5 +1,5 @@
-import { skillFingerprint, textFingerprint } from "@pibot/brain/kit";
-import { GroupAutoRoundLimitSchema, LevelSchema, ThinkingLevelSchema } from "@pibot/protocol";
+import { skillFingerprint, textFingerprint } from "@b4drobot/brain/kit";
+import { GroupAutoRoundLimitSchema, LevelSchema, ThinkingLevelSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { ResolvedTeam } from "../teams/team-archive.ts";
 
@@ -7,7 +7,7 @@ import type { ResolvedTeam } from "../teams/team-archive.ts";
  * What each released version of a built-in role / group template contained, as short
  * hashes (never the text itself). A Bot or group made from version N is "unchanged" in a field
  * while it still holds one of version N's values, so「采用新版」can update exactly those fields
- * and keep everything the user changed. `history.json` sits next to the `.pibot` folders and is
+ * and keep everything the user changed. `history.json` sits next to the `.b4drobot` folders and is
  * kept by `pnpm builtin:pack sync` (bootstrapped from git with `pnpm builtin:pack history`).
  */
 const hash = z.string().regex(/^[a-f0-9]{16}$/);
@@ -35,7 +35,7 @@ export const BuiltinHistorySchema = z.strictObject({
   roles: z.record(id, versions(RoleFingerprintSchema)),
   groups: z.record(id, versions(GroupFingerprintSchema)),
   /**
-   * Each built-in skill folder by `pibot-version` (0 = none). A recorded version never
+   * Each built-in skill folder by `b4drobot-version` (0 = none). A recorded version never
    * gets a new variant through `sync`: changing a skill's content requires a version bump.
    */
   skills: z.record(z.string().max(64), versions(pair)).optional(),
@@ -64,7 +64,7 @@ export interface SkillVersion {
   value: { zh: string; en: string };
 }
 /**
- * Every skill a role ships, by folder, with its `pibot-version` (0 when it has none) and
+ * Every skill a role ships, by folder, with its `b4drobot-version` (0 when it has none) and
  * per-language fingerprint. A role's zh and en copies must carry the same version.
  */
 export function roleSkillVersions(pack: Languages): Map<string, SkillVersion> {

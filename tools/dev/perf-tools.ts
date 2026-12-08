@@ -11,7 +11,7 @@ try {
   const days = values.days === undefined ? 14 : Number(values.days);
   if (!Number.isInteger(days) || days < 1 || days > 3650)
     throw new Error("--days 必须是 1–3650 的整数 / --days must be an integer from 1 to 3650");
-  const file = join(values.data ? resolve(values.data) : join(dataRoot, "default"), "pibot.db");
+  const file = join(values.data ? resolve(values.data) : join(dataRoot, "default"), "b4drobot.db");
   const db = new DatabaseSync(file, { readOnly: true, allowExtension: false });
   try {
     db.exec("PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;");

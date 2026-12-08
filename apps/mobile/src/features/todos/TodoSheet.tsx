@@ -1,5 +1,5 @@
-import { dayDate, dayKey, localDeadline, shiftMonth } from "@pibot/client-core";
-import { PersonalTodoColors, PersonalTodoStickers } from "@pibot/protocol";
+import { dayDate, dayKey, localDeadline, shiftMonth } from "@b4drobot/client-core";
+import { PersonalTodoColors, PersonalTodoStickers } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useLanguage, useSharedText, useText } from "../../runtime/context.tsx";

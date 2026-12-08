@@ -1,4 +1,4 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import {
   businessConfirmation,
   type LocalService,
@@ -7,10 +7,10 @@ import {
   runPermissionScope,
   type ToolExecutor,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { memoryWritePolicy, mustAskNow } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
-import { GroupsRepo, RunsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { memoryWritePolicy, mustAskNow } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
+import { GroupsRepo, RunsRepo } from "@b4drobot/storage";
 import { deriveMemoryType, detectPermissionRuleSuggestion } from "./memory-classification.ts";
 import { parseMemoryInput, parseMemoryReadInput } from "./memory-input.ts";
 import { isDurableProjectFact } from "./memory-project-filter.ts";

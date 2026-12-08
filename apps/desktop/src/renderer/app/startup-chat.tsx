@@ -1,4 +1,4 @@
-import { Button, Icon, IconButton } from "@pibot/ui";
+import { Button, Icon, IconButton } from "@b4drobot/ui";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import type { StartupTranslate } from "../../shared/startup-labels.ts";
 import type { StartupAvatarLook, StartupSnapshot } from "../../shared/startup-snapshot.ts";
@@ -27,7 +27,7 @@ export function CachedChat({
   useLayoutEffect(() => {
     if (scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight;
   }, []);
-  const name = conversation?.name ?? "Pi Bot";
+  const name = conversation?.name ?? "b4dRoBot";
   const group = !!conversation?.groupId;
   const messages = conversation?.messages ?? [];
   const today = new Date().toDateString();

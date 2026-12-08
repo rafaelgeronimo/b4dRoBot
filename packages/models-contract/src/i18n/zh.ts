@@ -2,7 +2,7 @@
 export const providersZh = {
   "models.magpie.name": "Magpie（本机网关）",
   "models.magpie.discoveryTitle": "检测到 Magpie",
-  "models.magpie.discoveryNote": "本机网关 · {version} · 把它的模型添加到 Pi Bot。",
+  "models.magpie.discoveryNote": "本机网关 · {version} · 把它的模型添加到 b4dRoBot。",
   "models.magpie.addAction": "添加",
   "models.magpie.notNow": "暂不",
   "models.magpie.welcomeTitle": "用 Magpie 的模型",
@@ -72,18 +72,18 @@ export const providersZh = {
   "chatgpt.codex.intro":
     "也是用你的 ChatGPT 计划额度，但以 Codex 命令行工具的身份登录。网页上能用 ChatGPT 的账号都能用。先试上面的「ChatGPT 计划」；用的时候提示账号不符合条件，再用这个。",
   "chatgpt.codex.firstUse":
-    "登录在 OpenAI 的页面上完成，但 Pi Bot 会以 Codex 命令行工具的身份登录，这不是 OpenAI 给第三方应用的方式，OpenAI 以后可能限制。之后选用它的 Bot，对话内容直接发给 OpenAI，计入你的 ChatGPT 计划用量，不经过其他服务器。登录令牌只加密保存在这台电脑上，可以随时断开。",
+    "登录在 OpenAI 的页面上完成，但 b4dRoBot 会以 Codex 命令行工具的身份登录，这不是 OpenAI 给第三方应用的方式，OpenAI 以后可能限制。之后选用它的 Bot，对话内容直接发给 OpenAI，计入你的 ChatGPT 计划用量，不经过其他服务器。登录令牌只加密保存在这台电脑上，可以随时断开。",
   "chatgpt.openSource": "开源版提供",
   "chatgpt.openSourceNote":
-    "这个版本还不能用 ChatGPT 计划登录，Pi Bot 开源版发布后提供。现在可以先用 OpenAI API Key。",
+    "这个版本还不能用 ChatGPT 计划登录，b4dRoBot 开源版发布后提供。现在可以先用 OpenAI API Key。",
   "chatgpt.firstUse.title": "你将使用自己的 ChatGPT 计划",
   "chatgpt.firstUse.body":
-    "登录在 OpenAI 的页面上完成。之后选用这个计划的 Bot，对话内容会直接发给 OpenAI，并计入你的 ChatGPT 计划用量，不经过其他服务器。登录令牌只加密保存在这台电脑上。你可以在 ChatGPT 设置里给 Pi Bot 设用量上限，或随时断开。",
+    "登录在 OpenAI 的页面上完成。之后选用这个计划的 Bot，对话内容会直接发给 OpenAI，并计入你的 ChatGPT 计划用量，不经过其他服务器。登录令牌只加密保存在这台电脑上。你可以在 ChatGPT 设置里给 b4dRoBot 设用量上限，或随时断开。",
   "chatgpt.firstUse.confirm": "继续",
   "chatgpt.browser": "请在浏览器里完成登录。",
-  "chatgpt.manual": "浏览器显示「无法访问此网站」，或没有回到 Pi Bot？",
+  "chatgpt.manual": "浏览器显示「无法访问此网站」，或没有回到 b4dRoBot？",
   "chatgpt.manualHint":
-    "登录完成后浏览器会打开一个以 http://127.0.0.1 开头的地址。如果那一页打不开（例如 Pi Bot 在虚拟机或远程桌面里，链接在另一台电脑的浏览器里打开），把浏览器地址栏里的完整地址复制下来，粘贴到这里。",
+    "登录完成后浏览器会打开一个以 http://127.0.0.1 开头的地址。如果那一页打不开（例如 b4dRoBot 在虚拟机或远程桌面里，链接在另一台电脑的浏览器里打开），把浏览器地址栏里的完整地址复制下来，粘贴到这里。",
   "chatgpt.manualField": "浏览器地址栏里的完整地址",
   "chatgpt.manualSubmit": "完成登录",
   "chatgpt.signedIn": "已登录：{account}",
@@ -148,8 +148,8 @@ export const providersZh = {
   "welcome.model.connectNote": "使用 API Key、云端凭据或自定义地址连接。",
   "setup.discardProvider": "放弃未保存的配置并离开？已接受的保存操作不会因此撤回。",
   "setup.useLocal": "配置这个本机模型",
-  "setup.onboardingProviderNote": "先完成厂商配置，再选择 Pi 使用的文本模型。",
-  "setup.retryModelConfirmation": "重新确认 Pi 模型",
+  "setup.onboardingProviderNote": "先完成厂商配置，再选择 RoBot 使用的文本模型。",
+  "setup.retryModelConfirmation": "重新确认 RoBot 模型",
   "setup.installHint": "请在系统浏览器中打开安装说明：",
   "setup.custom.editNote": "留空 Key 和请求头会保留已保存的凭据。",
   "setup.keyUnchanged": "已保存，留空则不修改",
@@ -174,7 +174,7 @@ export const providersZh = {
   "setup.api": "API Key",
   "setup.headerRemove": "删除请求头",
   "setup.modelRemove": "删除模型",
-  "setup.preview": "你好，我是 Pi",
+  "setup.preview": "你好，我是 RoBot",
   "setup.modelSaved": "默认模型已更新",
   "models.addModel.title": "手动填模型名",
   "models.addModel.note":
@@ -300,9 +300,4 @@ export const providersZh = {
   "models.thinking.high": "高",
   "models.thinking.xhigh": "极高",
   "models.thinking.max": "最大",
-  "models.sponsor.label": "赞助商",
-  "models.sponsor.section": "赞助商",
-  "models.sponsor.note": "选择此服务商的模型后，请求会发送给该服务商。费用与额度由服务商提供。",
-  "models.sponsor.docs": "查看文档",
-  "models.sponsor.getKey": "获取 API Key",
 } as const;

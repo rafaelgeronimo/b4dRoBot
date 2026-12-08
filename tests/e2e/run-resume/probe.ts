@@ -32,9 +32,9 @@ const SKILL = [
   "name: periodic-brief",
   'description: "用一个文件夹的资料写周期简报。"',
   "metadata:",
-  `  pibot-name: "${NAME}"`,
-  '  pibot-version: "1"',
-  `  pibot-contract: ${JSON.stringify(JSON.stringify(CONTRACT))}`,
+  `  b4drobot-name: "${NAME}"`,
+  '  b4drobot-version: "1"',
+  `  b4drobot-contract: ${JSON.stringify(JSON.stringify(CONTRACT))}`,
   "---",
   "",
   `# ${NAME}`,
@@ -83,7 +83,7 @@ async function approveAll(f: Fixture) {
 }
 
 function readDb<T>(f: Fixture, read: (db: DatabaseSync) => T): T {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
   try {
     return read(db);
   } finally {
@@ -101,12 +101,12 @@ async function crashSnapshot(f: Fixture, label: string) {
   const dir = join(f.root, `crash-${label}`);
   const sessions = join(data, "bots", f.researcher.id, "sessions");
   await mkdir(dir, { recursive: true });
-  readDb(f, (db) => db.exec(`VACUUM INTO '${join(dir, "pibot.db").replaceAll("'", "''")}'`));
+  readDb(f, (db) => db.exec(`VACUUM INTO '${join(dir, "b4drobot.db").replaceAll("'", "''")}'`));
   await cp(sessions, join(dir, "sessions"), { recursive: true });
   return async () => {
     for (const suffix of ["", "-wal", "-shm"])
-      await rm(join(data, `pibot.db${suffix}`), { force: true });
-    await copyFile(join(dir, "pibot.db"), join(data, "pibot.db"));
+      await rm(join(data, `b4drobot.db${suffix}`), { force: true });
+    await copyFile(join(dir, "b4drobot.db"), join(data, "b4drobot.db"));
     await rm(sessions, { recursive: true, force: true });
     await cp(join(dir, "sessions"), sessions, { recursive: true });
   };
@@ -178,7 +178,7 @@ export async function runResumeProbe(root: string) {
       name: "run_command",
       arguments: { command: `echo ${marker}` },
     });
-    const brief = `.pibot/out/${NAME}/${today()}/简报.md`;
+    const brief = `.b4drobot/out/${NAME}/${today()}/简报.md`;
     scenario.routes = {
       researcher: withToolDiscovery(
         [

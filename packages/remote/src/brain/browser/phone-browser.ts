@@ -2,15 +2,15 @@ import {
   BROWSER_REMOTE_PORT,
   type BrowserRemotePort,
   type BrowserRemoteTarget,
-} from "@pibot/browser-contract";
+} from "@b4drobot/browser-contract";
 import {
   type BrowserInputEvent,
   browserProfileKey,
   type MethodParams,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import type { RemoteBrowserInput } from "@pibot/remote-contract";
+} from "@b4drobot/protocol";
+import type { RemoteBrowserInput } from "@b4drobot/remote-contract";
 
 /**
  * No phone browser call for this long while watching or holding a takeover: the phone froze or

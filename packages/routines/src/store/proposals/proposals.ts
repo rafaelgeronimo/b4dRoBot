@@ -8,8 +8,8 @@ import {
   RoutineProposalPayloadSchema,
   RoutineProposalSchema,
   type WorkspaceSnapshot,
-} from "@pibot/protocol";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { readPage, transaction } from "@b4drobot/storage";
 import { RoutinesRepo } from "../definitions/routines.ts";
 
 const columns =

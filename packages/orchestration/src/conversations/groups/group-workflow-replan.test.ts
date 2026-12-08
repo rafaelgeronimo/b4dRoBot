@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Run } from "@pibot/protocol-base";
+import type { Run } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   GroupCyclesRepo,
@@ -12,7 +12,7 @@ import {
   PowerEventsRepo,
   RunEventsRepo,
   runMigrations,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import type { GroupService } from "./group-service.ts";
 import { GroupWorkflowDecisions } from "./group-workflow-decisions.ts";

@@ -2,9 +2,9 @@
  * 「恢复上一版」: writes back what the last automatic update replaced, for one Bot or one
  * group, and marks that version as dismissed so the next start does not undo the decision.
  */
-import { type Category, CategorySchema, type Level } from "@pibot/protocol";
-import { BotsRepo, GroupsRepo, transaction } from "@pibot/storage";
-import type { BuiltinChange } from "@pibot/teams-contract";
+import { type Category, CategorySchema, type Level } from "@b4drobot/protocol";
+import { BotsRepo, GroupsRepo, transaction } from "@b4drobot/storage";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import { BuiltinBaselinesRepo, BuiltinRecoveriesRepo } from "../../../store/index.ts";
 import { audit, type BuiltinUpdateDeps, missing, unavailable } from "./common.ts";
 

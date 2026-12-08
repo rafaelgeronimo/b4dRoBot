@@ -1,6 +1,6 @@
-import { AgentError } from "@pibot/agent";
-import { checkedImage } from "@pibot/brain/kit";
-import { type ImageContent, ImageContentSchema } from "@pibot/images-contract/full";
+import { AgentError } from "@b4drobot/agent";
+import { checkedImage } from "@b4drobot/brain/kit";
+import { type ImageContent, ImageContentSchema } from "@b4drobot/images-contract/full";
 
 export function validatedImages(images: ImageContent[]) {
   try {

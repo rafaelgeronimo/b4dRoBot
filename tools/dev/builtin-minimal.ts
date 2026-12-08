@@ -52,7 +52,7 @@ export function copyMinimalBuiltin(source: string, destination: string): void {
   ] as const) {
     mkdirSync(join(destination, kind), { recursive: true });
     for (const id of ids)
-      cpSync(join(source, kind, `${id}.pibot`), join(destination, kind, `${id}.pibot`), {
+      cpSync(join(source, kind, `${id}.b4drobot`), join(destination, kind, `${id}.b4drobot`), {
         recursive: true,
       });
   }

@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import styles from "../chat.module.css";
 
 export function JumpLatest({

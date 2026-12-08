@@ -1,5 +1,5 @@
 // Coordinates brain admission and producer shutdown before releasing durable state.
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   BrainWakeControlSchema,
   type createPeer,
@@ -8,8 +8,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type UiNavigation,
-} from "@pibot/protocol-base";
-import type { AuditRepo, BackgroundPreferencesRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { AuditRepo, BackgroundPreferencesRepo, BotsRepo } from "@b4drobot/storage";
 import type { BotService } from "../../conversations/bots/bot-service.ts";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import { abortable } from "../../core/abort.ts";
@@ -46,7 +46,7 @@ interface StartupContext {
   capabilities: LocalService;
   interactiveRequests: Set<Promise<unknown>>;
   interactiveDrainHealthy: boolean;
-  logger: import("@pibot/observability").Logger;
+  logger: import("@b4drobot/observability").Logger;
   peer: ReturnType<typeof createPeer<typeof KernelMethods, typeof KernelEvents>>;
   bots: BotsRepo;
   audit: AuditRepo;

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { IdSchema, type WorkflowBudget, WorkflowBudgetSchema } from "@pibot/protocol";
+import { IdSchema, type WorkflowBudget, WorkflowBudgetSchema } from "@b4drobot/protocol";
 
 export interface WorkflowRetirement {
   routineId: string;

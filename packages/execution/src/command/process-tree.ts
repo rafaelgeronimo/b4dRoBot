@@ -237,7 +237,7 @@ export function trackProcessTree(
         const reason = error instanceof ExecError ? (error.reason ?? error.code) : "unknown";
         process.emitWarning(
           `process snapshot failed (${reason}, attempt ${pollFailures}/${POLL_FAILURE_LIMIT})`,
-          "PibotProcessMonitor",
+          "B4drobotProcessMonitor",
         );
         checkCoverage();
       },

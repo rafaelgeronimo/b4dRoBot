@@ -1,4 +1,4 @@
-import { DesktopBackgroundMethods, type DesktopBackgroundResults } from "@pibot/protocol";
+import { DesktopBackgroundMethods, type DesktopBackgroundResults } from "@b4drobot/protocol";
 import {
   SettingsLine,
   SettingsRow,
@@ -6,13 +6,13 @@ import {
   type Tone,
   useSettings,
   waitRpc,
-} from "@pibot/renderer-kit";
-import { routineError, useRoutineAction } from "@pibot/routines/ui";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { routineError, useRoutineAction } from "@b4drobot/routines/ui";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 
-function backgroundBridge(): Window["pibot"]["background"] | undefined {
-  const bridge = window.pibot.background;
+function backgroundBridge(): Window["b4drobot"]["background"] | undefined {
+  const bridge = window.b4drobot.background;
   return bridge && typeof bridge.state === "function" && typeof bridge.restart === "function"
     ? bridge
     : undefined;

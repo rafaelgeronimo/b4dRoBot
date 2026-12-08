@@ -1,5 +1,5 @@
-import { useSettingsDialog, useT } from "@pibot/renderer-kit";
-import { CloseButton, type IconName, IconTile, type Tone } from "@pibot/ui";
+import { useSettingsDialog, useT } from "@b4drobot/renderer-kit";
+import { CloseButton, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type CSSProperties, type ReactNode, useId } from "react";
 import dialogStyles from "../settings/dialog.module.css";
 import styles from "./app-menu.module.css";

@@ -1,4 +1,4 @@
-import type { PatchFormatProblem } from "@pibot/execution";
+import type { PatchFormatProblem } from "@b4drobot/execution";
 
 /** Says which patch line broke which rule, so the model can fix that line instead of guessing. */
 export function patchFormatMessage(problem: PatchFormatProblem, line?: number): string {

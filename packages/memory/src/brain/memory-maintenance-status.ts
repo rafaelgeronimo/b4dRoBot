@@ -1,8 +1,8 @@
 // Projects local maintenance receipts through the existing read-only memory status RPC.
 import type { DatabaseSync } from "node:sqlite";
-import type { RegisterRpc } from "@pibot/brain/kit";
-import type { KernelMethodParams } from "@pibot/protocol-base";
-import { memoryStatus, readMemoryMaintenance } from "@pibot/storage";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import type { KernelMethodParams } from "@b4drobot/protocol-base";
+import { memoryStatus, readMemoryMaintenance } from "@b4drobot/storage";
 import { dayStart } from "./memory-extraction-attempt.ts";
 import type { MemoryService } from "./memory-service.ts";
 

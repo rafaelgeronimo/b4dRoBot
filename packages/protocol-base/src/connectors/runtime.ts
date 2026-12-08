@@ -40,7 +40,7 @@ export interface ConnectorRemoteTool {
 }
 
 /** Carried in the MCP input schema so catalog versioning also binds the language declaration. */
-export const CONNECTOR_INPUT_LANGUAGE = "x-pibot-input-language";
+export const CONNECTOR_INPUT_LANGUAGE = "x-b4drobot-input-language";
 export const ConnectorInputLanguageSchema = z.record(z.string(), z.literal("en"));
 
 export interface ConnectorToolPage {
@@ -48,10 +48,10 @@ export interface ConnectorToolPage {
   nextCursor?: string;
 }
 
-/** Request `_meta` entry carrying Pi Bot's idempotency key of one intended operation. */
-export const IDEMPOTENCY_KEY_META = "pibot/idempotencyKey";
+/** Request `_meta` entry carrying b4dRoBot's idempotency key of one intended operation. */
+export const IDEMPOTENCY_KEY_META = "b4drobot/idempotencyKey";
 /** Trusted built-in stdio services only: asks the owning connector to enter needs_auth. */
-export const CONNECTOR_AUTH_REQUIRED_META = "pibot/authRequired";
+export const CONNECTOR_AUTH_REQUIRED_META = "b4drobot/authRequired";
 
 /** In-process conversation context for trusted built-in plugins; never serialized over MCP wire. */
 export interface ConnectorCallContext {
@@ -120,7 +120,7 @@ export interface ConnectorConnection {
     args: Record<string, unknown>;
     signal: AbortSignal;
     /**
-     * Pi Bot's idempotency key of this operation, sent as request `_meta`
+     * b4dRoBot's idempotency key of this operation, sent as request `_meta`
      * (`IDEMPOTENCY_KEY_META`) where the transport supports it; the same key means the same
      * intended operation.
      */
@@ -255,7 +255,7 @@ export class ConnectorCallError extends Error {
   }
 }
 
-/** Host-authored explanation from Pi Bot's network filter, separate from service output. */
+/** Host-authored explanation from b4dRoBot's network filter, separate from service output. */
 export class ConnectorNetworkBlockedError extends ConnectorCallError {
   readonly displayMessage: string;
 

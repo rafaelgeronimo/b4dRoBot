@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   type BotNavigation,
   BotNavigationSchema,
@@ -8,8 +8,8 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
 import { BrowserWindow, dialog, Notification, shell } from "electron";
 import { allowedFile, selectedFolder } from "./host-paths.ts";
 import { revealFile } from "./reveal-file.ts";
@@ -95,7 +95,7 @@ export function createHostCapabilities(options: {
         );
       const result = await dialog.showOpenDialog(options.window, {
         properties: ["openFile"],
-        filters: [{ name: "Pi Bot", extensions: ["pibot"] }],
+        filters: [{ name: "b4dRoBot", extensions: ["b4drobot"] }],
       });
       return result.canceled ? null : (result.filePaths[0] ?? null);
     },
@@ -110,7 +110,7 @@ export function createHostCapabilities(options: {
         );
       const result = await dialog.showSaveDialog(options.window, {
         defaultPath: teamExportFilename(defaultName),
-        filters: [{ name: "Pi Bot", extensions: ["pibot"] }],
+        filters: [{ name: "b4dRoBot", extensions: ["b4drobot"] }],
         properties: ["showOverwriteConfirmation"],
       });
       return result.canceled ? null : (result.filePath ?? null);

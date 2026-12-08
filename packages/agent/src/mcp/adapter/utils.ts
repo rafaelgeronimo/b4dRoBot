@@ -1,10 +1,10 @@
 // Derived from nicobailon/pi-mcp-adapter@5.3.1 (commit efe943e637e503e10af382d0ace1aec834989c69), MIT.
 // Copyright (c) 2026 Nico Bailon. Full license: packages/agent/src/mcp/adapter/LICENSE.
-// Modified by Pi Bot: host temp directories, global caches and environment switches removed; files and redaction go through Pi Bot ports.
+// Modified by b4dRoBot: host temp directories, global caches and environment switches removed; files and redaction go through b4dRoBot ports.
 // Upstream file: utils.ts
 // Cut: JSONC parsing (brain-side import contract owns manifest parsing), TUI/CLI entry
 // helpers, OS open/exec helpers, `!command` secret execution and `${ENV}` interpolation
-// (Pi Bot resolves secrets via SecretStore and never inherits the host environment),
+// (b4dRoBot resolves secrets via SecretStore and never inherits the host environment),
 // bearer/OAuth token resolution, TUI status formatting, UI stream mode extraction.
 import type { McpToolAnnotations } from "./types.ts";
 
@@ -131,7 +131,7 @@ export function truncateAtWord(text: string, target: number): string {
   return `${truncated}...`;
 }
 
-/** Request `_meta` key that lets MCP servers correlate a call with the Pi tool call that made it. */
+/** Request `_meta` key that lets MCP servers correlate a call with the RoBot tool call that made it. */
 export const TOOL_CALL_ID_REQUEST_META_KEY = "pi-mcp-adapter/toolCallId";
 
 export function withToolCallIdMeta(

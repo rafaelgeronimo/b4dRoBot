@@ -1,6 +1,6 @@
-import { useT } from "@pibot/renderer-kit";
-import { CloseButton, IconTile, type IconTileProps } from "@pibot/ui";
-import { ChangesIcon } from "@pibot/workspaces/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { CloseButton, IconTile, type IconTileProps } from "@b4drobot/ui";
+import { ChangesIcon } from "@b4drobot/workspaces/ui";
 import { type ReactNode, useEffect, useRef } from "react";
 import styles from "./side-pane.module.css";
 import type { SidePaneControl, SidePaneTab } from "./use-side-pane.ts";

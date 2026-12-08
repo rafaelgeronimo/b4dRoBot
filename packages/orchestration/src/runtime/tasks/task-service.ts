@@ -1,18 +1,18 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import type {
   LocalService,
   QueueInput,
   RunQueue,
   ToolRunContext,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   ACTIVE_TASK_STATUSES,
   BudgetExceededError,
   type BudgetService,
   TASK_CONTINUATION_PREFIX,
   TASK_TREE_MAX,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type ExecutionScope,
   type ReviewProfile,
@@ -23,7 +23,7 @@ import {
   type TaskSpawn,
   TaskSpawnSchema,
   type TaskSummary,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   MessagesRepo,
@@ -33,7 +33,7 @@ import {
   TaskRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { TaskAuthorityService } from "./task-authority.ts";
 import { TaskContinuations } from "./task-continuations.ts";
 import { TaskInputDelivery } from "./task-input-delivery.ts";

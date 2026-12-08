@@ -3,9 +3,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { SearchStatusError, type searchJson } from "@pibot/execution";
-import { createRedactor, type SecretCipher } from "@pibot/secrets";
-import { openDatabase, runMigrations } from "@pibot/storage";
+import { SearchStatusError, type searchJson } from "@b4drobot/execution";
+import { createRedactor, type SecretCipher } from "@b4drobot/secrets";
+import { openDatabase, runMigrations } from "@b4drobot/storage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { failure } from "./search-run.ts";
 import { SearchService } from "./search-service.ts";
@@ -21,8 +21,8 @@ const KEY = "opaque-test-credential-1234";
 let dir: string;
 let db: DatabaseSync;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "pibot-youcom-"));
-  db = openDatabase(join(dir, "pibot.db"));
+  dir = mkdtempSync(join(tmpdir(), "b4drobot-youcom-"));
+  db = openDatabase(join(dir, "b4drobot.db"));
   runMigrations(db);
 }, 30_000);
 afterEach(() => {
@@ -69,7 +69,7 @@ describe("You.com search provider", () => {
     const search = service(http as unknown as typeof searchJson);
     await search.set({ provider: "you" });
     search.disclose("you");
-    const results = await search.query("pi bot", 51, new AbortController().signal);
+    const results = await search.query("b4drobot", 51, new AbortController().signal);
     expect(results).toEqual([
       expect.objectContaining({
         title: "A page",
@@ -83,7 +83,7 @@ describe("You.com search provider", () => {
     expect(call?.body).toBeUndefined();
     expect(call?.headers).toEqual({
       accept: "application/json",
-      "User-Agent": "youdotcom-integration/w01fb0ss-pibot",
+      "User-Agent": "b4dRoBot",
     });
   });
 
@@ -101,7 +101,7 @@ describe("You.com search provider", () => {
     expect(call?.method).toBe("POST");
     expect(call?.headers).toEqual({
       accept: "application/json",
-      "User-Agent": "youdotcom-integration/w01fb0ss-pibot",
+      "User-Agent": "b4dRoBot",
       "Content-Type": "application/json",
       "X-API-Key": KEY,
     });

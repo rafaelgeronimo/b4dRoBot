@@ -10,7 +10,7 @@ import {
   type GrantScope,
   localServiceTarget,
   type PermissionsSettings,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { dangerousReasons } from "../commands/dangerous.ts";
 import { curlFollowsRedirects } from "../commands/options/curl-options.ts";
 import { type ScriptInputs, type ScriptSource, skillTokenScript } from "../commands/scripts.ts";
@@ -27,7 +27,7 @@ import {
   isLoopbackOrUnspecifiedAddress,
   isProxyFakeIp,
   isPublicIpAddress,
-  matchesPibotServiceEndpoint,
+  matchesB4drobotServiceEndpoint,
   privateNetworkOrigin,
 } from "../targets/private-network.ts";
 import { website } from "../targets/web.ts";
@@ -638,10 +638,10 @@ async function webRequestFacts(
     result.facts.push({ kind: "network", value: parsed.href });
     return { result: deny(result, reason, trace), incomplete: false };
   };
-  // Cloud metadata endpoints and Pi Bot's own services are always hard-denied (never approvable).
+  // Cloud metadata endpoints and b4dRoBot's own services are always hard-denied (never approvable).
   if (isCloudMetadataHost(host)) return hardDeny("cloud_metadata_denied");
-  if (matchesPibotServiceEndpoint(host, port, input.pibotServiceEndpoints))
-    return hardDeny("pibot_local_service_denied");
+  if (matchesB4drobotServiceEndpoint(host, port, input.b4drobotServiceEndpoints))
+    return hardDeny("b4drobot_local_service_denied");
   const privateResult = (origin: string): RequestFacts => {
     result.url = parsed.href;
     result.facts.push({ kind: "network", value: origin });
@@ -680,10 +680,10 @@ async function webRequestFacts(
           return hardDeny("cloud_metadata_denied");
         if (
           answers.some(({ address }) =>
-            matchesPibotServiceEndpoint(address, port, input.pibotServiceEndpoints),
+            matchesB4drobotServiceEndpoint(address, port, input.b4drobotServiceEndpoints),
           )
         )
-          return hardDeny("pibot_local_service_denied");
+          return hardDeny("b4drobot_local_service_denied");
         if (answers.some(({ address }) => isLoopbackOrUnspecifiedAddress(address)))
           return hardDeny("local_network_denied");
         if (staticOrigin) {

@@ -1,4 +1,4 @@
-import type { Acceptance, Bot, Deliverable, SkillContract } from "@pibot/protocol-base";
+import type { Acceptance, Bot, Deliverable, SkillContract } from "@b4drobot/protocol-base";
 import type { PlanIssue } from "./group-plan-validation.ts";
 import { withVerdictRequirement } from "./group-plan-verdicts.ts";
 

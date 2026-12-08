@@ -1,11 +1,11 @@
 // Own the headless brain and its exclusive data-directory claim.
 import { lstat, mkdir, open, realpath, unlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { startBrain } from "@pibot/brain-app";
-import type { ExecutionTarget } from "@pibot/execution";
-import { sameFile } from "@pibot/execution/file-identity";
-import type { ExecutionLocationTarget } from "@pibot/protocol";
-import { createPeer, Events, Methods, type Peer } from "@pibot/protocol";
+import type { startBrain } from "@b4drobot/brain-app";
+import type { ExecutionTarget } from "@b4drobot/execution";
+import { sameFile } from "@b4drobot/execution/file-identity";
+import type { ExecutionLocationTarget } from "@b4drobot/protocol";
+import { createPeer, Events, Methods, type Peer } from "@b4drobot/protocol";
 import { appDataDirReason } from "./data-dir-guard.ts";
 import { cliHost } from "./host.ts";
 import { portPair } from "./port-pair.ts";
@@ -82,7 +82,7 @@ export function createHeadless(
     const claimed = await claimDirectory(resolve(dataDir));
     release = claimed.release;
     if (closing) return;
-    const { startBrain } = await import("@pibot/brain-app");
+    const { startBrain } = await import("@b4drobot/brain-app");
     if (closing) return;
     brain = await startBrain({
       port: brainPort,

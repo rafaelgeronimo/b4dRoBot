@@ -1,7 +1,7 @@
-import type { Bot } from "@pibot/protocol";
-import { botPanelStyles as styles, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { useBuiltinCatalog } from "@pibot/teams/ui";
-import { IconTile, Switch } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { botPanelStyles as styles, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { useBuiltinCatalog } from "@b4drobot/teams/ui";
+import { IconTile, Switch } from "@b4drobot/ui";
 import { useAutoCheck } from "./use-auto-check.ts";
 
 /** Automatic checks belong to the Bot; the header menu now contains conversation actions. */

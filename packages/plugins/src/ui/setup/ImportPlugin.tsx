@@ -3,7 +3,7 @@ import {
   type ConnectorAccess,
   ConnectorEnvNameSchema,
   missingPluginConfigValue,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
@@ -11,8 +11,8 @@ import {
   useRpcEvent,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { ConnectorPanel } from "../page/ConnectorPanel.tsx";
 import drawerStyles from "../page/connections/drawer.module.css";

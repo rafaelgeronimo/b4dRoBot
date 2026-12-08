@@ -1,4 +1,4 @@
-# @pibot/observability
+# @b4drobot/observability
 
 `createLogger({ dir, redactor, dev? })` 返回 `info / warn / error`，每个方法接受字符串并同步追加一行 JSON；字段为 `timestamp`、`level`、`message`。成功返回表示追加已完成，无需 close 或 flush；不承诺 fsync。文件和时间戳均使用 UTC，文件名为 `YYYY-MM-DD.log`。
 
@@ -8,4 +8,4 @@
 
 `dev` 默认读取 `NODE_ENV === "development"`，宿主可显式传入开发标记。开发模式分别镜像到 `console.info / warn / error`，生产模式只写文件。不依赖 Electron，不访问用户数据目录以外的隐式路径，不发送网络请求。
 
-依赖仅为现有工作区 `@pibot/secrets`，精确指定 `workspace:0.0.0`，仅导入 Redactor 类型。
+依赖仅为现有工作区 `@b4drobot/secrets`，精确指定 `workspace:0.0.0`，仅导入 Redactor 类型。

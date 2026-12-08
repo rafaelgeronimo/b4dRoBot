@@ -2,9 +2,9 @@ import {
   CloudCredentialsSchema,
   type MethodParams,
   type Provider,
-} from "@pibot/models-contract/full";
-import { AppSelect, setupStyles as styles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+} from "@b4drobot/models-contract/full";
+import { AppSelect, setupStyles as styles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { requirePeer, writeCredential } from "../../setup/operations.ts";
 import authStyles from "./auth-forms.module.css";

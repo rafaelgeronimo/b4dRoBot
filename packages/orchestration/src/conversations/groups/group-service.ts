@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime, LocalToolCall, LocalToolResult, PromptContext } from "@pibot/agent";
+import type { AgentRuntime, LocalToolCall, LocalToolResult, PromptContext } from "@b4drobot/agent";
 import type {
   BrainRedactor,
   ChatConfirmation,
@@ -12,7 +12,7 @@ import type {
   ToolRunContext,
   UserMessageDisplay,
   WorkflowRun,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   abortable,
   activeGroup,
@@ -25,8 +25,8 @@ import {
   validateModelOverride,
   windowsDisplayPath,
   withModelOverride,
-} from "@pibot/brain/orchestration-kit";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/brain/orchestration-kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   type EventTable,
   type Group,
@@ -43,7 +43,7 @@ import {
   RpcError,
   RpcErrorCodes,
   type Run,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -56,7 +56,7 @@ import {
   MessagesRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { archiveGroup, restoreGroup } from "./group-archive.ts";
 import { resumePausedAssignments } from "./group-assignment-resume.ts";
 import { GroupAutoVerification } from "./group-auto-verification.ts";
@@ -299,7 +299,7 @@ export class GroupService implements CollaborationPort {
   }
   observePdf(
     context: ToolRunContext,
-    progress: NonNullable<import("@pibot/protocol-base").AuditDetail["pdfProgress"]>,
+    progress: NonNullable<import("@b4drobot/protocol-base").AuditDetail["pdfProgress"]>,
     path: string,
     readable: boolean,
   ) {
@@ -316,7 +316,7 @@ export class GroupService implements CollaborationPort {
   }
   deliveryRun(
     context: ToolRunContext,
-    workflow?: import("@pibot/brain/orchestration-kit").WorkflowRun,
+    workflow?: import("@b4drobot/brain/orchestration-kit").WorkflowRun,
   ) {
     return this.handoffs.deliveryRun(context, workflow);
   }
@@ -736,7 +736,7 @@ export class GroupService implements CollaborationPort {
         : {}),
       ...(selection?.thinkingLevel ? { thinkingLevel: selection.thinkingLevel } : {}),
     };
-    // An external agent Bot thinks in its own program and account; it has no Pi Bot model.
+    // An external agent Bot thinks in its own program and account; it has no b4dRoBot model.
     if (bot && !bot.archivedAt && bot.kind === "agent")
       return {
         bot,

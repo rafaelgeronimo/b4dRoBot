@@ -3,8 +3,8 @@ import {
   type ConnectionAvailability,
   type ConnectionTarget,
   IdSchema,
-} from "@pibot/plugins-contract/full";
-import { connectionConfirmation } from "@pibot/policy";
+} from "@b4drobot/plugins-contract/full";
+import { connectionConfirmation } from "@b4drobot/policy";
 import type { ConnectorsRepo, PluginsRepo } from "../../store/index.ts";
 import { isManagedNotionRead } from "../../store/notion-tools.ts";
 import type { PluginRegistry } from "../apps/registry.ts";

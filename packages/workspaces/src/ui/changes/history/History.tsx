@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { useSettings } from "@pibot/renderer-kit";
-import type { ChangeCommit } from "@pibot/workspaces-contract/full";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { useSettings } from "@b4drobot/renderer-kit";
+import type { ChangeCommit } from "@b4drobot/workspaces-contract/full";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../changes.module.css";
 import { pluralCount } from "../diff/FileList.tsx";

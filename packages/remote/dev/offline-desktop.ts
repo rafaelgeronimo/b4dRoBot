@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as wait } from "node:timers/promises";
-import { createPeer, Events, Methods, type Port } from "@pibot/protocol";
+import { createPeer, Events, Methods, type Port } from "@b4drobot/protocol";
 import { startFakeLlm } from "../../../tools/fake-llm/index.ts";
 import type { Reply } from "../../../tools/fake-llm/scenario.ts";
 import { startBrain } from "../../brain-app/src/index.ts";
@@ -36,7 +36,7 @@ export interface ModelRequest {
 }
 
 export async function startOfflineDesktop(script: Reply[]) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-a53-offline-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-a53-offline-")));
   const dataDir = join(root, "data");
   const requests: ModelRequest[] = [];
   const model = await startFakeLlm({
@@ -113,7 +113,7 @@ export async function startOfflineDesktop(script: Reply[]) {
     modelProvider: provider.id,
     modelId: OFFLINE_MODEL,
     thinkingLevel: "off",
-    systemPrompt: `You are Pi, a careful helper on the user's devices. ${PERSONA_MARKER}. You explain results plainly.`,
+    systemPrompt: `You are RoBot, a careful helper on the user's devices. ${PERSONA_MARKER}. You explain results plainly.`,
   });
   await desktop.call("memory.manage", {
     scope: "user",
@@ -140,7 +140,7 @@ export async function startOfflineDesktop(script: Reply[]) {
     () => desktop.call("devices.pairStatus", { id: pairing.id }),
     (v) => v.status === "paired",
   );
-  const db = new DatabaseSync(join(dataDir, "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(dataDir, "b4drobot.db"), { readOnly: true });
   const desktopId = String(
     (db.prepare("SELECT desktop_id FROM remote_settings").get() as { desktop_id: string })
       .desktop_id,

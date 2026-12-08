@@ -1,7 +1,14 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { Workplaces } from "@pibot/protocol";
-import { AppSelect, BotAvatar, useAction, useT, useWorkspace, waitRpc } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Workplaces } from "@b4drobot/protocol";
+import {
+  AppSelect,
+  BotAvatar,
+  useAction,
+  useT,
+  useWorkspace,
+  waitRpc,
+} from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import type { GroupSnapshot } from "../data.ts";
 import styles from "../group.module.css";

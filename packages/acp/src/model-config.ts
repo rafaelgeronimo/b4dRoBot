@@ -1,14 +1,14 @@
 import type { SessionConfigOption } from "@agentclientprotocol/sdk";
-import { resolveThinkingLevel } from "@pibot/protocol-base/thinking";
+import { resolveThinkingLevel } from "@b4drobot/protocol-base/thinking";
 import type { AcpBot, AcpDefaultModel, AcpRuntimePort, AcpThinkingLevel } from "./types.ts";
 
 /*
  * ACP session config option "model" (category model): which model the session's Bot runs on.
- * Setting it changes that Bot's model in Pi Bot — the same switch as the Bot settings panel, so
+ * Setting it changes that Bot's model in b4dRoBot — the same switch as the Bot settings panel, so
  * it shows there and applies to the Bot's other topics too. Maintainers 2026-11-04: the
  * self-iteration workflow keeps 小栈 on its main model and switches to a fallback when the main one
  * keeps failing.
- * Options are the models Pi Bot can run now (configured providers only).
+ * Options are the models b4dRoBot can run now (configured providers only).
  */
 
 export const MODEL_CONFIG_ID = "model";
@@ -82,8 +82,8 @@ export function extraConfig(
       offered.unshift({ value: current, name: current || "Not set" });
     extra.push({
       id: DEFAULT_MODEL_CONFIG_ID,
-      name: "Pi Bot default model",
-      category: "_pibot_default_model",
+      name: "b4dRoBot default model",
+      category: "_b4drobot_default_model",
       type: "select",
       currentValue: current,
       options: offered,
@@ -120,7 +120,7 @@ export function modelConfig(
   const offered = options.map(({ value, name }) => ({ value, name }));
   // A Bot on the app's default model has no own choice; show that instead of a wrong pick.
   if (!options.some((option) => option.value === current))
-    offered.unshift({ value: current, name: current ? current : "Pi Bot default" });
+    offered.unshift({ value: current, name: current ? current : "b4dRoBot default" });
   return [
     {
       id: MODEL_CONFIG_ID,

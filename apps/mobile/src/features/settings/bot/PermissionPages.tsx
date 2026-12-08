@@ -1,6 +1,6 @@
-import { topicGrantLabel } from "@pibot/client-core";
-import { commandNetworkNoteKey } from "@pibot/i18n";
-import type { Category, GrantListItem, Level } from "@pibot/protocol";
+import { topicGrantLabel } from "@b4drobot/client-core";
+import { commandNetworkNoteKey } from "@b4drobot/i18n";
+import type { Category, GrantListItem, Level } from "@b4drobot/protocol";
 import { useState } from "react";
 import { View } from "react-native";
 import { useMobileSelector, useSharedText, useText } from "../../../runtime/context.tsx";

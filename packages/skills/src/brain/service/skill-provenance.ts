@@ -1,4 +1,4 @@
-import type { SkillProvenance } from "@pibot/agent";
+import type { SkillProvenance } from "@b4drobot/agent";
 import type { SkillRecord } from "../../store/skills/skills.ts";
 
 /**

@@ -1,6 +1,6 @@
-import { type Bot, type BuiltinRoleView, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { hostPlatform, useAction, useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Icon } from "@pibot/ui";
+import { type Bot, type BuiltinRoleView, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { hostPlatform, useAction, useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { useEffect, useId, useState } from "react";
 import styles from "./builtin.module.css";
 import {

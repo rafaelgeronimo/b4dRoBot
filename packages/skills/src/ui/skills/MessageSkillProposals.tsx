@@ -1,6 +1,6 @@
-import { useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import type { SkillProposal } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { useRpc, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import type { SkillProposal } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SkillProposalCard } from "./SkillProposalCard.tsx";
 import styles from "./skills.module.css";

@@ -1,12 +1,12 @@
-import { createTranslator, resolveLanguage } from "@pibot/i18n";
-import { type NetworkProxyConfig, type Settings, SettingsSchema } from "@pibot/protocol";
-import { SettingsContext, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
+import { type NetworkProxyConfig, type Settings, SettingsSchema } from "@b4drobot/protocol";
+import { SettingsContext, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useStartupDisplay } from "./startup-display.tsx";
 
 const appearanceSchema = SettingsSchema.pick({ language: true, theme: true });
-const appearanceKey = "pibot.appearance";
+const appearanceKey = "b4drobot.appearance";
 
 function readAppearance(): Pick<Settings, "language" | "theme"> {
   try {

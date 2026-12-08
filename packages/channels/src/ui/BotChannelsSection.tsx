@@ -1,7 +1,7 @@
-import type { ChannelAccount, ChannelAlias } from "@pibot/channels-contract";
-import type { Bot } from "@pibot/protocol";
-import { NavigationContext, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+import type { ChannelAccount, ChannelAlias } from "@b4drobot/channels-contract";
+import type { Bot } from "@b4drobot/protocol";
+import { NavigationContext, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import { useCallback, useContext, useEffect, useState } from "react";
 import styles from "./channels.module.css";
 

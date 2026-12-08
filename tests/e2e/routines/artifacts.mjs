@@ -25,8 +25,8 @@ for (const name of main) {
   const code = await readFile(join(out, "main", name), "utf8");
   for (const marker of [
     "createRoutineDevControl",
-    "PIBOT_ROUTINE_TEST_ONLY",
-    ".pibot-routine-control.json",
+    "B4DROBOT_ROUTINE_TEST_ONLY",
+    ".b4drobot-routine-control.json",
   ])
     assert(!code.includes(marker), "Production dev handler must be absent");
 }

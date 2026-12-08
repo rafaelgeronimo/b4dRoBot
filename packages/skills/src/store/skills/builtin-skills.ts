@@ -1,5 +1,5 @@
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { IdSchema } from "@pibot/skills-contract/full";
+import { IdSchema } from "@b4drobot/skills-contract/full";
 import { parseSkillRecord, type SkillRecord, skillColumns } from "./skills.ts";
 
 export interface BuiltinState {

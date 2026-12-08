@@ -25,7 +25,7 @@ export async function startLinuxDaemon(
     detached: true,
     stdio: "ignore",
     shell: false,
-    env: { ...process.env, PIBOT_DATA_DIR: dataDir },
+    env: { ...process.env, B4DROBOT_DATA_DIR: dataDir },
   });
   const spawned = new Promise<void>((resolve, reject) => {
     child.once("spawn", resolve);

@@ -1,5 +1,5 @@
-import { OUTPUT_ROOT_SEGMENTS } from "@pibot/brain/kit";
-import type { Routine, RoutineOutput, RoutineRun } from "@pibot/protocol";
+import { OUTPUT_ROOT_SEGMENTS } from "@b4drobot/brain/kit";
+import type { Routine, RoutineOutput, RoutineRun } from "@b4drobot/protocol";
 
 type Granularity = Exclude<RoutineOutput["period"], "auto">;
 
@@ -85,6 +85,6 @@ export function folderName(name: string) {
 export function outputSegments(routine: Pick<Routine, "name" | "output">) {
   return routine.output.folder
     ? routine.output.folder.split("/")
-    : // Default artifact root (`.pibot/out`); the routine's own folder goes below.
+    : // Default artifact root (`.b4drobot/out`); the routine's own folder goes below.
       [...OUTPUT_ROOT_SEGMENTS, folderName(routine.name)];
 }

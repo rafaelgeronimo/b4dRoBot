@@ -1,4 +1,4 @@
-import { streamPortable } from "@pibot/agent/portable";
+import { streamPortable } from "@b4drobot/agent/portable";
 import {
   createContext,
   type ReactNode,

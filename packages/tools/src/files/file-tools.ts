@@ -1,6 +1,6 @@
 import { basename, extname } from "node:path";
-import { boundFileDiff, ExecError, owningWriteRoot } from "@pibot/execution";
-import type { AuditDetail } from "@pibot/protocol-base";
+import { boundFileDiff, ExecError, owningWriteRoot } from "@b4drobot/execution";
+import type { AuditDetail } from "@b4drobot/protocol-base";
 import {
   type PreparedToolView,
   redactValue,
@@ -133,7 +133,7 @@ export async function executeFileTool(
     const content = json(runtime, result);
     const skill = runtime.markSkillUsed(path);
     if (!skill) return { text: content };
-    // After the JSON and labelled as Pi Bot's own check, so it never reads as skill text.
+    // After the JSON and labelled as b4dRoBot's own check, so it never reads as skill text.
     const note = await runtime.skillReadNote?.(path, signal);
     const text = note ? `${content}\n\n${note}` : content;
     return {

@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { acpAttachError, attachAcp } from "@pibot/sdk/node";
-import { resolveDataDir } from "@pibot/storage/data-dir";
+import { acpAttachError, attachAcp } from "@b4drobot/sdk/node";
+import { resolveDataDir } from "@b4drobot/storage/data-dir";
 
 /** The development CLI may attach only to the desktop build emitted by this checkout. */
 async function localBuildIdentity() {
@@ -63,9 +63,9 @@ export async function runAcpAttach() {
       code === "version_mismatch"
         ? " (build this checkout first: pnpm build)"
         : code === "app_not_running"
-          ? " (open Pi Bot first, or use --data for standalone mode)"
+          ? " (open b4dRoBot first, or use --data for standalone mode)"
           : "";
-    process.stderr.write(`pibot acp: ${code}${hint}\n`);
+    process.stderr.write(`b4drobot acp: ${code}${hint}\n`);
     return 1;
   } finally {
     process.off("SIGINT", interrupt);

@@ -29,15 +29,15 @@ export async function bundleRunner(
       minify: true,
       treeShaking: true,
       define: {
-        __PIBOT_RUNNER_VERSION__: JSON.stringify(version),
-        __PIBOT_RUNNER_RESOURCES_SHA256__: JSON.stringify(digest),
-        __PIBOT_RUNNER_FIXTURE__: JSON.stringify(fixture),
-        ...(!main ? { "import.meta.url": "__pibotImportUrl" } : {}),
+        __B4DROBOT_RUNNER_VERSION__: JSON.stringify(version),
+        __B4DROBOT_RUNNER_RESOURCES_SHA256__: JSON.stringify(digest),
+        __B4DROBOT_RUNNER_FIXTURE__: JSON.stringify(fixture),
+        ...(!main ? { "import.meta.url": "__b4drobotImportUrl" } : {}),
       },
       banner: {
         js: main
-          ? 'import { createRequire as __pibotRequire, isBuiltin as __pibotBuiltin } from "node:module"; const __pibotNodeRequire = __pibotRequire(import.meta.url); const require = (id) => { if (!__pibotBuiltin(id)) throw new Error("runner_external_module_unavailable"); return __pibotNodeRequire(id); };'
-          : 'const __pibotImportUrl = require("node:url").pathToFileURL(__filename).href;',
+          ? 'import { createRequire as __b4drobotRequire, isBuiltin as __b4drobotBuiltin } from "node:module"; const __b4drobotNodeRequire = __b4drobotRequire(import.meta.url); const require = (id) => { if (!__b4drobotBuiltin(id)) throw new Error("runner_external_module_unavailable"); return __b4drobotNodeRequire(id); };'
+          : 'const __b4drobotImportUrl = require("node:url").pathToFileURL(__filename).href;',
       },
       plugins: [runnerResourcesPlugin(main)],
     });

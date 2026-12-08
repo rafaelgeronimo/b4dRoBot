@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
-import { GroupDecisionCategorySchema, UserQuestionPauseSchema } from "@pibot/protocol-base";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
+import { GroupDecisionCategorySchema, UserQuestionPauseSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   type ChannelAccountRecord,
@@ -201,7 +201,7 @@ export class QuestionCards {
     const t = this.t();
     const bot =
       (await this.directory.name({ kind: "bot", botId }, this.signal).catch(() => undefined)) ??
-      "Pi";
+      "RoBot";
     const question = item.pause.question;
     const fixedOptions = item.pause.fixedOptions === true;
 

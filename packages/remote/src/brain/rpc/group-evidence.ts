@@ -12,7 +12,7 @@ import {
   PREVIEW_DATA_CHUNK,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 type Dispatch = (
   method: keyof typeof Methods,

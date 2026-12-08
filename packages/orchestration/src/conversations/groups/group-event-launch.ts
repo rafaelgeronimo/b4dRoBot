@@ -1,11 +1,11 @@
-import type { QueueInput } from "@pibot/brain/orchestration-kit";
+import type { QueueInput } from "@b4drobot/brain/orchestration-kit";
 import {
   abortable,
   groupApprovalResume,
   quotedPrompt,
   restoreWorkflow,
   validateImageInputs,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type Group,
   type GroupTask,
@@ -14,8 +14,8 @@ import {
   RpcError,
   type Run,
   UserQuestionPauseSchema,
-} from "@pibot/protocol-base";
-import { BotsRepo, type GroupEvent, MessagesRepo, RunRecoveryRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, type GroupEvent, MessagesRepo, RunRecoveryRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import { groupCompletionFacts } from "./group-completion-facts.ts";
 import { replyText } from "./group-continuation.ts";

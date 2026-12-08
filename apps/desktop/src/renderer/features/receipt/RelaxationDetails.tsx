@@ -1,7 +1,7 @@
-import { relaxationText, visibleRelaxations } from "@pibot/client-core";
-import type { PlanRelaxation } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { relaxationText, visibleRelaxations } from "@b4drobot/client-core";
+import type { PlanRelaxation } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 
 export function RelaxationDetails({ items }: { items: readonly PlanRelaxation[] }) {

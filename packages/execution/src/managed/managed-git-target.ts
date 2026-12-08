@@ -12,7 +12,7 @@ export interface ManagedCommitFile {
 /**
  * Managed Git on another machine. Group worktree code uses the local ManagedGit for
  * the desktop and this for a runner. Paths are the runner's own; write results carry what only
- * the runner could observe (the `.pibot/wt` folder it prepared on create).
+ * the runner could observe (the `.b4drobot/wt` folder it prepared on create).
  */
 export interface RemoteManagedGit {
   inspect(path: string, signal: AbortSignal): Promise<ManagedGitRepository>;

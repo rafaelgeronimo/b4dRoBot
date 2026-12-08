@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { IndependentBackgroundState } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { IndependentBackgroundState } from "@b4drobot/protocol";
 
 export type BackgroundPresentation = Pick<IndependentBackgroundState, "lifecycle" | "brainPhase">;
 

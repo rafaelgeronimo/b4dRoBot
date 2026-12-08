@@ -1,7 +1,7 @@
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Logger } from "@pibot/observability";
-import { DesktopStateSchema } from "@pibot/protocol-base/desktop-state";
+import type { Logger } from "@b4drobot/observability";
+import { DesktopStateSchema } from "@b4drobot/protocol-base/desktop-state";
 
 export interface Bounds {
   x?: number;

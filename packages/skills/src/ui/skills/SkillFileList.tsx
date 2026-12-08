@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useState } from "react";
 import { type FileRow, fileTree, sizeText, skillError, type TreeRow } from "./presentation.ts";
 import styles from "./skills.module.css";

@@ -1,5 +1,5 @@
-import { type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { Button, Icon, IconButton, IconTile } from "@pibot/ui";
+import { type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { Button, Icon, IconButton, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { hostPlatform } from "../host/platform.ts";
 import { useRpc } from "../rpc/context.ts";

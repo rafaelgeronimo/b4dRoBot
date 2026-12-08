@@ -1,4 +1,4 @@
-import { ImageDeliverySchema, type Message } from "@pibot/protocol";
+import { ImageDeliverySchema, type Message } from "@b4drobot/protocol";
 
 /** Old replies included the same saved paths as the delivery card; preserve all other text. */
 export function imageMessageContent(message: Message) {

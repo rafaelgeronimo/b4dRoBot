@@ -13,9 +13,9 @@ import {
   connectorEndpointSite,
   IdSchema,
   type PluginInstallation,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo } from "@pibot/storage";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { connectorConflict, connectorMissing } from "./connector-records.ts";
 

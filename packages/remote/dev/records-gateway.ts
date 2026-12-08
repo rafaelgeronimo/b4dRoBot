@@ -2,7 +2,7 @@
 // gateway (allowlist, parameter checks, 3-day window, page caps, frame limit) on an in-memory
 // wire, in front of a scripted kernel. No brain, relay, encryption or network is involved.
 import { randomUUID } from "node:crypto";
-import { createPeer, Events, Methods, type Port } from "@pibot/protocol";
+import { createPeer, Events, Methods, type Port } from "@b4drobot/protocol";
 import type { PhoneBrowser } from "../src/brain/browser/phone-browser.ts";
 import { PhoneEventBuffer } from "../src/brain/rpc/event-buffer.ts";
 import { phoneGateway } from "../src/brain/rpc/gateway.ts";

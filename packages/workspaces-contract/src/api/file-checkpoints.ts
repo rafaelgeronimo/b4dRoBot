@@ -3,7 +3,7 @@ import {
   FileCheckpointSchema,
   FileRestoreSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const target = ChangesTargetSchema;

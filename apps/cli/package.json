@@ -1,13 +1,13 @@
 {
-  "name": "@pibot/cli",
+  "name": "@b4drobot/cli",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "bin": {
-    "pibot": "./bin/pibot.mjs"
+    "b4drobot": "./bin/b4drobot.mjs"
   },
   "exports": {
     "./headless": "./src/headless.ts"
@@ -16,13 +16,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/acp": "workspace:*",
-    "@pibot/brain-app": "workspace:*",
-    "@pibot/execution": "workspace:*",
-    "@pibot/plugin-sdk": "workspace:0.0.0",
-    "@pibot/protocol": "workspace:*",
-    "@pibot/sdk": "workspace:0.0.0",
-    "@pibot/storage": "workspace:*",
+    "@b4drobot/acp": "workspace:*",
+    "@b4drobot/brain-app": "workspace:*",
+    "@b4drobot/execution": "workspace:*",
+    "@b4drobot/plugin-sdk": "workspace:0.0.0",
+    "@b4drobot/protocol": "workspace:*",
+    "@b4drobot/sdk": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:*",
     "zod": "4.6.5"
   }
 }

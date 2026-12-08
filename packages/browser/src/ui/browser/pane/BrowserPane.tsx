@@ -1,14 +1,14 @@
-import type { BrowserInputEvent, BrowserState } from "@pibot/browser-contract/full";
+import type { BrowserInputEvent, BrowserState } from "@b4drobot/browser-contract/full";
 import {
   BROWSER_FRAME_FPS,
   BROWSER_FRAME_FPS_NARROW,
   browserBlockedReason,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import { botBrowserZh } from "@pibot/browser-contract/i18n";
-import { avatarColors, type Peer, useT, WorkspaceContext } from "@pibot/renderer-kit";
-import { Button, CloseButton, IconTile } from "@pibot/ui";
+} from "@b4drobot/browser-contract/full";
+import { botBrowserZh } from "@b4drobot/browser-contract/i18n";
+import { avatarColors, type Peer, useT, WorkspaceContext } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, IconTile } from "@b4drobot/ui";
 import {
   type CSSProperties,
   useCallback,

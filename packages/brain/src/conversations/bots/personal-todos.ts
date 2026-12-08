@@ -1,12 +1,12 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import {
   type PersonalTodo,
   PersonalTodoToolSchema,
   personalTodoBotColor,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { BotsRepo, PersonalTodosRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, PersonalTodosRepo, transaction } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import { externalRequest } from "../../core/external-request.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
@@ -99,7 +99,7 @@ export function executePersonalTodo(
         );
   return {
     text: JSON.stringify(
-      redactValue({ scope: "pibot_personal_todos", result }, local.deps.redactor),
+      redactValue({ scope: "b4drobot_personal_todos", result }, local.deps.redactor),
     ),
   };
 }

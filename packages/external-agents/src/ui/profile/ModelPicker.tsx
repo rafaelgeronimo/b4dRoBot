@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Switch } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Switch } from "@b4drobot/ui";
 import { useId, useMemo } from "react";
 import styles from "../agents/agents.module.css";
 import { closestVariant, modelFamilies, parseVariant, variantControls } from "./model-variants.ts";

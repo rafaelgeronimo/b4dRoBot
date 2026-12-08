@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
-import type { LoginInteraction } from "@pibot/agent";
-import { registerSecretText } from "@pibot/brain/kit";
+import type { LoginInteraction } from "@b4drobot/agent";
+import { registerSecretText } from "@b4drobot/brain/kit";
 import {
   CHATGPT_CODEX_PROVIDER,
   type LoginStep,
   LoginStepSchema,
   RpcError,
-} from "@pibot/models-contract/full";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/models-contract/full";
+import type { Redactor } from "@b4drobot/secrets";
 
 const CALLBACK_PATH = "/auth/callback";
 /** pi's legacy Codex login: the Codex CLI's public client id and its fixed loopback redirect. */
@@ -17,7 +17,7 @@ const CODEX_REDIRECT = "http://localhost:1455/auth/callback";
 /**
  * One interactive Sign in with ChatGPT attempt. The brain-side checks are independent of the
  * agent's: only OpenAI's authorize endpoint is opened, only a 127.0.0.1 loopback callback with
- * this attempt's state is accepted, and the registration request names Pi Bot.
+ * this attempt's state is accepted, and the registration request names b4dRoBot.
  */
 export class LoginFlow {
   readonly controller = new AbortController();
@@ -130,9 +130,9 @@ export class LoginFlow {
         (url.pathname !== "/api/accounts/authorize" ||
           !state ||
           !clientId ||
-          // A first registration introduces Pi Bot; a re-sign-in uses the issued ID without a hint.
+          // A first registration introduces b4dRoBot; a re-sign-in uses the issued ID without a hint.
           (firstRegistration
-            ? url.searchParams.get("agent_name_hint") !== "Pi Bot"
+            ? url.searchParams.get("agent_name_hint") !== "b4dRoBot"
             : url.searchParams.has("agent_name_hint")) ||
           callback.protocol !== "http:" ||
           callback.hostname !== "127.0.0.1" ||

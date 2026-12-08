@@ -1,4 +1,4 @@
-import { mediaMime } from "@pibot/protocol";
+import { mediaMime } from "@b4drobot/protocol";
 import { useEffect } from "react";
 import type { ViewerProps } from "./engine.ts";
 import { MediaPlayer } from "./MediaPlayer.tsx";

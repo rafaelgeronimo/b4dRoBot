@@ -1,7 +1,7 @@
 // Tool dispatch table for the Douyin built-in plugin.
 // Sign-in happens in Connection Details; any tool called without a signed-in account throws
 // ConnectorAuthenticationError so chat displays a plain-language notice and a "Sign in in Connections" button.
-import { ConnectorAuthenticationError } from "@pibot/plugin-sdk";
+import { ConnectorAuthenticationError } from "@b4drobot/plugin-sdk";
 import type { DouyinResult } from "./cli.ts";
 import { extractAccountDisplayName } from "./login.ts";
 import { Blocked, type DouyinService, failure } from "./service.ts";

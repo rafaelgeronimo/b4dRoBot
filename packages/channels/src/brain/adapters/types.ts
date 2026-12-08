@@ -1,4 +1,8 @@
-import type { ChannelCredentials, ChannelFailure, ChannelPlatform } from "@pibot/channels-contract";
+import type {
+  ChannelCredentials,
+  ChannelFailure,
+  ChannelPlatform,
+} from "@b4drobot/channels-contract";
 
 /**
  * Declares what a platform adapter natively supports so the shared brain core can adapt streaming,
@@ -52,7 +56,7 @@ export interface InboundAttachment {
   ): Promise<{ bytes: Uint8Array; filename?: string }>;
 }
 
-/** A message someone sent where Pi can see it (text and/or inbound images and files). */
+/** A message someone sent where RoBot can see it (text and/or inbound images and files). */
 export interface InboundMessage {
   chatId: string;
   chatKind: "dm" | "group";
@@ -61,9 +65,9 @@ export interface InboundMessage {
   /** Platform topic / thread inside the chat, '' for none. */
   topic: string;
   sender: { id: string; name: string; isBot: boolean };
-  /** Without the leading @Pi mention, trimmed. */
+  /** Without the leading @RoBot mention, trimmed. */
   text: string;
-  /** Addressed to Pi: a private chat, @Pi, a reply to Pi, or a command. */
+  /** Addressed to RoBot: a private chat, @RoBot, a reply to RoBot, or a command. */
   addressed: boolean;
   /** Platform message id this one quotes, if any. */
   replyTo?: string;
@@ -77,7 +81,7 @@ export interface InboundMessage {
   rawMeta?: Record<string, string>;
 }
 
-/** Someone pressed a button on a card Pi sent. */
+/** Someone pressed a button on a card RoBot sent. */
 export interface ActionPress {
   chatId: string;
   chatKind: "dm" | "group";
@@ -183,7 +187,7 @@ export interface ChannelAdapterOptions {
 
 export interface ChannelConnection {
   readonly platform: ChannelPlatform;
-  /** The platform's own name for Pi's bot, e.g. "@pibot_lin_bot". */
+  /** The platform's own name for RoBot's bot, e.g. "@b4drobot_lin_bot". */
   readonly label: string | null;
   readonly platformAccountId?: string;
   /** For a polled adapter that waits for the service to bind its identity and cursor. */
@@ -221,7 +225,7 @@ export interface ChannelConnection {
   ): Promise<string>;
   /**
    * Uploads one image or file and returns the platform message id. Absent when the adapter cannot
-   * upload; the reply then says the file stays in Pi Bot.
+   * upload; the reply then says the file stays in b4dRoBot.
    */
   sendFile?(chatId: string, file: OutboundFile, signal: AbortSignal): Promise<string>;
   /** Largest upload a bot may send on this platform, in bytes. */

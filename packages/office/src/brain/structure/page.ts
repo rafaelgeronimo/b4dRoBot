@@ -1,10 +1,10 @@
-import type { OfficeFormat } from "@pibot/protocol-base/office-content";
+import type { OfficeFormat } from "@b4drobot/protocol-base/office-content";
 import {
   type OfficeStructureItem,
   type OfficeStructurePage,
   OfficeStructurePageSchema,
   type OfficeStructureQuery,
-} from "@pibot/protocol-base/office-content";
+} from "@b4drobot/protocol-base/office-content";
 import { OfficePackage } from "../ooxml/package.ts";
 import { boundItem } from "./budget.ts";
 import { excelStructure } from "./excel.ts";

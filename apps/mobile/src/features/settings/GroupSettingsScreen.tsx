@@ -1,4 +1,4 @@
-import { MAX_GROUP_AUTO_ROUNDS } from "@pibot/protocol";
+import { MAX_GROUP_AUTO_ROUNDS } from "@b4drobot/protocol";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -60,7 +60,7 @@ function GroupOverview({
   const { group, data } = state;
   const names = new Map(data?.bots.map((bot) => [bot.id, bot]));
   const execution = data?.execution;
-  // Coordinators need Pi Bot's group planning tools.
+  // Coordinators need b4dRoBot's group planning tools.
   const coordinators =
     group?.members.filter(({ botId }) => {
       const bot = names.get(botId);

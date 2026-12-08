@@ -6,7 +6,7 @@ import {
   OfflineSnapshotSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { LocalMessage, LocalTopic, OfflineStore } from "./store.ts";
 import { encodeCredential, type KeyVault } from "./vault.ts";
 

@@ -6,7 +6,7 @@ import {
   codeMapExtractorFingerprint,
   codeMapLanguageForPath,
   createCodeMapService,
-} from "@pibot/execution/codemap";
+} from "@b4drobot/execution/codemap";
 import {
   checkedDirectory,
   MAX_SOURCE_BYTES,
@@ -17,14 +17,14 @@ import {
   semanticHash,
   skippableError,
   walkFiles,
-} from "@pibot/execution/semantic";
+} from "@b4drobot/execution/semantic";
 import {
   type CodeMapEntryRow,
   type CodeMapFileState,
   CodeMapRepo,
   type CodeMapSymbolHit,
   type CodeMapSymbolRow,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { CodeMapBatches } from "./code-map-batches.ts";

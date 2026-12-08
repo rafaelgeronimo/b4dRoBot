@@ -19,7 +19,7 @@ import {
   NODE_SCRIPT_GLOB,
   RUNTIME_MANIFEST_MAX_BYTES,
   type SkillRuntimeRequirement,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   CHILD_NODE_VERSION,
   childNodeRuntime,
@@ -27,13 +27,13 @@ import {
   ExecError,
   SKILL_NODE_DOMAINS,
   skillPythonDomains,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   RpcError,
   RpcErrorCodes,
   type SkillManagedRuntime,
   type SkillRuntimeStatus,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { z } from "zod";
 import { reviewNodeInputs } from "./skill-node-inputs.ts";
 import { pythonPreparationCommand } from "./skill-runtime-command.ts";
@@ -43,7 +43,7 @@ import { ensurePrivateDir, SkillUv, SkillUvError, UV_VERSION } from "./skill-run
 /**
  * The skill's own virtual environment.
  *
- * Pi Bot does not run scripts shipped with the skill. Package builds can execute third-party
+ * b4dRoBot does not run scripts shipped with the skill. Package builds can execute third-party
  * code; the local execution target confines writes and network access.
  */
 export interface SkillRuntimeTarget {
@@ -122,7 +122,7 @@ interface Active {
   progress: { phase: Phase; done: number; total: number };
 }
 
-const STATE_FILE = "pibot-env.json";
+const STATE_FILE = "b4drobot-env.json";
 const PYTHON_LOCK_FILE = "windows-python-packages.json";
 const PYTHON_RESOLUTION_FILE = "resolved-requirements.txt";
 const pythonPin = z

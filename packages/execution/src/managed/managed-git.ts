@@ -262,7 +262,7 @@ export function createManagedGit(options: ExecOptions) {
       common,
       head: hash,
       branch: ref,
-      clean: changed.every((entry) => entry === "!! .pibot/"),
+      clean: changed.every((entry) => entry === "!! .b4drobot/"),
     };
   }
   async function ancestor(cwd: string, a: string, b: string, signal: AbortSignal) {
@@ -306,7 +306,7 @@ export function createManagedGit(options: ExecOptions) {
         source.git.path !== join(source.root.path, ".git") ||
         source.common.path !== source.git.path ||
         dirname(operation.destination) !== operation.parent.path ||
-        operation.parent.path !== join(source.root.path, ".pibot", "wt") ||
+        operation.parent.path !== join(source.root.path, ".b4drobot", "wt") ||
         operation.destination !==
           managedWorktreePath(operation.parent.path, source.root.path, operation.managedId) ||
         (await exists(operation.destination))
@@ -317,9 +317,9 @@ export function createManagedGit(options: ExecOptions) {
         "add",
         "--lock",
         "--reason",
-        `pibot:${operation.managedId}`,
+        `b4drobot:${operation.managedId}`,
         "-b",
-        `pibot/worktrees/${operation.managedId}`,
+        `b4drobot/worktrees/${operation.managedId}`,
         "--",
         operation.destination,
         operation.baseHead,
@@ -335,8 +335,8 @@ export function createManagedGit(options: ExecOptions) {
       writes = [
         operation.destination,
         join(source.common.path, "worktrees"),
-        join(source.common.path, "refs", "heads", "pibot"),
-        join(source.common.path, "logs", "refs", "heads", "pibot"),
+        join(source.common.path, "refs", "heads", "b4drobot"),
+        join(source.common.path, "logs", "refs", "heads", "b4drobot"),
         join(source.common.path, "packed-refs.lock"),
       ];
       // packed-refs.lock is a file Git takes only to delete a packed ref; it stays absent.
@@ -365,7 +365,7 @@ export function createManagedGit(options: ExecOptions) {
         throw new ExecError("file_conflict");
       args = [
         ...(operation.allowMerge
-          ? ["-c", "user.name=Pi Bot", "-c", "user.email=pibot@localhost"]
+          ? ["-c", "user.name=b4dRoBot", "-c", "user.email=b4drobot@localhost"]
           : []),
         "merge",
         ...(operation.allowMerge ? ["--ff"] : ["--ff-only"]),
@@ -392,7 +392,7 @@ export function createManagedGit(options: ExecOptions) {
         !target.clean ||
         dirname(target.root.path) !== operation.parent.path ||
         target.common.path !== source.common.path ||
-        target.branch !== `refs/heads/pibot/worktrees/${operation.managedId}` ||
+        target.branch !== `refs/heads/b4drobot/worktrees/${operation.managedId}` ||
         (operation.integratedInto && operation.integratedInto.common.path !== source.common.path) ||
         (!operation.preserveBranch &&
           !(await ancestor(
@@ -408,7 +408,7 @@ export function createManagedGit(options: ExecOptions) {
         ["worktree", "list", "--porcelain", "-z"],
         authority.signal,
       );
-      const expected = `locked pibot:${operation.managedId}`;
+      const expected = `locked b4drobot:${operation.managedId}`;
       if (
         locked.exitCode !== 0 ||
         locked.overflow ||
@@ -472,7 +472,7 @@ export function createManagedGit(options: ExecOptions) {
         "worktree",
         "lock",
         "--reason",
-        `pibot:${operation.managedId}`,
+        `b4drobot:${operation.managedId}`,
         "--",
         operation.worktree.root.path,
       ]
@@ -526,7 +526,7 @@ export function createManagedGit(options: ExecOptions) {
                       "worktree",
                       "lock",
                       "--reason",
-                      `pibot:${operation.managedId}`,
+                      `b4drobot:${operation.managedId}`,
                       "--",
                       operation.worktree.root.path,
                     ],
@@ -591,7 +591,7 @@ export function createManagedGit(options: ExecOptions) {
   ) {
     authority = { ...authority, signal: AbortSignal.any([authority.signal, lifetime.signal]) };
     if (
-      !/^refs\/heads\/pibot\/worktrees\/[0-9a-f-]{36}$/.test(repository.branch) ||
+      !/^refs\/heads\/b4drobot\/worktrees\/[0-9a-f-]{36}$/.test(repository.branch) ||
       !operations.length ||
       operations.length > 500
     )
@@ -662,12 +662,12 @@ export function createManagedGit(options: ExecOptions) {
         repository.root.path,
         repository.git.path,
         join(repository.common.path, "objects"),
-        join(repository.common.path, "refs", "heads", "pibot"),
-        join(repository.common.path, "logs", "refs", "heads", "pibot"),
+        join(repository.common.path, "refs", "heads", "b4drobot"),
+        join(repository.common.path, "logs", "refs", "heads", "b4drobot"),
         join(repository.common.path, "packed-refs.lock"),
         ...(syncing
           ? [
-              join(repository.common.path, "refs", "pibot-sync"),
+              join(repository.common.path, "refs", "b4drobot-sync"),
               join(repository.common.path, "shallow"),
               join(repository.common.path, "shallow.lock"),
             ]
@@ -675,9 +675,9 @@ export function createManagedGit(options: ExecOptions) {
       ],
       // `git pack-refs` (gc) removes emptied loose-ref directories; the branch may need them back.
       createDirectories: [
-        join(repository.common.path, "refs", "heads", "pibot"),
-        join(repository.common.path, "logs", "refs", "heads", "pibot"),
-        ...(syncing ? [join(repository.common.path, "refs", "pibot-sync")] : []),
+        join(repository.common.path, "refs", "heads", "b4drobot"),
+        join(repository.common.path, "logs", "refs", "heads", "b4drobot"),
+        ...(syncing ? [join(repository.common.path, "refs", "b4drobot-sync")] : []),
       ],
       denyPaths: [join(repository.common.path, "config"), join(repository.common.path, "hooks")],
       command,
@@ -707,7 +707,7 @@ export function createManagedGit(options: ExecOptions) {
         options.platform,
         locked.stdout.toString("utf8"),
         path,
-        `locked pibot:${managedId}`,
+        `locked b4drobot:${managedId}`,
       )
     );
   }

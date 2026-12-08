@@ -1,15 +1,15 @@
 import { realpath, stat } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
-import { type ComputerDriver, launchCommand, runLaunch } from "@pibot/computer";
-import { fileIdentityKey } from "@pibot/execution/file-identity";
-import type { Logger } from "@pibot/observability";
+import { type ComputerDriver, launchCommand, runLaunch } from "@b4drobot/computer";
+import { fileIdentityKey } from "@b4drobot/execution/file-identity";
+import type { Logger } from "@b4drobot/observability";
 import {
   type HostParams,
   type HostResults,
   type OfficeFormat,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type MacOfficeAppQuery, macOfficeApps } from "./mac-office-apps.ts";
 
 const all: OfficeFormat[] = ["docx", "xlsx", "pptx"];

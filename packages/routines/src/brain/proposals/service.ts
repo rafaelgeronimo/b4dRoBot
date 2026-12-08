@@ -1,6 +1,6 @@
-import type { LocalToolCall } from "@pibot/agent";
-import type { CapabilityContext, ChatService, ToolRunContext } from "@pibot/brain/kit";
-import { redactValue, runYolo } from "@pibot/brain/kit";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { CapabilityContext, ChatService, ToolRunContext } from "@b4drobot/brain/kit";
+import { redactValue, runYolo } from "@b4drobot/brain/kit";
 import {
   CanonicalTimeSchema,
   type MethodParams,
@@ -13,9 +13,9 @@ import {
   RpcError,
   type RunOriginRecord,
   TimezoneSchema,
-} from "@pibot/protocol";
-import { resolveOnceTime } from "@pibot/scheduler";
-import { AuditRepo, BotsRepo, MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { resolveOnceTime } from "@b4drobot/scheduler";
+import { AuditRepo, BotsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import { RoutineProposalsRepo } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 import { validateRoutineTriggers } from "../validation/validation.ts";
@@ -121,7 +121,7 @@ export class RoutineProposalService {
     const { triggers, ...patch } = fields;
     const normalized: RoutineDraft["triggers"] = [];
     const timeQuestions: string[] = [];
-    let onceRequest: import("@pibot/protocol").OnceTimeInput | undefined;
+    let onceRequest: import("@b4drobot/protocol").OnceTimeInput | undefined;
     for (const t of triggers ?? []) {
       const timezone =
         t.kind === "folder"

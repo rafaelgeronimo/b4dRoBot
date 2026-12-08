@@ -3,7 +3,7 @@ import {
   ComputerMenuPathSchema,
   ComputerPointerKindSchema,
   ComputerUiActionSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // Operating-the-computer tools. Names are fixed: T5 classifies them for the grant

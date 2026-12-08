@@ -3,14 +3,14 @@ import {
   approvalDeadline,
   approvalExplanation,
   approvalText,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import {
   type Approval,
   credentialSiteLabel,
   type LoginApprovalRequest,
-} from "@pibot/credentials-contract/full";
-import { ApprovalExplanation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/credentials-contract/full";
+import { ApprovalExplanation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import approvalStyles from "./approval.module.css";
 import styles from "./credentials.module.css";

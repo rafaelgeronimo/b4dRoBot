@@ -5,8 +5,8 @@ import {
   type ReadMessagesSearchItem,
   ReadMessagesSearchItemSchema,
   ReadMessagesSearchResultSchema,
-} from "@pibot/protocol-base";
-import { ChatSearchIndex, ChatSearchRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ChatSearchIndex, ChatSearchRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { historyImport, historyReferenceText } from "./history-reference.ts";

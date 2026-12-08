@@ -1,4 +1,4 @@
-import type { ChangesTarget, ManagedWorktree } from "@pibot/workspaces-contract/full";
+import type { ChangesTarget, ManagedWorktree } from "@b4drobot/workspaces-contract/full";
 import type { ManagedResourcesApi } from "./managed-resource-api.ts";
 
 /** Only the management list can issue fresh versions and inspected merge preconditions. */

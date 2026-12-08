@@ -1,4 +1,4 @@
-import type { IsolationStatus } from "@pibot/execution";
+import type { IsolationStatus } from "@b4drobot/execution";
 import {
   createRunnerDrain,
   DirectConnectionError,
@@ -17,15 +17,15 @@ import {
   runnerRetryDelay,
   unbase64,
   waitRunnerRetry,
-} from "@pibot/link";
-import { firstConnection } from "@pibot/link/lan";
-import { parseRunnerAddress } from "@pibot/link/runner-address";
+} from "@b4drobot/link";
+import { firstConnection } from "@b4drobot/link/lan";
+import { parseRunnerAddress } from "@b4drobot/link/runner-address";
 
-import type { DiagnosticRemoteLink, Port } from "@pibot/protocol-base";
-import type { DeviceLatency, RemoteWakeReason } from "@pibot/remote-contract";
+import type { DiagnosticRemoteLink, Port } from "@b4drobot/protocol-base";
+import type { DeviceLatency, RemoteWakeReason } from "@b4drobot/remote-contract";
 
-import { createRemoteExecutionTarget } from "@pibot/runner/remote-target";
-import { transaction } from "@pibot/storage";
+import { createRemoteExecutionTarget } from "@b4drobot/runner/remote-target";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { roomScope } from "../link/identity.ts";
 import { desktopNetworkHint } from "../link/network-hint.ts";
@@ -524,7 +524,7 @@ export class RunnerConnections {
             }),
         };
         const registry =
-          this.r.ctx.ports.get<import("@pibot/protocol-base").EndpointRegistrySource>(
+          this.r.ctx.ports.get<import("@b4drobot/protocol-base").EndpointRegistrySource>(
             "endpoints.registry",
           );
         const capabilityFailure = new AbortController();
@@ -966,7 +966,7 @@ export class RunnerConnections {
   }
   async syncPhoneAuthorizations(
     id: string,
-    grants: import("@pibot/protocol-base").PhoneControlGrant[],
+    grants: import("@b4drobot/protocol-base").PhoneControlGrant[],
     signal: AbortSignal,
   ) {
     const target = this.entries.get(id)?.target;

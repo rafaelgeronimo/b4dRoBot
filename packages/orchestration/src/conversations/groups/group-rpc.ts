@@ -1,7 +1,7 @@
-import type { KernelRegisterRpc } from "@pibot/brain/orchestration-kit";
-import { inspectChatRecovery, resumeRun, retryRun } from "@pibot/brain/orchestration-kit";
-import { RpcError } from "@pibot/protocol-base";
-import { GroupTaskExecutionRepo, GroupTaskHistoryRepo, type RunsRepo } from "@pibot/storage";
+import type { KernelRegisterRpc } from "@b4drobot/brain/orchestration-kit";
+import { inspectChatRecovery, resumeRun, retryRun } from "@b4drobot/brain/orchestration-kit";
+import { RpcError } from "@b4drobot/protocol-base";
+import { GroupTaskExecutionRepo, GroupTaskHistoryRepo, type RunsRepo } from "@b4drobot/storage";
 import { GroupAcpRuntime } from "./group-acp-runtime.ts";
 import { choosePlan, planProgressForRpc, stopPlan } from "./group-plan-progress.ts";
 import { planTemplateDocument } from "./group-plan-template.ts";
@@ -125,10 +125,14 @@ export function registerGroupRpc(handle: KernelRegisterRpc, groups: GroupService
     groups.folders.present(await groups.removeMember(groupId, botId)),
   );
   handle("groups.archive", async ({ groupId }) =>
-    groups.folders.present((await groups.archive(groupId)) as import("@pibot/protocol-base").Group),
+    groups.folders.present(
+      (await groups.archive(groupId)) as import("@b4drobot/protocol-base").Group,
+    ),
   );
   handle("groups.restore", async ({ groupId }) =>
-    groups.folders.present((await groups.restore(groupId)) as import("@pibot/protocol-base").Group),
+    groups.folders.present(
+      (await groups.restore(groupId)) as import("@b4drobot/protocol-base").Group,
+    ),
   );
   handle("groups.delete", ({ groupId }) => groups.remove(groupId));
   handle(

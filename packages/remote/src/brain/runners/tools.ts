@@ -1,8 +1,8 @@
 import { posix, win32 } from "node:path";
-import { auditText, type CapabilityContext, type ToolRunContext } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { runnerTools } from "@pibot/remote-contract";
-import { ChatNoticesRepo, ConversationsRepo } from "@pibot/storage";
+import { auditText, type CapabilityContext, type ToolRunContext } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { runnerTools } from "@b4drobot/remote-contract";
+import { ChatNoticesRepo, ConversationsRepo } from "@b4drobot/storage";
 import type { RemoteService } from "../runtime/service.ts";
 
 type Language = ToolRunContext["language"];

@@ -1,4 +1,4 @@
-import { ApprovalSchema, type Message, MessageSchema } from "@pibot/protocol";
+import { ApprovalSchema, type Message, MessageSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { LocalData } from "./types.ts";
 

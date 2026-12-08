@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- A selection belongs to a conversation and its speaker, not the shared group mapping.
 CREATE TABLE IF NOT EXISTS channel_selected_targets (
   channel_conversation_id TEXT NOT NULL REFERENCES channel_conversations(id) ON DELETE CASCADE,

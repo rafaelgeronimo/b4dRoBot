@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useNavigation, useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { skillLabels } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useNavigation, useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { skillLabels } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useSkillsPorts } from "../shell/ports.tsx";
 import { skillError } from "./presentation.ts";

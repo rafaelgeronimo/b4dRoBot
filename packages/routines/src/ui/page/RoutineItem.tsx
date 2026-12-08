@@ -1,6 +1,6 @@
-import { isIndefinitePause, type Routine } from "@pibot/protocol";
-import { BotAvatar, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Chip, StatusDot, Switch, type Tone } from "@pibot/ui";
+import { isIndefinitePause, type Routine } from "@b4drobot/protocol";
+import { BotAvatar, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Chip, StatusDot, Switch, type Tone } from "@b4drobot/ui";
 import type { RoutineBot } from "../editor/use-routine-bot.ts";
 import { routineTime } from "../format-time.ts";
 import { useRoutineAction } from "../shell/remote.ts";

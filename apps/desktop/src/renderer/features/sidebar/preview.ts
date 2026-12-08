@@ -1,5 +1,5 @@
-import { messageBubbleText } from "@pibot/client-core";
-import type { Summary, useT } from "@pibot/renderer-kit";
+import { messageBubbleText } from "@b4drobot/client-core";
+import type { Summary, useT } from "@b4drobot/renderer-kit";
 
 // Error texts are full guidance sentences; a sidebar row only has room for the first one.
 export function firstSentence(text: string): string {

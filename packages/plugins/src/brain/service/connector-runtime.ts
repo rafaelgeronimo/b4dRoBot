@@ -5,7 +5,7 @@ import {
   type ConnectorNetworkAttempt,
   type ConnectorServerStream,
   connectorNetworkSite,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type Connector,
   type ConnectorBlockedSite,
@@ -22,8 +22,8 @@ import {
   connectorStartupSeconds,
   type PluginSignInRequest,
   PluginSignInStatusSchema,
-} from "@pibot/plugins-contract/full";
-import { connectorSandboxEn, connectorSandboxZh } from "@pibot/plugins-contract/i18n";
+} from "@b4drobot/plugins-contract/full";
+import { connectorSandboxEn, connectorSandboxZh } from "@b4drobot/plugins-contract/i18n";
 import { importedCredentialParts } from "./connector-import.ts";
 import { observeStderr } from "./connector-stderr.ts";
 import { reportInitializeFailure, startStdioStream } from "./connector-stdio.ts";
@@ -331,11 +331,11 @@ export async function openConnectorConnection(
           stream,
           async (input) => {
             const method = (input as { method?: string }).method;
-            if (method === "pibot/oauth-loopback")
+            if (method === "b4drobot/oauth-loopback")
               return loopback.handle((input as { params: unknown }).params);
-            if (method === "pibot/enabled-tools")
+            if (method === "b4drobot/enabled-tools")
               return { tools: options.enabledPluginTools?.() ?? [] };
-            if (method === "pibot/open-external") {
+            if (method === "b4drobot/open-external") {
               const url = String((input as { params?: { url?: unknown } }).params?.url ?? "");
               const parsed = new URL(url);
               if (parsed.protocol !== "https:" || !options.openExternal)
@@ -343,7 +343,7 @@ export async function openConnectorConnection(
               await options.openExternal(url);
               return {};
             }
-            if (method === "pibot/audit") {
+            if (method === "b4drobot/audit") {
               if (!options.trustedStdio || !options.pluginAudit)
                 throw new Error("plugin_audit_unavailable");
               return options.pluginAudit(
@@ -468,7 +468,7 @@ export async function openConnectorConnection(
       ...(options.trustedStdio && pluginBridge
         ? {
             pluginSignIn: async (request: PluginSignInRequest, requestSignal: AbortSignal) => {
-              const raw = await pluginBridge.request("pibot/sign-in", request, requestSignal);
+              const raw = await pluginBridge.request("b4drobot/sign-in", request, requestSignal);
               return PluginSignInStatusSchema.parse(raw);
             },
           }

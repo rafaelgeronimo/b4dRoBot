@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type Peer, useRpc, useRpcEvent, useSettings, useWorkspace } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { type Peer, useRpc, useRpcEvent, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback } from "react";
 import { connectorError, useConnectorRead } from "../shell/remote.ts";
 import {

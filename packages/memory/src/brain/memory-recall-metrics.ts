@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryRecallObservation } from "@pibot/brain/kit";
-import type { Memory } from "@pibot/protocol-base";
-import { type RecallMemory, recordRecallInjection, recordRecallUsed } from "@pibot/storage";
+import type { MemoryRecallObservation } from "@b4drobot/brain/kit";
+import type { Memory } from "@b4drobot/protocol-base";
+import { type RecallMemory, recordRecallInjection, recordRecallUsed } from "@b4drobot/storage";
 import { recallKeywords, recallValues } from "./memory-recall-match.ts";
 import { type RecallStream, recallSegment, recallStream } from "./memory-recall-stream.ts";
 

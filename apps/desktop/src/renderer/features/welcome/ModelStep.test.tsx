@@ -1,7 +1,7 @@
-import { createTranslator } from "@pibot/i18n";
-import type { Task } from "@pibot/models/ui";
-import { CHATGPT_PLAN_PROVIDER, type ModelInfo, type Provider } from "@pibot/protocol";
-import { SetupError } from "@pibot/renderer-kit";
+import { createTranslator } from "@b4drobot/i18n";
+import type { Task } from "@b4drobot/models/ui";
+import { CHATGPT_PLAN_PROVIDER, type ModelInfo, type Provider } from "@b4drobot/protocol";
+import { SetupError } from "@b4drobot/renderer-kit";
 import { parseHTML } from "linkedom";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -59,7 +59,7 @@ vi.mock("../../../../../../packages/renderer-kit/src/settings/context.ts", async
   useSettings: () => ({ language: "en", t }),
   useT: () => t,
 }));
-vi.mock("@pibot/models/ui", async (original) => ({
+vi.mock("@b4drobot/models/ui", async (original) => ({
   ...(await original<object>()),
   ProviderForm: ({ task }: { task: Task }) => (
     <button
@@ -75,9 +75,9 @@ vi.mock("@pibot/models/ui", async (original) => ({
   ),
   ChatGPTSignIn: () => null,
 }));
-vi.mock("@pibot/ui", async (original) => ({
+vi.mock("@b4drobot/ui", async (original) => ({
   ...(await original<object>()),
-  Combobox: (props: import("@pibot/ui").ComboboxProps) => (
+  Combobox: (props: import("@b4drobot/ui").ComboboxProps) => (
     <button
       type="button"
       disabled={props.disabled}

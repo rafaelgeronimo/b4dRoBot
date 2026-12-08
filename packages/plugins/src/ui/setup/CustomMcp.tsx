@@ -5,9 +5,9 @@ import {
   ConnectorEnvNameSchema,
   ConnectorNetworkSiteSchema,
   connectorEndpointSite,
-} from "@pibot/plugins-contract/full";
-import { SettingsFold, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/plugins-contract/full";
+import { SettingsFold, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../page/connectors.module.css";
 
@@ -442,12 +442,12 @@ export function CustomMcp({
               <label className={styles.field}>
                 {t("connectors.paste.savedKey")}
                 <input
-                  list="pibot-mcp-saved-keys"
+                  list="b4drobot-mcp-saved-keys"
                   value={savedKeyName}
                   maxLength={64}
                   onChange={(event) => setSavedKeyName(event.currentTarget.value)}
                 />
-                <datalist id="pibot-mcp-saved-keys">
+                <datalist id="b4drobot-mcp-saved-keys">
                   {savedKeys.map((name) => (
                     <option key={name} value={name} />
                   ))}

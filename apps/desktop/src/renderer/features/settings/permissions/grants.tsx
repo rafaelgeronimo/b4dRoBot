@@ -1,8 +1,8 @@
-import { topicGrantLabel } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
-import { credentialSiteLabel, type GrantListItem } from "@pibot/protocol";
-import { useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { topicGrantLabel } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
+import { credentialSiteLabel, type GrantListItem } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { FoldHeading } from "../FoldHeading.tsx";
 import { usePagedList } from "../use-paged-list.ts";

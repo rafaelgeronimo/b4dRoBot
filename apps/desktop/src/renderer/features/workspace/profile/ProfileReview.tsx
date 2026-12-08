@@ -1,19 +1,19 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import {
   botPanelStyles as styles,
   useAction,
   useComboboxText,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Combobox, IconTile, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Combobox, IconTile, Switch } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import type { BotUpdate } from "./use-bot-editor.ts";
 
 const AUTO = "";
 
 /**
- * 「代码审查」: who reviews this Bot's code (empty = Pi Bot recommends one) and
+ * 「代码审查」: who reviews this Bot's code (empty = b4dRoBot recommends one) and
  * whether a turn that changed files asks for a review by itself. Turning that on with no
  * built-in code reviewer around creates 小审 and makes it the default, as the role list would.
  */

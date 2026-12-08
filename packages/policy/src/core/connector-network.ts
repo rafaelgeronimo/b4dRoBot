@@ -1,4 +1,4 @@
-import { ConnectorAllowedSiteSchema } from "@pibot/protocol-base";
+import { ConnectorAllowedSiteSchema } from "@b4drobot/protocol-base";
 import type { PolicyResult } from "./types.ts";
 
 export const CONNECTOR_NETWORK_CONFIRMATION = "connector_network_confirmation";

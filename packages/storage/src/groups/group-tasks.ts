@@ -8,7 +8,7 @@ import {
   ModelOverrideSchema,
   type Page,
   PageSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { ConversationsRepo } from "../conversations/conversations.ts";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";

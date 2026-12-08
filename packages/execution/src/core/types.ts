@@ -161,7 +161,7 @@ export interface RunCommandOptions {
     windowsConfirmed?: true;
   };
   /**
-   * Programs Pi Bot installed for skills this Bot uses, resolved by brain from its skill
+   * Programs b4dRoBot installed for skills this Bot uses, resolved by brain from its skill
    * assignment; their launcher folders go first on PATH and are readable, never writable.
    */
   skillToolIds?: readonly string[];
@@ -250,7 +250,7 @@ export type SandboxBlockKind =
   | "protected_path"
   /** A CLI's own login/config store (~/.aws, ~/.config/gh, …) was unreadable. */
   | "credential_read"
-  /** Another protected location (browser data, Pi Bot data, …) was unreadable. */
+  /** Another protected location (browser data, b4dRoBot data, …) was unreadable. */
   | "protected_read"
   | "other";
 export interface SandboxBlockItem {

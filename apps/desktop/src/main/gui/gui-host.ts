@@ -1,4 +1,4 @@
-import { createPeer, GuiHostMethods, type Port, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { createPeer, GuiHostMethods, type Port, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { type BrowserWindow, dialog, shell } from "electron";
 import { folderDialogOptions, skillDialogOptions } from "../host/host-capabilities.ts";
 import { revealFile } from "../host/reveal-file.ts";
@@ -31,7 +31,7 @@ export function createGuiHost(
       if (kind === "team-save") {
         const result = await dialog.showSaveDialog(window, {
           defaultPath: teamExportFilename(defaultName),
-          filters: [{ name: "Pi Bot", extensions: ["pibot"] }],
+          filters: [{ name: "b4dRoBot", extensions: ["b4drobot"] }],
           properties: ["showOverwriteConfirmation"],
         });
         check();
@@ -58,7 +58,7 @@ export function createGuiHost(
                     }
                   : {
                       properties: ["openFile"],
-                      filters: [{ name: "Pi Bot", extensions: ["pibot"] }],
+                      filters: [{ name: "b4dRoBot", extensions: ["b4drobot"] }],
                     },
       );
       check();

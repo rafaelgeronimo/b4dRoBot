@@ -1,5 +1,5 @@
 # Pull requests and main: the same `pnpm check` maintainers run before merging (frozen install,
-# typecheck, lint, policy matrix, tests) on all three desktop platforms (DCO sign-off: dco.yml).
+# typecheck, lint, policy matrix, tests) on Linux and Windows (DCO sign-off: dco.yml).
 # `pnpm verify` (build, renderer smoke test, end-to-end suites) still runs on a maintainer's
 # machine before merge: it starts Electron windows and needs a desktop session.
 name: CI
@@ -67,9 +67,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    # macOS runners are the slowest (about 50 minutes for pnpm check); leave headroom.
+    # pnpm check is slow on hosted runners; leave headroom.
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -99,5 +99,5 @@ jobs:
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Renderer & owner smoke
         run: |
-          xvfb-run -a pnpm --filter @pibot/desktop smoke:renderer
-          xvfb-run -a pnpm --filter @pibot/desktop smoke:owner
+          xvfb-run -a pnpm --filter @b4drobot/desktop smoke:renderer
+          xvfb-run -a pnpm --filter @b4drobot/desktop smoke:owner

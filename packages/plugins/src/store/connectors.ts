@@ -14,9 +14,9 @@ import {
   IdSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo } from "@pibot/storage";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
+import { readPage, transaction } from "@b4drobot/storage";
 import {
   connectorConflict,
   connectorMissing,
@@ -74,7 +74,7 @@ export class ConnectorsRepo {
       .prepare(
         "SELECT c.* FROM connectors c JOIN plugin_installations p ON p.id=c.plugin_installation_id WHERE p.plugin_id=? AND p.source_kind='builtin' AND p.status='installed' AND c.removed_at IS NULL ORDER BY c.created_at,c.id LIMIT 1",
       )
-      .get(`pibot.${appId}`);
+      .get(`b4drobot.${appId}`);
     return row ? [parseConnector(row)] : [];
   }
 

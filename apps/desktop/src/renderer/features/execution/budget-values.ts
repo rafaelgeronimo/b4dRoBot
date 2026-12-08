@@ -1,4 +1,4 @@
-import { type ExecutionLimits, ExecutionLimitsSchema } from "@pibot/protocol";
+import { type ExecutionLimits, ExecutionLimitsSchema } from "@b4drobot/protocol";
 
 export const budgetFields = [
   "toolCalls",

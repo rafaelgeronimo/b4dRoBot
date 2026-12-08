@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { Group } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Group } from "@b4drobot/protocol";
 import {
   type FolderEntry,
   type FolderModel,
@@ -7,7 +7,7 @@ import {
   type Peer,
   useRunners,
   useT,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 /**

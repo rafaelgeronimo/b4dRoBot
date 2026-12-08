@@ -1,6 +1,6 @@
-import { displayTopicTitle } from "@pibot/client-core";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { displayTopicTitle } from "@b4drobot/client-core";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import {
   type CSSProperties,
   type ReactNode,

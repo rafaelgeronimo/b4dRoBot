@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 
 const PAGE = 200;
 /** 4,000 Bots: far past any real workspace, and still a bound on one refresh. */

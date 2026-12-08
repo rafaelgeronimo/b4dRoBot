@@ -1,12 +1,12 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type MethodParams,
   RpcError,
   RpcErrorCodes,
   type TeamSkillReimport,
-} from "@pibot/protocol";
-import { Overlay, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { Overlay, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { TeamSourceSkill } from "./TeamSourceSkill.tsx";
 import styles from "./teams.module.css";

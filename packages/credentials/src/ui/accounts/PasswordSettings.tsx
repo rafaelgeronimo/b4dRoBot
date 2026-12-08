@@ -1,4 +1,4 @@
-import { type Credential, credentialSiteLabel } from "@pibot/credentials-contract/full";
+import { type Credential, credentialSiteLabel } from "@b4drobot/credentials-contract/full";
 import {
   isKeychainError,
   KeychainErrorCard,
@@ -8,8 +8,8 @@ import {
   SettingsSection,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, IconTile, TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile, TextField } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./credentials.module.css";
 import permissionStyles from "./permission.module.css";

@@ -1,12 +1,12 @@
-// Built-in content as `.pibot` folders (owner decision 2026-10-15).
+// Built-in content as `.b4drobot` folders (owner decision 2026-10-15).
 //   pnpm builtin:pack check [dir]   load every folder like brain does, fail on any issue and on
 //                                   any role whose copies differ between folders (run by lint)
 //   pnpm builtin:pack check --minimal [dir] checks the desktop starter set in a temporary folder.
 //   pnpm builtin:pack sync [dir]    copy each role's Bot entry and skill folders from
-//                                   roles/<id>.pibot into every group folder that has the role,
+//                                   roles/<id>.b4drobot into every group folder that has the role,
 //                                   then record the current versions in history.json;
 //                                   a skill whose content changed under a recorded
-//                                   pibot-version is refused: bump the version
+//                                   b4drobot-version is refused: bump the version
 //   pnpm builtin:pack history       rebuild history.json from every committed version in git
 //                                   plus the working tree (one-time bootstrap / repair)
 import { execFileSync } from "node:child_process";
@@ -117,12 +117,12 @@ function sync(dir: string) {
     ? (read(historyPath(dir)) as unknown as History)
     : { format: 1, roles: {}, groups: {} };
   const groupsDir = join(dir, "groups");
-  for (const name of readdirSync(groupsDir).filter((n) => n.endsWith(".pibot"))) {
+  for (const name of readdirSync(groupsDir).filter((n) => n.endsWith(".b4drobot"))) {
     const pack = join(groupsDir, name);
     const team = read(join(pack, "team.json"));
     team.bots = (team.bots as Json[]).map((bot) => {
       const ref = String(bot.ref);
-      const source = join(dir, "roles", `${ref}.pibot`);
+      const source = join(dir, "roles", `${ref}.b4drobot`);
       if (!existsSync(source)) return bot;
       const canonical = (read(join(source, "team.json")).bots as Json[])[0] as Json;
       if (!Array.isArray(canonical.skills)) return canonical;
@@ -154,7 +154,7 @@ const templateVersion = (pack: Pack) => pack.zh.template.groups[0]?.template?.ve
 
 /**
  * Records each role / template as it is now; content changed under an old version is flagged.
- * Skills are stricter: a changed skill under a recorded pibot-version is refused, so
+ * Skills are stricter: a changed skill under a recorded b4drobot-version is refused, so
  * the version must be bumped. Returns false when something was refused.
  */
 function recordCurrent(history: History, content: Content, b: Brain): boolean {
@@ -165,7 +165,7 @@ function recordCurrent(history: History, content: Content, b: Brain): boolean {
     const text = JSON.stringify(skill.value);
     if (variants?.length && !variants.some((item) => JSON.stringify(item) === text)) {
       console.error(
-        `✗ skills/${folder}: content changed but pibot-version is still ${skill.version}; bump pibot-version (and role.version of ${skill.roles.join(", ")})`,
+        `✗ skills/${folder}: content changed but b4drobot-version is still ${skill.version}; bump b4drobot-version (and role.version of ${skill.roles.join(", ")})`,
       );
       ok = false;
     } else b.recordVariant(history.skills, folder, skill.version, skill.value);
@@ -192,7 +192,7 @@ function committedPacks(commit: string, locations: string[]) {
   );
   const packs = new Map<string, Entry[]>();
   for (const path of files) {
-    const match = /^(.*\/(?:roles|groups)\/[a-z0-9-]+\.pibot)\/(.+)$/.exec(path);
+    const match = /^(.*\/(?:roles|groups)\/[a-z0-9-]+\.b4drobot)\/(.+)$/.exec(path);
     if (!match?.[1] || !match[2]) continue;
     const data = execFileSync("git", ["show", `${commit}:${path}`], {
       cwd: root,
@@ -215,7 +215,7 @@ async function rebuildHistory(dir: string, b: Brain) {
   for (const commit of commits)
     for (const [folder, entries] of committedPacks(commit, locations)) {
       const role = folder.includes("/roles/");
-      const id = folder.slice(folder.lastIndexOf("/") + 1, -".pibot".length);
+      const id = folder.slice(folder.lastIndexOf("/") + 1, -".b4drobot".length);
       try {
         const pack = { zh: b.resolveTeam(entries, "zh"), en: b.resolveTeam(entries, "en") };
         if (role) {
@@ -247,12 +247,12 @@ try {
     throw new Error("usage: builtin-pack check [dir] [--minimal] | sync|history [dir]");
   let dir = resolve(args.find((arg) => arg !== "--minimal") ?? defaultDir);
   if (minimal) {
-    temporary = mkdtempSync(join(tmpdir(), "pibot-builtin-minimal-"));
+    temporary = mkdtempSync(join(tmpdir(), "b4drobot-builtin-minimal-"));
     const destination = join(temporary, "builtin");
     copyMinimalBuiltin(dir, destination);
     dir = destination;
   }
-  // The repository ships only the offline starter set; the full catalog (pibot-roles) is where
+  // The repository ships only the offline starter set; the full catalog (b4drobot-roles) is where
   // every recommendation in professions.json must resolve, so only a full catalog is strict.
   const strictRecommendations = !minimal && dir !== defaultDir;
   const b = await brain();

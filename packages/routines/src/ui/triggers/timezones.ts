@@ -1,4 +1,4 @@
-import type { ComboboxOption } from "@pibot/ui";
+import type { ComboboxOption } from "@b4drobot/ui";
 
 // The system catalog is immutable and shared; typing in the dropdown never rebuilds it.
 const catalog = Object.freeze(["UTC", ...Intl.supportedValuesOf("timeZone")]);

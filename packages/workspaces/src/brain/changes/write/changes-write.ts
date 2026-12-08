@@ -1,8 +1,8 @@
 import { lstat, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { type GitWriteOperation, validGitIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import type { MethodParams } from "@pibot/workspaces-contract/full";
+import { type GitWriteOperation, validGitIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import type { MethodParams } from "@b4drobot/workspaces-contract/full";
 import { resolveRunWorkplace } from "../../runtime.ts";
 import { type ChangesScope, changesError, writeMode } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
@@ -14,7 +14,7 @@ import { executeWrite } from "./changes-write-run.ts";
  * One fixed placeholder for every Bot. The reserved `.invalid` TLD (RFC 2606) can never
  * be a real mailbox, yet the `Name <email>` form is what GitHub and Git tools parse as a co-author.
  */
-export const CO_AUTHOR_EMAIL = "pibot-bot@users.noreply.invalid";
+export const CO_AUTHOR_EMAIL = "b4drobot-bot@users.noreply.invalid";
 
 /** A Bot name made safe for one trailer line: no line breaks, brackets or control characters. */
 export function coAuthorTrailer(botName: string) {
@@ -24,7 +24,7 @@ export function coAuthorTrailer(botName: string) {
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 100)
-      .trim() || "Pi Bot";
+      .trim() || "b4dRoBot";
   return `Co-authored-by: ${name} <${CO_AUTHOR_EMAIL}>`;
 }
 

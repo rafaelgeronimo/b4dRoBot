@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import "@pibot/ui/tokens.css";
+import "@b4drobot/ui/tokens.css";
 import "./window-titlebar.css";
 import { RendererBoundary, RendererRecovery } from "./app/renderer-recovery.tsx";
 import { readStartupDisplay } from "./app/startup-read.ts";
@@ -16,7 +16,7 @@ if (!element) throw new Error("Missing renderer root");
 const root = createRoot(element);
 const takeover = window.location.hash === "#browser-takeover";
 if (takeover) {
-  const { TakeoverToolbar } = await import("@pibot/browser/ui");
+  const { TakeoverToolbar } = await import("@b4drobot/browser/ui");
   root.render(<TakeoverToolbar />);
 } else {
   const strip = hasTitleStrip();
@@ -33,7 +33,7 @@ if (takeover) {
   // stalled main process (loading the translation tables for the labels included); the blank
   // starting page is already up meanwhile.
   const { snapshot, systemLocale, labels } = await readStartupDisplay(
-    window.pibotStartup,
+    window.b4drobotStartup,
     navigator.language,
     1500,
   );
@@ -56,7 +56,7 @@ if (takeover) {
   // test main without that gate answers with an error, which only means "already ready".
   const app = await Promise.all([
     import("./app/App.tsx"),
-    window.pibotStartup?.ready().catch(() => {}),
+    window.b4drobotStartup?.ready().catch(() => {}),
   ]).catch(() => null);
   const App = app?.[0].App;
   root.render(

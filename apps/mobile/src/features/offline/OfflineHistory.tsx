@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { z } from "zod";

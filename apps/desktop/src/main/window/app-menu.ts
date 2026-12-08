@@ -1,6 +1,6 @@
-import { createTranslator, type Language } from "@pibot/i18n";
-import { rendererRecoveryText } from "@pibot/i18n/renderer-recovery";
-import type { UiNavigation } from "@pibot/protocol";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import { rendererRecoveryText } from "@b4drobot/i18n/renderer-recovery";
+import type { UiNavigation } from "@b4drobot/protocol";
 import { Menu } from "electron";
 
 /** The reload action targets our main window even when the application content has stopped. */
@@ -74,7 +74,7 @@ export function installAppMenu(
     },
   ];
   // A diagnostic package can expose the local console without changing data or execution mode.
-  if (dev || (typeof __PIBOT_DEVTOOLS_BUILD__ !== "undefined" && __PIBOT_DEVTOOLS_BUILD__))
+  if (dev || (typeof __B4DROBOT_DEVTOOLS_BUILD__ !== "undefined" && __B4DROBOT_DEVTOOLS_BUILD__))
     rows.push({
       label: t("nativeMenu.developer"),
       submenu: [{ role: "toggleDevTools", label: t("nativeMenu.devTools") }],

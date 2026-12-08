@@ -12,7 +12,7 @@ import {
   type Port,
   RpcErrorCodes,
   SettingsSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { registerBackgroundBridge } from "../../src/main/background/background-bridge.ts";
 import { createBackgroundClientLifetime } from "../../src/main/background/background-client-lifetime.ts";
 import { connectBackground } from "../../src/main/background/background-connection.ts";
@@ -24,7 +24,7 @@ import { createBackgroundServer } from "../../src/main/background/background-ser
 import { rollbackBackgroundStartup } from "../../src/main/background/background-startup.ts";
 import { handlers, ipcMain } from "./probe-background-electron.ts";
 
-const root = await mkdtemp("/private/tmp/pibot-bg-fix-");
+const root = await mkdtemp("/private/tmp/b4drobot-bg-fix-");
 const outputs: string[] = [];
 const children = new Set<ChildProcess>();
 const wait = async (predicate: () => boolean, milliseconds = 4000) => {
@@ -53,7 +53,7 @@ try {
     true,
   );
   const bridge = (method: string, params?: unknown) =>
-    handlers.get("pibot:background")?.(
+    handlers.get("b4drobot:background")?.(
       { sender: webContents, senderFrame: webContents.mainFrame },
       { method, params },
     ) as Promise<{

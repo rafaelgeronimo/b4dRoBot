@@ -1,12 +1,12 @@
 import { isAbsolute, relative, resolve, sep } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
-import type { CodeMapSymbol } from "@pibot/execution/codemap";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { CodeMapSymbol } from "@b4drobot/execution/codemap";
 import {
   SemanticError,
   type SemanticFailure,
   type SourceAccess,
   type SourceRefusal,
-} from "@pibot/execution/semantic";
+} from "@b4drobot/execution/semantic";
 import {
   CodeMapSchema,
   CodeOutlineResultSchema,
@@ -14,8 +14,8 @@ import {
   CodeSymbolsResultSchema,
   CodeSymbolsSchema,
   RpcError,
-} from "@pibot/protocol-base";
-import type { CodeMapSymbolRow } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { CodeMapSymbolRow } from "@b4drobot/storage";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import { redactValue } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";

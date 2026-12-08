@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { createCuaLoader } from "@pibot/computer";
+import { createCuaLoader } from "@b4drobot/computer";
 import type { EmbeddedCuaDriverHostLike, EmbeddedDriverConnection } from "@trycua/cua-driver";
 import { app, systemPreferences } from "electron";
 import { createMacCuaOwner } from "./mac-cua-owner.ts";
@@ -22,7 +22,7 @@ export function createMacCuaRuntime(options: {
     host = sdk.EmbeddedCuaDriverHost.withOptions(
       sdk.EmbeddedDriverHostOptions.new({
         binaryPath: binary,
-        hostBundleId: "app.pibot.desktop",
+        hostBundleId: "app.b4drobot.desktop",
         startupTimeoutMs: 15_000n,
         shutdownTimeoutMs: 15_000n,
         permissionMode: sdk.EmbeddedPermissionMode.Standard,

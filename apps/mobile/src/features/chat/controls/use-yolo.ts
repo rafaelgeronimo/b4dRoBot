@@ -1,4 +1,4 @@
-import { sameYoloScope, yoloScopeUnavailable } from "@pibot/client-core";
+import { sameYoloScope, yoloScopeUnavailable } from "@b4drobot/client-core";
 import { useRuntime, useText } from "../../../runtime/context.tsx";
 import { confirmLocally } from "../../../runtime/local-auth.ts";
 import { readYolo, setYolo } from "./calls.ts";

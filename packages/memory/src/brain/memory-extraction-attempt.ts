@@ -1,12 +1,12 @@
 // Dispatches and settles one leased extraction, including its fixed-code health and audit receipts.
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryDraftRequest, MemoryDraftResult } from "@pibot/agent";
-import type { BrainRedactor } from "@pibot/brain/kit";
+import type { MemoryDraftRequest, MemoryDraftResult } from "@b4drobot/agent";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
 import {
   type Message,
   memoryFailureNeedsSettings,
   memoryFailureReason,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BackgroundTaskHealthRepo,
   BotsRepo,
@@ -17,7 +17,7 @@ import {
   memoryMaintenanceUsage,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { correctionBody, correctionSource, ordinarySource } from "./memory-correction.ts";
 import {
   type ExtractionSource,
@@ -66,7 +66,7 @@ export class MemoryExtractionAttempt {
   }
   private permitted(row: MemoryExtraction): boolean {
     const bot = this.bots.get(row.botId);
-    // An external agent keeps its own memory; its chats never go to Pi Bot's model.
+    // An external agent keeps its own memory; its chats never go to b4dRoBot's model.
     if (!bot || bot.archivedAt || !bot.memoryExtraction || bot.kind === "agent") return false;
     const topic = this.deps.db
       .prepare(`SELECT bot_id,group_id FROM conversations WHERE id=?`)

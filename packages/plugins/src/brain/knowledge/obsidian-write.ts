@@ -1,7 +1,7 @@
 import { relative, sep } from "node:path";
-import { abortable } from "@pibot/brain/kit";
-import { createFileTools } from "@pibot/execution";
-import { checkedMarkdownPath, markdownSnapshot } from "@pibot/execution/markdown-files";
+import { abortable } from "@b4drobot/brain/kit";
+import { createFileTools } from "@b4drobot/execution";
+import { checkedMarkdownPath, markdownSnapshot } from "@b4drobot/execution/markdown-files";
 import { firstHeading, type ObsidianVault, titleFromPath, vaultRoot } from "./obsidian.ts";
 import { type KnowledgeWriteInput, writeError, writeRef } from "./write-input.ts";
 

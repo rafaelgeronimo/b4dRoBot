@@ -1,4 +1,4 @@
-import { type createTranslator, failureReasonKey, type TranslationKey } from "@pibot/i18n";
+import { type createTranslator, failureReasonKey, type TranslationKey } from "@b4drobot/i18n";
 import {
   CHATGPT_CODEX_PROVIDER,
   CHATGPT_PLAN_PROVIDER,
@@ -6,7 +6,7 @@ import {
   type GroupExecutionReceipt,
   type ReceiptBuckets,
   type RunReceipt,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { toolDisplayName } from "../tools/presentation.ts";
 
 /**
@@ -76,7 +76,7 @@ const inputTotal = (r: RunReceipt) =>
   r.inputs.phone.total;
 /**
  * Mac acceptance 2026-11-20: files attached to the user's own chat were counted as "sent out".
- * Only what left Pi Bot (sent drafts) is "sent out"; attachments are files delivered to the user.
+ * Only what left b4dRoBot (sent drafts) is "sent out"; attachments are files delivered to the user.
  */
 const sentTotal = (r: RunReceipt) => r.actions.sentDrafts;
 /** Items a person should look at before trusting the result. */

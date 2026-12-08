@@ -1,5 +1,5 @@
 // Run records: the computer's 记录 page, read-only, last 3 days. Record sentences,
-// outcomes and fact labels come from the desktop's shared catalog (@pibot/i18n activity/audit).
+// outcomes and fact labels come from the desktop's shared catalog (@b4drobot/i18n activity/audit).
 export const recordsZh = {
   records: "记录",
   viewRecords: "查看记录",

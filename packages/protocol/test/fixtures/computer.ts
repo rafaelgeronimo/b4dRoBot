@@ -6,7 +6,7 @@ import type {
   ComputerPermissions,
   ComputerState,
   HostComputerGuardMethod,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type {
   EventPayloads,
   HostParams,

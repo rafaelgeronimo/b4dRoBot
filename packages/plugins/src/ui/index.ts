@@ -1,7 +1,7 @@
 /**
  * Connectors, UI entry: the connected-apps page with its setup, import and secrets pages, and
  * the pieces other pages embed (connector details and feedback, the operation and page hooks). It
- * uses the app shell only through `@pibot/renderer-kit`.
+ * uses the app shell only through `@b4drobot/renderer-kit`.
  */
 
 export { ConnectorDetails } from "./page/ConnectorDetails.tsx";

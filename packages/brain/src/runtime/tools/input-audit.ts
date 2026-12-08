@@ -1,4 +1,4 @@
-import type { AuditDetail } from "@pibot/protocol-base";
+import type { AuditDetail } from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

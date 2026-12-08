@@ -1,4 +1,4 @@
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 import { SkillLinkEvents, SkillLinkMethods } from "./api/skill-links.ts";
 import { SkillEvents, SkillMethods } from "./api/skills.ts";
 import { TeachEvents, TeachMethods } from "./api/teach.ts";
@@ -9,7 +9,7 @@ export {
   SkillCompatibilityEntrySchema,
   type SkillCompatibilityReport,
   SkillCompatibilityReportSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export * from "./api/skills.ts";
 export * from "./api/teach.ts";
 export * from "./api/workflows.ts";

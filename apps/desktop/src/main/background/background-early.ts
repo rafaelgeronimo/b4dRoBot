@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import { readSystemLocale } from "../window/system-locale.ts";
 import { reserveDescriptor } from "./background-directory.ts";
 import { createWindowsBackgroundSecurity } from "./windows-background-security.ts";

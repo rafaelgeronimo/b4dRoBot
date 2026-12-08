@@ -1,6 +1,6 @@
 // Anchors urgent extraction to a committed human correction and its completed reply.
 import type { DatabaseSync } from "node:sqlite";
-import { type MemoryExtraction, MessagesRepo, memoryHumanMessageSql } from "@pibot/storage";
+import { type MemoryExtraction, MessagesRepo, memoryHumanMessageSql } from "@b4drobot/storage";
 import { type ExtractionSource, extractionSource } from "./memory-extraction.ts";
 
 const cue =

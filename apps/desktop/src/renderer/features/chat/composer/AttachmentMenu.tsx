@@ -1,4 +1,4 @@
-import { IconButton } from "@pibot/ui";
+import { IconButton } from "@b4drobot/ui";
 import {
   type KeyboardEvent,
   type ReactNode,

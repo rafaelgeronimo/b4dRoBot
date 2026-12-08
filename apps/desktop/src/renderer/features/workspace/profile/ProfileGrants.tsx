@@ -1,4 +1,4 @@
-import type { Grant } from "@pibot/protocol";
+import type { Grant } from "@b4drobot/protocol";
 import {
   type Peer,
   botPanelStyles as styles,
@@ -6,7 +6,7 @@ import {
   useRpcEvent,
   useT,
   waitRpc,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import {
   invalidReasonKey,
   operationText,
@@ -14,8 +14,8 @@ import {
   useRoutineAction,
   useRoutineNavigation,
   useRoutineRefresh,
-} from "@pibot/routines/ui";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/routines/ui";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { grantLabel } from "../../settings/permissions/grants.tsx";
 import { CATEGORY_LOOK } from "../../settings/permissions/permission-operations.tsx";

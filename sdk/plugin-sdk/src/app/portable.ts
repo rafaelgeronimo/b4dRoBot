@@ -1,9 +1,9 @@
-import { BuiltinAppSchema } from "@pibot/protocol-base";
+import { BuiltinAppSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** Installed applications share the built-in card contract, but cannot grant trusted host access. */
-export const PortablePiBotApplicationSchema = z.strictObject({
-  format: z.literal("pibot-application"),
+export const PortableB4dRoBotApplicationSchema = z.strictObject({
+  format: z.literal("b4drobot-application"),
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z][a-z0-9.-]{1,63}$/),
   card: BuiltinAppSchema.omit({ id: true, supported: true, unsupportedReason: true }).extend({
@@ -18,4 +18,4 @@ export const PortablePiBotApplicationSchema = z.strictObject({
     networkDomains: z.array(z.string().min(1).max(253)).max(64).default([]),
   }),
 });
-export type PortablePiBotApplication = z.output<typeof PortablePiBotApplicationSchema>;
+export type PortableB4dRoBotApplication = z.output<typeof PortableB4dRoBotApplicationSchema>;

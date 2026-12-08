@@ -1,10 +1,10 @@
-import type { createTranslator } from "@pibot/i18n";
+import type { createTranslator } from "@b4drobot/i18n";
 import {
   type Message,
   type MessageForward,
   messageForward,
   messageQuestionAnswerText,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { planSystemText } from "./plan-system-text.ts";
 import { routineTriggerText } from "./routine-trigger-text.ts";
 import { displayTopicTitle } from "./topic-title.ts";

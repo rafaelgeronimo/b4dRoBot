@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/acp-schemas",
+  "name": "@b4drobot/acp-schemas",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "cross"
   },
   "exports": {

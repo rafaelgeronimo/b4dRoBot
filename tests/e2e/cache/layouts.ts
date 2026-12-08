@@ -24,7 +24,7 @@ function split(body: Json) {
 }
 
 /**
- * The single-message layout Pi Bot once sent: one trailing user message carrying the newest
+ * The single-message layout b4dRoBot once sent: one trailing user message carrying the newest
  * state and the whole reference (group runs rebuilt it on every request), nothing in between.
  */
 export function singleMessageLayout(body: Json): Json {
@@ -55,7 +55,7 @@ export function trailingStateLayout(body: Json): Json {
 }
 
 /**
- * Conversation messages that start runs (user and member turns, not Pi Bot's reference or state
+ * Conversation messages that start runs (user and member turns, not b4dRoBot's reference or state
  * messages). Two requests with the same count belong to the same run.
  */
 export const turns = (body: Json) =>
@@ -64,7 +64,7 @@ export const turns = (body: Json) =>
   ).length;
 
 /**
- * Where Pi Bot's messages sit, e.g. `tools=31 ref@5 state#1@6/developer tools+3@9 ref@11`:
+ * Where b4dRoBot's messages sit, e.g. `tools=31 ref@5 state#1@6/developer tools+3@9 ref@11`:
  * top-level tool count, then references, states and in-place tool loads.
  */
 export function layout(body: Json) {

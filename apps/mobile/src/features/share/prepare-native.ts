@@ -1,4 +1,4 @@
-import { FILE_LIMIT, fileMime, MAX_ATTACHMENTS } from "@pibot/protocol";
+import { FILE_LIMIT, fileMime, MAX_ATTACHMENTS } from "@b4drobot/protocol";
 import { File } from "expo-file-system";
 import type { ShareIntent } from "expo-share-intent";
 import type { PendingFile } from "../../transport/link-port.ts";

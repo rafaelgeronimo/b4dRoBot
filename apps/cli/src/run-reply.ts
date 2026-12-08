@@ -5,7 +5,7 @@ import {
   type Message,
   type Methods,
   type Peer,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export type Receipt = { runId: string; conversationId?: string; assistantMessageId: string };
 type Client = Peer<typeof Methods, typeof Events>;

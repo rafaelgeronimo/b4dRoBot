@@ -1,6 +1,6 @@
-import type { Model, PortableApi } from "@pibot/agent/portable";
-import type { OfflineManifest, OfflineModel } from "@pibot/protocol";
-import { OFFLINE_RUNNER_TOOLS } from "@pibot/protocol";
+import type { Model, PortableApi } from "@b4drobot/agent/portable";
+import type { OfflineManifest, OfflineModel } from "@b4drobot/protocol";
+import { OFFLINE_RUNNER_TOOLS } from "@b4drobot/protocol";
 import { appendPhoneDataLog, readPhoneDataPrefs } from "../features/phone-data/prefs.ts";
 import { phoneDataHandler } from "../features/phone-data/serve.ts";
 import type { PhoneDataNative } from "../runtime/runtime.ts";

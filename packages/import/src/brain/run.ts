@@ -3,16 +3,16 @@ import { randomUUID } from "node:crypto";
 import { realpath, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import { attachmentDirectory, type CapabilityContext } from "@pibot/brain/kit";
+import { attachmentDirectory, type CapabilityContext } from "@b4drobot/brain/kit";
 import type {
   ImportCounts,
   ImportFolderTarget,
   ImportPreview,
   ImportStatus,
-} from "@pibot/import-contract";
-import { importTargetProject } from "@pibot/import-contract";
-import { FILE_LIMIT, RpcError } from "@pibot/protocol-base";
-import { storedAttachmentPath, transaction } from "@pibot/storage";
+} from "@b4drobot/import-contract";
+import { importTargetProject } from "@b4drobot/import-contract";
+import { FILE_LIMIT, RpcError } from "@b4drobot/protocol-base";
+import { storedAttachmentPath, transaction } from "@b4drobot/storage";
 import type { ImportStore } from "../store/index.ts";
 import type { ImportMemoryScope, ReviewedMemory } from "../store/memories.ts";
 import type { PersonaSelection } from "../store/personas.ts";

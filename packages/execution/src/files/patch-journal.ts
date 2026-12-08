@@ -73,7 +73,7 @@ function checkParents(journal: Journal, file: Journal["files"][number]) {
     if (
       entry &&
       (dirname(entry.path) !== parent ||
-        !/^\.pibot-[a-f0-9-]{36}\.tmp$/u.test(entry.path.slice(parent.length + 1)))
+        !/^\.b4drobot-[a-f0-9-]{36}\.tmp$/u.test(entry.path.slice(parent.length + 1)))
     )
       throw new PatchRecoveryError();
 }

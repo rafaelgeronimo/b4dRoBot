@@ -10,9 +10,13 @@ import {
   createCuaLoader,
   createPlatformDriver,
   isSupportedPlatform,
-} from "@pibot/computer";
-import { windowsProgramFiles } from "@pibot/execution";
-import type { ComputerStatus, HostComputerParams, HostComputerResults } from "@pibot/protocol-base";
+} from "@b4drobot/computer";
+import { windowsProgramFiles } from "@b4drobot/execution";
+import type {
+  ComputerStatus,
+  HostComputerParams,
+  HostComputerResults,
+} from "@b4drobot/protocol-base";
 import { probe } from "./process.ts";
 import { createRunnerSession } from "./session.ts";
 

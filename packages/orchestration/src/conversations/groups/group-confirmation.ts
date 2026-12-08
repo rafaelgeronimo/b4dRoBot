@@ -1,7 +1,7 @@
-import type { ChatConfirmation, QueueInput } from "@pibot/brain/orchestration-kit";
-import { type UserMessageDisplay, userMessageUsage } from "@pibot/brain/orchestration-kit";
-import { RpcError } from "@pibot/protocol-base";
-import { BotsRepo, MessagesRepo, transaction } from "@pibot/storage";
+import type { ChatConfirmation, QueueInput } from "@b4drobot/brain/orchestration-kit";
+import { type UserMessageDisplay, userMessageUsage } from "@b4drobot/brain/orchestration-kit";
+import { RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** Acceptance is a notice, not a new instruction that starts or replaces group collaboration. */

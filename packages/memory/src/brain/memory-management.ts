@@ -1,7 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor, RegisterRpc } from "@pibot/brain/kit";
+import type { BrainRedactor, RegisterRpc } from "@b4drobot/brain/kit";
 import {
   type KernelEvents,
   type KernelMethodParams,
@@ -10,7 +10,7 @@ import {
   type MemoryOwner,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   MemoriesRepo,
   MemoryManagementRepo,
@@ -18,7 +18,7 @@ import {
   MemoryUndoRepo,
   memoryStatus,
   searchMemoryIds,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { applyManagedMemory } from "./memory-management-write.ts";
 import { undoableMemory } from "./memory-reversal.ts";
 import type { MemoryService } from "./memory-service.ts";

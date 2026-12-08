@@ -5,7 +5,7 @@ import {
   type ModelPreference,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   actionError,
   avatarColors,
@@ -15,7 +15,7 @@ import {
   useRpc,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import { useCatalog } from "../profile/catalog.ts";
 import { useImageCatalog } from "../profile/image-catalog.ts";

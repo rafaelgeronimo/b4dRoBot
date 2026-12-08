@@ -1,6 +1,6 @@
 services:
   relay:
-    image: pibot-relay:latest
+    image: b4drobot-relay:latest
     restart: unless-stopped
     environment:
       TLS_MODE: internal # internal | public | certificate
@@ -13,6 +13,6 @@ services:
       - "8443:8443/tcp"
       - "3478:3478/udp"
     volumes:
-      - pibot-relay-data:/data
+      - b4drobot-relay-data:/data
 volumes:
-  pibot-relay-data:
+  b4drobot-relay-data:

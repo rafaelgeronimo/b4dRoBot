@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { Worker } from "node:worker_threads";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const successSchema = z.strictObject({

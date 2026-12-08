@@ -1,4 +1,4 @@
-import { localizedPlanStepTitle } from "@pibot/i18n";
+import { localizedPlanStepTitle } from "@b4drobot/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import {

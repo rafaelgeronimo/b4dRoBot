@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo, runMigrations } from "@pibot/storage";
+import {
+  BotsRepo,
+  ConversationsRepo,
+  MessagesRepo,
+  RunsRepo,
+  runMigrations,
+} from "@b4drobot/storage";
 import { expect, it } from "vitest";
 import type { LocalService } from "../local-service.ts";
 import type { ToolRunContext } from "./local-types.ts";

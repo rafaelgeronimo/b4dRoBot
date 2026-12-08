@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type Bot, CategorySchema, type Group, type Workplaces } from "@pibot/protocol";
-import { BotAvatar, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type Bot, CategorySchema, type Group, type Workplaces } from "@b4drobot/protocol";
+import { BotAvatar, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "../group.module.css";
 import { useMemberOverview } from "./use-member-overview.ts";
 

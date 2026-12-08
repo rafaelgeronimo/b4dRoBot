@@ -1,7 +1,7 @@
 // Gives the existing memory surfaces the same warning and model-settings action.
-import { type MemoryMaintenanceStatus, memoryFailureNeedsSettings } from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { type MemoryMaintenanceStatus, memoryFailureNeedsSettings } from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import styles from "./memory-maintenance.module.css";
 import { useOpenMemory, useOpenMemoryBudget } from "./use-open-memory.ts";
 

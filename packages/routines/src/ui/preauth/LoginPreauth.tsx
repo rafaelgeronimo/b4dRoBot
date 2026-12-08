@@ -3,8 +3,8 @@ import {
   type Permissions,
   type RoutinePreauthInput,
   RoutinePreauthInputSchema,
-} from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { useRoutinesPorts } from "../shell/ports.tsx";
 import routineStyles from "../shell/routines.module.css";
 import { PreauthRow } from "./PreauthRow.tsx";

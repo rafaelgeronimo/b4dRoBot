@@ -1,6 +1,6 @@
-import { useMagpieDetection } from "@pibot/models/ui";
-import type { MethodResults, ModelInfo, Provider } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { useMagpieDetection } from "@b4drobot/models/ui";
+import type { MethodResults, ModelInfo, Provider } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { requirePeer, SetupError } from "../settings/operations.ts";
 

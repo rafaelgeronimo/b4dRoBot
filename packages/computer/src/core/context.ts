@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { HostComputerApp } from "@pibot/protocol-base";
+import type { HostComputerApp } from "@b4drobot/protocol-base";
 import type { createFrameRegistry } from "../actions/frames.ts";
 import type { ImageCodec, RawImage } from "../actions/image.ts";
 import type { ElementFacts } from "../actions/tree.ts";

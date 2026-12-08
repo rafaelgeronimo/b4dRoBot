@@ -1,4 +1,4 @@
-import type { Bot, GroupPlan } from "@pibot/protocol-base";
+import type { Bot, GroupPlan } from "@b4drobot/protocol-base";
 import type { PlanIssue } from "./group-plan-validation.ts";
 
 export function verdictOwnerIssues(

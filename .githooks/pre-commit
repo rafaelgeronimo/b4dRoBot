@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a commit whose staged files hold a secret or a private name. Any failure blocks.
+exec node tools/dev/check-public-hygiene.mjs --index

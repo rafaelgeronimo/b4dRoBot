@@ -8,11 +8,11 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 /**
  * Up to MAX_CONNECTIONS editors / tools at once (maintainers 2026-11-05: parallel dev-Bot
- * tasks over pibot-dev, or an editor beside it). Each slot is held until utility confirms its
+ * tasks over b4drobot-dev, or an editor beside it). Each slot is held until utility confirms its
  * disposal, including a dead socket.
  */
 type Connection = {

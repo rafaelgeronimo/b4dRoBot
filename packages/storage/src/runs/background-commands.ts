@@ -5,7 +5,7 @@ import {
   type BackgroundPlace,
   BackgroundStopReasonSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** What a restarted brain needs to find the processes again (pid + start time identity). */

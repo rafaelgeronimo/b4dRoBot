@@ -1,4 +1,4 @@
-import { ChatFontSizeSchema, type Settings } from "@pibot/protocol";
+import { ChatFontSizeSchema, type Settings } from "@b4drobot/protocol";
 import {
   SettingsPage,
   SettingsRow,
@@ -7,8 +7,8 @@ import {
   useRpc,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { SegmentedControl, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { SegmentedControl, Switch } from "@b4drobot/ui";
 import { LoginStartRow } from "../background/LoginStartRow.tsx";
 import { BackgroundLimit } from "./BackgroundLimit.tsx";
 import { DataStorageSection } from "./DataStorageSection.tsx";

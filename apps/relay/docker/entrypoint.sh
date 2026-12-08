@@ -26,7 +26,7 @@ CADDY
     ;;
   certificate)
     { [ -n "${TLS_CERT:-}" ] && [ -n "${TLS_KEY:-}" ]; } || { echo 'TLS_CERT and TLS_KEY are required' >&2; exit 64; }
-    cp /opt/pibot-relay/Caddyfile /tmp/Caddyfile
+    cp /opt/b4drobot-relay/Caddyfile /tmp/Caddyfile
     ;;
   public)
     [ -n "${DOMAIN:-}" ] || { echo 'DOMAIN is required for public TLS' >&2; exit 64; }
@@ -42,7 +42,7 @@ CADDY
     ;;
   *) echo 'TLS_MODE must be internal, certificate or public' >&2; exit 64 ;;
 esac
-cd /opt/pibot-relay
+cd /opt/b4drobot-relay
 EXPO_ACCESS_TOKEN="${EXPO_ACCESS_TOKEN:-}" /usr/local/bin/workerd serve workerd.capnp &
 relay_pid=$!
 /usr/local/bin/caddy run --config /tmp/Caddyfile --adapter caddyfile &
@@ -59,11 +59,11 @@ if [ "$mode" = internal ]; then
   root=/data/caddy/data/caddy/pki/authorities/local/root.crt
   i=0
   while [ ! -f "$root" ] && [ "$i" -lt 50 ]; do i=$((i + 1)); sleep 0.2; done
-  [ -f "$root" ] && echo "Pi Bot relay: internal CA certificate at $root (copy it to the computer and runners that use this relay)"
+  [ -f "$root" ] && echo "b4dRoBot relay: internal CA certificate at $root (copy it to the computer and runners that use this relay)"
 fi
 pids="$relay_pid $caddy_pid $stun_pid"
 trap 'kill $pids 2>/dev/null || true' INT TERM
 while :; do
-  for p in $pids; do kill -0 "$p" 2>/dev/null || { echo "Pi Bot relay: a process stopped ($p)" >&2; kill $pids 2>/dev/null || true; exit 1; }; done
+  for p in $pids; do kill -0 "$p" 2>/dev/null || { echo "b4dRoBot relay: a process stopped ($p)" >&2; kill $pids 2>/dev/null || true; exit 1; }; done
   sleep 2
 done

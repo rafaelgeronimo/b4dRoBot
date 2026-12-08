@@ -1,7 +1,7 @@
 // Keep local and downloadable roles in the same approved selection flow.
-import { BuiltinRoleCategorySchema, type BuiltinRoleView } from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { BuiltinRoleCategorySchema, type BuiltinRoleView } from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { forwardRef, type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "./builtin.module.css";
 import { CatalogCard, CatalogNotice, CatalogRefresh } from "./CloudCatalog.tsx";

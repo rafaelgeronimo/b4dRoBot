@@ -1,4 +1,4 @@
-import { RunnerPolicyPreparationSchema, RunnerPreparedFactsSchema } from "@pibot/protocol-base";
+import { RunnerPolicyPreparationSchema, RunnerPreparedFactsSchema } from "@b4drobot/protocol-base";
 import { createPolicyTrace } from "../core/explain.ts";
 import { finishShared } from "../core/finish-shared.ts";
 import type { EvaluationInput, PolicyResult } from "../core/types.ts";

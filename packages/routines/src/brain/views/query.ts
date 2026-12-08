@@ -1,6 +1,6 @@
-import type { LocalToolCall } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { RoutineQueryInputSchema, RoutineQueryResultSchema } from "@pibot/protocol";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import { RoutineQueryInputSchema, RoutineQueryResultSchema } from "@b4drobot/protocol";
 import { RoutineQueryRepo } from "../../store/index.ts";
 import type { RoutineProposalService } from "../proposals/service.ts";
 

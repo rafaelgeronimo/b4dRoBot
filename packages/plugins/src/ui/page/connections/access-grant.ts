@@ -1,5 +1,5 @@
-import type { Connector, ConnectorAccess, PluginSummary } from "@pibot/plugins-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
+import type { Connector, ConnectorAccess, PluginSummary } from "@b4drobot/plugins-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
 
 export type AccessTarget = { kind: "bot" | "group"; id: string };
 

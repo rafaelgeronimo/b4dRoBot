@@ -1,7 +1,7 @@
-import type { PackageFile } from "@pibot/brain/kit";
-import { folderEntries, skillFingerprint, skillResourceDigests } from "@pibot/brain/kit";
-import type { SkillDocument } from "@pibot/skills-contract/full";
-import { transaction } from "@pibot/storage";
+import type { PackageFile } from "@b4drobot/brain/kit";
+import { folderEntries, skillFingerprint, skillResourceDigests } from "@b4drobot/brain/kit";
+import type { SkillDocument } from "@b4drobot/skills-contract/full";
+import { transaction } from "@b4drobot/storage";
 import { BuiltinSkillsRepo, type SkillRecord } from "../../store/index.ts";
 import { skillFolder } from "./skill-files.ts";
 import type { SkillService } from "./skill-service.ts";

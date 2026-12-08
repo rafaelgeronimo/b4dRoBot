@@ -1,5 +1,5 @@
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { type Page, PageSchema } from "@pibot/protocol-base";
+import { type Page, PageSchema } from "@b4drobot/protocol-base";
 
 type Filter = readonly [column: string, value: SQLInputValue];
 

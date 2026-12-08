@@ -4,9 +4,9 @@ import {
   groupWorkplace,
   type WorkspaceFileAccess,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
-import { type GroupTask, RpcError } from "@pibot/protocol-base";
-import type { HandoffRecord } from "@pibot/storage";
+} from "@b4drobot/brain/orchestration-kit";
+import { type GroupTask, RpcError } from "@b4drobot/protocol-base";
+import type { HandoffRecord } from "@b4drobot/storage";
 import { assertPlanWorkplace, PlanWorkplaceSchema } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { groupVerdictEvidence } from "./group-verdict-evidence.ts";

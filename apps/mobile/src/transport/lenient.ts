@@ -1,4 +1,4 @@
-import type { EventTable, MethodTable } from "@pibot/protocol";
+import type { EventTable, MethodTable } from "@b4drobot/protocol";
 import type { z } from "zod";
 
 /**

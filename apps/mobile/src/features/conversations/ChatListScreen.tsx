@@ -1,4 +1,4 @@
-import { approvalText } from "@pibot/client-core";
+import { approvalText } from "@b4drobot/client-core";
 import { useRouter } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { FlatList, RefreshControl, Text, View } from "react-native";

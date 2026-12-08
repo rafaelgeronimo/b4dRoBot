@@ -1,6 +1,6 @@
-import { explainPolicyResult, type PolicyResult } from "@pibot/policy";
-import { type PermissionsSettings, RpcError } from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
+import { explainPolicyResult, type PolicyResult } from "@b4drobot/policy";
+import { type PermissionsSettings, RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../local-service.ts";
 import type { ToolRunContext } from "./local-types.ts";
 

@@ -1,4 +1,4 @@
-import { IMAGE_LIMIT, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { IMAGE_LIMIT, RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { Cdp } from "../cdp.ts";
 
 // Bound decoded work as well as transport bytes, including high-DPI responsive captures.

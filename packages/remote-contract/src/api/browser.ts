@@ -5,7 +5,7 @@ import {
   base64Schema,
   IdSchema,
   plainText,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // The phone watches and drives the computer's Bot browser; it never opens pages itself.

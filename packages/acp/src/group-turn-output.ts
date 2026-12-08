@@ -1,4 +1,4 @@
-import { bridgeApproval, pibotConfirmationUpdate } from "./approval.ts";
+import { b4drobotConfirmationUpdate, bridgeApproval } from "./approval.ts";
 import { createApprovalRequests } from "./approval-requests.ts";
 import type { PromptTurnContext, PromptTurnResult } from "./prompt-turn.ts";
 import { waitForResponse } from "./request-wait.ts";
@@ -18,7 +18,7 @@ export function groupTurnOutput(
   const waitingApprovals = new Set<string>(),
     resolved = new Set<string>();
   const ended = new Set<string>();
-  const totals: NonNullable<NonNullable<PromptTurnResult["_meta"]>["pibot/usage"]> = {
+  const totals: NonNullable<NonNullable<PromptTurnResult["_meta"]>["b4drobot/usage"]> = {
     requests: 0,
   };
   const invalidUsage = new Set<string>();
@@ -69,10 +69,10 @@ export function groupTurnOutput(
       );
     } else if (event.method === "approval.requested") {
       const toolCallId = `${event.payload.runId}:${event.payload.toolCallId}`;
-      if (event.payload.pibotConfirmation) {
+      if (event.payload.b4drobotConfirmation) {
         await context.notify(
           context.state.id,
-          pibotConfirmationUpdate(toolCallId, context.locale()),
+          b4drobotConfirmationUpdate(toolCallId, context.locale()),
           signal,
         );
         return;

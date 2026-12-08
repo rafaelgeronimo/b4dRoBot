@@ -1,6 +1,6 @@
-export { selectedSkillName } from "@pibot/protocol-base";
+export { selectedSkillName } from "@b4drobot/protocol-base";
 
-import type { DeliveryItem } from "@pibot/protocol-base";
+import type { DeliveryItem } from "@b4drobot/protocol-base";
 import { deliveryCorrectionText } from "./delivery-correction.ts";
 import { workflowTextPrompts } from "./prompts/workflow-text.ts";
 import type { WorkflowFolder } from "./workflow-folder.ts";

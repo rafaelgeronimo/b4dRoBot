@@ -1,11 +1,11 @@
-// Drives a running Pi Bot test copy through its existing background RPC client + tools/fake-llm
+// Drives a running b4dRoBot test copy through its existing background RPC client + tools/fake-llm
 // to produce historical v0.1.0 demo states via normal app actions (never writes SQLite directly):
 //   1. dream      — finished Memory Dream run with reviewable merge proposals
 //   2. stuck-task — open idle group task (assigned, assignee run failed, no active worker)
 //   3. held-plan  — dynamic group plan held at replan_limit (waiting for user's choice on the card)
 //
 // Usage:
-//   node tools/demo-data/drive.ts <demo-dir-or-pibot-data-dir> [--only dream,stuck-task,held-plan] [--keep-fake-provider]
+//   node tools/demo-data/drive.ts <demo-dir-or-b4drobot-data-dir> [--only dream,stuck-task,held-plan] [--keep-fake-provider]
 import { access, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -53,7 +53,7 @@ const BOT_MEMORY_SEEDS = [
 
 function usage(): string {
   return [
-    "Usage: node tools/demo-data/drive.ts <demo-dir-or-pibot-data-dir> [options]",
+    "Usage: node tools/demo-data/drive.ts <demo-dir-or-b4drobot-data-dir> [options]",
     "",
     "Options:",
     "  --only <list>          Comma-separated subset of: dream,stuck-task,held-plan",
@@ -64,7 +64,7 @@ function usage(): string {
 
 async function resolveDataDir(rawTarget: string): Promise<{ dataDir: string; logDir: string }> {
   const target = await realpath(resolve(rawTarget));
-  const nested = join(target, "pibot-data");
+  const nested = join(target, "b4drobot-data");
   const nestedOwner = join(nested, "background-runtime", "owner.json");
   const directOwner = join(target, "background-runtime", "owner.json");
 
@@ -74,13 +74,13 @@ async function resolveDataDir(rawTarget: string): Promise<{ dataDir: string; log
   ] as const) {
     try {
       await access(owner);
-      return { dataDir, logDir: join(tmpdir(), "pibot-demo-drive-logs") };
+      return { dataDir, logDir: join(tmpdir(), "b4drobot-demo-drive-logs") };
     } catch {
       // Try next candidate path.
     }
   }
   throw new Error(
-    `No running Pi Bot background owner found under ${target} (missing background-runtime/owner.json). Launch the test copy first with PIBOT_DATA_DIR set.`,
+    `No running b4dRoBot background owner found under ${target} (missing background-runtime/owner.json). Launch the test copy first with B4DROBOT_DATA_DIR set.`,
   );
 }
 
@@ -552,7 +552,7 @@ export async function driveDemoStates(options: {
 
     const bots = await peer.call("bots.list", {});
     const mainBot = bots.find((bot) => bot.isMain);
-    if (!mainBot) throw new Error("Main Pi Bot not found in running test copy.");
+    if (!mainBot) throw new Error("Main b4dRoBot not found in running test copy.");
 
     // --- 1. Finished Dream run with reviewable merge proposals ---
     if (options.states.has("dream")) {

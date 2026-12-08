@@ -1,5 +1,5 @@
-import type { AgentAccountStatus, AgentSessionOptions } from "@pibot/external-agents-contract";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { AgentAccountStatus, AgentSessionOptions } from "@b4drobot/external-agents-contract";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 export type Change = {

@@ -1,12 +1,12 @@
-import type { ConnectorDiagnostics } from "@pibot/plugins-contract/full";
+import type { ConnectorDiagnostics } from "@b4drobot/plugins-contract/full";
 import {
   hostPlatform,
   isKeychainErrorKey,
   KeychainErrorCard,
   SettingsLine,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { useConnectorAction } from "../shell/remote.ts";
 import styles from "./connectors.module.css";

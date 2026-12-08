@@ -5,7 +5,7 @@ import {
   memoryFailureReason,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   DEFAULT_SETTINGS,
@@ -14,7 +14,7 @@ import {
   memoryMaintenanceUsage,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { DreamDailyBudgetError, draftDreamOwner, dreamConflict } from "./memory-dream-plan.ts";
 import { programDreamOwner } from "./memory-dream-program.ts";
 import { proposeDreamReflection } from "./memory-dream-reflection.ts";

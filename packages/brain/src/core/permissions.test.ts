@@ -1,5 +1,5 @@
-import { type Permissions, PermissionsSchema } from "@pibot/protocol-base";
-import { openDatabase, runMigrations } from "@pibot/storage";
+import { type Permissions, PermissionsSchema } from "@b4drobot/protocol-base";
+import { openDatabase, runMigrations } from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { PermissionService } from "./permissions.ts";
 

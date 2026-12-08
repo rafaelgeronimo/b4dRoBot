@@ -1,5 +1,5 @@
 import type { McpServer, SessionNotification } from "@agentclientprotocol/sdk";
-import type { ThinkingLevel } from "@pibot/protocol-base/thinking";
+import type { ThinkingLevel } from "@b4drobot/protocol-base/thinking";
 
 export interface AcpBot {
   id: string;
@@ -73,7 +73,7 @@ export interface AcpApproval {
   facts: { kind: string; value: string; risk?: "normal" | "danger" }[];
   /** Brain allows answering this card for the rest of this ACP session (never persisted). */
   editorSession?: true;
-  pibotConfirmation?: true;
+  b4drobotConfirmation?: true;
   localized?: {
     zh: { title: string; facts: { kind: string; value: string; risk?: "normal" | "danger" }[] };
     en: { title: string; facts: { kind: string; value: string; risk?: "normal" | "danger" }[] };
@@ -208,7 +208,7 @@ export interface AcpRuntimePort {
     input: { botId: string; topicId: string; cwd: string; additionalDirectories: string[] },
     signal: AbortSignal,
   ): Promise<void>;
-  /** Models Pi Bot can run now, for the session's "model" config option. */
+  /** Models b4dRoBot can run now, for the session's "model" config option. */
   models(signal: AbortSignal): Promise<AcpModel[]>;
   providers(signal: AbortSignal): Promise<{ id: string; name: string }[]>;
   /** Changes only the Bot's model (the settings-panel switch). */

@@ -1,5 +1,5 @@
-import { BrowserPane, useBrowserActivity } from "@pibot/browser/ui";
-import type { Peer } from "@pibot/renderer-kit";
+import { BrowserPane, useBrowserActivity } from "@b4drobot/browser/ui";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 import { useBrowserPaneRequests } from "./browser-requests.ts";
 import type { SidePaneControl } from "./use-side-pane.ts";

@@ -1,8 +1,12 @@
 // A running agent process and the ACP sessions it serves. The process carries the sandbox boundary
 // (fixed when it started); everything that belongs to one topic (its session id, options, turn and
 // whether a turn is in flight) lives on that topic's session.
-import type { InitializeResult, RequestPermissionParams, SessionUpdate } from "@pibot/acp-schemas";
-import type { AgentSessionOptions } from "@pibot/external-agents-contract";
+import type {
+  InitializeResult,
+  RequestPermissionParams,
+  SessionUpdate,
+} from "@b4drobot/acp-schemas";
+import type { AgentSessionOptions } from "@b4drobot/external-agents-contract";
 import { type AcpConnection, AcpRemoteError } from "./acp-connection.ts";
 import { withCustomModel, withModel } from "./session-options.ts";
 
@@ -84,11 +88,11 @@ export class AgentSession {
   turn?: TurnListener;
   /**
    * Reserved from open until release: a turn is opening or running. At most one session of a
-   * process is active, because Pi Bot does not know whether an agent runs prompts of two
+   * process is active, because b4dRoBot does not know whether an agent runs prompts of two
    * sessions at once safely; a second topic that needs the agent meanwhile gets its own process.
    */
   active = false;
-  /** This session's bridge token (in its `pibot` MCP entry); revoked when it leaves. */
+  /** This session's bridge token (in its `b4drobot` MCP entry); revoked when it leaves. */
   bridgeToken?: string;
 
   constructor(

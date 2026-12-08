@@ -1,12 +1,12 @@
-import type { Attachment } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
+import type { Attachment } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useContext } from "react";
 import { FileCard } from "../chat/composer/Attachments.tsx";
 import attachmentStyles from "../chat/composer/attachments.module.css";
 import { attachmentTarget } from "../file-preview/state.ts";
 import { OfficePreviewContext } from "./preview-context.tsx";
 
-export { officeFormat } from "@pibot/office/ui";
+export { officeFormat } from "@b4drobot/office/ui";
 
 export function OfficeAttachment({
   attachment,

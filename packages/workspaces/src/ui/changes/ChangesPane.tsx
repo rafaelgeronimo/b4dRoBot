@@ -1,5 +1,5 @@
-import { Button, Icon, IconTile } from "@pibot/ui";
-import type { MethodResults } from "@pibot/workspaces-contract/full";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
+import type { MethodResults } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import { useWorkspaceExecution as useExecution } from "../shell/ports.tsx";
 import styles from "./changes.module.css";

@@ -1,5 +1,5 @@
 /*
- * The ACP approval bridge: Pi Bot's approval request becomes the editor's permission card, and the
+ * The ACP approval bridge: b4dRoBot's approval request becomes the editor's permission card, and the
  * editor's answer (only the options this card offered) becomes the approval decision. Kept apart
  * from the turn bookkeeping because it is the one place a person's choice enters the run.
  */
@@ -18,17 +18,17 @@ export interface ApprovalBridge {
   turnSignal: AbortSignal;
 }
 
-export function pibotConfirmationUpdate(toolCallId: string, locale: "zh" | "en"): SessionUpdate {
+export function b4drobotConfirmationUpdate(toolCallId: string, locale: "zh" | "en"): SessionUpdate {
   return {
     sessionUpdate: "tool_call_update",
     toolCallId,
     status: "in_progress",
-    title: locale === "zh" ? "等待在 Pi Bot 内确认" : "Waiting for confirmation in Pi Bot",
+    title: locale === "zh" ? "等待在 b4dRoBot 内确认" : "Waiting for confirmation in b4dRoBot",
   };
 }
 
 export async function bridgeApproval(bridge: ApprovalBridge, approval: AcpApproval) {
-  if (approval.pibotConfirmation) return;
+  if (approval.b4drobotConfirmation) return;
   if (!bridge.clientPort) throw new Error("ACP client is not initialized");
   const client = bridge.clientPort;
   const { permissions, locale, turnSignal } = bridge;

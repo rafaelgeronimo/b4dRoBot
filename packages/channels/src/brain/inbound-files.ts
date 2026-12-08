@@ -4,8 +4,8 @@
 // - Never called before access control, dedup and routing pass (strangers never trigger downloads).
 // - Never trusts platform-supplied MIME types: sniffs magic bytes / strict UTF-8 content.
 // - Never logs or audits filenames, download URLs, tokens or file contents (audit logs count + total bytes only).
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import type { channelsZh } from "@pibot/channels-contract/i18n";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import type { channelsZh } from "@b4drobot/channels-contract/i18n";
 import {
   type AttachmentInput,
   AttachmentInputSchema,
@@ -16,7 +16,7 @@ import {
   MAX_ATTACHMENTS,
   RpcErrorCodes,
   TEXT_EXTENSIONS,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type InboundAttachment,
   InboundAttachmentError,

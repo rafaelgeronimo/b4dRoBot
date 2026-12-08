@@ -1,6 +1,6 @@
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, resolve } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 import { obsidianConfigs } from "./knowledge-detect.ts";
 
 // The host half of "open the note this reply links". The brain has already proved the

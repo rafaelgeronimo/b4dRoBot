@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import type {
   Bot,
   BringOverPreview,
@@ -6,16 +6,16 @@ import type {
   BringOverResult,
   Connector,
   Group,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
   Overlay,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import type { SkillImportDetails } from "@pibot/skills-contract";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import type { SkillImportDetails } from "@b4drobot/skills-contract";
+import { Button } from "@b4drobot/ui";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { type OperationRow, operationPending } from "../../shell/operations.ts";
 import { BatchPreview } from "./BringOverPreview.tsx";
@@ -385,8 +385,8 @@ export function BringOverDialog({
           : row.conflict === "same_name"
             ? t("connections.dialog.sameName", { name: row.name })
             : [row.description, ...keyNotes(row)].filter(Boolean).join(" · ");
-  // Keys by name: written-in ones are saved into Pi Bot, environment ones must be filled in
-  // afterwards unless Pi Bot already holds one of that name.
+  // Keys by name: written-in ones are saved into b4dRoBot, environment ones must be filled in
+  // afterwards unless b4dRoBot already holds one of that name.
   const keyNotes = (row: DiscoveredRow) => {
     const names = (kind: "stored" | "needed", existing: boolean) =>
       row.secrets

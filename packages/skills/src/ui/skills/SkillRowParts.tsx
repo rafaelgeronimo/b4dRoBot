@@ -1,6 +1,6 @@
-import { useSettings } from "@pibot/renderer-kit";
-import { type Skill, skillLabels, type WorkflowSummary } from "@pibot/skills-contract/full";
-import { Button, IconTile, Switch } from "@pibot/ui";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { type Skill, skillLabels, type WorkflowSummary } from "@b4drobot/skills-contract/full";
+import { Button, IconTile, Switch } from "@b4drobot/ui";
 import { useSkillsPorts } from "../shell/ports.tsx";
 import { skillMeta } from "./presentation.ts";
 import styles from "./skills.module.css";

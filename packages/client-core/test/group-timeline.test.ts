@@ -1,4 +1,4 @@
-import type { Approval, Message } from "@pibot/protocol";
+import type { Approval, Message } from "@b4drobot/protocol";
 import { expect, it } from "vitest";
 import { groupTimeline } from "../src/approvals/group-timeline.ts";
 

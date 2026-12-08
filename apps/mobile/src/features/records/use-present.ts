@@ -1,6 +1,6 @@
-import { auditGroup, auditResult } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
-import type { AuditEntry } from "@pibot/protocol";
+import { auditGroup, auditResult } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
+import type { AuditEntry } from "@b4drobot/protocol";
 import { useMemo } from "react";
 import { useLanguage, useStatusText, useText } from "../../runtime/context.tsx";
 import { useConversations } from "../conversations/conversations-context.tsx";

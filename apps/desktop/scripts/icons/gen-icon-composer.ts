@@ -55,7 +55,7 @@ const developer = process.env.DEVELOPER_DIR ?? "/Applications/Xcode.app/Contents
 if (!existsSync(join(developer, "usr/bin/actool")))
   throw new Error("gen-icon-composer: Xcode 26 or later is needed (set DEVELOPER_DIR)");
 const build = fileURLToPath(new URL("../../build/", import.meta.url));
-const work = mkdtempSync(join(tmpdir(), "pibot-icon-"));
+const work = mkdtempSync(join(tmpdir(), "b4drobot-icon-"));
 const run = (file: string, args: string[]) =>
   execFileSync(file, args, { env: { ...process.env, DEVELOPER_DIR: developer }, stdio: "pipe" });
 run("xcrun", [

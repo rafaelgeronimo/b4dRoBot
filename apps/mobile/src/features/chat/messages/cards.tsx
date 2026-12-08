@@ -3,8 +3,8 @@ import {
   approvalText,
   isDirectRunApproval,
   isWindowsDirectRunApproval,
-} from "@pibot/client-core";
-import type { Approval, UserQuestionPauseSchema } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { Approval, UserQuestionPauseSchema } from "@b4drobot/protocol";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { z } from "zod";

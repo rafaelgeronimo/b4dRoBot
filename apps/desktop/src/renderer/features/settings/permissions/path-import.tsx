@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/protocol";
-import { layoutStyles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { layoutStyles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import type { PermissionEditorProps } from "./permission-editor.ts";
 
@@ -49,7 +49,7 @@ export function PathImport({ data, disabled, save }: PermissionEditorProps) {
         >
           {t("paths.process")}
         </Button>
-        {window.pibot.platform !== "win32" && (
+        {window.b4drobot.platform !== "win32" && (
           <Button
             variant="secondary"
             className={layoutStyles.small}

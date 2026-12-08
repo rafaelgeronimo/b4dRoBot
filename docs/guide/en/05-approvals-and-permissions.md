@@ -42,7 +42,7 @@ Each item has three levels: **Never**, **Ask**, **Always** (some have only the f
 
 The same page also has:
 
-- **Command environment**: Command search paths (Pi Bot reads your computer's PATH at every start: the terminal shell on macOS and Linux, the system environment variables on Windows; add folders only for programs installed somewhere else), Local Docker (high privilege, off by default; OrbStack or Docker Desktop), SSH hosts (your `~/.ssh/config` is never changed).
+- **Command environment**: Command search paths (b4dRoBot reads your computer's PATH at every start: the terminal shell on macOS and Linux, the system environment variables on Windows; add folders only for programs installed somewhere else), Local Docker (high privilege, off by default; OrbStack or Docker Desktop), SSH hosts (your `~/.ssh/config` is never changed).
 - **Saved accounts**: the Bot browser signs in to websites with these; neither Bots nor models see the passwords.
 - **Advanced**: Strict sandbox, and commands that always run outside the sandbox.
 
@@ -66,7 +66,7 @@ Buttons:
 
 ![Website approval card](../images/en/approval-web.png)
 
-**Scripts are judged by their content**: when a Bot wants to run a script (for example `python tidy.py`), Pi Bot reads the script first. A script that only reads and does nothing risky runs without a card; a risky one asks, and the card says "A script checked by its content (asks again if it changes)". If the script changes after the check, the command isn't run.
+**Scripts are judged by their content**: when a Bot wants to run a script (for example `python tidy.py`), b4dRoBot reads the script first. A script that only reads and does nothing risky runs without a card; a risky one asks, and the card says "A script checked by its content (asks again if it changes)". If the script changes after the check, the command isn't run.
 
 If a card in a chat isn't answered within 10 minutes, the task pauses and waits for you (shortly before that, a paired phone gets one reminder). Approvals from routines go to the Inbox and are denied automatically after 24 hours. A message you send while an approval is pending is sent as a new request once the approval is handled.
 
@@ -84,9 +84,9 @@ Turn on **Auto-approve mode** from "…" at the top right of a chat. Actions tha
 
 - It only affects this conversation: a new topic starts with it off, and other conversations and routines are not affected.
 - **Allowed without asking**: running commands (including configured Docker), reading and writing files, visiting sites and submitting forms, first-use search prompts, operating the computer, sending things out, logging in with a single saved account.
-- **Still asks or refuses**: paid image and video generation, security setting changes proposed by Pi, permissions set to Never, privilege escalation (such as sudo), dangerous operations, writes outside working folders, apps that can't be operated, unauthorized local network and loopback addresses, protected skill and data folders, read-only reference folders.
+- **Still asks or refuses**: paid image and video generation, security setting changes proposed by RoBot, permissions set to Never, privilege escalation (such as sudo), dangerous operations, writes outside working folders, apps that can't be operated, unauthorized local network and loopback addresses, protected skill and data folders, read-only reference folders.
 - Actions allowed by auto-approve appear in the activity records. Turning it off restores the usual permission rules. On macOS and Linux, commands still run in the sandbox.
-- When Pi hands out work, **Auto-approve this task** (ticked by default) does the same in the receiving Bot's task topic; see [2 · Bots and roles](02-bots-and-roles.md#let-pi-manage-bots-and-assign-work).
+- When RoBot hands out work, **Auto-approve this task** (ticked by default) does the same in the receiving Bot's task topic; see [2 · Bots and roles](02-bots-and-roles.md#let-pi-manage-bots-and-assign-work).
 
 ## Command isolation (sandbox)
 
@@ -94,9 +94,9 @@ On platforms with command isolation, Bots’ commands run in the sandbox by defa
 
 - **macOS**: uses the system's built-in sandbox; nothing to install.
 - **Linux**: needs `bubblewrap` and `socat` (see [1 · Install](01-getting-started.md#linux)).
-- **Windows**: Commands run directly as your Windows user without a command sandbox. Pi Bot can run commands without asking when it can verify they are read-only and within your file permissions. Examples in the work location include listing files with `dir` or `Get-ChildItem`, reading a file with `type`, and searching files with `Select-String`. Other ordinary commands normally ask.
+- **Windows**: Commands run directly as your Windows user without a command sandbox. b4dRoBot can run commands without asking when it can verify they are read-only and within your file permissions. Examples in the work location include listing files with `dir` or `Get-ChildItem`, reading a file with `type`, and searching files with `Select-String`. Other ordinary commands normally ask.
 
-The first time you turn on auto-approve mode for a topic on Windows, Pi Bot explains that there is no command sandbox and asks for your consent. After that, topics with auto-approve mode on can run read-only commands with variables or pipes and deletes inside the Bot's own folder directly; other deletes, writes, dangerous commands, network shares and protected locations still require confirmation or can be blocked. To withdraw consent, go to **Settings › Permissions** and choose **Withdraw** next to **Auto-approve runs commands directly on Windows**. Ordinary commands then ask again. Use the usual stop button for a command that is already running.
+The first time you turn on auto-approve mode for a topic on Windows, b4dRoBot explains that there is no command sandbox and asks for your consent. After that, topics with auto-approve mode on can run read-only commands with variables or pipes and deletes inside the Bot's own folder directly; other deletes, writes, dangerous commands, network shares and protected locations still require confirmation or can be blocked. To withdraw consent, go to **Settings › Permissions** and choose **Withdraw** next to **Auto-approve runs commands directly on Windows**. Ordinary commands then ask again. Use the usual stop button for a command that is already running.
 
 When the sandbox blocks a command, the Bot explains why and can ask you to confirm running it once outside the sandbox (shown as a dangerous-action card that always requires explicit confirmation). If you never want that offer, turn on **Strict sandbox** in Settings › Permissions › Advanced.
 
@@ -128,26 +128,26 @@ Audit records are kept for 90 days. To send logs to the developers, use your ava
 
 ## Sandbox doctor
 
-For blocked commands, certificate errors or network failures, run the installed app from a terminal. This opens no window, starts no brain database writer, and does not change permissions, logins or settings. Your running Pi Bot can stay open.
+For blocked commands, certificate errors or network failures, run the installed app from a terminal. This opens no window, starts no brain database writer, and does not change permissions, logins or settings. Your running b4dRoBot can stay open.
 
 macOS (invoke the executable directly to see output):
 
 ```sh
-"/Applications/Pi Bot.app/Contents/MacOS/Pi Bot" --sandbox-doctor
+"/Applications/b4dRoBot.app/Contents/MacOS/b4dRoBot" --sandbox-doctor
 ```
 
 Windows (PowerShell; adjust the installation path; the pipeline waits for the report):
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\Pi Bot\Pi Bot.exe" --sandbox-doctor | Out-String
+& "$env:LOCALAPPDATA\Programs\b4dRoBot\b4dRoBot.exe" --sandbox-doctor | Out-String
 ```
 
-Linux (`pi-bot` after installing the `.deb`; otherwise from the extracted app directory, or substitute your downloaded AppImage filename):
+Linux (`b4drobot` after installing the `.deb`; otherwise from the extracted app directory, or substitute your downloaded AppImage filename):
 
 ```sh
-./pi-bot --sandbox-doctor
+./b4drobot --sandbox-doctor
 # Or
-./Pi-Bot.AppImage --sandbox-doctor
+./b4dRoBot.AppImage --sandbox-doctor
 ```
 
 The report lists pass, fail or skip, duration, denial rules and fixed error features. It checks command isolation, HTTPS certificates, macOS system proxy lookup, scratch workspace writes, protected names and domain denials. Names are resolved by the sandbox proxy; the HTTPS check covers that resolution and connection path, with no separate direct DNS check. It uses its own temporary folder and a fixed network profile allowing only `example.com`, with an attempt to reach `example.org` to verify blocking. It does not read your network settings or establish whether a particular Bot's permissions are correct. These public test sites receive diagnostic requests, with no chat, file content or keys; no tools are installed. Windows has no command isolation: containment checks are skipped, and other passing checks do not prove isolation.

@@ -26,7 +26,11 @@ export type { TabEvents } from "./tab/tab-shared.ts";
 export type BotTabOperations = ReturnType<BotTab["operationContext"]>;
 
 import { randomUUID } from "node:crypto";
-import { type HostBrowserInputEvent, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import {
+  type HostBrowserInputEvent,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/browser-contract/full";
 import type { Cdp } from "./cdp.ts";
 import type { createBrowserDiagnostics } from "./debug/debug-diagnostics.ts";
 import type { createNetworkLog } from "./debug/network-log.ts";
@@ -344,7 +348,7 @@ export class BotTab {
     );
     await cdp.send("Runtime.evaluate", {
       contextId: executionContextId,
-      expression: `globalThis.__pibotGuard && (globalThis.__pibotGuard.mode = ${JSON.stringify(allow ? "allow" : "block")})`,
+      expression: `globalThis.__b4drobotGuard && (globalThis.__b4drobotGuard.mode = ${JSON.stringify(allow ? "allow" : "block")})`,
     });
   }
 

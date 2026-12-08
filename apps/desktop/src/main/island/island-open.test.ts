@@ -83,10 +83,10 @@ describe("live island open", () => {
       const lifetime = new AbortController();
       try {
         const inbox = captureIslandOpens(
-          ["PiBot.exe", islandOpenArgument(secondId)],
+          ["B4dRoBot.exe", islandOpenArgument(secondId)],
           lifetime.signal,
         );
-        app.emit("second-instance", {}, ["PiBot.exe", islandOpenArgument(firstId)]);
+        app.emit("second-instance", {}, ["B4dRoBot.exe", islandOpenArgument(firstId)]);
 
         const activate = vi.fn();
         inbox.subscribe(activate);
@@ -160,7 +160,7 @@ describe("live island open", () => {
     expect(alive).toHaveBeenCalledWith(2480);
     expect(launch).toHaveBeenCalledOnce();
     const id = launch.mock.calls[0]?.[0] ?? "";
-    expect(readIslandOpenArgument(["PiBot.exe", islandOpenArgument(id)])).toBe(id);
+    expect(readIslandOpenArgument(["B4dRoBot.exe", islandOpenArgument(id)])).toBe(id);
     open.attach("new", 2481);
     expect(open.opened("new", 2481, id)).toEqual(target);
     await clicked;

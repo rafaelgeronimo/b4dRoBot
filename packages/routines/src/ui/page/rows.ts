@@ -1,5 +1,5 @@
-import type { MethodResults, Routine } from "@pibot/protocol";
-import { type Peer, waitRpc } from "@pibot/renderer-kit";
+import type { MethodResults, Routine } from "@b4drobot/protocol";
+import { type Peer, waitRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo } from "react";
 import { useRemote, useRoutineRefresh } from "../shell/remote.ts";
 

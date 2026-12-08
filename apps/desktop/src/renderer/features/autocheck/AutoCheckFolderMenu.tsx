@@ -1,4 +1,4 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import styles from "./auto-check.module.css";
 import { FolderCommands } from "./FolderCommands.tsx";

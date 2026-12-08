@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type Memory, MemorySchema } from "@pibot/protocol-base";
-import { BotsRepo, linkScopeMove, transaction } from "@pibot/storage";
+import { type Memory, MemorySchema } from "@b4drobot/protocol-base";
+import { BotsRepo, linkScopeMove, transaction } from "@b4drobot/storage";
 import type { MemoryService } from "./memory-service.ts";
 import { looksLikeWorkFact } from "./memory-work-facts.ts";
 

@@ -1,4 +1,4 @@
-import { PreviewKindSchema, previewSourceParams } from "@pibot/protocol-base";
+import { PreviewKindSchema, previewSourceParams } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // preview.read answers with the whole file (up to ~28 MB of base64), but a phone frame carries

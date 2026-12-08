@@ -1,5 +1,5 @@
 // An MCP tool server on one already-opened stream (a socket the caller accepted
-// and authenticated), so Pi Bot's own `pibot` bridge uses the same SDK adapter as every plugin
+// and authenticated), so b4dRoBot's own `b4drobot` bridge uses the same SDK adapter as every plugin
 // server instead of a second one (domain-boundaries: the MCP server SDK lives only here).
 import type { Duplex } from "node:stream";
 import { Server } from "@modelcontextprotocol/server";

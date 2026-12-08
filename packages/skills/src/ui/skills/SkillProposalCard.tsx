@@ -1,6 +1,6 @@
-import { useAction, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import type { SkillDocument, SkillFileChange, SkillProposal } from "@pibot/skills-contract/full";
-import { Button, Icon } from "@pibot/ui";
+import { useAction, useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import type { SkillDocument, SkillFileChange, SkillProposal } from "@b4drobot/skills-contract/full";
+import { Button, Icon } from "@b4drobot/ui";
 import { useState } from "react";
 import { skillError } from "./presentation.ts";
 import { SkillEditor } from "./SkillEditor.tsx";

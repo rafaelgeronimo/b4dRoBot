@@ -1,4 +1,4 @@
-import type { ShellDialog } from "@pibot/renderer-kit";
+import type { ShellDialog } from "@b4drobot/renderer-kit";
 
 export const PROJECT_MEMORY_DIALOG = "project-memory";
 export type ProjectMemoryDialogState = { projectId: string | null; name?: string };

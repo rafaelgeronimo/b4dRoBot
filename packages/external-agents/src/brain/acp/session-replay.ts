@@ -9,7 +9,7 @@ import {
   loadSessionResult,
   type SessionUpdate,
   sessionNotification,
-} from "@pibot/acp-schemas";
+} from "@b4drobot/acp-schemas";
 import type {
   AgentReplayCapabilities,
   ExternalAgentReplayPort,
@@ -17,9 +17,9 @@ import type {
   ReplayedSession,
   ReplaySessionRequest,
   ReplaySessionsResult,
-} from "@pibot/brain/kit";
-import { agentDescriptor, type KnownAgentId } from "@pibot/external-agents-contract";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/brain/kit";
+import { agentDescriptor, type KnownAgentId } from "@b4drobot/external-agents-contract";
+import type { Logger } from "@b4drobot/observability";
 import { confirmationSubject, type ExternalAgentConfirmationsRepo } from "../../store/index.ts";
 import {
   type AdapterAgent,
@@ -232,7 +232,7 @@ export function createExternalAgentReplayPort(deps: SessionReplayDeps): External
               fs: { readTextFile: false, writeTextFile: false },
               terminal: false,
             },
-            clientInfo: { name: "pibot", title: "Pi Bot", version: deps.version },
+            clientInfo: { name: "b4drobot", title: "b4dRoBot", version: deps.version },
           },
           initDeadline,
         ),

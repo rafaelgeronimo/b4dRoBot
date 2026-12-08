@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import type { Message } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import type { Message } from "@b4drobot/protocol";
 
 /** Legacy program acknowledgements have no run; never translate a model's quoted prose. */
 export function planSystemText(

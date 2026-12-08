@@ -1,10 +1,9 @@
-import { serveStdio } from "@pibot/plugin-sdk";
+import { serveStdio } from "@b4drobot/plugin-sdk";
 import { ImapFlow } from "imapflow";
 import nodemailer from "nodemailer";
 import MailComposer from "nodemailer/lib/mail-composer";
 import { SocksClient } from "socks";
-import { createOAuthRuntime } from "./oauth.ts";
-import { toolDefinitions } from "./tools.ts";
+import { tools } from "./tools.ts";
 
 let email = process.env.GMAIL_EMAIL ?? "";
 const mode = process.env.GMAIL_LOGIN_MODE ?? "app_password";
@@ -30,13 +29,12 @@ if (process.env.GMAIL_CREDENTIAL) {
 }
 delete process.env.GMAIL_APP_PASSWORD;
 delete process.env.GMAIL_CREDENTIAL;
-if (!["app_password", "oauth"].includes(mode)) throw new Error("gmail_login_mode_invalid");
+if (mode !== "app_password") throw new Error("gmail_login_mode_invalid");
 // Only proxy-aware clients may dial Gmail. Missing proxy is an error, never a direct fallback.
 const proxy = process.env.ALL_PROXY ?? process.env.all_proxy;
 if (!proxy) throw new Error("gmail_sandbox_proxy_required");
-if (mode !== "oauth" && !/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error("gmail_email_required");
-if (mode === "app_password" && !/^[A-Za-z0-9]{16}$/.test(password))
-  throw new Error("gmail_app_password_required");
+if (!/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error("gmail_email_required");
+if (!/^[A-Za-z0-9]{16}$/.test(password)) throw new Error("gmail_app_password_required");
 
 function mail(args: Record<string, unknown>) {
   const to = String(args.to);
@@ -93,27 +91,12 @@ async function readMessage(client: ImapFlow, uid: number) {
 
 await serveStdio({
   id: "gmail",
-  open: async ({ secrets, host, signal: lifetime }) => {
-    if (mode === "oauth") email = (await secrets.get("gmail.oauth.email")) ?? email;
-    const oauth =
-      mode === "oauth"
-        ? createOAuthRuntime({
-            proxy,
-            host,
-            secrets,
-            signal: lifetime,
-            compose: async (args) => new MailComposer(mail(args)).compile().build(),
-            onEmail: (value) => {
-              email = value;
-            },
-          })
-        : undefined;
+  open: async () => {
     return {
-      listTools: async () => ({ tools: toolDefinitions(mode === "oauth") }),
+      listTools: async () => ({ tools }),
       onToolsChanged: () => () => undefined,
       callTool: async ({ tool, args, signal: requestSignal }) => {
         const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(60000)]);
-        if (oauth) return oauth.call(tool, args, signal);
         const auth = { user: email, pass: password };
         const client = new ImapFlow({
           host: "imap.gmail.com",
@@ -254,10 +237,7 @@ await serveStdio({
           client.close();
         }
       },
-      // The OAuth runtime owns the pending authorization and its proxy dispatcher.
-      close: async () => {
-        await oauth?.close();
-      },
+      close: async () => {},
     };
   },
 });

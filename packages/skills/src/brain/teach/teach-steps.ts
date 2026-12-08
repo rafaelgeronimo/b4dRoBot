@@ -2,7 +2,7 @@ import {
   type BrowserRecordEvent,
   TEACH_MAX_STEPS,
   type TeachStep,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 export type RecordedStep = Omit<TeachStep, "index">;
 export interface Synthesized {

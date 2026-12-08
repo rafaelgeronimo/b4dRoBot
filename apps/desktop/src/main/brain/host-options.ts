@@ -2,9 +2,9 @@
  * The options `startBrainHost` accepts. Separated from the host body so the services it builds and
  * the caller that assembles them (desktop main) can name the same shape.
  */
-import type { BrowserFrameTransport } from "@pibot/browser/host";
-import type { ComputerGuard } from "@pibot/computer-use/host";
-import type { Logger } from "@pibot/observability";
+import type { BrowserFrameTransport } from "@b4drobot/browser/host";
+import type { ComputerGuard } from "@b4drobot/computer-use/host";
+import type { Logger } from "@b4drobot/observability";
 import type {
   BotNavigation,
   EventPayloads,
@@ -12,9 +12,9 @@ import type {
   Peer,
   Port,
   Settings,
-} from "@pibot/protocol";
-import type { createRoutineHost } from "@pibot/routines/host";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import type { createRoutineHost } from "@b4drobot/routines/host";
+import type { Redactor } from "@b4drobot/secrets";
 import type { BrowserWindow } from "electron";
 import type { ComputerHost } from "../computer/computer-host.ts";
 import type { createHostCapabilities } from "../host/host-capabilities.ts";

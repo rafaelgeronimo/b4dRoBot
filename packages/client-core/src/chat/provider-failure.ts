@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import { type Message, messageProviderFailure } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import { type Message, messageProviderFailure } from "@b4drobot/protocol";
 
 export function providerFailureText(
   message: Pick<Message, "usage">,

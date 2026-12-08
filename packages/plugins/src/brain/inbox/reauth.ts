@@ -1,4 +1,4 @@
-import type { InboxSource } from "@pibot/storage";
+import type { InboxSource } from "@b4drobot/storage";
 
 /** Enabled connections whose authorization lapsed: one inbox item each until reauthorized. */
 export const connectorAuthInboxSource: InboxSource = {

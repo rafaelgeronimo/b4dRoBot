@@ -5,8 +5,8 @@ import type {
   RoutinePreauth,
   RoutinePreauthInput,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
-import { DomainSchema, RoutinePreauthInputSchema } from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import { DomainSchema, RoutinePreauthInputSchema } from "@b4drobot/protocol-base";
 import { mustAskNow } from "../core/connection-confirmation.ts";
 import type { PolicyTrace } from "../core/explain.ts";
 import {

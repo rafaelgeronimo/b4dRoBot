@@ -1,5 +1,5 @@
-import type { ComputerBlocklistEntry } from "@pibot/computer-use-contract/full";
-import { useRpc } from "@pibot/renderer-kit";
+import type { ComputerBlocklistEntry } from "@b4drobot/computer-use-contract/full";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 import { computerErrorKey } from "../presentation.ts";
 

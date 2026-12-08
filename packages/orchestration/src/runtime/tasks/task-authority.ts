@@ -1,6 +1,6 @@
 import { lstatSync } from "node:fs";
-import { AgentError } from "@pibot/agent";
-import type { LocalService, ToolRunContext } from "@pibot/brain/orchestration-kit";
+import { AgentError } from "@b4drobot/agent";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   CONTINUATION_ROOT_CAPACITY,
   canonicalExistingPathSync,
@@ -13,8 +13,8 @@ import {
   samePathSpelling,
   taskPermissionsNarrowed,
   topicWorkplaceSnapshot,
-} from "@pibot/brain/orchestration-kit";
-import { type ExecutionMode, type PermissionsSettings, RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/brain/orchestration-kit";
+import { type ExecutionMode, type PermissionsSettings, RpcError } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -24,7 +24,7 @@ import {
   RunsRepo,
   type TaskAuthority,
   type TaskRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** A child has its own run/session identity, and separately the authority of the originating topic. */
 export class TaskAuthorityService {

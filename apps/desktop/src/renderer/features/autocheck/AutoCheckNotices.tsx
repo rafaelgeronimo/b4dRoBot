@@ -1,6 +1,6 @@
-import type { ChatNotice } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, type DotState, Icon, IconTile, StatusDot } from "@pibot/ui";
+import type { ChatNotice } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, type DotState, Icon, IconTile, StatusDot } from "@b4drobot/ui";
 import { memo, useState } from "react";
 import styles from "./auto-check.module.css";
 import { durationText, parseCommands } from "./commands.ts";

@@ -1,13 +1,13 @@
 import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
   ManagedWorktreesRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import { auditText } from "../../core/audit-fields.ts";
 import type { LocalService } from "../../local-service.ts";

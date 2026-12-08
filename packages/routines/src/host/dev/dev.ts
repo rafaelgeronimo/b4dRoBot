@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, open, realpath, rename, unlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { IdSchema, RoutineDevControlSchema } from "@pibot/protocol";
+import { IdSchema, RoutineDevControlSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { createRoutineHost } from "../control.ts";
 
@@ -46,14 +46,14 @@ export async function routineTestDirectory(directory: string, requested: string,
   });
   if (root !== (await realpath(requested)) || root === normalRoot)
     throw new Error("routine_test_isolation_required");
-  const handle = await openRegular(join(root, ".pibot-routine-test"));
+  const handle = await openRegular(join(root, ".b4drobot-routine-test"));
   try {
     const stat = await handle.stat();
     if (
       !stat.isFile() ||
       stat.size > 64 ||
       stat.nlink !== 1 ||
-      (await boundedText(handle, 64)).trim() !== "PIBOT_ROUTINE_TEST_ONLY"
+      (await boundedText(handle, 64)).trim() !== "B4DROBOT_ROUTINE_TEST_ONLY"
     )
       throw new Error("routine_test_marker_required");
   } finally {
@@ -67,8 +67,8 @@ export function registerRoutineDev(options: {
   send(control: z.infer<typeof RoutineDevControlSchema>): void;
   failed(): void;
 }) {
-  const input = join(options.directory, ".pibot-routine-control.json");
-  const output = join(options.directory, ".pibot-routine-result.json");
+  const input = join(options.directory, ".b4drobot-routine-control.json");
+  const output = join(options.directory, ".b4drobot-routine-result.json");
   let closed = false,
     lastId: string | undefined;
   let acknowledgedId: string | undefined;
@@ -118,7 +118,7 @@ export function registerRoutineDev(options: {
         options.send(value.control);
         lastId = id;
       }
-      const temporary = join(options.directory, `.pibot-routine-result-${randomUUID()}.tmp`);
+      const temporary = join(options.directory, `.b4drobot-routine-result-${randomUUID()}.tmp`);
       try {
         const result = await open(
           temporary,

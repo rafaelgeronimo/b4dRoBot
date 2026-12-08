@@ -29,12 +29,12 @@ export async function verifyTargetPackage(
   const resources = join(directory, "resources");
   const archive = join(resources, "app.asar");
   const pkgMeta = JSON.parse(extractFile(archive, "package.json").toString()) as {
-    pibotBuildMode?: unknown;
+    b4drobotBuildMode?: unknown;
     desktopName?: unknown;
   };
-  assert.equal(pkgMeta.pibotBuildMode, mode, "Wrong package mode");
+  assert.equal(pkgMeta.b4drobotBuildMode, mode, "Wrong package mode");
   if (platform === "linux")
-    assert.equal(pkgMeta.desktopName, "pi-bot.desktop", "Missing Linux desktopName");
+    assert.equal(pkgMeta.desktopName, "b4drobot.desktop", "Missing Linux desktopName");
   const files = new Set(
     listPackage(archive, { isPack: false }).map((file) => file.replaceAll("\\", "/")),
   );
@@ -52,19 +52,22 @@ export async function verifyTargetPackage(
     "out/main/plugin-calendar-server.js",
     "out/main/plugin-contacts-server.js",
     "out/main/plugin-douyin-server.js",
-    // The `pibot` MCP relay external agents start.
-    "out/main/pibot-mcp-bridge.js",
+    // The `b4drobot` MCP relay external agents start.
+    "out/main/b4drobot-mcp-bridge.js",
     "out/preload/index.cjs",
     "out/renderer/index.html",
   ])
     assert(files.has(`/${name}`), `Missing entry: ${name}`);
   const win = platform === "win32";
-  assert(existsSync(join(directory, win ? "Pi Bot.exe" : "pi-bot")), "Missing target executable");
+  assert(
+    existsSync(join(directory, win ? "b4dRoBot.exe" : "b4drobot")),
+    "Missing target executable",
+  );
   verifyTargetBinary(packagedElectron(directory, platform), platform, arch);
   if (!win) {
     assert(files.has("/out/main/linux-sandbox-check.js"), "Missing Linux sandbox gate");
     assert.equal(
-      readFileSync(join(directory, "pi-bot"), "utf8"),
+      readFileSync(join(directory, "b4drobot"), "utf8"),
       linuxLauncher,
       "Wrong Linux launcher",
     );
@@ -84,7 +87,7 @@ export async function verifyTargetPackage(
     );
   for (const plugin of ["calendar", "contacts"])
     assert(
-      existsSync(join(resources, "plugins", plugin, "pibot.json")),
+      existsSync(join(resources, "plugins", plugin, "b4drobot.json")),
       `Missing declarative plugin: ${plugin}`,
     );
   const suffix = win ? "msvc" : "gnu";
@@ -127,7 +130,7 @@ function verifyBundledMinGit(resources: string, arch: PackageArch) {
   assert(entries["LICENSE.txt"], "MinGit zip lacks its licence");
   const git = entries["cmd/git.exe"];
   assert(git, "MinGit zip lacks cmd/git.exe");
-  const temporary = mkdtempSync(join(tmpdir(), "pibot-verify-mingit-"));
+  const temporary = mkdtempSync(join(tmpdir(), "b4drobot-verify-mingit-"));
   try {
     writeFileSync(join(temporary, "git.exe"), git);
     verifyTargetBinary(join(temporary, "git.exe"), "win32", arch);

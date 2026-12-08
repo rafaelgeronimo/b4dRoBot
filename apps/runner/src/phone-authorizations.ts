@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { open, rename, unlink } from "node:fs/promises";
 import { join } from "node:path";
-import { assertPhoneControlCurrent, verifyPhoneControl } from "@pibot/link";
-import { type PhoneControlGrant, PhoneControlGrantsSchema } from "@pibot/protocol-base";
+import { assertPhoneControlCurrent, verifyPhoneControl } from "@b4drobot/link";
+import { type PhoneControlGrant, PhoneControlGrantsSchema } from "@b4drobot/protocol-base";
 import { readPairedDesktop } from "./paired-desktop.ts";
 
 /** Only the currently paired computer may advance a phone's durable revision. */

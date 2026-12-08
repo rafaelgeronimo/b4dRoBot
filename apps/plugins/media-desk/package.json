@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/plugin-media-desk",
+  "name": "@b4drobot/plugin-media-desk",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "scripts": {
@@ -11,6 +11,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/plugin-sdk": "workspace:0.0.0"
+    "@b4drobot/plugin-sdk": "workspace:0.0.0"
   }
 }

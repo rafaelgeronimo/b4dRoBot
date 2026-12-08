@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { SocketLike } from "@pibot/link";
+import type { SocketLike } from "@b4drobot/link";
 import {
   type DirectDiagnosticSink,
   destroyEndpoint,
@@ -11,9 +11,9 @@ import {
   negotiateDirect,
   type RtcPeerFactory,
   unbase64,
-} from "@pibot/link";
-import { LAN_PROLOGUE, lanPathSession, signalingWire } from "@pibot/link/lan";
-import { lanSocket } from "@pibot/link/lan-socket";
+} from "@b4drobot/link";
+import { LAN_PROLOGUE, lanPathSession, signalingWire } from "@b4drobot/link/lan";
+import { lanSocket } from "@b4drobot/link/lan-socket";
 import { desktopNetworkHint } from "../link/network-hint.ts";
 import type { LinkSession, RemoteLinkPort } from "../link/port.ts";
 

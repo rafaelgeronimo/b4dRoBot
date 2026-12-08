@@ -1,4 +1,4 @@
-import { runnerDeviceId, unbase64 } from "@pibot/link";
+import { runnerDeviceId, unbase64 } from "@b4drobot/link";
 import type { RemoteDevicesRepo } from "../../store/index.ts";
 
 /** What a phone's offline run can do with runners, told to its model in one line. */

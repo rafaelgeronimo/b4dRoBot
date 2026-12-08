@@ -11,8 +11,8 @@ import {
   mediaMime,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import type { StoredAttachment } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { StoredAttachment } from "@b4drobot/storage";
 import type { OfficePort } from "../../runtime/media/office-port.ts";
 import { convertFile, type ExtractedAttachment, encodeCache } from "./attachment-conversion.ts";
 import { checkedImage, discardFiles, readOwnedFile, saveFile } from "./attachment-files.ts";

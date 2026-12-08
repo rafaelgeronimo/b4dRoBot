@@ -1,13 +1,13 @@
 // Page scripts. Plain strings for the same reason as page-scripts.ts: they run inside the
 // page's isolated worlds, where bundler helpers would not exist.
 
-export const LOGIN_CAPTURE_WORLD = "pibot-login-capture";
-export const LOGIN_FILL_WORLD = "pibot-login-fill";
-export const LOGIN_BINDING = "__pibotLoginCapture";
+export const LOGIN_CAPTURE_WORLD = "b4drobot-login-capture";
+export const LOGIN_FILL_WORLD = "b4drobot-login-fill";
+export const LOGIN_BINDING = "__b4drobotLoginCapture";
 
 /**
  * Which input is the account field, decided by scoring the page's own element signals rather
- * than by one site's markup. Filling and capturing share this one string, so the box Pi Bot offers
+ * than by one site's markup. Filling and capturing share this one string, so the box b4dRoBot offers
  * to save for an account is the box it would fill. Only elements and fixed reason codes leave it:
  * text found on the page (a placeholder, a label) never reaches a tool result or a log.
  */
@@ -201,8 +201,8 @@ export const LOGIN_FIELDS = `(() => {
 // <value>" never names a search box or another neighbouring field. A password without an account
 // field on the page and without an earlier account step reports no username.
 export const LOGIN_CAPTURE_SCRIPT = `(() => {
-  if (globalThis.__pibotLoginCaptureInstalled) return;
-  globalThis.__pibotLoginCaptureInstalled = true;
+  if (globalThis.__b4drobotLoginCaptureInstalled) return;
+  globalThis.__b4drobotLoginCaptureInstalled = true;
   const F = ${LOGIN_FIELDS};
   addEventListener("submit", (event) => {
     const form = event.target;

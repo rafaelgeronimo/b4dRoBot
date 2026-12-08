@@ -6,16 +6,16 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { createConnection, type Socket } from "node:net";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   BackgroundControlSchema,
   BackgroundPreferencesSchema,
   type BackgroundWire,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { createRoutineHost } from "@pibot/routines/host";
-import { BackgroundPreferencesRepo, openDatabase, runMigrations } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { createRoutineHost } from "@b4drobot/routines/host";
+import { BackgroundPreferencesRepo, openDatabase, runMigrations } from "@b4drobot/storage";
 import { connectBackground } from "../../src/main/background/background-connection.ts";
 import {
   readDescriptor,
@@ -27,7 +27,7 @@ import { applyBackgroundPreferences } from "../../src/main/background/background
 import { createBackgroundServer } from "../../src/main/background/background-server.ts";
 import { framedSocket, MAX_FRAME } from "../../src/main/background/background-wire.ts";
 
-const directory = await mkdtemp("/private/tmp/pibot-bg-probe-");
+const directory = await mkdtemp("/private/tmp/b4drobot-bg-probe-");
 const logger = { info() {}, warn() {}, error() {} } as Logger;
 const outputs: string[] = [];
 const passed = (name: string) => outputs.push(name);
@@ -315,7 +315,7 @@ try {
     loginItemsEnabled: true,
     home: join(directory, "fake-home"),
     dataDir: directory,
-    executable: "/synthetic/Pi Bot.app/Contents/MacOS/Pi Bot",
+    executable: "/synthetic/b4dRoBot.app/Contents/MacOS/b4dRoBot",
     command: async (_file, args) => ({
       code:
         args[0] === "bootstrap"
@@ -359,7 +359,7 @@ try {
     loginItemsEnabled: true,
     home: join(directory, "adapter-home"),
     dataDir: directory,
-    executable: "/synthetic/Pi Bot.app/Contents/MacOS/Pi Bot",
+    executable: "/synthetic/b4dRoBot.app/Contents/MacOS/b4dRoBot",
     command: async (file, args) => {
       assert.equal(file, "/bin/launchctl");
       if (args[0] === "print") {
@@ -371,7 +371,7 @@ try {
         return { code: 0, stdout: disabled ? `"${label}" => true` : "" };
       if (args[0] === "bootstrap") {
         const plist = await readFile(args[2] as string, "utf8");
-        assert.ok(plist.includes("--pibot-background"));
+        assert.ok(plist.includes("--b4drobot-background"));
         assert.ok(plist.includes("<key>KeepAlive</key><false/>"));
         assert.ok(plist.includes("<key>RunAtLoad</key><true/>"));
         assert.ok(plist.includes(directory));

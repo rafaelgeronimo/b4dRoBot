@@ -1,4 +1,4 @@
-import type { GrantScope } from "@pibot/protocol-base";
+import type { GrantScope } from "@b4drobot/protocol-base";
 import { matchesGrant } from "../grants/grants.ts";
 import { BOT_SEND_CONFIRMATION_REASON, PRIVATE_NETWORK_REASON } from "./confirmation-reasons.ts";
 import {

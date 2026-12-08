@@ -1,6 +1,6 @@
-import { sandboxRuleText, sandboxTargetText, systemServiceLabel } from "@pibot/client-core";
-import type { Approval, ChatNotice } from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
+import { sandboxRuleText, sandboxTargetText, systemServiceLabel } from "@b4drobot/client-core";
+import type { Approval, ChatNotice } from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import styles from "../chat.module.css";
 import { BlockedWebsite } from "./BlockedWebsite.tsx";

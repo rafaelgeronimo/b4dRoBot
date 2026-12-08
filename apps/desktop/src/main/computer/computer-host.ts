@@ -9,16 +9,16 @@ import {
   type ScreenAccess,
   type SessionState,
   scrubDriverText,
-} from "@pibot/computer";
-import { windowsProgramFiles } from "@pibot/execution";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/computer";
+import { windowsProgramFiles } from "@b4drobot/execution";
+import type { Logger } from "@b4drobot/observability";
 import {
   type ComputerStatus,
   type HostComputerParams,
   type HostComputerResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { desktopCapturer, powerMonitor, shell, systemPreferences } from "electron";
 import { createOfficeHost } from "../host/office-host.ts";
 import { electronDisplays, nativeImageCodec } from "./computer-host-media.ts";
@@ -284,7 +284,7 @@ export function createComputerHost(options: {
           throw new RpcError(RpcErrorCodes.unsupported, "no_system_permissions");
         const kind = (params as HostComputerParams["host.computer.openSystemSettings"]).pane;
         // macOS lists an app under Accessibility / Screen Recording only after it has asked once,
-        // so the user would otherwise have to find and add Pi Bot.app by hand. Asking happens only
+        // so the user would otherwise have to find and add b4dRoBot.app by hand. Asking happens only
         // on this explicit click; the background poll never prompts.
         // Automation is granted in the consent dialog; the pane only helps after a denial.
         if (kind === "automation" && automation && (await automation.request()) === "granted")

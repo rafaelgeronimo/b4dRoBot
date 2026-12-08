@@ -1,6 +1,9 @@
-import type { BuiltinVideoCatalogModel, BuiltinVideoProviderId } from "@pibot/models-contract/full";
-import { setupStyles as styles, TaskStatus, useRpc, useT, useTask } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type {
+  BuiltinVideoCatalogModel,
+  BuiltinVideoProviderId,
+} from "@b4drobot/models-contract/full";
+import { setupStyles as styles, TaskStatus, useRpc, useT, useTask } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { requirePeer } from "../../setup/operations.ts";
 import detailStyles from "./provider-detail.module.css";
 

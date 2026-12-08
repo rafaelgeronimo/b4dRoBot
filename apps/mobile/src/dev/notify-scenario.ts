@@ -1,6 +1,6 @@
-import { base64url } from "@pibot/link";
-import { sealPushRoute } from "@pibot/link/room";
-import type { EventPayloads } from "@pibot/protocol";
+import { base64url } from "@b4drobot/link";
+import { sealPushRoute } from "@b4drobot/link/room";
+import type { EventPayloads } from "@b4drobot/protocol";
 import {
   addMember,
   removeGroupMemory,
@@ -14,7 +14,7 @@ import { unlockError } from "../runtime/unlock-errors.ts";
 import { openPushEvent } from "../transport/push-route.ts";
 
 /**
- * Dev probe (`pnpm --filter @pibot/mobile probe --notify`): which events notify, the
+ * Dev probe (`pnpm --filter @b4drobot/mobile probe --notify`): which events notify, the
  * de-duplication with pushes, nothing for the open chat, privacy of the text, and the unlock gate
  * on memory delete / member removal. The desktop half (its real push sender and the relay's Expo
  * ticket reader) is injected by scripts/notify-probe.mjs; the app never imports desktop code.
@@ -200,7 +200,7 @@ export async function runNotifyScenario(desktop: NotifyDesktop) {
       (row) =>
         row.body === null ||
         (Object.values(phrases).includes(row.body) &&
-          ["Ada", "Lin", "Launch team", "Pi Bot"].includes(row.title ?? "")),
+          ["Ada", "Lin", "Launch team", "b4dRoBot"].includes(row.title ?? "")),
     ),
     "notice_text_fixed",
   );

@@ -6,7 +6,7 @@ import {
   type Message,
   Methods,
   type Port,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { Computer, MobileLink, PendingMessage } from "../transport/link-port.ts";
 import {
   controlIds,

@@ -9,13 +9,13 @@ import {
   managedIdentity,
   managedWorktreePath,
   prepareManagedProject,
-} from "@pibot/execution";
-import { type ManagedRecord, ManagedWorktreesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/execution";
+import { type ManagedRecord, ManagedWorktreesRepo, transaction } from "@b4drobot/storage";
 import {
   type ChangesTarget,
   type ManagedWorktree,
   ManagedWorktreeSchema,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import {
   isManagedCleanupFailure,
   notifyManagedFailure,
@@ -222,7 +222,7 @@ export class ManagedWorktreeService {
     )
       managedError("worktree_stale");
     if (this.repo.count(source.common.path) >= 8) managedError("worktree_quota");
-    const parentPath = join(primary.path, ".pibot", "wt");
+    const parentPath = join(primary.path, ".b4drobot", "wt");
     const authority = await this.ports.authorize(
       scope,
       "allocate",
@@ -289,7 +289,7 @@ export class ManagedWorktreeService {
       !allocation ||
       allocation.botId !== scope.botId ||
       allocation.scopeKey !== managedScopeKey(scope) ||
-      allocation.parentPath !== join(primary.path, ".pibot", "wt") ||
+      allocation.parentPath !== join(primary.path, ".b4drobot", "wt") ||
       allocation.consumedBy ||
       allocation.expiresAt <= new Date().toISOString()
     )
@@ -319,7 +319,7 @@ export class ManagedWorktreeService {
       sourcePath: primary.path,
       path,
       commonDir: source.common.path,
-      branch: `pibot/worktrees/${id}`,
+      branch: `b4drobot/worktrees/${id}`,
       baseHead: source.head,
       head: null,
       sourceIdentity: source.root,

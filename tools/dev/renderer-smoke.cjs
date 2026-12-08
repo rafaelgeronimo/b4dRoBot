@@ -11,7 +11,7 @@ const problems = [];
 app.whenReady().then(async () => {
   // The shell asks main for the in-app update state at boot. Without main's bridge Electron logs
   // "No handler registered"; answer as a build that cannot update itself, which the UI handles.
-  ipcMain.handle("pibot:updates", () => ({
+  ipcMain.handle("b4drobot:updates", () => ({
     phase: "idle",
     currentVersion: app.getVersion(),
     installable: false,
@@ -21,7 +21,7 @@ app.whenReady().then(async () => {
   // The first frame asks main for the display snapshot, its locale, labels and the live-App gate
   //. Without main's window handler Electron printed "No handler registered" for each; answer
   // as a first start with no cached screen.
-  ipcMain.handle("pibot:startup-snapshot", (_event, action) =>
+  ipcMain.handle("b4drobot:startup-snapshot", (_event, action) =>
     action === "locale" ? "en" : action === "ready" ? true : null,
   );
   const win = new BrowserWindow({

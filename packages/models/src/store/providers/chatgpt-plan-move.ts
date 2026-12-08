@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { CHATGPT_PLAN_PROVIDER } from "@pibot/models-contract/full";
-import { transaction } from "@pibot/storage";
+import { CHATGPT_PLAN_PROVIDER } from "@b4drobot/models-contract/full";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 
 const OPENAI = "openai";
@@ -38,7 +38,7 @@ function writeConfig(db: DatabaseSync, id: string, config: Record<string, unknow
 
 /**
  * The ChatGPT plan left the OpenAI row for its own provider. A user whose
- * OpenAI row was switched to the plan gets every saved OpenAI choice (Bots, Pi, the default and
+ * OpenAI row was switched to the plan gets every saved OpenAI choice (Bots, RoBot, the default and
  * auxiliary models) moved to the plan, keeping the model when the plan has it and the plan's
  * default otherwise; image Bots stay on OpenAI because the plan has no image models. A user on an
  * API key keeps every choice. Either way a stored plan sign-in moves with its metadata, without

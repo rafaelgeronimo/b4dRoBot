@@ -3,14 +3,14 @@ import {
   type ConnectorTool,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { z } from "zod";
 import { READ_TOOLS, SEARCH_TOOLS } from "../../store/notion-tools.ts";
 
 export { ACCOUNT_TOOL, READ_TOOLS, SEARCH_TOOLS, WRITE_TOOLS } from "../../store/notion-tools.ts";
 
 // A Notion workspace is reached through the person's own remote MCP connection, never
-// through a Notion token Pi Bot keeps. Search and read therefore go through the connector call
+// through a Notion token b4dRoBot keeps. Search and read therefore go through the connector call
 // channel, where access, tool policy, confirmation mode and the OAuth credential are all decided;
 // this module only picks the two tools by name and folds their answers into the same entry shape
 // Obsidian returns, so the knowledge tools can merge both kinds without branching.
@@ -87,7 +87,7 @@ export function notionAccountOf(value: unknown): NotionAccountText {
 export function notionManifest(): ConnectorManifest {
   return {
     schemaVersion: 1,
-    id: "pibot.notion",
+    id: "b4drobot.notion",
     version: "1",
     name: { zh: "Notion", en: "Notion" },
     description: {

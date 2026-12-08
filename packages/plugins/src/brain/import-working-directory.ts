@@ -1,6 +1,6 @@
 import { isAbsolute, relative, resolve } from "node:path";
-import { looksLikeCredentialValue } from "@pibot/plugins-contract";
-import { AbsolutePathSchema } from "@pibot/plugins-contract/full";
+import { looksLikeCredentialValue } from "@b4drobot/plugins-contract";
+import { AbsolutePathSchema } from "@b4drobot/plugins-contract/full";
 
 export function importWorkingDirectory(value: string, home: string): string | undefined {
   if (

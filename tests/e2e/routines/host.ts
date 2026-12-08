@@ -15,7 +15,7 @@ export async function exerciseTray(f: M3Fixture) {
     listeners: 0,
     destroyed: false,
   };
-  const key = "__pibotM3TrayFixture";
+  const key = "__b4drobotM3TrayFixture";
   const global = globalThis as typeof globalThis & Record<string, unknown>;
   global[key] = capture;
   let tray: { updateRoutines(value: unknown): void; destroy(): void } | undefined;
@@ -47,7 +47,7 @@ export async function exerciseTray(f: M3Fixture) {
             }));
             plugin.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({
               contents:
-                "const c=globalThis.__pibotM3TrayFixture;" +
+                "const c=globalThis.__b4drobotM3TrayFixture;" +
                 "export const Menu={buildFromTemplate:r=>(c.rows=r,{on(){}})};" +
                 "export const nativeTheme={shouldUseDarkColors:false,on(){c.listeners++},off(){c.listeners--}};" +
                 "export const nativeImage={createFromPath:()=>({setTemplateImage(){},toPNG(){return Buffer.alloc(0)}}),createEmpty:()=>({addRepresentation(){}})};" +

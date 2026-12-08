@@ -1,8 +1,8 @@
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { RawEntry } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { RawEntry } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   ROLE_CATALOG_PUBLIC_KEYS,
   type RoleCatalog,
@@ -10,15 +10,12 @@ import {
   type RoleCatalogItem,
   RoleCatalogSchema,
   type RoleCatalogState,
-} from "@pibot/teams-contract";
+} from "@b4drobot/teams-contract";
 import { z } from "zod";
 import { zipEntries } from "../teams/team-archive.ts";
 
-/**
- * The signed role library, on its own host so publishing roles never redeploys the site.
- * Only the app's own request; no cookie or user identifier.
- */
-export const ROLE_CATALOG_URL = "https://roles.pibot.space/v1/";
+/** This build has no role library; `.invalid` never resolves. */
+export const ROLE_CATALOG_URL = "https://roles.invalid/v1/";
 const CATALOG_MAX_BYTES = 2 * 1024 * 1024;
 const SIGNATURE_MAX_BYTES = 1024;
 const ARCHIVE_MAX_BYTES = 8 * 1024 * 1024;
@@ -178,7 +175,7 @@ export class RoleCatalogService {
     const versions = new Map<string, number>();
     for (const kind of ["role", "group"] as const)
       for (const name of await this.archives(kind)) {
-        const match = /^([a-z0-9][a-z0-9-]*)\.v([1-9][0-9]*)\.pibot$/.exec(name);
+        const match = /^([a-z0-9][a-z0-9-]*)\.v([1-9][0-9]*)\.b4drobot$/.exec(name);
         if (match) {
           const key = `${kind}:${match[1]}`;
           versions.set(key, Math.max(versions.get(key) ?? 0, Number(match[2])));
@@ -189,7 +186,7 @@ export class RoleCatalogService {
   private async archives(kind: Kind) {
     try {
       return (await readdir(join(this.dir, "installed", KINDS[kind]))).filter((name) =>
-        name.endsWith(".pibot"),
+        name.endsWith(".b4drobot"),
       );
     } catch {
       return [];
@@ -350,14 +347,14 @@ export class RoleCatalogService {
           this.dir,
           "installed",
           KINDS[entry.kind],
-          `${entry.item.id}.v${entry.item.version}.pibot`,
+          `${entry.item.id}.v${entry.item.version}.b4drobot`,
         );
         await mkdir(join(this.dir, "installed", KINDS[entry.kind]), { recursive: true });
         await atomicWrite(destination, entry.data);
         for (const name of await this.archives(entry.kind))
           if (
             name.startsWith(`${entry.item.id}.v`) &&
-            name !== `${entry.item.id}.v${entry.item.version}.pibot`
+            name !== `${entry.item.id}.v${entry.item.version}.b4drobot`
           )
             await rm(join(this.dir, "installed", KINDS[entry.kind], name), { force: true });
       }
@@ -381,7 +378,7 @@ export class RoleCatalogService {
     for (const kind of ["role", "group"] as const) {
       const best = new Map<string, { version: number; name: string }>();
       for (const name of await this.archives(kind)) {
-        const match = /^([a-z0-9][a-z0-9-]*)\.v([1-9][0-9]*)\.pibot$/.exec(name);
+        const match = /^([a-z0-9][a-z0-9-]*)\.v([1-9][0-9]*)\.b4drobot$/.exec(name);
         if (!match) continue;
         const [, id = "", version] = match;
         if ((best.get(id)?.version ?? 0) < Number(version))

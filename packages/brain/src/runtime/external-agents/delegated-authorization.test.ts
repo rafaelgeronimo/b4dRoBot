@@ -1,4 +1,4 @@
-import { yoloMustAsk } from "@pibot/policy";
+import { yoloMustAsk } from "@b4drobot/policy";
 import { expect, it, vi } from "vitest";
 import { askForUnmappedAction, authorizeDelegatedAction } from "./delegated-authorization.ts";
 

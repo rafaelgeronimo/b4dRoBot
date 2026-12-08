@@ -1,6 +1,6 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useRpc, useSettingsDialog, useT } from "@pibot/renderer-kit";
-import { Button, CloseButton, Icon, Switch } from "@pibot/ui";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useRpc, useSettingsDialog, useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, Icon, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LogBody } from "./LogBody.tsx";
@@ -94,9 +94,9 @@ export function RunLogViewer({ details, close }: { details: LogDetails; close():
       });
   };
   const revealKey =
-    window.pibot.platform === "darwin"
+    window.b4drobot.platform === "darwin"
       ? "log.reveal.mac"
-      : window.pibot.platform === "win32"
+      : window.b4drobot.platform === "win32"
         ? "log.reveal.win"
         : "log.reveal.linux";
   return createPortal(

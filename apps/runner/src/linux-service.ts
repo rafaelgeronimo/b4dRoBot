@@ -7,8 +7,8 @@ import { prepareRunnerDataDir } from "./data-dir.ts";
 import { runnerInvocation } from "./linux-process.ts";
 import { acquireRunnerLock } from "./state.ts";
 
-const MARKER = "# Managed by Pi Bot runner install-service\n";
-const UNIT = "pibot-runner.service";
+const MARKER = "# Managed by b4dRoBot runner install-service\n";
+const UNIT = "b4drobot-runner.service";
 
 // systemd expands percent specifiers even in quoted arguments; dollar expansion is disabled by colon.
 function quote(value: string) {
@@ -44,7 +44,7 @@ export async function configureLinuxService(options: {
   const directory = join(root, "systemd", "user");
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const path = join(directory, UNIT);
-  const control = join(root, "pibot-runner", "service-control");
+  const control = join(root, "b4drobot-runner", "service-control");
   await prepareRunnerDataDir(control);
   const claim = await acquireRunnerLock(control);
   try {
@@ -78,12 +78,12 @@ export async function configureLinuxService(options: {
     const body = [
       MARKER.trimEnd(),
       "[Unit]",
-      "Description=Pi Bot Runner",
+      "Description=b4dRoBot Runner",
       "After=network-online.target",
       "[Service]",
       "Type=simple",
       `ExecStart=:${[entry.executable, ...entry.prefix, "runner", "start", "--data-dir", options.dataDir, ...options.arguments].map(quote).join(" ")}`,
-      `EnvironmentFile=-${quote(join(root, "pibot-runner", "env"))}`,
+      `EnvironmentFile=-${quote(join(root, "b4drobot-runner", "env"))}`,
       "Restart=on-failure",
       "RestartPreventExitStatus=78",
       "RestartSec=5",

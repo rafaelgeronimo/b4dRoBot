@@ -1,5 +1,5 @@
+import { SKILL_TOOL_MAPPING } from "@b4drobot/protocol-base";
 import type { Skill } from "@earendil-works/pi-coding-agent";
-import { SKILL_TOOL_MAPPING } from "@pibot/protocol-base";
 import type { SkillPromptEntry } from "../core/types.ts";
 import { REFERENCE_MARKER, STATE_MARKER } from "../extensions/volatile-state.ts";
 import { skillsPromptPrompts } from "./prompts/skills-prompt.ts";
@@ -49,7 +49,7 @@ function escapeXml(text: string) {
  * SEC: skills copied from a plugin, a skill file / archive / folder or a team file were authored
  * outside this app. Their names and descriptions stay listed (the model needs them to pick one),
  * but in a fenced block of their own that says what they are, so a crafted description cannot
- * read as part of Pi Bot's instructions.
+ * read as part of b4dRoBot's instructions.
  */
 function importedBlock(entries: readonly SkillPromptEntry[], language: "zh" | "en") {
   const intro = skillsPromptPrompts.importedBlock.intro[language];
@@ -61,7 +61,7 @@ function importedBlock(entries: readonly SkillPromptEntry[], language: "zh" | "e
 }
 
 /**
- * pi 1.1.0 renders its skill list only when a tool named `read`/`bash` is enabled, so Pi Bot
+ * pi 1.1.0 renders its skill list only when a tool named `read`/`bash` is enabled, so b4dRoBot
  * keeps `getSkills()` empty and appends pi's own formatter output with `read_file` guidance.
  * Bodies are never inlined: the model reads SKILL.md through the policy gate when it needs one.
  * Built-in and own skills use pi's list (own ones labelled); imported ones get their own fence.
@@ -80,7 +80,12 @@ export function skillsPrompt(
         description: `${entry.provenance === "own" ? OWN[language] : ""}${entry.description}`,
         filePath: entry.filePath,
         baseDir: entry.baseDir,
-        sourceInfo: { path: entry.filePath, source: "pibot", scope: "user", origin: "top-level" },
+        sourceInfo: {
+          path: entry.filePath,
+          source: "b4drobot",
+          scope: "user",
+          origin: "top-level",
+        },
         disableModelInvocation: false,
       })),
     "indirect",

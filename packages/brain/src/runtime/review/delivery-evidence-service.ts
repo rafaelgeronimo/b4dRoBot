@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
-import { semanticHash } from "@pibot/execution/semantic";
-import { containsPath } from "@pibot/policy";
+import type { LocalToolResult } from "@b4drobot/agent";
+import { semanticHash } from "@b4drobot/execution/semantic";
+import { containsPath } from "@b4drobot/policy";
 import {
   type ComputerStep,
   type DeliveryEvidence,
   DeliveryEvidenceInputSchema,
   RpcError,
-} from "@pibot/protocol-base";
-import { ComputerStepsRepo, DeliveryEvidenceRepo, RunsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ComputerStepsRepo, DeliveryEvidenceRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import type { ReviewExecutionService } from "./review-execution-service.ts";

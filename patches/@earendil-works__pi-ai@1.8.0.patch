@@ -17,11 +17,11 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
 +++ b/dist/utils/oauth-page.js
 @@ -1,4 +1,25 @@
 -const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" aria-hidden="true"><path fill="#F09082" d="M165.29 165.29H517.36V400H400V282.65H165.29Z"/><path fill="#4D9ABF" d="M165.29 282.65H282.65V400H400V517.36H282.65V634.72H165.29Z"/><path fill="#F1BE58" d="M517.36 400H634.72V634.72H517.36Z"/></svg>`;
-+// Pi Bot patch: the callback page is shown by Pi Bot's sign-in flow, so it uses Pi
++// b4dRoBot patch: the callback page is shown by b4dRoBot's sign-in flow, so it uses RoBot
 +// Bot's mascot, follows the system language and theme, strips the authorization code from the
-+// URL and links back to the app through pibot:// (only brings its window to the front).
++// URL and links back to the app through b4drobot:// (only brings its window to the front).
 +const MASCOT = (color, eyes) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 C80 6 94 20 94 50 C94 80 80 94 50 94 C20 94 6 80 6 50 C6 20 20 6 50 6 Z" fill="${color}" stroke="${color}" stroke-width="6" stroke-linejoin="round"/><path d="M39 35 L35 47 M61 35 L65 47" fill="none" stroke="${eyes}" stroke-width="7" stroke-linecap="round"/></svg>`;
-+// Decoration only: a few teammates in Pi Bot's avatar colours around the card.
++// Decoration only: a few teammates in b4dRoBot's avatar colours around the card.
 +const TEAM = [
 +    ["#FF6700", "t1"],
 +    ["#1084FE", "t2"],
@@ -74,16 +74,16 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
 +    const ok = options.ok;
 +    const provider = options.provider ? escapeHtml(options.provider) : undefined;
      const details = options.details ? escapeHtml(options.details) : undefined;
-+    const link = ok ? "pibot://signed-in" : "pibot://open";
++    const link = ok ? "b4drobot://signed-in" : "b4drobot://open";
 +    const team = TEAM.map(([color, cls]) => `<div class="mate ${cls}">${MASCOT(color, "#FFFFFF")}</div>`).join("");
 +    const steps = ok
 +        ? [
 +            step("lock", "Your sign-in is saved encrypted on this computer and only used to call the model you pick.", "登录凭据加密保存在这台电脑上，只用来调用你选的模型。"),
-+            step("arrow", "Back in Pi Bot, choose the model your Bots should use.", "回到 Pi Bot，选好 Bot 要用的模型。"),
-+            step("chat", "Then chat with Pi, or set up more Bots to work together.", "然后和 Pi 聊天，或者建更多 Bot 一起干活。"),
++            step("arrow", "Back in b4dRoBot, choose the model your Bots should use.", "回到 b4dRoBot，选好 Bot 要用的模型。"),
++            step("chat", "Then chat with RoBot, or set up more Bots to work together.", "然后和 RoBot 聊天，或者建更多 Bot 一起干活。"),
 +        ]
 +        : [
-+            step("refresh", "Go back to Pi Bot and sign in again.", "回到 Pi Bot，再登录一次。"),
++            step("refresh", "Go back to b4dRoBot and sign in again.", "回到 b4dRoBot，再登录一次。"),
 +            step("globe", "Still failing? Check your network or proxy, then retry.", "还是不行的话，检查网络或代理后重试。"),
 +            step("key", "You can also connect this provider with an API key instead.", "也可以改用 API Key 连接这个厂商。"),
 +        ];
@@ -94,7 +94,7 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
    <meta name="viewport" content="width=device-width, initial-scale=1" />
 -  <title>${title}</title>
 +  <meta name="referrer" content="no-referrer" />
-+  <title>Pi Bot · ${escapeHtml(options.title)}</title>
++  <title>b4dRoBot · ${escapeHtml(options.title)}</title>
    <style>
      :root {
 -      --text: #fafafa;
@@ -224,13 +224,13 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
 +    ${team}
 +    <main>
 +      <div class="logo">${MASCOT("#9159FE", "#FFFFFF")}<span class="badge ${ok ? "ok" : "err"}">${ok ? CHECK : BANG}</span></div>
-+      <div class="brand">Pi Bot</div>
++      <div class="brand">b4dRoBot</div>
 +      <h1>${both(escapeHtml(options.title), escapeHtml(options.zhTitle))}</h1>
 +      ${ok && provider ? `<div class="chip">${both(`${provider} connected`, `${provider} 已连接`)}</div>` : ""}
 +      <p>${both(escapeHtml(options.message), escapeHtml(options.zhMessage))}</p>
 +      ${details ? `<div class="details">${details}</div>` : ""}
-+      <a class="back" href="${link}">${both("Back to Pi Bot", "回到 Pi Bot")}</a>
-+      <p class="hint">${both("If your browser asks, choose Open Pi Bot. You can also just close this page.", "浏览器询问时选「打开 Pi Bot」。也可以直接关闭这个页面。")}</p>
++      <a class="back" href="${link}">${both("Back to b4dRoBot", "回到 b4dRoBot")}</a>
++      <p class="hint">${both("If your browser asks, choose Open b4dRoBot. You can also just close this page.", "浏览器询问时选「打开 b4dRoBot」。也可以直接关闭这个页面。")}</p>
 +      <ol>${steps.join("")}</ol>
 +    </main>
 +  </div>
@@ -240,7 +240,7 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
 +      try { history.replaceState(null, "", location.pathname); } catch (e) {}
 +      if (/^zh\\b/i.test(navigator.language || "")) {
 +        document.documentElement.lang = "zh-CN";
-+        document.title = "Pi Bot · ${escapeHtml(options.zhTitle)}";
++        document.title = "b4dRoBot · ${escapeHtml(options.zhTitle)}";
 +        document.querySelectorAll("[data-lang]").forEach(function (node) {
 +          node.hidden = node.getAttribute("data-lang") !== "zh";
 +        });
@@ -263,11 +263,11 @@ diff --git a/dist/utils/oauth-page.js b/dist/utils/oauth-page.js
 +        title: "Signed in",
 +        zhTitle: "登录成功",
 +        message: provider
-+            ? `You're signed in to ${provider}. Pi Bot can use it now.`
++            ? `You're signed in to ${provider}. b4dRoBot can use it now.`
 +            : message,
 +        zhMessage: provider
-+            ? `已登录 ${provider}，Pi Bot 现在可以用它了。`
-+            : "已完成登录，Pi Bot 现在可以用它了。",
++            ? `已登录 ${provider}，b4dRoBot 现在可以用它了。`
++            : "已完成登录，b4dRoBot 现在可以用它了。",
      });
  }
  export function oauthErrorHtml(message, details) {

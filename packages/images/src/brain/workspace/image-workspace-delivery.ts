@@ -1,12 +1,16 @@
-import type { LocalService } from "@pibot/brain/kit";
-import { type ImageDelivery, ImageDeliverySchema, type Message } from "@pibot/images-contract/full";
+import type { LocalService } from "@b4drobot/brain/kit";
+import {
+  type ImageDelivery,
+  ImageDeliverySchema,
+  type Message,
+} from "@b4drobot/images-contract/full";
 import {
   ConversationsRepo,
   GroupTasksRepo,
   ImageArtifactsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ImageWorkspaceTarget } from "./image-workspace-target.ts";
 
 function usage(message: Message) {

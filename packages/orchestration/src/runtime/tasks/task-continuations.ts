@@ -4,7 +4,7 @@ import type {
   LocalService,
   QueueInput,
   RunQueue,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   ACTIVE_TASK_STATUSES,
   CONTINUATION_ROOT_CAPACITY,
@@ -18,9 +18,9 @@ import {
   TASK_TREE_MAX,
   TASK_TREE_PAGE,
   taskPermissionsNarrowed,
-} from "@pibot/brain/orchestration-kit";
-import type { Run, TaskSummary } from "@pibot/protocol-base";
-import { RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/brain/orchestration-kit";
+import type { Run, TaskSummary } from "@b4drobot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type ContinuationBatchEntry,
@@ -29,7 +29,7 @@ import {
   GroupTasksRepo,
   type TaskAuthority,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { ContinuationRestore } from "./continuation-restore.ts";
 import { type ParentAdmission, TaskParentFollowThrough } from "./task-parent-followthrough.ts";
 import type { TaskService } from "./task-service.ts";

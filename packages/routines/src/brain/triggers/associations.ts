@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import type { LocalService } from "@pibot/brain/kit";
-import { routineSelectionFor, workspaceBoundary } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
+import type { LocalService } from "@b4drobot/brain/kit";
+import { routineSelectionFor, workspaceBoundary } from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
 import {
   type RoutineDraft,
   RpcError,
   type WorkspaceSnapshot,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol";
-import { ManagedWorktreesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { ManagedWorktreesRepo } from "@b4drobot/storage";
 import { routinePreauthKey } from "../../store/index.ts";
 
 export async function prepareAssociations(

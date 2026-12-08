@@ -6,7 +6,7 @@ import { CategorySchema } from "../permissions/settings.ts";
 import { ThinkingLevelSchema } from "../providers/providers.ts";
 
 /**
- * Work contract (`metadata.pibot-contract` in SKILL.md, a JSON string): the machine-readable
+ * Work contract (`metadata.b4drobot-contract` in SKILL.md, a JSON string): the machine-readable
  * half of a workflow skill. The program enforces it (pre-checks before the model, delivery checks
  * after, budget, model tier); the model only sees the skill body and a few hard rules.
  */
@@ -330,9 +330,9 @@ export const SkillContractSchema = z
     };
     for (const id of stepIds) if (visit(id)) break;
   });
-/** Positive integer, written as a string in YAML (`pibot-version: "2"`). */
+/** Positive integer, written as a string in YAML (`b4drobot-version: "2"`). */
 export const SkillVersionSchema = z.number().int().positive().max(100_000);
-/** A built-in workflow's real-world verification, parsed from `pibot-verified`. */
+/** A built-in workflow's real-world verification, parsed from `b4drobot-verified`. */
 export const WorkflowVerificationSchema = z.strictObject({
   date: z.iso.date(),
   note: line(300).refine(
@@ -367,7 +367,7 @@ export const WorkflowWarningSchema = z.enum([
 export const WorkflowInputValuesSchema = z
   .record(WorkflowInputNameSchema, z.string().max(4000))
   .refine((v) => Object.keys(v).length <= 12, "Too many inputs");
-/** Parameter name → value for `{name}` in the body (`pibot-params`); missing ones use defaults. */
+/** Parameter name → value for `{name}` in the body (`b4drobot-params`); missing ones use defaults. */
 export const WorkflowParamValuesSchema = z
   .record(z.string().regex(/^[\p{L}\p{N}_]{1,40}$/u), z.string().max(1000).refine(plainText))
   .refine((v) => Object.keys(v).length <= 20, "Too many parameters");

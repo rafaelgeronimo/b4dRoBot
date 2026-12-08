@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage";
 /** Pending after a crash is uncertain, never permission to replay a side effect. */
 export class RemoteReceiptsRepo {
   constructor(private readonly db: DatabaseSync) {}

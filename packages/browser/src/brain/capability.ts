@@ -1,6 +1,6 @@
-import type { BrainCapability } from "@pibot/brain/kit";
-import { BROWSER_REMOTE_PORT, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
-import { AuditRepo } from "@pibot/storage";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { BROWSER_REMOTE_PORT, RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
+import { AuditRepo } from "@b4drobot/storage";
 import { registerBrowserDebugRpc } from "./service/browser-debug-rpc.ts";
 import { createBrowserRemotePort } from "./service/browser-remote-port.ts";
 import { BrowserViewService, registerBrowserRpc } from "./service/browser-rpc.ts";

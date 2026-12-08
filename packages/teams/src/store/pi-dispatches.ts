@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type PiDispatch, PiDispatchSchema, type PiDispatchStatus } from "@pibot/teams-contract";
+import { type PiDispatch, PiDispatchSchema, type PiDispatchStatus } from "@b4drobot/teams-contract";
 
 const columns = `id,tool_call_id AS toolCallId,pi_message_id AS messageId,target_kind AS targetKind,
   target_id AS targetId,target_name AS targetName,target_conversation_id AS targetConversationId,
@@ -56,13 +56,13 @@ function parse(row: Record<string, unknown>): PiDispatch {
   });
 }
 
-/** The default Pi's hand-offs (one per send_to_bot / send_to_group call). */
+/** The default RoBot's hand-offs (one per send_to_bot / send_to_group call). */
 export class PiDispatchesRepo {
   constructor(private readonly db: DatabaseSync) {}
 
   create(input: {
     id: string;
-    piBotId: string;
+    b4dRoBotId: string;
     piRunId: string;
     piMessageId: string;
     toolCallId: string;
@@ -72,12 +72,12 @@ export class PiDispatchesRepo {
     title: string;
   }): void {
     this.db
-      .prepare(`INSERT INTO pi_dispatches(id,pi_bot_id,pi_run_id,pi_message_id,tool_call_id,
+      .prepare(`INSERT INTO pi_dispatches(id,b4drobot_id,pi_run_id,pi_message_id,tool_call_id,
         target_kind,target_id,target_name,title,status,created_at)
         VALUES (?,?,?,?,?,?,?,?,?,'working',?)`)
       .run(
         input.id,
-        input.piBotId,
+        input.b4dRoBotId,
         input.piRunId,
         input.piMessageId,
         input.toolCallId,

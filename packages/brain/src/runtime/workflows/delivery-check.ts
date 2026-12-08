@@ -1,4 +1,4 @@
-import type { Deliverable, DeliveryItem, SkillContract } from "@pibot/protocol-base";
+import type { Deliverable, DeliveryItem, SkillContract } from "@b4drobot/protocol-base";
 import { extractAttachment } from "../../conversations/attachments/extract-attachment.ts";
 import type { OfficePort } from "../media/office-port.ts";
 import { type DeliverySources, emptySources } from "./delivery-citations.ts";

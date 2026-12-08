@@ -15,7 +15,7 @@ export interface StorageUsageInfo {
 }
 
 const MAX_ENTRIES = 60_000;
-const DATABASE_FILES = new Set(["pibot.db", "pibot.db-wal", "pibot.db-shm"]);
+const DATABASE_FILES = new Set(["b4drobot.db", "b4drobot.db-wal", "b4drobot.db-shm"]);
 const BOTS_AND_MEDIA = new Set(["bots", "groups", "file-patches"]);
 const RUNTIMES = new Set([
   "runtimes",

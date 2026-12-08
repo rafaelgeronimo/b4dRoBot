@@ -1,4 +1,4 @@
-import { messageChannelSource } from "@pibot/channels-contract";
+import { messageChannelSource } from "@b4drobot/channels-contract";
 import {
   chatPermissionFailureText,
   interruptedMessage,
@@ -7,9 +7,9 @@ import {
   runErrorText,
   silentWake,
   type ToolPaths,
-} from "@pibot/client-core";
-import { AgentReplyFacts } from "@pibot/external-agents/ui";
-import { agentTurnFacts } from "@pibot/external-agents-contract";
+} from "@b4drobot/client-core";
+import { AgentReplyFacts } from "@b4drobot/external-agents/ui";
+import { agentTurnFacts } from "@b4drobot/external-agents-contract";
 import {
   AGENT_SETUP_ERROR_CODES,
   answeredOnPhone,
@@ -23,7 +23,7 @@ import {
   PI_DISPATCH_TOOLS,
   PI_HEALTH_CHECK_TOOL,
   RunStopCauseSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   BotAvatar,
   botAvatarLook,
@@ -31,11 +31,11 @@ import {
   useNavigation,
   useSettings,
   useT,
-} from "@pibot/renderer-kit";
-import { MessageRoutineProposals } from "@pibot/routines/ui";
-import { MessageSkillProposals, TeachTrialReturn } from "@pibot/skills/ui";
-import { Button, Card, Icon } from "@pibot/ui";
-import { GitInstallCard, TurnCard } from "@pibot/workspaces/ui";
+} from "@b4drobot/renderer-kit";
+import { MessageRoutineProposals } from "@b4drobot/routines/ui";
+import { MessageSkillProposals, TeachTrialReturn } from "@b4drobot/skills/ui";
+import { Button, Card, Icon } from "@b4drobot/ui";
+import { GitInstallCard, TurnCard } from "@b4drobot/workspaces/ui";
 import { type CSSProperties, memo, type ReactNode, useCallback, useMemo, useState } from "react";
 import { RunReceipt } from "../../receipt/RunReceipt.tsx";
 import styles from "../chat.module.css";
@@ -305,8 +305,9 @@ export const ChatMessage = memo(function ChatMessage({
     (approval) => approval.messageId === message.id && approval.status === "pending",
   );
   const streaming = message.status === "streaming" && showProgress;
-  // Every private chat used to say "Pi is replying", whichever Bot was answering.
-  const generating = generatingLabel ?? t("chat.generating", { name: bot?.name ?? name ?? "Pi" });
+  // Every private chat used to say "RoBot is replying", whichever Bot was answering.
+  const generating =
+    generatingLabel ?? t("chat.generating", { name: bot?.name ?? name ?? "RoBot" });
   // Maintainers 2026-11-13: a direct chat's split replies read "what I'm about to do", then the steps
   // it ran (the brain keeps steps run before any words in their own message). Groups keep the
   // steps above the reply, which there is one message per turn.

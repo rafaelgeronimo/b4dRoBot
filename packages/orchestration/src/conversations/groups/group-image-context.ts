@@ -1,14 +1,14 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { PromptContext } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { PromptContext } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   activeGroup,
   invalidAttachment,
   readManagedImage,
   visibleGroupMessage,
-} from "@pibot/brain/orchestration-kit";
-import type { ModelInfo } from "@pibot/protocol-base";
-import { AttachmentsRepo, BotsRepo, MessagesRepo } from "@pibot/storage";
+} from "@b4drobot/brain/orchestration-kit";
+import type { ModelInfo } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, BotsRepo, MessagesRepo } from "@b4drobot/storage";
 import { groupImageReferences } from "./group-image-references.ts";
 
 export const GROUP_IMAGE_COUNT = 5;

@@ -79,7 +79,8 @@ export const policyExplanationZh = {
   "policy.reason.permission_never": "此类操作设为不允许",
   "policy.reason.permission_ask": "此类操作需要逐次确认",
   "policy.reason.external_request_approval": "这是受授权联系人发起的操作，需要你确认这一次。",
-  "policy.reason.external_request_owner_only": "只有主人可以执行此操作。请让主人在 Pi Bot 中操作。",
+  "policy.reason.external_request_owner_only":
+    "只有主人可以执行此操作。请让主人在 b4dRoBot 中操作。",
   "policy.reason.yolo_not_covered": "自动批准不管这一类，仍要你确认",
   "policy.reason.run_allowable": "这一类可以在这一轮里一次放行",
   "policy.reason.permission_always": "此类操作设为总是允许",
@@ -91,7 +92,7 @@ export const policyExplanationZh = {
   "policy.reason.outside_workplace_write_denied": "不能写入工作文件夹之外",
   "policy.reason.outside_workplace_write": "要写工作文件夹之外的路径，只能允许这一次",
   "policy.reason.protected_path":
-    "根目录、主目录本身、系统目录、Pi Bot 数据目录和凭据位置始终不能写",
+    "根目录、主目录本身、系统目录、b4dRoBot 数据目录和凭据位置始终不能写",
   "policy.reason.outside_workplace_send_denied": "附件不在当前可读取的工作范围内",
   "policy.reason.readonly_workplace": "只读参考文件夹不能写入",
   "policy.reason.workspace_readonly": "原保存位置不再允许写入",
@@ -106,8 +107,8 @@ export const policyExplanationZh = {
   "policy.reason.local_network_denied": "不能访问未授权的本机或内网地址",
   "policy.reason.cloud_metadata_denied":
     "出于安全限制，云主机元数据与链路本地地址（如 169.254.169.254、100.100.100.200、IPv6 元数据地址等）始终禁止访问，不能放行",
-  "policy.reason.pibot_local_service_denied":
-    "出于安全限制，Pi Bot 自身运行的本机与局域网内部服务始终禁止访问，不能放行",
+  "policy.reason.b4drobot_local_service_denied":
+    "出于安全限制，b4dRoBot 自身运行的本机与局域网内部服务始终禁止访问，不能放行",
   "policy.reason.invalid_image_recipient": "图片服务目标与当前配置不一致",
   "policy.reason.configured_image_service": "使用已配置的图片服务",
   "policy.reason.paid_generation_confirmation":
@@ -149,7 +150,7 @@ export const policyExplanationZh = {
   "policy.reason.runner_command_protection_unavailable":
     "无法读取远端设备的命令保护信息，请确认连接并更新执行端后重试",
   "policy.reason.acp_editor_terminal_unisolated":
-    "命令由编辑器终端直接执行，Pi Bot 无法证明其系统隔离，需要单独确认",
+    "命令由编辑器终端直接执行，b4dRoBot 无法证明其系统隔离，需要单独确认",
   "policy.reason.isolation_unavailable": "系统隔离不可用，不能执行命令",
   "policy.reason.grant_matched": "命中了当前有效的已记住授权",
   "policy.reason.grant_not_matched": "没有匹配的已记住授权",
@@ -398,7 +399,7 @@ export const policyExplanationEn: Record<keyof typeof policyExplanationZh, strin
     "Consent is limited to this operation and cannot widen remembered access",
   "policy.reason.readonly_isolation_required":
     "Readonly reference folders require command isolation",
-  "policy.reason.skill_script_unverified": "Pi Bot couldn’t identify the skill’s script",
+  "policy.reason.skill_script_unverified": "b4dRoBot couldn’t identify the skill’s script",
   "policy.reason.skill_runtime_required": "Prepare the runtime in the skill details, then retry",
   "policy.reason.skill_runtime_invocation_required": "Ask the Bot to run this skill separately",
   "policy.reason.browser_sensitive_confirmation":
@@ -420,7 +421,7 @@ export const policyExplanationEn: Record<keyof typeof policyExplanationZh, strin
   "policy.reason.external_request_approval":
     "An authorized contact requested this action. Your approval is needed for this request.",
   "policy.reason.external_request_owner_only":
-    "Only the owner can take this action. Ask the owner to do it in Pi Bot.",
+    "Only the owner can take this action. Ask the owner to do it in b4dRoBot.",
   "policy.reason.yolo_not_covered": "Auto-approve does not cover this kind; it still needs you",
   "policy.reason.run_allowable": "This kind can be allowed for the rest of this round",
   "policy.reason.permission_always": "This operation is set to Always allow",
@@ -435,7 +436,7 @@ export const policyExplanationEn: Record<keyof typeof policyExplanationZh, strin
   "policy.reason.outside_workplace_write":
     "This writes outside the working folders and can only be allowed once",
   "policy.reason.protected_path":
-    "The filesystem root, the home folder itself, system folders, Pi Bot data and credential stores can never be written",
+    "The filesystem root, the home folder itself, system folders, b4dRoBot data and credential stores can never be written",
   "policy.reason.outside_workplace_send_denied":
     "The attachment is outside the readable working folders",
   "policy.reason.readonly_workplace": "Reference folders are read-only",
@@ -452,8 +453,8 @@ export const policyExplanationEn: Record<keyof typeof policyExplanationZh, strin
   "policy.reason.local_network_denied": "Unapproved local or private network access is prohibited",
   "policy.reason.cloud_metadata_denied":
     "For security, cloud metadata and link-local addresses (such as 169.254.169.254, 100.100.100.200, and IPv6 metadata endpoints) are always blocked and cannot be allowed",
-  "policy.reason.pibot_local_service_denied":
-    "For security, Pi Bot's own local and LAN internal services are always blocked and cannot be allowed",
+  "policy.reason.b4drobot_local_service_denied":
+    "For security, b4dRoBot's own local and LAN internal services are always blocked and cannot be allowed",
   "policy.reason.invalid_image_recipient":
     "The image service target does not match its configuration",
   "policy.reason.configured_image_service": "Use the configured image service",
@@ -509,7 +510,7 @@ export const policyExplanationEn: Record<keyof typeof policyExplanationZh, strin
   "policy.reason.runner_command_protection_unavailable":
     "Command protection information is unavailable; check the connection and update the runner before retrying",
   "policy.reason.acp_editor_terminal_unisolated":
-    "The command runs directly in the editor terminal; Pi Bot cannot verify its system isolation, so separate consent is required",
+    "The command runs directly in the editor terminal; b4dRoBot cannot verify its system isolation, so separate consent is required",
   "policy.reason.isolation_unavailable": "Command isolation is unavailable; execution is refused",
   "policy.reason.grant_matched": "A valid remembered permission matches",
   "policy.reason.grant_not_matched": "No remembered permission matches",

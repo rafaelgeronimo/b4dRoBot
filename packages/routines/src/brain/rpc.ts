@@ -1,8 +1,8 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
-import { RpcError, toRoutineRunView } from "@pibot/protocol";
-import { resolveOnceTime } from "@pibot/scheduler";
-import { PowerEventsRepo, transaction } from "@pibot/storage";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
+import { RpcError, toRoutineRunView } from "@b4drobot/protocol";
+import { resolveOnceTime } from "@b4drobot/scheduler";
+import { PowerEventsRepo, transaction } from "@b4drobot/storage";
 import { RoutinePreauthRepo } from "../store/index.ts";
 import {
   addRoutinePreauth,
@@ -22,7 +22,7 @@ import { routineHistory } from "./views/history.ts";
 
 export function registerRoutineRpc(handle: RegisterRpc, s: RoutineService) {
   handle("routines.validateCron", async (input, { signal }) => {
-    let issue: import("@pibot/protocol").MethodResults["routines.validateCron"]["issue"] = null;
+    let issue: import("@b4drobot/protocol").MethodResults["routines.validateCron"]["issue"] = null;
     try {
       await validateRoutineTriggers(
         s.deps.local,

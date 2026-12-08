@@ -1,4 +1,4 @@
-import { createTranslator, resolveLanguage } from "@pibot/i18n";
+import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
 import { useLocales } from "expo-localization";
 import { addNetworkStateListener, getIpAddressAsync, getNetworkStateAsync } from "expo-network";
 import {

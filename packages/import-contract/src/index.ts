@@ -7,7 +7,7 @@ import {
   MemorySchema,
   type MemoryTier,
   MemoryTierSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export const ImportSourceSchema = z.enum([

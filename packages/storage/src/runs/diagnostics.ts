@@ -4,7 +4,7 @@ import {
   DiagnosticsSnapshotSchema,
   DiagnosticToolSchema,
   diagnosticCode,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 const unknownPermission = () => ({
   state: "unknown" as const,

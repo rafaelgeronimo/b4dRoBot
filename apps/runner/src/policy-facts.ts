@@ -1,12 +1,12 @@
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { type ExecutionTarget, sensitiveReadBoundary } from "@pibot/execution";
-import { createPolicy } from "@pibot/policy";
+import { type ExecutionTarget, sensitiveReadBoundary } from "@b4drobot/execution";
+import { createPolicy } from "@b4drobot/policy";
 import {
   type RunnerPolicyPreparation,
   RunnerPolicyPreparationSchema,
   RunnerPreparedFactsSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Owns the parser; filesystem facts are prepared on the target, final policy runs on the phone. */
 export async function createRunnerPolicyFacts(options: {

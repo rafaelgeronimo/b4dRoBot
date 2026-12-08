@@ -3,7 +3,7 @@ import {
   type BrowserSecretSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
+} from "@b4drobot/browser-contract/full";
 import { z } from "zod";
 import type { BotTab } from "../tab.ts";
 
@@ -82,8 +82,8 @@ const fetchFunction = `async function(input) {
   if (location.origin !== input.origin) throw new Error('origin');
   const url = new URL(input.url, input.origin);
   if (url.origin !== input.origin || url.username || url.password) throw new Error('origin');
-  globalThis.pibotNetworkAbort = new AbortController();
-  const response = await fetch(url.href, { method: input.method, headers: input.headers, body: input.body, credentials: 'include', redirect: 'error', mode: 'same-origin', signal: AbortSignal.any([AbortSignal.timeout(8000), globalThis.pibotNetworkAbort.signal]) });
+  globalThis.b4drobotNetworkAbort = new AbortController();
+  const response = await fetch(url.href, { method: input.method, headers: input.headers, body: input.body, credentials: 'include', redirect: 'error', mode: 'same-origin', signal: AbortSignal.any([AbortSignal.timeout(8000), globalThis.b4drobotNetworkAbort.signal]) });
   const headers = Object.fromEntries(response.headers);
   let body = ''; let complete = false;
   const mime = response.headers.get('content-type') || '';
@@ -151,7 +151,7 @@ export async function pageRequest(
   const world = z.object({ executionContextId: z.number() }).parse(
     await tab.control.send("Page.createIsolatedWorld", {
       frameId: tree.frameTree.frame.id,
-      worldName: "pibot-network",
+      worldName: "b4drobot-network",
     }),
   );
   if (document !== tab.documentId) throw fail();
@@ -161,7 +161,7 @@ export async function pageRequest(
     void tab.control
       .send("Runtime.evaluate", {
         contextId: world.executionContextId,
-        expression: "globalThis.pibotNetworkAbort?.abort()",
+        expression: "globalThis.b4drobotNetworkAbort?.abort()",
       })
       .catch(() => {
         /* Navigation destroys the isolated world and its request. */

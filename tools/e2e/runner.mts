@@ -127,7 +127,7 @@ export async function runFlow(name: FlowName, output: string, lifetime: AbortSig
     const electron: string = require("electron");
     const guiPort = await freePort();
     let ownerPort = guiPort;
-    const env = { ...cleanEnv(), PIBOT_DATA_DIR: data };
+    const env = { ...cleanEnv(), B4DROBOT_DATA_DIR: data };
     const signal = AbortSignal.any([lifetime, AbortSignal.timeout(240_000)]);
     const args = (port: number) => [
       join(repo, "apps", "desktop"),
@@ -140,9 +140,9 @@ export async function runFlow(name: FlowName, output: string, lifetime: AbortSig
       children.push(
         launch(
           electron,
-          // A GUI-spawned owner carries --pibot-from-gui; without it the owner treats this start as
+          // A GUI-spawned owner carries --b4drobot-from-gui; without it the owner treats this start as
           // a login launch and holds the keychain for a 30 s grace window, so setup saves fail.
-          [...args(ownerPort), "--pibot-background", "--pibot-from-gui"],
+          [...args(ownerPort), "--b4drobot-background", "--b4drobot-from-gui"],
           env,
           repo,
           join(data, "e2e-owner.log"),
@@ -202,7 +202,7 @@ export async function runFlow(name: FlowName, output: string, lifetime: AbortSig
       ?.send<{ result?: { value?: boolean } }>(
         "Runtime.evaluate",
         {
-          expression: "window.pibot.background.stopService().then(()=>true,()=>false)",
+          expression: "window.b4drobot.background.stopService().then(()=>true,()=>false)",
           awaitPromise: true,
           returnByValue: true,
         },

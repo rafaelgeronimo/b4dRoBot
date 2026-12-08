@@ -1,10 +1,10 @@
-import { approvalExplanation } from "@pibot/client-core";
+import { approvalExplanation } from "@b4drobot/client-core";
 import type {
   Approval,
   ComputerApprovalRequest,
   ComputerGrantDuration,
-} from "@pibot/computer-use-contract/full";
-import { ApprovalExplanation, approvalStyles, useRpc, useT } from "@pibot/renderer-kit";
+} from "@b4drobot/computer-use-contract/full";
+import { ApprovalExplanation, approvalStyles, useRpc, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 type Request = ComputerApprovalRequest;

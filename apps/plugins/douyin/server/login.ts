@@ -6,7 +6,7 @@ import {
   type PluginSignInStatus,
   readVerifiedTempPng,
   removeTempFile,
-} from "@pibot/plugin-sdk";
+} from "@b4drobot/plugin-sdk";
 import { Blocked, type DouyinService } from "./service.ts";
 
 const MAX_LOGIN_WINDOW_MS = 10 * 60_000;

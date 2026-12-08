@@ -1,5 +1,8 @@
-import { PhoneDataErrorSchema, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { type PibotAndroidModule, pibotAndroid } from "../../../modules/pibot-android/index.ts";
+import { PhoneDataErrorSchema, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import {
+  type B4drobotAndroidModule,
+  b4drobotAndroid,
+} from "../../../modules/b4drobot-android/index.ts";
 import type { PhoneSmsSource } from "./serve.ts";
 
 const POLL_MS = 3_000;
@@ -26,7 +29,7 @@ const sleep = (ms: number, signal: AbortSignal) =>
     signal.addEventListener("abort", stop, { once: true });
   });
 
-function smsSource(android: PibotAndroidModule): PhoneSmsSource {
+function smsSource(android: B4drobotAndroidModule): PhoneSmsSource {
   return {
     capabilities: () => android.smsCapabilities(),
     async waitConsent(senderHint, waitMs, signal) {
@@ -59,13 +62,13 @@ function smsSource(android: PibotAndroidModule): PhoneSmsSource {
   };
 }
 /** The Android module; undefined on iOS and in builds without the module. */
-export const nativeSms = pibotAndroid ? smsSource(pibotAndroid) : undefined;
+export const nativeSms = b4drobotAndroid ? smsSource(b4drobotAndroid) : undefined;
 
 /** The READ_SMS fallback switch asks the system permission; false when this build lacks it. */
 export async function requestSmsRead() {
-  if (!pibotAndroid) return false;
+  if (!b4drobotAndroid) return false;
   try {
-    return (await pibotAndroid.requestReadSms()).granted;
+    return (await b4drobotAndroid.requestReadSms()).granted;
   } catch {
     return false;
   }

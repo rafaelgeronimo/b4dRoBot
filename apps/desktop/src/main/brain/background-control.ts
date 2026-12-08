@@ -3,7 +3,7 @@
  * reply per request id, bounded by a timeout so a stopped or hanging child cannot stall callers.
  */
 import { randomUUID } from "node:crypto";
-import type { BackgroundPreferences } from "@pibot/protocol";
+import type { BackgroundPreferences } from "@b4drobot/protocol";
 
 export interface BackgroundControlReply {
   id: string;

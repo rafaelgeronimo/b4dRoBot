@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "./conversation-import.module.css";
 import {
   importErrorForSource,

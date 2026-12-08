@@ -1,4 +1,4 @@
-import { AvatarImageSchema } from "@pibot/protocol";
+import { AvatarImageSchema } from "@b4drobot/protocol";
 
 /** Browser decoding and a fresh PNG canvas strip paths, metadata and animation. */
 export async function normalizeAvatar(file: File, parent: AbortSignal): Promise<string> {

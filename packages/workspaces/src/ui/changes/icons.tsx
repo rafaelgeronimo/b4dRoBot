@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-/** Icons only the changes sidebar uses; same stroke style as @pibot/ui Icon. */
+/** Icons only the changes sidebar uses; same stroke style as @b4drobot/ui Icon. */
 const paths = {
   branch:
     "M3.5 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M3.5 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 8.5v7M18 10.5c0 4-6 3-11 5.5",

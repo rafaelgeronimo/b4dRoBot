@@ -1,4 +1,4 @@
-import { type Peer, useRpc, useWorkspace } from "@pibot/renderer-kit";
+import { type Peer, useRpc, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   readTimelineBots,

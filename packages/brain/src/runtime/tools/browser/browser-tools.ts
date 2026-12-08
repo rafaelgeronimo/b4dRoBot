@@ -8,7 +8,7 @@ import {
   HostBrowserTabIdSchema,
   IdSchema,
   optionalPageOffset,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // The Bot's own browser. It runs in the background process with the Bot's own

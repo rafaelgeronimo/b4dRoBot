@@ -2,8 +2,8 @@ import type {
   WorkspaceGroups as GroupService,
   WorkspaceLocal as LocalService,
   WorkspaceTopics as TopicWorkplaceService,
-} from "@pibot/brain/kit";
-import type { ManagedRecord } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import type { ManagedRecord } from "@b4drobot/storage";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 import type { ManagedResourceAuthority } from "./managed-resource-authority.ts";
 import type { ManagedResourceLifecycle } from "./managed-resource-lifecycle.ts";

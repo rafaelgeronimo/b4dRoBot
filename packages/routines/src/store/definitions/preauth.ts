@@ -9,8 +9,8 @@ import {
   RoutinePreauthSchema,
   type WorkspaceSnapshot,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { readPage, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 
 // Program order and duplicates do not change a consent's scope.

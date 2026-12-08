@@ -7,8 +7,8 @@ import {
   skillContract,
   type WorkflowSkill,
   type WorkspaceFileAccess,
-} from "@pibot/brain/orchestration-kit";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/brain/orchestration-kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   DeliverablePathSchema,
   type GroupExecutionPlan,
@@ -18,7 +18,7 @@ import {
   RpcError,
   type SkillContract,
   type WorkflowInput,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 import { ATTACHMENT_INPUT } from "./group-plan-inputs.ts";
 

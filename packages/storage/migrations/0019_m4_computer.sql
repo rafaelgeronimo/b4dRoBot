@@ -55,13 +55,13 @@ CREATE TABLE IF NOT EXISTS app_blocklist (
   removed_at TEXT,
   CHECK(removable=1 OR removed_at IS NULL)
 );
--- Never operable or capturable: Pi Bot itself, credential stores, privacy settings, terminals
+-- Never operable or capturable: b4dRoBot itself, credential stores, privacy settings, terminals
 -- (commands go through run_command). Windows Credential Manager is a Control Panel page and is
 -- left to the driver's pane check.
 INSERT INTO app_blocklist(app_id,name,source,removable,created_at) VALUES
-  ('app.pibot.desktop','Pi Bot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-  ('pi bot.exe','Pi Bot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-  ('pi-bot','Pi Bot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  ('app.b4drobot.desktop','b4dRoBot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  ('b4drobot.exe','b4dRoBot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  ('b4drobot','b4dRoBot','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   ('com.apple.keychainaccess','Keychain Access','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   ('com.apple.Passwords','Passwords','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   ('com.1password.1password','1Password','default',0,strftime('%Y-%m-%dT%H:%M:%fZ','now')),

@@ -3,7 +3,7 @@ import {
   ConnectionCheckIdSchema,
   IdSchema,
   TimezoneSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { CronExpressionSchema } from "../definitions/entities.ts";
 

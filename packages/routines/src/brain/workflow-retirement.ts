@@ -1,11 +1,11 @@
-import { abortable, resolvePersonaLanguage } from "@pibot/brain/kit";
+import { abortable, resolvePersonaLanguage } from "@b4drobot/brain/kit";
 import {
   type Routine,
   SkillContractSchema,
   type WorkflowBinding,
   type WorkflowBudget,
-} from "@pibot/protocol";
-import { SettingsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { SettingsRepo, transaction } from "@b4drobot/storage";
 import { RoutineWorkflowRetirementsRepo, type WorkflowRetirement } from "../store/index.ts";
 import type { RoutineService } from "./service.ts";
 

@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 ALTER TABLE runs ADD COLUMN external_request INTEGER DEFAULT 0 CHECK (external_request IN (0,1));
 
 -- Existing channel turns and their continuations keep the same execution boundary after upgrade.

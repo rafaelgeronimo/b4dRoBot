@@ -18,8 +18,8 @@ import {
   roomTicket,
   type SocketConstructor,
   unbase64,
-} from "@pibot/link";
-import { firstConnection } from "@pibot/link/lan";
+} from "@b4drobot/link";
+import { firstConnection } from "@b4drobot/link/lan";
 import { type Credential, readCredential } from "./credential.ts";
 import {
   reportDirectDiagnostic,

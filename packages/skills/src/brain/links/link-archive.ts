@@ -8,12 +8,12 @@ import {
   readScannedFile,
   type SkillSourceFile,
   zipEntries,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   envExampleFilter,
   SKILL_BODY_MAX_BYTES,
   type SkillLinkListing,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { z } from "zod";
 import {
   installationCommands,

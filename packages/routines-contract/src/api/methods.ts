@@ -10,7 +10,7 @@ import {
   RoutineHardLimitCodeSchema,
   RoutineNonRememberableReasonSchema,
   RoutinePreauthInputSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   CanonicalTimeSchema,

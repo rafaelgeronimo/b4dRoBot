@@ -1,10 +1,10 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   AGENT_SETUP_ERROR_CODES,
   attachmentContinuationOf,
   type ChatNotice,
   type Message,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { ExecutionTopic } from "../tasks/types.ts";
 
 /** Local state only: suggestions never request a model, grant permission, or execute a tool. */

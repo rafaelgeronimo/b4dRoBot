@@ -1,6 +1,6 @@
-import { chatReadCache } from "@pibot/client-core";
-import type { ModelInfo, Provider } from "@pibot/protocol";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
+import { chatReadCache } from "@b4drobot/client-core";
+import type { ModelInfo, Provider } from "@b4drobot/protocol";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 // The chat session reads this same list while a conversation mounts; joining its shared lane

@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import type { PlanRelaxation } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import type { PlanRelaxation } from "@b4drobot/protocol";
 
 type T = ReturnType<typeof createTranslator>;
 /** One formatter for the confirmation card and the persisted receipt facts. */

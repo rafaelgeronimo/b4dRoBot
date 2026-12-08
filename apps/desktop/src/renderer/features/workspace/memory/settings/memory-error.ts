@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 
 /** Conflict is a server CAS result, not a generic transport or schema failure. */
 export function memoryErrorKey(error: unknown) {

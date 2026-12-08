@@ -1,5 +1,5 @@
-import { useSettings } from "@pibot/renderer-kit";
-import { Button, Icon, type IconName, IconTile, type Tone } from "@pibot/ui";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./connections.module.css";
 
@@ -25,7 +25,7 @@ const MARKS: Record<AddChoice, { icon: IconName; tone: Tone }> = {
 };
 
 /**
- * Design ⑤: the page's one 「添加」 menu is grouped by how an item enters Pi Bot: bring-over,
+ * Design ⑤: the page's one 「添加」 menu is grouped by how an item enters b4dRoBot: bring-over,
  * app packages, custom capabilities, and read-only knowledge sources.
  */
 export function AddMenu({

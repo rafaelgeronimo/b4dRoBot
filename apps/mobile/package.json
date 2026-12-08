@@ -1,8 +1,8 @@
 {
-  "name": "@pibot/mobile",
+  "name": "@b4drobot/mobile",
   "version": "0.2.0",
   "private": true,
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "type": "module",
@@ -15,14 +15,14 @@
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "15.0.2",
-    "@pibot/agent": "workspace:*",
-    "@pibot/client-core": "workspace:0.0.0",
-    "@pibot/i18n": "workspace:*",
-    "@pibot/link": "workspace:0.0.0",
-    "@pibot/policy": "workspace:*",
-    "@pibot/protocol": "workspace:*",
-    "@pibot/protocol-base": "workspace:*",
-    "@pibot/ui": "workspace:*",
+    "@b4drobot/agent": "workspace:*",
+    "@b4drobot/client-core": "workspace:0.0.0",
+    "@b4drobot/i18n": "workspace:*",
+    "@b4drobot/link": "workspace:0.0.0",
+    "@b4drobot/policy": "workspace:*",
+    "@b4drobot/protocol": "workspace:*",
+    "@b4drobot/protocol-base": "workspace:*",
+    "@b4drobot/ui": "workspace:*",
     "expo": "58.0.16",
     "expo-blur": "58.0.5",
     "expo-build-properties": "58.0.10",

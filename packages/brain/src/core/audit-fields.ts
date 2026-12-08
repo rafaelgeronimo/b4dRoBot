@@ -1,9 +1,9 @@
 import { win32 } from "node:path";
-import type { LocalToolCall } from "@pibot/agent";
-import { type PolicyResult, powershellCommandNames } from "@pibot/policy";
-import type { AuditDetail, CapabilityToolRegistry } from "@pibot/protocol-base";
-import { CHAT_SEARCH_TARGET } from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { type PolicyResult, powershellCommandNames } from "@b4drobot/policy";
+import type { AuditDetail, CapabilityToolRegistry } from "@b4drobot/protocol-base";
+import { CHAT_SEARCH_TARGET } from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
 import { toolPermissionCategory } from "./tool-category.ts";
 
 export function auditText(value: string, redactor: Pick<Redactor, "redact">, limit = 200) {

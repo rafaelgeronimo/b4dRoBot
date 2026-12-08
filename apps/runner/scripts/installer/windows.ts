@@ -29,7 +29,7 @@ export type InstallerBuild = {
 /** 产物名；arm64 不在本期范围，但 --all 会两个架构都试，加后缀免得互相覆盖。 */
 export function installerArtifact(output: string, version: string, arch: WindowsTarget["arch"]) {
   const suffix = arch === "x64" ? "" : ` (${arch})`;
-  return join(output, "installer", `Pi Bot Runner Setup ${version}${suffix}.exe`);
+  return join(output, "installer", `b4dRoBot Runner Setup ${version}${suffix}.exe`);
 }
 
 export async function buildWindowsInstaller(options: InstallerBuild) {
@@ -44,12 +44,12 @@ export async function buildWindowsInstaller(options: InstallerBuild) {
     [
       "-INPUTCHARSET",
       "UTF8",
-      `-DPIBOT_VERSION=${options.version}`,
-      `-DPIBOT_VERSION_QUAD=${versionQuad(options.version)}`,
-      `-DPIBOT_SOURCE=${options.directory}`,
-      `-DPIBOT_OUT=${artifact}`,
-      ...(options.executable ? [`-DPIBOT_SEA_EXECUTABLE=${options.executable}`] : []),
-      `-DPIBOT_ICON=${join(options.repo, "apps", "desktop", "build", "icon.ico")}`,
+      `-DB4DROBOT_VERSION=${options.version}`,
+      `-DB4DROBOT_VERSION_QUAD=${versionQuad(options.version)}`,
+      `-DB4DROBOT_SOURCE=${options.directory}`,
+      `-DB4DROBOT_OUT=${artifact}`,
+      ...(options.executable ? [`-DB4DROBOT_SEA_EXECUTABLE=${options.executable}`] : []),
+      `-DB4DROBOT_ICON=${join(options.repo, "apps", "desktop", "build", "icon.ico")}`,
       join(options.repo, "apps", "runner", "installer", "windows", "installer.nsi"),
     ],
     { cwd: options.repo, env: { ...process.env, ...tool.env } },
@@ -76,7 +76,7 @@ async function verifyRunnerDirectory(
     );
   for (const file of executable
     ? [executable]
-    : ["pibot.cmd", "app/dist/runner.js", "runtime/node.exe"])
+    : ["b4drobot.cmd", "app/dist/runner.js", "runtime/node.exe"])
     await access(join(directory, file));
 }
 

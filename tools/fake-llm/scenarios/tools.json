@@ -10,7 +10,7 @@
       "toolCalls": [
         {
           "name": "write_file",
-          "arguments": { "path": "acceptance.txt", "content": "Pi Bot acceptance\n" }
+          "arguments": { "path": "acceptance.txt", "content": "b4dRoBot acceptance\n" }
         }
       ]
     },

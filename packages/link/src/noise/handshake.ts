@@ -44,7 +44,7 @@ export class NoiseHandshake {
         : x25519.getPublicKey(this.s);
     this.symmetric = new Symmetric(
       this.psk ? "IKpsk2" : "IK",
-      options.prologue ?? utf8("pibot-link-v1"),
+      options.prologue ?? utf8("b4drobot-link-v1"),
       responder,
     );
   }

@@ -1,10 +1,10 @@
-import { verifyPhoneControl } from "@pibot/link";
+import { verifyPhoneControl } from "@b4drobot/link";
 import {
   type PhoneControlGrant,
   PhoneControlGrantsSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { OfflineCall } from "./sync.ts";
 import type { KeyVault } from "./vault.ts";
 

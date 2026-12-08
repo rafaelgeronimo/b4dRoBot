@@ -1,5 +1,5 @@
-import { dayKey, monthDays } from "@pibot/client-core";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { dayKey, monthDays } from "@b4drobot/client-core";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { MobileRuntime } from "../../runtime/runtime.ts";
 import {
   guardTime,

@@ -5,7 +5,7 @@ import { File, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import { Platform } from "react-native";
 import { z } from "zod";
-import { pibotAndroid } from "../../../modules/pibot-android/index.ts";
+import { b4drobotAndroid } from "../../../modules/b4drobot-android/index.ts";
 
 const FeedSchema = z.object({
   version: z.string().min(1),
@@ -16,18 +16,24 @@ const FeedSchema = z.object({
 });
 
 export type AndroidUpdate = z.infer<typeof FeedSchema> & { productionFeed: boolean };
-const FEED_URL = "https://pibot.space/updates/android.json";
+/** Absent: this build has no update source, so the app never checks or installs anything. */
+const FEED_URL = undefined as string | undefined;
 const TIMEOUT_MS = 20_000;
-const CACHE_NAME = "pibot-android-update.apk";
+const CACHE_NAME = "b4drobot-android-update.apk";
 
 function feedUrl() {
   const override = process.env.EXPO_PUBLIC_UPDATE_FEED_URL;
   return __DEV__ && override ? override : FEED_URL;
 }
 
+export function androidUpdatesAvailable() {
+  return feedUrl() !== undefined;
+}
+
 function assertOfficialUrl(value: string) {
   const parsed = new URL(value);
-  if (parsed.protocol !== "https:" || parsed.hostname !== "pibot.space")
+  const official = FEED_URL ? new URL(FEED_URL).hostname : undefined;
+  if (parsed.protocol !== "https:" || parsed.hostname !== official)
     throw new Error("update_url_rejected");
 }
 
@@ -44,6 +50,7 @@ export async function fetchAndroidUpdate(signal?: AbortSignal): Promise<AndroidU
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
   const combined = AbortSignal.any(signal ? [signal, timeout] : [timeout]);
   const source = feedUrl();
+  if (!source) throw new Error("update_feed_unavailable");
   const productionFeed = source === FEED_URL;
   if (productionFeed) assertOfficialUrl(source);
   else assertDevelopmentUrl(source);
@@ -104,7 +111,7 @@ export async function downloadAndroidUpdate(
   }
   signal.throwIfAborted();
   const size = destination.size;
-  const hash = await pibotAndroid?.sha256File(destination.uri);
+  const hash = await b4drobotAndroid?.sha256File(destination.uri);
   signal.throwIfAborted();
   if (size !== update.size || hash !== update.sha256.toLowerCase())
     throw new Error("update_integrity_failed");
@@ -112,6 +119,6 @@ export async function downloadAndroidUpdate(
 }
 
 export async function installAndroidUpdate(uri: string) {
-  if (Platform.OS !== "android" || !pibotAndroid) throw new Error("unsupported_platform");
-  return pibotAndroid.installApk(uri);
+  if (Platform.OS !== "android" || !b4drobotAndroid) throw new Error("unsupported_platform");
+  return b4drobotAndroid.installApk(uri);
 }

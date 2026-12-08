@@ -1,4 +1,4 @@
-import { FilenamePatternSchema } from "@pibot/protocol-base";
+import { FilenamePatternSchema } from "@b4drobot/protocol-base";
 
 export function compileFilenamePattern(pattern: string) {
   const tokens = [...FilenamePatternSchema.parse(pattern).replace(/\*+/g, "*")];

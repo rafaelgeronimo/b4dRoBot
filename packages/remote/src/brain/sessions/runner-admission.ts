@@ -3,7 +3,7 @@ import {
   RpcError,
   RpcErrorCodes,
   RunnerTransferDescriptorSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const response = z.object({

@@ -1,15 +1,15 @@
-import type { ImageApi, ImageModel, Provider } from "@earendil-works/pi-ai";
 import {
   comfyUsesImage,
   type ImageMode,
   type ImageModelInfo,
   imageApiRequiresKey,
   parseComfyWorkflow,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   CHATGPT_CODEX_PROVIDER,
   CHATGPT_PLAN_PROVIDER,
-} from "@pibot/protocol-base/provider-catalog";
+} from "@b4drobot/protocol-base/provider-catalog";
+import type { ImageApi, ImageModel, Provider } from "@earendil-works/pi-ai";
 import type { CustomProviderConfig, ImageUrlFetch } from "../core/types.ts";
 import { dashscopeModel } from "./dashscope.ts";
 import { type ImageWire, imageAdapter } from "./image-adapters.ts";

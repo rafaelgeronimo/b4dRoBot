@@ -1,11 +1,11 @@
-import { GroupSessionCache } from "@pibot/client-core";
+import { GroupSessionCache } from "@b4drobot/client-core";
 import {
   emptyWorkspace,
   useRpc,
   WorkspaceContext,
   type WorkspaceData,
   waitRpc,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import {
   createContext,
   type ReactNode,

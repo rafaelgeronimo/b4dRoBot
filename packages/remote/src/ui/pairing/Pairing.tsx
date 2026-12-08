@@ -1,6 +1,6 @@
-import type { PairStatus } from "@pibot/remote-contract";
-import { SettingsLine, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { PairStatus } from "@b4drobot/remote-contract";
+import { SettingsLine, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { CopyPairCode } from "./CopyPairCode.tsx";
 import { QrCode } from "./QrCode.tsx";

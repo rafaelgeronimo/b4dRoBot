@@ -1,5 +1,5 @@
-import { createTranslator } from "@pibot/i18n";
-import { Methods } from "@pibot/protocol";
+import { createTranslator } from "@b4drobot/i18n";
+import { Methods } from "@b4drobot/protocol";
 import { parseHTML } from "linkedom";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -17,7 +17,7 @@ const bots = Array.from({ length: 8 }, (_, index) => ({
 const ids = bots.map(({ id }) => id);
 const call = vi.fn();
 const workspace = { bots, groups: [], refresh: vi.fn() };
-vi.mock("@pibot/renderer-kit", () => ({
+vi.mock("@b4drobot/renderer-kit", () => ({
   avatarColors: ["violet"],
   BotAvatar: () => null,
   useT: () => t,

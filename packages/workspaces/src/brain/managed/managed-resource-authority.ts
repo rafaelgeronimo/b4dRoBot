@@ -1,15 +1,15 @@
 import { lstatSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
-import type { WorkspaceLocal as LocalService } from "@pibot/brain/kit";
+import type { WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
 import {
   canonicalExistingPathSync,
   fileIdentity,
   samePathSpelling,
   sensitiveReadBoundary,
-} from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { BotsRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
-import type { ChangesTarget, WorkspaceSnapshot } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { BotsRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
+import type { ChangesTarget, WorkspaceSnapshot } from "@b4drobot/workspaces-contract/full";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 import {
   type ManagedAction,

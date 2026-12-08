@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { basename } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   AutoCheckCommandsSchema,
   type AutoCheckFolder,
   type AutoCheckSettings,
   type ChatNotice,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotAutoCheckRepo,
   BotsRepo,
@@ -17,7 +17,7 @@ import {
   FolderChecksRepo,
   GroupsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import { auditText } from "../../core/audit-fields.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";

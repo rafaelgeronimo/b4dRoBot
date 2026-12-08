@@ -1,4 +1,4 @@
-import { dayKey, monthDays, weekLanes } from "@pibot/client-core";
+import { dayKey, monthDays, weekLanes } from "@b4drobot/client-core";
 import { Pressable, Text, View } from "react-native";
 import { useLanguage } from "../../runtime/context.tsx";
 import { usePageTint } from "../../theme/page-tint.tsx";

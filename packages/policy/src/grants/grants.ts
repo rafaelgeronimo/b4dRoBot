@@ -1,5 +1,5 @@
 import { isIP } from "node:net";
-import { type Grant, type GrantScope, GrantScopeSchema } from "@pibot/protocol-base";
+import { type Grant, type GrantScope, GrantScopeSchema } from "@b4drobot/protocol-base";
 import type { GrantCandidate, Platform, PolicyResult } from "../core/types.ts";
 import { containsPath } from "../paths/paths.ts";
 

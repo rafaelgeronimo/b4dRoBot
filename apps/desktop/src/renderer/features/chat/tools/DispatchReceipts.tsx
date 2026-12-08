@@ -1,12 +1,12 @@
-import type { PiDispatch } from "@pibot/protocol";
+import type { PiDispatch } from "@b4drobot/protocol";
 import {
   approvalStyles as styles,
   useNavigation,
   useRpc,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Icon, type IconName } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Icon, type IconName } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import lively from "./lively.module.css";
 import own from "./manager-card.module.css";
@@ -19,7 +19,7 @@ const ICONS: Record<PiDispatch["status"], IconName> = {
   stopped: "stop",
 };
 
-/** The work the default Pi handed out in this reply, one receipt card each (live). */
+/** The work the default RoBot handed out in this reply, one receipt card each (live). */
 export function DispatchReceipts({ messageId }: { messageId: string }) {
   const { peer } = useRpc();
   const [items, setItems] = useState<PiDispatch[]>([]);
@@ -80,7 +80,9 @@ function DispatchReceipt({ item }: { item: PiDispatch }) {
         <span aria-hidden="true">
           <Icon name={ICONS[item.status]} />
         </span>
-        <strong>{t(`dispatch.title.${item.status}`, { target: item.targetName, pi: "Pi" })}</strong>
+        <strong>
+          {t(`dispatch.title.${item.status}`, { target: item.targetName, pi: "RoBot" })}
+        </strong>
       </header>
       <dl className={styles.facts}>
         <div>

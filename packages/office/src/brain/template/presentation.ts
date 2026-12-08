@@ -233,7 +233,7 @@ function addSlidePart(pkg: OfficePackage, main: string, original: string, bytes:
   const directory = posix.dirname(original);
   let index = 1;
   let part = "";
-  do part = `${directory}/pibotSlide${index++}.xml`;
+  do part = `${directory}/b4drobotSlide${index++}.xml`;
   while (pkg.has(part) || pkg.has(relationshipPart(part)));
   const type = contentType(pkg, original);
   if (!type) throw new Error("office_invalid_part");

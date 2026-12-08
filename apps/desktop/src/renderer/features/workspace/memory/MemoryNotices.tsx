@@ -1,6 +1,6 @@
-import { type Message, memoryNoted } from "@pibot/protocol";
-import { type Peer, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { type Message, memoryNoted } from "@b4drobot/protocol";
+import { type Peer, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import styles from "../workspace.module.css";
 import { AutoMemoryNotice } from "./AutoMemoryNotice.tsx";

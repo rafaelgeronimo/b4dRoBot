@@ -1,6 +1,6 @@
-import type { Logger } from "@pibot/observability";
-import { RpcError, RpcErrorCodes, type TeamTemplate, TeamTemplateSchema } from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
+import type { Logger } from "@b4drobot/observability";
+import { RpcError, RpcErrorCodes, type TeamTemplate, TeamTemplateSchema } from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
 import { inspectTeamFile, readTeamFile, saveTeamFile, TEAM_BYTES } from "./team-file-io.ts";
 
 function waitDialog<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {

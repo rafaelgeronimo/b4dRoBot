@@ -1,5 +1,9 @@
-import { Button, Icon } from "@pibot/ui";
-import type { ChangesTarget, MethodResults, WorktreeView } from "@pibot/workspaces-contract/full";
+import { Button, Icon } from "@b4drobot/ui";
+import type {
+  ChangesTarget,
+  MethodResults,
+  WorktreeView,
+} from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import type { ManagedResourcesApi, ManagedResourceTranslate } from "./managed-resource-api.ts";
 import { managedResourceErrorKey } from "./managed-resource-errors.ts";

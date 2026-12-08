@@ -1,6 +1,6 @@
-import type { ExternalAgentId } from "@pibot/external-agents-contract";
-import { Overlay, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ExternalAgentId } from "@b4drobot/external-agents-contract";
+import { Overlay, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./agents.module.css";
 import { errorKey } from "./shared.tsx";

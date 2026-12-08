@@ -1,9 +1,9 @@
-import { type CapabilityToolSpec, IdSchema } from "@pibot/protocol-base";
+import { type CapabilityToolSpec, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { optionalToolRef } from "./optional-ref.ts";
 
 /**
- * The default Pi checks for and repairs stuck Bots and groups (owner decision 2026-11-25). Trigger:
+ * The default RoBot checks for and repairs stuck Bots and groups (owner decision 2026-11-25). Trigger:
  * a group stayed 「等你处理」 for good and the person let another AI tool hand-edit the data
  * directory. The check reads the services' own state; each repair goes through the same service
  * path the app's own buttons use, re-checks the item first and refuses when it changed.

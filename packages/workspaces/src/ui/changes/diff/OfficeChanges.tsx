@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { ChangesDiff } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { ChangesDiff } from "@b4drobot/workspaces-contract/full";
 import styles from "../changes.module.css";
 
 type OfficeChangesData = NonNullable<ChangesDiff["office"]>;

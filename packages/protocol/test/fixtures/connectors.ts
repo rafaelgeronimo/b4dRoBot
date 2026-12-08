@@ -4,7 +4,7 @@ import type {
   ConnectorEvents,
   ConnectorMethods,
   DiscoveryMethods,
-} from "@pibot/plugins-contract";
+} from "@b4drobot/plugins-contract";
 import type { EventPayloads, MethodParams, MethodResults } from "../../src/aggregate/api.ts";
 
 const id = "00000000-0000-4000-8000-000000000001";

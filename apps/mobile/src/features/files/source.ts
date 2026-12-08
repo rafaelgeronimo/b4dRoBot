@@ -1,4 +1,4 @@
-import { type PreviewKind, previewKind } from "@pibot/protocol";
+import { type PreviewKind, previewKind } from "@b4drobot/protocol";
 import { z } from "zod";
 
 /** The two read authorities the computer accepts (same as its preview pane). */

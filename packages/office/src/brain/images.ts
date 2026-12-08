@@ -1,6 +1,6 @@
-import type { BinaryToolRun, PreparedTool } from "@pibot/brain/kit";
-import type { OfficeContent } from "@pibot/office-contract/full";
-import type { OfficeOperation } from "@pibot/protocol-base/office-ooxml";
+import type { BinaryToolRun, PreparedTool } from "@b4drobot/brain/kit";
+import type { OfficeContent } from "@b4drobot/office-contract/full";
+import type { OfficeOperation } from "@b4drobot/protocol-base/office-ooxml";
 import { OfficeError } from "./errors.ts";
 
 /** Each local image is a derived read, never authority inherited from the output document. */

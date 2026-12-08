@@ -1,6 +1,6 @@
-import type { AgentSessionOptions } from "@pibot/external-agents-contract";
-import { useT } from "@pibot/renderer-kit";
-import { IconTile } from "@pibot/ui";
+import type { AgentSessionOptions } from "@b4drobot/external-agents-contract";
+import { useT } from "@b4drobot/renderer-kit";
+import { IconTile } from "@b4drobot/ui";
 import {
   type KeyboardEvent,
   type RefObject,
@@ -14,22 +14,22 @@ import type { SlashEntry } from "./SkillCommands.tsx";
 import styles from "./skill-commands.module.css";
 
 type Command = AgentSessionOptions["commands"][number];
-type PiBotSection = {
+type B4dRoBotSection = {
   kind: "skill" | "app" | "mcp";
   icon: "puzzle" | "box" | "plug";
   tone: "violet" | "blue";
   entries: SlashEntry[];
 };
-type Row = { kind: "command"; command: Command } | { kind: "piBot"; entry: SlashEntry };
+type Row = { kind: "command"; command: Command } | { kind: "b4dRoBot"; entry: SlashEntry };
 /** OpenCode lists every skill it has as a command; past this, typing narrows the list. */
 const SHOWN = 80;
 
 /**
  * The composer's "/" menu in an external agent's topic. It lists the agent's own commands
- * (ACP `available_commands_update`, kept live by `externalAgents.optionsChanged`) below the Pi Bot
- * apps, MCP and skills this Bot may use, which the agent reaches through Pi Bot's bridged
+ * (ACP `available_commands_update`, kept live by `externalAgents.optionsChanged`) below the b4dRoBot
+ * apps, MCP and skills this Bot may use, which the agent reaches through b4dRoBot's bridged
  * `connector_call` / `skill_read` tools (maintainers 2026-12-05). Choosing one only edits the
- * draft to `/name `; the message goes to the agent unchanged. A Pi Bot entry named like one of
+ * draft to `/name `; the message goes to the agent unchanged. A b4dRoBot entry named like one of
  * the agent's commands is left out: the agent would run its own command. Same return shape as
  * `useSkillCommands`, so the composer treats both menus alike.
  */
@@ -37,8 +37,8 @@ export function useAgentCommandMenu(options: {
   enabled: boolean;
   agentName: string;
   commands: readonly Command[] | undefined;
-  piBot?: {
-    sections: readonly PiBotSection[];
+  b4dRoBot?: {
+    sections: readonly B4dRoBotSection[];
     loading: boolean;
     commandText(entry: SlashEntry): string;
   };
@@ -70,7 +70,7 @@ export function useAgentCommandMenu(options: {
     : all;
   const entries = matches.slice(0, SHOWN);
   const agentNames = new Set(all.map((command) => command.name.toLocaleLowerCase()));
-  const piBotSections = (options.enabled ? (options.piBot?.sections ?? []) : [])
+  const b4dRoBotSections = (options.enabled ? (options.b4dRoBot?.sections ?? []) : [])
     .map((section) => ({
       ...section,
       entries: section.entries.filter(
@@ -85,12 +85,12 @@ export function useAgentCommandMenu(options: {
     }))
     .filter((section) => section.entries.length);
   const rows: Row[] = [
-    ...piBotSections.flatMap((section) =>
-      section.entries.map((entry): Row => ({ kind: "piBot", entry })),
+    ...b4dRoBotSections.flatMap((section) =>
+      section.entries.map((entry): Row => ({ kind: "b4dRoBot", entry })),
     ),
     ...entries.map((command): Row => ({ kind: "command", command })),
   ];
-  const piBotCount = rows.length - entries.length;
+  const b4dRoBotCount = rows.length - entries.length;
   const active = Math.min(selected, Math.max(0, rows.length - 1));
   // After a pick, the draft is `/name ` and the agent's input hint says what to type next.
   const picked = /^\/(\S+) $/u.exec(options.text)?.[1];
@@ -120,7 +120,7 @@ export function useAgentCommandMenu(options: {
     const text =
       row.kind === "command"
         ? `/${row.command.name} `
-        : `${options.piBot?.commandText(row.entry) ?? ""} `;
+        : `${options.b4dRoBot?.commandText(row.entry) ?? ""} `;
     caret.current = text;
     options.edit(text);
     setDismissed(options.text);
@@ -158,13 +158,15 @@ export function useAgentCommandMenu(options: {
     <div className={styles.anchor}>
       <div className={styles.menu} ref={list}>
         <div id={id} role="listbox" aria-label={title}>
-          {piBotSections.map((section) => (
+          {b4dRoBotSections.map((section) => (
             <fieldset key={section.kind} className={styles.section}>
               <legend className={styles.heading}>
-                {t(`skillCommands.piBot.${section.kind}` as const)}
+                {t(`skillCommands.b4dRoBot.${section.kind}` as const)}
               </legend>
               {section.entries.map((entry) => {
-                const index = rows.findIndex((row) => row.kind === "piBot" && row.entry === entry);
+                const index = rows.findIndex(
+                  (row) => row.kind === "b4dRoBot" && row.entry === entry,
+                );
                 const [key, name, detail] =
                   entry.kind === "skill"
                     ? [entry.skill.id, entry.skill.name, entry.skill.description]
@@ -179,7 +181,7 @@ export function useAgentCommandMenu(options: {
                     aria-selected={index === active}
                     className={styles.option}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => pick({ kind: "piBot", entry })}
+                    onClick={() => pick({ kind: "b4dRoBot", entry })}
                   >
                     <IconTile icon={section.icon} tone={section.tone} className={styles.tile} />
                     <span>{name}</span>
@@ -189,15 +191,15 @@ export function useAgentCommandMenu(options: {
               })}
             </fieldset>
           ))}
-          {(entries.length > 0 || !piBotCount) && <p className={styles.heading}>{title}</p>}
+          {(entries.length > 0 || !b4dRoBotCount) && <p className={styles.heading}>{title}</p>}
           {entries.map((command, commandIndex) => (
             <button
               type="button"
               role="option"
               tabIndex={-1}
-              id={`${id}-${piBotCount + commandIndex}`}
+              id={`${id}-${b4dRoBotCount + commandIndex}`}
               key={command.name}
-              aria-selected={piBotCount + commandIndex === active}
+              aria-selected={b4dRoBotCount + commandIndex === active}
               className={styles.option}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => pick({ kind: "command", command })}
@@ -219,7 +221,7 @@ export function useAgentCommandMenu(options: {
           </p>
         )}
         {!rows.length &&
-          !options.piBot?.loading &&
+          !options.b4dRoBot?.loading &&
           (query ? (
             <p className={styles.empty}>
               {t("externalAgents.commands.noMatch", {

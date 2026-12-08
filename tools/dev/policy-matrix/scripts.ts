@@ -96,7 +96,7 @@ export async function scriptScenarios(platform: Platform, root: string, work: st
   ]);
   // A link inside the workplace whose target is outside it.
   const links = new Map([[at("link.sh"), path.join(root, "outside", "evil.sh")]]);
-  const temp = await mkdtemp(join(tmpdir(), "pibot-policy-matrix-"));
+  const temp = await mkdtemp(join(tmpdir(), "b4drobot-policy-matrix-"));
   let serial = 0;
   const fs = {
     realpath: async (value: string) => links.get(value) ?? value,

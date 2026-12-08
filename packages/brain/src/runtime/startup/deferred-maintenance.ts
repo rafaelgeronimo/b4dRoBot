@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import type { CapabilityHandle } from "../../core/capability.ts";
 
 /** Diagnostics never gate readiness; their owners must still drain before capability disposal. */

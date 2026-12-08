@@ -80,7 +80,7 @@ import {
   type HostBrowserInputEvent,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
+} from "@b4drobot/browser-contract/full";
 import type { installDownloads } from "./downloads.ts";
 import { firefoxUserAgent, type UserAgentMetadata } from "./login/google-compat.ts";
 import type { Keyframes } from "./page/keyframes.ts";

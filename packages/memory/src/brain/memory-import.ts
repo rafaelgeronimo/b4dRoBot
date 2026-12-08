@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { lstat, open } from "node:fs/promises";
-import type { BrainHost, RegisterRpc } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BrainHost, RegisterRpc } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 
 /** Only the host's current selection is readable; no caller-supplied path crosses this port. */
 export function registerMemoryImport(handle: RegisterRpc, host: Pick<BrainHost, "pickFile">) {

@@ -19,7 +19,7 @@ export async function selfTest() {
     assertions++;
   };
   try {
-    const databasePath = join(root, "pibot.db");
+    const databasePath = join(root, "b4drobot.db");
     const writer = new DatabaseSync(databasePath);
     try {
       writer.exec(

@@ -7,7 +7,7 @@ import {
   type TaskStatus,
   type TaskSummary,
   TaskSummarySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";
 import { type TaskAuthority, TaskAuthoritySchema } from "./task-authority.ts";

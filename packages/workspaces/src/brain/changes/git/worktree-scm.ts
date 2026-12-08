@@ -1,9 +1,13 @@
 import type {
   WorkspaceChat as ChatService,
   WorkspaceLocal as LocalService,
-} from "@pibot/brain/kit";
-import { BotsRepo, transaction } from "@pibot/storage";
-import { type ChangesTarget, type MethodParams, RpcError } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/brain/kit";
+import { BotsRepo, transaction } from "@b4drobot/storage";
+import {
+  type ChangesTarget,
+  type MethodParams,
+  RpcError,
+} from "@b4drobot/workspaces-contract/full";
 import type { ManagedResourcePorts } from "../../managed/managed-resource-ports.ts";
 import { discoverWorktrees, verifyWorktreeReceipt } from "../review/changes-worktree-views.ts";
 

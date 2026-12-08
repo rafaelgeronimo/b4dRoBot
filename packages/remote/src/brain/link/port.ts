@@ -1,6 +1,12 @@
-import type { DirectFailure, LinkPath, PathByeReason, PathEvent, PathLatency } from "@pibot/link";
-import type { Port } from "@pibot/protocol-base";
-import type { RemoteWakeReason } from "@pibot/remote-contract";
+import type {
+  DirectFailure,
+  LinkPath,
+  PathByeReason,
+  PathEvent,
+  PathLatency,
+} from "@b4drobot/link";
+import type { Port } from "@b4drobot/protocol-base";
+import type { RemoteWakeReason } from "@b4drobot/remote-contract";
 
 export interface EndpointIdentity {
   publicKey: string;

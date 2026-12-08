@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import type { BotBrowser, BotTab, BrowserWindow as HostWindow } from "@pibot/browser/host";
-import type { Logger } from "@pibot/observability";
+import type { BotBrowser, BotTab, BrowserWindow as HostWindow } from "@b4drobot/browser/host";
+import type { Logger } from "@b4drobot/observability";
 import {
   type LoginFillResult,
   type MethodParams,
@@ -10,7 +10,7 @@ import {
   TakeoverToolbarRequestSchema,
   type TakeoverToolbarState,
   TakeoverToolbarStateSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   type BrowserWindow,
   ipcMain,
@@ -20,7 +20,7 @@ import {
   WebContentsView,
 } from "electron";
 
-const CHANNEL = "pibot:takeover-toolbar";
+const CHANNEL = "b4drobot:takeover-toolbar";
 const HEIGHT = 56;
 type Profile = { botId: string; groupId?: string };
 interface ToolbarEntry {
@@ -62,7 +62,7 @@ export function createTakeoverToolbars(options: {
     const view = new WebContentsView({
       webPreferences: {
         preload: join(options.outputDir, "..", "preload", "browser-takeover.cjs"),
-        partition: "pibot-takeover-toolbar",
+        partition: "b4drobot-takeover-toolbar",
         sandbox: true,
         contextIsolation: true,
         nodeIntegration: false,

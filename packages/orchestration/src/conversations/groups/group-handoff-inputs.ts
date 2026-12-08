@@ -1,5 +1,5 @@
-import { localWorkspaceFiles, type WorkspaceFileAccess } from "@pibot/brain/orchestration-kit";
-import type { SkillContract } from "@pibot/protocol-base";
+import { localWorkspaceFiles, type WorkspaceFileAccess } from "@b4drobot/brain/orchestration-kit";
+import type { SkillContract } from "@b4drobot/protocol-base";
 
 // Paths written in Chinese or English prose: stop at whitespace, CJK punctuation and quotes.
 const PATH = /(?:~|[A-Za-z]:)?[\\/][^\s，。、；：！？）)（("'`“”‘’<>]+/g;

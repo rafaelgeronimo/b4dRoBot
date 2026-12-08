@@ -1,5 +1,5 @@
-import { BotAvatar, useT } from "@pibot/renderer-kit";
-import { TextField } from "@pibot/ui";
+import { BotAvatar, useT } from "@b4drobot/renderer-kit";
+import { TextField } from "@b4drobot/ui";
 import styles from "./new-chat.module.css";
 import type { NewGroupState } from "./use-new-group.ts";
 

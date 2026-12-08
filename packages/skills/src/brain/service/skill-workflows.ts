@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { CapabilityContext, RegisterRpc, WorkflowSkill } from "@pibot/brain/kit";
-import { parseSkillFile, prepareWorkflow, skillContract } from "@pibot/brain/kit";
+import type { CapabilityContext, RegisterRpc, WorkflowSkill } from "@b4drobot/brain/kit";
+import { parseSkillFile, prepareWorkflow, skillContract } from "@b4drobot/brain/kit";
 import {
   RpcError,
   RpcErrorCodes,
@@ -11,8 +11,8 @@ import {
   WORKFLOW_LIST_MAX,
   type WorkflowEstimate,
   type WorkflowSummary,
-} from "@pibot/skills-contract/full";
-import { BotsRepo, GroupsRepo, GroupWorkflowsRepo, RunRecoveryRepo } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { BotsRepo, GroupsRepo, GroupWorkflowsRepo, RunRecoveryRepo } from "@b4drobot/storage";
 import { savedPlanState } from "./saved-plan-state.ts";
 import { readSkillFile, skillFolder } from "./skill-files.ts";
 import { skillProvenance } from "./skill-provenance.ts";
@@ -100,7 +100,9 @@ export async function listWorkflows(
     if (!document.contract) continue;
     const { contract, verified, warnings } = skillContract(
       document,
-      document.version === undefined ? parsed.metadata["pibot-version"] : String(document.version),
+      document.version === undefined
+        ? parsed.metadata["b4drobot-version"]
+        : String(document.version),
     );
     items.push({
       skillId: record.id,

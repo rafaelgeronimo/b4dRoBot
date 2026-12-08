@@ -1,7 +1,7 @@
-import type { QueueInput } from "@pibot/brain/orchestration-kit";
-import { continuationKey } from "@pibot/brain/orchestration-kit";
-import { interruptedRun, RpcError, type Run } from "@pibot/protocol-base";
-import { BotsRepo, MessagesRepo, transaction } from "@pibot/storage";
+import type { QueueInput } from "@b4drobot/brain/orchestration-kit";
+import { continuationKey } from "@b4drobot/brain/orchestration-kit";
+import { interruptedRun, RpcError, type Run } from "@b4drobot/protocol-base";
+import { BotsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /**

@@ -7,7 +7,7 @@ import type {
   ImageModelInfo,
   Message,
   ModelInfo,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { ClientPeer } from "../rpc/peer.ts";
 export interface ChatTarget {
   botId?: string;

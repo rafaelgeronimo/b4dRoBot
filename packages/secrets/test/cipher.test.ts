@@ -1,7 +1,7 @@
 import type {
   KernelHostParams as HostParams,
   KernelHostResults as HostResults,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { expect, it } from "vitest";
 import type { MasterPasswordCipher, SecretCipher } from "../src/index.ts";
 

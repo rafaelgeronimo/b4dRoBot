@@ -1,4 +1,4 @@
-import { Icon } from "@pibot/ui";
+import { Icon } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import styles from "./memory-settings.module.css";
 

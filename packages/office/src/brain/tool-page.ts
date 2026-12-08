@@ -1,4 +1,4 @@
-import type { OfficeDecoded } from "@pibot/office-contract/full";
+import type { OfficeDecoded } from "@b4drobot/office-contract/full";
 import { officeContentPage } from "./content-page.ts";
 
 const LIMIT = 24 * 1024;

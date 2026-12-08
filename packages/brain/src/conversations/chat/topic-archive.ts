@@ -1,11 +1,11 @@
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import {
   ConversationsRepo,
   deleteArchivedTopic,
   TopicCleanupRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 import type { ChatService } from "./chat.ts";
 

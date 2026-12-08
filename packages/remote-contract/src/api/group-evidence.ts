@@ -1,4 +1,4 @@
-import { IdSchema, IMAGE_LIMIT, ThumbnailContentSchema } from "@pibot/protocol-base";
+import { IdSchema, IMAGE_LIMIT, ThumbnailContentSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { PREVIEW_DATA_CHUNK } from "./preview.ts";
 

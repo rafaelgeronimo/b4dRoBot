@@ -259,7 +259,7 @@ export async function commandIsolation(
       input.rootIdentities?.some((r) => r.role === "readonly"))
   )
     throw new ExecError("isolation_unavailable");
-  // An unisolated command sees Pi Bot's proxy only through environment variables, and a proxy's
+  // An unisolated command sees b4dRoBot's proxy only through environment variables, and a proxy's
   // username and password never go into a command's environment.
   if (!input.docker && !isolation.available && proxyCredentials(options.proxy?.()))
     throw new ExecError("isolation_unavailable", "windows_proxy_credentials");
@@ -349,7 +349,7 @@ export async function commandResources(
       env.LOCALAPPDATA = join(commandHome, "AppData", "Local");
     }
   }
-  // Programs Pi Bot installed for this Bot's skills. npm launchers start `node`, so the bundled
+  // Programs b4dRoBot installed for this Bot's skills. npm launchers start `node`, so the bundled
   // child Node goes with them. Both come after the ordinary PATH: a package that also ships a
   // `git` or `ls` must not stand in for the system's (the program itself is missing there by
   // definition). A prepared skill runtime below still takes precedence over everything.
@@ -370,10 +370,10 @@ export async function commandResources(
   // Keep the selected skill's interpreter first on PATH even when the cwd is the workplace.
   if (input.skillEnv) {
     const { dir, sourceDir, bin, python, node } = input.skillEnv;
-    env.PIBOT_SKILL_DIR = sourceDir ? await realpath(sourceDir) : dir;
-    if (python) env.PIBOT_SKILL_PYTHON = python;
+    env.B4DROBOT_SKILL_DIR = sourceDir ? await realpath(sourceDir) : dir;
+    if (python) env.B4DROBOT_SKILL_PYTHON = python;
     if (node) {
-      env.PIBOT_SKILL_NODE = node;
+      env.B4DROBOT_SKILL_NODE = node;
       env.NODE_PATH = join(dir, "node_modules");
       env.NODE_OPTIONS = `--import=data:text/javascript;base64,${skillNodeImports}`;
     }
@@ -382,7 +382,7 @@ export async function commandResources(
       .filter((part) => part !== undefined && part !== "")
       .join(options.platform === "win32" ? ";" : ":");
   }
-  // Maintainers 2026-11-19: Windows commands run unisolated, so Pi Bot's proxy reaches them through
+  // Maintainers 2026-11-19: Windows commands run unisolated, so b4dRoBot's proxy reaches them through
   // the variables tools read instead of the sandbox's network host. Local addresses stay direct.
   if (options.platform === "win32" && !input.docker)
     windowsProxyEnvironment(env, options.proxy?.());

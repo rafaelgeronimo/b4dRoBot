@@ -1,12 +1,12 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useRpc } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useRpc } from "@b4drobot/renderer-kit";
 import {
   type ChangesStatus,
   type ChangesTarget,
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import { changesErrorKey } from "../model.ts";
 export type RemoteSnapshot = MethodResults["changes.remotes"];

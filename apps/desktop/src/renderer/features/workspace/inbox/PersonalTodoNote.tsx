@@ -1,4 +1,4 @@
-import { type MethodResults, PersonalTodoStickers } from "@pibot/protocol";
+import { type MethodResults, PersonalTodoStickers } from "@b4drobot/protocol";
 import {
   locateConversation,
   useAction,
@@ -6,8 +6,8 @@ import {
   useRpc,
   useT,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { PanelMenu } from "../profile/PanelMenu.tsx";
 import styles from "./inbox.module.css";

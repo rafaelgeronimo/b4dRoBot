@@ -1,5 +1,5 @@
-import type { Memory, MemoryProposal } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { Memory, MemoryProposal } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 export type ProposalTarget =

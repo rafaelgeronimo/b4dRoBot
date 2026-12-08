@@ -1,6 +1,6 @@
-import type { BrainCapability } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { GenerateVideoSchema } from "@pibot/videos-contract";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { GenerateVideoSchema } from "@b4drobot/videos-contract";
 import { videoView } from "../store/jobs.ts";
 import { adjustmentText } from "./fit.ts";
 import { configuredVideos, loadFrame, prepareVideo, selectVideo } from "./prepare.ts";
@@ -38,7 +38,7 @@ export function videosCapability(options: VideoOptions = {}): BrainCapability {
               priceUsdPerSecond: model.priceUsdPerSecond,
               priceUsdPerSecondBySize: model.priceUsdPerSecondBySize,
               cachedPricing: model.cachedPricing,
-              // Absent fields are unknown: Pi Bot passes those values to the provider unchanged.
+              // Absent fields are unknown: b4dRoBot passes those values to the provider unchanged.
               supported: model.supported,
             })),
           ),
@@ -72,7 +72,7 @@ export function videosCapability(options: VideoOptions = {}): BrainCapability {
         const id = service.queue(run, request, current.prepared, frame);
         const { adjustments, duration, label } = current.prepared.pricing;
         const adjusted = adjustments.length
-          ? ` Pi Bot fitted the request to ${current.prepared.model.id} before it was approved and sent: ${adjustmentText(adjustments)}. The job uses ${duration} s, ${label}; tell the person what changed.`
+          ? ` b4dRoBot fitted the request to ${current.prepared.model.id} before it was approved and sent: ${adjustmentText(adjustments)}. The job uses ${duration} s, ${label}; tell the person what changed.`
           : "";
         return {
           text: `Video job ${id} queued.${adjusted} The chat card reports progress and delivers the file, or says why it failed. You are not told when it finishes, so do not promise to check or verify it later; tell the person to watch the card.`,

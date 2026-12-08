@@ -1,4 +1,4 @@
-import { OutsideCommandPatternsSchema } from "@pibot/protocol-base";
+import { OutsideCommandPatternsSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { neutralStdinFilter } from "./stdin-filter.ts";
 import type { CommandAnalysis, CommandInvocation, Platform } from "./types.ts";

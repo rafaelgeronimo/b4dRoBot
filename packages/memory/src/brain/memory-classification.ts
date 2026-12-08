@@ -5,10 +5,10 @@ import {
   type MemoryPermissionSuggestion,
   type MemorySource,
   type MemoryType,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 // Shared with the import's layer rules so both read a note the same way.
-export { deriveMemoryType } from "@pibot/protocol-base";
+export { deriveMemoryType } from "@b4drobot/protocol-base";
 
 /** Keeps legacy category columns populated for older builds and UI grouping. */
 export function deriveLegacyCategory(memoryType: MemoryType): NonNullable<Memory["category"]> {

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { containsPath } from "@pibot/policy";
-import { type Group, type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { containsPath } from "@b4drobot/policy";
+import { type Group, type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   GroupFoldersRepo,
@@ -11,7 +11,7 @@ import {
   type ManagedRecord,
   ManagedWorktreesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import { auditLeaf, auditText } from "../../core/audit-fields.ts";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";

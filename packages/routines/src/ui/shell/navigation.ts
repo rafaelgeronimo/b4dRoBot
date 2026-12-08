@@ -1,4 +1,4 @@
-import { type ShellDialog, useNavigation } from "@pibot/renderer-kit";
+import { type ShellDialog, useNavigation } from "@b4drobot/renderer-kit";
 import { useCallback } from "react";
 
 export interface RoutineOverlay {

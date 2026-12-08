@@ -1,8 +1,14 @@
-import { failureReasonKey } from "@pibot/i18n";
-import type { ConnectionUse } from "@pibot/plugins-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
-import { SettingsLine, SettingsRow, SettingsSection, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import { failureReasonKey } from "@b4drobot/i18n";
+import type { ConnectionUse } from "@b4drobot/plugins-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
+import {
+  SettingsLine,
+  SettingsRow,
+  SettingsSection,
+  useRpcEvent,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import { useConnectorsPorts } from "../shell/ports.tsx";
 import { useConnectorPage } from "../shell/remote.ts";

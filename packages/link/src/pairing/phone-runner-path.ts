@@ -1,4 +1,4 @@
-import type { PhoneControlGrant, Port } from "@pibot/protocol-base";
+import type { PhoneControlGrant, Port } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { RandomBytes } from "../core/bytes.ts";
 import type { EndpointKeys } from "../keys/endpoint.ts";

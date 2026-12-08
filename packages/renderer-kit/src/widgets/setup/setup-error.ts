@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import type { Peer } from "../../rpc/context.ts";
 export class SetupError extends Error {
   constructor(readonly key: TranslationKey) {

@@ -13,7 +13,7 @@ const config :Workerd.Config = (
 const relay :Workerd.Worker = (
   compatibilityDate = "2026-10-19",
   modules = [(name = "index.js", esModule = embed "index.js")],
-  durableObjectNamespaces = [(className = "Room", uniqueKey = "pibot-relay-room", enableSql = true)],
+  durableObjectNamespaces = [(className = "Room", uniqueKey = "b4drobot-relay-room", enableSql = true)],
   durableObjectStorage = (localDisk = "room-storage"),
   bindings = [
     (name = "ROOMS", durableObjectNamespace = "Room"),

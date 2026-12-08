@@ -1,5 +1,5 @@
-import { useComboboxText } from "@pibot/renderer-kit";
-import { Combobox } from "@pibot/ui";
+import { useComboboxText } from "@b4drobot/renderer-kit";
+import { Combobox } from "@b4drobot/ui";
 import { useId } from "react";
 import styles from "../agents/agents.module.css";
 

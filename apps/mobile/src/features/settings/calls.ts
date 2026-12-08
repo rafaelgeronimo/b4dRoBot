@@ -1,4 +1,4 @@
-import { type Bot, type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Bot, type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { Caller } from "../chat/controls/scope.ts";
 
 // Plain RPC sequences behind the phone's Bot and group settings: the same brain methods

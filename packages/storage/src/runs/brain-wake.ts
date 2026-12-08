@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { CanonicalTimeSchema } from "@pibot/protocol-base";
+import { CanonicalTimeSchema } from "@b4drobot/protocol-base";
 
 /**
  * Brain standby facts the kernel owns: change revision, live runs or tool calls, the earliest

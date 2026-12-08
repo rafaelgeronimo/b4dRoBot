@@ -1,4 +1,4 @@
-import type { BrowserRules } from "@pibot/browser-contract/full";
+import type { BrowserRules } from "@b4drobot/browser-contract/full";
 
 /** No DNS PAC helpers: only the transport is allowed to resolve an approved private name. */
 export function privateProxyPac(

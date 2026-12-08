@@ -7,7 +7,7 @@ import {
   type BrainWakeRequestSchema,
   type BrainWakeResult,
   type WakePlan,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 
 /** Local timeout cancels waiting, never certifies remote drain or utility exit. */

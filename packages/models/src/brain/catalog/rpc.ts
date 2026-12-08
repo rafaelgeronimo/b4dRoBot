@@ -1,5 +1,5 @@
 // Registers the brain-side model and provider operations.
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   canonicalImageModelId,
   importedMagpieRoute,
@@ -10,8 +10,8 @@ import {
   magpiePort,
   providerPlan,
   RpcError,
-} from "@pibot/models-contract/full";
-import { AuditRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/models-contract/full";
+import { AuditRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { recordedModelHealth } from "../../store/index.ts";
 import type { ProviderAuth } from "../auth/provider-auth.ts";
 import type { ModelSettings } from "../settings/model-settings.ts";

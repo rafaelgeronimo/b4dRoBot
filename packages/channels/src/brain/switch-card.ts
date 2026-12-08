@@ -1,11 +1,11 @@
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import type { OutboundButton, OutboundMessage } from "./adapters/types.ts";
 
 type Language = "zh" | "en";
 type Command = { name: string; description: string };
 const t = (language: Language) => (language === "zh" ? channelsZh : channelsEn);
-const RESERVED = new Set(["start", "help", "pi", "switch"]);
+const RESERVED = new Set(["start", "help", "robot", "switch"]);
 
 function ownCommands(commands: readonly Command[]): Command[] {
   return commands.filter((c) => !RESERVED.has(c.name.toLowerCase()));
@@ -96,7 +96,7 @@ export function menuCommands(commands: readonly Command[], language: Language): 
   const copy = t(language);
   return [
     { name: "switch", description: copy["channels.im.switch.menu"] },
-    { name: "pi", description: copy["channels.im.switch.pi"] },
+    { name: "robot", description: copy["channels.im.switch.pi"] },
     { name: "help", description: copy["channels.im.switch.help"] },
     ...ownCommands(commands),
   ];
@@ -126,7 +126,7 @@ export function switchCard(
   }
   buttons.push([
     { label: copy["channels.im.switch.again"], data: "im:/switch" },
-    { label: copy["channels.im.switch.pi"], data: "im:/pi" },
+    { label: copy["channels.im.switch.pi"], data: "im:/robot" },
   ]);
   return {
     markdown: copy["channels.im.switch.body"].replace("{name}", name),

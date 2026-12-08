@@ -1,4 +1,4 @@
-import { ConnectorToolError } from "@pibot/brain/kit";
+import { ConnectorToolError } from "@b4drobot/brain/kit";
 import {
   CALENDAR_CHECK_INTERVAL_MS,
   CALENDAR_FIRST_CHECK_MS,
@@ -10,8 +10,8 @@ import {
   type RoutineRun,
   type RoutineTrigger,
   type RoutineTriggerState,
-} from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import type { RoutineService } from "../service.ts";
 import {
   AppTriggerError,

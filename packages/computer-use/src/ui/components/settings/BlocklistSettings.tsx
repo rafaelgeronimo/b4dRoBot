@@ -2,7 +2,7 @@ import {
   type ComputerApp,
   type ComputerBlocklistEntry,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
+} from "@b4drobot/computer-use-contract/full";
 import {
   hostPlatform,
   type Peer,
@@ -11,8 +11,8 @@ import {
   SettingsSection,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Icon, IconTile, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile, SegmentedControl } from "@b4drobot/ui";
 import {
   type KeyboardEvent,
   useDeferredValue,
@@ -216,7 +216,7 @@ export function BlocklistSettings() {
     if (id.endsWith(".exe")) return platform === "win32";
     if (
       id.endsWith(".desktop") ||
-      /^(?:org\.(?:gnome|kde)\.|pi-bot$|xterm$|1password$|bitwarden$)/u.test(id)
+      /^(?:org\.(?:gnome|kde)\.|b4drobot$|xterm$|1password$|bitwarden$)/u.test(id)
     )
       return platform === "linux";
     if (id === "org.keepassxc.keepassxc") return platform === "darwin" || platform === "linux";

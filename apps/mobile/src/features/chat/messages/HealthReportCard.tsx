@@ -5,7 +5,7 @@ import {
   PI_HEALTH_CHECK_TOOL,
   type PiHealthItem,
   type PiHealthReport,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useRuntime, useSharedText } from "../../../runtime/context.tsx";
@@ -16,7 +16,7 @@ import { Icon } from "../../../ui/icons.tsx";
 
 const ListSchema = Methods["teams.healthReports"].result;
 
-/** Whether this reply ran the default Pi's health check (only then is there a list to read). */
+/** Whether this reply ran the default RoBot's health check (only then is there a list to read). */
 export function checkedHealth(message: Message) {
   return (
     message.role === "assistant" &&
@@ -25,7 +25,7 @@ export function checkedHealth(message: Message) {
 }
 
 /**
- * The default Pi's health check under its reply, as on the desktop: one row per stuck item with
+ * The default RoBot's health check under its reply, as on the desktop: one row per stuck item with
  * its suggested fix, marked once a repair fixed it. The repairs themselves are approval cards.
  */
 export function HealthReportCards({ messageId }: { messageId: string }) {
@@ -106,7 +106,7 @@ function HealthReportCard({ report }: { report: PiHealthReport }) {
                   {outcome ? t(`piHealth.outcome.${outcome}`) : t("piHealth.noFix")}
                 </Text>
               ) : (
-                // A tap asks Pi for exactly this fix (carried by the program, never ids in text).
+                // A tap asks RoBot for exactly this fix (carried by the program, never ids in text).
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
                   {item.actions.slice(0, 3).map((action) => (
                     <Button

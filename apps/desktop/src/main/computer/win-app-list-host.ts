@@ -5,8 +5,8 @@
  * worker after a short idle period or on release/dispose.
  */
 import { join } from "node:path";
-import { ComputerError, type WindowsAppListSource } from "@pibot/computer";
-import type { Logger } from "@pibot/observability";
+import { ComputerError, type WindowsAppListSource } from "@b4drobot/computer";
+import type { Logger } from "@b4drobot/observability";
 import type { AppInfo as CuaAppInfo } from "@trycua/cua-driver";
 import { utilityProcess } from "electron";
 import { WinAppListReplySchema, type WinAppListRequest } from "./win-app-list-protocol.ts";
@@ -159,7 +159,7 @@ export function createWindowsAppListHost(options: {
     };
     const proc = utilityProcess.fork(entryPath, [], {
       env,
-      serviceName: "Pi Bot App List",
+      serviceName: "b4dRoBot App List",
       stdio: "ignore",
     });
     let resolveExit = () => {};

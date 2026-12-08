@@ -63,8 +63,8 @@ export const commandFixtures: readonly Fixture[] = [
   mutate("rm -rf /outside/x", "rm", ["/outside/x"], { decision: "deny" }),
   mutate("chmod 600 /outside/x", "chmod", ["/outside/x"], { decision: "deny" }),
   mutate("chown user /outside/x", "chown", ["/outside/x"], { decision: "deny" }),
-  command("echo x > /etc/pibot", ["echo"], {
-    writes: ["/etc/pibot"],
+  command("echo x > /etc/b4drobot", ["echo"], {
+    writes: ["/etc/b4drobot"],
     decision: "deny",
     canRemember: false,
   }),

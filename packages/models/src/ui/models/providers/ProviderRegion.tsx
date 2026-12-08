@@ -1,5 +1,5 @@
-import { type Provider, providerFamily } from "@pibot/models-contract/full";
-import { AppSelect, setupStyles as styles, useT } from "@pibot/renderer-kit";
+import { type Provider, providerFamily } from "@b4drobot/models-contract/full";
+import { AppSelect, setupStyles as styles, useT } from "@b4drobot/renderer-kit";
 
 export function ProviderRegion({
   provider,

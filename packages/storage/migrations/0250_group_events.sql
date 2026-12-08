@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 CREATE TABLE IF NOT EXISTS group_events (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,

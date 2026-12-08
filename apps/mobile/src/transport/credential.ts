@@ -1,5 +1,5 @@
-import { unbase64, utf8 } from "@pibot/link";
-import { isLanAddress } from "@pibot/link/lan";
+import { unbase64, utf8 } from "@b4drobot/link";
+import { isLanAddress } from "@b4drobot/link/lan";
 import { z } from "zod";
 
 const key = z.string().regex(/^[A-Za-z0-9_-]{43}$/);

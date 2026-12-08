@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 export function retireBrain(previous: Electron.UtilityProcess, logger: Logger): Promise<void> {
   return new Promise((resolve, reject) => {

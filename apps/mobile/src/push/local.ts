@@ -53,7 +53,7 @@ const RouteSchema: z.ZodType<NoticeRoute> = z.discriminatedUnion("screen", [
   z.strictObject({ screen: z.literal("task"), kind: z.enum(["run", "routine"]), id }),
 ]);
 const LocalDataSchema = z.strictObject({
-  source: z.literal("pibot-local"),
+  source: z.literal("b4drobot-local"),
   computerId: id,
   route: RouteSchema,
 });
@@ -67,7 +67,7 @@ export async function presentNotice(
   content: { title: string; body: string },
   computerId: string,
 ) {
-  const data: LocalData = { source: "pibot-local", computerId, route: notice.route };
+  const data: LocalData = { source: "b4drobot-local", computerId, route: notice.route };
   const channelId =
     notice.kind === "approval" || notice.kind === "takeover" ? CHANNELS.approvals : CHANNELS.tasks;
   await Notifications.scheduleNotificationAsync({

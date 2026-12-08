@@ -1,26 +1,30 @@
 import { lstat, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { abortable } from "../../core/abort.ts";
 import type { WorkspaceFileAccess } from "../../resources/workplaces/workspace-files.ts";
 import { migrateLegacyOutputs } from "./output-migration.ts";
 import type { WorkflowRun } from "./workflow-prepare.ts";
 
 /**
- * Every output lives under `<primary>/.pibot/out`, whatever the language;
+ * Every output lives under `<primary>/.b4drobot/out`, whatever the language;
  * the same root as a routine's default artifact folder, so both are found in one place.
  */
-export const OUTPUT_ROOT_SEGMENTS = [".pibot", "out"] as const;
+export const OUTPUT_ROOT_SEGMENTS = [".b4drobot", "out"] as const;
 export const OUTPUT_ROOT = OUTPUT_ROOT_SEGMENTS.join("/");
 /** Older output roots; still recognised in paths (older plans, model habits) and migrated. */
-export const LEGACY_OUTPUT_ROOTS = ["Pi Bot 产出", "Pi Bot Output", "Pi Bot Outputs"] as const;
-/** The output root and older spellings, as portable relative paths (`.pibot/out` first). */
+export const LEGACY_OUTPUT_ROOTS = [
+  "b4dRoBot 产出",
+  "b4dRoBot Output",
+  "b4dRoBot Outputs",
+] as const;
+/** The output root and older spellings, as portable relative paths (`.b4drobot/out` first). */
 export function workflowOutputRoots(): readonly string[] {
   return [OUTPUT_ROOT, ...LEGACY_OUTPUT_ROOTS];
 }
 /**
  * Index just after the last output root in `parts` (path segments), or -1 when the path is not in
- * an output tree. `.pibot/out` spans two segments; the older roots are one.
+ * an output tree. `.b4drobot/out` spans two segments; the older roots are one.
  */
 export function outputRootEnd(parts: readonly string[]): number {
   for (let index = parts.length - 1; index >= 0; index--) {
@@ -96,7 +100,7 @@ function today(now: Date) {
 
 /**
  * This run's artifact folder. A routine passes its period folder; a manual run writes to
- * `<primary>/.pibot/out/<workflow>/<day>[-n]/` under the same rule as routines: inside the primary
+ * `<primary>/.b4drobot/out/<workflow>/<day>[-n]/` under the same rule as routines: inside the primary
  * folder and never through a symbolic link. Nothing is created here (writes create parents).
  */
 export async function resolveWorkflowFolder(
@@ -114,7 +118,7 @@ export async function resolveWorkflowFolder(
   const signal = AbortSignal.any([parent, AbortSignal.timeout(FOLDER_MS)]);
   if (files?.remote) return remoteWorkflowFolder(primary, workflow, signal, now, files);
   // A group workflow can start before any run used this folder; its earlier periods must be
-  // in `.pibot/out` before the previous period is looked up. Idempotent; a failure leaves them.
+  // in `.b4drobot/out` before the previous period is looked up. Idempotent; a failure leaves them.
   await migrateLegacyOutputs(primary, signal).catch(() => parent.throwIfAborted());
   const workflowRoot = workflow.root ?? folderName(workflow.name);
   const period = await freePeriod(

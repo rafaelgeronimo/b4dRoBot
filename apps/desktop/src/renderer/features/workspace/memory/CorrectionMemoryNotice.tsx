@@ -1,6 +1,6 @@
 // Reuses the desktop undo card when a group reply has a durable correction receipt.
-import type { ChatPeer } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
 import { MessageMemoryNotices, useMemoryNotices } from "./MemoryNotices.tsx";
 
 export function CorrectionMemoryNotice({

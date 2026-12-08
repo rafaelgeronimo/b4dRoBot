@@ -1,4 +1,4 @@
-import type { AgentRuntime } from "@pibot/agent";
+import type { AgentRuntime } from "@b4drobot/agent";
 
 /** Model content must not escape while the keyring is still seeding the shared redactor. */
 export function gateAgentContent(

@@ -35,7 +35,7 @@ async function work({ serial, kind, input }: WorkRequest): Promise<WorkResponse>
       return { serial, result: true };
     }
     if (kind === "load") {
-      embedBuiltin = await loadEmbeddingModel(input.archive, AbortSignal.timeout(20_000));
+      embedBuiltin = await loadEmbeddingModel(input.directory, AbortSignal.timeout(20_000));
       return { serial, result: true };
     }
     const current = notebook(input.database);

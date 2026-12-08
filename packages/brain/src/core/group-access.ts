@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type Group, type Message, RpcError } from "@pibot/protocol-base";
+import { type Group, type Message, RpcError } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -7,7 +7,7 @@ import {
   GroupTasksRepo,
   ImageArtifactsRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** Shared group identity guard used by L2 capabilities and L4 orchestration. */
 export function activeGroup(

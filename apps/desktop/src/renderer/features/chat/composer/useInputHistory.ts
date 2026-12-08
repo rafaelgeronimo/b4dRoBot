@@ -1,4 +1,4 @@
-import { type Message, messageVisibleText } from "@pibot/protocol";
+import { type Message, messageVisibleText } from "@b4drobot/protocol";
 import {
   type Dispatch,
   type KeyboardEvent,

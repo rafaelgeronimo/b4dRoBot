@@ -1,5 +1,5 @@
-import type { BrainCapability } from "@pibot/brain/kit";
-import { AuditRepo, BotsRepo } from "@pibot/storage";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { AuditRepo, BotsRepo } from "@b4drobot/storage";
 import { RemoteDevicesRepo, RemoteReceiptsRepo, RemoteSettingsRepo } from "../../store/index.ts";
 import { createStunChoice } from "../link/stun-choice.ts";
 import type { PhoneWriteFacts } from "../rpc/settings-allowlist.ts";
@@ -58,7 +58,7 @@ export function remoteResources(ctx: RemoteContext) {
     },
     changed() {
       ctx.ports
-        .get<import("@pibot/protocol-base").EndpointRegistrySource>("endpoints.registry")
+        .get<import("@b4drobot/protocol-base").EndpointRegistrySource>("endpoints.registry")
         ?.refresh();
       ctx.peer.emit("devices.changed", {});
     },

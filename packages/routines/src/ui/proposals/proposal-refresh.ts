@@ -1,4 +1,4 @@
-import { useRpc } from "@pibot/renderer-kit";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useEffect } from "react";
 
 export function useProposalRefresh(

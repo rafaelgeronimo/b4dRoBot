@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { ChangesDiff, DiffHunk } from "@pibot/workspaces-contract/full";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { ChangesDiff, DiffHunk } from "@b4drobot/workspaces-contract/full";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type DiffLine, gapRange, type ListFile } from "./model.ts";
 import type { ChangesTarget } from "./store.ts";

@@ -5,7 +5,7 @@ import type {
   ManagedGitWrite,
   ManagedPathIdentity,
   RemoteManagedGit,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type Params,
   type Result,
@@ -13,7 +13,7 @@ import {
   RpcErrorCodes,
   type RunnerManagedGitPrepareParams,
   type RunnerMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Fixed codes only (group code shows them); never a path, message or Git output. */
 const refused = (code: string) => new RpcError(RpcErrorCodes.invalidParams, code.slice(0, 80));
@@ -65,7 +65,7 @@ function binding(operation: ManagedGitWrite): Binding {
   };
   switch (operation.kind) {
     case "create":
-      // The runner prepares `.pibot/wt` and checks the destination with its own path rules.
+      // The runner prepares `.b4drobot/wt` and checks the destination with its own path rules.
       return {
         ...common,
         managedId: operation.managedId,

@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import type { WorkflowRun } from "@pibot/brain/orchestration-kit";
+import type { WorkflowRun } from "@b4drobot/brain/orchestration-kit";
 import {
   groupWorkplace,
   resolveWorkflowFolder,
   workflowLimits,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupExecutionPlan,
   GroupExecutionPlanSchema,
@@ -17,14 +17,14 @@ import {
   messageDispatch,
   PlanRelaxationHistorySchema,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type GroupWorkflowRunRecord,
   type GroupWorkflowsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { bindMethodInputs } from "./group-method-inputs.ts";
 import { assertRelaxationConfirmation } from "./group-plan-relaxations.ts";
 import { planRequestInputs } from "./group-plan-template.ts";

@@ -1,6 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import type { UiNavigation } from "@pibot/protocol";
+import type { UiNavigation } from "@b4drobot/protocol";
 
 type Gui = { client: string; pid: number; hwnd?: string };
 const EXIT_GRACE_MS = 1500;

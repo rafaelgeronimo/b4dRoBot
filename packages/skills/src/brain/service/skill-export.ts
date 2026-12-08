@@ -6,7 +6,7 @@ import {
   renderSkillFile,
   scriptLike,
   textOf,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   RpcError,
   type SkillDocument,
@@ -14,7 +14,7 @@ import {
   TEAM_ARCHIVE_MAX_BYTES,
   TEAM_ARCHIVE_MAX_FILES,
   type TeamSkillReimport,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import type { SkillRecord } from "../../store/index.ts";
 import { digestFolder } from "./shared-packages.ts";
 export interface ExportedSkillPackage {

@@ -1,4 +1,4 @@
-// Prepares deterministic fake demo inputs and an isolated Pi Bot data directory for v0.1.0.
+// Prepares deterministic fake demo inputs and an isolated b4dRoBot data directory for v0.1.0.
 // Usage: node tools/demo-data/make.ts <empty-dir>
 import { mkdir, readdir, realpath, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -12,12 +12,12 @@ function usage(): string {
   return [
     "Usage: node tools/demo-data/make.ts <empty-dir>",
     "",
-    "Prepares deterministic fake inputs and an isolated empty PIBOT_DATA_DIR:",
+    "Prepares deterministic fake inputs and an isolated empty B4DROBOT_DATA_DIR:",
     "  <dir>/chatgpt-export/chatgpt-export.zip   40 fake ChatGPT conversations + memories + custom instructions",
     "  <dir>/codex-home/                         8 fake Codex rollout sessions + memories/MEMORY.md (CODEX_HOME)",
     "  <dir>/claude-config/                      6 fake Claude Code sessions + memory/*.md (CLAUDE_CONFIG_DIR)",
     "  <dir>/shop/                               fake TypeScript git repo (~shop) with README.md & AGENTS.md",
-    "  <dir>/pibot-data/                         isolated empty Pi Bot data directory (no hand-written SQLite)",
+    "  <dir>/b4drobot-data/                         isolated empty b4dRoBot data directory (no hand-written SQLite)",
     "  <dir>/manifest.json                       generated paths, counts and launch environment variables",
   ].join("\n");
 }
@@ -51,9 +51,9 @@ async function ensureEmptyTarget(rawDir: string): Promise<string> {
 export async function makeDemoData(rawDir: string) {
   const root = await ensureEmptyTarget(rawDir);
 
-  // Isolated Pi Bot data dir (0700). Never writes SQLite directly — Pi Bot initializes it on launch.
-  const pibotDataDir = join(root, "pibot-data");
-  await mkdir(pibotDataDir, { recursive: true, mode: 0o700 });
+  // Isolated b4dRoBot data dir (0700). Never writes SQLite directly — b4dRoBot initializes it on launch.
+  const b4drobotDataDir = join(root, "b4drobot-data");
+  await mkdir(b4drobotDataDir, { recursive: true, mode: 0o700 });
 
   const shop = await generateShopRepo(root);
   const [chatgpt, localAgents] = await Promise.all([
@@ -66,18 +66,18 @@ export async function makeDemoData(rawDir: string) {
     deterministic: true,
     root,
     env: {
-      PIBOT_DATA_DIR: pibotDataDir,
+      B4DROBOT_DATA_DIR: b4drobotDataDir,
       CODEX_HOME: localAgents.codexHome,
       CLAUDE_CONFIG_DIR: localAgents.claudeConfigDir,
     },
     artifacts: {
-      pibotDataDir,
+      b4drobotDataDir,
       shopRepo: shop,
       chatgptExport: chatgpt,
       localAgents,
     },
     commands: {
-      launchDev: `PIBOT_DATA_DIR=${JSON.stringify(pibotDataDir)} CODEX_HOME=${JSON.stringify(localAgents.codexHome)} CLAUDE_CONFIG_DIR=${JSON.stringify(localAgents.claudeConfigDir)} pnpm dev`,
+      launchDev: `B4DROBOT_DATA_DIR=${JSON.stringify(b4drobotDataDir)} CODEX_HOME=${JSON.stringify(localAgents.codexHome)} CLAUDE_CONFIG_DIR=${JSON.stringify(localAgents.claudeConfigDir)} pnpm dev`,
       driveStates: `node tools/demo-data/drive.ts ${JSON.stringify(root)}`,
     },
   };

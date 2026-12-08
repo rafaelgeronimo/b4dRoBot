@@ -1,4 +1,4 @@
-/** Platform-specific launcher the browser starts as Pi Bot's native host. */
+/** Platform-specific launcher the browser starts as b4dRoBot's native host. */
 export interface BrowserExtensionPlatform {
   launch(
     browser: "chrome" | "edge" | "brave" | "chromium" | "firefox" | "ego",
@@ -13,7 +13,7 @@ export interface BrowserExtensionPlatform {
     executable: string;
     /** Script passed to the runtime (bundled helper-Node entry, or app entry in dev). */
     entry?: string;
-    /** Extra flags before the browser's own arguments; defaults to `--pibot-browser-native-host`. */
+    /** Extra flags before the browser's own arguments; defaults to `--b4drobot-browser-native-host`. */
     args?: readonly string[];
   }): Promise<string>;
   removeLauncher(path: string): Promise<void>;

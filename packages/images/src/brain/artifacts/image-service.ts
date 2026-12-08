@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { AgentError, type AgentRuntime, type LocalToolCall } from "@pibot/agent";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
+import { AgentError, type AgentRuntime, type LocalToolCall } from "@b4drobot/agent";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
 import {
   ApprovalChangedError,
   activeGroup,
@@ -15,7 +15,7 @@ import {
   runPermissions,
   runYolo,
   ToolTimer,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   type Bot,
   canonicalImageModelId,
@@ -23,10 +23,16 @@ import {
   type ImageMode,
   type ImageModelInfo,
   RpcError,
-} from "@pibot/images-contract/full";
-import type { PolicyResult } from "@pibot/policy";
-import { explainPolicyResult, matchesRoutinePreauth } from "@pibot/policy";
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo, ToolCallsRepo } from "@pibot/storage";
+} from "@b4drobot/images-contract/full";
+import type { PolicyResult } from "@b4drobot/policy";
+import { explainPolicyResult, matchesRoutinePreauth } from "@b4drobot/policy";
+import {
+  BotsRepo,
+  ConversationsRepo,
+  MessagesRepo,
+  RunsRepo,
+  ToolCallsRepo,
+} from "@b4drobot/storage";
 import { imageCostCard } from "./image-cost-card.ts";
 
 export class ImageApprovalDeclined extends AgentError {

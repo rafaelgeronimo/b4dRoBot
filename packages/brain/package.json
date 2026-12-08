@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/brain",
+  "name": "@b4drobot/brain",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L3"
   },
   "exports": {
@@ -12,14 +12,14 @@
     "./orchestration-kit": "./src/orchestration-kit.ts"
   },
   "dependencies": {
-    "@pibot/agent": "workspace:0.0.0",
-    "@pibot/execution": "workspace:0.0.0",
-    "@pibot/observability": "workspace:0.0.0",
-    "@pibot/policy": "workspace:0.0.0",
-    "@pibot/protocol-base": "workspace:0.0.0",
-    "@pibot/secrets": "workspace:0.0.0",
-    "@pibot/storage": "workspace:0.0.0",
-    "@pibot/tools": "workspace:0.0.0",
+    "@b4drobot/agent": "workspace:0.0.0",
+    "@b4drobot/execution": "workspace:0.0.0",
+    "@b4drobot/observability": "workspace:0.0.0",
+    "@b4drobot/policy": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/secrets": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:0.0.0",
+    "@b4drobot/tools": "workspace:0.0.0",
     "mammoth": "1.13.0",
     "pdfjs-dist": "6.4.299",
     "zod": "4.6.5"

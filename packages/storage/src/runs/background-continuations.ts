@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { Run } from "@pibot/protocol-base";
+import type { Run } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { RunsRepo } from "./runs.ts";
 

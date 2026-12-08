@@ -1,6 +1,6 @@
-import type { Bot, Group, MethodResults } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { Bot, Group, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { groupDraftKey, useDraftFill } from "../../chat/composer/composer-drafts.tsx";
 import { GroupPlanCard } from "./GroupPlanCard.tsx";

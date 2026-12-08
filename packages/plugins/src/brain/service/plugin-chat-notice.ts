@@ -1,8 +1,8 @@
 // Structured, output-free audit handler for trusted built-in stdio plugins.
 // Accepts only fixed event identifiers, operation codes, result codes and durations —
 // never raw CLI output, QR data, URLs, paths or secrets.
-import { type ConnectorCallContext, connectorAuditEvents } from "@pibot/plugins-contract/full";
-import type { AuditRepo } from "@pibot/storage";
+import { type ConnectorCallContext, connectorAuditEvents } from "@b4drobot/plugins-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
 import { z } from "zod";
 
 const pluginAuditRequestSchema = z.strictObject({

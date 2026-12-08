@@ -1,5 +1,5 @@
-import type { ExecutionTopic } from "@pibot/client-core";
-import type { IconName } from "@pibot/ui";
+import type { ExecutionTopic } from "@b4drobot/client-core";
+import type { IconName } from "@b4drobot/ui";
 import { type ComponentType, createContext, type ReactNode, useContext } from "react";
 /** Borrowed execution widgets are supplied by the desktop shell, not imported across capabilities. */
 export interface WorkspacesUiPorts {

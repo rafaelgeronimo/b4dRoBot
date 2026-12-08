@@ -98,7 +98,7 @@ export async function startRelay(root: string) {
       if (child.exitCode !== null) throw Error("wrangler_exited");
       try {
         const response = await fetch(`${base}/_probe`, { signal: AbortSignal.timeout(500) });
-        if ((await response.text()) === "pibot-probe-ready") break;
+        if ((await response.text()) === "b4drobot-probe-ready") break;
       } catch {
         /* Startup has not published the loopback listener yet. */
       }

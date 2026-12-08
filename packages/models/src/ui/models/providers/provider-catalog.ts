@@ -7,7 +7,7 @@ import {
   type ModelInfo,
   type Provider,
   providerFamily,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import { providerIdentity } from "../../setup/operations.ts";
 import { customPresets, type ImageProviderLabel } from "./custom-presets.ts";
 
@@ -101,7 +101,7 @@ export function providerCatalog(
   ];
 }
 
-/** A catalog entry or saved credential is not a usable main-Pi model. */
+/** A catalog entry or saved credential is not a usable main-RoBot model. */
 export function configuredTextModels(providers: Provider[], models: ModelInfo[]): ModelInfo[] {
   const active = new Set(
     providers

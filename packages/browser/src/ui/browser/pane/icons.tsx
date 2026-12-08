@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-// Overlay-only glyphs, drawn in the same 24px stroke style as @pibot/ui Icon.
+// Overlay-only glyphs, drawn in the same 24px stroke style as @b4drobot/ui Icon.
 const paths = {
   globe:
     "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17",

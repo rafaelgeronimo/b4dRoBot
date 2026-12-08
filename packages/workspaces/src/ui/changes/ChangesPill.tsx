@@ -1,4 +1,4 @@
-import { useT } from "@pibot/renderer-kit";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "./changes.module.css";
 import { formatCount, pluralCount } from "./diff/FileList.tsx";
 import { ChangesIcon } from "./icons.tsx";

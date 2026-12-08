@@ -1,12 +1,12 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor, RegisterRpc } from "@pibot/brain/kit";
+import type { BrainRedactor, RegisterRpc } from "@b4drobot/brain/kit";
 import {
   type KernelMethodParams,
   type KernelMethodResults,
   type MemoryOwner,
   RpcError,
-} from "@pibot/protocol-base";
-import { MemoriesRepo, readTransaction, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { MemoriesRepo, readTransaction, transaction } from "@b4drobot/storage";
 import { graphEdge, graphNode, graphNodeColumns, graphNodeJoin } from "./graph-store.ts";
 
 type List = KernelMethodParams["memory.graph.list"];

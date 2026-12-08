@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { DeviceNameSchema, type DeviceView, DeviceViewSchema } from "@pibot/remote-contract";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { DeviceNameSchema, type DeviceView, DeviceViewSchema } from "@b4drobot/remote-contract";
 import { z } from "zod";
 
 export interface DeviceRecord

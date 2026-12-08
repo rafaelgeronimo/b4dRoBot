@@ -4,7 +4,7 @@ import {
   type ConnectorCallInput,
   ConnectorInputLanguageSchema,
   type PreparedConnector,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { abortable } from "../../../core/abort.ts";
 import type { ToolRunContext } from "../../../core/local-types.ts";

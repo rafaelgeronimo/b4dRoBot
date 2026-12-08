@@ -1,5 +1,5 @@
-import { BrowserSecretHandleSchema } from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+import { BrowserSecretHandleSchema } from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import { z } from "zod";
 
 const posixAbsolute = String.raw`/[^\x00-\x1f]*`;

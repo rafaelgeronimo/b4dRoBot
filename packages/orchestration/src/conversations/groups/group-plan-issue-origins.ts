@@ -1,4 +1,4 @@
-import { AcceptanceCheckSchema } from "@pibot/protocol-base";
+import { AcceptanceCheckSchema } from "@b4drobot/protocol-base";
 import type { PlanIssue } from "./group-plan-validation.ts";
 
 type Raw = Record<string, unknown>;

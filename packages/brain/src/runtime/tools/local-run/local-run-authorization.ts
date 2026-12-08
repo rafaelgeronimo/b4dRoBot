@@ -1,5 +1,5 @@
-import type { LocalToolCall } from "@pibot/agent";
-import { ExecError, type ExecutionTarget } from "@pibot/execution";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { ExecError, type ExecutionTarget } from "@b4drobot/execution";
 import {
   ACP_CREATE_CONFIRM,
   applyEditorTerminal,
@@ -24,10 +24,10 @@ import {
   WINDOWS_FILE_READ_CONFIRMATION,
   WINDOWS_ORDINARY_COMMAND,
   WINDOWS_READ_ONLY,
-} from "@pibot/policy";
-import { type Approval, BrowserNetworkConsentText, RpcError } from "@pibot/protocol-base";
-import { BotsRepo, ChatNoticesRepo, SettingsRepo } from "@pibot/storage";
-import { BROWSER_RESOURCE_BUSY, loginChoiceText } from "@pibot/tools/browser";
+} from "@b4drobot/policy";
+import { type Approval, BrowserNetworkConsentText, RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, ChatNoticesRepo, SettingsRepo } from "@b4drobot/storage";
+import { BROWSER_RESOURCE_BUSY, loginChoiceText } from "@b4drobot/tools/browser";
 import { approvalCallHash } from "../../../core/approval-pause.ts";
 import type { ConnectorCardDisplay } from "../../../core/approvals.ts";
 import { collaborationRefusal } from "../../../core/assignment-refusal.ts";
@@ -255,7 +255,7 @@ export async function authorizeStep(
     if (error instanceof RpcError && error.message === "runner_path_unavailable")
       return refuse(
         "protected_path",
-        "执行端拒绝了这个位置：它在执行端设备上受保护或不可用（凭据、Pi Bot 数据目录、盘符根目录、其他设备的共享，或工作位置之外）。请改用工作文件夹里的具体子路径，或请用户自己处理 / The execution target refused this location: on that device it is protected or unavailable (credentials, Pi Bot's data folder, a drive root, another device's share, or outside the workplace). Use a specific path inside the working folder, or ask the user to handle it",
+        "执行端拒绝了这个位置：它在执行端设备上受保护或不可用（凭据、b4dRoBot 数据目录、盘符根目录、其他设备的共享，或工作位置之外）。请改用工作文件夹里的具体子路径，或请用户自己处理 / The execution target refused this location: on that device it is protected or unavailable (credentials, b4dRoBot's data folder, a drive root, another device's share, or outside the workplace). Use a specific path inside the working folder, or ask the user to handle it",
       );
     if (error instanceof GroupToolError)
       return refuse("tool_authorization_refused", this.local.deps.redactor.redact(error.message));
@@ -299,7 +299,7 @@ export async function authorizeStep(
           200,
         );
         this.local.unattendedAuthorization.recordNonRememberable(this.context, {
-          category: category as import("@pibot/protocol-base").Approval["category"],
+          category: category as import("@b4drobot/protocol-base").Approval["category"],
           reason,
           summary: { zh: label, en: label },
         });
@@ -391,7 +391,7 @@ export async function authorizeStep(
     )
       noteDependency(this.local, this.context, isolation.reason);
     // Windows and an ACP editor terminal are explicit execution targets that cannot attest to
-    // Pi Bot's local sandbox. Both stay on the unisolated approval path; an arbitrary local
+    // b4dRoBot's local sandbox. Both stay on the unisolated approval path; an arbitrary local
     // sandbox failure is still a hard stop that no approval or YOLO may bypass.
     // A run outside the sandbox needs a working sandbox that blocked this very call
     // first, so it never reaches this branch.

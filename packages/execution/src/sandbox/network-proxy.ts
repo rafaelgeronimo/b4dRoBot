@@ -69,7 +69,7 @@ export async function createSandboxNetwork(
   // separate; profiles outside the command runner retain their own domain semantics.
   const privateHosts = connectorFilter ? [] : [...(privateNetworkHosts ?? allowed)];
   const authorization = Buffer.from(
-    `Basic ${Buffer.from(`pibot:${randomBytes(32).toString("hex")}`).toString("base64")}`,
+    `Basic ${Buffer.from(`b4drobot:${randomBytes(32).toString("hex")}`).toString("base64")}`,
   );
   const lifetime = new AbortController();
   const sockets = new Set<Socket>();
@@ -312,14 +312,14 @@ export async function createSandboxNetwork(
                 { host: target.host, port: target.port, refusal },
                 AbortSignal.any([lifetime.signal, AbortSignal.timeout(1000)]),
               );
-              return { allow: false as const, reason: "pibot_connector_network_denied" };
+              return { allow: false as const, reason: "b4drobot_connector_network_denied" };
             }
             return !lifetime.signal.aborted;
           }
           if (lifetime.signal.aborted || !targetAllowed(target.host, target.port, privateHosts))
             return false;
           if (!allowAll && !listedTarget(target.host, target.port, allowed))
-            return { allow: false as const, reason: "pibot_website_not_allowed" };
+            return { allow: false as const, reason: "b4drobot_website_not_allowed" };
           return true;
         } catch {
           return false;

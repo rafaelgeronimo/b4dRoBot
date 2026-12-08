@@ -12,12 +12,12 @@ import {
   MemoryProposalSchema,
   PersonalTodoSchema,
   UserQuestionInboxItemSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   RoutineProposalSchema,
   RoutineRunViewSchema,
   RoutineSchema,
-} from "@pibot/routines-contract";
+} from "@b4drobot/routines-contract";
 import { z } from "zod";
 
 const name = z.string().trim().min(1).max(200);

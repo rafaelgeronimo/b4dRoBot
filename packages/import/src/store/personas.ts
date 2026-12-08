@@ -1,8 +1,8 @@
 // Replace only the explicitly reviewed persona and retain the exact prior value for undo.
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+import { RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import { ImportFailure } from "./failure.ts";
 
 export const personaHash = (text: string) => createHash("sha256").update(text).digest("hex");

@@ -1,5 +1,5 @@
-import { type Peer, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { type Peer, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { usePages } from "../page/paging.ts";
 import { useProposalRefresh } from "./proposal-refresh.ts";

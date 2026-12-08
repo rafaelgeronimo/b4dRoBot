@@ -1,5 +1,5 @@
-import { type MethodResults, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import { type MethodResults, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 
 type Page = MethodResults["runs.readLog"];

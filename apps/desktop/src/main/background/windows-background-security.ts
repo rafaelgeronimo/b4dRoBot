@@ -1,13 +1,13 @@
 import { type BigIntStats, constants } from "node:fs";
 import { lstat, open, realpath, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { type ExactStatIdentity, sameFile } from "@pibot/execution/file-identity";
-import type { Logger } from "@pibot/observability";
+import { type ExactStatIdentity, sameFile } from "@b4drobot/execution/file-identity";
+import type { Logger } from "@b4drobot/observability";
 import {
   BackgroundDescriptorSchema,
   BackgroundLoopbackEndpointSchema,
-} from "@pibot/protocol/background";
-import type { BackgroundDiscovery } from "@pibot/sdk/node";
+} from "@b4drobot/protocol/background";
+import type { BackgroundDiscovery } from "@b4drobot/sdk/node";
 import { z } from "zod";
 import {
   createPowerShellWorker,

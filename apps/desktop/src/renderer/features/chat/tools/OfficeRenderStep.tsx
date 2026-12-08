@@ -1,6 +1,6 @@
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useContext, useEffect, useState } from "react";
 import { FilePreviewContext } from "../../file-preview/context.tsx";
 import styles from "./office-render-step.module.css";

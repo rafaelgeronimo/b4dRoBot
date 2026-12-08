@@ -1,6 +1,6 @@
-import { isIndefinitePause } from "@pibot/protocol";
-import { type Peer, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile, PageHeading, pageTone } from "@pibot/ui";
+import { isIndefinitePause } from "@b4drobot/protocol";
+import { type Peer, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile, PageHeading, pageTone } from "@b4drobot/ui";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRoutineBots } from "../editor/use-routine-bot.ts";
 import { routineTime } from "../format-time.ts";

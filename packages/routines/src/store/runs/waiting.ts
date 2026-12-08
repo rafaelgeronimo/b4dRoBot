@@ -10,8 +10,8 @@ import {
   RoutineTimingSchema,
   type RoutineWaitCheckpoint,
   RoutineWaitCheckpointSchema,
-} from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import { requireRoutineRun } from "./record.ts";
 
 export function verifyResume(r: RoutineRun, input: RoutineResumeVerification) {

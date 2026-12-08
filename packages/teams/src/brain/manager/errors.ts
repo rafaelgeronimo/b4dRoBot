@@ -1,9 +1,9 @@
-// What Pi tells the person when a management step does not go through: a fixed code plus a
+// What RoBot tells the person when a management step does not go through: a fixed code plus a
 // sentence in their language, never a bare "error". Owner report 2026-11-25: a generic failure left
-// Pi guessing ("the system returned an error with no reason").
-import type { LocalToolResult } from "@pibot/agent";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/protocol";
+// RoBot guessing ("the system returned an error with no reason").
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/protocol";
 import { ZodError } from "zod";
 import type { Language } from "./lookup.ts";
 
@@ -107,8 +107,8 @@ const REASONS: { match: RegExp; code: string; zh: string; en: string }[] = [
   {
     match: /Brain stopping|closed/i,
     code: "app_stopping",
-    zh: "Pi Bot 正在退出，没有完成",
-    en: "Pi Bot is shutting down; nothing was done",
+    zh: "b4dRoBot 正在退出，没有完成",
+    en: "b4dRoBot is shutting down; nothing was done",
   },
 ];
 
@@ -117,8 +117,8 @@ const REASONS: { match: RegExp; code: string; zh: string; en: string }[] = [
  * anything else is a program error: it is logged (class name only) and reported as `internal`.
  */
 /**
- * A refusal Pi can act on. Acceptance 2026-12-03: these were plain Errors, which managerFailure
- * reports as "internal, try later", so Pi retried the same folder three times instead of following
+ * A refusal RoBot can act on. Acceptance 2026-12-03: these were plain Errors, which managerFailure
+ * reports as "internal, try later", so RoBot retried the same folder three times instead of following
  * the hint to omit it.
  */
 export function managerRefusal(code: string) {
@@ -164,8 +164,8 @@ export function managerFailure(
           ? `被拒绝：${message.slice(0, 120)}`
           : `Refused: ${message.slice(0, 120)}`
         : language === "zh"
-          ? "Pi Bot 内部出错，没有完成；可以告诉用户稍后再试"
-          : "Pi Bot hit an internal error and did not finish; tell the person to try again later";
+          ? "b4dRoBot 内部出错，没有完成；可以告诉用户稍后再试"
+          : "b4dRoBot hit an internal error and did not finish; tell the person to try again later";
   return {
     isError: true,
     text: `${language === "zh" ? "没有完成" : "Not done"} [${code}]: ${reason}${

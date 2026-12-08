@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type Group, GroupPlanCardSchema, type Message } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type Group, GroupPlanCardSchema, type Message } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import type { GroupSnapshot } from "../data.ts";
 import styles from "../group.module.css";

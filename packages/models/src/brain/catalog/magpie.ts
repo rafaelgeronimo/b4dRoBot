@@ -9,7 +9,7 @@ import {
   MAGPIE_PROVIDER,
   magpieBaseUrl,
   RpcError,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import { z } from "zod";
 import { readCatalogJson } from "./read-catalog-json.ts";
 

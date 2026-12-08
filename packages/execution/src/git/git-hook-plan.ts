@@ -207,7 +207,7 @@ export async function prepareGitHook(
       return { facts };
     const privateRoot = await checkedRoot(input.privateTempRoot);
     if (input.writeRoots.some((root) => within(root, privateRoot))) return { facts };
-    temp = await mkdtemp(join(privateRoot, "pibot-hook-inspect-"));
+    temp = await mkdtemp(join(privateRoot, "b4drobot-hook-inspect-"));
     await chmod(temp, 0o700);
     const options = { platform, env: {} };
     facts.reason = "unsupported_config";

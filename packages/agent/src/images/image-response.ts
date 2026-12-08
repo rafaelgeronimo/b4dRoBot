@@ -1,4 +1,4 @@
-import { type ImageContent, ImageContentSchema, MAX_ATTACHMENTS } from "@pibot/protocol-base";
+import { type ImageContent, ImageContentSchema, MAX_ATTACHMENTS } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { AgentError } from "../core/errors.ts";
 

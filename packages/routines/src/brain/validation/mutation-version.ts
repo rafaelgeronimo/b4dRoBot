@@ -1,5 +1,5 @@
-import type { Routine } from "@pibot/protocol";
-import { RpcError } from "@pibot/protocol";
+import type { Routine } from "@b4drobot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 
 export function routineMutationVersion(before: Routine, after: Routine) {
   if (after.version === before.version) return after.version;

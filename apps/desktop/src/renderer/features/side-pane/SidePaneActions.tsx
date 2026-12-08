@@ -1,7 +1,7 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
-import type { SourceState } from "@pibot/workspaces/ui";
-import { formatCount } from "@pibot/workspaces/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
+import type { SourceState } from "@b4drobot/workspaces/ui";
+import { formatCount } from "@b4drobot/workspaces/ui";
 import { useExecution } from "../execution/workspace.tsx";
 import styles from "./side-pane.module.css";
 import type { SidePaneControl } from "./use-side-pane.ts";

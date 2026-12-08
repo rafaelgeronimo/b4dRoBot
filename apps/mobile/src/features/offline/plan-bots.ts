@@ -1,4 +1,4 @@
-import { CHATGPT_PLAN_PROVIDERS } from "@pibot/protocol-base";
+import { CHATGPT_PLAN_PROVIDERS } from "@b4drobot/protocol-base";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useRuntime } from "../../runtime/context.tsx";

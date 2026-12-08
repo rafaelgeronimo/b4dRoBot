@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { writeMemoryUsage } from "@pibot/storage";
+import { writeMemoryUsage } from "@b4drobot/storage";
 
 /** Each capability owns a bounded buffer; repeated context refreshes count once per flush window. */
 export class MemoryUsage {

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { GroupExecutionReceiptSchema, GroupPlanConclusionSchema } from "@pibot/protocol-base";
+import { GroupExecutionReceiptSchema, GroupPlanConclusionSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const Roots = z

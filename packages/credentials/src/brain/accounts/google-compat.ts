@@ -1,11 +1,11 @@
-import { auditText } from "@pibot/brain/kit";
+import { auditText } from "@b4drobot/brain/kit";
 import {
   type BotGoogleCompat,
   type GoogleCompatScope,
   RpcError,
   type ScopedGoogleCompat,
-} from "@pibot/credentials-contract/full";
-import { BotsRepo, GroupsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/credentials-contract/full";
+import { BotsRepo, GroupsRepo, transaction } from "@b4drobot/storage";
 import { BotGoogleCompatRepo, GroupGoogleCompatRepo } from "../../store/index.ts";
 import type { CredentialContext } from "../context.ts";
 

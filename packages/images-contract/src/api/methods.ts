@@ -1,4 +1,4 @@
-import { IdSchema, ImageOperationSchema } from "@pibot/protocol-base";
+import { IdSchema, ImageOperationSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 export const ImageArtifactMethods = {
   "images.reuse": {

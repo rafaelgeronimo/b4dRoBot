@@ -6,8 +6,8 @@ import {
   type DispatchFolder,
   resolveDispatchFolder,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { piManagerTools } from "@pibot/teams-contract";
+} from "@b4drobot/brain/kit";
+import { piManagerTools } from "@b4drobot/teams-contract";
 import { personSuppliedFolder } from "./dispatch-folder.ts";
 import {
   dispatchModelChoices,

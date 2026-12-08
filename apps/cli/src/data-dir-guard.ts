@@ -1,8 +1,8 @@
 import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
-import { sensitiveReadBoundary } from "@pibot/execution";
-import { resolveDataDir } from "@pibot/storage";
+import { sensitiveReadBoundary } from "@b4drobot/execution";
+import { resolveDataDir } from "@b4drobot/storage";
 
 /**
  * Resolves the deepest part of the path that exists, then re-attaches the rest. A target that does
@@ -38,7 +38,7 @@ function normalize(path: string) {
  * Returns the reason to refuse, or undefined when the directory is the CLI's own.
  *
  * Known limit: only the directories the desktop app would pick in this environment are known here.
- * An app started with its own PIBOT_DATA_DIR elsewhere is not recognised.
+ * An app started with its own B4DROBOT_DATA_DIR elsewhere is not recognised.
  */
 export function appDataDirReason(dataDir: string): string | undefined {
   const candidates = [false, true].map((dev) =>

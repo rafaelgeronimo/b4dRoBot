@@ -1,6 +1,6 @@
 import { matchesGlob, relative, resolve, sep } from "node:path";
-import type { LocalToolCall } from "@pibot/agent";
-import { ReviewReadSchema, RpcError } from "@pibot/protocol-base";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { ReviewReadSchema, RpcError } from "@b4drobot/protocol-base";
 import type { ReviewSnapshot } from "./review-snapshot.ts";
 
 export function frozenFile(snapshot: ReviewSnapshot, path: string) {

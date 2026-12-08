@@ -1,4 +1,4 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 import { createContext, useContext } from "react";
 import type { ChangesRequest } from "./use-changes-pane.ts";
 

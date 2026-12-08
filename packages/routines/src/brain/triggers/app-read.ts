@@ -1,12 +1,12 @@
-import type { LocalService } from "@pibot/brain/kit";
-import { ConnectorToolError, connectorPreauthIssue } from "@pibot/brain/kit";
-import { connectorCallRequest } from "@pibot/policy";
+import type { LocalService } from "@b4drobot/brain/kit";
+import { ConnectorToolError, connectorPreauthIssue } from "@b4drobot/brain/kit";
+import { connectorCallRequest } from "@b4drobot/policy";
 import {
   type AuditDetail,
   type Connector,
   ConnectorCallError,
   type ConnectorTool,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 /** Statuses after which a connection will not come back on its own; the trigger pauses. */
 export const BROKEN_CONNECTOR_STATUSES = new Set([
@@ -73,10 +73,10 @@ export function connectionBlock(
   return "not_running";
 }
 
-/** The built-in local calendar app, whose catalog and arguments Pi Bot itself defines. */
+/** The built-in local calendar app, whose catalog and arguments b4dRoBot itself defines. */
 export function isLocalCalendar(local: LocalService, connector: Connector) {
   const plugin = local.connectors?.plugin(connector.pluginInstallationId);
-  return plugin?.sourceKind === "builtin" && plugin.pluginId === "pibot.calendar";
+  return plugin?.sourceKind === "builtin" && plugin.pluginId === "b4drobot.calendar";
 }
 
 /** Every enabled tool the current catalogs show this Bot (bounded); presets pick read-only ones. */
@@ -192,7 +192,7 @@ export async function readConnection(
 }
 
 /**
- * The tool's answer as data. MCP wraps it in a single text part (often JSON), Pi Bot's native
+ * The tool's answer as data. MCP wraps it in a single text part (often JSON), b4dRoBot's native
  * apps in `{ ok, value }`; an error answer is a failed check, never "nothing new".
  */
 export function connectionValue(value: unknown): unknown {

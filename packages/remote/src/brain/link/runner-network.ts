@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import type { ConnectProgress, SocketConstructor } from "@pibot/link";
+import type { ConnectProgress, SocketConstructor } from "@b4drobot/link";
 import { type LinkNetwork, relayDispatcher } from "./socket.ts";
 
 /**

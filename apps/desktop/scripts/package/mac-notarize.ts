@@ -156,7 +156,7 @@ async function sha512(file: string) {
 
 /**
  * Signing and stapling rewrite the disk image after builder recorded its checksum and blockmap.
- * The update manifests must name the final bytes (publish.mjs compares them), and the stale
+ * The update manifests must name the final bytes, and the stale
  * blockmap goes: only .zip and .exe blockmaps are used for differential updates.
  */
 export async function refreshDiskImageRecords(directory: string, version: string, dmg: string) {

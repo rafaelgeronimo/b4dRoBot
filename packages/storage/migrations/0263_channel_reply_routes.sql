@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- A reply route belongs to one admitted message, never to the active topic of a group.
 CREATE TABLE IF NOT EXISTS channel_reply_routes (
   user_message_id TEXT PRIMARY KEY,
@@ -23,6 +23,6 @@ CREATE TABLE IF NOT EXISTS channel_guest_topics (
   person_id TEXT NOT NULL REFERENCES channel_people(id) ON DELETE CASCADE,
   topic TEXT NOT NULL DEFAULT '',
   target TEXT NOT NULL,
-  pibot_conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+  b4drobot_conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
   PRIMARY KEY (channel_conversation_id, person_id, topic, target)
 );

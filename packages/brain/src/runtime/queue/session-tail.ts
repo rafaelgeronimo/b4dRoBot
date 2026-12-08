@@ -1,9 +1,9 @@
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate as yieldTurn } from "node:timers/promises";
-import { readSessionRecovery, resolveSessionFile } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import { RunEventsRepo, type SessionTailCandidate } from "@pibot/storage";
+import { readSessionRecovery, resolveSessionFile } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import { RunEventsRepo, type SessionTailCandidate } from "@b4drobot/storage";
 
 type TailIdentity = {
   runId: string;

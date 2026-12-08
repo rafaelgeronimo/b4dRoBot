@@ -1,6 +1,10 @@
-import { CategorySchema, isPiManagerCategory, type TeamPreview as Preview } from "@pibot/protocol";
-import { avatarColors, avatarEyes, avatarShapes, useRpc, useT } from "@pibot/renderer-kit";
-import { Avatar, Button, IconTile } from "@pibot/ui";
+import {
+  CategorySchema,
+  isPiManagerCategory,
+  type TeamPreview as Preview,
+} from "@b4drobot/protocol";
+import { avatarColors, avatarEyes, avatarShapes, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Avatar, Button, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { TeamSourceSkill } from "./TeamSourceSkill.tsx";
 import styles from "./teams.module.css";

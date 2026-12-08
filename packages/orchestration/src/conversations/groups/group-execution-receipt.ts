@@ -1,6 +1,6 @@
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
-import type { GroupExecutionReceipt } from "@pibot/protocol-base";
-import { MessagesRepo } from "@pibot/storage";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import type { GroupExecutionReceipt } from "@b4drobot/protocol-base";
+import { MessagesRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { completedReplacement } from "./group-workflow-lineage.ts";
 

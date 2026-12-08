@@ -1,4 +1,4 @@
-import { IdSchema, TimezoneSchema } from "@pibot/protocol-base";
+import { IdSchema, TimezoneSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { RoutinePartialDraftSchema, RoutineTriggerInputSchema } from "../definitions/entities.ts";
 

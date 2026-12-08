@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createConnection } from "node:net";
-import type { BackgroundControlSchema, BackgroundWire } from "@pibot/protocol/background";
-import { ACP_MAX_FRAME, RpcError, RpcErrorCodes } from "@pibot/protocol/background";
+import type { BackgroundControlSchema, BackgroundWire } from "@b4drobot/protocol/background";
+import { ACP_MAX_FRAME, RpcError, RpcErrorCodes } from "@b4drobot/protocol/background";
 import type { z } from "zod";
 import { createBackgroundHeartbeat } from "./background-heartbeat.ts";
 import { framedSocket } from "./background-wire.ts";

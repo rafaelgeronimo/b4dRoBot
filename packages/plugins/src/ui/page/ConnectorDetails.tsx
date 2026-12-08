@@ -6,7 +6,7 @@ import {
   type Connector,
   type ConnectorAccess,
   ConnectorFailureCodeSchema,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   hostPlatform,
   type Peer,
@@ -17,8 +17,8 @@ import {
   useRpcEvent,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Icon } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { operationPending, type useConnectorOperations } from "../shell/operations.ts";
 import { useConnectorAction, useConnectorPage, useConnectorRead } from "../shell/remote.ts";

@@ -1,4 +1,4 @@
-import { rateKey } from "@pibot/link/room";
+import { rateKey } from "@b4drobot/link/room";
 import type { RateLimitBinding, RelayEnv } from "./types.ts";
 
 async function bindingAllows(binding: RateLimitBinding | undefined, key: string) {

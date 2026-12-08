@@ -1,4 +1,4 @@
-import { ImportSourceSchema, type Message } from "@pibot/protocol";
+import { ImportSourceSchema, type Message } from "@b4drobot/protocol";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Text, View } from "react-native";

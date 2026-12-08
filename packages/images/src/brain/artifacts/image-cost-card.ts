@@ -4,8 +4,8 @@ import type {
   ImageMode,
   ImageModelInfo,
   ImageUnitPrice,
-} from "@pibot/images-contract/full";
-import { mediaEn, mediaZh } from "@pibot/images-contract/i18n";
+} from "@b4drobot/images-contract/full";
+import { mediaEn, mediaZh } from "@b4drobot/images-contract/i18n";
 
 export function imageCostCard(
   options: ImageGenerationOptions,

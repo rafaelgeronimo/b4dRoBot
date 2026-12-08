@@ -2,15 +2,15 @@ import type {
   ChatConfirmation,
   QueueInput,
   UserMessageDisplay,
-} from "@pibot/brain/orchestration-kit";
-import { abortable, restoreWorkflow, userMessageUsage } from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
+import { abortable, restoreWorkflow, userMessageUsage } from "@b4drobot/brain/orchestration-kit";
 import {
   GroupDecisionCategorySchema,
   RpcError,
   type Run,
   UserQuestionPauseSchema,
-} from "@pibot/protocol-base";
-import { MessagesRepo, RunRecoveryRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { MessagesRepo, RunRecoveryRepo, transaction } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { stepExecution } from "./group-workflow-execution.ts";

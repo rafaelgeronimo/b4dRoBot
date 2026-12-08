@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { RegisterRpc, SkillsPort } from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { RegisterRpc, SkillsPort } from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   BUILTIN_MAX_BOTS,
   BUILTIN_MAX_GROUPS,
@@ -17,16 +17,16 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import type { Redactor } from "@b4drobot/secrets";
 import {
   activeBotNameKeys,
   BotsRepo,
   PermissionsRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
-import { builtinEn, builtinZh } from "@pibot/teams-contract/i18n";
+} from "@b4drobot/storage";
+import { builtinEn, builtinZh } from "@b4drobot/teams-contract/i18n";
 import { BuiltinBaselinesRepo } from "../../store/baselines.ts";
 import { copyTeamSkills, createTeam, skillCounts } from "../teams/team-create.ts";
 import { parseTeamEntries, tightenTemplate } from "../teams/team-import.ts";
@@ -56,7 +56,7 @@ interface Models {
 type RoutingInstall = { version: number; guard(): void };
 
 /**
- * Built-ins are `.pibot` folders read by the same code as a user's import, and every way of
+ * Built-ins are `.b4drobot` folders read by the same code as a user's import, and every way of
  * creating from them (new Bot from a role, a group template, the welcome wizard and settings by
  * profession) ends in the same `createTeam` step: permissions only tightened, one transaction for
  * Bots, groups and welcome messages, skill packages copied after the commit.

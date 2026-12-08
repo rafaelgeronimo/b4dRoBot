@@ -1,6 +1,6 @@
-import type { Connector, ConnectorTool } from "@pibot/plugins-contract/full";
-import { SettingsLine, SettingsRow, SettingsSection, useSettings } from "@pibot/renderer-kit";
-import { Chip, SegmentedControl, Switch } from "@pibot/ui";
+import type { Connector, ConnectorTool } from "@b4drobot/plugins-contract/full";
+import { SettingsLine, SettingsRow, SettingsSection, useSettings } from "@b4drobot/renderer-kit";
+import { Chip, SegmentedControl, Switch } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import type { useConnectorPage } from "../../shell/remote.ts";
 import { ConnectorFeedback, ConnectorPagination } from "../ConnectorFeedback.tsx";

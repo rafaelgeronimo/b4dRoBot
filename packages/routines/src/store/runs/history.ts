@@ -4,7 +4,7 @@ import {
   type RoutineHistoryQuery,
   RoutineHistoryQuerySchema,
   RoutineHistoryViewSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 // Project only public run fields: drafts, ownership tokens and SDK files are never read here.
 const columns = `r.id,r.routine_id AS routineId,r.bot_id AS botId,r.trigger_id AS triggerId,

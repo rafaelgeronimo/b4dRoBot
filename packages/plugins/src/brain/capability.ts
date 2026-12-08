@@ -1,4 +1,4 @@
-import { createConnectorConnectionFactory } from "@pibot/agent";
+import { createConnectorConnectionFactory } from "@b4drobot/agent";
 import {
   abortable,
   activeGroup,
@@ -6,8 +6,8 @@ import {
   type ConnectorsPort,
   type PluginSkillsHost,
   type SkillsPort,
-} from "@pibot/brain/kit";
-import type { Plugin } from "@pibot/plugin-sdk";
+} from "@b4drobot/brain/kit";
+import type { Plugin } from "@b4drobot/plugin-sdk";
 import {
   CONNECTION_HEALTH_PORT,
   type ConnectionHealthPort,
@@ -17,9 +17,9 @@ import {
   DiscoverySourceIdSchema as OriginToolSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { dangerousReasons } from "@pibot/policy";
-import { BotsRepo, DiagnosticsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { dangerousReasons } from "@b4drobot/policy";
+import { BotsRepo, DiagnosticsRepo, transaction } from "@b4drobot/storage";
 import { restoreFirstUseConfirmation } from "../store/connection-confirmation-restore.ts";
 import { migrateConnectionAccess } from "../store/connection-migration.ts";
 import {
@@ -439,7 +439,7 @@ export function pluginsCapability(
       // The tools read the same assignment the RPC tables manage, so revoking a source
       // stops the next call; the prompt only needs names, which the kernel asks for per model call.
       const knowledgeContext = {
-        executor: (tool: string, run: import("@pibot/brain/kit").ToolExecutor) =>
+        executor: (tool: string, run: import("@b4drobot/brain/kit").ToolExecutor) =>
           ctx.tools.executor(tool, run),
         local,
         logger: ctx.logger,
@@ -588,7 +588,7 @@ export function pluginsCapability(
         }),
       );
       ctx.rpc.handle("plugins.available", (params) => Promise.resolve(summaryPage(params)));
-      // The default Pi's health check lists failed connections and offers the same restart as
+      // The default RoBot's health check lists failed connections and offers the same restart as
       // "Test connection"; names are redacted like everywhere else they are shown.
       const failedView = (connector: Connector): FailedConnection => ({
         id: connector.id,

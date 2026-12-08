@@ -52,13 +52,13 @@ export function windowsBrowserExtensionPlatform(): BrowserExtensionPlatform {
       const path = join(dataDir, "browser-extension", "native-host.cmd");
       await mkdir(dirname(path), { recursive: true });
       // %* keeps the browser's own arguments (origin and window handle) after ours.
-      const flags = extraArgs ?? ["--pibot-browser-native-host"];
+      const flags = extraArgs ?? ["--b4drobot-browser-native-host"];
       const args = [quote(executable), ...(entry ? [quote(entry)] : []), ...flags.map(quote)];
       // Switch cmd.exe to UTF-8 silently so non-ASCII user profile paths do not corrupt while
       // leaving stdout completely untouched for the binary native-messaging stream.
       await writeFile(
         path,
-        `@echo off\r\nchcp 65001 >nul 2>&1\r\nset "PIBOT_DATA_DIR=${batchEnv(dataDir)}"\r\n${args.join(" ")} %*\r\n`,
+        `@echo off\r\nchcp 65001 >nul 2>&1\r\nset "B4DROBOT_DATA_DIR=${batchEnv(dataDir)}"\r\n${args.join(" ")} %*\r\n`,
       );
       return path;
     },

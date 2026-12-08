@@ -1,12 +1,12 @@
-import { type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   OFFLINE_MAX_PROVIDERS,
   OFFLINE_MAX_VIEW_MODELS,
   type OfflineDeviceView,
   OfflineDeviceViewSchema,
   OfflineMethods,
-} from "@pibot/remote-contract";
-import { AuditRepo, BotsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/remote-contract";
+import { AuditRepo, BotsRepo, transaction } from "@b4drobot/storage";
 import { RemoteOfflineRepo } from "../../store/index.ts";
 import type { RemoteResources } from "../runtime/context.ts";
 import { OfflineImport } from "./import.ts";
@@ -35,7 +35,7 @@ export class RemoteOfflineService {
   runnerControl?: (
     id: string,
     after?: string,
-  ) => Promise<import("@pibot/protocol").MethodResults["remote.runnerControl.pull"]>;
+  ) => Promise<import("@b4drobot/protocol").MethodResults["remote.runnerControl.pull"]>;
   readonly repo: RemoteOfflineRepo;
   private readonly models: OfflineModels;
   private readonly snapshots: OfflineSnapshots;
@@ -205,7 +205,7 @@ export class RemoteOfflineService {
   ) {
     this.phone(deviceId);
     if (method === "remote.runnerControl.pull") {
-      const { RunnerControlMethods } = await import("@pibot/remote-contract");
+      const { RunnerControlMethods } = await import("@b4drobot/remote-contract");
       const params = RunnerControlMethods[method].params.parse(input);
       if (!this.runnerControl)
         throw new RpcError(RpcErrorCodes.unsupported, "runner_control_unsupported");

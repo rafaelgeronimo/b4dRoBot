@@ -11,7 +11,7 @@ describe("brain environment", () => {
       BRAIN_AUTH_ENV_NAMES.map((name) => [name, "fake"]),
     );
     Object.assign(env, {
-      PIBOT_DATA_DIR: join("root", "data"),
+      B4DROBOT_DATA_DIR: join("root", "data"),
       HOME: "keep-home",
       HTTPS_PROXY: "keep-proxy",
       PI_CODING_AGENT_DIR: "foreign",
@@ -41,7 +41,7 @@ describe("brain environment", () => {
       ]),
     );
   });
-  it("requires an explicit Pi Bot data directory", () => {
+  it("requires an explicit b4dRoBot data directory", () => {
     expect(() => sanitizeBrainEnv({})).toThrow("dataDir");
   });
 });

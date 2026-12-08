@@ -6,7 +6,7 @@ import {
   ReviewFindingSchema,
   type ReviewSummary,
   ReviewSummarySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { ManagedIdentitySchema } from "../workspace/managed-worktrees.ts";
 

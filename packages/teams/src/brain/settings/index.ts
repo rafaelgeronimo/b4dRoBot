@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { CapabilityContext, ToolExecutor, ToolRunContext } from "@pibot/brain/kit";
-import { mainDirectRun } from "@pibot/brain/kit";
-import { createTranslator, policyReasonKey } from "@pibot/i18n";
-import { piSettingsTools } from "@pibot/teams-contract";
+import type { CapabilityContext, ToolExecutor, ToolRunContext } from "@b4drobot/brain/kit";
+import { mainDirectRun } from "@b4drobot/brain/kit";
+import { createTranslator, policyReasonKey } from "@b4drobot/i18n";
+import { piSettingsTools } from "@b4drobot/teams-contract";
 import { settingsCard } from "./cards.ts";
 import { readMediaModels } from "./media-models.ts";
 import {
@@ -121,7 +121,7 @@ export function registerPiSettings(ctx: CapabilityContext) {
                   botId: context.botId,
                   runId: context.runId,
                   kind: "pi.settings_changed",
-                  summary: "Pi changed a setting / Pi 修改了设置",
+                  summary: "RoBot changed a setting / RoBot 修改了设置",
                   detail: {
                     actor: "user",
                     reasonCode: "settings_change_applied",

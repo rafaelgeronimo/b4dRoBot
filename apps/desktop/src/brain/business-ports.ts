@@ -1,4 +1,4 @@
-import { type Port, RpcErrorCodes } from "@pibot/protocol";
+import { type Port, RpcErrorCodes } from "@b4drobot/protocol";
 import { z } from "zod";
 
 const RequestSchema = z.strictObject({
@@ -17,9 +17,9 @@ const acpMethodNames = Object.freeze([
   "topics.acp.attach",
   "topics.workplace.update",
   "topics.archive",
-  // Only for topics the ACP translator itself just created (session _meta pibot/yolo).
+  // Only for topics the ACP translator itself just created (session _meta b4drobot/yolo).
   "conversations.yolo.set",
-  // Same scope: ACP task topics only (session _meta pibot/autocheck).
+  // Same scope: ACP task topics only (session _meta b4drobot/autocheck).
   "autoCheck.conversation.set",
   // The session "model" option (list configured models; change only a Bot's model).
   "models.list",

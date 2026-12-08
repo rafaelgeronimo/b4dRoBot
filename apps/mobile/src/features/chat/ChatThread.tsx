@@ -3,14 +3,14 @@ import {
   type LiveRunActivity,
   type ReplyReceiptPosition,
   replyReceiptPositions,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import {
   type Approval,
   answeredOnPhone,
   attachmentContinuationOf,
   type ChatDependencyNotice,
   type Message,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import {
   memo,

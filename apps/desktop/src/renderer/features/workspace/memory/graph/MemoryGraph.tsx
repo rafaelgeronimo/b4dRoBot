@@ -3,10 +3,10 @@ import {
   memoryGraphShown,
   memoryGraphTone,
   memoryGraphTypes,
-} from "@pibot/client-core";
-import type { MemoryGraphEdge, MemoryGraphNode } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { MemoryGraphEdge, MemoryGraphNode } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useMemo, useState } from "react";
 import { MemoryGraphDetail } from "./MemoryGraphDetail.tsx";
 import { MemoryGraphPlot } from "./MemoryGraphPlot.tsx";

@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcError } from "@pibot/plugins-contract/full";
-import { knowledgeZh } from "@pibot/plugins-contract/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcError } from "@b4drobot/plugins-contract/full";
+import { knowledgeZh } from "@b4drobot/plugins-contract/i18n";
 import { connectorError } from "../../shell/remote.ts";
 
 /** Wire codes carry their namespace (`knowledge_vault_changed`); the copy table keeps the tail. */

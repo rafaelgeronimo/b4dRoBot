@@ -3,9 +3,9 @@ import type {
   BrowserSessionPort,
   BrowserViewHost,
   RegisterRpc,
-} from "@pibot/brain/kit";
-import { normalizeAddress, siteOf } from "@pibot/brain/kit";
-import type { BrowserRemoteActor, BrowserRemoteView } from "@pibot/browser-contract/full";
+} from "@b4drobot/brain/kit";
+import { normalizeAddress, siteOf } from "@b4drobot/brain/kit";
+import type { BrowserRemoteActor, BrowserRemoteView } from "@b4drobot/browser-contract/full";
 import {
   type BrowserInputEvent,
   type BrowserState,
@@ -17,9 +17,9 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
-import type { AuditRepo } from "@pibot/storage";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
+import type { AuditRepo } from "@b4drobot/storage";
 import { toHostInput } from "./browser-input.ts";
 
 interface Takeover {

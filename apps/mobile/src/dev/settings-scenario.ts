@@ -1,4 +1,4 @@
-import { createPeer, Events, Methods, type Port, RpcError } from "@pibot/protocol";
+import { createPeer, Events, Methods, type Port, RpcError } from "@b4drobot/protocol";
 import {
   addMember,
   createGroup,

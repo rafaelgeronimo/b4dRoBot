@@ -6,7 +6,7 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 /** Answers one desktop call; throw an RpcError whose message is a phone error code. */
 export type DesktopCallHandler = (

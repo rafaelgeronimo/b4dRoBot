@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
-import { ExecError } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
+import { ExecError } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
 import type { PreparedTool } from "../../core/local-types.ts";
 import { runPermissionSources, runPermissions } from "../../core/run-permissions.ts";
 import { createReadPathBoundary } from "./local-read-boundary.ts";

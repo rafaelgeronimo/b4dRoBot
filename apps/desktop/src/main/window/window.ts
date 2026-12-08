@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
-import type { Logger } from "@pibot/observability";
-import { SKILL_DROP_CHANNEL, SkillDropPathsSchema } from "@pibot/protocol-base/desktop-bridge";
+import type { Logger } from "@b4drobot/observability";
+import { SKILL_DROP_CHANNEL, SkillDropPathsSchema } from "@b4drobot/protocol-base/desktop-bridge";
 import { app, BrowserWindow, ipcMain, nativeTheme, shell } from "electron";
 import {
   RENDERER_RECOVERY_CHANNEL,
@@ -40,7 +40,7 @@ export function createWindow(options: {
     minWidth: 960,
     minHeight: 640,
     show: false,
-    // The product name, as in every translation table; @pibot/i18n is not loaded yet.
+    // The product name, as in every translation table; @b4drobot/i18n is not loaded yet.
     title: app.getName(),
     backgroundColor: colors.background,
     webPreferences: {
@@ -134,7 +134,7 @@ export function createWindow(options: {
         );
       if (action === "labels") {
         // Loaded on demand: the window must not wait for both translation tables.
-        const { en, zh } = await import("@pibot/i18n");
+        const { en, zh } = await import("@b4drobot/i18n");
         return { zh: pickStartupLabels(zh), en: pickStartupLabels(en) };
       }
       if (action === "read") return await snapshot.read();
@@ -213,7 +213,7 @@ export function createWindow(options: {
       }),
     );
   };
-  ipcMain.on("pibot:startup-timing", requestTiming);
+  ipcMain.on("b4drobot:startup-timing", requestTiming);
   let shown = false;
   let showFallbackTimer: ReturnType<typeof setTimeout> | undefined;
   const showOnce = (trigger: "ready_to_show" | "first_screen" | "did_finish_load" | "timeout") => {
@@ -262,7 +262,7 @@ export function createWindow(options: {
     // already painted its first screen here, so showing carries no white flash.
     if (!shown) showOnce("first_screen");
   };
-  ipcMain.on("pibot:first-screen-ready", firstScreenReady);
+  ipcMain.on("b4drobot:first-screen-ready", firstScreenReady);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const save = () => options.saveBounds(window.getNormalBounds());
   const scheduleSave = () => {
@@ -374,8 +374,8 @@ export function createWindow(options: {
     ipcMain.removeHandler(SKILL_DROP_CHANNEL);
     ipcMain.off(RENDERER_RECOVERY_CHANNEL, onRecovery);
     skillDrops.clear();
-    ipcMain.off("pibot:startup-timing", requestTiming);
-    ipcMain.off("pibot:first-screen-ready", firstScreenReady);
+    ipcMain.off("b4drobot:startup-timing", requestTiming);
+    ipcMain.off("b4drobot:first-screen-ready", firstScreenReady);
     nativeTheme.off("updated", updateTheme);
     clearTimeout(timer);
     clearTimeout(reloadTimer);

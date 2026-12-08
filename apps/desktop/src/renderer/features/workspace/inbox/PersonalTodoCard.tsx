@@ -1,6 +1,6 @@
-import { type PersonalTodo, PersonalTodoStickers } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import { type PersonalTodo, PersonalTodoStickers } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./inbox.module.css";
 import { PersonalTodoEditor } from "./PersonalTodoEditor.tsx";

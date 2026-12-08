@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/protocol-base",
+  "name": "@b4drobot/protocol-base",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "cross"
   },
   "exports": {

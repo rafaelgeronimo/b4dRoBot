@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import type { ChatSession } from "./session.ts";
 
 export async function start(this: ChatSession) {

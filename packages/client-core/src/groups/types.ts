@@ -1,4 +1,9 @@
-import type { DraftTopicOptions, EventPayloads, FolderSelection, Message } from "@pibot/protocol";
+import type {
+  DraftTopicOptions,
+  EventPayloads,
+  FolderSelection,
+  Message,
+} from "@b4drobot/protocol";
 import type { RequestError } from "../chat/types.ts";
 
 export interface Snapshot {

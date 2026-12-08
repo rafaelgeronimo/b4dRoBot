@@ -1,10 +1,10 @@
-import type { ExecutionTarget, FileContext } from "@pibot/execution";
-import { ExecError } from "@pibot/execution";
+import type { ExecutionTarget, FileContext } from "@b4drobot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   RunnerBinaryPublicationSchema,
   RunnerFileRequestSchema,
   runnerFileResultSchemas,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   fileContext,
   fileInput,

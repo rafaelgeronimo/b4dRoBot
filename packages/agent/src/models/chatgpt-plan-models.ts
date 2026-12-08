@@ -1,5 +1,5 @@
+import { defaultModelFor } from "@b4drobot/protocol-base";
 import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
-import { defaultModelFor } from "@pibot/protocol-base";
 
 /**
  * The ChatGPT plan's chat model ids (pi's ChatGPT-backend `openai-codex` catalog,

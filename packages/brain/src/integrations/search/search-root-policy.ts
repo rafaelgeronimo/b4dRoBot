@@ -1,5 +1,5 @@
-import type { EvaluationInput, PolicyResult } from "@pibot/policy";
-import { explainPolicyResult } from "@pibot/policy";
+import type { EvaluationInput, PolicyResult } from "@b4drobot/policy";
+import { explainPolicyResult } from "@b4drobot/policy";
 import type { LocalService } from "../../local-service.ts";
 
 /**

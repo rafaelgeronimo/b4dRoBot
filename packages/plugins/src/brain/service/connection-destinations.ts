@@ -1,5 +1,5 @@
-import type { ConnectionDestination } from "@pibot/plugins-contract/full";
-import { ConnectionDestinationSchema } from "@pibot/plugins-contract/full";
+import type { ConnectionDestination } from "@b4drobot/plugins-contract/full";
+import { ConnectionDestinationSchema } from "@b4drobot/plugins-contract/full";
 import type { ConnectionActivityRepo, ConnectorsRepo, PluginsRepo } from "../../store/index.ts";
 import type { PluginRegistry } from "../apps/registry.ts";
 import { connectorWebsites } from "./connector-network.ts";

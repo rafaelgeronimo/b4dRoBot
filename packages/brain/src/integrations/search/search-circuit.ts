@@ -1,4 +1,4 @@
-import { DuckDuckGoError, isProxyFailure } from "@pibot/execution";
+import { DuckDuckGoError, isProxyFailure } from "@b4drobot/execution";
 
 export class SearchCooldownError extends DuckDuckGoError {}
 

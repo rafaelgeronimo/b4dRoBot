@@ -1,8 +1,8 @@
 // What is really alive right now, read from the services that own it (not from the database):
 // the run queue's entries, the approval waiters, the background jobs this process owns.
 import { createHash } from "node:crypto";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import type { PiHealthItem } from "@pibot/teams-contract";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import type { PiHealthItem } from "@b4drobot/teams-contract";
 
 export interface LiveState {
   /** Runs a queue entry owns (queued, running or still draining). */

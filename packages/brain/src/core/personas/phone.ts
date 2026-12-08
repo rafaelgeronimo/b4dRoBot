@@ -1,5 +1,5 @@
-import type { LocalToolDefinition } from "@pibot/agent";
-import type { Bot, CapabilityToolRegistry, ModelInfo } from "@pibot/protocol-base";
+import type { LocalToolDefinition } from "@b4drobot/agent";
+import type { Bot, CapabilityToolRegistry, ModelInfo } from "@b4drobot/protocol-base";
 import { botSystemPrompt } from "./bot.ts";
 import { phonePrompts } from "./prompts/phone.ts";
 

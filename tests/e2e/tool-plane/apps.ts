@@ -126,7 +126,7 @@ for (const [index, item] of cases.entries()) {
   };
   const plugin = {
     id: pluginId,
-    pluginId: `pibot.${item.app}`,
+    pluginId: `b4drobot.${item.app}`,
     version: "1",
     digest: "a".repeat(64),
     revision: 1,

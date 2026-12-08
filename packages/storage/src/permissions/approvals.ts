@@ -9,7 +9,7 @@ import {
   ApprovalSchema,
   type BotPage,
   type KernelMethodParams,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { visibleImport, visibleImportedRows } from "../conversations/conversations.ts";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";
@@ -23,7 +23,7 @@ const columns = `id, bot_id AS botId, run_id AS runId, message_id AS messageId, 
   tool_call_id AS toolCallId, category, risk, request, status, remembered,
   source,routine_run_id AS routineRunId,created_at AS createdAt, resolved_at AS resolvedAt, expires_at AS expiresAt`;
 // Pending cards nothing else keeps: paused chat cards, send drafts and parked routine gates each
-// have their own recovery. Startup recovery and the default Pi's repair share this one predicate.
+// have their own recovery. Startup recovery and the default RoBot's repair share this one predicate.
 const RECOVERABLE = `NOT EXISTS(SELECT 1 FROM chat_approval_pauses p WHERE p.approval_id=approvals.id) AND NOT EXISTS(SELECT 1 FROM send_drafts d WHERE d.approval_id=approvals.id) AND NOT EXISTS(SELECT 1 FROM parked_unattended_runs p WHERE p.id=approvals.routine_run_id)`;
 // A task thread belongs to the topic that created it, even after the task has finished.
 const groupTopics = `SELECT c.id, t.id AS topicId, t.archived_at AS archivedAt

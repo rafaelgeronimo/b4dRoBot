@@ -1,7 +1,7 @@
 // Shares the owner-scoped memory list between profile, project and About You views.
-import type { MemoryMaintenanceStatus, MemoryOwner } from "@pibot/protocol";
-import { SettingsSection, useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile, SegmentedControl, TextField } from "@pibot/ui";
+import type { MemoryMaintenanceStatus, MemoryOwner } from "@b4drobot/protocol";
+import { SettingsSection, useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile, SegmentedControl, TextField } from "@b4drobot/ui";
 import { MemoryFallbackNotice } from "../MemoryFallbackNotice.tsx";
 import { MemoryMaintenanceNotice } from "../MemoryMaintenanceNotice.tsx";
 import { MemoryProposalReview } from "../MemoryProposalReview.tsx";

@@ -22,7 +22,7 @@ const workspacePackages = Object.keys(
       dependencies: Record<string, string>;
     }
   ).dependencies,
-).filter((name) => name.startsWith("@pibot/"));
+).filter((name) => name.startsWith("@b4drobot/"));
 const ooxmlAssets = dirname(createRequire(import.meta.url).resolve("@silurus/ooxml/docx"));
 const pdfAssets = dirname(createRequire(import.meta.url).resolve("pdfjs-dist/package.json"));
 
@@ -30,7 +30,7 @@ const pdfAssets = dirname(createRequire(import.meta.url).resolve("pdfjs-dist/pac
 // chunk boundary. Its regex otherwise treats a string ending in `import` as a
 // static import and can insert the shim inside a following string literal.
 /** Entries started as child processes on the helper Node, never inside Electron. */
-const includeLocalGmail = process.env.PIBOT_LOCAL_GMAIL === "1";
+const includeLocalGmail = process.env.B4DROBOT_LOCAL_GMAIL === "1";
 const CHILD_NODE_ENTRIES = [
   "sandbox-doctor",
   "sandbox-host",
@@ -41,7 +41,7 @@ const CHILD_NODE_ENTRIES = [
   "plugin-image-inspiration-server",
   ...(includeLocalGmail ? ["plugin-gmail-server"] : []),
   "linux-sandbox-check",
-  "pibot-mcp-bridge",
+  "b4drobot-mcp-bridge",
   "browser-native-host",
 ];
 
@@ -70,13 +70,13 @@ function buildCommit() {
 export default defineConfig(({ command }) => ({
   main: {
     define: {
-      __PIBOT_DEV_BUILD__: JSON.stringify(command === "serve"),
-      __PIBOT_DEVTOOLS_BUILD__: JSON.stringify(process.env.PIBOT_DEVTOOLS === "1"),
-      __PIBOT_COMMIT__: JSON.stringify(buildCommit()),
+      __B4DROBOT_DEV_BUILD__: JSON.stringify(command === "serve"),
+      __B4DROBOT_DEVTOOLS_BUILD__: JSON.stringify(process.env.B4DROBOT_DEVTOOLS === "1"),
+      __B4DROBOT_COMMIT__: JSON.stringify(buildCommit()),
     },
     plugins: [
       {
-        name: "pibot-startup-fingerprint",
+        name: "b4drobot-startup-fingerprint",
         generateBundle(_options, bundle) {
           const hash = createHash("sha256");
           for (const name of Object.keys(bundle).sort()) {
@@ -96,7 +96,7 @@ export default defineConfig(({ command }) => ({
         // Option a: these entries run on the bundled helper Node, which cannot read
         // app.asar. Record each one's chunk and third-party closure so packaging can unpack
         // exactly that (package-options.ts childNodeUnpack), plus the ESM marker plain Node needs.
-        name: "pibot-child-node-entries",
+        name: "b4drobot-child-node-entries",
         generateBundle(_options, bundle) {
           const files = new Set<string>();
           const packages = new Set<string>();
@@ -129,7 +129,7 @@ export default defineConfig(({ command }) => ({
         },
       },
       {
-        name: "pibot-third-party",
+        name: "b4drobot-third-party",
         closeBundle() {
           mkdirSync(source("out"), { recursive: true });
           writeFileSync(
@@ -139,7 +139,7 @@ export default defineConfig(({ command }) => ({
         },
       },
       {
-        name: "pibot-plugins",
+        name: "b4drobot-plugins",
         closeBundle() {
           const target = source("out/plugins");
           const root = source("../plugins");
@@ -153,8 +153,8 @@ export default defineConfig(({ command }) => ({
               if (!includeLocalGmail && parts[0] === "gmail") return false;
               if (parts.length === 1) return true;
               return (
-                parts[1] === "pibot.json" ||
-                (includeLocalGmail && parts[0] === "gmail" && parts[1] === "pibot.local.json") ||
+                parts[1] === "b4drobot.json" ||
+                (includeLocalGmail && parts[0] === "gmail" && parts[1] === "b4drobot.local.json") ||
                 parts[1] === ".mcp.json" ||
                 parts[1] === ".claude-plugin" ||
                 parts[1] === "skills" ||
@@ -166,7 +166,7 @@ export default defineConfig(({ command }) => ({
         },
       },
       {
-        name: "pibot-node-dependencies",
+        name: "b4drobot-node-dependencies",
         enforce: "pre",
         async resolveId(id, importer) {
           if (!importer || !isThirdPartyRuntimeDependency(id)) return null;
@@ -183,7 +183,7 @@ export default defineConfig(({ command }) => ({
         // electron-builder drops *.d.ts from node_modules, so the semantic worker's TypeScript
         // standard library (read by hash in packages/execution/src/semantic/service.ts) ships
         // beside the bundle instead; packaged apps had none and every query failed (ENOENT).
-        name: "pibot-typescript-lib",
+        name: "b4drobot-typescript-lib",
         closeBundle() {
           const lib = join(
             dirname(
@@ -201,7 +201,7 @@ export default defineConfig(({ command }) => ({
         },
       },
       {
-        name: "pibot-migrations",
+        name: "b4drobot-migrations",
         closeBundle() {
           // A previous branch may have copied migrations absent from this checkout.
           rmSync(source("out/migrations"), { recursive: true, force: true });
@@ -214,7 +214,7 @@ export default defineConfig(({ command }) => ({
       {
         // Read-only roles, group templates, professions and skills; brain resolves
         // `../builtin/` from its bundle in out/main, as the store does for migrations.
-        name: "pibot-builtin",
+        name: "b4drobot-builtin",
         closeBundle() {
           copyMinimalBuiltin(source("../../packages/teams/builtin"), source("out/builtin"));
         },
@@ -222,8 +222,8 @@ export default defineConfig(({ command }) => ({
     ],
     build: {
       // Every workspace package is TypeScript source: bundle all of them into main. An external
-      // @pibot/* import is loaded by Node at runtime and fails in strip-only mode (2026-10-21:
-      // @pibot/plugins/host crashed the background owner while renderer smoke stayed green).
+      // @b4drobot/* import is loaded by Node at runtime and fails in strip-only mode (2026-10-21:
+      // @b4drobot/plugins/host crashed the background owner while renderer smoke stayed green).
       externalizeDeps: { exclude: workspacePackages },
       rollupOptions: {
         input: desktopMainInputs(source("."), includeLocalGmail),
@@ -239,7 +239,7 @@ export default defineConfig(({ command }) => ({
   preload: {
     plugins: [
       {
-        name: "pibot-isolated-preloads",
+        name: "b4drobot-isolated-preloads",
         buildStart() {
           for (const entry of [
             "attachments",
@@ -292,11 +292,11 @@ export default defineConfig(({ command }) => ({
     },
   },
   renderer: {
-    define: { __PIBOT_COMMIT__: JSON.stringify(buildCommit()) },
+    define: { __B4DROBOT_COMMIT__: JSON.stringify(buildCommit()) },
     optimizeDeps: { exclude: ["@silurus/ooxml"] },
     plugins: [
       {
-        name: "pibot-ooxml-assets",
+        name: "b4drobot-ooxml-assets",
         configureServer(server) {
           server.middlewares.use("/ooxml", (request, response, next) => {
             const path = request.url?.split("?")[0] ?? "";
@@ -320,7 +320,7 @@ export default defineConfig(({ command }) => ({
         },
       },
       {
-        name: "pibot-pdf-assets",
+        name: "b4drobot-pdf-assets",
         configureServer(server) {
           server.middlewares.use("/pdf/assets", (request, response, next) => {
             const path = request.url?.split("?")[0] ?? "";

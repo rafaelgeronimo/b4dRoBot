@@ -72,7 +72,7 @@ export async function connectionUpgradeAcceptance(exercise: Exercise) {
     // Edits this fixture's stopped database, then starts the brain on it again.
     const restart = async (edit: (db: DatabaseSync) => void) => {
       await f.stop();
-      const db = new DatabaseSync(join(f.root, "data", "pibot.db"));
+      const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"));
       try {
         db.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; BEGIN");
         edit(db);

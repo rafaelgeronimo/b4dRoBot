@@ -51,7 +51,7 @@ describe("external link allowlist", () => {
     "javascript:alert(1)",
     "data:text/html,x",
     "mailto:test@example.com",
-    "pibot://x",
+    "b4drobot://x",
     "invalid",
     "https://user:secret@example.com/",
   ])("rejects %s", (url) => {
@@ -61,26 +61,26 @@ describe("external link allowlist", () => {
 
 describe("login items", () => {
   it("generates a desktop entry with quoted paths and literal field-code characters", () => {
-    const file = autostartFile("/opt/Pi Bot/pi%bot", ["/project/Pi Bot"]);
-    expect(file).toContain('Exec="/opt/Pi Bot/pi%%bot" "/project/Pi Bot"\n');
-    expect(file).toContain("Type=Application\nName=Pi Bot\n");
+    const file = autostartFile("/opt/b4dRoBot/pi%bot", ["/project/b4dRoBot"]);
+    expect(file).toContain('Exec="/opt/b4dRoBot/pi%%bot" "/project/b4dRoBot"\n');
+    expect(file).toContain("Type=Application\nName=b4dRoBot\n");
     expect(file).toContain("Terminal=false\n");
     expect(() => autostartFile("bad\nExec=evil")).toThrow();
   });
   it("writes and removes Linux autostart in XDG_CONFIG_HOME", async () => {
-    const directory = await mkdtemp(join(tmpdir(), "pibot-t10-"));
+    const directory = await mkdtemp(join(tmpdir(), "b4drobot-t10-"));
     try {
       const options = {
         platform: "linux" as const,
         openAtLogin: true,
         homedir: "unused",
         env: { XDG_CONFIG_HOME: directory },
-        executable: "/opt/Pi Bot/pi-bot",
+        executable: "/opt/b4dRoBot/b4drobot",
         args: [],
         setNative: vi.fn(),
       };
       await setLoginItem(options);
-      const file = join(directory, "autostart", "pi-bot.desktop");
+      const file = join(directory, "autostart", "b4drobot.desktop");
       expect(await readFile(file, "utf8")).toBe(autostartFile(options.executable));
       await setLoginItem({ ...options, openAtLogin: false });
       await expect(readFile(file)).rejects.toMatchObject({ code: "ENOENT" });
@@ -109,7 +109,7 @@ describe("login items", () => {
         openAtLogin: true,
         homedir: "unused",
         env: {},
-        executable: "pibot",
+        executable: "b4drobot",
         args: [],
         setNative: vi.fn(),
       }),

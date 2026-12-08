@@ -1,9 +1,9 @@
 // The repair card (A98 manager-card look): exactly what will change and what cannot be undone,
-// and which repairs must show it even under Pi's "always" level or YOLO.
-import type { CapabilityContext, ToolCardDescriber, ToolMustAsk } from "@pibot/brain/kit";
-import type { ApprovalFact } from "@pibot/protocol";
-import { BotsRepo } from "@pibot/storage";
-import type { PiHealthItem } from "@pibot/teams-contract";
+// and which repairs must show it even under RoBot's "always" level or YOLO.
+import type { CapabilityContext, ToolCardDescriber, ToolMustAsk } from "@b4drobot/brain/kit";
+import type { ApprovalFact } from "@b4drobot/protocol";
+import { BotsRepo } from "@b4drobot/storage";
+import type { PiHealthItem } from "@b4drobot/teams-contract";
 import { type Language, say } from "../manager/lookup.ts";
 import { parseItemId } from "./repair.ts";
 import { listedReportItem, repairRequest, requestErrorText } from "./request.ts";
@@ -23,7 +23,7 @@ function place(item: PiHealthItem, language: Language) {
 
 export function repairCard(ctx: CapabilityContext): ToolCardDescriber {
   return (context, input, language) => {
-    const pi = new BotsRepo(ctx.db).getMain()?.name ?? "Pi";
+    const pi = new BotsRepo(ctx.db).getMain()?.name ?? "RoBot";
     const fallbackTitle = say(
       language,
       `${pi} 想修复一项卡住的状态`,

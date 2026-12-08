@@ -1,4 +1,4 @@
-import type { ExcelStyle } from "@pibot/protocol-base/office-ooxml";
+import type { ExcelStyle } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { encoder, escapeXml, parsePart } from "../xml.ts";
 import { addRelated, book, nextPart, relation } from "./model.ts";

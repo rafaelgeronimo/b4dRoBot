@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { OfficeCompareFormat, OfficeComparePort } from "@pibot/office-contract";
-import { containsPath } from "@pibot/policy";
-import type { ChangesDiff, MethodParams } from "@pibot/workspaces-contract/full";
+import type { OfficeCompareFormat, OfficeComparePort } from "@b4drobot/office-contract";
+import { containsPath } from "@b4drobot/policy";
+import type { ChangesDiff, MethodParams } from "@b4drobot/workspaces-contract/full";
 import { type ChangesScope, changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { prepare } from "../write/changes-write.ts";

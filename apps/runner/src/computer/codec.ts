@@ -1,5 +1,5 @@
-import type { ImageCodec, RawImage } from "@pibot/computer";
-import { ComputerError } from "@pibot/computer";
+import type { ImageCodec, RawImage } from "@b4drobot/computer";
+import { ComputerError } from "@b4drobot/computer";
 
 const MAX_PIXELS = 32_000_000;
 function size(width: number, height: number) {

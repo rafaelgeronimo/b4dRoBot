@@ -1,4 +1,4 @@
-import type { ShellDialog } from "@pibot/renderer-kit";
+import type { ShellDialog } from "@b4drobot/renderer-kit";
 
 /** Maintainers 2026-11-13: the sidebar ＋ menu opens these as dialogs over the current screen. */
 export const NEW_CHAT_DIALOG = "new-chat";

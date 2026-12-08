@@ -1,11 +1,11 @@
-import type { QueueInput, ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { QueueInput, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   GroupPlanLimitSchema,
   type KernelMethodParams,
   RpcError,
   UserQuestionPauseSchema,
-} from "@pibot/protocol-base";
-import { BotsRepo, MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import { waitPlanLimitSource } from "./group-plan-limit-wait.ts";
 import type { GroupService } from "./group-service.ts";
 import { progressOf } from "./group-workflow-progress.ts";

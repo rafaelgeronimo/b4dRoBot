@@ -1,12 +1,12 @@
-import type { LocalService, PreparedTool } from "@pibot/brain/kit";
+import type { LocalService, PreparedTool } from "@b4drobot/brain/kit";
 import {
   connectorPreauthIssue,
   routineSelectionFor,
   workplaceUnavailableReason,
-} from "@pibot/brain/kit";
-import { preauthInvalidReason } from "@pibot/policy";
-import { type RoutinePreauth, RpcError } from "@pibot/protocol";
-import { BotsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { preauthInvalidReason } from "@b4drobot/policy";
+import { type RoutinePreauth, RpcError } from "@b4drobot/protocol";
+import { BotsRepo } from "@b4drobot/storage";
 import { RoutinesRepo } from "../../store/index.ts";
 import { safeErrorDetails } from "../safe-error.ts";
 import { paidImageMatchesBot } from "../validation/validation.ts";

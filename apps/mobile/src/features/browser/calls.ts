@@ -1,4 +1,4 @@
-import type { RemoteBrowserInput } from "@pibot/protocol";
+import type { RemoteBrowserInput } from "@b4drobot/protocol";
 import type { Caller } from "../chat/controls/scope.ts";
 
 // Plain RPC sequences behind the phone's Bot browser view. The hook adds state and

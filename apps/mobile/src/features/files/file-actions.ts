@@ -48,7 +48,7 @@ const isImage = (name: string) => ["png", "jpg", "jpeg", "gif", "webp"].includes
 /** Other apps see the original file name, not the cache's random one; the copy is reused. */
 function namedCopy(uri: string, name: string) {
   const safe = name.replace(/[\\/:*?"<>|\p{Cc}\p{Cf}]/gu, "_").slice(-120) || "file";
-  const folder = new Directory(Paths.cache, "pibot-share");
+  const folder = new Directory(Paths.cache, "b4drobot-share");
   folder.create({ intermediates: true, idempotent: true });
   const target = new File(folder, safe);
   if (target.exists) target.delete();

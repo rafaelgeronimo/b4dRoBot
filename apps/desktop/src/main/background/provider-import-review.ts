@@ -1,10 +1,10 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   type ProviderImportDecision,
   type ProviderImportIntent,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { startBrainHost } from "../brain/brain-host.ts";
 
 type Brain = ReturnType<typeof startBrainHost>;

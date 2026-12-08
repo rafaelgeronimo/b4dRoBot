@@ -1,4 +1,4 @@
-import tokens from "@pibot/ui/tokens.css?raw";
+import tokens from "@b4drobot/ui/tokens.css?raw";
 
 export function windowColors(dark: boolean) {
   const selector = dark ? '[data-theme="dark"] {' : ':root[data-theme="light"] {';

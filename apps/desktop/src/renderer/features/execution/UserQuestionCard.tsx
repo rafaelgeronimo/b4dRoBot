@@ -1,6 +1,6 @@
-import type { Message, UserQuestionPauseSchema } from "@pibot/protocol";
-import { KeychainErrorCard, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { Message, UserQuestionPauseSchema } from "@b4drobot/protocol";
+import { KeychainErrorCard, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import cards from "./chat-cards.module.css";
 import styles from "./execution.module.css";

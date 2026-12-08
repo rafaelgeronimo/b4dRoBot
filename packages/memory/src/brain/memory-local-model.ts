@@ -1,7 +1,7 @@
 import { arch, platform, totalmem } from "node:os";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { type KernelMethodResults, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { AuditRepo, BotsRepo, SettingsRepo, transaction } from "@pibot/storage";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { type KernelMethodResults, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { AuditRepo, BotsRepo, SettingsRepo, transaction } from "@b4drobot/storage";
 import { createMemoryOllamaHttp } from "./memory-ollama-http.ts";
 import { memoryOllamaModel, setMemoryOllamaModel } from "./memory-ollama-preference.ts";
 

@@ -1,12 +1,12 @@
-import type { Bot, Run } from "@pibot/protocol-base";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { Bot, Run } from "@b4drobot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   BackgroundContinuationsRepo,
   GroupCyclesRepo,
   MessagesRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import type { LocalService } from "../../local-service.ts";
 import type { QueueInput } from "../queue/run-queue.ts";

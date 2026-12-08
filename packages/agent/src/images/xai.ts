@@ -1,4 +1,4 @@
-import type { ImageContent } from "@pibot/protocol-base";
+import type { ImageContent } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { AgentError } from "../core/errors.ts";
 import { imagePrice } from "./image-pricing.ts";

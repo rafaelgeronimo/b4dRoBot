@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
-import type { BrainCapability } from "@pibot/brain/kit";
-import { libreOfficeInstalled, libreOfficePlatformSupported } from "@pibot/execution";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { libreOfficeInstalled, libreOfficePlatformSupported } from "@b4drobot/execution";
 import {
   OFFICE_COMPARE_PORT,
   type OfficeComparePort,
   type OfficeMethodParams,
-} from "@pibot/office-contract";
-import { legacyOfficeFormat } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+} from "@b4drobot/office-contract";
+import { legacyOfficeFormat } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import { OfficeError } from "./errors.ts";
 import { executeOffice } from "./execute.ts";
 import { RenderReports } from "./render-reports.ts";

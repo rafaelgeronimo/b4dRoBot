@@ -11,7 +11,7 @@ export async function trimRuntime(binary: string, target: Target) {
     await packageCommand("/usr/bin/strip", ["-x", binary]);
   } else if (target.platform === "linux") {
     const tool =
-      process.env.PIBOT_RUNNER_STRIP ??
+      process.env.B4DROBOT_RUNNER_STRIP ??
       (process.platform === "linux" ? "/usr/bin/strip" : undefined);
     if (tool) {
       if (!isAbsolute(tool)) throw new Error("runner_strip_configuration");
@@ -19,7 +19,7 @@ export async function trimRuntime(binary: string, target: Target) {
       await packageCommand(tool, ["--strip-unneeded", binary]);
     } else {
       process.stdout.write(
-        "runner runtime: Linux cross-strip unavailable; use a Linux host or PIBOT_RUNNER_STRIP if the size budget fails\n",
+        "runner runtime: Linux cross-strip unavailable; use a Linux host or B4DROBOT_RUNNER_STRIP if the size budget fails\n",
       );
     }
   }

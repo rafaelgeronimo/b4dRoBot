@@ -1,7 +1,7 @@
-import { activeToolLabel, toolTarget } from "@pibot/client-core";
-import type { GuardRenderState, GuardWindow } from "@pibot/computer-use/host";
-import { createTranslator, type Language } from "@pibot/i18n";
-import type { Logger } from "@pibot/observability";
+import { activeToolLabel, toolTarget } from "@b4drobot/client-core";
+import type { GuardRenderState, GuardWindow } from "@b4drobot/computer-use/host";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import type { Logger } from "@b4drobot/observability";
 import {
   DEFAULT_LIVE_ISLAND_OPACITY,
   LIVE_ISLAND_KINDS,
@@ -10,7 +10,7 @@ import {
   MIN_COMPUTER_USE_ISLAND_OPACITY,
   type Settings,
   type UiNavigation,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type IslandPresentation, liveIslandSupport } from "../../shared/live-island.ts";
 import { writeIslandPosition } from "./island-state.ts";
 import { createIslandWindow } from "./island-window.ts";
@@ -46,7 +46,7 @@ function statusText(item: LiveActivityItem, language: Language, t: Translate) {
 
 /**
  * Decides when the live island shows and what it says. Inputs arrive from the brain (busy Bots,
- * settings), the GUI (whether the Pi Bot window is in front) and the computer-use guard (which
+ * settings), the GUI (whether the b4dRoBot window is in front) and the computer-use guard (which
  * takes top priority in the island with a 60% opacity floor and remains visible even if the user
  * turned the live island off). The brain owner can keep a window of its own while the GUI is
  * closed. Wayland cannot pin windows at the top, so normal live-island activity stays off there

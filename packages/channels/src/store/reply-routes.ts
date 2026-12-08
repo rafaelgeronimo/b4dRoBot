@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { ChannelTarget } from "@pibot/channels-contract";
-import { ConversationsRepo, transaction } from "@pibot/storage";
+import type { ChannelTarget } from "@b4drobot/channels-contract";
+import { ConversationsRepo, transaction } from "@b4drobot/storage";
 import { parseTarget, targetKey, text } from "./rows.ts";
 
 export interface GuestScope {
@@ -112,7 +112,7 @@ export class ChannelReplyRoutesRepo {
             found.kind === "group" && !String(found.platform_message_id).startsWith("action:")
               ? String(found.platform_message_id)
               : undefined,
-          pibotConversationId: start.conversationId,
+          b4drobotConversationId: start.conversationId,
           unlabelledBotId: text(found.unlabelled_bot_id),
           botName: start.botName,
           target,
@@ -159,26 +159,26 @@ export class ChannelReplyRoutesRepo {
   /** The existing private session for a target, without creating a conversation to list commands. */
   guestConversation(scope: GuestScope, target: ChannelTarget): string | undefined {
     const row = this.db
-      .prepare(`SELECT t.pibot_conversation_id FROM channel_guest_topics t
-        JOIN conversations c ON c.id=t.pibot_conversation_id
+      .prepare(`SELECT t.b4drobot_conversation_id FROM channel_guest_topics t
+        JOIN conversations c ON c.id=t.b4drobot_conversation_id
         WHERE t.channel_conversation_id=? AND t.person_id=? AND t.topic=? AND t.target=?
           AND c.archived_at IS NULL`)
       .get(scope.channelConversationId, scope.personId, scope.topic, targetKey(target));
-    return row ? String(row.pibot_conversation_id) : undefined;
+    return row ? String(row.b4drobot_conversation_id) : undefined;
   }
 
   guestDm(scope: GuestScope, botId: string) {
     return transaction(this.db, () => {
       const target = targetKey({ kind: "bot", botId });
       const row = this.db
-        .prepare(`SELECT t.pibot_conversation_id FROM channel_guest_topics t
-        JOIN conversations c ON c.id=t.pibot_conversation_id
+        .prepare(`SELECT t.b4drobot_conversation_id FROM channel_guest_topics t
+        JOIN conversations c ON c.id=t.b4drobot_conversation_id
         WHERE t.channel_conversation_id=? AND t.person_id=? AND t.topic=? AND t.target=?
           AND c.kind='dm' AND c.bot_id=? AND c.archived_at IS NULL
           AND NOT EXISTS(SELECT 1 FROM messages m WHERE m.conversation_id=c.id AND m.role='user'
             AND COALESCE(json_extract(m.usage,'$.channel.role'),'')<>'authorized')`)
         .get(scope.channelConversationId, scope.personId, scope.topic, target, botId);
-      if (row) return String(row.pibot_conversation_id);
+      if (row) return String(row.b4drobot_conversation_id);
       const conversations = new ConversationsRepo(this.db);
       // Preserve the host's implicit selection before the more recent remote topic exists.
       if (!this.db.prepare("SELECT 1 FROM settings WHERE key=?").get(`topic:${botId}`)) {
@@ -188,9 +188,9 @@ export class ChannelReplyRoutesRepo {
       const topic = conversations.create({ botId, workplace: { primary: "home", readonly: [] } });
       this.db
         .prepare(`INSERT INTO channel_guest_topics
-        (channel_conversation_id,person_id,topic,target,pibot_conversation_id) VALUES (?,?,?,?,?)
+        (channel_conversation_id,person_id,topic,target,b4drobot_conversation_id) VALUES (?,?,?,?,?)
         ON CONFLICT(channel_conversation_id,person_id,topic,target) DO UPDATE
-          SET pibot_conversation_id=excluded.pibot_conversation_id`)
+          SET b4drobot_conversation_id=excluded.b4drobot_conversation_id`)
         .run(scope.channelConversationId, scope.personId, scope.topic, target, topic.id);
       return topic.id;
     });

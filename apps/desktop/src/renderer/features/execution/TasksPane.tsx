@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile, StatusDot } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { BackgroundCommands } from "./BackgroundCommands.tsx";
 import { BudgetPanel } from "./BudgetPanel.tsx";

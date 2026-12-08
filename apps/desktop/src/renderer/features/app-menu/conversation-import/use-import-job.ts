@@ -1,5 +1,5 @@
-import { type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { type Peer, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { type Peer, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   advanceStatus,

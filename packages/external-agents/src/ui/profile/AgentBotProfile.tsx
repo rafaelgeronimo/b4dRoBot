@@ -1,5 +1,8 @@
-import { agentDescriptor, type ExternalAgentMethodResults } from "@pibot/external-agents-contract";
-import { useRpc, useT } from "@pibot/renderer-kit";
+import {
+  agentDescriptor,
+  type ExternalAgentMethodResults,
+} from "@b4drobot/external-agents-contract";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import styles from "../agents/agents.module.css";
 import { UnisolatedBadge } from "./AgentIsolation.tsx";

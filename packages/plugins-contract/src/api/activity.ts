@@ -1,4 +1,4 @@
-import { ConnectorNetworkSiteSchema, IdSchema } from "@pibot/protocol-base";
+import { ConnectorNetworkSiteSchema, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // What a connection was used for and where its data goes, read from records the app

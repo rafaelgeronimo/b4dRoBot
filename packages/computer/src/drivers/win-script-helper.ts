@@ -34,7 +34,7 @@ function remove(target: string) {
  * negative answer.
  */
 export function spawnScriptHelper(script: string): HelperProcess {
-  const dir = mkdtempSync(join(tmpdir(), "pibot-ps-"));
+  const dir = mkdtempSync(join(tmpdir(), "b4drobot-ps-"));
   const file = join(dir, "helper.ps1");
   let child: HelperProcess;
   try {

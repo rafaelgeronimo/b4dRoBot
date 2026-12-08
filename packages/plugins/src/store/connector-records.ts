@@ -6,7 +6,7 @@ import {
   PluginInstallationSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 export function connectorToolDefinitionFingerprint(tool: {
   description: string;

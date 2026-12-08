@@ -3,8 +3,8 @@ import type {
   PhoneDataMethods,
   PhoneDataPort,
   PhoneDataState,
-} from "@pibot/remote-contract";
-import { phoneDataError } from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
+import { phoneDataError } from "@b4drobot/remote-contract";
 import type { z } from "zod";
 import type { RemoteConnections } from "../sessions/connections.ts";
 

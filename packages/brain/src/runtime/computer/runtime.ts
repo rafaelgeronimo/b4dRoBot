@@ -1,6 +1,6 @@
-import { matchesRoutineComputerApps } from "@pibot/policy";
-import { HostComputerMethods, type HostComputerResults, RpcError } from "@pibot/protocol-base";
-import { AppBlocklistRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+import { matchesRoutineComputerApps } from "@b4drobot/policy";
+import { HostComputerMethods, type HostComputerResults, RpcError } from "@b4drobot/protocol-base";
+import { AppBlocklistRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { externalRequest } from "../../core/external-request.ts";
 import type { HostCall } from "../../core/host-call.ts";
 import {

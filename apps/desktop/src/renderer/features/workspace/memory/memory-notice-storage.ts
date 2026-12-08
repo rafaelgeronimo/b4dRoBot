@@ -1,4 +1,4 @@
-import { IdSchema } from "@pibot/protocol";
+import { IdSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 
 export interface MemoryNoticeStorage {
@@ -18,7 +18,7 @@ const idsSchema = z.array(NoticeKeySchema).max(100);
 
 // Only dismissed proposal/message ids are cached, never memory text or private undo images.
 export function memoryNoticeStorage(botId: string): MemoryNoticeStorage {
-  const key = `pibot.auto-memory-notices.v2.${botId}`;
+  const key = `b4drobot.auto-memory-notices.v2.${botId}`;
   return {
     read() {
       try {

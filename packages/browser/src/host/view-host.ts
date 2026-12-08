@@ -6,8 +6,8 @@ import {
   type Result,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import type { BotBrowser } from "./bot-browser.ts";
 import { inspectPoint } from "./debug/debug-inspect.ts";
 import type { BrowserFrames } from "./frames/browser-frames.ts";
@@ -81,7 +81,7 @@ export function registerBrowserViewHost(
         visible: (
           botId: string,
           visible: boolean,
-          display?: import("@pibot/browser-contract/full").BrowserViewDisplay,
+          display?: import("@b4drobot/browser-contract/full").BrowserViewDisplay,
         ) => host.frames.visible(botId, visible, display, groupId),
         changed: (botId: string) => host.frames.changed(botId, groupId),
         remoteFrame: (botId: string, after: number, waitMs: number) =>

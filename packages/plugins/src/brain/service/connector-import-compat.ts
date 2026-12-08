@@ -2,14 +2,14 @@
 // one bare server) turned into a connector manifest. The pasted text is untrusted: its shape is
 // checked here with zod before anything is read from it, and the manifest schema checks the result.
 import { createHash } from "node:crypto";
-import { looksLikeCredentialValue } from "@pibot/plugins-contract";
+import { looksLikeCredentialValue } from "@b4drobot/plugins-contract";
 import {
   CONNECTOR_STARTUP_MAX_SECONDS,
   ConnectorNetworkSiteSchema,
   connectorEndpointSite,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { z } from "zod";
 
 const invalid = (reason: string) => new RpcError(RpcErrorCodes.pluginImportInvalid, reason);
@@ -46,7 +46,7 @@ const ServerEntrySchema = z.strictObject({
     z.ZodOptional<z.ZodUnknown>
   >),
   networkDomains: z.array(z.string().max(260)).max(64).optional(),
-  // Shape checked by the manifest schema; only Pi Bot's own exports carry it.
+  // Shape checked by the manifest schema; only b4dRoBot's own exports carry it.
   auth: z.unknown().optional(),
   sseFallback: z.boolean().optional(),
   cwd: z.string().min(1).max(4096).optional(),
@@ -170,7 +170,7 @@ function bareServerName(entry: ServerEntry | undefined): string {
   return command;
 }
 
-/** A Pi Bot manifest passes through; anything else must be an MCP configuration. */
+/** A b4dRoBot manifest passes through; anything else must be an MCP configuration. */
 export function compatibleSource(value: unknown): {
   manifest: unknown;
   ignoredMcpMetadata?: true;

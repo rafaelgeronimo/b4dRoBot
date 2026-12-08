@@ -5,14 +5,14 @@ import {
   groupWorkplace,
   type WorkspaceFileAccess,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
-import type { WorkflowStep, WorkspaceSnapshot } from "@pibot/protocol-base";
+} from "@b4drobot/brain/orchestration-kit";
+import type { WorkflowStep, WorkspaceSnapshot } from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   type HandoffRecord,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { handoffPaths } from "./group-handoff-check.ts";
 import { stepMerged } from "./group-plan-step-workspaces.ts";
 import type { GroupService } from "./group-service.ts";

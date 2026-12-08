@@ -1,6 +1,12 @@
-import type { MemoryMaintenanceStatus } from "@pibot/protocol";
-import { SettingsFold, SettingsLine, SettingsRow, useSettings, useTask } from "@pibot/renderer-kit";
-import { Switch, TextField } from "@pibot/ui";
+import type { MemoryMaintenanceStatus } from "@b4drobot/protocol";
+import {
+  SettingsFold,
+  SettingsLine,
+  SettingsRow,
+  useSettings,
+  useTask,
+} from "@b4drobot/renderer-kit";
+import { Switch, TextField } from "@b4drobot/ui";
 import { type Ref, useEffect, useId, useRef, useState } from "react";
 import menu from "./app-menu.module.css";
 import { MemorySemanticSetting } from "./MemorySemanticSettings.tsx";

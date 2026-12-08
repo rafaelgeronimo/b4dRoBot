@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 
 /** Ports listed before the rest folds into "N more ports"; a dev server tree can listen on twenty. */

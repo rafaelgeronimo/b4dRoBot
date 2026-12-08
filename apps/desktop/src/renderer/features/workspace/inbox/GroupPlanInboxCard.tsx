@@ -1,6 +1,6 @@
-import type { InboxItem } from "@pibot/protocol";
-import { useNavigation, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { InboxItem } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { groupDraftKey, useDraftFill } from "../../chat/composer/composer-drafts.tsx";
 import { GroupWorkflowDecisionCard } from "../../execution/GroupWorkflowDecisionCard.tsx";
 import { MessageExecutionPause } from "../../execution/MessageExecutionPause.tsx";

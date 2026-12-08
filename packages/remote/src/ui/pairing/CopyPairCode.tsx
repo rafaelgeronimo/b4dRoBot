@@ -1,5 +1,5 @@
-import { SettingsLine, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { SettingsLine, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 
 export function CopyPairCode({ code, disabled }: { code: string; disabled?: boolean }) {

@@ -114,14 +114,14 @@ export const TeamGroupSchema = z.strictObject({
 /** Version 1/2 files are plain JSON ≤ 1 MB; version 3 is a zip whose team.json may be larger. */
 export const TEAM_JSON_MAX_BYTES = 1048576;
 export const TEAM_V3_JSON_MAX_BYTES = 4 * 1048576;
-/** The whole version-3 `.pibot` archive, compressed and uncompressed (spec section 5). */
+/** The whole version-3 `.b4drobot` archive, compressed and uncompressed (spec section 5). */
 export const TEAM_ARCHIVE_MAX_BYTES = 20 * 1048576;
 export const TEAM_ARCHIVE_MAX_FILES = 2000;
 export const TeamTemplateSchema = z
   .strictObject({
-    format: z.literal("pibot-team"),
+    format: z.literal("b4drobot-team"),
     // Readers accept all three; version 2 adds per-Bot skills, version 3 (a zip, or the same
-    // content unpacked into a `<id>.pibot/` folder) adds skill packages, roles, norms, starters.
+    // content unpacked into a `<id>.b4drobot/` folder) adds skill packages, roles, norms, starters.
     version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     bots: z.array(TeamBotSchema).min(1).max(100),
     groups: z.array(TeamGroupSchema).max(100),

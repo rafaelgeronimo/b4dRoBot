@@ -1,4 +1,4 @@
-import type { MemoryGraphEdgeKind } from "@pibot/protocol-base";
+import type { MemoryGraphEdgeKind } from "@b4drobot/protocol-base";
 
 export interface GraphFact {
   id: string;

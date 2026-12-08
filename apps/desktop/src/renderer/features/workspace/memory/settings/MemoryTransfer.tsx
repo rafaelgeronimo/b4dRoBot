@@ -1,6 +1,6 @@
-import type { MemoryOwner, MethodParams } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile } from "@pibot/ui";
+import type { MemoryOwner, MethodParams } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { MemoryMenu } from "./MemoryMenu.tsx";
 import { memoryErrorKey } from "./memory-error.ts";
@@ -110,7 +110,7 @@ export function MemoryTransfer({
             signal.throwIfAborted();
             const a = document.createElement("a");
             a.href = url;
-            a.download = `pibot-memory-${owner.scope}.md`;
+            a.download = `b4drobot-memory-${owner.scope}.md`;
             a.click();
           } catch (error) {
             URL.revokeObjectURL(url);

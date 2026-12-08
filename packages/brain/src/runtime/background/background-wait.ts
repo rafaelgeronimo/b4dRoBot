@@ -1,4 +1,4 @@
-import type { BackgroundJob } from "@pibot/execution";
+import type { BackgroundJob } from "@b4drobot/execution";
 
 /** Observe the existing bounded target view, including older/remote targets without push output. */
 export async function waitForBackgroundOutput(

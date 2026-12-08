@@ -1,6 +1,6 @@
 import { lstat, mkdir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import { abortable } from "../../core/abort.ts";
 
 /** App-owned roots must not follow a replaced parent into another group's or user's files. */

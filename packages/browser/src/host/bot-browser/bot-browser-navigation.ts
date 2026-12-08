@@ -3,10 +3,10 @@ import {
   type BrowserRules,
   browserBlockedReason,
   isCloudMetadataHost,
-  matchesPibotServiceEndpoint,
+  matchesB4drobotServiceEndpoint,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
+} from "@b4drobot/browser-contract/full";
 import type { BotBrowserOperations } from "../bot-browser.ts";
 import {
   googleRetryUrl,
@@ -101,7 +101,7 @@ export async function configureRulesStep(this: BotBrowserOperations, rules: Brow
     rules.proxy,
     rules.localPorts,
     rules.privateOrigins,
-    rules.pibotServiceEndpoints,
+    rules.b4drobotServiceEndpoints,
   ]);
   if (key !== this.proxyKey) {
     await this.privateTransport.configure(rules);
@@ -196,7 +196,7 @@ export function allowNavigationStep(this: BotBrowserOperations, url: string, tab
   };
   if (
     isCloudMetadataHost(domain) ||
-    matchesPibotServiceEndpoint(domain, port, this.rules.pibotServiceEndpoints)
+    matchesB4drobotServiceEndpoint(domain, port, this.rules.b4drobotServiceEndpoints)
   ) {
     report({ kind: "private", ...entry });
     return false;

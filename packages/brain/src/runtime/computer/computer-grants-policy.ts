@@ -1,5 +1,5 @@
-import type { PolicyRequest } from "@pibot/policy";
-import { ComputerAppIdSchema } from "@pibot/protocol-base";
+import type { PolicyRequest } from "@b4drobot/policy";
+import { ComputerAppIdSchema } from "@b4drobot/protocol-base";
 
 /** The operating-the-computer tools (browser_* tools are web, not these). */
 export const COMPUTER_TOOLS = new Set([

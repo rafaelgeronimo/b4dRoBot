@@ -1,5 +1,9 @@
 import type { Readable, Writable } from "node:stream";
-import { type Port, PortCancelMessageSchema, PortStreamMessageSchema } from "@pibot/protocol-base";
+import {
+  type Port,
+  PortCancelMessageSchema,
+  PortStreamMessageSchema,
+} from "@b4drobot/protocol-base";
 
 const MAX_FRAME_BYTES = 2 * 1024 * 1024;
 const MAX_PENDING_WRITE_BYTES = 4 * 1024 * 1024;
@@ -80,7 +84,7 @@ export function createFixturePort(input: Readable, output: Writable): Port {
       return () => messages.delete(listener);
     },
     cancelRequest(id) {
-      send({ $pibot: "rpc.cancel", id });
+      send({ $b4drobot: "rpc.cancel", id });
     },
     onRequestCancel(listener) {
       cancels.add(listener);

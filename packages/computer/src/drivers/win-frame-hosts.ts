@@ -6,7 +6,7 @@ import { spawnScriptHelper } from "./win-script-helper.ts";
 /*
  * Classic store (UWP) apps — Calculator, Settings — draw inside a window owned by
  * ApplicationFrameHost.exe, a process that belongs to no app. Cua lists only that frame host, so
- * Pi Bot answered "unsupported" while agent-desktop did the same task.
+ * b4dRoBot answered "unsupported" while agent-desktop did the same task.
  *
  * Windows itself knows the pairing: the app's own window is a child of the frame window and
  * belongs to another process. One PowerShell answers "which process draws in which frame
@@ -65,7 +65,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-public static class PibotFrameHosts {
+public static class B4drobotFrameHosts {
   delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr p);
   [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, EnumProc cb, IntPtr p);
@@ -147,7 +147,7 @@ while ($true) {
   try {
     $hosts = @(Get-Process ApplicationFrameHost | ForEach-Object { [int]$_.Id })
     if ($hosts.Count -gt 0) {
-      foreach ($row in [PibotFrameHosts]::Frames([int[]]$hosts)) {
+      foreach ($row in [B4drobotFrameHosts]::Frames([int[]]$hosts)) {
         if ($row.StartsWith('D ')) { [Console]::Out.WriteLine($row); continue }
         $parts = $row -split ' '
         $proc = Get-Process -Id ([int]$parts[3]) -ErrorAction SilentlyContinue

@@ -1,5 +1,10 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { type KernelEvents, type KernelMethods, type Peer, RpcError } from "@pibot/protocol-base";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import {
+  type KernelEvents,
+  type KernelMethods,
+  type Peer,
+  RpcError,
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   MemoriesRepo,
@@ -7,7 +12,7 @@ import {
   MemoryUndoRepo,
   sameMemoryRevision,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { haveDifferentConditions } from "./memory-conflict.ts";
 import { memoryChanged } from "./memory-context.ts";
 import { conflictingWording } from "./memory-dream-program.ts";

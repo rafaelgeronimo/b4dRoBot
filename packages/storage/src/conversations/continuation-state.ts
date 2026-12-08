@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { Page } from "@pibot/protocol-base";
+import type { Page } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { readPage } from "../database/paging.ts";
 

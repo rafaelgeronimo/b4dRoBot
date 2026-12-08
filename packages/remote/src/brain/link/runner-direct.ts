@@ -8,9 +8,9 @@ import {
   resumeRunnerDrain,
   type SocketLike,
   unbase64,
-} from "@pibot/link";
-import { lanToken } from "@pibot/link/lan";
-import { parseRunnerAddress } from "@pibot/link/runner-address";
+} from "@b4drobot/link";
+import { lanToken } from "@b4drobot/link/lan";
+import { parseRunnerAddress } from "@b4drobot/link/runner-address";
 import { WebSocket } from "ws";
 import { z } from "zod";
 import type { EndpointIdentity, LinkSession } from "./port.ts";

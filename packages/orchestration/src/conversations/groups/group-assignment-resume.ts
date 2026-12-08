@@ -1,7 +1,7 @@
-import type { QueueInput } from "@pibot/brain/orchestration-kit";
-import { collaborationAuditFields } from "@pibot/brain/orchestration-kit";
-import type { Group, GroupTask, Run } from "@pibot/protocol-base";
-import { BotsRepo, transaction } from "@pibot/storage";
+import type { QueueInput } from "@b4drobot/brain/orchestration-kit";
+import { collaborationAuditFields } from "@b4drobot/brain/orchestration-kit";
+import type { Group, GroupTask, Run } from "@b4drobot/protocol-base";
+import { BotsRepo, transaction } from "@b4drobot/storage";
 import { handoffBrief } from "./group-handoff-text.ts";
 import type { GroupService } from "./group-service.ts";
 import { settleStoppedCommands } from "./group-workflow-dispatch.ts";

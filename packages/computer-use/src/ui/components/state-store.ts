@@ -1,5 +1,5 @@
-import type { ComputerState, ComputerStep } from "@pibot/computer-use-contract/full";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
+import type { ComputerState, ComputerStep } from "@b4drobot/computer-use-contract/full";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 
 const emptyStates: ReadonlyMap<string, ComputerState> = new Map();

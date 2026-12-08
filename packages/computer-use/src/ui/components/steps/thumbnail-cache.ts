@@ -1,4 +1,4 @@
-import type { Peer } from "@pibot/renderer-kit";
+import type { Peer } from "@b4drobot/renderer-kit";
 
 const MAX_ENTRIES = 150;
 const MAX_ACTIVE = 4;

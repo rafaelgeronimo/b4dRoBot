@@ -20,7 +20,7 @@ export const ComputerAppIdSchema = z
   // Control characters and path separators would let a forged ID alias a file path in logs or UI.
   .refine((v) => plainText(v) && !/[/\\]/.test(v), "Invalid app ID");
 /** The Bot's own browser is listed beside desktop apps on the grant card. */
-export const BOT_BROWSER_APP_ID = "pibot.browser";
+export const BOT_BROWSER_APP_ID = "b4drobot.browser";
 export const ComputerAppSchema = z.strictObject({
   id: ComputerAppIdSchema,
   name: z.string().trim().min(1).max(200),

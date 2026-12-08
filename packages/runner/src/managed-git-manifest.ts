@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstat, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { createGitReader } from "@pibot/execution";
+import type { createGitReader } from "@b4drobot/execution";
 
 /** Manifest digest of a path the commit deletes (no content to check on the control side). */
 export const DELETED = "0".repeat(64);

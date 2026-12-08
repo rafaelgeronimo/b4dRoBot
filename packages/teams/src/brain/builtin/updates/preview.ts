@@ -2,9 +2,9 @@
  * 「有新版本」: what the update card shows for one Bot or group, computed locally from the stored
  * provenance, the shipped history and the files on disk; no model call.
  */
-import { textFingerprint } from "@pibot/brain/kit";
-import { BotsRepo, GroupsRepo } from "@pibot/storage";
-import type { BuiltinUpdatePreview } from "@pibot/teams-contract";
+import { textFingerprint } from "@b4drobot/brain/kit";
+import { BotsRepo, GroupsRepo } from "@b4drobot/storage";
+import type { BuiltinUpdatePreview } from "@b4drobot/teams-contract";
 import { BuiltinRecoveriesRepo } from "../../../store/index.ts";
 import { botPlan } from "./bot.ts";
 import type { BuiltinUpdateDeps, Target } from "./common.ts";

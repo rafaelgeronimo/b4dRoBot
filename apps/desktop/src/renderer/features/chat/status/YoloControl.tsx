@@ -1,8 +1,8 @@
 // Show the conversation's YOLO switch and its confirmation.
-import { type ChatPeer, isolationReasonText } from "@pibot/client-core";
-import type { ConversationYolo, FolderSelection } from "@pibot/protocol";
-import { useAction, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconButton, IconTile } from "@pibot/ui";
+import { type ChatPeer, isolationReasonText } from "@b4drobot/client-core";
+import type { ConversationYolo, FolderSelection } from "@b4drobot/protocol";
+import { useAction, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconButton, IconTile } from "@b4drobot/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { menuKeys, useMenuPopover } from "../../workspace/profile/use-menu-popover.ts";
 import { useGroupTopicArchive, useTopicArchive } from "../topics/use-topic-archive.ts";

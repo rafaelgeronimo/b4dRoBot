@@ -8,8 +8,8 @@ import type {
   StreamOptions,
   Tool,
   ToolCall,
-} from "@pibot/agent/portable";
-import type { OfflineSnapshot, OfflineUsage, UserQuestion } from "@pibot/protocol";
+} from "@b4drobot/agent/portable";
+import type { OfflineSnapshot, OfflineUsage, UserQuestion } from "@b4drobot/protocol";
 import type { LocalMessage } from "./store.ts";
 import type { ToolOutcome } from "./tools.ts";
 

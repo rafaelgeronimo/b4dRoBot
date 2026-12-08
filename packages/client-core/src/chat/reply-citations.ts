@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import { type Message, replyCitationCheck } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import { type Message, replyCitationCheck } from "@b4drobot/protocol";
 
 export function replyCitationText(
   message: Pick<Message, "role" | "usage">,

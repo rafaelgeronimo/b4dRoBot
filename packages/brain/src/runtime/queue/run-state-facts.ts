@@ -1,4 +1,4 @@
-import { BackgroundCommandsRepo, PersonalTodosRepo, RunsRepo } from "@pibot/storage";
+import { BackgroundCommandsRepo, PersonalTodosRepo, RunsRepo } from "@b4drobot/storage";
 import { externalRequest } from "../../core/external-request.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

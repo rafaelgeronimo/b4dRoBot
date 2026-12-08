@@ -4,8 +4,8 @@ import {
   ExtensionResponseSchema,
   ExtensionStopSchema,
   parseExtensionParams,
-} from "@pibot/browser-contract";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+} from "@b4drobot/browser-contract";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 type Pending = { resolve(value: unknown): void; reject(error: Error): void; timer: NodeJS.Timeout };
 
@@ -24,7 +24,7 @@ export class ExtensionHost {
   ) {}
 
   /**
-   * The browser as Pi Bot names it. ego lite runs the Chrome Web Store build, which says hello as
+   * The browser as b4dRoBot names it. ego lite runs the Chrome Web Store build, which says hello as
    * "chrome"; only the launching app tells them apart.
    */
   get id() {
@@ -58,7 +58,7 @@ export class ExtensionHost {
       return Promise.reject(
         new RpcError(RpcErrorCodes.unsupported, "browser_extension_disconnected"),
       );
-    const id = `pibot-${++this.sequence}`;
+    const id = `b4drobot-${++this.sequence}`;
     let parsed: unknown;
     try {
       parsed = parseExtensionParams(method, params);

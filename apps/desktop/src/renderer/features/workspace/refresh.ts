@@ -1,6 +1,6 @@
-import { inboxTotal, readMainBot } from "@pibot/client-core";
-import type { Bot, Group, InboxItem, SidebarEntry, SidebarGroup } from "@pibot/protocol";
-import { optional, type Peer, type Summary, waitRpc } from "@pibot/renderer-kit";
+import { inboxTotal, readMainBot } from "@b4drobot/client-core";
+import type { Bot, Group, InboxItem, SidebarEntry, SidebarGroup } from "@b4drobot/protocol";
+import { optional, type Peer, type Summary, waitRpc } from "@b4drobot/renderer-kit";
 import { recoverGroupStatuses } from "./group-status.ts";
 import { hydrateEntries, summaries } from "./reads.ts";
 

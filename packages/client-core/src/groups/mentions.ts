@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 
 /** The `@query` being typed right before the caret, or undefined when the caret is not in one. */
 export function mentionQuery(text: string, caret: number): string | undefined {

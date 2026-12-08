@@ -1,5 +1,5 @@
-import { createPeer, HostMethods } from "@pibot/protocol";
-import { createRedactor } from "@pibot/secrets";
+import { createPeer, HostMethods } from "@b4drobot/protocol";
+import { createRedactor } from "@b4drobot/secrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { memoryPorts } from "../../test-port.ts";
 import { createEnvReader } from "../brain/env-detect.ts";

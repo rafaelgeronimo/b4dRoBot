@@ -225,7 +225,7 @@ export function windowsOpaqueVariables(command: string, options: { staticPwd?: b
   // When the command cannot change directory or assign PWD, standalone `$PWD` / `${PWD}` path
   // references equal the verified initial `cwd`; `$HOME` and `$env:USERPROFILE` never qualify.
   if (options.staticPwd)
-    masked = masked.replace(/(?:\$\{pwd\}|\$pwd)(?=[\\/"'\s;|)]|$)/gi, "C:\\__pibot_pwd__");
+    masked = masked.replace(/(?:\$\{pwd\}|\$pwd)(?=[\\/"'\s;|)]|$)/gi, "C:\\__b4drobot_pwd__");
   if (!masked.includes("$")) return false;
   if (DYNAMIC_NAME.test(command) || dynamicCall(masked) || SPLAT.test(masked)) return true;
   if (DYNAMIC_MEMBER.test(command)) return true;

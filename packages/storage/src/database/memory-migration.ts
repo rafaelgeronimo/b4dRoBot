@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { MemorySchema } from "@pibot/protocol-base";
+import { MemorySchema } from "@b4drobot/protocol-base";
 
 type Row = Record<string, unknown>;
 const normalized = (text: string) =>

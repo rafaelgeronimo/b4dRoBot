@@ -1,4 +1,8 @@
-import { PHONE_IMAGE_MAX_BYTES, PHONE_IMAGE_MAX_EDGE, type PhoneMediaItem } from "@pibot/protocol";
+import {
+  PHONE_IMAGE_MAX_BYTES,
+  PHONE_IMAGE_MAX_EDGE,
+  type PhoneMediaItem,
+} from "@b4drobot/protocol";
 import {
   type Asset,
   getAssetInfoAsync,
@@ -25,7 +29,7 @@ function item(asset: Asset): PhoneMediaItem {
       ? { durationMs: Math.round(Math.max(0, asset.duration) * 1000) }
       : {}),
     // iOS lists location presence for every asset; Android hides it without the media-location
-    // permission, which Pi Bot never requests, so there the phone cannot tell.
+    // permission, which b4dRoBot never requests, so there the phone cannot tell.
     hasLocation: Platform.OS === "ios" ? !!asset.location : null,
   };
 }
@@ -39,7 +43,7 @@ export async function requestMediaRead() {
 /**
  * Maintainers 2026-11-12: viewing a listed photo always failed on Android with "not found". On Android
  * 10+ getAssetInfoAsync always reads the photo's GPS location and throws without the
- * media-location permission, which Pi Bot deliberately never requests. Android prepares the image
+ * media-location permission, which b4dRoBot deliberately never requests. Android prepares the image
  * from the address the list returned instead (no location is read); the computer lists before it
  * views, and an unknown id is answered "not found, list again".
  */

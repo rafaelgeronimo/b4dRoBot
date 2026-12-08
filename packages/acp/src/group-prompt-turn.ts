@@ -78,7 +78,7 @@ export async function runGroupPromptTurn(context: PromptTurnContext): Promise<Pr
         {
           sessionUpdate: "agent_thought_chunk",
           content: { type: "text", text: `[group] ${snapshot.state}` },
-          _meta: { "pibot/group": latest },
+          _meta: { "b4drobot/group": latest },
         },
         signal,
       );
@@ -123,7 +123,7 @@ export async function runGroupPromptTurn(context: PromptTurnContext): Promise<Pr
             const failure = acpFailure(error);
             throw new RequestError(failure.code, failure.message, {
               code: "group_unavailable",
-              "pibot/promptRejected": {
+              "b4drobot/promptRejected": {
                 sessionId: state.id,
                 groupId,
                 reason: "group_topic_stale",
@@ -165,18 +165,21 @@ export async function runGroupPromptTurn(context: PromptTurnContext): Promise<Pr
         return {
           stopReason: "end_turn",
           _meta: {
-            "pibot/group": latest as AcpGroupSnapshot,
-            ...(output.usage() ? { "pibot/usage": output.usage() } : {}),
+            "b4drobot/group": latest as AcpGroupSnapshot,
+            ...(output.usage() ? { "b4drobot/usage": output.usage() } : {}),
           },
         };
       }
       if (snapshot.terminal && snapshot.drained) {
         finished = true;
         if (snapshot.state === "cancelled")
-          return { stopReason: "cancelled", _meta: { "pibot/group": latest as AcpGroupSnapshot } };
+          return {
+            stopReason: "cancelled",
+            _meta: { "b4drobot/group": latest as AcpGroupSnapshot },
+          };
         throw new RequestError(-32603, "Group work failed", {
           code: "group_failed",
-          "pibot/group": latest,
+          "b4drobot/group": latest,
         });
       }
       await pause(250, undefined, { signal });
@@ -192,16 +195,16 @@ export async function runGroupPromptTurn(context: PromptTurnContext): Promise<Pr
         if (latest) latest = { ...latest, complete: false, terminal: false, drained: false };
         throw new RequestError(-32603, "Group cleanup unconfirmed", {
           code: "group_cleanup_unconfirmed",
-          "pibot/group": latest,
+          "b4drobot/group": latest,
         });
       }
     }
     if (signal.aborted && !outputFailure && cleanupConfirmed && latest)
-      return { stopReason: "cancelled", _meta: { "pibot/group": latest } };
+      return { stopReason: "cancelled", _meta: { "b4drobot/group": latest } };
     if (error instanceof RequestError)
       throw new RequestError(error.code, error.message, {
         ...(error.data && typeof error.data === "object" ? error.data : {}),
-        "pibot/group": latest,
+        "b4drobot/group": latest,
       });
     throw new RequestError(-32603, "Group ACP failed", {
       code:
@@ -210,7 +213,7 @@ export async function runGroupPromptTurn(context: PromptTurnContext): Promise<Pr
           : outputFailure
             ? "group_output_unavailable"
             : "group_failed",
-      "pibot/group": latest,
+      "b4drobot/group": latest,
     });
   } finally {
     signal.removeEventListener("abort", stopped);

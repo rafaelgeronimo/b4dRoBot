@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { sanitizeBrainEnv } from "@pibot/agent/env";
-import type { Logger } from "@pibot/observability";
+import { sanitizeBrainEnv } from "@b4drobot/agent/env";
+import type { Logger } from "@b4drobot/observability";
 import { utilityProcess } from "electron";
 
 type Options = {
@@ -18,19 +18,19 @@ export function forkBrainProcess(options: Options) {
   sanitizeBrainEnv(env, options.dataDir);
   // A shell's cache location must not pre-enable Node caching outside this data directory.
   for (const key of Object.keys(env))
-    if (["PIBOT_TRUSTED_ROUTINE_TEST", "NODE_COMPILE_CACHE"].includes(key.toUpperCase()))
+    if (["B4DROBOT_TRUSTED_ROUTINE_TEST", "NODE_COMPILE_CACHE"].includes(key.toUpperCase()))
       delete env[key];
   if (
-    typeof __PIBOT_DEV_BUILD__ !== "undefined" &&
-    __PIBOT_DEV_BUILD__ &&
+    typeof __B4DROBOT_DEV_BUILD__ !== "undefined" &&
+    __B4DROBOT_DEV_BUILD__ &&
     options.dev &&
     options.routineTesting
   )
-    env.PIBOT_TRUSTED_ROUTINE_TEST = options.dataDir;
+    env.B4DROBOT_TRUSTED_ROUTINE_TEST = options.dataDir;
   const at = performance.now();
   const child = utilityProcess.fork(join(options.outputDir, "brain.js"), [], {
     env,
-    serviceName: "Pi Bot Brain",
+    serviceName: "b4dRoBot Brain",
     stdio: "ignore",
   });
   child.once("spawn", () =>

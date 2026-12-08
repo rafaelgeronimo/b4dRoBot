@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { readManagedImage } from "@pibot/brain/kit";
-import type { ImageGenerationResults } from "@pibot/images-contract/full";
+import { readManagedImage } from "@b4drobot/brain/kit";
+import type { ImageGenerationResults } from "@b4drobot/images-contract/full";
 
 /**
  * An image member's plan step: picture i is written to deliverable i (paths from the group's

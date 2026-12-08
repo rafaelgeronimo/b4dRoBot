@@ -5,12 +5,12 @@ import {
   IMAGE_MIMES,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { PREVIEW_DATA_CHUNK } from "./preview.ts";
 
 // The computer's Bots use the paired phone (photos, SMS verification codes) and the phone
-// shares into Pi Bot. Desktop → phone calls ride the same encrypted session as the phone's own
+// shares into b4dRoBot. Desktop → phone calls ride the same encrypted session as the phone's own
 // requests, in the opposite direction; only the phone answers them, and only for the switches its
 // owner turned on for this computer.
 

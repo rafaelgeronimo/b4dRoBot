@@ -1,6 +1,11 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type MemoryProposal, type MethodResults, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { actionError, type Peer } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import {
+  type MemoryProposal,
+  type MethodResults,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/protocol";
+import { actionError, type Peer } from "@b4drobot/renderer-kit";
 import { checkedProfile } from "../profile/profile.ts";
 import type { MemoryNoticeStorage } from "./memory-notice-storage.ts";
 

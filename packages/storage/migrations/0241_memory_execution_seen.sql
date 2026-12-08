@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- How often an execution-event memory candidate was seen per Bot (a hash only, never the text),
 -- so a one-off failure or rejection does not become a card; a repeated one does.
 CREATE TABLE IF NOT EXISTS memory_execution_seen (

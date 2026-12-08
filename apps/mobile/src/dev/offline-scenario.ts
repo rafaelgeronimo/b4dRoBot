@@ -1,5 +1,5 @@
-import { streamPortable } from "@pibot/agent/portable";
-import type { MethodParams, MethodResults, Port } from "@pibot/protocol";
+import { streamPortable } from "@b4drobot/agent/portable";
+import type { MethodParams, MethodResults, Port } from "@b4drobot/protocol";
 import { writePhoneDataPrefs } from "../features/phone-data/prefs.ts";
 import type { PhoneMediaSource } from "../features/phone-data/serve.ts";
 import { OfflineEngine } from "../offline/engine.ts";

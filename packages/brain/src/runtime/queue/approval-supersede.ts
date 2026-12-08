@@ -1,4 +1,4 @@
-import { recoverableChatRun } from "@pibot/protocol-base";
+import { recoverableChatRun } from "@b4drobot/protocol-base";
 import {
   ApprovalPausesRepo,
   BotsRepo,
@@ -6,7 +6,7 @@ import {
   MessagesRepo,
   type OpenApprovalPause,
   type SupersededPause,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { announceSuperseded, supersedePause, unreadableRow } from "./approval-pause-settle.ts";
 import { eventBackedRun } from "./retry-service.ts";

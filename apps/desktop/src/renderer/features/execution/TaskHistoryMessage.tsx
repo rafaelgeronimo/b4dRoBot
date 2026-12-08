@@ -1,7 +1,7 @@
-import { toolStatusKey } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { toolStatusKey } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { RunLogButton } from "../run-log/Viewer.tsx";
 import styles from "./execution.module.css";

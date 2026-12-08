@@ -1,7 +1,11 @@
 // Repairs and same-verifier rechecks are admitted atomically under the original plan's limits.
-import { redactValue } from "@pibot/brain/orchestration-kit";
-import { GroupPlanSchema, RpcError } from "@pibot/protocol-base";
-import { GroupExecutionLimitsRepo, type GroupWorkflowRunRecord, transaction } from "@pibot/storage";
+import { redactValue } from "@b4drobot/brain/orchestration-kit";
+import { GroupPlanSchema, RpcError } from "@b4drobot/protocol-base";
+import {
+  GroupExecutionLimitsRepo,
+  type GroupWorkflowRunRecord,
+  transaction,
+} from "@b4drobot/storage";
 import { validateGroupPlan } from "./group-plan-validation.ts";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";

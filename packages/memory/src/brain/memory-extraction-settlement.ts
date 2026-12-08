@@ -1,7 +1,7 @@
 // Settles extraction candidates, coverage, diagnostics and the optional chat receipt.
 
-import type { MemoryDraftResult } from "@pibot/agent";
-import { memoryNoted } from "@pibot/protocol-base";
+import type { MemoryDraftResult } from "@b4drobot/agent";
+import { memoryNoted } from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   type BackgroundTaskHealthRepo,
@@ -9,7 +9,7 @@ import {
   type MemoryExtraction,
   type MemoryExtractionsRepo,
   MessagesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { recordCorrectionReceipt } from "./memory-correction-receipt.ts";
 import type { ExtractionSource } from "./memory-extraction.ts";
 import type { MemoryExtractionAttemptDeps } from "./memory-extraction-attempt.ts";

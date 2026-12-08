@@ -1,4 +1,4 @@
-import { type SkillInventoryItem, skillFingerprint, textFingerprint } from "@pibot/brain/kit";
+import { type SkillInventoryItem, skillFingerprint, textFingerprint } from "@b4drobot/brain/kit";
 import {
   type Bot,
   type Category,
@@ -8,8 +8,8 @@ import {
   type ModelInfo,
   type PermissionLevels,
   tightenOverrides,
-} from "@pibot/protocol";
-import type { BuiltinChange } from "@pibot/teams-contract";
+} from "@b4drobot/protocol";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import type { BotBaseline, Stored } from "../../store/index.ts";
 import type { TeamSkillPackage } from "../teams/team-archive.ts";
 import type { BuiltinHistory, RoleFingerprint } from "./history.ts";
@@ -266,7 +266,7 @@ export function planBotUpdate(input: BotPlanInput): BotPlan {
   const permissions: BotPlan["permissions"] = {};
   const permissionOverrides: BotPlan["target"]["permissionOverrides"] = {};
   for (const category of CategorySchema.options) {
-    // The default Pi's own management levels are the person's switch; roles never carry them.
+    // The default RoBot's own management levels are the person's switch; roles never carry them.
     if (isPiManagerCategory(category)) continue;
     const next = builtinPermission(global, category, target.permissionOverrides[category]);
     if (next) permissionOverrides[category] = next;

@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { BackgroundCommand } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { BackgroundCommand } from "@b4drobot/protocol";
 
 interface Scope {
   conversationId: string;

@@ -1,5 +1,5 @@
 import { posix, win32 } from "node:path";
-import type { Platform } from "@pibot/policy";
+import type { Platform } from "@b4drobot/policy";
 
 /** Compile trusted root prefixes once, keeping the same normalization as containsPath. */
 export function pathPrefixMatcher(platform: Platform) {

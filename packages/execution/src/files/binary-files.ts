@@ -122,7 +122,7 @@ export async function publishNewBinaryFile(
     throw new ExecError("outside_workplace");
   await createParents(dirname(target), context);
   const parent = await lstat(dirname(target), { bigint: true });
-  const temporary = join(dirname(target), `.pibot-${randomUUID()}.tmp`);
+  const temporary = join(dirname(target), `.b4drobot-${randomUUID()}.tmp`);
   const file = await open(
     temporary,
     constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY | constants.O_NOFOLLOW,

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { CanonicalTimeSchema, IdSchema } from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+import { CanonicalTimeSchema, IdSchema } from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import { requireRoutineRun } from "../runs/record.ts";
 
 /** Scheduler metadata only; this adapter cannot claim an execution or change its state. */

@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef } from "react";
 import { Text, View } from "react-native";

@@ -100,7 +100,7 @@ export const CAPABILITIES = [
     id: "calendar",
     name: { zh: "日历", en: "Calendar" },
     builtinTools: ["calendar_list_events", "calendar_create_event"],
-    // Pi Bot's own Local calendar is an ordinary connection, like any calendar MCP (maintainers 2026-10-24).
+    // b4dRoBot's own Local calendar is an ordinary connection, like any calendar MCP (maintainers 2026-10-24).
     hasBuiltin: false,
     permissionCategory: "connector",
   },
@@ -194,7 +194,7 @@ export const GENERAL_TOOLS = [
   "execution_targets",
   "workplace_use_runner",
   "delegate_to_agent",
-  // The default Pi's management and hand-off tools (offered only in its own direct chat).
+  // The default RoBot's management and hand-off tools (offered only in its own direct chat).
   "team_list",
   "team_directory",
   "bot_manage",
@@ -202,7 +202,7 @@ export const GENERAL_TOOLS = [
   "catalog_install",
   "send_to_bot",
   "send_to_group",
-  // The default Pi's health check and repairs (same place only).
+  // The default RoBot's health check and repairs (same place only).
   "pi_health_check",
   "pi_repair",
   "settings_read",

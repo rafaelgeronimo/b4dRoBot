@@ -1,7 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { Logger } from "@pibot/observability";
-import { containsPath } from "@pibot/policy";
+import type { Logger } from "@b4drobot/observability";
+import { containsPath } from "@b4drobot/policy";
 
 /** One writer per folder; ten minutes covers a long build without hanging a run. */
 export const FOLDER_LOCK_WAIT_MS = 10 * 60 * 1000;

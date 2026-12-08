@@ -1,7 +1,7 @@
 import { basename, dirname, join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@pibot/storage";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
 import { attachmentDirectory, attachmentFile } from "./attachment-files.ts";
 
 /** GUI read authority is a persisted message attachment, never a renderer-supplied path. */

@@ -1,7 +1,7 @@
 // Douyin as a built-in plugin: the pinned official CLI behind fixed MCP tools.
 // Runs outside the sandbox by default as a pinned, SHA-256-verified built-in plugin (ADR-0081),
 // with QR sign-in handled exclusively inside the desktop Connection Details drawer.
-import { serveStdio } from "@pibot/plugin-sdk";
+import { serveStdio } from "@b4drobot/plugin-sdk";
 import { createDouyinDispatcher } from "./dispatcher.ts";
 import { createDouyinSignIn } from "./login.ts";
 import { createDouyinService } from "./service.ts";

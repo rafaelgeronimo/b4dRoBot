@@ -1,6 +1,6 @@
 // Preserve each pre-write copy until a refused or cancelled project change is settled.
 import type { DatabaseSync } from "node:sqlite";
-import { transaction } from "@pibot/storage";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { ImportFailure } from "./failure.ts";
 

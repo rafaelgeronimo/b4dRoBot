@@ -1,5 +1,5 @@
-import type { ComputerRunContext } from "@pibot/brain/kit";
-import { auditText } from "@pibot/brain/kit";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
+import { auditText } from "@b4drobot/brain/kit";
 import {
   type ComputerApp,
   type ComputerApprovalRequest,
@@ -7,10 +7,10 @@ import {
   type ComputerGrantResolve,
   RpcError,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
-import type { PolicyResult } from "@pibot/policy";
-import { explainPolicyResult } from "@pibot/policy";
-import { AppBlocklistRepo, BotComputerAlwaysRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/computer-use-contract/full";
+import type { PolicyResult } from "@b4drobot/policy";
+import { explainPolicyResult } from "@b4drobot/policy";
+import { AppBlocklistRepo, BotComputerAlwaysRepo, BotsRepo } from "@b4drobot/storage";
 
 import type { ComputerContext } from "../../context.ts";
 import {

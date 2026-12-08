@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { IdSchema } from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+import { IdSchema } from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 
 export type LedgerKind = "context" | "input" | "output" | "send";
 export interface LedgerRow {

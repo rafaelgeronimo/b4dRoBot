@@ -4,8 +4,8 @@ import {
   type RoutinePreauthInput,
   RoutinePreauthInputSchema,
   sameAppId,
-} from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { useRoutinesPorts } from "../shell/ports.tsx";
 import styles from "../shell/routines.module.css";
 

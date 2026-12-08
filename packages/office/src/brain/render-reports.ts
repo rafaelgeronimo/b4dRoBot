@@ -4,8 +4,8 @@ import {
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/office-contract/full";
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+} from "@b4drobot/office-contract/full";
+import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 
 type Key = MethodParams["office.renderStep"];
 type Report = NonNullable<MethodResults["office.renderStep"]>;

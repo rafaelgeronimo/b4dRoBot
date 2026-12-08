@@ -26,7 +26,7 @@ import { TimeColumn } from "./TimeColumn.tsx";
 
 export type { DatePickerMode };
 
-/** Every visible word; `@pibot/ui` has no translator, so the caller passes them localized. */
+/** Every visible word; `@b4drobot/ui` has no translator, so the caller passes them localized. */
 export interface DatePickerLabels {
   placeholder: string;
   previousMonth: string;

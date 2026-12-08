@@ -1,7 +1,7 @@
-import { AgentError, type AgentRuntime } from "@pibot/agent";
-import { abortable, resolvePersonaLanguage } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
-import type { Redactor } from "@pibot/secrets";
+import { AgentError, type AgentRuntime } from "@b4drobot/agent";
+import { abortable, resolvePersonaLanguage } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
+import type { Redactor } from "@b4drobot/secrets";
 import {
   AbsolutePathSchema,
   DomainSchema,
@@ -12,8 +12,8 @@ import {
   SkillDraftSchema,
   SkillParamSchema,
   type TeachStep,
-} from "@pibot/skills-contract/full";
-import { BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { z } from "zod";
 
 /** Only the reviewed steps, redacted and bounded, reach the model. */

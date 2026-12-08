@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { MobileKey } from "../i18n/messages.ts";
 
 export function errorKey(error: unknown): MobileKey {

@@ -5,7 +5,7 @@ import {
   type GroupWorkflowStepStatus,
   GroupWorkflowStepStatusSchema,
   PlanRelaxationHistorySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export interface GroupWorkflowRunRecord {

@@ -1,6 +1,6 @@
 // Keep cloud availability and fixed failure messages consistent across both pickers.
-import type { TranslationKey } from "@pibot/i18n";
-import { type RoleCatalogEntry, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { type RoleCatalogEntry, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 export function catalogCandidates(entries: readonly RoleCatalogEntry[], kind: "role" | "group") {
   return entries.filter(

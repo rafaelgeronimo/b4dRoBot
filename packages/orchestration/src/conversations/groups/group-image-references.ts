@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
-import { visibleGroupMessage } from "@pibot/brain/orchestration-kit";
-import { type Group, type Message, RpcError } from "@pibot/protocol-base";
-import { GroupTasksRepo, ImageArtifactsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import { visibleGroupMessage } from "@b4drobot/brain/orchestration-kit";
+import { type Group, type Message, RpcError } from "@b4drobot/protocol-base";
+import { GroupTasksRepo, ImageArtifactsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 
 export interface GroupImageReference {
   message: Message;

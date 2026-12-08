@@ -1,12 +1,12 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type DispatchModelRoute, DispatchModelRouteSchema } from "@pibot/protocol-base";
+import { type DispatchModelRoute, DispatchModelRouteSchema } from "@b4drobot/protocol-base";
 
 export class DispatchModelRoutesRepo {
   constructor(private readonly db: DatabaseSync) {}
 
   origin(dispatchId: string, conversationId: string) {
     const row = this.db
-      .prepare(`SELECT pi_bot_id AS botId, pi_run_id AS runId, pi_message_id AS messageId,
+      .prepare(`SELECT b4drobot_id AS botId, pi_run_id AS runId, pi_message_id AS messageId,
         m.conversation_id AS conversationId, title
         FROM pi_dispatches d JOIN messages m ON m.id=d.pi_message_id
         WHERE d.id=? AND d.target_conversation_id=?`)

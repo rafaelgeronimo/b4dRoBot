@@ -1,4 +1,4 @@
-import type { OfficeContent, OfficeDecoded, OfficePreview } from "@pibot/office-contract/full";
+import type { OfficeContent, OfficeDecoded, OfficePreview } from "@b4drobot/office-contract/full";
 import { OfficeError } from "./errors.ts";
 
 export function officeContentPage(

@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { Bot } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Bot } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 
 /** Group attachment entry must not start or prewarm any of its members. */

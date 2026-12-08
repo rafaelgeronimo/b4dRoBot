@@ -1,4 +1,4 @@
-import { PARALLEL_READS } from "@pibot/agent";
+import { PARALLEL_READS } from "@b4drobot/agent";
 import type { PreparedTool } from "../../../core/local-types.ts";
 
 /** Scheduling consumes the existing policy proof; it never grants authority or changes replay. */

@@ -1,6 +1,6 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import type { WorkflowBinding, WorkflowSummary, Workplaces } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import type { WorkflowBinding, WorkflowSummary, Workplaces } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { pathInFolders } from "./state.ts";
 import styles from "./workflow.module.css";

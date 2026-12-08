@@ -1,4 +1,4 @@
-import type { ChannelTarget } from "@pibot/channels-contract";
+import type { ChannelTarget } from "@b4drobot/channels-contract";
 import type { ChannelConversationRecord, ChannelPersonRecord } from "../store/index.ts";
 import type { ChannelConnection, InboundMessage } from "./adapters/types.ts";
 import { listBotCommands } from "./commands.ts";
@@ -7,7 +7,7 @@ import type { ChannelDirectory } from "./directory.ts";
 import { needsCommands, prepareMessage, route, sameTarget } from "./router.ts";
 import { menuCommands } from "./switch-card.ts";
 
-/** Pi is always reachable by a paired contact. Every other target needs the existing grant. */
+/** RoBot is always reachable by a paired contact. Every other target needs the existing grant. */
 export function allowedTarget(
   person: ChannelPersonRecord,
   target: ChannelTarget,

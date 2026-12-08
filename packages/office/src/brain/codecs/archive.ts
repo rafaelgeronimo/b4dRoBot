@@ -7,7 +7,7 @@ import { fromBuffer } from "yauzl";
 export const MAX_FILE_BYTES = 100 * 1024 * 1024;
 const MAX_EXPANDED_BYTES = 256 * 1024 * 1024;
 const MAX_XML_BYTES = 8 * 1024 * 1024;
-export const MODEL_PART = "pibot/content-model.json";
+export const MODEL_PART = "b4drobot/content-model.json";
 export type XmlNode = {
   name: string;
   attributes: Record<string, string>;

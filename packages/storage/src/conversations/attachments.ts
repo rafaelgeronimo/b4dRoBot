@@ -1,7 +1,7 @@
 import { lstatSync, realpathSync, unlinkSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { type Attachment, AttachmentSchema, MAX_GENERATED_IMAGES } from "@pibot/protocol-base";
+import { type Attachment, AttachmentSchema, MAX_GENERATED_IMAGES } from "@b4drobot/protocol-base";
 import { isStoredAttachmentPath, resolveAttachmentPath } from "./attachment-paths.ts";
 
 export interface StoredAttachment {

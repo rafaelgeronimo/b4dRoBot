@@ -1,13 +1,13 @@
-import { commandNetworkNoteKey } from "@pibot/i18n";
-import { DomainSchema } from "@pibot/protocol";
+import { commandNetworkNoteKey } from "@b4drobot/i18n";
+import { DomainSchema } from "@b4drobot/protocol";
 import {
   layoutStyles,
   SettingsEmpty,
   SettingsLinkRow,
   SettingsRow,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import type { PermissionEditorProps } from "./permission-editor.ts";
 
@@ -29,7 +29,7 @@ export function CommandNetworkRows({
         icon="network"
         tone="teal"
         label={t("permissions.allowNetwork")}
-        note={`${t(data.network.allowAll ? "permissions.webNetworkOn" : "permissions.webNetworkOff")} ${t(commandNetworkNoteKey(window.pibot.platform, data.network.allowAll))}`}
+        note={`${t(data.network.allowAll ? "permissions.webNetworkOn" : "permissions.webNetworkOff")} ${t(commandNetworkNoteKey(window.b4drobot.platform, data.network.allowAll))}`}
         info={t("permissions.networkExceptions")}
       >
         <Switch
@@ -46,7 +46,7 @@ export function CommandNetworkRows({
         note={
           domains.length
             ? domains.slice(0, 3).join(t("tool.group.separator"))
-            : window.pibot.platform === "win32"
+            : window.b4drobot.platform === "win32"
               ? t("permissions.noExplicitDomains")
               : t(
                   data.network.allowAll

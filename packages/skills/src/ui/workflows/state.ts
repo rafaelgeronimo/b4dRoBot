@@ -1,4 +1,4 @@
-import type { WorkflowBinding, WorkflowSummary } from "@pibot/skills-contract/full";
+import type { WorkflowBinding, WorkflowSummary } from "@b4drobot/skills-contract/full";
 
 export function workflowDefaults(workflow: WorkflowSummary): WorkflowBinding {
   return {

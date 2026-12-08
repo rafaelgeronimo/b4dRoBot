@@ -2,13 +2,13 @@ import type {
   BrowserPlatform,
   Session as HostSession,
   BrowserWindow as HostWindow,
-} from "@pibot/browser/host";
+} from "@b4drobot/browser/host";
 import {
   checkedUrl,
   checkProxyTarget,
   isPublicAddress,
   publicAddresses,
-} from "@pibot/execution/web-address";
+} from "@b4drobot/execution/web-address";
 import {
   app,
   BrowserWindow,
@@ -42,7 +42,7 @@ export function browserPlatform(): BrowserPlatform {
     redrawHidden: (window, options) => redrawHidden(window as BrowserWindow, options),
     htmlText: async (html, options) => {
       // Off this process's main thread: it also serves the brain and the window (maintainers 2026-11-18).
-      const { htmlTextInWorker } = await import("@pibot/execution/html-text");
+      const { htmlTextInWorker } = await import("@b4drobot/execution/html-text");
       return htmlTextInWorker(html, options);
     },
     thumbnail: (data, width, quality) => {

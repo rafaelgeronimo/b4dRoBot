@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { Bot, BudgetSnapshot, ExecutionLimits } from "@pibot/protocol-base";
-import { SettingsRepo } from "@pibot/storage";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { Bot, BudgetSnapshot, ExecutionLimits } from "@b4drobot/protocol-base";
+import { SettingsRepo } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { WorkflowRun } from "./workflow-prepare.ts";
 
@@ -70,7 +70,7 @@ export async function workflowPriced(
   hasOverride = false,
 ): Promise<boolean> {
   if (!workflow?.contract.budget?.costUsd) return false;
-  // An external agent's turns are billed to its own account and never count against Pi
+  // An external agent's turns are billed to its own account and never count against RoBot
   // Bot's cost budget, so its step is not blocked for an unknown price.
   if (bot.kind === "agent") return true;
   const auxiliary =

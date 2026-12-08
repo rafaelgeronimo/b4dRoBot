@@ -1,9 +1,9 @@
-import type { GroupPlanProgress } from "@pibot/protocol-base";
+import type { GroupPlanProgress } from "@b4drobot/protocol-base";
 import {
   GroupAcceptanceEvidenceRepo,
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { stepMerged } from "./group-plan-step-workspaces.ts";
 import type { GroupService } from "./group-service.ts";
 import { pendingStepDecision } from "./group-step-question.ts";

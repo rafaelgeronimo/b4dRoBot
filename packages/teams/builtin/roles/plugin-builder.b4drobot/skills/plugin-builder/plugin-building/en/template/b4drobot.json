@@ -1,0 +1,24 @@
+{
+  "format": "b4drobot-application",
+  "schemaVersion": 1,
+  "id": "my-plugin",
+  "card": {
+    "name": { "zh": "我的应用", "en": "My app" },
+    "category": "development",
+    "description": { "zh": "读取并处理数据", "en": "Read and process data" },
+    "modes": [
+      {
+        "id": "default",
+        "auth": "none",
+        "capability": { "zh": "通过 b4dRoBot 使用", "en": "Use through b4dRoBot" },
+        "help": { "zh": "应用由 b4dRoBot 沙箱运行。", "en": "The app runs in b4dRoBot's sandbox." },
+        "documentationUrl": "https://example.com"
+      }
+    ],
+    "platforms": ["darwin", "win32", "linux"]
+  },
+  "server": {
+    "entry": "server.mjs",
+    "networkDomains": []
+  }
+}

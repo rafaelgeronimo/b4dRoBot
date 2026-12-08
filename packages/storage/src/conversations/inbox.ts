@@ -6,7 +6,7 @@ import {
   type InboxItemEnvelope,
   type InboxPage,
   InboxPageSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { z } from "zod";
 import { MemoriesRepo } from "../bots/memory.ts";
 import { ApprovalsRepo } from "../permissions/approvals.ts";

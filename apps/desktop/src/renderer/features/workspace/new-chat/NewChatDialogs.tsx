@@ -1,6 +1,6 @@
-import { Overlay, useNavigation, useT } from "@pibot/renderer-kit";
-import { RoleCreate, RolePicker, TemplateList } from "@pibot/teams/ui";
-import { Button } from "@pibot/ui";
+import { Overlay, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { RoleCreate, RolePicker, TemplateList } from "@b4drobot/teams/ui";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { CustomBotCreate } from "./CustomBotCreate.tsx";
 import { MemberPicker } from "./MemberPicker.tsx";

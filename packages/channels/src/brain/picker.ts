@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import type { ChannelAccountRecord, ChannelPersonRecord } from "../store/index.ts";
 import type {
   ActionPress,

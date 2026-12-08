@@ -1,5 +1,5 @@
-import { t } from "@pibot/i18n";
-import type { Attachment } from "@pibot/protocol";
+import { t } from "@b4drobot/i18n";
+import type { Attachment } from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, Text, View } from "react-native";

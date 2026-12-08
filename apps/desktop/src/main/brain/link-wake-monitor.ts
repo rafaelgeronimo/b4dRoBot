@@ -1,5 +1,5 @@
 import { networkInterfaces } from "node:os";
-import type { RemoteWakeReason } from "@pibot/protocol";
+import type { RemoteWakeReason } from "@b4drobot/protocol";
 
 export interface PowerWakeMonitor {
   on(event: "resume" | "unlock-screen", listener: () => void): unknown;

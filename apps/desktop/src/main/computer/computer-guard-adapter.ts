@@ -1,4 +1,4 @@
-import { createComputerGuard as createGuard } from "@pibot/computer-use/host";
+import { createComputerGuard as createGuard } from "@b4drobot/computer-use/host";
 import { globalShortcut } from "electron";
 
 export function createComputerGuard(

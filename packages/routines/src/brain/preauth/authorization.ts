@@ -1,10 +1,10 @@
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import type {
   LocalService,
   PreparedTool,
   ToolRunContext,
   UnattendedAuthorization,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   auditText,
   auditToolFields,
@@ -13,7 +13,7 @@ import {
   preauthOperations,
   routineOperationHash,
   routineOperationMatches,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   containsPath,
   createPolicyTrace,
@@ -25,7 +25,7 @@ import {
   ROUTINE_AUTO_APPROVE_REASON,
   recordPolicyStep,
   scriptPinnedScope,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import type {
   Approval,
   Routine,
@@ -33,9 +33,9 @@ import type {
   RoutineNonRememberableOp,
   RoutinePreauth,
   RoutineRun,
-} from "@pibot/protocol";
-import { RpcError } from "@pibot/protocol";
-import { AppBlocklistRepo, ApprovalsRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { RpcError } from "@b4drobot/protocol";
+import { AppBlocklistRepo, ApprovalsRepo, BotsRepo } from "@b4drobot/storage";
 import {
   RoutinePreauthRepo,
   RoutineRunsRepo,

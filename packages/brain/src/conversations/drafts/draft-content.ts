@@ -5,9 +5,9 @@ import {
   type DraftMetadata,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
-import type { DraftPayload } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
+import type { DraftPayload } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import {
   type ConnectorCallInput,

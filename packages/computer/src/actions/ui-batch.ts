@@ -1,4 +1,4 @@
-import type { HostComputerParams, HostComputerResults } from "@pibot/protocol-base";
+import type { HostComputerParams, HostComputerResults } from "@b4drobot/protocol-base";
 import { type Call, resolveApp, resolveWindow, type ServiceContext } from "../core/context.ts";
 import { defaultDisposition, failure } from "../core/errors.ts";
 import { uiAction } from "./input.ts";

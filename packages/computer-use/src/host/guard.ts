@@ -8,9 +8,9 @@ import {
   type HostComputerGuardResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/computer-use-contract/full";
-import { createTranslator, type Language } from "@pibot/i18n";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/computer-use-contract/full";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import type { Logger } from "@b4drobot/observability";
 
 import type { GuardRenderState, GuardWindow } from "./types.ts";
 
@@ -35,7 +35,7 @@ const MAX_QUEUED_ACTIONS = 50;
 const AUTOMATION_TIMEOUT_MS = 120_000;
 const ESCAPE_SHORTCUT = "Escape";
 // One harmless Apple Event ("get name") to an already running app, so macOS attributes the
-// Automation consent to Pi Bot while the user is at the screen. Not running → skipped:
+// Automation consent to b4dRoBot while the user is at the screen. Not running → skipped:
 // sending the event would launch the app. The app ID is an argv value, never script text.
 const AUTOMATION_SCRIPT =
   "function run(argv){var app=Application(argv[0]);if(!app.running())return 'not_running';app.name();return 'ok';}";

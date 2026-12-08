@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 // Structural RPC validation cannot establish that the response belongs to this requested Bot.
 export function checkedProfile(profile: MethodResults["bots.profile"], botId: string) {

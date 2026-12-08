@@ -1,5 +1,5 @@
 /**
- * The brain kernel's public surface for capability packages (`@pibot/brain/kit`). A capability
+ * The brain kernel's public surface for capability packages (`@b4drobot/brain/kit`). A capability
  * imports kernel services, types and helpers only from here, so this file is the complete list of
  * what capabilities depend on. Add to it deliberately; everything else in the kernel stays private.
  */
@@ -10,8 +10,8 @@ export {
   fileIdentity,
   matchesFileIdentity,
   sameFile,
-} from "@pibot/execution/file-identity";
-export { DISPATCH_FOLDER_CONFIRM, DISPATCH_MODEL_CONFIRM } from "@pibot/policy";
+} from "@b4drobot/execution/file-identity";
+export { DISPATCH_FOLDER_CONFIRM, DISPATCH_MODEL_CONFIRM } from "@b4drobot/policy";
 export {
   attachmentDirectory,
   checkedImage,

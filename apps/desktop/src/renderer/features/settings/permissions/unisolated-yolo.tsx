@@ -1,11 +1,11 @@
 // Show and withdraw the Windows consent that was recorded in the YOLO confirmation.
-import { SettingsLine, SettingsRow, useAction, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { SettingsLine, SettingsRow, useAction, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 
 export function UnisolatedYoloRow({ disabled }: { disabled: boolean }) {
   const { t, settings, update, language } = useSettings();
   const action = useAction();
-  if (window.pibot.platform !== "win32") return null;
+  if (window.b4drobot.platform !== "win32") return null;
   const consented = settings?.yoloUnisolatedCommands === true;
   const at = settings?.yoloUnisolatedCommandsAt;
   const date = at ? new Date(at).toLocaleDateString(language === "zh" ? "zh-CN" : "en") : null;

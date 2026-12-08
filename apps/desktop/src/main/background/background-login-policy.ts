@@ -1,4 +1,7 @@
-import type { BackgroundPreferences, IndependentBackgroundState } from "@pibot/protocol/background";
+import type {
+  BackgroundPreferences,
+  IndependentBackgroundState,
+} from "@b4drobot/protocol/background";
 import type { createBackgroundManagement } from "./background-management.ts";
 import { applyBackgroundPreferences } from "./background-preferences.ts";
 

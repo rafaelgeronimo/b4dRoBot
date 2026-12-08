@@ -1,5 +1,5 @@
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Avatar, Button, Icon, IconTile } from "@pibot/ui";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Avatar, Button, Icon, IconTile } from "@b4drobot/ui";
 import { type RefObject, useState } from "react";
 import { ImageModelFields } from "../profile/ImageModelFields.tsx";
 import { ModelFields } from "../profile/ModelFields.tsx";

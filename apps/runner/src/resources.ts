@@ -7,8 +7,8 @@ export function runnerResources() {
     ? {
         resourcesDir: join(dirname(process.execPath), "resources"),
         helperArgs: {
-          sandbox: ["--pibot-internal", "sandbox-host"],
-          violations: ["--pibot-internal", "violation-log"],
+          sandbox: ["--b4drobot-internal", "sandbox-host"],
+          violations: ["--b4drobot-internal", "violation-log"],
         },
       }
     : {};

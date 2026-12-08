@@ -1,6 +1,6 @@
 import { lstat, opendir } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { StoredToolCall } from "@pibot/storage";
+import type { StoredToolCall } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { changedFiles } from "./group-verification-facts.ts";
 import { groupWorkflowBriefPrompts } from "./prompts/group-workflow-brief.ts";
@@ -11,8 +11,8 @@ const COMMAND_CHARS = 120;
 const PATH_CHARS = 200;
 const SCAN_MS = 3_000;
 const SCAN_ENTRIES = 20_000;
-/** Pi Bot's own state, git internals and installed packages are never someone's edit. */
-const NOT_SCANNED = new Set([".pibot", ".git", "node_modules"]);
+/** b4dRoBot's own state, git internals and installed packages are never someone's edit. */
+const NOT_SCANNED = new Set([".b4drobot", ".git", "node_modules"]);
 /** A command whose record ended this close to the run's end was cut off by the pause. */
 const STOP_SLACK_MS = 10_000;
 const LEVELS = [
@@ -30,7 +30,7 @@ interface Listed {
   total: number;
 }
 /**
- * Maintainers 2026-11-21: what Pi Bot's own records say about the run the group's pause stopped,
+ * Maintainers 2026-11-21: what b4dRoBot's own records say about the run the group's pause stopped,
  * for its rerun's brief (a new conversation that does not see that run). No model call.
  */
 export interface ResumeSummary {

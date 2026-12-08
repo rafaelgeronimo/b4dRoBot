@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 // The only sender is our renderer, after the existing RPC result schema validation.
 const worker = self as unknown as {

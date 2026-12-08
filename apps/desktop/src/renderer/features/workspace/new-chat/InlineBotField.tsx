@@ -1,4 +1,4 @@
-import { botPanelStyles as styles, useT } from "@pibot/renderer-kit";
+import { botPanelStyles as styles, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 
 export function InlineBotField({

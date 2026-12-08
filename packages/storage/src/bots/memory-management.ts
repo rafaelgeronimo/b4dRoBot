@@ -4,7 +4,7 @@ import {
   type MemoryOwner,
   MemoryRecallMetricsSchema,
   MemoryRevisionSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Management metadata stays in storage; callers validate the owner before every scoped query. */
 export class MemoryManagementRepo {

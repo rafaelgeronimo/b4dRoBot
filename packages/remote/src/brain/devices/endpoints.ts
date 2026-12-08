@@ -1,4 +1,4 @@
-import type { MethodParams, MethodResults } from "@pibot/protocol";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
 import type { RemoteService } from "../runtime/service.ts";
 
 /** A runner can drop between the device list and this read; the page must still render. */

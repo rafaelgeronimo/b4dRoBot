@@ -1,4 +1,4 @@
-import type { RtcPeerFactory } from "@pibot/link";
+import type { RtcPeerFactory } from "@b4drobot/link";
 import { createNativeRunnerRtcFactory } from "./rtc-native.ts";
 import { createProcessRtcFactory } from "./rtc-process.ts";
 

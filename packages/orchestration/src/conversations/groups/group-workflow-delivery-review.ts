@@ -3,13 +3,13 @@ import {
   type GroupPlanCard,
   RpcError,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
-} from "@pibot/storage";
-import { groupPlanText } from "@pibot/teams-contract/i18n";
+} from "@b4drobot/storage";
+import { groupPlanText } from "@b4drobot/teams-contract/i18n";
 import { z } from "zod";
 import { fileItemId } from "./group-handoff-check.ts";
 import { planFilenameRequest } from "./group-plan-filenames.ts";

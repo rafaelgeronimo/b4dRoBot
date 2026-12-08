@@ -4,7 +4,7 @@ import {
   type AvatarShape,
   avatarPaths,
   avatarShapes,
-} from "@pibot/ui/avatar-paths";
+} from "@b4drobot/ui/avatar-paths";
 import { ipcRenderer } from "electron";
 import {
   type IslandState,

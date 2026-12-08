@@ -16,7 +16,7 @@ export interface CapabilityToolSpec {
   /** Offered only inside an unattended run (a scheduled task's own bookkeeping). */
   unattendedOnly?: boolean;
   /**
-   * Offered and allowed only in the default Pi's own direct chat, typed by the person on this
+   * Offered and allowed only in the default RoBot's own direct chat, typed by the person on this
    * computer (owner decision 2026-11-24). The kernel decides this, never the capability: the
    * catalog hides the tool everywhere else and policy refuses a call that reaches it anyway.
    */

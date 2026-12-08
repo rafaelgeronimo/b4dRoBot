@@ -1,4 +1,4 @@
-import type { HandoffPipeline } from "@pibot/protocol-base";
+import type { HandoffPipeline } from "@b4drobot/protocol-base";
 import { skillContract } from "../../resources/packages/skill-format.ts";
 import type { WorkflowFolder } from "./workflow-folder.ts";
 import type { WorkflowRun, WorkflowSkill } from "./workflow-prepare.ts";

@@ -1,12 +1,12 @@
 import { type BigIntStats, constants } from "node:fs";
 import { lstat, open, opendir, realpath, unlink } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
-import { commandLogRoot, sameFile } from "@pibot/execution";
-import { IdSchema } from "@pibot/protocol-base";
-import { AuditRepo, SettingsRepo } from "@pibot/storage";
+import { commandLogRoot, sameFile } from "@b4drobot/execution";
+import { IdSchema } from "@b4drobot/protocol-base";
+import { AuditRepo, SettingsRepo } from "@b4drobot/storage";
 import type { LocalDependencies } from "../../core/local-types.ts";
 
-/** Only Pi Bot's UUID log files are owned; active runs/jobs and replaced paths are never deleted. */
+/** Only b4dRoBot's UUID log files are owned; active runs/jobs and replaced paths are never deleted. */
 export async function pruneCommandLogs(
   deps: LocalDependencies,
   botId: string,
@@ -25,7 +25,7 @@ export async function pruneCommandLogs(
     identity: BigIntStats;
   }[] = [];
   let entries = 0;
-  const logs = [commandLogRoot(home), join(home, ".pibot")];
+  const logs = [commandLogRoot(home), join(home, ".b4drobot")];
   for (const { root, directory } of logs.flatMap((base) =>
     ["runs", "background"].map((directory) => ({ directory, root: join(base, directory) })),
   )) {

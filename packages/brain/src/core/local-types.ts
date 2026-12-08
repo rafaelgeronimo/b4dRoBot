@@ -6,10 +6,15 @@ import type {
   LocalToolResult,
   ModelRequestMetrics,
   PromptContext,
-} from "@pibot/agent";
-import type { AliasFileSystem, ExecutionTarget, fetchPage, NetworkProxy } from "@pibot/execution";
-import type { Logger } from "@pibot/observability";
-import type { PolicyResult, ProjectNotesFingerprint } from "@pibot/policy";
+} from "@b4drobot/agent";
+import type {
+  AliasFileSystem,
+  ExecutionTarget,
+  fetchPage,
+  NetworkProxy,
+} from "@b4drobot/execution";
+import type { Logger } from "@b4drobot/observability";
+import type { PolicyResult, ProjectNotesFingerprint } from "@b4drobot/policy";
 import type {
   ApprovalModelOption,
   AuditDetail,
@@ -22,7 +27,7 @@ import type {
   ResolvedWorkplace,
   TopicWorkplaceSnapshot,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { ImageDownload } from "../conversations/attachments/external-images.ts";
 import type { BrainHost } from "../index.ts";
 import type { SearchRecipient, SearchService } from "../integrations/search/search-service.ts";
@@ -56,7 +61,7 @@ export interface ToolRunContext {
   /** The external agent's real HOME; its delegated requests expand `~` to it. */
   delegatedHome?: string;
   /**
-   * Kernel-issued ids of commands Pi Bot runs for an external agent because they reach websites
+   * Kernel-issued ids of commands b4dRoBot runs for an external agent because they reach websites
    * the agent's sandbox cannot: each reaches only the websites its own card names. Never taken
    * from tool or RPC arguments.
    */
@@ -74,7 +79,7 @@ export interface ToolRunContext {
   authorizedPerson?: boolean;
   /** Shared, monotonic runtime evidence, never accepted from model arguments. */
   untrustedContent?: { seen: boolean };
-  toolTiming?: (callId: string) => import("@pibot/protocol-base").ToolTiming | undefined;
+  toolTiming?: (callId: string) => import("@b4drobot/protocol-base").ToolTiming | undefined;
   /** Only canonical roots from the run's freshly verified Windows workplace snapshot. */
   policyWorkspacePaths?: { key: string; paths: ReadonlyMap<string, string> };
   /** Sandbox blocks this run hit; set by LocalRun, lives as long as the run. */
@@ -82,8 +87,8 @@ export interface ToolRunContext {
   pdfBatch?: { admitted: Set<string>; read: Set<string>; total: number };
   /** Model runs resolve this once; non-model boundary contexts may omit it. */
   capabilities?: ReadonlyMap<
-    import("@pibot/protocol-base").CapabilityId,
-    import("@pibot/protocol-base").CapabilityImpl
+    import("@b4drobot/protocol-base").CapabilityId,
+    import("@b4drobot/protocol-base").CapabilityImpl
   >;
   quality?: import("../runtime/review/work-quality-run.ts").WorkQualityFacts;
   /** Shared by context copies; only terminal host errors set these per-run retry boundaries. */
@@ -116,7 +121,7 @@ export interface ToolRunContext {
   /** Run-owned count of unchanged reads per file range; it never leaves the run. */
   repeatedReads?: Map<string, import("../runtime/tools/local-run/repeated-read.ts").RepeatedRead>;
   /** Run-owned semantic snapshot bytes, keyed by root and capture scope. */
-  semanticFileCaches?: Map<string, import("@pibot/execution/semantic").SemanticFileCache>;
+  semanticFileCaches?: Map<string, import("@b4drobot/execution/semantic").SemanticFileCache>;
   /** Per-run intent only: reading an old plan must never start unattended work. */
   todoRun?: {
     armed: boolean;
@@ -128,9 +133,9 @@ export interface ToolRunContext {
       reason: string;
       summary: string;
       groupPlanId?: string;
-      stall?: import("@pibot/protocol-base").ExecutionStall;
-      question?: import("@pibot/protocol-base").UserQuestion;
-      groupDecision?: import("@pibot/protocol-base").GroupDecisionCategory;
+      stall?: import("@b4drobot/protocol-base").ExecutionStall;
+      question?: import("@b4drobot/protocol-base").UserQuestion;
+      groupDecision?: import("@b4drobot/protocol-base").GroupDecisionCategory;
     };
     progress: Set<string>;
     codeChanges: number;
@@ -151,7 +156,7 @@ export interface ToolRunContext {
    * own delivery check then waits for the sign-off run that has the members' results.
    */
   workflowPipeline?: {
-    pipeline: import("@pibot/protocol-base").HandoffPipeline;
+    pipeline: import("@b4drobot/protocol-base").HandoffPipeline;
     assigned: boolean;
   };
   /** Trusted task/queue metadata, never accepted from a model's tool arguments. */
@@ -170,7 +175,7 @@ export interface ToolRunContext {
   // Element id → "role name" from the run's latest ui_tree, only for step descriptions.
   computerElements?: Map<string, string>;
   // The run's latest screenshots by screenshotId, attached to pointer steps on them.
-  computerShots?: Map<string, import("@pibot/protocol-base").ImageContent>;
+  computerShots?: Map<string, import("@b4drobot/protocol-base").ImageContent>;
   // The run's current streak of identical computer-tool failures (computer-retry-guard.ts).
   // `handedOff` once a "come help" card was shown for the streak (one card per streak).
   computerFailures?: { key: string; code: string; count: number; handedOff?: boolean };
@@ -198,7 +203,7 @@ export interface ToolRunContext {
   routineApprovalWaitMs?: number;
   routineSource?: "routine" | "trial";
   /**
-   * An external agent's turn. Its audit rows (its own permission asks and the Pi Bot tools it
+   * An external agent's turn. Its audit rows (its own permission asks and the b4dRoBot tools it
    * called through the bridge) say so instead of "chat"; nothing else changes.
    */
   auditSource?: "external_agent";
@@ -222,7 +227,7 @@ export interface ToolRunContext {
    * A folder outside the workplace the user allowed once in this run (read or list); later
    * calls in the same run are allowed by policy as `run_grant_matched`. In memory, never stored.
    */
-  runGrants?: import("@pibot/protocol-base").Grant[];
+  runGrants?: import("@b4drobot/protocol-base").Grant[];
   /** This run executes a workflow skill, so `task_spawn` may choose a `cheap` child. */
   workflowSkillId?: string;
   isParking?: () => boolean;
@@ -267,7 +272,7 @@ export interface CollaborationPort {
   ): LocalToolResult;
   answerPlanLimit?(
     messageId: string,
-    reply: import("@pibot/protocol-base").KernelMethodParams["execution.question.answer"]["reply"],
+    reply: import("@b4drobot/protocol-base").KernelMethodParams["execution.question.answer"]["reply"],
     signal: AbortSignal,
   ): Promise<boolean>;
 
@@ -285,7 +290,7 @@ export interface CollaborationPort {
   /** Snapshot for a coordinator's final reply; the orchestrator owns plan interpretation. */
   groupExecution?(
     context: ToolRunContext,
-  ): import("@pibot/protocol-base").GroupExecutionReceipt | undefined;
+  ): import("@b4drobot/protocol-base").GroupExecutionReceipt | undefined;
   admitPdf?(context: ToolRunContext, path: string): boolean;
   /** The orchestrator's vouched sources for a run's delivery (plan steps, inputs). */
   deliveryProvenance?(
@@ -309,7 +314,7 @@ export interface CollaborationPort {
   ): Promise<
     | {
         methods: readonly Pick<
-          import("@pibot/protocol-base").SkillContract,
+          import("@b4drobot/protocol-base").SkillContract,
           "deliverables" | "acceptance"
         >[];
       }
@@ -321,7 +326,7 @@ export interface CollaborationPort {
     path: string,
     readable: boolean,
   ): void;
-  workplaceGroup?(context: ToolRunContext): import("@pibot/protocol-base").Group | undefined;
+  workplaceGroup?(context: ToolRunContext): import("@b4drobot/protocol-base").Group | undefined;
   workplace?(context: ToolRunContext, signal: AbortSignal): Promise<ResolvedWorkplace>;
   /**
    * Where an image member's plan step saves its pictures: one absolute path per prompt, in order.
@@ -360,7 +365,7 @@ export interface LocalDependencies {
   /** Product-composed execution adapter; absence preserves the local target byte-for-byte. */
   executionTarget?: ExecutionTarget;
   executionLocation?: {
-    target: import("@pibot/protocol-base").ExecutionLocationTarget;
+    target: import("@b4drobot/protocol-base").ExecutionLocationTarget;
     platform: "darwin" | "linux" | "win32";
   };
   /** Injected selection port. */
@@ -407,7 +412,7 @@ export interface PreparedTool {
   >;
   /** Kernel-only optimistic write condition, bound by this call's approval fingerprint. */
   projectNotesWrite?: { expectedHash: string | null };
-  browserSecretUses?: import("@pibot/protocol-base").BrowserSecretUse[];
+  browserSecretUses?: import("@b4drobot/protocol-base").BrowserSecretUse[];
   hostSsh?: import("../runtime/tools/host-ssh-prepare.ts").PreparedHostSshCall;
   /**
    * State the capability returned from its prepare-phase policy hook for its own executor
@@ -416,7 +421,7 @@ export interface PreparedTool {
    */
   capabilityPolicyData?: unknown;
   capabilityPolicyBinding?: string;
-  settingsAction?: import("@pibot/protocol-base").ToolSettingsAction;
+  settingsAction?: import("@b4drobot/protocol-base").ToolSettingsAction;
   refusalText?: string;
   capabilityModelOptions?: () => ToolApprovalModelOption[];
   /** Trusted recipe preparation, consumed only after the same call's ordinary policy gate. */
@@ -426,11 +431,11 @@ export interface PreparedTool {
   gitEntries?: import("../runtime/tools/git-entry-prepare.ts").PreparedGitEntries;
   memorySafety?: { digest: string; reason: string; scope?: "user" | "bot" | "group" | "project" };
   secretUses?: import("../runtime/credentials/port.ts").SecretUse[];
-  connector?: import("@pibot/protocol-base").PreparedConnector;
+  connector?: import("@b4drobot/protocol-base").PreparedConnector;
   /** Raw MCP call hidden behind this stable capability tool. */
   capabilityConnector?: {
-    capabilityId: import("@pibot/protocol-base").CapabilityId;
-    input: import("@pibot/protocol-base").ConnectorCallInput;
+    capabilityId: import("@b4drobot/protocol-base").CapabilityId;
+    input: import("@b4drobot/protocol-base").ConnectorCallInput;
   };
   connectorPolicy?: PolicyResult;
   /**
@@ -443,7 +448,7 @@ export interface PreparedTool {
   rememberDirectRun?: string;
   approvalId?: string;
   sensitiveReadRoots?: readonly string[];
-  docker?: import("@pibot/execution").DockerConnection;
+  docker?: import("@b4drobot/execution").DockerConnection;
   messageScope?: string;
   boundary?: WorkspaceSnapshot;
   displayFolders?: ResolvedWorkplace["displayFolders"];
@@ -453,7 +458,7 @@ export interface PreparedTool {
   patchFingerprints?: string[];
   call: LocalToolCall;
   /** Browser_login: the saved site and the accounts offered on the card (no secrets). */
-  login?: import("@pibot/protocol-base").LoginApprovalRequest;
+  login?: import("@b4drobot/protocol-base").LoginApprovalRequest;
   result: PolicyResult;
   settings: PermissionsSettings;
   roots: string[];

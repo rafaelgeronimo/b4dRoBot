@@ -1,4 +1,4 @@
-import type { OfficeStructureItem } from "@pibot/protocol-base/office-content";
+import type { OfficeStructureItem } from "@b4drobot/protocol-base/office-content";
 import { elements, leafText, type XmlPart } from "../ooxml/xml.ts";
 import { formulaReferences } from "./formula.ts";
 import type { StructureContext } from "./page.ts";

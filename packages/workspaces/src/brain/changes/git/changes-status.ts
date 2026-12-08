@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstat } from "node:fs/promises";
 import { join } from "node:path";
-import type { ChangeFile, ChangesStatus, MethodParams } from "@pibot/workspaces-contract/full";
+import type { ChangeFile, ChangesStatus, MethodParams } from "@b4drobot/workspaces-contract/full";
 import { type ChangesScope, writeMode } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import {

@@ -7,14 +7,14 @@ interface LoginItemOptions {
   env: Readonly<NodeJS.ProcessEnv>;
   executable: string;
   args: string[];
-  /** Unpackaged run (`electron.exe <app path>`), e.g. `pnpm dev` or a PIBOT_DATA_DIR test run. */
+  /** Unpackaged run (`electron.exe <app path>`), e.g. `pnpm dev` or a B4DROBOT_DATA_DIR test run. */
   dev?: boolean;
 }
 
 /**
  * Windows accepts any executable in HKCU\...\Run, so an unpackaged run would silently register
  * `electron.exe <app path>` as "electron.app.Electron" when enabled and start the dev
- * build at every login without its PIBOT_DATA_DIR. macOS refuses unsigned dev builds on its own.
+ * build at every login without its B4DROBOT_DATA_DIR. macOS refuses unsigned dev builds on its own.
  */
 function devOnWindows(options: LoginItemOptions) {
   return options.platform === "win32" && options.dev === true;
@@ -24,7 +24,7 @@ function loginItemFile(options: LoginItemOptions): string {
   return join(
     options.env.XDG_CONFIG_HOME || join(options.homedir, ".config"),
     "autostart",
-    "pi-bot.desktop",
+    "b4drobot.desktop",
   );
 }
 
@@ -60,7 +60,7 @@ export function autostartFile(executable: string, args: readonly string[] = []):
   return [
     "[Desktop Entry]",
     "Type=Application",
-    "Name=Pi Bot",
+    "Name=b4dRoBot",
     `Exec=${[executable, ...args].map(quote).join(" ")}`,
     "Terminal=false",
     "X-GNOME-Autostart-enabled=true",

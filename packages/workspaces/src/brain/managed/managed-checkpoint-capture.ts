@@ -2,15 +2,18 @@ import { randomUUID } from "node:crypto";
 import { mkdir, open, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { checkpointParents, ExecError } from "@pibot/execution";
+import { checkpointParents, ExecError } from "@b4drobot/execution";
 import {
   type CheckpointImage,
   type CheckpointRecord,
   FileCheckpointsRepo,
   RunFileChangesRepo,
   transaction,
-} from "@pibot/storage";
-import type { CheckpointCapture, CheckpointCaptureReason } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/storage";
+import type {
+  CheckpointCapture,
+  CheckpointCaptureReason,
+} from "@b4drobot/workspaces-contract/full";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 import { isManagedCleanupFailure } from "./managed-failure.ts";
 import type { ManagedResourcePorts } from "./managed-resource-ports.ts";

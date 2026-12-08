@@ -1,14 +1,14 @@
 import { constants } from "node:fs";
 import { mkdir, open, unlink } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
-import { ExecError } from "@pibot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   captureProject,
   type SourceAccess,
   semanticHash,
   snapshotHash,
-} from "@pibot/execution/semantic";
-import { IdSchema, RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/execution/semantic";
+import { IdSchema, RpcError } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { LocalService } from "../../local-service.ts";
 import type { ChangesScope } from "../workspaces/types.ts";
@@ -82,14 +82,14 @@ export async function captureReview(
   runId: string,
 ): Promise<ReviewSnapshot> {
   const before = await gitMetadata(local, access.root, access.signal);
-  // Pi Bot's own output folder (`.pibot/out`: reports, notes, deliverables) is not the code under
+  // b4dRoBot's own output folder (`.b4drobot/out`: reports, notes, deliverables) is not the code under
   // review. Counting it made a review of a turn that also wrote 改动说明.md there report a partial
   // snapshot (docs guide 2026-11-14); it is left out of the subject instead.
   const names = (
     kind === "turn"
       ? local.changes.turn.repo.summarize(runId).map((f) => f.path)
       : (before?.entries.map((e) => e.path) ?? [])
-  ).filter((name) => !/^\.pibot(?:\/|$)/.test(name));
+  ).filter((name) => !/^\.b4drobot(?:\/|$)/.test(name));
   const targets = [...new Set(names)]
     .slice(0, 200)
     .filter((name) => safePath.safeParse(name).success);

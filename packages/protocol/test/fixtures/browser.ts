@@ -5,7 +5,7 @@ import type {
   ComputerGrant,
   ComputerState,
   Recording,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { EventPayloads, MethodParams, MethodResults } from "../../src/aggregate/api.ts";
 
 const id = "00000000-0000-4000-8000-000000000001";

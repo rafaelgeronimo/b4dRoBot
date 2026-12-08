@@ -5,7 +5,7 @@ import {
   MemorySchema,
   MemoryScopeSchema,
   MemoryTypeSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export const memoryInputSchemas = {

@@ -1,13 +1,13 @@
 // Bound adapter output and page writes so the brain remains responsive during large imports.
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { BrainRedactor } from "@pibot/brain/kit";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
 import type {
   ExportDetails,
   ImportPreview,
   ImportProject,
   ImportStatus,
-} from "@pibot/import-contract";
-import type { Attachment } from "@pibot/protocol-base";
+} from "@b4drobot/import-contract";
+import type { Attachment } from "@b4drobot/protocol-base";
 import type { ImportStore } from "../store/index.ts";
 import {
   type ImportAdapter,

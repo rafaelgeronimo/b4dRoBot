@@ -1,10 +1,10 @@
 import { lstat, realpath } from "node:fs/promises";
 import { basename } from "node:path";
-import type { TurnFileSource } from "@pibot/brain/kit";
-import { directoryIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { BotsRepo, FileCheckpointsRepo, type RunFileSummary, RunsRepo } from "@pibot/storage";
-import { previewKind, RpcError, RpcErrorCodes } from "@pibot/workspaces-contract/full";
+import type { TurnFileSource } from "@b4drobot/brain/kit";
+import { directoryIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { BotsRepo, FileCheckpointsRepo, type RunFileSummary, RunsRepo } from "@b4drobot/storage";
+import { previewKind, RpcError, RpcErrorCodes } from "@b4drobot/workspaces-contract/full";
 import type { ChangesService } from "../changes-service.ts";
 
 /** What a turn still shows: its recorded files minus those restored from its checkpoint. */

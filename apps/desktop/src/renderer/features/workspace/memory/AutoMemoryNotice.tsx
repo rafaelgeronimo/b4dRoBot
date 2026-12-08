@@ -1,6 +1,6 @@
-import type { MemoryProposal } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { MemoryProposal } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../workspace.module.css";
 import { MemoryScopeLabel } from "./MemoryScopeLabel.tsx";

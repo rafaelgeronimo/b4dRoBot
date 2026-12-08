@@ -4,8 +4,8 @@ import {
   type RoutineQueryInput,
   RoutineQueryInputSchema,
   RoutineSchema,
-} from "@pibot/protocol";
-import { readPage } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { readPage } from "@b4drobot/storage";
 import { RoutineTriggersRepo } from "../definitions/triggers.ts";
 
 const metadata = RoutineSchema.pick({

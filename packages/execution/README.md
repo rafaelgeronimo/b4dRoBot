@@ -1,4 +1,4 @@
-# @pibot/execution
+# @b4drobot/execution
 
 命令执行和安全文件/网页访问的 Node 包；只能由 brain 的统一 policy/审批入口调用。
 执行服务已实现；调用前的 policy、审批、审计由 brain 统一编排。

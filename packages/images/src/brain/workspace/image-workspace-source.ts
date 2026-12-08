@@ -1,6 +1,6 @@
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { ExecError } from "@pibot/execution";
-import { ImageArtifactsRepo, imageArtifactFingerprint } from "@pibot/storage";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { ExecError } from "@b4drobot/execution";
+import { ImageArtifactsRepo, imageArtifactFingerprint } from "@b4drobot/storage";
 import { assertImageSaveOwner, type ImageWorkspaceTarget } from "./image-workspace-target.ts";
 
 export function generatedImageSource(

@@ -5,15 +5,15 @@ import {
   type ImportMemoryReview,
   type LayerCandidate,
   planMemoryLayers,
-} from "@pibot/import-contract";
+} from "@b4drobot/import-contract";
 import {
   type Memory,
   type MemoryLayer,
   type MemoryOwner,
   type MemoryTier,
   RpcError,
-} from "@pibot/protocol-base";
-import { MemoriesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { MemoriesRepo } from "@b4drobot/storage";
 import { ImportFailure } from "./failure.ts";
 
 export type ImportMemoryScope = "user" | "bot" | "project";

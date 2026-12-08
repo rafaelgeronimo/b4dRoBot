@@ -1,4 +1,4 @@
-import type { ComputerPermissions } from "@pibot/computer-use-contract/full";
+import type { ComputerPermissions } from "@b4drobot/computer-use-contract/full";
 
 /** Unsupported / limited hosts keep their explanation; only known unnecessary setup is omitted. */
 export function canSkipPermissionStep(data: ComputerPermissions, platform: string | undefined) {

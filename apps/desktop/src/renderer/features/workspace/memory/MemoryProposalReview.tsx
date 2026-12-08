@@ -1,6 +1,6 @@
-import type { MemoryProposal } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MemoryProposal } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useId, useState } from "react";
 import { useTopicReference } from "../../../app/topic-reference.tsx";
 import styles from "../workspace.module.css";

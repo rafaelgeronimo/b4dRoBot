@@ -1,4 +1,4 @@
-const PREFIX = "--pibot-island-open=";
+const PREFIX = "--b4drobot-island-open=";
 
 export const islandOpenArgument = (id: string) => `${PREFIX}${id}`;
 

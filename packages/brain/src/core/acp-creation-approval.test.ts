@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import type { LocalToolCall } from "@pibot/agent";
-import { ACP_CREATE_CONFIRM, type PolicyResult } from "@pibot/policy";
-import { createRedactor } from "@pibot/secrets";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { ACP_CREATE_CONFIRM, type PolicyResult } from "@b4drobot/policy";
+import { createRedactor } from "@b4drobot/secrets";
 import {
   ApprovalPausesRepo,
   BotsRepo,
@@ -11,7 +11,7 @@ import {
   RunsRepo,
   runMigrations,
   ToolCallsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { approvalCallHash, approvalFactsHash } from "./approval-pause.ts";
 import { ApprovalService } from "./approvals.ts";
@@ -113,7 +113,7 @@ it("reuses only an exact ACP creation approval and only once after the approval 
       messageId: original.messageId,
       toolCallId: call.id,
       title: "Approve ACP creation",
-      pibotConfirmation: true,
+      b4drobotConfirmation: true,
       category,
       risk: "normal",
       facts: [],
@@ -197,9 +197,9 @@ it.each(["allow", "deny", "cancel", "timeout"] as const)(
         { waitMs: 1000 },
       );
       const approval = lifecycle.requested.mock.calls[0]?.[0];
-      expect(approval).toMatchObject({ pibotConfirmation: true, canRemember: false });
+      expect(approval).toMatchObject({ b4drobotConfirmation: true, canRemember: false });
       await expect(service.resolve(approval.id, "allow", false, false, "acp")).rejects.toThrow(
-        "acp_create_requires_pibot_confirmation",
+        "acp_create_requires_b4drobot_confirmation",
       );
       if (action === "cancel") abort.abort();
       else if (action === "timeout") await vi.advanceTimersByTimeAsync(1000);

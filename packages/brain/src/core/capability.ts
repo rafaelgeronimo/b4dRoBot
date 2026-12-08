@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime, LocalToolCall } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import type { PolicyResult } from "@pibot/policy";
+import type { AgentRuntime, LocalToolCall } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import type { PolicyResult } from "@b4drobot/policy";
 import type {
   Approval,
   Bot,
@@ -17,7 +17,7 @@ import type {
   RoutinePreauthInput,
   Run,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { ChatService } from "../conversations/chat/chat.ts";
 import type { LocalService } from "../local-service.ts";
 import type { QueueInput } from "../runtime/queue/run-queue.ts";
@@ -27,7 +27,7 @@ import type { BrainRedactor } from "./privacy.ts";
 
 /**
  * Capability packages: how one capability plugs into the brain kernel. The kernel never imports
- * a capability; `@pibot/brain-app` passes the enabled list to `startBrain`, which registers them
+ * a capability; `@b4drobot/brain-app` passes the enabled list to `startBrain`, which registers them
  * once the kernel services exist, starts them in order and stops them in reverse order before the
  * kernel itself shuts down. Adding a capability means a new package plus one line in that list.
  */
@@ -75,7 +75,7 @@ export interface CapabilityContext {
   readonly logger: Logger;
   readonly redactor: BrainRedactor;
   /** Encrypted secret store (provider keys, connector credentials); values never leave the brain. */
-  readonly secrets: import("@pibot/storage").SecretStore;
+  readonly secrets: import("@b4drobot/storage").SecretStore;
   /** Type-erased at the extension seam; the injected runtime tables validate every payload. */
   readonly peer: Peer<MethodTable, EventTable>;
   readonly agent: AgentRuntime;
@@ -129,7 +129,7 @@ export interface CapabilityContext {
     restore(groupId: string): Promise<Group | { ok: true }>;
     /**
      * A message into a group topic through the same admission as a person's group message;
-     * `display` labels it (a Pi dispatch), the text is what the coordinator reads.
+     * `display` labels it (a RoBot dispatch), the text is what the coordinator reads.
      */
     send(
       groupId: string,
@@ -137,7 +137,7 @@ export interface CapabilityContext {
       text: string,
       display: import("../conversations/chat/user-message-display.ts").UserMessageDisplay,
       confirmation?: import("../conversations/chat/chat-confirmation.ts").ChatConfirmation,
-      attachments?: import("@pibot/protocol-base").AttachmentInput[],
+      attachments?: import("@b4drobot/protocol-base").AttachmentInput[],
     ): Promise<KernelMethodResults["chat.send"]>;
     /**
      * The same as `groups.topics.create` with the current folders kept; refused while the
@@ -162,7 +162,7 @@ export interface CapabilityContext {
   };
   /**
    * Approvals nobody can answer any more, settled through the kernel's own paths (the paused-approval
-   * fix and startup recovery), for the default Pi's repair. Checks and settles; never decides.
+   * fix and startup recovery), for the default RoBot's repair. Checks and settles; never decides.
    */
   readonly approvalRepair: import("../runtime/queue/approval-repair.ts").ApprovalRepairPort;
   /** Host ports of the current process (notifications, files, …); absent ones are unsupported. */
@@ -170,7 +170,7 @@ export interface CapabilityContext {
   /** The unified RPC wrapper: schema check, redacted log, error mapping (AGENTS.md). */
   readonly rpc: {
     handle: RegisterRpc;
-    /** Available only to the default Pi settings capability. */
+    /** Available only to the default RoBot settings capability. */
     settings?: import("./business-rpc.ts").PiSettingsRpc;
     /** This method may run while no desktop client is attached. */
     allowOffline(method: string): void;
@@ -242,7 +242,7 @@ export interface CapabilityContext {
      */
     card(tool: string, describe: ToolCardDescriber): () => void;
     /**
-     * For a `pi_repair` tool only: whether this call must show its card even under Pi's "always"
+     * For a `pi_repair` tool only: whether this call must show its card even under RoBot's "always"
      * level or YOLO (a destructive step). Read from current state while policy judges the call;
      * a missing or failing answer counts as "must ask".
      */
@@ -254,7 +254,7 @@ export interface CapabilityContext {
     ): () => void;
   };
   /** Adds a kind of item to the inbox (its query, badge count and item builder). */
-  readonly inbox: { source(source: import("@pibot/storage").InboxSource): void };
+  readonly inbox: { source(source: import("@b4drobot/storage").InboxSource): void };
   /** Brain standby: report idle work, drain on sleep, and say when to wake. */
   readonly sleep: {
     participate(participant: SleepParticipant): void;
@@ -462,7 +462,7 @@ export type ToolCardDescriber = (
 ) => {
   title: string;
   lead?: string;
-  facts: import("@pibot/protocol-base").ApprovalFact[];
+  facts: import("@b4drobot/protocol-base").ApprovalFact[];
   /**
    * The call cannot succeed as written (an unknown Bot, a member that does not exist): no card is
    * shown and the model gets this reason instead, so the person is never asked to approve a step
@@ -491,7 +491,7 @@ export type ToolExecutor = (
      */
     data?: unknown;
   },
-) => Promise<import("@pibot/agent").LocalToolResult>;
+) => Promise<import("@b4drobot/agent").LocalToolResult>;
 
 /** One participant in brain standby; every method must be cheap and must not throw. */
 export interface SleepParticipant {

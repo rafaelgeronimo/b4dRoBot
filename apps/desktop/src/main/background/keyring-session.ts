@@ -1,4 +1,4 @@
-import { secretStorageReason } from "@pibot/secrets";
+import { secretStorageReason } from "@b4drobot/secrets";
 import type { createKeyringSessionGate } from "./keyring-recovery.ts";
 
 type SessionEvent =

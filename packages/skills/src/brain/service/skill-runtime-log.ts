@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { createRedactor } from "@pibot/secrets";
+import { createRedactor } from "@b4drobot/secrets";
 
 /** Execution output is already stream-redacted; scrub again before a bounded diagnostic copy. */
 export function runtimeOutputTail(

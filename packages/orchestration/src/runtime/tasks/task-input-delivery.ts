@@ -1,6 +1,6 @@
-import type { LocalService, RunQueue } from "@pibot/brain/orchestration-kit";
-import { RpcError, type TaskSummary } from "@pibot/protocol-base";
-import { MessagesRepo, type TaskRepo, transaction } from "@pibot/storage";
+import type { LocalService, RunQueue } from "@b4drobot/brain/orchestration-kit";
+import { RpcError, type TaskSummary } from "@b4drobot/protocol-base";
+import { MessagesRepo, type TaskRepo, transaction } from "@b4drobot/storage";
 
 /** Durable input receipts are separate from SDK delivery and from a task's execution state. */
 export class TaskInputDelivery {

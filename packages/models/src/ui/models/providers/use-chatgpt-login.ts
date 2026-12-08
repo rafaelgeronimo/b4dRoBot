@@ -1,5 +1,5 @@
-import type { LoginStep, ProviderAuthState } from "@pibot/models-contract/full";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
+import type { LoginStep, ProviderAuthState } from "@b4drobot/models-contract/full";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 import { createOAuthProgress } from "./oauth-progress.ts";
 

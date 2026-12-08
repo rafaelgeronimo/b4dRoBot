@@ -1,10 +1,10 @@
-import type { QueueInput } from "@pibot/brain/orchestration-kit";
+import type { QueueInput } from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupPlan,
   type GroupPlanCard,
   GroupPlanSchema,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   GroupPlansRepo,
@@ -14,7 +14,7 @@ import {
   PowerEventsRepo,
   RunEventsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { appendVerdictRepairs } from "./group-verdict-auto-repair.ts";

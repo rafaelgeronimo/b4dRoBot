@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { type Credential, CredentialSchema } from "@pibot/credentials-contract/full";
-import { transaction } from "@pibot/storage";
+import { type Credential, CredentialSchema } from "@b4drobot/credentials-contract/full";
+import { transaction } from "@b4drobot/storage";
 
 /** Fields of a saved account apart from its secret blob (username + password, encrypted). */
 export interface SiteCredentialFields {

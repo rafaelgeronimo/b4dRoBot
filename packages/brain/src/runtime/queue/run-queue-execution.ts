@@ -3,7 +3,7 @@ import {
   RpcError,
   type Run,
   RunStopCauseSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   ApprovalsRepo,
   ConversationsRepo,
@@ -11,7 +11,7 @@ import {
   RunEventsRepo,
   SidebarRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { externalRequestPrompt } from "../../core/external-request.ts";
 import { memoryRecallQuery } from "../memory/query.ts";
 import { restrictRunMemory } from "../memory/run-privacy.ts";

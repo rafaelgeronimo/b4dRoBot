@@ -1,5 +1,5 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
-import type { EndpointPresence } from "@pibot/protocol-base";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import type { EndpointPresence } from "@b4drobot/protocol-base";
 import {
   CapabilityManifestSchema,
   type EndpointCapabilityDefinition,
@@ -8,14 +8,14 @@ import {
   type EndpointToolScope,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
   EndpointCapabilitiesRepo,
   GroupsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { legacyEndpoint } from "./legacy.ts";
 import { EndpointCapabilityUpdates } from "./updates.ts";
 import { endpointCapabilityView } from "./view.ts";

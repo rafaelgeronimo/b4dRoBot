@@ -1,4 +1,4 @@
-import { type Peer, selectedImageModel, useRpc, waitRpc } from "@pibot/renderer-kit";
+import { type Peer, selectedImageModel, useRpc, waitRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 import { useRemote } from "../shell/remote.ts";
 

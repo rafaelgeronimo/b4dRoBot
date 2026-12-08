@@ -1,12 +1,12 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import type {
   Bot,
   Group,
   SkillContract,
   WorkflowStep,
   WorkflowSummary,
-} from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useMemo, useState } from "react";
 import { WorkflowDeliveryEditor } from "./WorkflowDeliveryEditor.tsx";
 import {

@@ -1,7 +1,7 @@
 // Retain Windows danger hints and verify known targets before the stored Windows consent can release the call.
 
 import { win32 } from "node:path";
-import type { ApprovalFact } from "@pibot/protocol-base";
+import type { ApprovalFact } from "@b4drobot/protocol-base";
 import { powershellDirectoryWrites } from "../commands/powershell-directories.ts";
 import { windowsReadShape } from "../commands/windows-approval-shape.ts";
 import { canonicalPath, expandHome } from "../paths/paths.ts";

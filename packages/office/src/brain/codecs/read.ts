@@ -1,5 +1,5 @@
 import { posix } from "node:path";
-import type { OfficeContent, OfficeDecoded, OfficeFormat } from "@pibot/office-contract/full";
+import type { OfficeContent, OfficeDecoded, OfficeFormat } from "@b4drobot/office-contract/full";
 import {
   descendants,
   localName,

@@ -181,7 +181,7 @@ export async function fixture(
           return picked;
         },
         teams: {
-          pickFile: async () => (select ? join(root, "synthetic.pibot") : null),
+          pickFile: async () => (select ? join(root, "synthetic.b4drobot") : null),
           // The host hands brain the file's raw bytes (base64); exports are v3 zips.
           read: async () => exported,
           save: async (payload) => {
@@ -227,7 +227,7 @@ export async function fixture(
         maxTokens: 2048,
       })),
     });
-    // The application default stays independent of Pi; the second fixture
+    // The application default stays independent of RoBot; the second fixture
     // needs its own provider identity for unavailable template model fallbacks.
     stage = "配置合成应用默认";
     await client.call("settings.set", {

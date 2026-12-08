@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   ANONYMOUS_STAGING_ID,
   type DesktopUpdateAction,
@@ -8,21 +8,14 @@ import {
   ReleaseNotesSchema,
   ReleaseVersionSchema,
   updateUserAgent,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { AppUpdater as ElectronUpdater, ProgressInfo } from "electron-updater";
 import type { DailyCheck } from "./daily-check.ts";
+import type { UpdateFeeds } from "./update-source.ts";
 
 type UpdaterModule = typeof import("electron-updater");
 type CancellationToken = InstanceType<UpdaterModule["CancellationToken"]>;
 
-/**
- * The generic feed electron-builder's latest*.yml files are published to (tools/release/publish.mjs).
- * A check is one GET of latest.yml / latest-mac.yml / latest-linux.yml from this address, with a
- * random cache-busting query, the version and platform in the User-Agent and no identifiers;
- * nothing else is sent. HTTPS only.
- */
-export const UPDATE_FEED_URL = "https://pibot.space/updates/";
-export const RC_UPDATE_FEED_URL = "https://pibot.space/updates/rc/";
 export type UpdateChannel = "stable" | "rc";
 /**
  * Maintainers 2026-10-22: the app checks on its own shortly after startup and then every few hours
@@ -42,6 +35,8 @@ export interface AppUpdaterOptions {
   platform: NodeJS.Platform;
   currentVersion: string;
   channel?: UpdateChannel;
+  /** Absent: nothing is ever checked, downloaded or installed. */
+  feeds?: UpdateFeeds;
   blocker: DesktopUpdateReason | undefined;
   /** Loads electron-updater; injected so the background owner never loads it. */
   load(): Promise<UpdaterModule>;
@@ -59,7 +54,7 @@ export interface AppUpdaterOptions {
 }
 
 /** The one fact a day's first automatic check adds; the update server counts it per day. */
-const DAILY_HEADER = "x-pibot-daily";
+const DAILY_HEADER = "x-b4drobot-daily";
 
 export function createAppUpdater(options: AppUpdaterOptions) {
   const { logger } = options;
@@ -107,13 +102,17 @@ export function createAppUpdater(options: AppUpdaterOptions) {
     downloadExceptionGuard = undefined;
   };
 
-  // Dev runs have nothing installed to replace; electron-updater is not even loaded there.
-  const loaded: Promise<UpdaterModule | undefined> =
-    options.blocker === "dev" ? Promise.resolve(undefined) : options.load();
+  // Dev runs have nothing installed to replace, and without a feed there is nowhere to ask;
+  // electron-updater is not even loaded then.
+  const { feeds } = options;
+  const inactive = options.blocker === "dev" || !feeds;
+  const loaded: Promise<UpdaterModule | undefined> = inactive
+    ? Promise.resolve(undefined)
+    : options.load();
   const updater: Promise<ElectronUpdater | undefined> = loaded.then((module) => {
-    if (!module) return undefined;
+    if (!module || !feeds) return undefined;
     const instance = module.autoUpdater;
-    // electron-updater logs feed URLs and file paths; Pi Bot logs its own state changes.
+    // electron-updater logs feed URLs and file paths; b4dRoBot logs its own state changes.
     instance.logger = null;
     instance.autoDownload = false;
     // After 「稍后」 on the second prompt the staged update installs on the next normal quit.
@@ -126,10 +125,10 @@ export function createAppUpdater(options: AppUpdaterOptions) {
     // only changed blocks (falling back to the full file); the yml's sha512 still checks the result.
     instance.disableDifferentialDownload = false;
     instance.disableWebInstaller = true;
-    const feedUrl = options.channel === "rc" ? RC_UPDATE_FEED_URL : UPDATE_FEED_URL;
+    const feedUrl = options.channel === "rc" ? feeds.rc : feeds.stable;
     instance.setFeedURL({ provider: "generic", url: feedUrl });
     // Electron-updater adds a persistent random `x-user-staging-id` to every check (staged
-    // rollouts, which Pi Bot does not use); request headers override it with a constant, and the
+    // rollouts, which b4dRoBot does not use); request headers override it with a constant, and the
     // User-Agent carries only version and platform so the update server can count checks.
     instance.requestHeaders = baseHeaders;
     const progress = (info: ProgressInfo) => {
@@ -180,7 +179,7 @@ export function createAppUpdater(options: AppUpdaterOptions) {
     if (["checking", "downloading", "downloaded", "installing"].includes(state.phase)) return;
     const instance = await updater.catch(() => undefined);
     if (!instance || disposed) {
-      if (!automatic && options.blocker !== "dev") set({ phase: "error", error: "network" });
+      if (!automatic && !inactive) set({ phase: "error", error: "network" });
       return;
     }
     const previous = state;
@@ -369,7 +368,7 @@ export function createAppUpdater(options: AppUpdaterOptions) {
     },
     /** Starts the automatic checks; packaged builds only. */
     start() {
-      if (options.blocker === "dev" || disposed) return;
+      if (inactive || disposed) return;
       const automatic = () => void check(true);
       timers.push(setTimeout(automatic, FIRST_CHECK_MS), setInterval(automatic, CHECK_INTERVAL_MS));
     },
@@ -389,7 +388,7 @@ export function createAppUpdater(options: AppUpdaterOptions) {
 }
 export type AppUpdater = ReturnType<typeof createAppUpdater>;
 
-/** The feed's releaseNotes is a JSON string (tools/release/publish.mjs); anything else is ignored. */
+/** The feed's releaseNotes is a JSON string; anything else is ignored. */
 function releaseNotes(raw: unknown): ReleaseNotes | undefined {
   if (typeof raw !== "string" || raw.length > 20_000) return undefined;
   try {

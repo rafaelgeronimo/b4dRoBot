@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 CREATE TABLE group_members_new (
   group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
   bot_id TEXT NOT NULL REFERENCES bots(id),

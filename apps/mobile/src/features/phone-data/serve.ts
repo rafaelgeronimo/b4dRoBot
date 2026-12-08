@@ -11,7 +11,7 @@ import {
   PREVIEW_DATA_CHUNK,
   phoneDataError,
   RpcError,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 import type { DesktopCallHandler } from "../../transport/desktop-calls.ts";
 import type { PhoneDataLogEntry, PhoneDataPrefs } from "./prefs.ts";

@@ -3,9 +3,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { SearchStatusError, type searchJson } from "@pibot/execution";
-import { createRedactor, type SecretCipher } from "@pibot/secrets";
-import { openDatabase, runMigrations } from "@pibot/storage";
+import { SearchStatusError, type searchJson } from "@b4drobot/execution";
+import { createRedactor, type SecretCipher } from "@b4drobot/secrets";
+import { openDatabase, runMigrations } from "@b4drobot/storage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { failure } from "./search-run.ts";
 import { SearchService } from "./search-service.ts";
@@ -21,8 +21,8 @@ const KEY = "opaque-test-credential-1234";
 let dir: string;
 let db: DatabaseSync;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "pibot-keenable-"));
-  db = openDatabase(join(dir, "pibot.db"));
+  dir = mkdtempSync(join(tmpdir(), "b4drobot-keenable-"));
+  db = openDatabase(join(dir, "b4drobot.db"));
   runMigrations(db);
 }, 30_000);
 afterEach(() => {
@@ -63,7 +63,7 @@ describe("Keenable search provider", () => {
     const search = service(http as unknown as typeof searchJson);
     await search.set({ provider: "keenable", apiKey: KEY });
     search.disclose("keenable");
-    const results = await search.query("pi bot", 5, new AbortController().signal);
+    const results = await search.query("b4drobot", 5, new AbortController().signal);
     expect(results).toEqual([
       expect.objectContaining({
         title: "A page",
@@ -78,10 +78,10 @@ describe("Keenable search provider", () => {
       accept: "application/json",
       "Content-Type": "application/json",
       "X-API-Key": KEY,
-      "X-Keenable-Title": "Pi Bot",
+      "X-Keenable-Title": "b4dRoBot",
     });
     expect(JSON.parse(call?.body ?? "{}")).toEqual({
-      query: "pi bot",
+      query: "b4drobot",
       max_results: 5,
       snippet_max_length: 1000,
     });

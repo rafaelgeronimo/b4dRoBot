@@ -1,16 +1,16 @@
 // pi_repair: one fixed action on one item of a check the person saw. The item is checked again
 // right before acting and refused when it changed; the action itself is always the owning
 // service's own path (the same one the app's buttons or startup recovery use).
-import type { LocalToolResult } from "@pibot/agent";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
 import {
   CONNECTION_HEALTH_PORT,
   type ConnectionHealthPort,
   nextGroupRoundLimit,
   RpcError,
-} from "@pibot/protocol";
-import { RunsRepo } from "@pibot/storage";
-import type { PiHealthItem, PiRepairAction } from "@pibot/teams-contract";
+} from "@b4drobot/protocol";
+import { RunsRepo } from "@b4drobot/storage";
+import type { PiHealthItem, PiRepairAction } from "@b4drobot/teams-contract";
 import { PiHealthScansRepo } from "../../store/pi-health.ts";
 import { say } from "../manager/lookup.ts";
 import { currentItem } from "./detect.ts";
@@ -231,8 +231,8 @@ async function act(
         taskId: first,
         summary: say(
           context.language,
-          "你让 Pi 关闭了这个很久没有动静的任务。",
-          "Closed by Pi on your request: it had been idle for a long time.",
+          "你让 RoBot 关闭了这个很久没有动静的任务。",
+          "Closed by RoBot on your request: it had been idle for a long time.",
         ),
       });
       return { outcome: "fixed", code: "task_closed", after: "cancelled" };
@@ -269,9 +269,9 @@ function audit(
       botId: context.botId,
       runId: context.runId,
       kind: "pi.repaired",
-      summary: `Pi repair ${action}: ${done.outcome} / Pi 修复卡住的状态`,
+      summary: `RoBot repair ${action}: ${done.outcome} / RoBot 修复卡住的状态`,
       detail: {
-        // The person approved it on a card (or Pi's own level); Pi carried it out.
+        // The person approved it on a card (or RoBot's own level); RoBot carried it out.
         actor: "user",
         reasonCode: action,
         // Names people read (already redacted); the ids sit in their own typed fields below.
@@ -300,7 +300,7 @@ function audit(
     });
   } catch (error) {
     // The repair already happened; a failed audit write is logged and never reported as a failed
-    // repair (same rule as Pi's management actions).
+    // repair (same rule as RoBot's management actions).
     ctx.logger.warn(
       JSON.stringify({
         module: "pi_health",

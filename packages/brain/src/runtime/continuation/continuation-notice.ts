@@ -1,4 +1,4 @@
-import { ChatNoticesRepo } from "@pibot/storage";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 export type ContinuationStopCode =

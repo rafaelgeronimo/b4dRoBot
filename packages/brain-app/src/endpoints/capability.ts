@@ -1,11 +1,11 @@
-import type { EndpointCapabilityDefinition } from "@pibot/protocol-base";
+import type { EndpointCapabilityDefinition } from "@b4drobot/protocol-base";
 import { registerLocal } from "./local.ts";
 import { EndpointCapabilityRegistry } from "./registry.ts";
 
 export function endpointCapability(
   catalog: readonly EndpointCapabilityDefinition[],
   isPhoneRequest: () => boolean,
-): import("@pibot/brain").BrainCapability {
+): import("@b4drobot/brain").BrainCapability {
   return {
     id: "endpoints",
     register(ctx) {

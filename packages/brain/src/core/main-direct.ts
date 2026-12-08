@@ -1,14 +1,14 @@
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../local-service.ts";
 import { externalRequest } from "./external-request.ts";
 import type { ToolRunContext } from "./local-types.ts";
 
-/** Native Pi management cannot be triggered by a forwarded, dispatched or synthetic message. */
+/** Native RoBot management cannot be triggered by a forwarded, dispatched or synthetic message. */
 export function mainDirectRun(local: LocalService, context: ToolRunContext): boolean {
   if (!mainDirectTopic(local, context)) return false;
   const usage = ownUserTurnUsage(local, context);
   const origin = usage?.inputOrigin;
-  // The owner in a messaging app directs Pi like on the phone; people they authorized do not.
+  // The owner in a messaging app directs RoBot like on the phone; people they authorized do not.
   const channel = usage?.channel as { role?: unknown } | undefined;
   return (
     origin === "user" || origin === "phone" || (origin === "channel" && channel?.role === "owner")

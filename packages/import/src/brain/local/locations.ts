@@ -1,8 +1,8 @@
 // Keeps desktop-selected imports within the documented local source layouts.
 import { createHash } from "node:crypto";
 import { posix, win32 } from "node:path";
-import type { ImportSource, LocalImportSource } from "@pibot/import-contract";
-import { containsPath, type Platform } from "@pibot/policy";
+import type { ImportSource, LocalImportSource } from "@b4drobot/import-contract";
+import { containsPath, type Platform } from "@b4drobot/policy";
 import { ImportFailure } from "../adapter.ts";
 
 export type LocalSource = LocalImportSource;

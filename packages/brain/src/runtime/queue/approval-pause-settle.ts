@@ -1,12 +1,12 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { KernelEvents, KernelMethods, Message, Peer } from "@pibot/protocol-base";
+import type { KernelEvents, KernelMethods, Message, Peer } from "@b4drobot/protocol-base";
 import {
   ApprovalPausesRepo,
   type AuditRepo,
   MessagesRepo,
   type SupersededPause,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /**
  * Why a paused approval was closed as out of date (audit `reasonCode`): answered after the
@@ -16,7 +16,7 @@ export type PauseSupersedeReason =
   | "approval_pause_superseded"
   | "approval_pause_superseded_by_new_run"
   | "approval_pause_superseded_on_start"
-  // The person asked the default Pi to settle it (its health-check repair).
+  // The person asked the default RoBot to settle it (its health-check repair).
   | "approval_settled_by_pi";
 
 /** A row another tool edited by hand no longer parses; a resume would refuse it forever too. */

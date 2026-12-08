@@ -1,5 +1,5 @@
-import { collapseRepeats } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
+import { collapseRepeats } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
 import {
   type AuditEntry,
   type BackgroundCommandRecord,
@@ -9,7 +9,7 @@ import {
   type Methods,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { Caller } from "../features/chat/controls/scope.ts";
 import { logKey, moreRunLog, openRunLog, prefetchFailedLogs } from "../features/records/log.ts";
 import {

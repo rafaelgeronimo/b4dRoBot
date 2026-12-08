@@ -1,4 +1,4 @@
-import type { WordOperation } from "@pibot/protocol-base/office-ooxml";
+import type { WordOperation } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { comment, footnote } from "./annotations.ts";
 import { WordDocument } from "./document.ts";

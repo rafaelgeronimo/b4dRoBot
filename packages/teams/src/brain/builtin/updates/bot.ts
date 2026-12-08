@@ -2,16 +2,16 @@
  * The Bot side of the built-in update flow: which roles have a newer version, what the plan looks
  * like, the steps that write it back, and the automatic pass that runs them.
  */
-import type { SkillInventoryItem } from "@pibot/brain/kit";
-import { type Bot, type Level, RpcError } from "@pibot/protocol";
+import type { SkillInventoryItem } from "@b4drobot/brain/kit";
+import { type Bot, type Level, RpcError } from "@b4drobot/protocol";
 import {
   BackgroundTaskHealthRepo,
   BotsRepo,
   GroupsRepo,
   PermissionsRepo,
   transaction,
-} from "@pibot/storage";
-import type { BuiltinChange } from "@pibot/teams-contract";
+} from "@b4drobot/storage";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import {
   type BotRecovery,
   BuiltinBaselinesRepo,

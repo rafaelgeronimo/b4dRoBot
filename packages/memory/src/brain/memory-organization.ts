@@ -4,7 +4,7 @@ import {
   type Memory,
   MemoryCategorySchema,
   MemoryNoteSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** One run may suggest at most this many changes, so a bad prompt stays bounded. */

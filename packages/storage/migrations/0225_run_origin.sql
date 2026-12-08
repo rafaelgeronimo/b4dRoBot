@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Record who initiated each run and audit entry and from which device, client, routine or Bot.
 -- Columns are nullable with NULL defaults so older builds can still open, read and write safely.
 ALTER TABLE runs ADD COLUMN origin TEXT

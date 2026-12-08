@@ -5,9 +5,9 @@ import type {
   Connector,
   ConnectorDiagnostics,
   ConnectorStartFailure,
-} from "@pibot/plugins-contract/full";
-import { hostPlatform, useNavigation, useSettings } from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/plugins-contract/full";
+import { hostPlatform, useNavigation, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import styles from "./connectors.module.css";
 

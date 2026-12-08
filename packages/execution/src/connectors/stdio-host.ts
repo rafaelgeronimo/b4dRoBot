@@ -168,7 +168,7 @@ export async function openSandboxedStdio(
     await checkedRoot(privateDir);
     if (options.agentTemp) agentDir = await checkedRoot(await agentTempDir());
     // An agent boundary hides the whole temp tree on purpose and re-allows this folder below;
-    // any other deny covering it (Pi Bot data, a protected root) still refuses to start.
+    // any other deny covering it (b4dRoBot data, a protected root) still refuses to start.
     const tempParents = new Set([await realpath(tmpdir()), await realpath(options.tempDir)]);
     if (
       config.filesystem.denyRead.some(

@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createRedactor } from "@pibot/secrets";
+import { createRedactor } from "@b4drobot/secrets";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createLogger } from "../src/index.ts";
 
@@ -11,7 +11,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-10-09T12:34:56.789Z"));
   vi.stubEnv("NODE_ENV", "test");
-  dir = mkdtempSync(join(tmpdir(), "pibot-log-test-"));
+  dir = mkdtempSync(join(tmpdir(), "b4drobot-log-test-"));
 });
 
 afterEach(() => {

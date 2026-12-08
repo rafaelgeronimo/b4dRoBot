@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/storage",
+  "name": "@b4drobot/storage",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L1"
   },
   "exports": {
@@ -13,8 +13,8 @@
     "./transactions": "./src/database/transactions.ts"
   },
   "dependencies": {
-    "@pibot/protocol-base": "workspace:0.0.0",
-    "@pibot/secrets": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/secrets": "workspace:0.0.0",
     "zod": "4.6.5"
   },
   "scripts": {

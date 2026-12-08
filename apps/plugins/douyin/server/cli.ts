@@ -3,7 +3,7 @@
 // Future semi-auto publish commands will stay disabled by default (`disabledTools`), preview via
 // `--dry-run`, require `send_out` (`user_send_confirmation`) approval, execute once with `--yes`,
 // and never auto-retry on timeout or `WRITE_OUTCOME_UNKNOWN`.
-import { type InstalledPinnedBinary, pinnedConfigDir, runPinnedBinary } from "@pibot/plugin-sdk";
+import { type InstalledPinnedBinary, pinnedConfigDir, runPinnedBinary } from "@b4drobot/plugin-sdk";
 
 export type DouyinOperation =
   | { kind: "auth_status" }
@@ -73,7 +73,7 @@ export function parseOutput(stdout: string): DouyinResult {
   return { ok: false, code, retryable: envelope.error?.retryable === true };
 }
 
-/** Runs one fixed operation of the verified binary, without a shell, in Pi Bot's state folder. */
+/** Runs one fixed operation of the verified binary, without a shell, in b4dRoBot's state folder. */
 export async function runDouyin(
   installed: InstalledPinnedBinary,
   operation: DouyinOperation,

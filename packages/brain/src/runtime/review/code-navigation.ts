@@ -1,12 +1,12 @@
 import { relative, resolve, sep } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   captureProject,
   createSemanticService,
   SemanticError,
   type SemanticSnapshot,
-} from "@pibot/execution/semantic";
-import { CodeNavigateResultSchema, CodeNavigateSchema, RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/execution/semantic";
+import { CodeNavigateResultSchema, CodeNavigateSchema, RpcError } from "@b4drobot/protocol-base";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import { redactValue } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";

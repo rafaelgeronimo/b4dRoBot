@@ -1,4 +1,4 @@
-import { IdSchema } from "@pibot/protocol-base";
+import { IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   DirectFailureSchema,

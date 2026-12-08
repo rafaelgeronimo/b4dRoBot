@@ -1,5 +1,5 @@
-import { GroupQuickStartsSchema, type Message } from "@pibot/protocol";
-import { Button } from "@pibot/ui";
+import { GroupQuickStartsSchema, type Message } from "@b4drobot/protocol";
+import { Button } from "@b4drobot/ui";
 import styles from "../../chat/chat.module.css";
 
 function quickStarts(message: Message) {

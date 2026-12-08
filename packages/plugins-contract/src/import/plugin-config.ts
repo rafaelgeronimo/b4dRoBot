@@ -3,7 +3,7 @@ import {
   ClaudePluginConfigFieldSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { hardenPluginConfigField } from "./credential-detection.ts";
 import { unsupportedClaudePluginComponents } from "./unsupported-components.ts";
 

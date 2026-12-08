@@ -1,16 +1,21 @@
-import { agentDelegationToolGroup, agentDelegationTools } from "@pibot/external-agents-contract";
-import { knowledgeToolGroup, knowledgeTools, pluginInstallTools } from "@pibot/plugins-contract";
+import { agentDelegationToolGroup, agentDelegationTools } from "@b4drobot/external-agents-contract";
+import { knowledgeToolGroup, knowledgeTools, pluginInstallTools } from "@b4drobot/plugins-contract";
 import {
   appCapabilityTools,
   type CapabilityToolGroup,
   type CapabilityToolSpec,
-} from "@pibot/protocol-base";
-import { phoneToolGroup, phoneTools, runnerToolGroup, runnerTools } from "@pibot/remote-contract";
-import { routineToolGroup, routineTools } from "@pibot/routines-contract";
-import { skillReferenceTools } from "@pibot/skills-contract";
-import { piHealthTools, piManagerTools, piSettingsTools } from "@pibot/teams-contract";
+} from "@b4drobot/protocol-base";
+import {
+  phoneToolGroup,
+  phoneTools,
+  runnerToolGroup,
+  runnerTools,
+} from "@b4drobot/remote-contract";
+import { routineToolGroup, routineTools } from "@b4drobot/routines-contract";
+import { skillReferenceTools } from "@b4drobot/skills-contract";
+import { piHealthTools, piManagerTools, piSettingsTools } from "@b4drobot/teams-contract";
 
-import { videoToolGroup, videoTools } from "@pibot/videos-contract";
+import { videoToolGroup, videoTools } from "@b4drobot/videos-contract";
 
 /**
  * Model-facing tools the enabled capabilities contribute, composed here at the

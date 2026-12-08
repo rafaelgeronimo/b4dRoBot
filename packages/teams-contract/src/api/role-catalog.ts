@@ -12,7 +12,7 @@ export const RoleCatalogItemSchema = z.strictObject({
   name: Localized,
   description: Localized,
   category: z.string().max(80),
-  archive: z.string().regex(/^(roles|groups)\/[a-z0-9][a-z0-9-]*\.v[1-9][0-9]*\.pibot$/),
+  archive: z.string().regex(/^(roles|groups)\/[a-z0-9][a-z0-9-]*\.v[1-9][0-9]*\.b4drobot$/),
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   bytes: z.number().int().positive(),
   minApp: z.string().max(50).optional(),
@@ -37,11 +37,9 @@ export const RoleCatalogSchema = z.strictObject({
 export type RoleCatalog = z.infer<typeof RoleCatalogSchema>;
 export type RoleCatalogItem = z.infer<typeof RoleCatalogItemSchema>;
 
-// Production trust list: the release key's private half stays off the
-// repository on the release machine; a catalog signed by anything else is refused.
-export const ROLE_CATALOG_PUBLIC_KEYS: readonly string[] = [
-  "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAckoPte/dxZaEH/1NuCjIgfwZhlL0PK/Ec2LCiiUyyAI=\n-----END PUBLIC KEY-----\n",
-];
+// Trust list for the remote role library. Empty: the library is off, and nothing is downloaded or
+// installed from it.
+export const ROLE_CATALOG_PUBLIC_KEYS: readonly string[] = [];
 
 /** What a role or group template looks like to the app: the catalog entry plus local state. */
 export const RoleCatalogEntrySchema = z.strictObject({

@@ -1,6 +1,6 @@
-import { type CollaborationPort, groupWorkplace } from "@pibot/brain/orchestration-kit";
-import { IdSchema, RpcError, RpcErrorCodes, type Run } from "@pibot/protocol-base";
-import { BotsRepo, GroupExecutionLimitsRepo, MessagesRepo } from "@pibot/storage";
+import { type CollaborationPort, groupWorkplace } from "@b4drobot/brain/orchestration-kit";
+import { IdSchema, RpcError, RpcErrorCodes, type Run } from "@b4drobot/protocol-base";
+import { BotsRepo, GroupExecutionLimitsRepo, MessagesRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import { templateOf } from "./group-plan-template.ts";
 import { validateGroupPlan } from "./group-plan-validation.ts";

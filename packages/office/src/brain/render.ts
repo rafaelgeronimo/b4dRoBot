@@ -1,8 +1,8 @@
 import { basename } from "node:path";
-import type { BinaryToolRun, PreparedTool } from "@pibot/brain/kit";
-import { owningWriteRoot } from "@pibot/execution";
-import type { MethodResults } from "@pibot/office-contract/full";
-import { type OfficeFormat, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BinaryToolRun, PreparedTool } from "@b4drobot/brain/kit";
+import { owningWriteRoot } from "@b4drobot/execution";
+import type { MethodResults } from "@b4drobot/office-contract/full";
+import { type OfficeFormat, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { OfficeError } from "./errors.ts";
 import { officeFileContext } from "./file-context.ts";
 import type { RenderReports } from "./render-reports.ts";

@@ -1,4 +1,4 @@
-import type { AvatarColor } from "@pibot/ui";
+import type { AvatarColor } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 
 const colors = {

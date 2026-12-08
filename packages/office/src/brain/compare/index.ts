@@ -1,5 +1,5 @@
-import type { OfficeChangeItem } from "@pibot/protocol-base";
-import type { OfficeFormat } from "@pibot/protocol-base/office-content";
+import type { OfficeChangeItem } from "@b4drobot/protocol-base";
+import type { OfficeFormat } from "@b4drobot/protocol-base/office-content";
 import { OfficePackage } from "../ooxml/package.ts";
 import { validatePackage } from "../ooxml/validate.ts";
 import type { Change } from "./blocks.ts";

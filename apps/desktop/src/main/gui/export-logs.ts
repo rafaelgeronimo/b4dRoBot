@@ -16,7 +16,7 @@ export async function exportLogs(
 ): Promise<ExportLogsResult> {
   const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   const choice = await dialog.showSaveDialog(window, {
-    defaultPath: `pibot-logs-${day}.zip`,
+    defaultPath: `b4drobot-logs-${day}.zip`,
     filters: [{ name: "Zip", extensions: ["zip"] }],
   });
   if (choice.canceled || !choice.filePath) return "canceled";
@@ -33,7 +33,7 @@ export async function exportLogs(
       environment: {
         app: {
           version: app.getVersion(),
-          commit: typeof __PIBOT_COMMIT__ === "undefined" ? null : __PIBOT_COMMIT__,
+          commit: typeof __B4DROBOT_COMMIT__ === "undefined" ? null : __B4DROBOT_COMMIT__,
         },
         system: {
           platform: process.platform,

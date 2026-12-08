@@ -12,7 +12,7 @@ import {
   scanSkillPackage,
   textOf,
   ZipError,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   envExampleFilter,
   type MethodParams,
@@ -25,7 +25,7 @@ import {
   SkillDocumentSchema,
   type SkillImportDetails,
   SkillImportDetailsSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { declaredSkillBins, isInstallationTemplate, previewCliPrograms } from "./skill-cli.ts";
 import {
   allowedToolValues,
@@ -434,7 +434,7 @@ export class SkillImports {
       }
     };
     // 「带过来」 previews a whole batch before importing any of it, so two same-name skills (Codex
-    // and pi both have `review`) were both offered `review` and the second import failed with
+    // and b4droboth have `review`) were both offered `review` and the second import failed with
     // skill_name_exists. A renaming caller picks the free name again now, as `review 2`.
     const name = entry.options?.rename?.(entry.originalName) ?? entry.preview.document.name;
     entry.running = this.skills

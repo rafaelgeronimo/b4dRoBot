@@ -1,4 +1,4 @@
-import type { MethodParams } from "@pibot/protocol";
+import type { MethodParams } from "@b4drobot/protocol";
 import { createContext, useContext } from "react";
 import type { SettingsSectionId } from "./settings-sections.ts";
 

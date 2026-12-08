@@ -7,8 +7,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type WakePlan,
-} from "@pibot/protocol-base";
-import type { BrainWakeRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { BrainWakeRepo } from "@b4drobot/storage";
 
 /**
  * Where the brain's standby learns when it must be awake again. A capability with scheduled work

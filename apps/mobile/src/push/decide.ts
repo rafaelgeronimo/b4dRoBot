@@ -1,4 +1,4 @@
-import type { EventPayloads } from "@pibot/protocol";
+import type { EventPayloads } from "@b4drobot/protocol";
 
 /**
  * Which computer events become an in-app notification, and when. Pure: no native module,
@@ -195,6 +195,6 @@ export function noticeText(
   const title =
     (notice.groupId && names.group(notice.groupId)) ||
     (notice.botId && names.bot(notice.botId)) ||
-    "Pi Bot";
+    "b4dRoBot";
   return { title, body: text(bodies[notice.kind]) };
 }

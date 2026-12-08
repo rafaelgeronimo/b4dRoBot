@@ -1,5 +1,5 @@
-import type { PathLatency } from "@pibot/link";
-import type { RelayReason } from "@pibot/protocol";
+import type { PathLatency } from "@b4drobot/link";
+import type { RelayReason } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Pressable, Text, View } from "react-native";
 import Svg, { Line } from "react-native-svg";

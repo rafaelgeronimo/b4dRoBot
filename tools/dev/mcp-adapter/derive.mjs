@@ -1,6 +1,6 @@
 // Copies the pinned pi-mcp-adapter snapshot into packages/agent/src/mcp/adapter for derivation.
 // Vendor snapshot under tools/vendor/pi-mcp-adapter is the immutable source of truth; this script
-// only bootstraps a new destination. Never overwrite the reviewed Pi Bot adaptations.
+// only bootstraps a new destination. Never overwrite the reviewed b4dRoBot adaptations.
 import { lstat, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -20,7 +20,7 @@ const files = [
 
 const header = (name) => `// Derived from nicobailon/pi-mcp-adapter@5.3.1 (commit efe943e637e503e10af382d0ace1aec834989c69), MIT.
 // Copyright (c) 2026 Nico Bailon. Full license: packages/agent/src/mcp/adapter/LICENSE.
-// Modified by Pi Bot: <state what changed in this file>.
+// Modified by b4dRoBot: <state what changed in this file>.
 // Upstream file: ${name}
 `;
 

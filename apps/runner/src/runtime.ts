@@ -7,17 +7,17 @@ import {
   type ExecOptions,
   type IsolationStatus,
   windowsSystemTrees,
-} from "@pibot/execution";
-import { UnsafeSandboxEnvironmentError } from "@pibot/execution/host-environment";
-import { base64url } from "@pibot/link";
-import type { Port } from "@pibot/protocol-base";
+} from "@b4drobot/execution";
+import { UnsafeSandboxEnvironmentError } from "@b4drobot/execution/host-environment";
+import { base64url } from "@b4drobot/link";
+import type { Port } from "@b4drobot/protocol-base";
 import {
   createExecutionJournal,
   createManagedGitPort,
   createRunnerJobRegistry,
   createRunnerRuntime,
   openRunnerIdentity,
-} from "@pibot/runner";
+} from "@b4drobot/runner";
 import { prepareRunnerCommandTempDir } from "./command-temp-dir.ts";
 import { createRunnerComputerHost } from "./computer/index.ts";
 import { prepareRunnerDataDir } from "./data-dir.ts";
@@ -26,7 +26,7 @@ import { runnerExecution } from "./execution.ts";
 import type { RunnerLifecycle } from "./fatal.ts";
 import { isolationFields } from "./isolation.ts";
 import type { RunnerLogger } from "./logger.ts";
-import { createRunnerNetwork, OFFICIAL_RUNNER_RELAY } from "./network.ts";
+import { createRunnerNetwork } from "./network.ts";
 import { readPassphrase } from "./passphrase.ts";
 import { openPhoneAuthorizations } from "./phone-authorizations.ts";
 import { phoneRunnerNetwork } from "./phone-network.ts";
@@ -38,7 +38,7 @@ import { createRunnerRtcFactory } from "./rtc-peer.ts";
 import { finalizeRunnerOwner, RunnerDrainIncompleteError } from "./shutdown.ts";
 import { acquireRunnerLock, createRunnerControl, writeRunnerState } from "./state.ts";
 
-declare const __PIBOT_RUNNER_VERSION__: string;
+declare const __B4DROBOT_RUNNER_VERSION__: string;
 
 export async function runRunner(options: {
   dataDir: string;
@@ -198,7 +198,8 @@ export async function runRunner(options: {
       policyFacts: policyFacts.prepare,
       phoneControls,
       deviceId: identity.deviceId,
-      appVersion: typeof __PIBOT_RUNNER_VERSION__ === "string" ? __PIBOT_RUNNER_VERSION__ : "0.0.0",
+      appVersion:
+        typeof __B4DROBOT_RUNNER_VERSION__ === "string" ? __B4DROBOT_RUNNER_VERSION__ : "0.0.0",
       platform: process.platform,
       target,
       commandProtectionRoots: [
@@ -234,7 +235,7 @@ export async function runRunner(options: {
         pair: options.pair,
         pairCode: options.pairCode,
         onRevoked: stop,
-        relay: options.relay ?? OFFICIAL_RUNNER_RELAY,
+        relay: options.relay,
         proxy: options.proxy ?? directProxy,
         deviceName: runnerDeviceName(options.deviceName),
         output: (code) => {

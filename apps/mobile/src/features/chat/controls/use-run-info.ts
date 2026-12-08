@@ -1,4 +1,4 @@
-import { attachmentContinuationOf, type Message } from "@pibot/protocol";
+import { attachmentContinuationOf, type Message } from "@b4drobot/protocol";
 import { useRuntime } from "../../../runtime/context.tsx";
 import { readBudget } from "./calls.ts";
 import { type ChatScope, isDm, scopeKey } from "./scope.ts";

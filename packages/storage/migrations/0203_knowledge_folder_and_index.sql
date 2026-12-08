@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 -- Support plain local document folders ('folder') alongside Obsidian vaults and Notion, and store
 -- a local-only full-text index (SQLite FTS5) for CJK/English BM25 search over local sources.
 
@@ -27,7 +27,7 @@ ALTER TABLE knowledge_sources_v2 RENAME TO knowledge_sources;
 CREATE INDEX knowledge_sources_page ON knowledge_sources(created_at DESC, id DESC);
 
 -- Local full-text index for Obsidian vaults and local document folders. Stays strictly on this
--- computer in Pi Bot's private database; every search hit still re-checks read_file policy and
+-- computer in b4dRoBot's private database; every search hit still re-checks read_file policy and
 -- current file identity before returning snippets.
 CREATE TABLE knowledge_index_files (
   id INTEGER PRIMARY KEY,

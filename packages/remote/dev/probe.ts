@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { createPeer, Events, Methods, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { KernelEvents, KernelMethods } from "@pibot/protocol-base";
-import { RelayUrlSchema } from "@pibot/remote-contract";
+import { createPeer, Events, Methods, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { KernelEvents, KernelMethods } from "@b4drobot/protocol-base";
+import { RelayUrlSchema } from "@b4drobot/remote-contract";
 import { registerBusinessRpc } from "../../brain/src/runtime/startup/business-rpc.ts";
 import { PhoneBrowser } from "../src/brain/browser/phone-browser.ts";
 import { PhoneEventBuffer } from "../src/brain/rpc/event-buffer.ts";
@@ -186,7 +186,7 @@ async function main() {
     },
     self: () => ({
       desktopId: settings.desktopId(),
-      desktopName: "Pi Bot",
+      desktopName: "b4dRoBot",
       deviceId: id,
       deviceName: "Development phone",
     }),

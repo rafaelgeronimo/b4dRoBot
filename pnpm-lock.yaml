@@ -163,11 +163,11 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@anthropic-ai/sandbox-runtime@0.0.81': b30ed35336aede795bedd4e651cc54d3c93b818bd38dd5051c778daae26a9f12
-  '@earendil-works/pi-ai@1.8.0': 4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5
-  '@earendil-works/pi-coding-agent@1.8.0': fa621331ac8f2d0d98c966934ae147416ba50c85616618fc52a29be1b951163d
+  '@anthropic-ai/sandbox-runtime@0.0.81': c90c403e1f0e070f5579aba16a0c471daa5dde4f00d03979f3cb49d4fa793711
+  '@earendil-works/pi-ai@1.8.0': 990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc
+  '@earendil-works/pi-coding-agent@1.8.0': a1c320b822e7defc524ba962ffafc84d362b1f1c5ea8f9890eaed7a62d352926
   '@google/genai@3.6.1': b5b6b346399078b821ee3153ec7b72e9274be2bf99478fd6763a1a35c6272217
-  react-native-webrtc@155.0.1: 27113f8e7a6de1306d9235b43dd257cb22e07d63bbe0b85c9bbe25fef00d34cc
+  react-native-webrtc@155.0.1: 6698eeec0bceb68e0cbad77161ee4c8f522b41ab1096a19b548bd1dfd1e36e14
 
 importers:
 
@@ -191,31 +191,31 @@ importers:
 
   apps/browser-extension:
     dependencies:
-      '@pibot/browser-contract':
+      '@b4drobot/browser-contract':
         specifier: workspace:0.0.0
         version: link:../../packages/browser-contract
 
   apps/cli:
     dependencies:
-      '@pibot/acp':
+      '@b4drobot/acp':
         specifier: workspace:*
         version: link:../../packages/acp
-      '@pibot/brain-app':
+      '@b4drobot/brain-app':
         specifier: workspace:*
         version: link:../../packages/brain-app
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:*
         version: link:../../packages/execution
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../sdk/plugin-sdk
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@pibot/sdk':
+      '@b4drobot/sdk':
         specifier: workspace:0.0.0
         version: link:../../packages/sdk
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:*
         version: link:../../packages/storage
       zod:
@@ -229,13 +229,184 @@ importers:
         version: 2.0.2(zod@4.6.5)
       '@anthropic-ai/sandbox-runtime':
         specifier: 0.0.81
-        version: 0.0.81(patch_hash=b30ed35336aede795bedd4e651cc54d3c93b818bd38dd5051c778daae26a9f12)
+        version: 0.0.81(patch_hash=c90c403e1f0e070f5579aba16a0c471daa5dde4f00d03979f3cb49d4fa793711)
+      '@b4drobot/acp':
+        specifier: workspace:0.0.0
+        version: link:../../packages/acp
+      '@b4drobot/acp-schemas':
+        specifier: workspace:0.0.0
+        version: link:../../packages/acp-schemas
+      '@b4drobot/agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@b4drobot/brain':
+        specifier: workspace:*
+        version: link:../../packages/brain
+      '@b4drobot/brain-app':
+        specifier: workspace:*
+        version: link:../../packages/brain-app
+      '@b4drobot/browser':
+        specifier: workspace:0.0.0
+        version: link:../../packages/browser
+      '@b4drobot/browser-contract':
+        specifier: workspace:*
+        version: link:../../packages/browser-contract
+      '@b4drobot/channels':
+        specifier: workspace:0.0.0
+        version: link:../../packages/channels
+      '@b4drobot/channels-contract':
+        specifier: workspace:*
+        version: link:../../packages/channels-contract
+      '@b4drobot/client-core':
+        specifier: workspace:0.0.0
+        version: link:../../packages/client-core
+      '@b4drobot/computer':
+        specifier: workspace:*
+        version: link:../../packages/computer
+      '@b4drobot/computer-use':
+        specifier: workspace:0.0.0
+        version: link:../../packages/computer-use
+      '@b4drobot/computer-use-contract':
+        specifier: workspace:*
+        version: link:../../packages/computer-use-contract
+      '@b4drobot/credentials':
+        specifier: workspace:0.0.0
+        version: link:../../packages/credentials
+      '@b4drobot/credentials-contract':
+        specifier: workspace:*
+        version: link:../../packages/credentials-contract
+      '@b4drobot/execution':
+        specifier: workspace:*
+        version: link:../../packages/execution
+      '@b4drobot/external-agents':
+        specifier: workspace:0.0.0
+        version: link:../../packages/external-agents
+      '@b4drobot/external-agents-contract':
+        specifier: workspace:0.0.0
+        version: link:../../packages/external-agents-contract
+      '@b4drobot/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@b4drobot/images':
+        specifier: workspace:*
+        version: link:../../packages/images
+      '@b4drobot/images-contract':
+        specifier: workspace:*
+        version: link:../../packages/images-contract
+      '@b4drobot/import':
+        specifier: workspace:0.0.0
+        version: link:../../packages/import
+      '@b4drobot/import-contract':
+        specifier: workspace:*
+        version: link:../../packages/import-contract
+      '@b4drobot/link':
+        specifier: workspace:*
+        version: link:../../packages/link
+      '@b4drobot/memory':
+        specifier: workspace:*
+        version: link:../../packages/memory
+      '@b4drobot/models':
+        specifier: workspace:0.0.0
+        version: link:../../packages/models
+      '@b4drobot/models-contract':
+        specifier: workspace:*
+        version: link:../../packages/models-contract
+      '@b4drobot/observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
+      '@b4drobot/office':
+        specifier: workspace:0.0.0
+        version: link:../../packages/office
+      '@b4drobot/office-contract':
+        specifier: workspace:*
+        version: link:../../packages/office-contract
+      '@b4drobot/orchestration':
+        specifier: workspace:*
+        version: link:../../packages/orchestration
+      '@b4drobot/plugin-sdk':
+        specifier: workspace:0.0.0
+        version: link:../../sdk/plugin-sdk
+      '@b4drobot/plugins':
+        specifier: workspace:0.0.0
+        version: link:../../packages/plugins
+      '@b4drobot/plugins-contract':
+        specifier: workspace:*
+        version: link:../../packages/plugins-contract
+      '@b4drobot/policy':
+        specifier: workspace:*
+        version: link:../../packages/policy
+      '@b4drobot/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@b4drobot/protocol-base':
+        specifier: workspace:*
+        version: link:../../packages/protocol-base
+      '@b4drobot/remote':
+        specifier: workspace:0.0.0
+        version: link:../../packages/remote
+      '@b4drobot/remote-contract':
+        specifier: workspace:*
+        version: link:../../packages/remote-contract
+      '@b4drobot/renderer-kit':
+        specifier: workspace:*
+        version: link:../../packages/renderer-kit
+      '@b4drobot/routines':
+        specifier: workspace:*
+        version: link:../../packages/routines
+      '@b4drobot/routines-contract':
+        specifier: workspace:*
+        version: link:../../packages/routines-contract
+      '@b4drobot/runner':
+        specifier: workspace:0.0.0
+        version: link:../../packages/runner
+      '@b4drobot/scheduler':
+        specifier: workspace:*
+        version: link:../../packages/scheduler
+      '@b4drobot/sdk':
+        specifier: workspace:0.0.0
+        version: link:../../packages/sdk
+      '@b4drobot/secrets':
+        specifier: workspace:*
+        version: link:../../packages/secrets
+      '@b4drobot/skills':
+        specifier: workspace:0.0.0
+        version: link:../../packages/skills
+      '@b4drobot/skills-contract':
+        specifier: workspace:*
+        version: link:../../packages/skills-contract
+      '@b4drobot/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
+      '@b4drobot/teams':
+        specifier: workspace:0.0.0
+        version: link:../../packages/teams
+      '@b4drobot/teams-contract':
+        specifier: workspace:*
+        version: link:../../packages/teams-contract
+      '@b4drobot/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+      '@b4drobot/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@b4drobot/videos':
+        specifier: workspace:*
+        version: link:../../packages/videos
+      '@b4drobot/videos-contract':
+        specifier: workspace:*
+        version: link:../../packages/videos-contract
+      '@b4drobot/workspaces':
+        specifier: workspace:0.0.0
+        version: link:../../packages/workspaces
+      '@b4drobot/workspaces-contract':
+        specifier: workspace:*
+        version: link:../../packages/workspaces-contract
       '@earendil-works/pi-ai':
         specifier: 1.8.0
-        version: 1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.10.2)(ws@8.22.0)(zod@4.6.5)
+        version: 1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.10.2)(ws@8.22.0)(zod@4.6.5)
       '@earendil-works/pi-coding-agent':
         specifier: 1.8.0
-        version: 1.8.0(patch_hash=fa621331ac8f2d0d98c966934ae147416ba50c85616618fc52a29be1b951163d)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)
+        version: 1.8.0(patch_hash=a1c320b822e7defc524ba962ffafc84d362b1f1c5ea8f9890eaed7a62d352926)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)
       '@google/genai':
         specifier: 3.6.1
         version: 3.6.1(patch_hash=b5b6b346399078b821ee3153ec7b72e9274be2bf99478fd6763a1a35c6272217)(supports-color@7.2.0)
@@ -260,177 +431,6 @@ importers:
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
-      '@pibot/acp':
-        specifier: workspace:0.0.0
-        version: link:../../packages/acp
-      '@pibot/acp-schemas':
-        specifier: workspace:0.0.0
-        version: link:../../packages/acp-schemas
-      '@pibot/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@pibot/brain':
-        specifier: workspace:*
-        version: link:../../packages/brain
-      '@pibot/brain-app':
-        specifier: workspace:*
-        version: link:../../packages/brain-app
-      '@pibot/browser':
-        specifier: workspace:0.0.0
-        version: link:../../packages/browser
-      '@pibot/browser-contract':
-        specifier: workspace:*
-        version: link:../../packages/browser-contract
-      '@pibot/channels':
-        specifier: workspace:0.0.0
-        version: link:../../packages/channels
-      '@pibot/channels-contract':
-        specifier: workspace:*
-        version: link:../../packages/channels-contract
-      '@pibot/client-core':
-        specifier: workspace:0.0.0
-        version: link:../../packages/client-core
-      '@pibot/computer':
-        specifier: workspace:*
-        version: link:../../packages/computer
-      '@pibot/computer-use':
-        specifier: workspace:0.0.0
-        version: link:../../packages/computer-use
-      '@pibot/computer-use-contract':
-        specifier: workspace:*
-        version: link:../../packages/computer-use-contract
-      '@pibot/credentials':
-        specifier: workspace:0.0.0
-        version: link:../../packages/credentials
-      '@pibot/credentials-contract':
-        specifier: workspace:*
-        version: link:../../packages/credentials-contract
-      '@pibot/execution':
-        specifier: workspace:*
-        version: link:../../packages/execution
-      '@pibot/external-agents':
-        specifier: workspace:0.0.0
-        version: link:../../packages/external-agents
-      '@pibot/external-agents-contract':
-        specifier: workspace:0.0.0
-        version: link:../../packages/external-agents-contract
-      '@pibot/i18n':
-        specifier: workspace:*
-        version: link:../../packages/i18n
-      '@pibot/images':
-        specifier: workspace:*
-        version: link:../../packages/images
-      '@pibot/images-contract':
-        specifier: workspace:*
-        version: link:../../packages/images-contract
-      '@pibot/import':
-        specifier: workspace:0.0.0
-        version: link:../../packages/import
-      '@pibot/import-contract':
-        specifier: workspace:*
-        version: link:../../packages/import-contract
-      '@pibot/link':
-        specifier: workspace:*
-        version: link:../../packages/link
-      '@pibot/memory':
-        specifier: workspace:*
-        version: link:../../packages/memory
-      '@pibot/models':
-        specifier: workspace:0.0.0
-        version: link:../../packages/models
-      '@pibot/models-contract':
-        specifier: workspace:*
-        version: link:../../packages/models-contract
-      '@pibot/observability':
-        specifier: workspace:*
-        version: link:../../packages/observability
-      '@pibot/office':
-        specifier: workspace:0.0.0
-        version: link:../../packages/office
-      '@pibot/office-contract':
-        specifier: workspace:*
-        version: link:../../packages/office-contract
-      '@pibot/orchestration':
-        specifier: workspace:*
-        version: link:../../packages/orchestration
-      '@pibot/plugin-sdk':
-        specifier: workspace:0.0.0
-        version: link:../../sdk/plugin-sdk
-      '@pibot/plugins':
-        specifier: workspace:0.0.0
-        version: link:../../packages/plugins
-      '@pibot/plugins-contract':
-        specifier: workspace:*
-        version: link:../../packages/plugins-contract
-      '@pibot/policy':
-        specifier: workspace:*
-        version: link:../../packages/policy
-      '@pibot/protocol':
-        specifier: workspace:*
-        version: link:../../packages/protocol
-      '@pibot/protocol-base':
-        specifier: workspace:*
-        version: link:../../packages/protocol-base
-      '@pibot/remote':
-        specifier: workspace:0.0.0
-        version: link:../../packages/remote
-      '@pibot/remote-contract':
-        specifier: workspace:*
-        version: link:../../packages/remote-contract
-      '@pibot/renderer-kit':
-        specifier: workspace:*
-        version: link:../../packages/renderer-kit
-      '@pibot/routines':
-        specifier: workspace:*
-        version: link:../../packages/routines
-      '@pibot/routines-contract':
-        specifier: workspace:*
-        version: link:../../packages/routines-contract
-      '@pibot/runner':
-        specifier: workspace:0.0.0
-        version: link:../../packages/runner
-      '@pibot/scheduler':
-        specifier: workspace:*
-        version: link:../../packages/scheduler
-      '@pibot/sdk':
-        specifier: workspace:0.0.0
-        version: link:../../packages/sdk
-      '@pibot/secrets':
-        specifier: workspace:*
-        version: link:../../packages/secrets
-      '@pibot/skills':
-        specifier: workspace:0.0.0
-        version: link:../../packages/skills
-      '@pibot/skills-contract':
-        specifier: workspace:*
-        version: link:../../packages/skills-contract
-      '@pibot/storage':
-        specifier: workspace:*
-        version: link:../../packages/storage
-      '@pibot/teams':
-        specifier: workspace:0.0.0
-        version: link:../../packages/teams
-      '@pibot/teams-contract':
-        specifier: workspace:*
-        version: link:../../packages/teams-contract
-      '@pibot/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
-      '@pibot/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      '@pibot/videos':
-        specifier: workspace:*
-        version: link:../../packages/videos
-      '@pibot/videos-contract':
-        specifier: workspace:*
-        version: link:../../packages/videos-contract
-      '@pibot/workspaces':
-        specifier: workspace:0.0.0
-        version: link:../../packages/workspaces
-      '@pibot/workspaces-contract':
-        specifier: workspace:*
-        version: link:../../packages/workspaces-contract
       '@trycua/cua-driver':
         specifier: 0.71.1
         version: 0.71.1
@@ -561,33 +561,33 @@ importers:
 
   apps/mobile:
     dependencies:
+      '@b4drobot/agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@b4drobot/client-core':
+        specifier: workspace:0.0.0
+        version: link:../../packages/client-core
+      '@b4drobot/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@b4drobot/link':
+        specifier: workspace:0.0.0
+        version: link:../../packages/link
+      '@b4drobot/policy':
+        specifier: workspace:*
+        version: link:../../packages/policy
+      '@b4drobot/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@b4drobot/protocol-base':
+        specifier: workspace:*
+        version: link:../../packages/protocol-base
+      '@b4drobot/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@config-plugins/react-native-webrtc':
         specifier: 15.0.2
         version: 15.0.2(expo@58.0.16)
-      '@pibot/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@pibot/client-core':
-        specifier: workspace:0.0.0
-        version: link:../../packages/client-core
-      '@pibot/i18n':
-        specifier: workspace:*
-        version: link:../../packages/i18n
-      '@pibot/link':
-        specifier: workspace:0.0.0
-        version: link:../../packages/link
-      '@pibot/policy':
-        specifier: workspace:*
-        version: link:../../packages/policy
-      '@pibot/protocol':
-        specifier: workspace:*
-        version: link:../../packages/protocol
-      '@pibot/protocol-base':
-        specifier: workspace:*
-        version: link:../../packages/protocol-base
-      '@pibot/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       expo:
         specifier: 58.0.16
         version: 58.0.16(@babel/core@7.29.7(supports-color@7.2.0))(@expo/metro-runtime@58.0.14)(expo-router@58.0.24)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0))(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@7.0.2)
@@ -695,7 +695,7 @@ importers:
         version: 15.16.0(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)
       react-native-webrtc:
         specifier: 155.0.1
-        version: 155.0.1(patch_hash=27113f8e7a6de1306d9235b43dd257cb22e07d63bbe0b85c9bbe25fef00d34cc)(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 155.0.1(patch_hash=6698eeec0bceb68e0cbad77161ee4c8f522b41ab1096a19b548bd1dfd1e36e14)(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(supports-color@7.2.0)
       react-native-zeroconf:
         specifier: 0.17.6
         version: 0.17.6(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)
@@ -710,29 +710,27 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
 
-  apps/pi-package: {}
-
   apps/plugins/calendar:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
 
   apps/plugins/contacts:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
 
   apps/plugins/douyin:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
 
   apps/plugins/gmail:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
       imapflow:
@@ -744,25 +742,22 @@ importers:
       socks:
         specifier: 2.8.10
         version: 2.8.10
-      undici:
-        specifier: 8.10.2
-        version: 8.10.2
 
   apps/plugins/image-inspiration:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
 
   apps/plugins/media-desk:
     dependencies:
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../../sdk/plugin-sdk
 
   apps/relay:
     dependencies:
-      '@pibot/link':
+      '@b4drobot/link':
         specifier: workspace:*
         version: link:../../packages/link
     devDependencies:
@@ -775,30 +770,30 @@ importers:
 
   apps/runner:
     dependencies:
+      '@b4drobot/computer':
+        specifier: workspace:*
+        version: link:../../packages/computer
+      '@b4drobot/execution':
+        specifier: workspace:*
+        version: link:../../packages/execution
+      '@b4drobot/link':
+        specifier: workspace:*
+        version: link:../../packages/link
+      '@b4drobot/policy':
+        specifier: workspace:*
+        version: link:../../packages/policy
+      '@b4drobot/protocol-base':
+        specifier: workspace:*
+        version: link:../../packages/protocol-base
+      '@b4drobot/runner':
+        specifier: workspace:*
+        version: link:../../packages/runner
+      '@b4drobot/secrets':
+        specifier: workspace:*
+        version: link:../../packages/secrets
       '@napi-rs/image':
         specifier: 1.16.0
         version: 1.16.0
-      '@pibot/computer':
-        specifier: workspace:*
-        version: link:../../packages/computer
-      '@pibot/execution':
-        specifier: workspace:*
-        version: link:../../packages/execution
-      '@pibot/link':
-        specifier: workspace:*
-        version: link:../../packages/link
-      '@pibot/policy':
-        specifier: workspace:*
-        version: link:../../packages/policy
-      '@pibot/protocol-base':
-        specifier: workspace:*
-        version: link:../../packages/protocol-base
-      '@pibot/runner':
-        specifier: workspace:*
-        version: link:../../packages/runner
-      '@pibot/secrets':
-        specifier: workspace:*
-        version: link:../../packages/secrets
       multicast-dns:
         specifier: 7.2.5
         version: 7.2.5
@@ -830,13 +825,13 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 2.0.2
         version: 2.0.2(zod@4.6.5)
-      '@pibot/acp-schemas':
+      '@b4drobot/acp-schemas':
         specifier: workspace:0.0.0
         version: link:../acp-schemas
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:*
         version: link:../execution
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -851,12 +846,18 @@ importers:
 
   packages/agent:
     dependencies:
+      '@b4drobot/protocol-base':
+        specifier: workspace:*
+        version: link:../protocol-base
+      '@b4drobot/secrets':
+        specifier: workspace:*
+        version: link:../secrets
       '@earendil-works/pi-ai':
         specifier: 1.8.0
-        version: 1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
+        version: 1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
       '@earendil-works/pi-coding-agent':
         specifier: 1.8.0
-        version: 1.8.0(patch_hash=fa621331ac8f2d0d98c966934ae147416ba50c85616618fc52a29be1b951163d)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)
+        version: 1.8.0(patch_hash=a1c320b822e7defc524ba962ffafc84d362b1f1c5ea8f9890eaed7a62d352926)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)
       '@google/genai':
         specifier: 3.6.1
         version: 3.6.1(patch_hash=b5b6b346399078b821ee3153ec7b72e9274be2bf99478fd6763a1a35c6272217)(supports-color@7.2.0)
@@ -866,12 +867,6 @@ importers:
       '@modelcontextprotocol/core':
         specifier: 2.3.1
         version: 2.3.1
-      '@pibot/protocol-base':
-        specifier: workspace:*
-        version: link:../protocol-base
-      '@pibot/secrets':
-        specifier: workspace:*
-        version: link:../secrets
       ajv:
         specifier: 8.20.0
         version: 8.20.0
@@ -887,28 +882,28 @@ importers:
 
   packages/brain:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/tools':
+      '@b4drobot/tools':
         specifier: workspace:0.0.0
         version: link:../tools
       mammoth:
@@ -923,100 +918,100 @@ importers:
 
   packages/brain-app:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/browser':
+      '@b4drobot/browser':
         specifier: workspace:0.0.0
         version: link:../browser
-      '@pibot/channels':
+      '@b4drobot/channels':
         specifier: workspace:0.0.0
         version: link:../channels
-      '@pibot/computer-use':
+      '@b4drobot/computer-use':
         specifier: workspace:0.0.0
         version: link:../computer-use
-      '@pibot/credentials':
+      '@b4drobot/credentials':
         specifier: workspace:0.0.0
         version: link:../credentials
-      '@pibot/external-agents':
+      '@b4drobot/external-agents':
         specifier: workspace:0.0.0
         version: link:../external-agents
-      '@pibot/images':
+      '@b4drobot/images':
         specifier: workspace:0.0.0
         version: link:../images
-      '@pibot/import':
+      '@b4drobot/import':
         specifier: workspace:0.0.0
         version: link:../import
-      '@pibot/memory':
+      '@b4drobot/memory':
         specifier: workspace:0.0.0
         version: link:../memory
-      '@pibot/models':
+      '@b4drobot/models':
         specifier: workspace:0.0.0
         version: link:../models
-      '@pibot/office':
+      '@b4drobot/office':
         specifier: workspace:0.0.0
         version: link:../office
-      '@pibot/orchestration':
+      '@b4drobot/orchestration':
         specifier: workspace:0.0.0
         version: link:../orchestration
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../sdk/plugin-sdk
-      '@pibot/plugins':
+      '@b4drobot/plugins':
         specifier: workspace:0.0.0
         version: link:../plugins
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/remote':
+      '@b4drobot/remote':
         specifier: workspace:0.0.0
         version: link:../remote
-      '@pibot/routines':
+      '@b4drobot/routines':
         specifier: workspace:0.0.0
         version: link:../routines
-      '@pibot/skills':
+      '@b4drobot/skills':
         specifier: workspace:0.0.0
         version: link:../skills
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/teams':
+      '@b4drobot/teams':
         specifier: workspace:0.0.0
         version: link:../teams
-      '@pibot/videos':
+      '@b4drobot/videos':
         specifier: workspace:0.0.0
         version: link:../videos
-      '@pibot/workspaces':
+      '@b4drobot/workspaces':
         specifier: workspace:0.0.0
         version: link:../workspaces
 
   packages/browser:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/browser-contract':
+      '@b4drobot/browser-contract':
         specifier: workspace:0.0.0
         version: link:../browser-contract
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1038,7 +1033,7 @@ importers:
 
   packages/browser-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1047,31 +1042,31 @@ importers:
 
   packages/channels:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/channels-contract':
+      '@b4drobot/channels-contract':
         specifier: workspace:0.0.0
         version: link:../channels-contract
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1090,7 +1085,7 @@ importers:
 
   packages/channels-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1099,16 +1094,16 @@ importers:
 
   packages/client-core:
     dependencies:
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
 
   packages/computer:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       '@trycua/cua-driver':
@@ -1120,34 +1115,34 @@ importers:
 
   packages/computer-use:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/computer-use-contract':
+      '@b4drobot/computer-use-contract':
         specifier: workspace:0.0.0
         version: link:../computer-use-contract
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1166,7 +1161,7 @@ importers:
 
   packages/computer-use-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1175,31 +1170,31 @@ importers:
 
   packages/credentials:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/credentials-contract':
+      '@b4drobot/credentials-contract':
         specifier: workspace:0.0.0
         version: link:../credentials-contract
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1218,7 +1213,7 @@ importers:
 
   packages/credentials-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1229,7 +1224,7 @@ importers:
     dependencies:
       '@anthropic-ai/sandbox-runtime':
         specifier: 0.0.81
-        version: 0.0.81(patch_hash=b30ed35336aede795bedd4e651cc54d3c93b818bd38dd5051c778daae26a9f12)
+        version: 0.0.81(patch_hash=c90c403e1f0e070f5579aba16a0c471daa5dde4f00d03979f3cb49d4fa793711)
       '@mozilla/readability':
         specifier: 0.6.0
         version: 0.6.0
@@ -1291,40 +1286,40 @@ importers:
 
   packages/external-agents:
     dependencies:
-      '@pibot/acp-schemas':
+      '@b4drobot/acp-schemas':
         specifier: workspace:0.0.0
         version: link:../acp-schemas
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/external-agents-contract':
+      '@b4drobot/external-agents-contract':
         specifier: workspace:0.0.0
         version: link:../external-agents-contract
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../sdk/plugin-sdk
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1343,7 +1338,7 @@ importers:
 
   packages/external-agents-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1352,76 +1347,76 @@ importers:
 
   packages/i18n:
     dependencies:
-      '@pibot/browser-contract':
+      '@b4drobot/browser-contract':
         specifier: workspace:0.0.0
         version: link:../browser-contract
-      '@pibot/channels-contract':
+      '@b4drobot/channels-contract':
         specifier: workspace:0.0.0
         version: link:../channels-contract
-      '@pibot/computer-use-contract':
+      '@b4drobot/computer-use-contract':
         specifier: workspace:0.0.0
         version: link:../computer-use-contract
-      '@pibot/credentials-contract':
+      '@b4drobot/credentials-contract':
         specifier: workspace:0.0.0
         version: link:../credentials-contract
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/external-agents-contract':
+      '@b4drobot/external-agents-contract':
         specifier: workspace:0.0.0
         version: link:../external-agents-contract
-      '@pibot/images-contract':
+      '@b4drobot/images-contract':
         specifier: workspace:0.0.0
         version: link:../images-contract
-      '@pibot/models-contract':
+      '@b4drobot/models-contract':
         specifier: workspace:0.0.0
         version: link:../models-contract
-      '@pibot/office-contract':
+      '@b4drobot/office-contract':
         specifier: workspace:0.0.0
         version: link:../office-contract
-      '@pibot/plugins-contract':
+      '@b4drobot/plugins-contract':
         specifier: workspace:0.0.0
         version: link:../plugins-contract
-      '@pibot/remote-contract':
+      '@b4drobot/remote-contract':
         specifier: workspace:0.0.0
         version: link:../remote-contract
-      '@pibot/routines-contract':
+      '@b4drobot/routines-contract':
         specifier: workspace:0.0.0
         version: link:../routines-contract
-      '@pibot/skills-contract':
+      '@b4drobot/skills-contract':
         specifier: workspace:0.0.0
         version: link:../skills-contract
-      '@pibot/teams-contract':
+      '@b4drobot/teams-contract':
         specifier: workspace:0.0.0
         version: link:../teams-contract
-      '@pibot/videos-contract':
+      '@b4drobot/videos-contract':
         specifier: workspace:0.0.0
         version: link:../videos-contract
-      '@pibot/workspaces-contract':
+      '@b4drobot/workspaces-contract':
         specifier: workspace:0.0.0
         version: link:../workspaces-contract
 
   packages/images:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/images-contract':
+      '@b4drobot/images-contract':
         specifier: workspace:0.0.0
         version: link:../images-contract
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
       zod:
@@ -1430,7 +1425,7 @@ importers:
 
   packages/images-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1439,22 +1434,22 @@ importers:
 
   packages/import:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/import-contract':
+      '@b4drobot/import-contract':
         specifier: workspace:0.0.0
         version: link:../import-contract
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
       zod:
@@ -1463,7 +1458,7 @@ importers:
 
   packages/import-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1472,6 +1467,9 @@ importers:
 
   packages/link:
     dependencies:
+      '@b4drobot/protocol-base':
+        specifier: workspace:*
+        version: link:../protocol-base
       '@noble/ciphers':
         specifier: 2.4.0
         version: 2.4.0
@@ -1481,68 +1479,58 @@ importers:
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
-      '@pibot/protocol-base':
-        specifier: workspace:*
-        version: link:../protocol-base
       zod:
         specifier: 4.6.5
         version: 4.6.5
 
   packages/memory:
     dependencies:
+      '@b4drobot/agent':
+        specifier: workspace:0.0.0
+        version: link:../agent
+      '@b4drobot/brain':
+        specifier: workspace:0.0.0
+        version: link:../brain
+      '@b4drobot/policy':
+        specifier: workspace:0.0.0
+        version: link:../policy
+      '@b4drobot/protocol-base':
+        specifier: workspace:0.0.0
+        version: link:../protocol-base
+      '@b4drobot/storage':
+        specifier: workspace:0.0.0
+        version: link:../storage
       '@huggingface/tokenizers':
         specifier: 0.2.0
         version: 0.2.0
-      '@pibot/agent':
-        specifier: workspace:0.0.0
-        version: link:../agent
-      '@pibot/brain':
-        specifier: workspace:0.0.0
-        version: link:../brain
-      '@pibot/policy':
-        specifier: workspace:0.0.0
-        version: link:../policy
-      '@pibot/protocol-base':
-        specifier: workspace:0.0.0
-        version: link:../protocol-base
-      '@pibot/storage':
-        specifier: workspace:0.0.0
-        version: link:../storage
-      yauzl:
-        specifier: 3.4.0
-        version: 3.4.0
       zod:
         specifier: 4.6.5
         version: 4.6.5
-    devDependencies:
-      '@types/yauzl':
-        specifier: 2.10.3
-        version: 2.10.3
 
   packages/models:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/models-contract':
+      '@b4drobot/models-contract':
         specifier: workspace:0.0.0
         version: link:../models-contract
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1561,7 +1549,7 @@ importers:
 
   packages/models-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1570,31 +1558,31 @@ importers:
 
   packages/observability:
     dependencies:
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
 
   packages/office:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/office-contract':
+      '@b4drobot/office-contract':
         specifier: workspace:0.0.0
         version: link:../office-contract
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       docx:
@@ -1637,7 +1625,7 @@ importers:
 
   packages/office-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1646,22 +1634,22 @@ importers:
 
   packages/orchestration:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/teams-contract':
+      '@b4drobot/teams-contract':
         specifier: workspace:0.0.0
         version: link:../teams-contract
       zod:
@@ -1670,37 +1658,37 @@ importers:
 
   packages/plugins:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/plugin-sdk':
+      '@b4drobot/plugin-sdk':
         specifier: workspace:0.0.0
         version: link:../../sdk/plugin-sdk
-      '@pibot/plugins-contract':
+      '@b4drobot/plugins-contract':
         specifier: workspace:0.0.0
         version: link:../plugins-contract
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/skills-contract':
+      '@b4drobot/skills-contract':
         specifier: workspace:0.0.0
         version: link:../skills-contract
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1734,7 +1722,7 @@ importers:
 
   packages/plugins-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1743,7 +1731,7 @@ importers:
 
   packages/policy:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       tldts:
@@ -1765,55 +1753,55 @@ importers:
 
   packages/protocol:
     dependencies:
-      '@pibot/browser-contract':
+      '@b4drobot/browser-contract':
         specifier: workspace:0.0.0
         version: link:../browser-contract
-      '@pibot/channels-contract':
+      '@b4drobot/channels-contract':
         specifier: workspace:0.0.0
         version: link:../channels-contract
-      '@pibot/computer-use-contract':
+      '@b4drobot/computer-use-contract':
         specifier: workspace:0.0.0
         version: link:../computer-use-contract
-      '@pibot/credentials-contract':
+      '@b4drobot/credentials-contract':
         specifier: workspace:0.0.0
         version: link:../credentials-contract
-      '@pibot/external-agents-contract':
+      '@b4drobot/external-agents-contract':
         specifier: workspace:0.0.0
         version: link:../external-agents-contract
-      '@pibot/images-contract':
+      '@b4drobot/images-contract':
         specifier: workspace:0.0.0
         version: link:../images-contract
-      '@pibot/import-contract':
+      '@b4drobot/import-contract':
         specifier: workspace:0.0.0
         version: link:../import-contract
-      '@pibot/models-contract':
+      '@b4drobot/models-contract':
         specifier: workspace:0.0.0
         version: link:../models-contract
-      '@pibot/office-contract':
+      '@b4drobot/office-contract':
         specifier: workspace:0.0.0
         version: link:../office-contract
-      '@pibot/plugins-contract':
+      '@b4drobot/plugins-contract':
         specifier: workspace:0.0.0
         version: link:../plugins-contract
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/remote-contract':
+      '@b4drobot/remote-contract':
         specifier: workspace:0.0.0
         version: link:../remote-contract
-      '@pibot/routines-contract':
+      '@b4drobot/routines-contract':
         specifier: workspace:0.0.0
         version: link:../routines-contract
-      '@pibot/skills-contract':
+      '@b4drobot/skills-contract':
         specifier: workspace:0.0.0
         version: link:../skills-contract
-      '@pibot/teams-contract':
+      '@b4drobot/teams-contract':
         specifier: workspace:0.0.0
         version: link:../teams-contract
-      '@pibot/videos-contract':
+      '@b4drobot/videos-contract':
         specifier: workspace:0.0.0
         version: link:../videos-contract
-      '@pibot/workspaces-contract':
+      '@b4drobot/workspaces-contract':
         specifier: workspace:0.0.0
         version: link:../workspaces-contract
       zod:
@@ -1828,43 +1816,43 @@ importers:
 
   packages/remote:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/browser-contract':
+      '@b4drobot/browser-contract':
         specifier: workspace:0.0.0
         version: link:../browser-contract
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/link':
+      '@b4drobot/link':
         specifier: workspace:0.0.0
         version: link:../link
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/remote-contract':
+      '@b4drobot/remote-contract':
         specifier: workspace:0.0.0
         version: link:../remote-contract
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/runner':
+      '@b4drobot/runner':
         specifier: workspace:0.0.0
         version: link:../runner
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       multicast-dns:
@@ -1904,7 +1892,7 @@ importers:
 
   packages/remote-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1913,13 +1901,13 @@ importers:
 
   packages/renderer-kit:
     dependencies:
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1938,40 +1926,40 @@ importers:
 
   packages/routines:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/routines-contract':
+      '@b4drobot/routines-contract':
         specifier: workspace:0.0.0
         version: link:../routines-contract
-      '@pibot/scheduler':
+      '@b4drobot/scheduler':
         specifier: workspace:0.0.0
         version: link:../scheduler
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -1990,7 +1978,7 @@ importers:
 
   packages/routines-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -1999,19 +1987,19 @@ importers:
 
   packages/runner:
     dependencies:
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:*
         version: link:../execution
-      '@pibot/link':
+      '@b4drobot/link':
         specifier: workspace:*
         version: link:../link
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:*
         version: link:../protocol-base
 
   packages/scheduler:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       chokidar:
@@ -2023,7 +2011,7 @@ importers:
 
   packages/sdk:
     dependencies:
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
       zod:
@@ -2032,40 +2020,40 @@ importers:
 
   packages/secrets:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
 
   packages/skills:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/skills-contract':
+      '@b4drobot/skills-contract':
         specifier: workspace:0.0.0
         version: link:../skills-contract
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -2084,7 +2072,7 @@ importers:
 
   packages/skills-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -2093,10 +2081,10 @@ importers:
 
   packages/storage:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
       zod:
@@ -2105,34 +2093,34 @@ importers:
 
   packages/teams:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/protocol':
+      '@b4drobot/protocol':
         specifier: workspace:0.0.0
         version: link:../protocol
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/teams-contract':
+      '@b4drobot/teams-contract':
         specifier: workspace:0.0.0
         version: link:../teams-contract
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
       react:
@@ -2151,7 +2139,7 @@ importers:
 
   packages/teams-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -2160,10 +2148,10 @@ importers:
 
   packages/tools:
     dependencies:
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
 
@@ -2185,22 +2173,22 @@ importers:
 
   packages/videos:
     dependencies:
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/videos-contract':
+      '@b4drobot/videos-contract':
         specifier: workspace:0.0.0
         version: link:../videos-contract
       zod:
@@ -2209,7 +2197,7 @@ importers:
 
   packages/videos-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -2218,46 +2206,46 @@ importers:
 
   packages/workspaces:
     dependencies:
-      '@pibot/agent':
+      '@b4drobot/agent':
         specifier: workspace:0.0.0
         version: link:../agent
-      '@pibot/brain':
+      '@b4drobot/brain':
         specifier: workspace:0.0.0
         version: link:../brain
-      '@pibot/client-core':
+      '@b4drobot/client-core':
         specifier: workspace:0.0.0
         version: link:../client-core
-      '@pibot/execution':
+      '@b4drobot/execution':
         specifier: workspace:0.0.0
         version: link:../execution
-      '@pibot/i18n':
+      '@b4drobot/i18n':
         specifier: workspace:0.0.0
         version: link:../i18n
-      '@pibot/observability':
+      '@b4drobot/observability':
         specifier: workspace:0.0.0
         version: link:../observability
-      '@pibot/office-contract':
+      '@b4drobot/office-contract':
         specifier: workspace:0.0.0
         version: link:../office-contract
-      '@pibot/policy':
+      '@b4drobot/policy':
         specifier: workspace:0.0.0
         version: link:../policy
-      '@pibot/renderer-kit':
+      '@b4drobot/renderer-kit':
         specifier: workspace:0.0.0
         version: link:../renderer-kit
-      '@pibot/scheduler':
+      '@b4drobot/scheduler':
         specifier: workspace:0.0.0
         version: link:../scheduler
-      '@pibot/secrets':
+      '@b4drobot/secrets':
         specifier: workspace:0.0.0
         version: link:../secrets
-      '@pibot/storage':
+      '@b4drobot/storage':
         specifier: workspace:0.0.0
         version: link:../storage
-      '@pibot/ui':
+      '@b4drobot/ui':
         specifier: workspace:0.0.0
         version: link:../ui
-      '@pibot/workspaces-contract':
+      '@b4drobot/workspaces-contract':
         specifier: workspace:0.0.0
         version: link:../workspaces-contract
       react:
@@ -2276,7 +2264,7 @@ importers:
 
   packages/workspaces-contract:
     dependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../protocol-base
       zod:
@@ -2292,7 +2280,7 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
-      '@pibot/protocol-base':
+      '@b4drobot/protocol-base':
         specifier: workspace:0.0.0
         version: link:../../packages/protocol-base
       '@typescript/typescript6':
@@ -4907,9 +4895,6 @@ packages:
 
   '@types/yargs@17.0.35':
     resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
-
-  '@types/yauzl@2.10.3':
-    resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
 
   '@types/yauzl@3.4.0':
     resolution: {integrity: sha512-NRPn5w6h8dhcnmx3YIRQcqMywY/+nND/uOkJessedcrowO3C0AssHp3tMJpxKAwOhFOo0OV1y9VtsC5hbKKBAw==}
@@ -9373,7 +9358,7 @@ snapshots:
     dependencies:
       zod: 4.6.5
 
-  '@anthropic-ai/sandbox-runtime@0.0.81(patch_hash=b30ed35336aede795bedd4e651cc54d3c93b818bd38dd5051c778daae26a9f12)':
+  '@anthropic-ai/sandbox-runtime@0.0.81(patch_hash=c90c403e1f0e070f5579aba16a0c471daa5dde4f00d03979f3cb49d4fa793711)':
     dependencies:
       '@pondwader/socks5-server': 1.0.10
       commander: 12.1.0
@@ -10132,7 +10117,7 @@ snapshots:
 
   '@earendil-works/pi-agent-core@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)':
     dependencies:
-      '@earendil-works/pi-ai': 1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
+      '@earendil-works/pi-ai': 1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
       '@earendil-works/pi-schema': 1.8.0
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -10147,7 +10132,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.10.2)(ws@8.22.0)(zod@4.6.5)':
+  '@earendil-works/pi-ai@1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.10.2)(ws@8.22.0)(zod@4.6.5)':
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.5)
       '@aws-sdk/client-bedrock-runtime': 3.1127.0
@@ -10173,7 +10158,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)':
+  '@earendil-works/pi-ai@1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)':
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.5)
       '@aws-sdk/client-bedrock-runtime': 3.1127.0
@@ -10203,10 +10188,10 @@ snapshots:
     dependencies:
       quickjs-wasi: 3.6.2
 
-  '@earendil-works/pi-coding-agent@1.8.0(patch_hash=fa621331ac8f2d0d98c966934ae147416ba50c85616618fc52a29be1b951163d)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)':
+  '@earendil-works/pi-coding-agent@1.8.0(patch_hash=a1c320b822e7defc524ba962ffafc84d362b1f1c5ea8f9890eaed7a62d352926)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.22.0)(zod@4.6.5)':
     dependencies:
       '@earendil-works/pi-agent-core': 1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
-      '@earendil-works/pi-ai': 1.8.0(patch_hash=4e9642334026465c5af86fcc3b4dab004efe1a51323bee7359c79a10e8c7e7b5)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
+      '@earendil-works/pi-ai': 1.8.0(patch_hash=990e7554cd57652c2ed7e60460d5b8b837f783b72fe5ae7ab49200be116440fc)(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(undici@8.12.4)(ws@8.22.0)(zod@4.6.5)
       '@earendil-works/pi-codemode': 1.8.0
       '@earendil-works/pi-mcp': 1.8.0
       '@earendil-works/pi-schema': 1.8.0
@@ -12117,10 +12102,6 @@ snapshots:
   '@types/yargs@17.0.35':
     dependencies:
       '@types/yargs-parser': 21.0.3
-
-  '@types/yauzl@2.10.3':
-    dependencies:
-      '@types/node': 26.6.4
 
   '@types/yauzl@3.4.0':
     dependencies:
@@ -16110,7 +16091,7 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0)
 
-  react-native-webrtc@155.0.1(patch_hash=27113f8e7a6de1306d9235b43dd257cb22e07d63bbe0b85c9bbe25fef00d34cc)(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(supports-color@7.2.0):
+  react-native-webrtc@155.0.1(patch_hash=6698eeec0bceb68e0cbad77161ee4c8f522b41ab1096a19b548bd1dfd1e36e14)(react-native@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       base64-js: 1.5.1
       debug: 4.3.4(supports-color@7.2.0)

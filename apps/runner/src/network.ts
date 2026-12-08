@@ -26,9 +26,9 @@ import {
   runnerRoomKey,
   unbase64,
   waitRunnerRetry,
-} from "@pibot/link";
-import type { Port } from "@pibot/protocol-base";
-import type { createRunnerRuntime, RunnerIdentity } from "@pibot/runner";
+} from "@b4drobot/link";
+import type { Port } from "@b4drobot/protocol-base";
+import type { createRunnerRuntime, RunnerIdentity } from "@b4drobot/runner";
 import { createRunnerDirect } from "./direct.ts";
 import type { RunnerLogger } from "./logger.ts";
 import { forgetPairedDesktop, readPairedDesktop, savePairedDesktop } from "./paired-desktop.ts";
@@ -38,7 +38,6 @@ import { relaySocket } from "./relay-socket.ts";
 import { createRunnerRtcFactory } from "./rtc-peer.ts";
 import type { RunnerConnection } from "./state.ts";
 
-export const OFFICIAL_RUNNER_RELAY = "wss://relay.pibot.space";
 export function validateRunnerRelay(value: string) {
   return relayAddress(value, true);
 }
@@ -95,7 +94,8 @@ export function createRunnerNetwork(options: {
   redactor: RunnerRedactor;
   pair?: boolean;
   pairCode?: string;
-  relay: string;
+  /** Only pairing needs it; a paired runner uses the address it stored. */
+  relay?: string;
   /** How relay connections reach the internet (`--proxy`, environment or system proxy). */
   proxy: RunnerProxy;
   /** This device's name as it appears in the desktop (default: host name, or `pair --name`). */
@@ -109,7 +109,7 @@ export function createRunnerNetwork(options: {
   const RelaySocketClass = relaySocket(options.proxy);
   // The route is asynchronous (a PAC script may decide it); a failed lookup means direct.
   const relayRoute = async (relay: string) => ({
-    relay: relay === OFFICIAL_RUNNER_RELAY ? "official" : "custom",
+    relay: "custom",
     proxy: (await options.proxy.route(relay).catch(() => undefined))
       ? options.proxy.source
       : "direct",
@@ -117,7 +117,7 @@ export function createRunnerNetwork(options: {
   let current: Port | undefined;
   let pendingCleanup: (() => Promise<void>) | undefined;
   let revocation: Promise<void> | undefined;
-  // `pibot runner status` reports these so a person can tell a paired-but-offline runner from a
+  // `b4drobot runner status` reports these so a person can tell a paired-but-offline runner from a
   // connected one, and when the desktop last reached it, without reading the log files.
   let connection: RunnerConnection = "connecting";
   let lastSeenAt: string | undefined;
@@ -176,6 +176,7 @@ export function createRunnerNetwork(options: {
       decoded.psk.fill(0);
       decoded.prologue.fill(0);
       const relay = decoded.relay ?? options.relay;
+      if (!relay) throw new Error("invalid_relay");
       const expires = Date.now() + 600_000;
       const pairing = AbortSignal.any([signal, AbortSignal.timeout(600_000)]);
       if (!options.pairCode) options.output(code);

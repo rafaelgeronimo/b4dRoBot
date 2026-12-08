@@ -7,7 +7,7 @@ index e8e3320..36716b7 100644
    throw new Error(`WebRTC native module not found.\n${_reactNative.Platform.OS === 'ios' ? 'Try executing the "pod install" command inside your projects ios folder.' : 'Try executing the "npm install" command inside your projects folder.'}`);
  }
 -_Logger.default.enable(`${_Logger.default.ROOT_PREFIX}:*`);
-+// Pi Bot: debug output (every peer-connection call) only in development builds.
++// b4dRoBot: debug output (every peer-connection call) only in development builds.
 +if (__DEV__) _Logger.default.enable(`${_Logger.default.ROOT_PREFIX}:*`);
  
  // Add listeners for the native events early, since they are added asynchronously.
@@ -21,7 +21,7 @@ index b23d92b..033c276 100644
  import RTCView from './RTCView';
  import ScreenCapturePickerView from './ScreenCapturePickerView';
 -Logger.enable(`${Logger.ROOT_PREFIX}:*`);
-+// Pi Bot: debug output (every peer-connection call) only in development builds.
++// b4dRoBot: debug output (every peer-connection call) only in development builds.
 +if (__DEV__) Logger.enable(`${Logger.ROOT_PREFIX}:*`);
  
  // Add listeners for the native events early, since they are added asynchronously.
@@ -35,7 +35,7 @@ index e08cfb6..bafa5b4 100644
  import ScreenCapturePickerView from './ScreenCapturePickerView';
  
 -Logger.enable(`${Logger.ROOT_PREFIX}:*`);
-+// Pi Bot: debug output (every peer-connection call) only in development builds.
++// b4dRoBot: debug output (every peer-connection call) only in development builds.
 +if (__DEV__) Logger.enable(`${Logger.ROOT_PREFIX}:*`);
  
  // Add listeners for the native events early, since they are added asynchronously.

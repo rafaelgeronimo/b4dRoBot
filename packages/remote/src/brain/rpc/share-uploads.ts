@@ -5,8 +5,8 @@ import {
   fileMime,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import type { RemoteShareReceipt, RemoteShareUpload } from "@pibot/remote-contract";
+} from "@b4drobot/protocol";
+import type { RemoteShareReceipt, RemoteShareUpload } from "@b4drobot/remote-contract";
 
 interface Upload {
   kind: "image" | "file";

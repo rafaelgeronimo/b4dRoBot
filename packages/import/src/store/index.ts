@@ -7,8 +7,8 @@ import {
   type ImportStatus,
   ImportStatusSchema,
   MAX_IMPORT_TOPIC_REFERENCES,
-} from "@pibot/import-contract";
-import type { Attachment } from "@pibot/protocol-base";
+} from "@b4drobot/import-contract";
+import type { Attachment } from "@b4drobot/protocol-base";
 import {
   AttachmentsRepo,
   AuditRepo,
@@ -16,7 +16,7 @@ import {
   MemoryProjectsRepo,
   transaction,
   type WorkplacesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { CleanupWork } from "./cleanup-work.ts";
 import { ImportFailure } from "./failure.ts";
 import { ImportMemories } from "./memories.ts";
@@ -76,7 +76,7 @@ export class ImportStore {
       .prepare(`SELECT f.id, f.bot_id AS botId, f.name, f.path FROM working_folders f
         JOIN bots b ON b.id=f.bot_id
         WHERE b.archived_at IS NULL AND f.hidden_at IS NULL AND f.association='user'
-          AND f.path NOT LIKE 'pibot-%'
+          AND f.path NOT LIKE 'b4drobot-%'
         ORDER BY COALESCE(f.last_used_at, f.created_at) DESC, f.id LIMIT 300`)
       .all();
     const seen = new Set<string>();

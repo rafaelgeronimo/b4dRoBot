@@ -1,5 +1,5 @@
-import { readScannedFile, type ScannedSkillPackage } from "@pibot/brain/kit";
-import { RpcError, SKILL_BODY_MAX_BYTES } from "@pibot/skills-contract/full";
+import { readScannedFile, type ScannedSkillPackage } from "@b4drobot/brain/kit";
+import { RpcError, SKILL_BODY_MAX_BYTES } from "@b4drobot/skills-contract/full";
 
 /** The scanner validates UTF-8, but its display decoder omits the BOM. Read the bounded original. */
 export async function sourceSkillText(

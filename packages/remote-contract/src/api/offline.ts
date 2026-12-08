@@ -4,7 +4,7 @@ import {
   RunnerOfflineContextSchema,
   ThinkingLevelSchema,
   UserQuestionSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // What a paired phone needs to answer a private chat by itself while the computer is

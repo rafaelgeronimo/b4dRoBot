@@ -1,4 +1,7 @@
-import { agentDescriptor, type ExternalAgentMethodResults } from "@pibot/external-agents-contract";
+import {
+  agentDescriptor,
+  type ExternalAgentMethodResults,
+} from "@b4drobot/external-agents-contract";
 import {
   hostPlatform,
   SettingsRow,
@@ -6,8 +9,8 @@ import {
   useNavigation,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import styles from "../agents/agents.module.css";
 import { ConfirmUnisolatedDialog } from "../agents/ConfirmUnisolatedDialog.tsx";
@@ -219,7 +222,7 @@ export function AgentPanel({ botId, conversationId }: { botId: string; conversat
               {t(
                 detected?.adapter?.installed
                   ? "externalAgents.settings.remove"
-                  : // The Bot was made with an older pinned adapter: Pi Bot's update brought a new one.
+                  : // The Bot was made with an older pinned adapter: b4dRoBot's update brought a new one.
                     bot.adapterVersion && bot.adapterVersion !== adapter.version
                     ? "externalAgents.settings.update"
                     : "externalAgents.settings.download",

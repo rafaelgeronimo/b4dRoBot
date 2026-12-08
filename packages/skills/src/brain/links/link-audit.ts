@@ -1,4 +1,4 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import type { LinkSource } from "./link-source.ts";
 
 export function auditDownload(

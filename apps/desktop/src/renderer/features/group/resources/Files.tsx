@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { AppSelect, botPanelStyles as panelStyles, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { AppSelect, botPanelStyles as panelStyles, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { OfficePreviewContext } from "../../office/preview-context.tsx";
 import type { GroupSnapshot } from "../data.ts";

@@ -1,4 +1,4 @@
-import { type OfficePreview, OfficePreviewSchema } from "@pibot/protocol";
+import { type OfficePreview, OfficePreviewSchema } from "@b4drobot/protocol";
 import type { FileCache } from "../../storage/file-cache.ts";
 import type { Caller } from "../chat/controls/scope.ts";
 import { type FileSource, sourceKey } from "./source.ts";

@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import type { FolderSelection, MethodResults, WorkingFolder, Workplaces } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { FolderSelection, MethodResults, WorkingFolder, Workplaces } from "@b4drobot/protocol";
 import {
   type FolderEntry,
   type FolderModel,
@@ -12,7 +12,7 @@ import {
   withPrimary,
   withReadonly,
   withWritable,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Initial = MethodResults["topics.workplace.initial"];

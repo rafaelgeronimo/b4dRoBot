@@ -1,4 +1,4 @@
-import type { PresentationObject } from "@pibot/protocol-base/office-content";
+import type { PresentationObject } from "@b4drobot/protocol-base/office-content";
 import { addNativeChart } from "./charts.ts";
 import { click, frame, link } from "./graphics.ts";
 import { icon } from "./icons.ts";

@@ -1,4 +1,4 @@
-import type { Run } from "@pibot/protocol-base";
+import type { Run } from "@b4drobot/protocol-base";
 import {
   ApprovalsRepo,
   BackgroundCommandsRepo,
@@ -9,7 +9,7 @@ import {
   RunEventsRepo,
   ToolJournalRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { progressOf } from "./group-workflow-progress.ts";
 import type { WorkflowEngine } from "./group-workflow-snapshot.ts";

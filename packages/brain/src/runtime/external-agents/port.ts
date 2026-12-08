@@ -1,4 +1,4 @@
-import type { Bot, ImageContent } from "@pibot/protocol-base";
+import type { Bot, ImageContent } from "@b4drobot/protocol-base";
 import type { ImageRunHost } from "../media/images-port.ts";
 import type { ChatRun } from "../queue/chat-run.ts";
 
@@ -27,7 +27,7 @@ export interface ExternalAgentsPort {
   stepReadiness?(botId: string): "ok" | "unconfirmed" | "unavailable";
 }
 
-/** Capability port name used by `@pibot/import` to replay external agent conversations over ACP. */
+/** Capability port name used by `@b4drobot/import` to replay external agent conversations over ACP. */
 export const EXTERNAL_AGENT_REPLAY_PORT = "external-agents.replay";
 
 export type ReplayAgentId = "codex" | "claude" | "cursor" | "opencode" | "antigravity";
@@ -67,9 +67,9 @@ export type ReplaySessionsResult =
     };
 
 /**
- * Read-only ACP replay port exposed by `@pibot/external-agents` so `@pibot/import` can inspect
+ * Read-only ACP replay port exposed by `@b4drobot/external-agents` so `@b4drobot/import` can inspect
  * `initialize` capabilities and replay selected sessions via `session/load` without spawning any
- * command outside `@pibot/execution` or sending prompts to the agent.
+ * command outside `@b4drobot/execution` or sending prompts to the agent.
  */
 export interface ExternalAgentReplayPort {
   probeCapabilities(agentId: ReplayAgentId, signal: AbortSignal): Promise<AgentReplayCapabilities>;

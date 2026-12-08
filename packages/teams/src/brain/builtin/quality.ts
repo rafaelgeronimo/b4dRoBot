@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { skillContract } from "@pibot/brain/kit";
-import type { WorkflowWarning } from "@pibot/protocol";
+import { skillContract } from "@b4drobot/brain/kit";
+import type { WorkflowWarning } from "@b4drobot/protocol";
 import type { ResolvedTeam } from "../teams/team-archive.ts";
 import type { BuiltinContent } from "./load.ts";
 import { researchMethodKeys } from "./methods.ts";
@@ -112,8 +112,8 @@ function skillFindings(content: BuiltinContent): { where: string; warning: Workf
 export function contentIssues(content: BuiltinContent): string[] {
   const issues: string[] = skillFindings(content)
     .filter((finding) => finding.warning === "contract_invalid")
-    .map((finding) => `${finding.where}: pibot-contract is invalid`);
-  const avatars = new Map<string, string>([["blob:violet", "Pi"]]);
+    .map((finding) => `${finding.where}: b4drobot-contract is invalid`);
+  const avatars = new Map<string, string>([["blob:violet", "RoBot"]]);
   const skills = new Map<string, { role: string; hash: string }>();
   for (const [id, pack] of content.roles) {
     const bot = pack.zh.template.bots[0];
@@ -159,7 +159,7 @@ export function contentWarnings(content: BuiltinContent): string[] {
       for (const skill of pack[language].skills[0] ?? [])
         if (skill.document.contract !== undefined && skill.document.verified === undefined)
           warnings.push(
-            `skill ${id}/${skill.folder}/${language}: missing pibot-verified; 未验证的工作流应留作私有模板`,
+            `skill ${id}/${skill.folder}/${language}: missing b4drobot-verified; 未验证的工作流应留作私有模板`,
           );
   for (const language of languages) {
     const uses = new Map<string, Set<string>>();

@@ -1,4 +1,4 @@
-import type { ProviderImportIntent } from "@pibot/protocol-base";
+import type { ProviderImportIntent } from "@b4drobot/protocol-base";
 import { app } from "electron";
 
 /** LaunchServices can deliver the link before app readiness or the GUI/owner role loads. */
@@ -24,9 +24,9 @@ export function captureProviderLinks(argv: readonly string[], signal: AbortSigna
     );
   };
   const receive = (url: string) => {
-    if (!/^pibot:\/\/provider\/import(?=[?#]|$)/i.test(url)) return false;
+    if (!/^b4drobot:\/\/provider\/import(?=[?#]|$)/i.test(url)) return false;
     // Keep only one bounded raw link before bootstrap completes.
-    const value = url.length <= 16_384 ? url : "pibot://provider/import";
+    const value = url.length <= 16_384 ? url : "b4drobot://provider/import";
     if (listener) deliver(value);
     else {
       clear();

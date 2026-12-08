@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { BrainHost, BrainRedactor, LocalService, RunQueue } from "@pibot/brain/kit";
-import { abortable, requireImageModel } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { BrainHost, BrainRedactor, LocalService, RunQueue } from "@b4drobot/brain/kit";
+import { abortable, requireImageModel } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   type AuditDetail,
   type AuditEntry,
@@ -18,9 +18,9 @@ import {
   RoutineTimingDefaults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { TriggerQueue } from "@pibot/scheduler";
-import { AuditRepo, BotsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { TriggerQueue } from "@b4drobot/scheduler";
+import { AuditRepo, BotsRepo, transaction } from "@b4drobot/storage";
 import {
   RoutineRunsRepo,
   RoutineSettingsRepo,
@@ -253,7 +253,7 @@ export class RoutineService {
       await abortable(
         this.deps.host.notify(
           {
-            title: this.deps.redactor.redact(`Pi · ${draft.name}`),
+            title: this.deps.redactor.redact(`RoBot · ${draft.name}`),
             body: this.deps.redactor
               .redact(run.attentionReason || run.summary || run.errorCode || run.status)
               .slice(0, 80),

@@ -3,11 +3,11 @@ import {
   receiptSections,
   receiptSummaryChips,
   runOriginLine,
-} from "@pibot/client-core";
-import type { AgentTurnFacts } from "@pibot/external-agents-contract";
-import type { RunReceipt as Receipt } from "@pibot/protocol";
-import { PopupMenu, RevealFileButton, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, type ChipProps, Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { AgentTurnFacts } from "@b4drobot/external-agents-contract";
+import type { RunReceipt as Receipt } from "@b4drobot/protocol";
+import { PopupMenu, RevealFileButton, useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, type ChipProps, Icon, IconTile } from "@b4drobot/ui";
 import { memo, useEffect, useId, useRef, useState } from "react";
 import { useBackgroundRun } from "../chat/status/use-background-run.ts";
 import { agentReceiptChips, agentReceiptSection } from "./agent-receipt.ts";
@@ -50,7 +50,7 @@ export const RunReceipt = memo(function RunReceipt({
   agent,
   onStoppedChange,
 }: {
-  /** An external agent's turn; its own figures replace Pi Bot's cost and approval count. */
+  /** An external agent's turn; its own figures replace b4dRoBot's cost and approval count. */
   agent?: AgentTurnFacts;
   runId: string;
   /** Under a reply: shown only when this message is the run's own reply. */
@@ -97,7 +97,7 @@ export const RunReceipt = memo(function RunReceipt({
     ? [
         ...ownSections
           .filter((section) => section.id !== "cost")
-          // Pi Bot's records do not see the agent's own steps: "only replied" would be false.
+          // b4dRoBot's records do not see the agent's own steps: "only replied" would be false.
           .map((section) =>
             agent.steps
               ? { ...section, rows: section.rows.filter((row) => row.value !== quiet) }

@@ -1,6 +1,6 @@
-import type { BrowserPage, Credential, LoginFillResult } from "@pibot/browser-contract/full";
-import { createTranslator } from "@pibot/i18n";
-import { Button, Icon, IconTile, ThemeProvider } from "@pibot/ui";
+import type { BrowserPage, Credential, LoginFillResult } from "@b4drobot/browser-contract/full";
+import { createTranslator } from "@b4drobot/i18n";
+import { Button, Icon, IconTile, ThemeProvider } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./takeover-toolbar.module.css";
 
@@ -15,7 +15,7 @@ type State = {
 };
 declare global {
   interface Window {
-    pibotTakeover: {
+    b4drobotTakeover: {
       getState(): Promise<State>;
       fill(input: {
         credentialId: string;
@@ -41,7 +41,7 @@ export function TakeoverToolbar() {
   const load = useCallback(async () => {
     const version = ++generation.current;
     try {
-      const next = await window.pibotTakeover.getState();
+      const next = await window.b4drobotTakeover.getState();
       if (!owner.current || version !== generation.current) return;
       setState(next);
       const sameDocument = shownDocument.current === next.documentId;
@@ -60,7 +60,7 @@ export function TakeoverToolbar() {
   useEffect(() => {
     owner.current = true;
     void load();
-    const off = window.pibotTakeover.onChanged(() => {
+    const off = window.b4drobotTakeover.onChanged(() => {
       setResult(undefined);
       void load();
     });
@@ -77,9 +77,9 @@ export function TakeoverToolbar() {
     setBusy(true);
     setResult(undefined);
     try {
-      if (action === "return") await window.pibotTakeover.handBack();
+      if (action === "return") await window.b4drobotTakeover.handBack();
       else {
-        const current = await window.pibotTakeover.getState();
+        const current = await window.b4drobotTakeover.getState();
         if (
           !current.page ||
           !current.documentId ||
@@ -90,7 +90,7 @@ export function TakeoverToolbar() {
           await load();
           return;
         }
-        const outcome = await window.pibotTakeover.fill({
+        const outcome = await window.b4drobotTakeover.fill({
           credentialId: selected,
           tab: current.page.tab,
           documentId: current.documentId,

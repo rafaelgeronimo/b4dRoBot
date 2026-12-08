@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryDraftRequest } from "@pibot/agent";
-import { isChatGPTPlanProvider, type MemoryModelFallback } from "@pibot/protocol-base";
-import { SettingsRepo } from "@pibot/storage";
+import type { MemoryDraftRequest } from "@b4drobot/agent";
+import { isChatGPTPlanProvider, type MemoryModelFallback } from "@b4drobot/protocol-base";
+import { SettingsRepo } from "@b4drobot/storage";
 import { memoryOllamaModel } from "./memory-ollama-preference.ts";
 
 type Model = MemoryDraftRequest["model"];
@@ -29,7 +29,7 @@ export function memoryModelRoute(db: DatabaseSync, _botId: string, previous?: Me
     };
   }
   // Owner 2026-11-26: memory upkeep uses the auxiliary model, else the default model; never the
-  // acting Bot's or Pi's own model, so one setting decides where memory text goes.
+  // acting Bot's or RoBot's own model, so one setting decides where memory text goes.
   const auxiliary = ref(auxiliaryModel);
   const defaults = ref(defaultModel);
   const primary = auxiliary ?? defaults;

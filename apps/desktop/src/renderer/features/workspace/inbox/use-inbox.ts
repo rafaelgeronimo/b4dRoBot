@@ -1,6 +1,6 @@
-import { type InboxGroup, inboxGroupMatches, inboxGroupPage } from "@pibot/client-core";
-import type { EventPayloads, InboxItem, MethodResults } from "@pibot/protocol";
-import { useRpc, waitRpc } from "@pibot/renderer-kit";
+import { type InboxGroup, inboxGroupMatches, inboxGroupPage } from "@b4drobot/client-core";
+import type { EventPayloads, InboxItem, MethodResults } from "@b4drobot/protocol";
+import { useRpc, waitRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type InboxKind = InboxGroup;

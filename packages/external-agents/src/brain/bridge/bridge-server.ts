@@ -1,14 +1,14 @@
-// Pi Bot's own MCP server for external agents, the only way an agent reaches
-// Pi Bot's tools. Each agent session gets a random token in its `pibot` MCP configuration; the
-// relay the agent starts (pibot-mcp-bridge.ts) presents it once per connection. A connection is
+// b4dRoBot's own MCP server for external agents, the only way an agent reaches
+// b4dRoBot's tools. Each agent session gets a random token in its `b4drobot` MCP configuration; the
+// relay the agent starts (b4drobot-mcp-bridge.ts) presents it once per connection. A connection is
 // accepted only while that session's topic has a turn running, every call is checked against the
 // running turn again, and the token dies with its session. Tokens are never logged or stored.
 import { createHash, randomBytes } from "node:crypto";
 import { chmod, rm } from "node:fs/promises";
 import { createServer, type Server as NetServer, type Socket } from "node:net";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { type AgentBridgeEndpoint, agentBridgeSocketPath } from "@pibot/execution";
-import { serveToolsOnStream } from "@pibot/plugin-sdk";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { type AgentBridgeEndpoint, agentBridgeSocketPath } from "@b4drobot/execution";
+import { serveToolsOnStream } from "@b4drobot/plugin-sdk";
 import { z } from "zod";
 import { relayProgram } from "./bridge-config.ts";
 import { bridgeToolListing } from "./bridge-tools.ts";
@@ -19,7 +19,7 @@ const keyOf = (key: TopicKey) => `${key.botId}:${key.conversationId}`;
 
 /** The relay's first line; anything else (or nothing within the limit) closes the connection. */
 const HelloSchema = z.strictObject({
-  pibot: z.literal("bridge/1"),
+  b4drobot: z.literal("bridge/1"),
   token: z.string().regex(/^[a-f0-9]{64}$/),
 });
 const HELLO_BYTES = 1024;
@@ -44,7 +44,7 @@ export interface BridgeDeps {
 
 const digestOf = (token: string) => createHash("sha256").update(token).digest("hex");
 
-export class PibotBridge {
+export class B4drobotBridge {
   private server?: NetServer;
   private address?: BridgeAddress;
   private socketFolder?: string;
@@ -130,8 +130,8 @@ export class PibotBridge {
   }
 
   /**
-   * A new session's credential and its `pibot` MCP entry (ACP `mcpServers`). The token appears
-   * only in that entry; Pi Bot keeps its digest.
+   * A new session's credential and its `b4drobot` MCP entry (ACP `mcpServers`). The token appears
+   * only in that entry; b4dRoBot keeps its digest.
    */
   issue(key: TopicKey) {
     const token = randomBytes(32).toString("hex");
@@ -244,8 +244,8 @@ export class PibotBridge {
 
   private async serve(socket: Socket, entry: SessionEntry) {
     await serveToolsOnStream(socket, {
-      name: "pibot",
-      title: "Pi Bot",
+      name: "b4drobot",
+      title: "b4dRoBot",
       version: "1",
       listTools: () => bridgeToolListing(this.deps.local),
       callTool: async (name, args, signal) => {

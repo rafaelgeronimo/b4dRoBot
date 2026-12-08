@@ -5,7 +5,7 @@ import {
   type GroupVerificationRules,
   GroupVerificationRulesSchema,
   GroupVerificationSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 const ASSIGNMENTS_KEPT = 10;
 

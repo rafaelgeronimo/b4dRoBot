@@ -1,5 +1,5 @@
-import type { ConnectorConnection } from "@pibot/plugins-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+import type { ConnectorConnection } from "@b4drobot/plugins-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 
 export interface ConnectorPoolTarget {
   connectorId: string;

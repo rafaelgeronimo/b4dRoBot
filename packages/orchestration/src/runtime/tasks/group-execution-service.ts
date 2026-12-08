@@ -1,10 +1,10 @@
-import type { KernelRegisterRpc, LocalService } from "@pibot/brain/orchestration-kit";
+import type { KernelRegisterRpc, LocalService } from "@b4drobot/brain/orchestration-kit";
 import {
   type ExecutionLimits,
   type ExecutionMode,
   type GroupExecutionSettings,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   ConversationsRepo,
   ExecutionConflictError,
@@ -12,7 +12,7 @@ import {
   GroupExecutionLimitsRepo,
   GroupsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 export class GroupExecutionService {
   readonly repo: GroupExecutionLimitsRepo;

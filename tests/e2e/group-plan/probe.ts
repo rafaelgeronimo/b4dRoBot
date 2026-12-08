@@ -65,7 +65,7 @@ const propose = (): Reply => ({
   toolCalls: [{ name: "group_plan", arguments: { plan: {} } }],
 });
 function dbRead<T>(f: Fixture, read: (db: DatabaseSync) => T) {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
   try {
     return read(db);
   } finally {
@@ -378,12 +378,12 @@ async function dispositionLimit(f: Fixture, groupId: string, workflowRunId: stri
 
 const OWN_WORKSPACE = "You write in your own workspace";
 
-/** A clean repository the topic works in; `.pibot/` is ignored like a real project would. */
+/** A clean repository the topic works in; `.b4drobot/` is ignored like a real project would. */
 function gitRepository(root: string) {
   const repo = join(root, "repo");
   mkdirSync(repo);
   writeFileSync(join(repo, "README.md"), "# fixture\n");
-  writeFileSync(join(repo, ".gitignore"), ".pibot/\n");
+  writeFileSync(join(repo, ".gitignore"), ".b4drobot/\n");
   for (const args of [["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "base"]])
     execFileSync(
       "git",
@@ -404,7 +404,7 @@ function gitRepository(root: string) {
 }
 
 /**
- * Maintainers 2026-11-14: two members write at the same time, each in its own worktree; Pi Bot merges
+ * Maintainers 2026-11-14: two members write at the same time, each in its own worktree; b4dRoBot merges
  * the first, the second conflicts on the shared file and goes back to the coordinator, is redone
  * from the merged base and merges; the dependent report starts only after both are merged.
  */
@@ -437,8 +437,8 @@ async function parallelWriters(
           )
           .all(),
       ) as { task_id: string; state: string; integration_path: string; path: string }[];
-      const left = existsSync(join(repo, ".pibot", "wt"))
-        ? readdirSync(join(repo, ".pibot", "wt"))
+      const left = existsSync(join(repo, ".b4drobot", "wt"))
+        ? readdirSync(join(repo, ".b4drobot", "wt"))
         : [];
       return { workspaces, left };
     },
@@ -453,7 +453,7 @@ async function parallelWriters(
   );
   assert.equal(workspaces.length, 3, "data, sources and the redo each had a workspace");
   assert(workspaces.every((row) => row.integration_path === repo), "Git repository: no copy");
-  assert(workspaces.every((row) => row.path.startsWith(join(repo, ".pibot", "wt"))));
+  assert(workspaces.every((row) => row.path.startsWith(join(repo, ".b4drobot", "wt"))));
   assert.equal(new Set(workspaces.map((row) => row.path)).size, workspaces.length);
   assert.deepEqual(
     workspaces.map((row) => row.state).sort(),
@@ -486,8 +486,8 @@ async function parallelWriters(
     ),
     "the redone step's version of the shared file is final",
   );
-  const left = existsSync(join(repo, ".pibot", "wt"))
-    ? readdirSync(join(repo, ".pibot", "wt"))
+  const left = existsSync(join(repo, ".b4drobot", "wt"))
+    ? readdirSync(join(repo, ".b4drobot", "wt"))
     : [];
   assert.deepEqual(left, [], "no worktree is left behind");
   const status = execFileSync("git", ["status", "--porcelain"], {
@@ -595,7 +595,7 @@ async function scenario(root: string, kind: Kind) {
         collect(body.messages ?? body.input);
         const text = strings.join("\n");
         // An execution child's prompt is the parent's own text, so it inherits the step's place.
-        // The latest match is the step's own prompt: Pi Bot's reference entries (which may quote
+        // The latest match is the step's own prompt: b4dRoBot's reference entries (which may quote
         // an earlier brief) sit before the user message they belong to.
         const last = (pattern: RegExp) => [...text.matchAll(pattern)].at(-1)?.[1];
         const folder = last(/产物目录 \/ Output folder:\n([^\n]+)/g) ?? lastFolder;

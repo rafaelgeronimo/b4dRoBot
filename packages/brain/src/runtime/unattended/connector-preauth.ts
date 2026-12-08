@@ -1,5 +1,5 @@
-import { connectionConfirmation, effectiveConfirmationMode } from "@pibot/policy";
-import type { RoutinePreauthInput } from "@pibot/protocol-base";
+import { connectionConfirmation, effectiveConfirmationMode } from "@b4drobot/policy";
+import type { RoutinePreauthInput } from "@b4drobot/protocol-base";
 import { connectorDefinitionDigest } from "../../conversations/drafts/draft-content.ts";
 import { hasRememberedConnectionTool } from "../../conversations/drafts/draft-tool-grants.ts";
 import type { LocalService } from "../../local-service.ts";

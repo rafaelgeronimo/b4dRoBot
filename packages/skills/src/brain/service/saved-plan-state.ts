@@ -1,6 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
-import { GroupPlanTemplateRunSchema, RpcError, RpcErrorCodes } from "@pibot/skills-contract/full";
-import { GroupsRepo, GroupWorkflowsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import {
+  GroupPlanTemplateRunSchema,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/skills-contract/full";
+import { GroupsRepo, GroupWorkflowsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import { GroupSkillsRepo } from "../../store/skills/group-skills.ts";
 
 /** Reads provenance, never infers a saved plan from its name or model-written text. */

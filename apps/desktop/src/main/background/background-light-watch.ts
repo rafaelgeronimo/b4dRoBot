@@ -1,7 +1,7 @@
 import { type FSWatcher, watch } from "node:fs";
 import { lstat, realpath } from "node:fs/promises";
-import { matchesFileIdentity, sameFile } from "@pibot/execution/file-identity";
-import type { WakePlan } from "@pibot/protocol";
+import { matchesFileIdentity, sameFile } from "@b4drobot/execution/file-identity";
+import type { WakePlan } from "@b4drobot/protocol";
 
 export interface LightWatches {
   verify(signal: AbortSignal): Promise<void>;

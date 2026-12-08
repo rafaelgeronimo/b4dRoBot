@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { ChatSearchIndex } from "@pibot/storage/chat-search-index";
-import { transaction } from "@pibot/storage/transactions";
+import { ChatSearchIndex } from "@b4drobot/storage/chat-search-index";
+import { transaction } from "@b4drobot/storage/transactions";
 import type { CleanupRequest, CleanupResponse } from "./cleanup-messages.ts";
 
 const DELETE_RECORDS = 128;

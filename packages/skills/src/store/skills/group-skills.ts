@@ -9,8 +9,8 @@ import {
   SkillNameSchema,
   SkillSchema,
   SkillSourceSchema,
-} from "@pibot/skills-contract/full";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { readPage, transaction } from "@b4drobot/storage";
 import {
   type CreateSkill,
   MAX_PROMPT_SKILLS,
@@ -33,7 +33,7 @@ export class GroupSkillsRepo implements SkillRepository {
   }
 
   /**
-   * Team import (`.pibot` v2) writes all of a Bot's skills or none. Name clashes fail the whole
+   * Team import (`.b4drobot` v2) writes all of a Bot's skills or none. Name clashes fail the whole
    * batch rather than silently renaming, so the preview the user approved stays accurate.
    */
   createMany(inputs: CreateSkill[]): SkillRecord[] {
@@ -158,7 +158,7 @@ export class GroupSkillsRepo implements SkillRepository {
       .map(parseSkillRecord);
   }
 
-  /** Every skill of a Bot for a `.pibot` v2 export (enabled or not); bounded like the file format. */
+  /** Every skill of a Bot for a `.b4drobot` v2 export (enabled or not); bounded like the file format. */
   forExport(botId: string): SkillRecord[] {
     return this.db
       .prepare(

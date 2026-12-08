@@ -1,11 +1,11 @@
-import type { ManagedResourceKey } from "@pibot/i18n";
+import type { ManagedResourceKey } from "@b4drobot/i18n";
 import type {
   ChangesMethods,
   EventPayloads,
   FileCheckpointMethods,
   GroupTopicMethods,
   ManagedWorktreeMethods,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import type { z } from "zod";
 
 type Definitions = typeof ManagedWorktreeMethods &

@@ -1,4 +1,4 @@
--- pibot:step unique-bot-names
+-- b4drobot:step unique-bot-names
 -- Bot names are unique among non-archived Bots (trimmed, NFKC, case-folded). SQLite cannot
 -- fold Unicode, so the step named above (packages/storage/src/migration-steps.ts) renames later
 -- duplicates by created_at to 「name 2」, 「name 3」… inside this migration's transaction. It changes

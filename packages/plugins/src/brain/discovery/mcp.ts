@@ -3,12 +3,12 @@ import {
   looksLikeCredential,
   looksLikeCredentialName,
   looksLikeCredentialValue,
-} from "@pibot/plugins-contract";
+} from "@b4drobot/plugins-contract";
 import {
   ConnectorNetworkSiteSchema,
   connectorEndpointSite,
   type DiscoverySourceId,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 /**
  * One MCP server as another tool configures it, in a shared shape. Variable references of every
@@ -27,7 +27,7 @@ export interface McpEntry {
   url?: string;
   headers: Record<string, string>;
   sse: boolean;
-  /** Variables the tool passes through from its own environment; Pi Bot asks for them instead. */
+  /** Variables the tool passes through from its own environment; b4dRoBot asks for them instead. */
   passthrough: string[];
 }
 
@@ -193,7 +193,7 @@ const REFERENCE = /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}/g;
 
 /**
  * Keys by name: `stored` ones have the value written in the configuration (bringing it over moves
- * it into Pi Bot's keychain), `needed` ones are read from the tool's environment and have to be
+ * it into b4dRoBot's keychain), `needed` ones are read from the tool's environment and have to be
  * filled in. Names outside the contract's shape are left out rather than failing the scan.
  */
 export function entrySecrets(entry: McpEntry): { name: string; kind: "stored" | "needed" }[] {
@@ -236,7 +236,7 @@ export function entryDescription(entry: McpEntry): string {
 }
 
 /**
- * A Pi Bot connector manifest for one entry. References become `${env:VAR}` (stored in Pi
+ * A b4dRoBot connector manifest for one entry. References become `${env:VAR}` (stored in RoBot
  * Bot's preview as a service-scoped key to fill in); a non-secret reference with a
  * default takes the default. Literal credentials are left in place: the import's own
  * normalization moves them into the secret store before anything is persisted.

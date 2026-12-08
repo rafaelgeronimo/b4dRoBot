@@ -1,9 +1,9 @@
 // Derived from nicobailon/pi-mcp-adapter@5.3.1 (commit efe943e637e503e10af382d0ace1aec834989c69), MIT.
 // Copyright (c) 2026 Nico Bailon. Full license: packages/agent/src/mcp/adapter/LICENSE.
-// Modified by Pi Bot: host temp directories, global caches and environment switches removed; files and redaction go through Pi Bot ports.
+// Modified by b4dRoBot: host temp directories, global caches and environment switches removed; files and redaction go through b4dRoBot ports.
 // Upstream file: tool-registrar.ts
 // MCP content transformation. Cut: binary resource materialization to the host
-// temp directory and its cleanup/retry machinery — Pi Bot round 1 never writes
+// temp directory and its cleanup/retry machinery — b4dRoBot round 1 never writes
 // model-visible files outside managed workspace ports, so binary blobs are
 // omitted with a notice instead. The `scope` parameter is therefore dropped.
 import type { ContentBlock, McpContent } from "./types.ts";
@@ -47,7 +47,7 @@ function omitOversizedBinaryResource(resource: BinaryResource, decodedBytes: num
 }
 
 /**
- * Transform MCP resource contents to Pi content blocks.
+ * Transform MCP resource contents to RoBot content blocks.
  */
 export function transformMcpResourceContents(contents: McpResourceContent[]): ContentBlock[] {
   return contents.map((resource) => {

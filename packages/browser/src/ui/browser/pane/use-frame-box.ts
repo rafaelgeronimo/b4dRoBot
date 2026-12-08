@@ -1,4 +1,4 @@
-import type { BrowserViewDisplay } from "@pibot/browser-contract/full";
+import type { BrowserViewDisplay } from "@b4drobot/browser-contract/full";
 import { type RefObject, useEffect, useState } from "react";
 
 const SETTLE_MS = 250;

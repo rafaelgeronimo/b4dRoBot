@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 
 export function dateWindow(date: string, timezone: string) {
   const formatter = new Intl.DateTimeFormat("en-CA", {

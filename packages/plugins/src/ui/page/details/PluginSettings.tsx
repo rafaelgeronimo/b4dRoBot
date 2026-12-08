@@ -1,14 +1,14 @@
 // 高级 → 设置: an installed package's plain settings, edited with the connect drawer's fields.
 // Secret settings never come here (the brain does not list them); keys keep their own 更换 row.
-import type { MethodResults } from "@pibot/plugins-contract/full";
+import type { MethodResults } from "@b4drobot/plugins-contract/full";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
   type Peer,
   SettingsLine,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useId, useState } from "react";
 import { useConnectorAction, useConnectorRead } from "../../shell/remote.ts";
 import styles from "../connections/drawer.module.css";

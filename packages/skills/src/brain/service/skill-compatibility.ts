@@ -3,7 +3,7 @@ import {
   SKILL_TOOL_MAPPING,
   type SkillCompatibilityEntry,
   type SkillCompatibilityReport,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 export interface SkillCompatibilityInput {
   /** Keys of the original frontmatter, including extensions with list/map values. */

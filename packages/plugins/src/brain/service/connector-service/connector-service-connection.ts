@@ -1,12 +1,12 @@
 import { join } from "node:path";
-import { connectorDigest } from "@pibot/brain/kit";
-import type { Connector } from "@pibot/plugins-contract/full";
+import { connectorDigest } from "@b4drobot/brain/kit";
+import type { Connector } from "@b4drobot/plugins-contract/full";
 import {
   connectorAuditEvents,
   connectorStartupSeconds,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import type { ConnectorsRepo } from "../../../store/index.ts";
 import type { ConnectorPoolTarget } from "../../pool/pool.ts";
 import { canConfigureRemoteKey } from "../connector-app-service.ts";
@@ -26,7 +26,7 @@ import {
 function recordStartFailure(
   ops: ConnectorServiceOperations,
   connectorId: string,
-  failure: import("@pibot/plugins-contract/full").ConnectorStartFailure,
+  failure: import("@b4drobot/plugins-contract/full").ConnectorStartFailure,
 ) {
   ops.startFailures.set(connectorId, failure);
   ops.deps.logStartFailure?.(startFailureLog(connectorId, failure));
@@ -133,7 +133,7 @@ export function buildTargetStep(
     if (platforms.length > 0 && !platforms.includes(this.deps.platform ?? process.platform))
       throw new ConnectorOpenError(
         "unsupported_platform",
-        "Pi Bot application is not supported on this platform",
+        "b4dRoBot application is not supported on this platform",
       );
   }
   const mcp = this.registry.fromInstallation(installation)?.mcp;

@@ -68,7 +68,7 @@ export async function nodeRuntime(target: Target, directory: string, version: st
       await rm(archiveCache, { force: true });
       throw new Error("Node runtime checksum mismatch");
     }
-    const temporary = await mkdtemp(join(tmpdir(), "pibot-runner-node-"));
+    const temporary = await mkdtemp(join(tmpdir(), "b4drobot-runner-node-"));
     try {
       const archivePath = join(temporary, archive);
       const extracted = join(temporary, "extracted");

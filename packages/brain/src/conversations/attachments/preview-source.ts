@@ -1,7 +1,7 @@
 import { basename } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { directoryIdentity, ExecError } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { directoryIdentity, ExecError } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import type { ChangesPort } from "../../runtime/workspaces/port.ts";
 import { attachmentSource } from "./attachment-source.ts";
 

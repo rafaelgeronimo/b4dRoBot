@@ -1,13 +1,13 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { RawEntry } from "@pibot/brain/kit";
-import { avatarColors, avatarEyes, avatarShapes } from "@pibot/brain/kit";
+import type { RawEntry } from "@b4drobot/brain/kit";
+import { avatarColors, avatarEyes, avatarShapes } from "@b4drobot/brain/kit";
 import {
   type BuiltinProfessionFile,
   BuiltinProfessionsFileSchema,
   CategorySchema,
   type TeamTemplate,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { folderEntries, type ResolvedTeam, resolveTeam, teamJson } from "../teams/team-archive.ts";
 import { builtinCache } from "./cache.ts";
 import {
@@ -25,8 +25,8 @@ import { contentIssues, packIssues } from "./quality.ts";
 export { contentWarnings } from "./quality.ts";
 
 /**
- * One built-in `.pibot` folder: `roles/<roleId>.pibot/` holds exactly one Bot and no
- * group, `groups/<groupId>.pibot/` one group with its member Bots inline. Each Bot's ref is its
+ * One built-in `.b4drobot` folder: `roles/<roleId>.b4drobot/` holds exactly one Bot and no
+ * group, `groups/<groupId>.b4drobot/` one group with its member Bots inline. Each Bot's ref is its
  * role id, so the same role in several folders is the same Bot when they are combined.
  */
 export interface BuiltinPack {
@@ -48,7 +48,7 @@ export interface BuiltinContent {
   issues: string[];
 }
 
-const SUFFIX = ".pibot";
+const SUFFIX = ".b4drobot";
 const MAX_PACKS = 200;
 
 async function names(folder: string): Promise<string[]> {
@@ -103,12 +103,12 @@ function packProblems(
   if (kind === "role" && (template.bots.length !== 1 || template.groups.length))
     problems.push("a role file has exactly one Bot and no group");
   if (kind === "role" && template.bots[0]?.role?.id !== id)
-    problems.push("folder name must be <roleId>.pibot");
+    problems.push("folder name must be <roleId>.b4drobot");
   if (kind === "group") {
     const group = template.groups[0];
     if (template.groups.length !== 1 || !group) problems.push("a group file has exactly one group");
     else {
-      if (group.template?.id !== id) problems.push("folder name must be <groupId>.pibot");
+      if (group.template?.id !== id) problems.push("folder name must be <groupId>.b4drobot");
       if (!group.welcome) problems.push("group welcome is required");
       if (template.bots.length !== group.members.length)
         problems.push("every Bot of a group file is a member");
@@ -176,8 +176,8 @@ export function packVersion(pack: BuiltinPack, kind: "role" | "group"): number {
 }
 
 /**
- * Loads `roles/*.pibot/`, `groups/*.pibot/` and `professions.json` with the same reader as a
- * user's `.pibot` import. A broken folder is left out with an issue line; professions drop
+ * Loads `roles/*.b4drobot/`, `groups/*.b4drobot/` and `professions.json` with the same reader as a
+ * user's `.b4drobot` import. A broken folder is left out with an issue line; professions drop
  * references to anything missing. `pnpm builtin:check` prints the issues and also compares
  * every copy of a role across folders.
  */
@@ -319,11 +319,11 @@ export function consistencyIssues(content: BuiltinContent): string[] {
       copies.set(bot.ref, list);
     }
   };
-  for (const [id, pack] of content.roles) add(`roles/${id}.pibot`, pack);
-  for (const [id, pack] of content.groups) add(`groups/${id}.pibot`, pack);
+  for (const [id, pack] of content.roles) add(`roles/${id}.b4drobot`, pack);
+  for (const [id, pack] of content.groups) add(`groups/${id}.b4drobot`, pack);
   for (const [ref, list] of copies) {
     const first = list[0];
-    if (!content.roles.has(ref)) issues.push(`${ref}: no roles/${ref}.pibot`);
+    if (!content.roles.has(ref)) issues.push(`${ref}: no roles/${ref}.b4drobot`);
     for (const copy of list.slice(1)) {
       if (!first) break;
       const pair = `${first.where} and ${copy.where}`;
@@ -356,27 +356,29 @@ function historyIssues(content: BuiltinContent): string[] {
   for (const [id, pack] of content.roles) {
     const version = pack.zh.template.bots[0]?.role?.version ?? 0;
     if (!recorded(history.roles[id]?.[String(version)], roleFingerprint(pack)))
-      issues.push(`roles/${id}.pibot: v${version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`);
+      issues.push(
+        `roles/${id}.b4drobot: v${version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`,
+      );
   }
   for (const [id, pack] of content.groups) {
     const version = pack.zh.template.groups[0]?.template?.version ?? 0;
     if (!recorded(history.groups[id]?.[String(version)], groupFingerprint(pack)))
       issues.push(
-        `groups/${id}.pibot: v${version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`,
+        `groups/${id}.b4drobot: v${version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`,
       );
   }
   for (const [folder, skill] of builtinSkillVersions(content)) {
     const where = `skills/${folder}`;
     if (skill.version !== skill.enVersion)
       issues.push(
-        `${where}: zh and en pibot-version differ (${skill.version} / ${skill.enVersion})`,
+        `${where}: zh and en b4drobot-version differ (${skill.version} / ${skill.enVersion})`,
       );
     const variants = history.skills?.[folder]?.[String(skill.version)];
     if (recorded(variants, skill.value)) continue;
     issues.push(
       variants?.length
-        ? `${where}: content changed but pibot-version is still ${skill.version}; bump pibot-version, then role.version of ${skill.roles.join(", ")}, and run pnpm builtin:pack sync`
-        : `${where}: pibot-version ${skill.version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`,
+        ? `${where}: content changed but b4drobot-version is still ${skill.version}; bump b4drobot-version, then role.version of ${skill.roles.join(", ")}, and run pnpm builtin:pack sync`
+        : `${where}: b4drobot-version ${skill.version} not in ${HISTORY_FILE} (pnpm builtin:pack sync)`,
     );
   }
   return issues;

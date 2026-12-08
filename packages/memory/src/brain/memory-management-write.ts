@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor } from "@pibot/brain/kit";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
 import {
   type KernelEvents,
   type KernelMethodParams,
@@ -7,7 +7,7 @@ import {
   type MemoryOwner,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   MemoriesRepo,
@@ -15,7 +15,7 @@ import {
   MemoryUndoRepo,
   sameMemoryRevision,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { memoryChanged } from "./memory-context.ts";
 import { storageErrorCode } from "./memory-write-errors.ts";
 

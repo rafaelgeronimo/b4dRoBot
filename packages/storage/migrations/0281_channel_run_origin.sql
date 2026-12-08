@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Keep the original origin enum readable by older builds; the new column identifies a messaging app.
 ALTER TABLE runs ADD COLUMN origin_channel TEXT;
 ALTER TABLE audit_log ADD COLUMN origin_channel TEXT;

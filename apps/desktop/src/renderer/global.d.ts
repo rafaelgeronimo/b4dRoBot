@@ -5,12 +5,12 @@ import type {
   DesktopUpdateState,
   IndependentBackgroundState,
   ProviderImportDecision,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 declare global {
   interface Window {
-    readonly pibotSkillDrop?: (files: File[]) => Promise<string | null>;
-    readonly pibotStartup?: {
+    readonly b4drobotSkillDrop?: (files: File[]) => Promise<string | null>;
+    readonly b4drobotStartup?: {
       readonly titleOverlay?: boolean;
       locale(): Promise<string>;
       labels(): Promise<import("../shared/startup-labels.ts").StartupLabelTables | null>;
@@ -26,7 +26,7 @@ declare global {
         listener: (value: import("../shared/startup-progress.ts").StartupProgressEvent) => void,
       ): () => void;
     };
-    readonly pibot: {
+    readonly b4drobot: {
       readonly platform: NodeJS.Platform;
       /** Whether this desktop session can show the live island (Wayland cannot place it). */
       readonly liveIsland?: import("../shared/live-island.ts").IslandSupport;

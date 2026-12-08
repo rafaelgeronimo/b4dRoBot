@@ -1,7 +1,12 @@
 // When no independent specialist exists, the coordinator chooses instead of silently self-checking.
-import { redactValue } from "@pibot/brain/orchestration-kit";
-import { type GroupVerification, RpcError, type Run } from "@pibot/protocol-base";
-import { BotsRepo, ChatNoticesRepo, GroupVerificationRulesRepo, transaction } from "@pibot/storage";
+import { redactValue } from "@b4drobot/brain/orchestration-kit";
+import { type GroupVerification, RpcError, type Run } from "@b4drobot/protocol-base";
+import {
+  BotsRepo,
+  ChatNoticesRepo,
+  GroupVerificationRulesRepo,
+  transaction,
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { groupVerificationAssignmentPrompts } from "./prompts/group-verification-assignment.ts";
 

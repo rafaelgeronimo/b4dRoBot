@@ -1,5 +1,5 @@
--- pibot:rebuild-referenced-tables
--- Project memory moves from AGENTS.md into Pi Bot. A project is one canonical working
+-- b4drobot:rebuild-referenced-tables
+-- Project memory moves from AGENTS.md into b4dRoBot. A project is one canonical working
 -- folder path shared by every Bot and group; scoped tables gain the 'project' scope. Rows keep
 -- their rowid because memory_fts is an external-content index keyed by it.
 CREATE TABLE memory_projects (

@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/protocol";
-import { layoutStyles, SettingsLine, SettingsRow, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { layoutStyles, SettingsLine, SettingsRow, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 
 type Status = MethodResults["memory.localModel.status"];

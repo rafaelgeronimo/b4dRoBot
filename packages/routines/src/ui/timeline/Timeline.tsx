@@ -1,5 +1,5 @@
-import { type Peer, useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { type Peer, useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePages } from "../page/paging.ts";
 import { plannedTarget } from "../shell/locate.ts";

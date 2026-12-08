@@ -7,12 +7,12 @@ import {
   type KernelMethodParams,
   type KernelMethodResults,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { planCollaborationFacts } from "./group-plan-collaboration-facts.ts";
 import { stepTaskId, workspaceSteps } from "./group-plan-step-workspaces.ts";
 import type { GroupService } from "./group-service.ts";

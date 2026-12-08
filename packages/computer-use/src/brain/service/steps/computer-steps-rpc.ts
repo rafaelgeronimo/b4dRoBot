@@ -1,4 +1,4 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
 import type { ComputerContext } from "../../context.ts";
 
 /**

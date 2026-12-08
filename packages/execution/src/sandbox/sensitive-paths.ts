@@ -53,7 +53,7 @@ const HISTORIES = new Set<string>([
 /**
  * The protected reads a command-line tool makes for its own login or configuration
  * (`aws` → ~/.aws, `gh` → ~/.config/gh). Blocking them makes the tool report "not logged in", so
- * they are told apart from other protected reads (browser profiles, Pi Bot data, histories).
+ * they are told apart from other protected reads (browser profiles, b4dRoBot data, histories).
  */
 export const CREDENTIAL_STORES: Readonly<Partial<Record<NodeJS.Platform, readonly string[]>>> = {
   darwin: [...common.filter((entry) => !HISTORIES.has(entry)), "Library/Keychains"],
@@ -131,7 +131,7 @@ export interface BotReadContext {
   skillPythonPreparation?: Parameters<typeof skillPythonPaths>[1];
   skillNodePreparation?: string;
   skillToolInstall?: Parameters<typeof skillToolPaths>[1];
-  /** Programs Pi Bot installed for this Bot's skills: readable and runnable, never writable. */
+  /** Programs b4dRoBot installed for this Bot's skills: readable and runnable, never writable. */
   skillToolIds?: readonly string[];
 }
 

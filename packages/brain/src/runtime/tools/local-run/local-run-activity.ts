@@ -3,9 +3,9 @@ import {
   type LocalToolCall,
   type LocalToolResult,
   toolErrorLog,
-} from "@pibot/agent";
-import type { ToolStatus } from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/agent";
+import type { ToolStatus } from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage";
 import { auditToolFields } from "../../../core/audit-fields.ts";
 import { mainAcpCreationRun } from "../../../core/main-direct.ts";
 import { codeAnalysisOf } from "../../review/code-analysis.ts";
@@ -312,7 +312,7 @@ export function activityStep(this: LocalRunOperations, event: LocalToolActivity)
 }
 
 /**
- * A step Pi Bot itself starts in this run (the automatic check). It takes exactly the
+ * A step b4dRoBot itself starts in this run (the automatic check). It takes exactly the
  * path of a model's tool call — the same gate, card, YOLO, write lock, execution, audit and
  * step record — so there is no second way to run a command.
  */

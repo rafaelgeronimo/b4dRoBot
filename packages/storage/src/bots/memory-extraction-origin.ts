@@ -5,7 +5,7 @@ export const memoryHumanMessageSql = `m.import_id IS NULL AND m.role='user' AND 
   AND m.routine_trigger IS NULL AND COALESCE(json_extract(m.usage,'$.systemEvent'),0)=0
   AND COALESCE(json_extract(m.usage,'$.inputOrigin'),'')<>'acp'
   AND COALESCE(json_extract(m.usage,'$.channel.role'),'')<>'authorized'
-  AND NOT EXISTS (SELECT 1 FROM channel_guest_topics ct WHERE ct.pibot_conversation_id=m.conversation_id)
+  AND NOT EXISTS (SELECT 1 FROM channel_guest_topics ct WHERE ct.b4drobot_conversation_id=m.conversation_id)
   AND NOT EXISTS (SELECT 1 FROM conversations ct JOIN channel_group_scopes cs ON cs.group_id=ct.group_id
     WHERE ct.id=m.conversation_id)
   AND NOT EXISTS (SELECT 1 FROM runs mr WHERE mr.user_message_id=m.id AND

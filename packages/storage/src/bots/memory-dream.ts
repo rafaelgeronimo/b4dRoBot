@@ -6,7 +6,7 @@ import {
   type MemoryFailureReason,
   MemoryFailureReasonSchema,
   MemoryModelFallbackSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { visibleImportedRows } from "../conversations/conversations.ts";
 import { transaction } from "../database/database.ts";

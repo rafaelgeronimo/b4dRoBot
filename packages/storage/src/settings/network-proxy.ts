@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { type NetworkProxyConfig, NetworkProxyConfigSchema } from "@pibot/protocol-base";
+import { type NetworkProxyConfig, NetworkProxyConfigSchema } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export class NetworkProxyRepo {

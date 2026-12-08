@@ -76,11 +76,11 @@ export function encodePairing(payload: PairingPayload) {
     relay,
     name,
   );
-  return `pibot-pair:${base64url(concat(bytes, sha256(bytes).subarray(0, 8)))}`;
+  return `b4drobot-pair:${base64url(concat(bytes, sha256(bytes).subarray(0, 8)))}`;
 }
 export function decodePairing(qr: string, now = Date.now()): PairingPayload {
-  if (!qr.startsWith("pibot-pair:")) throw new LinkError("invalid_pairing");
-  const bytes = unbase64(qr.slice(11), 1500),
+  if (!qr.startsWith("b4drobot-pair:")) throw new LinkError("invalid_pairing");
+  const bytes = unbase64(qr.slice("b4drobot-pair:".length), 1500),
     body = bytes.subarray(0, -8);
   if (bytes.length < 85 || body[0] !== 1 || !equal(sha256(body).subarray(0, 8), bytes.subarray(-8)))
     throw new LinkError("invalid_pairing");

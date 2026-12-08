@@ -1,9 +1,9 @@
 import { constants } from "node:fs";
 import { access, lstat, open, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { ExecError, type GitReader, validGitIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import type { GitIdentity } from "@pibot/workspaces-contract/full";
+import { ExecError, type GitReader, validGitIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import type { GitIdentity } from "@b4drobot/workspaces-contract/full";
 import { changesError } from "../changes-scope.ts";
 
 export interface RepoInfo {
