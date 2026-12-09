@@ -1,0 +1,31 @@
+[Unit]
+Description=b4dRoBot server (brain with remote link)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=b4drobot
+EnvironmentFile=/etc/b4drobot/server.env
+Environment=HOME=/var/lib/b4drobot
+Environment=NODE_ENV=production
+StateDirectory=b4drobot
+StateDirectoryMode=0700
+RuntimeDirectory=b4drobot
+RuntimeDirectoryMode=0700
+LoadCredentialEncrypted=master-key:/etc/b4drobot/master-key.cred
+LoadCredentialEncrypted=omniroute-key:/etc/b4drobot/omniroute-key.cred
+ExecStart=/opt/b4drobot/node/bin/node /opt/b4drobot/app/apps/cli/bin/b4drobot-server.mjs serve
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=40
+# The agent runs commands as this user: keep it inside its own state directory and cap memory so a
+# runaway task cannot starve the other services on this machine.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

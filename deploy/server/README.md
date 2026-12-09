@@ -41,9 +41,31 @@ The master key is never replaced by `setup.sh`: a new one could not open what th
 Back up `/etc/b4drobot` together with `/var/lib/b4drobot`; the credentials only decrypt on the same
 machine (or with its `/var/lib/systemd/credential.secret`).
 
+## Always-on service and relay (phones)
+
+```sh
+# 1. the relay, on this machine only (127.0.0.1:8443)
+cd /path/to/repo && pnpm --filter @b4drobot/relay image
+RELAY_DOMAIN=relay.example.com docker compose -f deploy/server/relay/docker-compose.yml up -d
+
+# 2. Cloudflare: Zero Trust > Networks > Tunnels > your tunnel > Public hostname
+#    relay.example.com -> HTTPS, localhost:8443, with "No TLS Verify" on.
+#    Do NOT put Cloudflare Access in front: the phone app cannot pass it.
+
+# 3. the service (B4DROBOT_SERVER_RELAY in /etc/b4drobot/server.env must match the hostname)
+sudo systemctl enable --now b4drobot
+journalctl -u b4drobot -n 20 --no-pager     # expect: ready remote=ready
+
+# 4. pair a phone: shows a QR code and a code, then the security code to compare
+b4drobot-pair
+```
+
+Setting `B4DROBOT_SERVER_RELAY` is your consent for the brain to use that relay (the desktop app
+asks the same question in a dialog). STUN is off, so phones always use the relay path. The unit
+runs as `b4drobot` with a read-only system, a private `/tmp`, and a 1.5 GB memory cap.
+
 ## Not covered yet
 
-- The agent's approval cards still have nobody to answer them in this mode, so risky actions are
-  refused rather than asked about.
 - Command isolation (bubblewrap) needs unprivileged user namespaces; Ubuntu 24.04 restricts them
   through AppArmor and may need a profile for the service user.
+- The Android app has to be built for your own relay and installed on the phone.

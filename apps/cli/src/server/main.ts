@@ -2,8 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { main as runCli } from "../main.ts";
 import { createServerSecrets } from "./cipher.ts";
+import { pairClient } from "./pair.ts";
+import { controlSocket, serve } from "./serve.ts";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:20128/v1";
+const DEFAULT_RUNTIME_DIRECTORY = "/run/b4drobot";
 
 class ConfigError extends Error {}
 
@@ -16,40 +19,63 @@ async function credential(directory: string, name: string): Promise<Buffer> {
   }
 }
 
+function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
+  const value = env[name];
+  if (!value) throw new ConfigError(`${name} is not set${hint ? ` (${hint})` : ""}`);
+  return value;
+}
+
 /**
  * The server entry: the same headless brain as `b4drobot`, but stored secrets are sealed with a
  * master key from a systemd credential and the model endpoint (the local OmniRoute) comes from
  * the unit's configuration instead of the command line.
  *
+ * Commands: `serve` (long-running, phones connect through the relay), `pair` (asks the running
+ * server for a pairing code), and the one-shot `run` / `mcp`.
+ *
  * Configuration (environment, set by the unit): `STATE_DIRECTORY` holds the data,
- * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint.
- * Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint's API key).
+ * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint,
+ * `B4DROBOT_SERVER_RELAY` is the relay's `wss://` address and `B4DROBOT_SERVER_NAME` the device
+ * name phones see. Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint key).
  */
 export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promise<number> {
   try {
-    const credentials = env.CREDENTIALS_DIRECTORY;
-    const state = env.STATE_DIRECTORY?.split(":")[0];
-    const model = env.B4DROBOT_SERVER_MODEL;
-    if (!credentials) throw new ConfigError("CREDENTIALS_DIRECTORY is not set (run under systemd)");
-    if (!state) throw new ConfigError("STATE_DIRECTORY is not set (run under systemd)");
-    if (!model) throw new ConfigError("B4DROBOT_SERVER_MODEL is not set");
+    if (argv[0] === "pair") {
+      const runtime = env.RUNTIME_DIRECTORY?.split(":")[0] ?? DEFAULT_RUNTIME_DIRECTORY;
+      return await pairClient(controlSocket(runtime), (text) => process.stdout.write(text));
+    }
+    const credentials = required(env, "CREDENTIALS_DIRECTORY", "run under systemd");
+    const state = required(env, "STATE_DIRECTORY", "run under systemd").split(":")[0] as string;
+    const model =
+      env.B4DROBOT_SERVER_MODEL ?? required(env, "B4DROBOT_MODEL", "name the model in server.env");
+    const baseUrl = env.B4DROBOT_SERVER_BASE_URL ?? DEFAULT_BASE_URL;
     const master = await credential(credentials, "master-key");
     const secrets = createServerSecrets(master);
     master.fill(0);
     const key = (await credential(credentials, "omniroute-key")).toString("utf8").trim();
     if (!key) throw new ConfigError('credential "omniroute-key" is empty');
+
+    if (argv[0] === "serve") {
+      const runtime = required(env, "RUNTIME_DIRECTORY", "RuntimeDirectory= in the unit");
+      const stop = new AbortController();
+      process.once("SIGTERM", () => stop.abort());
+      process.once("SIGINT", () => stop.abort());
+      return await serve({
+        dataDir: join(state, "brain"),
+        secrets,
+        provider: { baseUrl, model, apiKey: key },
+        relayUrl: required(env, "B4DROBOT_SERVER_RELAY", "the wss:// address of your relay"),
+        deviceName: env.B4DROBOT_SERVER_NAME ?? "Server",
+        socketPath: controlSocket(runtime.split(":")[0] as string),
+        signal: stop.signal,
+        log: (line) => process.stderr.write(`b4drobot-server: ${line}\n`),
+      });
+    }
+
     // `main` reads the key from this variable and removes it before anything else starts.
     process.env.B4DROBOT_API_KEY = key;
     return await runCli(
-      [
-        ...argv,
-        "--data",
-        join(state, "brain"),
-        "--base-url",
-        env.B4DROBOT_SERVER_BASE_URL ?? DEFAULT_BASE_URL,
-        "--model",
-        model,
-      ],
+      [...argv, "--data", join(state, "brain"), "--base-url", baseUrl, "--model", model],
       { secrets },
     );
   } catch (error) {
