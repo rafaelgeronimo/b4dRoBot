@@ -13,8 +13,8 @@ export async function probeChromiumSandbox() {
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
   try {
-    await window.loadURL("data:text/html,<title>Pi Bot sandbox probe</title>");
-    process.stdout.write("pibot_chromium_sandbox_ready\n");
+    await window.loadURL("data:text/html,<title>b4dRoBot sandbox probe</title>");
+    process.stdout.write("b4drobot_chromium_sandbox_ready\n");
   } finally {
     window.destroy();
   }

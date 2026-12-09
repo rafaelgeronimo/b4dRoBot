@@ -1,9 +1,9 @@
 // Coordinates scheduled and owner-initiated organization without concurrent model calls.
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryDraftRequest, MemoryDraftResult } from "@pibot/agent";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import { RpcError, type SkillDocumentInput } from "@pibot/protocol-base";
-import { BotsRepo, MemoryOrganizationsRepo, memoryMaintenanceUsage } from "@pibot/storage";
+import type { MemoryDraftRequest, MemoryDraftResult } from "@b4drobot/agent";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import { RpcError, type SkillDocumentInput } from "@b4drobot/protocol-base";
+import { BotsRepo, MemoryOrganizationsRepo, memoryMaintenanceUsage } from "@b4drobot/storage";
 import { dayStart } from "./memory-extraction-attempt.ts";
 import { logMemoryAttempt } from "./memory-maintenance-log.ts";
 import { MemoryOrganizationAttempt } from "./memory-organization-attempt.ts";

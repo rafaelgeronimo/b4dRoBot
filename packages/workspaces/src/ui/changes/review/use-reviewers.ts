@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { MethodResults } from "@pibot/workspaces-contract/full";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { MethodResults } from "@b4drobot/workspaces-contract/full";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangesTarget } from "../store.ts";
 

@@ -1,4 +1,4 @@
-import { type Message, UserQuestionPauseSchema } from "@pibot/protocol";
+import { type Message, UserQuestionPauseSchema } from "@b4drobot/protocol";
 import { useState } from "react";
 import { useLinkState, useRuntime } from "../../../runtime/context.tsx";
 import { useAction } from "../../../runtime/use-action.ts";

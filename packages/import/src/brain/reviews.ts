@@ -2,16 +2,16 @@
 import { randomUUID } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
 import { posix, win32 } from "node:path";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   type ImportMemoryReview,
   type ImportPlan,
   type ImportPreview,
   importProjectTarget,
-} from "@pibot/import-contract";
-import type { ImportParams } from "@pibot/import-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { MemoryProjectsRepo } from "@pibot/storage";
+} from "@b4drobot/import-contract";
+import type { ImportParams } from "@b4drobot/import-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { MemoryProjectsRepo } from "@b4drobot/storage";
 import type { ImportStore } from "../store/index.ts";
 import type { ImportInput } from "./adapter.ts";
 import { type DistillationPlan, type DistillationScope, quoteImport } from "./distillation.ts";

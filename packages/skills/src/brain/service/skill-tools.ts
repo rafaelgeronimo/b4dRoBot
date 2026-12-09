@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { lstat, open, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   childNodeRuntime,
   directoryIdentity,
@@ -13,7 +13,7 @@ import {
   skillToolPaths,
   skillToolWriteRoots,
   withPublicDownload,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   RpcError,
   RpcErrorCodes,
@@ -21,7 +21,7 @@ import {
   type SkillToolOffer,
   type SkillToolPlan,
   type SkillToolResult,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { z } from "zod";
 import { knownToolOffer, type SkillToolLookup, validToolPackage } from "./skill-cli.ts";
 import { installFailure } from "./skill-runtime.ts";
@@ -85,7 +85,7 @@ interface Plan {
   createdAt: number;
 }
 
-const STATE_FILE = "pibot-tool.json";
+const STATE_FILE = "b4drobot-tool.json";
 const PLAN_TTL_MS = 30 * 60_000;
 const MAX_PLANS = 50;
 const MAX_ISSUED = 500;
@@ -218,7 +218,7 @@ export class SkillToolService implements SkillToolLookup {
     );
   }
 
-  /** Programs this Bot's skills use that Pi Bot installed; the rest of PATH is left alone. */
+  /** Programs this Bot's skills use that b4dRoBot installed; the rest of PATH is left alone. */
   async toolIds(programs: ReadonlySet<string>): Promise<string[]> {
     if (!programs.size) return [];
     return (await this.list())
@@ -694,7 +694,7 @@ export class SkillToolService implements SkillToolLookup {
   /**
    * npm writes `x`, `x.cmd` and `x.ps1` for each program. PowerShell picks `.ps1` first, and
    * Windows' default execution policy refuses to run it, so a Bot typing `x` got "running scripts
-   * is disabled". Removing the `.ps1` from Pi Bot's own folder lets PowerShell fall back to
+   * is disabled". Removing the `.ps1` from b4dRoBot's own folder lets PowerShell fall back to
    * `x.cmd`, which runs the same program, without loosening the person's execution policy. Only
    * a `.ps1` with a `.cmd` beside it goes, so no program disappears. uv writes `.exe` launchers
    * and is untouched.

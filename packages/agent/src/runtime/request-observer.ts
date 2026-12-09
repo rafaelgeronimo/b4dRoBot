@@ -102,7 +102,7 @@ export class RequestAccounting {
           : undefined;
         // Aborted/error SDK messages can carry billed partial usage, or merely default zeroes.
         const knownTokens = tokens !== undefined && (complete || tokens > 0);
-        // Reject an invalid cost independently of token usage. Pi can price unknown rates at -1.
+        // Reject an invalid cost independently of token usage. RoBot can price unknown rates at -1.
         const parsedCost = usageCostSchema.safeParse(usage?.cost).data;
         const reportedCost =
           pricingKnown || parsedCost?.totalFromProvider === true ? parsedCost?.total : undefined;

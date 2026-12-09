@@ -26,9 +26,9 @@ import {
   safetyCode,
   sharedSecret,
   unbase64,
-} from "@pibot/link";
-import { sealPushRoute } from "@pibot/link/room";
-import type { Port } from "@pibot/protocol-base";
+} from "@b4drobot/link";
+import { sealPushRoute } from "@b4drobot/link/room";
+import type { Port } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { desktopNetworkHint } from "./network-hint.ts";
 import type { EndpointIdentity, RemoteLinkPort } from "./port.ts";

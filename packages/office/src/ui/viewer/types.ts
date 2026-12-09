@@ -1,4 +1,4 @@
-import type { PreviewFile } from "@pibot/office-contract/full";
+import type { PreviewFile } from "@b4drobot/office-contract/full";
 export interface OfficeReadingState {
   page: number;
   sheet: number;

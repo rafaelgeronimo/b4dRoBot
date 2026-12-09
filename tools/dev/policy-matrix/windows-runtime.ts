@@ -283,7 +283,7 @@ export async function windowsRuntimeCases(dataDir: string) {
           consent ? ["allow", "yolo", "normal"] : ["ask", "windows_unisolated", "normal"],
         );
     }
-    // Picked project folder outside Pi Bot data: compound deletes whose every target is an
+    // Picked project folder outside b4dRoBot data: compound deletes whose every target is an
     // explicit path (or static `$PWD`) strictly inside the work folder pass under YOLO, while
     // non-YOLO still asks and every risky/opaque delete keeps a specific plain-language reason.
     const projId = "11111111-1111-4111-8111-111111111111";

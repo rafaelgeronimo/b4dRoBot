@@ -1,6 +1,6 @@
-import { BotAvatar, useNavigation, useT } from "@pibot/renderer-kit";
-import type { Bot, SkillDraft, SkillParam } from "@pibot/skills-contract/full";
-import { Button, Icon } from "@pibot/ui";
+import { BotAvatar, useNavigation, useT } from "@b4drobot/renderer-kit";
+import type { Bot, SkillDraft, SkillParam } from "@b4drobot/skills-contract/full";
+import { Button, Icon } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import styles from "./teach.module.css";
 import type { useTeach } from "./use-teach.ts";

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { ConnectorCallInput, PreparedConnector } from "@pibot/protocol-base";
+import type { ConnectorCallInput, PreparedConnector } from "@b4drobot/protocol-base";
 import type { LocalRun } from "../local-run.ts";
 
 /** A display lookup is still a read tool: reuse its policy, consent, audit and dispatch. */

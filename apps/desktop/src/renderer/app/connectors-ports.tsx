@@ -1,5 +1,5 @@
-import { type ConnectorsUiPorts, ConnectorsUiProvider } from "@pibot/plugins/ui";
-import { SkillProgramSetup, UnusedProgramsNotice } from "@pibot/skills/ui";
+import { type ConnectorsUiPorts, ConnectorsUiProvider } from "@b4drobot/plugins/ui";
+import { SkillProgramSetup, UnusedProgramsNotice } from "@b4drobot/skills/ui";
 import type { ReactNode } from "react";
 import { RunReceipt } from "../features/receipt/RunReceipt.tsx";
 

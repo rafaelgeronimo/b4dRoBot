@@ -3,8 +3,8 @@ import {
   OfficeContentSchema,
   OfficeFormatSchema,
   OfficeStructureQuerySchema,
-} from "@pibot/protocol-base/office-content";
-import { OfficeOperationsSchema, WordReviewKindSchema } from "@pibot/protocol-base/office-ooxml";
+} from "@b4drobot/protocol-base/office-content";
+import { OfficeOperationsSchema, WordReviewKindSchema } from "@b4drobot/protocol-base/office-ooxml";
 import { z } from "zod";
 import {
   csvToXlsx,
@@ -69,7 +69,7 @@ const data = z.discriminatedUnion("action", [
     content: OfficeContentSchema,
     acceptValidationErrors: z.boolean(),
     images: z.record(z.string().max(4096), z.instanceof(Uint8Array)).optional(),
-    author: z.string().min(1).max(300).default("Pi Bot · Bot"),
+    author: z.string().min(1).max(300).default("b4dRoBot · Bot"),
   }),
   z.strictObject({
     action: z.literal("validate"),
@@ -89,7 +89,7 @@ const data = z.discriminatedUnion("action", [
     bytes: z.instanceof(Uint8Array),
     format: OfficeFormatSchema,
     operations: OfficeOperationsSchema,
-    author: z.string().min(1).max(300).default("Pi Bot · Bot"),
+    author: z.string().min(1).max(300).default("b4dRoBot · Bot"),
     images: z.record(z.string().max(4096), z.instanceof(Uint8Array)).optional(),
     acceptValidationErrors: z.boolean(),
   }),

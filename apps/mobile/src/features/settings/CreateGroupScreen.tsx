@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import { useNavigation, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";

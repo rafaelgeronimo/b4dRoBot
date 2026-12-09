@@ -1,5 +1,5 @@
 import pathApi from "node:path";
-import type { DeliveryItem } from "@pibot/protocol-base";
+import type { DeliveryItem } from "@b4drobot/protocol-base";
 
 type Language = "zh" | "en";
 /** Feedback is a bounded reminder, never a second copy of the contract or source documents. */
@@ -145,8 +145,8 @@ export function deliveryCorrectionText(
           ? "报告缺结论行；请写「结论：通过」或「结论：不通过」，不通过项逐条列在结论之后"
           : "Report needs Verdict: PASS or Verdict: FAIL; list failures below the verdict",
         invalid_output_name: zh
-          ? "请按主题_类型_YYYY-MM-DD 命名，日期须完整且有效；保存目录优先遵循用户指定，未指定时使用 .pibot/out/<主题>/"
-          : "Use topic_type_YYYY-MM-DD with a full valid date; keep the user-specified save directory, or default to .pibot/out/<topic>/",
+          ? "请按主题_类型_YYYY-MM-DD 命名，日期须完整且有效；保存目录优先遵循用户指定，未指定时使用 .b4drobot/out/<主题>/"
+          : "Use topic_type_YYYY-MM-DD with a full valid date; keep the user-specified save directory, or default to .b4drobot/out/<topic>/",
         invalid_citation_format: zh
           ? "学术 / 申报材料请在参考文献节逐条列出 [编号]、GB/T 7714 类型标识（如 [J] / [EB/OL]）、年份与真实来源链接或 DOI；不得编造来源"
           : "In References, include each [number], GB/T 7714 type (e.g. [J] / [EB/OL]), year and actual source URL or DOI; never invent a source",

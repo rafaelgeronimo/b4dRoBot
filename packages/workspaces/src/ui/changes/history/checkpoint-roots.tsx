@@ -1,6 +1,6 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import type { ChangesTarget, CheckpointCapture } from "@pibot/workspaces-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import type { ChangesTarget, CheckpointCapture } from "@b4drobot/workspaces-contract/full";
 import { type ReactNode, useEffect, useState } from "react";
 import type { ManagedResourcesApi } from "../worktrees/managed-resource-api.ts";
 import styles from "../worktrees/managed-resources.module.css";

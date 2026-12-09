@@ -1,6 +1,6 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import type { FileCheckpoint, FileRestore } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import type { FileCheckpoint, FileRestore } from "@b4drobot/workspaces-contract/full";
 import styles from "../worktrees/managed-resources.module.css";
 import { restoreCanResume, restoreItemStatus, restoreStatus } from "./checkpoint-presentation.ts";
 

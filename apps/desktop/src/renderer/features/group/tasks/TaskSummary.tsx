@@ -1,5 +1,5 @@
-import type { GroupTask } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { GroupTask } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "../group.module.css";
 
 export function TaskSummary({ task }: { task: GroupTask }) {

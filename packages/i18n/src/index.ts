@@ -1,10 +1,10 @@
-export { localizedPlanStepTitle } from "@pibot/teams-contract/i18n";
+export { localizedPlanStepTitle } from "@b4drobot/teams-contract/i18n";
 
-import { imageErrorKey } from "@pibot/images-contract/i18n";
+import { imageErrorKey } from "@b4drobot/images-contract/i18n";
 import { en } from "./en.ts";
 import { type TranslationKey, zh } from "./zh.ts";
 
-export type { ManagedResourceKey } from "@pibot/workspaces-contract/i18n";
+export type { ManagedResourceKey } from "@b4drobot/workspaces-contract/i18n";
 export { en } from "./en.ts";
 export { isolationReasonText } from "./isolation.ts";
 export { type TranslationKey, type TranslationTable, zh } from "./zh.ts";

@@ -1,4 +1,4 @@
-import { Methods } from "@pibot/protocol";
+import { Methods } from "@b4drobot/protocol";
 import { z } from "zod";
 import { useRuntime, useText } from "../../runtime/context.tsx";
 import { confirmLocally } from "../../runtime/local-auth.ts";

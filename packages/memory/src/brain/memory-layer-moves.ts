@@ -1,14 +1,14 @@
 // Program-only layer moves of the light organizing pass: no model, every move audited.
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import type { Memory, MemoryLayer, MemoryOwner } from "@pibot/protocol-base";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import type { Memory, MemoryLayer, MemoryOwner } from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   frequentReferenceIds,
   MemoriesRepo,
   staleReferenceIds,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { isProtectedFromAutoRetire } from "./memory-conflict.ts";
 import { longUnused, type RecallObservation } from "./memory-dream-plan.ts";
 import { ORGANIZATION_PROPOSALS } from "./memory-organization.ts";

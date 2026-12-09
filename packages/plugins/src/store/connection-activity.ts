@@ -4,7 +4,7 @@ import {
   ConnectionUseCursorSchema,
   ConnectionUseSchema,
   IdSchema,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 /**
  * Read-only view of what a connection was used for, built from records other parts of

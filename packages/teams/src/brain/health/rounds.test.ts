@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import type { MethodParams } from "@pibot/protocol";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import type { MethodParams } from "@b4drobot/protocol";
 import {
   AuditRepo,
   BotsRepo,
@@ -10,7 +10,7 @@ import {
   MessagesRepo,
   openDatabase,
   runMigrations,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { PiHealthReportsRepo } from "../../store/pi-health.ts";
 import { repairCard, repairMustAsk } from "./cards.ts";
@@ -78,7 +78,7 @@ it("offers confirmed reset or raise for a round stop and rejects the old repair 
     const check = randomUUID();
     new PiHealthReportsRepo(db).create({
       id: check,
-      piBotId: lead.id,
+      b4dRoBotId: lead.id,
       piRunId: context.runId,
       scopeTargetId: group.id,
       report: {

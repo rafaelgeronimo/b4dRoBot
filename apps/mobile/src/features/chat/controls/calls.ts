@@ -1,4 +1,4 @@
-import type { ChangesTurn, ChatAdditionMode, ExecutionMode } from "@pibot/protocol";
+import type { ChangesTurn, ChatAdditionMode, ExecutionMode } from "@b4drobot/protocol";
 import { type Caller, type ChatScope, changesTarget, executionScope } from "./scope.ts";
 
 // Plain RPC sequences behind each chat control. Hooks add state and cancellation;

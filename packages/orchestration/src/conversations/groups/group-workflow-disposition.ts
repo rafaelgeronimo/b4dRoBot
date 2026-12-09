@@ -4,13 +4,13 @@ import {
   type GroupPlanCard,
   RpcError,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   type GroupWorkflowsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { planRelaxations } from "./group-plan-relaxations.ts";
 import type { GroupService } from "./group-service.ts";
 import { workflowOf } from "./group-workflow-snapshot.ts";

@@ -1,4 +1,4 @@
-import type { ExcelOperation } from "@pibot/protocol-base/office-ooxml";
+import type { ExcelOperation } from "@b4drobot/protocol-base/office-ooxml";
 import { escapeXml } from "../xml.ts";
 import { tag } from "./xml-edit.ts";
 export const C = "http://schemas.openxmlformats.org/drawingml/2006/chart";

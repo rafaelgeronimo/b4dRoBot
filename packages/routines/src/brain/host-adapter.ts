@@ -3,7 +3,7 @@ import type {
   HostResults,
   RoutineControlSchema,
   RoutineDevControl,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 
 /**

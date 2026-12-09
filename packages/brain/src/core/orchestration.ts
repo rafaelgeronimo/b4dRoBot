@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime, LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime, LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import type {
   Bot,
   EventTable,
@@ -24,7 +24,7 @@ import type {
   TaskSummary,
   TodoPlan,
   TodoUpdate,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type {
   GroupCyclesRepo,
   GroupsRepo,
@@ -33,7 +33,7 @@ import type {
   RunsRepo,
   TaskAuthority,
   TaskRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ChatService } from "../conversations/chat/chat.ts";
 import type { LocalService } from "../local-service.ts";
 import type { KernelRegisterRpc } from "./business-rpc.ts";
@@ -222,7 +222,7 @@ export interface GroupOrchestrationPort extends CollaborationPort {
   ): Promise<void>;
   /**
    * The person's answers to a waiting plan, a blocked step and an open task, through exactly the
-   * paths their RPCs use (state, revision and stale checks included). The default Pi's repairs
+   * paths their RPCs use (state, revision and stale checks included). The default RoBot's repairs
    * call these; they never write plan or task state themselves.
    */
   readonly planControl: GroupPlanControl;

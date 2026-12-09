@@ -47,7 +47,7 @@ export const SkillDocumentBaseSchema = z.strictObject({
     .refine((v) => new Set(v.map((p) => p.name)).size === v.length, "Duplicate parameter")
     .default([]),
 });
-/** Raw `metadata.pibot-contract` JSON, kept as written so an invalid one still round-trips. */
+/** Raw `metadata.b4drobot-contract` JSON, kept as written so an invalid one still round-trips. */
 export const SKILL_CONTRACT_MAX_CHARS = 16_000;
 
 /**
@@ -118,7 +118,7 @@ export const SKILL_VERIFIED_MAX_CHARS = 1024;
 /** A source-declared version string (`metadata.version`), kept for later update checks. */
 export const SKILL_SOURCE_VERSION_MAX_CHARS = 128;
 /**
- * A skill package may also carry `pibot-version` and a work contract. Both are preserved
+ * A skill package may also carry `b4drobot-version` and a work contract. Both are preserved
  * through save, export and built-in copies; the contract is validated separately (an invalid one
  * leaves an ordinary skill with a warning, `SkillContractSchema`).
  */
@@ -128,7 +128,7 @@ export const SkillDocumentSchema = SkillDocumentBaseSchema.extend({
   linkOrigin: SkillLinkOriginSchema.optional(),
   version: SkillVersionSchema.optional(),
   /**
-   * The importing source's own version. `version` stays Pi Bot's
+   * The importing source's own version. `version` stays b4dRoBot's
    * counter, so the source value cannot overwrite the app's update bookkeeping.
    */
   sourceVersion: z.string().min(1).max(SKILL_SOURCE_VERSION_MAX_CHARS).optional(),
@@ -354,11 +354,11 @@ export const SkillCliProgramListSchema = z
         .string()
         .regex(/^~\/\.[A-Za-z][A-Za-z0-9_-]{0,63}$/)
         .optional(),
-      /** Installed by Pi Bot into its own folder (counts as found for this skill's Bots). */
+      /** Installed by b4dRoBot into its own folder (counts as found for this skill's Bots). */
       managed: z.strictObject({ version: z.string().min(1).max(64) }).optional(),
-      /** Pi Bot can install this package for the person after they confirm name and version. */
+      /** b4dRoBot can install this package for the person after they confirm name and version. */
       offer: SkillToolOfferSchema.optional(),
-      /** Commands for this platform the person may copy; Pi Bot never runs them. */
+      /** Commands for this platform the person may copy; b4dRoBot never runs them. */
       systemCommands: z.array(z.string().min(1).max(200)).max(3).optional(),
     }),
   )
@@ -368,7 +368,7 @@ export const SkillImportDetailsSchema = SkillImportPreviewSchema.extend({
   installationTemplate: z.literal(true).optional(),
   cliPrograms: SkillCliProgramListSchema.optional(),
 });
-/** Skill as carried in a version-2 `.pibot` team file. */
+/** Skill as carried in a version-2 `.b4drobot` team file. */
 export const TeamSkillSchema = SkillDocumentSchema.extend({ enabled: z.boolean() });
 
 export type SkillParam = z.infer<typeof SkillParamSchema>;

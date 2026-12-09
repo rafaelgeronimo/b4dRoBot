@@ -1,5 +1,5 @@
-import { botPanelStyles as styles } from "@pibot/renderer-kit";
-import { Button, Icon, IconButton, type IconName, IconTile, type Tone } from "@pibot/ui";
+import { botPanelStyles as styles } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconButton, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type ReactNode, useRef, useState } from "react";
 import { menuKeys, useMenuPopover } from "./use-menu-popover.ts";
 

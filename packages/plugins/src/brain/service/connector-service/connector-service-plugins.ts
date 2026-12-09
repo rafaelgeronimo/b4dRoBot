@@ -5,7 +5,7 @@
 
 import { randomUUID } from "node:crypto";
 import { join, sep } from "node:path";
-import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 import type { PluginsRepo } from "../../../store/index.ts";
 import {
   type ConnectorPreview,
@@ -203,8 +203,8 @@ export async function previewImportStep(
         selectionId: string;
         sourceDigest: string;
         sourceKind: "json" | "plugin";
-        fileChanges?: import("@pibot/plugins-contract/full").ConnectorImportFileChanges;
-        broughtOver?: import("@pibot/plugins-contract/full").ConnectorImportOrigin;
+        fileChanges?: import("@b4drobot/plugins-contract/full").ConnectorImportFileChanges;
+        broughtOver?: import("@b4drobot/plugins-contract/full").ConnectorImportOrigin;
       }
     | undefined;
   if (source.kind === "selection") {
@@ -356,13 +356,13 @@ export async function importStep(
       !preview.plugin.applicationCard ||
       preview.plugin.skills.length)
   )
-    throw new RpcError(-32602, "pibot_application_package_required");
+    throw new RpcError(-32602, "b4drobot_application_package_required");
   if (
     preview.plugin?.application &&
     appPlatforms &&
     !appPlatforms.includes((this.deps.platform ?? process.platform) as "darwin" | "linux" | "win32")
   )
-    throw new RpcError(-32602, "pibot_application_unsupported_platform");
+    throw new RpcError(-32602, "b4drobot_application_unsupported_platform");
   const discovery = input.broughtOver ?? preview.discovery;
   const sourcePath = input.sourcePath ?? preview.discovery?.path;
   const finalized = finalizeConnectorPreview(

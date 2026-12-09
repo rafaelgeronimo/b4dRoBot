@@ -3,7 +3,7 @@ import { chmod, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { REFERENCE_TYPE, referenceDetails } from "../extensions/transcript-entries.ts";
 
 /** Custom type of the placeholder that replaces a purged reference entry. */
-export const REMOVED_REFERENCE_TYPE = "pibot_reference_removed";
+export const REMOVED_REFERENCE_TYPE = "b4drobot_reference_removed";
 const PLACEHOLDER =
   "[已删除的群参考资料 / Group reference removed: its content was deleted or is no longer available to this Bot.]";
 

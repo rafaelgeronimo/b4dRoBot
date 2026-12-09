@@ -1,7 +1,7 @@
-import { forwardCard } from "@pibot/client-core";
-import { type Message, messageForward } from "@pibot/protocol";
-import { useSettings } from "@pibot/renderer-kit";
-import { Chip, Icon, IconTile } from "@pibot/ui";
+import { forwardCard } from "@b4drobot/client-core";
+import { type Message, messageForward } from "@b4drobot/protocol";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Chip, Icon, IconTile } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import chatStyles from "../chat.module.css";
 import { Markdown } from "./Markdown.tsx";

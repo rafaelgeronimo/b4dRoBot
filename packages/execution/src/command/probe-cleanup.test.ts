@@ -24,7 +24,7 @@ vi.mock("../sandbox/sandbox-config.ts", async (importOriginal) => ({
 }));
 
 it("recovers an interrupted isolation probe only after proving its process group has gone", async () => {
-  const tempDir = await mkdtemp(join(tmpdir(), "pibot-probe-cleanup-"));
+  const tempDir = await mkdtemp(join(tmpdir(), "b4drobot-probe-cleanup-"));
   const onBackgroundDrain = vi.fn();
   const group = 748_230_001;
   let groupAlive = true;

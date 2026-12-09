@@ -6,9 +6,9 @@ import {
   RpcErrorCodes,
   SafeSecretSchema,
   validImageModelOptions,
-} from "@pibot/models-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
-import { normalizedThinking, SetupError } from "@pibot/renderer-kit";
+} from "@b4drobot/models-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
+import { normalizedThinking, SetupError } from "@b4drobot/renderer-kit";
 
 export const providerIdentity = (provider: Pick<Provider, "id" | "auth">) =>
   JSON.stringify([provider.id, provider.auth]);
@@ -175,4 +175,4 @@ export function validateCustom(input: unknown): CustomProvider {
   return parsed.data;
 }
 
-export { requirePeer, SetupError } from "@pibot/renderer-kit";
+export { requirePeer, SetupError } from "@b4drobot/renderer-kit";

@@ -12,7 +12,7 @@ import {
   RpcError,
   RpcErrorCodes,
   THUMBNAIL_BYTES,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { BrowserWindow, ipcMain, nativeImage, session, shell } from "electron";
 import { z } from "zod";
 
@@ -51,7 +51,7 @@ export function createAttachmentHost(options: {
     if (disposed || busy)
       throw new RpcError(RpcErrorCodes.attachmentConversion, "attachment_conversion_busy");
     busy = true;
-    const channel = `pibot:attachment-${randomUUID()}`;
+    const channel = `b4drobot:attachment-${randomUUID()}`;
     let window: BrowserWindow;
     try {
       window = new BrowserWindow({

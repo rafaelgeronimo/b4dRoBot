@@ -6,8 +6,8 @@ import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { startBrain } from "@pibot/brain";
-import { createPeer, Events, InboxItemSchema, Methods, type Port } from "@pibot/protocol";
+import { startBrain } from "@b4drobot/brain";
+import { createPeer, Events, InboxItemSchema, Methods, type Port } from "@b4drobot/protocol";
 import { capabilities, productCapabilityTools } from "../../brain-app/src/index.ts";
 import { createOrchestrationFactory } from "../../orchestration/src/index.ts";
 import { SkillsRepo } from "../../skills/src/store/index.ts";
@@ -26,7 +26,7 @@ export interface PhoneAudit {
   facts?: PhoneWriteFacts;
 }
 export async function startSettingsDesktop() {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-settings-probe-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-settings-probe-")));
   const dataDir = join(root, "data");
   const external = memoryPorts();
   const bridge = remoteKernelBridge(external.a);
@@ -88,7 +88,7 @@ export async function startSettingsDesktop() {
     await desktop.call("bots.create", { name: "Probe reviewer", description: "Probe reviewer" }),
   ];
   // A second connection only seeds one skill row; the brain owns every later write.
-  const db = new DatabaseSync(join(dataDir, "pibot.db"));
+  const db = new DatabaseSync(join(dataDir, "b4drobot.db"));
   db.exec("PRAGMA busy_timeout = 5000");
   const skill = new SkillsRepo(db).create({
     botId: main.id,
@@ -123,7 +123,7 @@ export async function startSettingsDesktop() {
         receipts,
         signal: lifetime.signal,
         active: () => lifetime.signal.throwIfAborted(),
-        self: () => ({ desktopId, desktopName: "Pi Bot", deviceId, deviceName: "Probe phone" }),
+        self: () => ({ desktopId, desktopName: "b4dRoBot", deviceId, deviceName: "Probe phone" }),
         update: async () => ({ ok: true as const }),
         // The settings probe never opens the Bot browser; no browser port is registered.
         browser: new PhoneBrowser({

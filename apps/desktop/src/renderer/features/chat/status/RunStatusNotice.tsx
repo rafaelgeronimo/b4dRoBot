@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { EventPayloads, Message } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { EventPayloads, Message } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import styles from "../chat.module.css";
 

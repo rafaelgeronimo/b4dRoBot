@@ -129,7 +129,7 @@ export async function inspectRetrySession(input: RetrySessionInput) {
         (entry) =>
           entry.id === boundary &&
           entry.type === "custom" &&
-          entry.customType === "pibot_retry_boundary",
+          entry.customType === "b4drobot_retry_boundary",
       )
     )
       throw new Error("retry_boundary_unavailable");

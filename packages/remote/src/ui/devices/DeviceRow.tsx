@@ -1,7 +1,7 @@
-import { isolationReasonText } from "@pibot/i18n";
-import type { DeviceView } from "@pibot/remote-contract";
-import { Overlay, SettingsLine, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile } from "@pibot/ui";
+import { isolationReasonText } from "@b4drobot/i18n";
+import type { DeviceView } from "@b4drobot/remote-contract";
+import { Overlay, SettingsLine, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { displaySecurityCode } from "../pairing/security-code.ts";
 import styles from "../settings/remote.module.css";

@@ -6,7 +6,7 @@ import {
   RunSchema,
   type RunStopCause,
   RunStopCauseSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";
 import { markEmptyCancelledWake } from "./empty-wake.ts";
@@ -51,7 +51,7 @@ function messageStatus(status: string): "done" | "error" | "aborted" {
 export class RunsRepo {
   constructor(private readonly db: DatabaseSync) {}
   /**
-   * When each Bot last started a run (chat, group, routine or dispatched work), for Pi's team list.
+   * When each Bot last started a run (chat, group, routine or dispatched work), for RoBot's team list.
    * Reads only the runs_bot_queue covering index (bot_id, status, created_at).
    */
   lastRunByBot(): Map<string, string> {

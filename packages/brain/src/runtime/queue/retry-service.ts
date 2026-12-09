@@ -5,7 +5,7 @@ import {
   RpcErrorCodes,
   type Run,
   recoverableChatRun,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -13,7 +13,7 @@ import {
   MessagesRepo,
   RunEventsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { inspectChatRecovery } from "../../conversations/chat/chat-recovery.ts";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
 import { continuationKey } from "../continuation/continuation-keys.ts";

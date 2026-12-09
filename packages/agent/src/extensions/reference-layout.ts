@@ -1,5 +1,5 @@
+import { type ImageContent, ImageContentSchema } from "@b4drobot/protocol-base";
 import type { ContextEvent } from "@earendil-works/pi-coding-agent";
-import { type ImageContent, ImageContentSchema } from "@pibot/protocol-base";
 import type { PromptContext } from "../core/types.ts";
 import { type ContextBlocks, contextChanges } from "./context-reference.ts";
 import { fitGroupHeader, PromptBudgetError } from "./group-header.ts";

@@ -1,6 +1,6 @@
-import { ChatFontSizeSchema } from "@pibot/protocol";
-import { useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Avatar, Button, type IconName, IconTile, SegmentedControl, type Tone } from "@pibot/ui";
+import { ChatFontSizeSchema } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Avatar, Button, type IconName, IconTile, SegmentedControl, type Tone } from "@b4drobot/ui";
 import { useState } from "react";
 import { AboutYouMenuItem } from "./AboutYouMenuItem.tsx";
 import { AppDialog } from "./AppDialog.tsx";

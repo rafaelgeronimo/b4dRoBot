@@ -1,7 +1,7 @@
 import type {
   PresentationLayoutId,
   PresentationThemeId,
-} from "@pibot/protocol-base/office-content";
+} from "@b4drobot/protocol-base/office-content";
 
 export const WIDTH = 12_192_000;
 export const HEIGHT = 6_858_000;

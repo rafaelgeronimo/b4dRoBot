@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/ui",
+  "name": "@b4drobot/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "exports": {

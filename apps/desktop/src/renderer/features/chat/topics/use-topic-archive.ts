@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcError } from "@pibot/protocol";
-import { actionError, useAction, useNavigation } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcError } from "@b4drobot/protocol";
+import { actionError, useAction, useNavigation } from "@b4drobot/renderer-kit";
 import { useRef } from "react";
 
 export function topicArchiveError(error: unknown): TranslationKey {

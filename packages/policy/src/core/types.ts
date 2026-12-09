@@ -13,10 +13,10 @@ import type {
   PermissionsSettings,
   Workplaces,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { WindowsUserPaths } from "../commands/windows-approval-shape.ts";
 
-export type PolicyStep = import("@pibot/protocol-base").PolicyStep;
+export type PolicyStep = import("@b4drobot/protocol-base").PolicyStep;
 
 export type Platform = "darwin" | "linux" | "win32";
 export type Decision = "allow" | "ask" | "deny";
@@ -54,7 +54,7 @@ export type PolicyRequest =
        * Required so a request built without it cannot silently skip "ask every time" or
        * "read only". Build it with `connectorCallRequest`.
        */
-      confirmationMode: import("@pibot/protocol-base").ConnectorConfirmationMode;
+      confirmationMode: import("@b4drobot/protocol-base").ConnectorConfirmationMode;
     }
   | { category: "read_messages"; target: string; scopeValid: boolean }
   | {
@@ -76,8 +76,8 @@ export type PolicyRequest =
   /** Hand one piece of work to an external agent Bot (`agent` = its display name). */
   | { category: "agent_delegation"; agent?: string }
   /**
-   * The default Pi manages Bots and groups ("list" reads metadata only). `mainDirect` is set by
-   * the kernel, never by the capability or the model: true only in Pi's own direct chat typed by
+   * The default RoBot manages Bots and groups ("list" reads metadata only). `mainDirect` is set by
+   * the kernel, never by the capability or the model: true only in RoBot's own direct chat typed by
    * the person on this computer. Absent or false is refused.
    */
   | {
@@ -87,15 +87,15 @@ export type PolicyRequest =
       acpCreate?: boolean;
     }
   /**
-   * The default Pi sends a message or task to another Bot or a group (`mainDirect` as above).
-   * `offerAutoApprove` (kernel-set) means Pi's "always" was remembered before the person could
+   * The default RoBot sends a message or task to another Bot or a group (`mainDirect` as above).
+   * `offerAutoApprove` (kernel-set) means RoBot's "always" was remembered before the person could
    * choose "auto-approve this task", so the card shows once more to offer it.
    */
   | { category: "work_dispatch"; mainDirect?: boolean; offerAutoApprove?: boolean }
   /**
-   * The default Pi checks for and repairs stuck state ("check" reads metadata only). `mainDirect`
+   * The default RoBot checks for and repairs stuck state ("check" reads metadata only). `mainDirect`
    * as above; `mustAsk` (kernel-set from the capability's own state check) marks a destructive
-   * repair whose card shows even under Pi's "always" level or YOLO. Absent counts as true.
+   * repair whose card shows even under RoBot's "always" level or YOLO. Absent counts as true.
    */
   | {
       category: "settings_change";
@@ -115,7 +115,7 @@ export type PolicyRequest =
     } & import("./memory-write.ts").MemoryWriteFacts)
   /** Reading the Bot's own memory notes reaches nothing new; no confirmation needed. */
   | { category: "memory_read"; groupOnly?: boolean }
-  /** A review note in Pi Bot's own database; reads and writes no files. */
+  /** A review note in b4dRoBot's own database; reads and writes no files. */
   | { category: "review" }
   /** Read data on the paired phone; the phone's own switches and consent decide. */
   | {
@@ -135,7 +135,7 @@ export type PolicyRequest =
       writePaths?: string[];
       outsideSandbox?: true;
       /**
-       * Maintainers 2026-11-14: present for a command whose network goes through Pi Bot's sandbox
+       * Maintainers 2026-11-14: present for a command whose network goes through b4dRoBot's sandbox
        * proxy (brain leaves it out on Windows, outside the sandbox and for Docker). A
        * local-network host the command names asks unless this run's user already allowed it.
        */
@@ -315,8 +315,8 @@ export interface EvaluationInput {
     host: string,
     signal: AbortSignal,
   ) => Promise<readonly { address: string; family: number }[] | undefined>;
-  /** Pi Bot's own active local/LAN service endpoints, which always stay hard-denied. */
-  pibotServiceEndpoints?: readonly { host: string; port: number }[];
+  /** b4dRoBot's own active local/LAN service endpoints, which always stay hard-denied. */
+  b4drobotServiceEndpoints?: readonly { host: string; port: number }[];
   /** Brain's facts on whether this call may leave the sandbox; never model input. */
   outsideSandbox?: import("./outside-sandbox.ts").OutsideSandboxFacts;
   /** Outside write paths remembered for a folder and program; brain facts only. */
@@ -349,7 +349,7 @@ export interface EvaluationInput {
   /** Trusted lexical/canonical deny roots supplied by brain from exec's sole sensitive list. */
   sensitiveReadRoots?: readonly string[];
   /**
-   * Pi Bot's data layout: other Bots' skills, memory and sessions sit under these roots and are
+   * b4dRoBot's data layout: other Bots' skills, memory and sessions sit under these roots and are
    * never this run's to read. Refusing them is the point — an approval card with "always allow"
    * would have handed another Bot's data over for good. `allowed` names the roots of the
    * current Bot and group that stay readable inside the same layout.
@@ -378,7 +378,7 @@ export interface EvaluationInput {
   /** Trusted local shell HOME when it is separate from the workspace. */
   commandHome?: string;
   /**
-   * The group's own artifact roots (`<primary>/.pibot/out`). Writing a file there is what
+   * The group's own artifact roots (`<primary>/.b4drobot/out`). Writing a file there is what
    * that run is for, so the "ask" level no longer asks; "never" still refuses.
    */
   groupOutputRoots?: readonly string[];
@@ -391,7 +391,7 @@ export interface EvaluationInput {
   /** Brain-selected, enabled local skill for this literal command. Allows only a script pin. */
   boundSkillScript?: { folder: string; dataDir: string };
   /**
-   * The Bot's own managed attachments folder. Pi Bot writes these files itself and names
+   * The Bot's own managed attachments folder. b4dRoBot writes these files itself and names
    * the path in the message, so reading one back is intrinsic app data, never a grant.
    */
   attachmentsRoot?: string;
@@ -413,7 +413,7 @@ export interface EvaluationInput {
   /** With `realpath`: the whole-path resolver of the same machine (see FileSystem.canonicalize). */
   canonicalize?: FileSystem["canonicalize"];
   /**
-   * Brain's protected write roots (exec's sensitive list and the Pi Bot data directory),
+   * Brain's protected write roots (exec's sensitive list and the b4dRoBot data directory),
    * used for outside writes and Windows command text warnings. A caller that supplies none cannot
    * show the per-call card, so its outside writes stay refused (`outside_workplace_write_denied`).
    */

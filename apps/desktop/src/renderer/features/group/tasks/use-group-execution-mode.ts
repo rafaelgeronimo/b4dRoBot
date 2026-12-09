@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { ExecutionMode, GroupExecutionSettings } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { ExecutionMode, GroupExecutionSettings } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 
 export function useGroupExecutionMode(peer: ChatPeer, groupId: string) {

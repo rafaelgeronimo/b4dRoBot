@@ -1,4 +1,4 @@
-import type { CapabilityToolGroup, CapabilityToolSpec } from "@pibot/protocol-base";
+import type { CapabilityToolGroup, CapabilityToolSpec } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**

@@ -5,16 +5,16 @@
  * that file stays about the brain child's lifecycle.
  */
 import { join } from "node:path";
-import { BRAIN_AUTH_ENV_NAMES } from "@pibot/agent/env";
+import { BRAIN_AUTH_ENV_NAMES } from "@b4drobot/agent/env";
 import {
   createBotBrowsers,
   createBrowserFrames,
   createBrowserLogins,
   rulesGuard,
-} from "@pibot/browser/host";
-import { createConnectorImportHost } from "@pibot/plugins/host";
-import { Events, type Methods, type Peer, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { withNamedRedaction } from "@pibot/secrets";
+} from "@b4drobot/browser/host";
+import { createConnectorImportHost } from "@b4drobot/plugins/host";
+import { Events, type Methods, type Peer, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { withNamedRedaction } from "@b4drobot/secrets";
 import { dialog, safeStorage } from "electron";
 import { browserPlatform } from "../browser-adapter/platform.ts";
 import { createTakeoverToolbars } from "../browser-adapter/takeover-toolbar.ts";

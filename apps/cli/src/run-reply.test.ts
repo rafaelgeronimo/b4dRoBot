@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { describe, expect, it, vi } from "vitest";
 import { committedReply } from "./run-reply.ts";
 

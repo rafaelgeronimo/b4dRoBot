@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Run and message retention can remove relationship evidence independently of the note.
 CREATE TRIGGER IF NOT EXISTS memory_graph_observation_delete AFTER DELETE ON memory_recall_observations
 WHEN OLD.used_at IS NOT NULL BEGIN

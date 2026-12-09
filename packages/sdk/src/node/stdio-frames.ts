@@ -1,5 +1,5 @@
 import type { Readable, Writable } from "node:stream";
-import { ACP_MAX_FRAME } from "@pibot/protocol/background";
+import { ACP_MAX_FRAME } from "@b4drobot/protocol/background";
 
 /** Geometric growth bounds both retained bytes and fragmentation metadata. */
 export async function* readAcpFrames(input: Readable) {

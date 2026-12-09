@@ -1,7 +1,7 @@
 import { lstat, mkdir, realpath } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { CustomProviderSchema, type ModelInfo } from "@b4drobot/protocol-base";
 import type { Api, ApiKeyAuth, Model } from "@earendil-works/pi-ai";
-import { CustomProviderSchema, type ModelInfo } from "@pibot/protocol-base";
 import {
   assertSupportedCredential,
   assertSupportedHeaders,
@@ -20,26 +20,26 @@ export function literalAuth(
   headers?: Record<string, string>,
 ): ApiKeyAuth {
   return {
-    name: "Pi Bot credential",
+    name: "b4dRoBot credential",
     async check({ signal }) {
       signal.throwIfAborted();
-      return enabled && (keyless || hasKey()) ? { type: "api_key", source: "Pi Bot" } : undefined;
+      return enabled && (keyless || hasKey()) ? { type: "api_key", source: "b4dRoBot" } : undefined;
     },
     async resolve({ credential, signal }) {
       signal.throwIfAborted();
       if (!enabled) return undefined;
       assertSupportedCredential(credential?.key);
       assertSupportedHeaders(headers);
-      if (credential?.key) return { auth: { apiKey: credential.key, headers }, source: "Pi Bot" };
+      if (credential?.key) return { auth: { apiKey: credential.key, headers }, source: "b4dRoBot" };
       // pi's HTTP clients require a nonempty apiKey even for Ollama. Header nulls suppress
       // the synthetic token on OpenAI/Anthropic wire requests; user headers take priority.
       return keyless
         ? {
             auth: {
-              apiKey: "pibot-keyless",
+              apiKey: "b4drobot-keyless",
               headers: { authorization: null, "x-api-key": null, ...headers },
             },
-            source: "Pi Bot keyless endpoint",
+            source: "b4dRoBot keyless endpoint",
           }
         : undefined;
     },

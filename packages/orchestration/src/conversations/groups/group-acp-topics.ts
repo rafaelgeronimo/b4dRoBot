@@ -1,7 +1,7 @@
 import { realpath, stat } from "node:fs/promises";
-import { abortable } from "@pibot/brain/orchestration-kit";
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
-import { BotsRepo, GroupAcpRepo, transaction } from "@pibot/storage";
+import { abortable } from "@b4drobot/brain/orchestration-kit";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, GroupAcpRepo, transaction } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** ACP only projects topic folders; the ordinary group's workspace policy/members stay untouched. */

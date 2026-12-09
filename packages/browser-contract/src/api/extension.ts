@@ -1,5 +1,5 @@
-import type { Params, Result } from "@pibot/protocol-base";
-import { BrowserHostMethods, IdSchema } from "@pibot/protocol-base";
+import type { Params, Result } from "@b4drobot/protocol-base";
+import { BrowserHostMethods, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const extensionMethodNames = [

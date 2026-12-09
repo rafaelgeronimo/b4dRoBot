@@ -9,7 +9,7 @@ import {
   RoutinePreauthSchema,
   SessionFileSchema,
   TimezoneSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { RoutineWaitCheckpointSchema } from "../runs/checkpoint.ts";
 import { KeepAwakeStatusSchema, PowerSupplySchema } from "../runs/runtime.ts";
@@ -21,14 +21,14 @@ import {
 } from "./app-triggers.ts";
 import { OnceTimeInputSchema } from "./once.ts";
 
-export * from "@pibot/protocol-base";
+export * from "@b4drobot/protocol-base";
 
 import {
   FilenamePatternSchema,
   IdSchema,
   PageSchema,
   WorkflowBindingSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 // Calendar semantics and minimum interval belong to scheduler; the boundary rejects malformed syntax.
 export const CronExpressionSchema = z
@@ -95,7 +95,7 @@ export const RoutineOutputFolderSchema = z
   );
 /**
  * Artifact folders: each run writes into `<primary>/<folder>/<period>/` and the next period
- * reads the previous one. `folder: null` is the default `.pibot/out/<task name>`; `period: auto`
+ * reads the previous one. `folder: null` is the default `.b4drobot/out/<task name>`; `period: auto`
  * follows the trigger (monthly / weekly / daily cron, otherwise daily).
  */
 export const RoutineOutputSchema = z.strictObject({

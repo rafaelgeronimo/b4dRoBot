@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
-import type { SkillCatalogItem } from "@pibot/skills-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
+import type { SkillCatalogItem } from "@b4drobot/skills-contract/full";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { skillError } from "./presentation.ts";
 

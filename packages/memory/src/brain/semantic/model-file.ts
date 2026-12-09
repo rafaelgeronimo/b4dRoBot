@@ -1,23 +1,30 @@
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
-import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
-import { basename, dirname, join } from "node:path";
+import { mkdir, readdir, readFile, rename, rm, stat } from "node:fs/promises";
+import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { open, type ZipFile } from "yauzl";
 
 export const builtinModelKey = "blink-multilingual-64m-int8-be9afd08";
-const artifact = "pibot-memory-blink-multilingual-64m-int8-be9afd08.zip";
-// The download site serves only versioned release folders. The file was uploaded under 0.1.4
-// while that release was being prepared (it shipped as 0.2.0) and stays there; later releases
-// keep pointing at it (the name and SHA-256 pin the content).
-export const builtinModelUrl = `https://pibot.space/downloads/0.1.4/${artifact}`;
-const artifactBytes = 47_484_246;
-const artifactSha = "52365ba0b716f8af5bc21d2807c1a7e4e7995827ba5e3d5d55bf500106392388";
-const entries = new Map([
-  ["config.json", 86],
-  ["model.safetensors", 64_000_088],
-  ["tokenizer.json", 11_647_800],
+// The author's own repository, pinned to one revision; size and SHA-256 pin the content.
+const revision = "be9afd08023ccaee679d5a8039c05dc16e3c6d38";
+export const builtinModelUrl = `https://huggingface.co/minishlab/blink-multilingual-64M-int8/resolve/${revision}/`;
+type Pin = { bytes: number; sha256: string };
+const pins = new Map<string, Pin>([
+  [
+    "model.safetensors",
+    {
+      bytes: 64_000_088,
+      sha256: "728507cfe6788644c6186c18d883c3804468cd14fa317d938a596c12b34df88d",
+    },
+  ],
+  [
+    "tokenizer.json",
+    {
+      bytes: 11_647_800,
+      sha256: "ef35c27d219591f17dede1e0c14f4c5b9ccf5240faad4b1bb24bcbf51470b97d",
+    },
+  ],
 ]);
 
 export type SemanticFailure =
@@ -41,102 +48,55 @@ export function semanticFailure(error: unknown): SemanticFailure {
   return "index";
 }
 
-export async function installedModel(path: string) {
+export async function installedModel(directory: string) {
   try {
-    return (await stat(path)).size === artifactBytes;
+    for (const [name, pin] of pins)
+      if ((await stat(join(directory, name))).size !== pin.bytes) return false;
+    return true;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     return false;
   }
 }
 
-async function verifyArtifact(path: string, signal: AbortSignal) {
+async function verifyFile(path: string, pin: Pin, signal: AbortSignal) {
   const hash = createHash("sha256");
   let bytes = 0;
   const input = createReadStream(path, { signal });
   for await (const chunk of input) {
     bytes += (chunk as Buffer).length;
-    if (bytes > artifactBytes) throw new SemanticError("checksum");
+    if (bytes > pin.bytes) throw new SemanticError("checksum");
     hash.update(chunk as Buffer);
   }
-  if (bytes !== artifactBytes || hash.digest("hex") !== artifactSha)
-    throw new SemanticError("checksum");
+  if (bytes !== pin.bytes || hash.digest("hex") !== pin.sha256) throw new SemanticError("checksum");
 }
 
-export async function readModel(archive: string, signal: AbortSignal) {
+/** Reads the model files, checking the very bytes that are about to be used. */
+export async function readModel(directory: string, signal: AbortSignal) {
   const files = new Map<string, Buffer>();
-  await verifyArtifact(archive, signal);
-  const zip = await new Promise<ZipFile>((resolve, reject) =>
-    open(
-      archive,
-      { lazyEntries: true, strictFileNames: true, validateEntrySizes: true },
-      (error, file) =>
-        error || !file ? reject(error ?? new SemanticError("checksum")) : resolve(file),
-    ),
-  );
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const seen = new Set<string>();
-      const aborted = () => reject(signal.reason);
-      signal.addEventListener("abort", aborted, { once: true });
-      const finish = (error?: unknown) => {
-        signal.removeEventListener("abort", aborted);
-        if (error) reject(error);
-        else resolve();
-      };
-      zip.once("error", finish);
-      zip.once("end", () =>
-        finish(seen.size === entries.size ? undefined : new SemanticError("checksum")),
-      );
-      zip.on("entry", (entry) => {
-        const name = entry.fileName;
-        if (seen.has(name) || entries.get(name) !== entry.uncompressedSize) {
-          finish(new SemanticError("checksum"));
-          return;
-        }
-        seen.add(name);
-        zip.openReadStream(entry, (error, stream) => {
-          if (error || !stream) {
-            finish(error ?? new SemanticError("checksum"));
-            return;
-          }
-          const read = async () => {
-            const data = Buffer.allocUnsafe(entry.uncompressedSize);
-            let position = 0;
-            for await (const chunk of stream) {
-              signal.throwIfAborted();
-              const piece = chunk as Buffer;
-              if (position + piece.length > data.length) throw new SemanticError("checksum");
-              piece.copy(data, position);
-              position += piece.length;
-            }
-            if (position !== data.length) throw new SemanticError("checksum");
-            files.set(name, data);
-            zip.readEntry();
-          };
-          void read().catch(finish);
-        });
-      });
-      if (signal.aborted) aborted();
-      else zip.readEntry();
-    });
-  } finally {
-    zip.close();
+  for (const [name, pin] of pins) {
+    const data = await readFile(join(directory, name), { signal });
+    if (data.length !== pin.bytes || createHash("sha256").update(data).digest("hex") !== pin.sha256)
+      throw new SemanticError("checksum");
+    files.set(name, data);
   }
   return files;
 }
 
 async function download(
   fetcher: typeof fetch,
+  url: string | undefined,
   source: string | undefined,
   destination: string,
+  limit: number,
   signal: AbortSignal,
 ) {
   let stream: Readable;
   if (source) stream = createReadStream(source, { signal });
   else {
     try {
-      const response = await fetcher(builtinModelUrl, { redirect: "error", signal });
+      // Hugging Face answers with a redirect to its file hosts; the SHA-256 is what is trusted.
+      const response = await fetcher(url ?? "", { credentials: "omit", signal });
       if (!response.ok || !response.body) throw new SemanticError("download");
       const reader = response.body.getReader();
       stream = Readable.from(
@@ -167,7 +127,7 @@ async function download(
   const cap = new Transform({
     transform(chunk: Buffer, _encoding, callback) {
       bytes += chunk.length;
-      callback(bytes > artifactBytes ? new SemanticError("checksum") : null, chunk);
+      callback(bytes > limit ? new SemanticError("checksum") : null, chunk);
     },
   });
   try {
@@ -181,29 +141,37 @@ async function download(
   }
 }
 
+/** `source` is a local folder holding the same files, for development. */
 export async function ensureModel(
-  archive: string,
+  directory: string,
   fetcher: typeof fetch,
   source: string | undefined,
   signal: AbortSignal,
 ) {
-  if (await installedModel(archive)) {
-    await verifyArtifact(archive, signal);
+  if (await installedModel(directory)) {
+    for (const [name, pin] of pins) await verifyFile(join(directory, name), pin, signal);
     return;
   }
-  await mkdir(dirname(archive), { recursive: true, mode: 0o700 });
+  await mkdir(directory, { recursive: true, mode: 0o700 });
   // A hard kill may leave a partial file. The brain owns this data directory exclusively.
-  const namePrefix = `${basename(archive)}.`;
-  for (const file of await readdir(dirname(archive))) {
-    if (file.startsWith(namePrefix) && /^[a-f0-9-]{36}\.part$/u.test(file.slice(namePrefix.length)))
-      await rm(join(dirname(archive), file), { force: true });
-  }
-  const part = `${archive}.${randomUUID()}.part`;
-  try {
-    await download(fetcher, source, part, signal);
-    await verifyArtifact(part, signal);
-    await rename(part, archive);
-  } finally {
-    await rm(part, { force: true });
+  for (const file of await readdir(directory))
+    if (file.endsWith(".part")) await rm(join(directory, file), { force: true });
+  for (const [name, pin] of pins) {
+    const target = join(directory, name);
+    const part = `${target}.${randomUUID()}.part`;
+    try {
+      await download(
+        fetcher,
+        new URL(name, builtinModelUrl).href,
+        source ? join(source, name) : undefined,
+        part,
+        pin.bytes,
+        signal,
+      );
+      await verifyFile(part, pin, signal);
+      await rename(part, target);
+    } finally {
+      await rm(part, { force: true });
+    }
   }
 }

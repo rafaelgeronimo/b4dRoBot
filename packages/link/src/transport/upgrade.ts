@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol-base";
+import type { Port } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { LinkError, MAX_FRAME, type RandomBytes, utf8 } from "../core/bytes.ts";
 import type { NoiseChannel } from "../noise/channel.ts";
@@ -38,7 +38,7 @@ const MAX_CANDIDATES = 256;
 const MAX_CANDIDATE_BYTES = 512 * 1024;
 const MAX_CANDIDATE_LIMIT = 128 * 1024;
 const MAX_NEGOTIATION_TIMEOUT = 120_000;
-const DIRECT_PROLOGUE = utf8("pibot-link-direct-v1");
+const DIRECT_PROLOGUE = utf8("b4drobot-link-direct-v1");
 
 const ValueParamsSchema = z.strictObject({ value: z.string() });
 const HintSchema = z.enum([

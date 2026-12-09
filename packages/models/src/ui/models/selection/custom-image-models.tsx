@@ -5,9 +5,9 @@ import {
   type ImageApi,
   ImageAspectRatioSchema,
   parseComfyWorkflow,
-} from "@pibot/models-contract/full";
-import { AppSelect, setupStyles as styles, useT } from "@pibot/renderer-kit";
-import { Button, IconTile, TextField } from "@pibot/ui";
+} from "@b4drobot/models-contract/full";
+import { AppSelect, setupStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile, TextField } from "@b4drobot/ui";
 import { useRef, useState } from "react";
 import detailStyles from "../providers/provider-detail.module.css";
 

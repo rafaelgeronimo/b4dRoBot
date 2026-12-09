@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, CloseButton } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton } from "@b4drobot/ui";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import styles from "./review-evidence.module.css";
 
@@ -150,7 +150,7 @@ export function EvidenceScreenshot({
       try {
         const link = document.createElement("a");
         link.href = url;
-        link.download = "pibot-evidence-redacted.png";
+        link.download = "b4drobot-evidence-redacted.png";
         link.click();
       } finally {
         URL.revokeObjectURL(url);

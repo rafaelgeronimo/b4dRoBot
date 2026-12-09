@@ -1,4 +1,4 @@
-import type { BrowserRemotePort } from "@pibot/browser-contract/full";
+import type { BrowserRemotePort } from "@b4drobot/browser-contract/full";
 import type { BrowserViewService } from "./browser-rpc.ts";
 
 /**

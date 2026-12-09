@@ -1,14 +1,14 @@
-import { type RequestPermissionParams, requestPermissionParams } from "@pibot/acp-schemas";
+import { type RequestPermissionParams, requestPermissionParams } from "@b4drobot/acp-schemas";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   answerPermission,
+  B4DROBOT_BRIDGE_GATED,
   type PermissionScope,
-  PIBOT_BRIDGE_GATED,
   TurnPermissionCalls,
 } from "./permission-bridge.ts";
 
 const { authorize, ask } = vi.hoisted(() => ({ authorize: vi.fn(), ask: vi.fn() }));
-vi.mock("@pibot/brain/kit", () => ({
+vi.mock("@b4drobot/brain/kit", () => ({
   auditText: (value: string) => value,
   authorizeDelegatedAction: authorize,
   askForUnmappedAction: ask,
@@ -44,7 +44,7 @@ const command = {
   kind: "execute",
   rawInput: { command: "echo ready" },
 } as const;
-const bridge = { toolCallId: "bridge", kind: "other", title: "mcp.pibot.browser_open" } as const;
+const bridge = { toolCallId: "bridge", kind: "other", title: "mcp.b4drobot.browser_open" } as const;
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -322,14 +322,14 @@ describe("ACP permission answers", () => {
     },
   );
 
-  it("recognizes an adapter-marked Pi Bot bridge approval by call ID", async () => {
+  it("recognizes an adapter-marked b4dRoBot bridge approval by call ID", async () => {
     const run = { ...scope(), unisolated: true };
     expect(
       run.announcedCalls.record({
         sessionUpdate: "tool_call",
         ...bridge,
         kind: "execute",
-        rawInput: { server: "pibot", tool: "browser_open" },
+        rawInput: { server: "b4drobot", tool: "browser_open" },
         _meta: { is_mcp_tool_call: true },
       }),
     ).toBe(true);
@@ -340,7 +340,7 @@ describe("ACP permission answers", () => {
       outcome: { outcome: "selected", optionId: "allow_once" },
     });
     expect(run.audit).toHaveBeenCalledExactlyOnceWith(
-      { allowed: true, reason: PIBOT_BRIDGE_GATED },
+      { allowed: true, reason: B4DROBOT_BRIDGE_GATED },
       "execute",
       true,
     );

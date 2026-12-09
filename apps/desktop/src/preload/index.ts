@@ -15,8 +15,8 @@ import {
   ProviderImportResultSchema,
   SKILL_DROP_CHANNEL,
   SKILL_DROP_MAX_FILES,
-} from "@pibot/protocol-base/desktop-bridge";
-import { DesktopBackgroundMethods } from "@pibot/routines-contract/desktop-bridge";
+} from "@b4drobot/protocol-base/desktop-bridge";
+import { DesktopBackgroundMethods } from "@b4drobot/routines-contract/desktop-bridge";
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import { liveIslandSupport } from "../shared/live-island.ts";
 import {
@@ -33,7 +33,7 @@ import { STARTUP_SNAPSHOT_CHANNEL, StartupSnapshotSchema } from "../shared/start
 import { SYSTEM_PROXY_CHANNEL, SYSTEM_PROXY_URL } from "../shared/system-proxy.ts";
 import { TITLE_OVERLAY_ARG } from "../shared/title-overlay.ts";
 
-contextBridge.exposeInMainWorld("pibotSkillDrop", async (files: File[]) => {
+contextBridge.exposeInMainWorld("b4drobotSkillDrop", async (files: File[]) => {
   if (!Array.isArray(files) || files.length < 1 || files.length > SKILL_DROP_MAX_FILES) return null;
   const paths = files.map((file) => webUtils.getPathForFile(file));
   if (paths.some((path) => !path)) return null;
@@ -41,7 +41,7 @@ contextBridge.exposeInMainWorld("pibotSkillDrop", async (files: File[]) => {
 });
 
 contextBridge.exposeInMainWorld(
-  "pibotStartup",
+  "b4drobotStartup",
   Object.freeze({
     /** Windows/Linux: main drew the window controls as an overlay (title strip needed). */
     titleOverlay: process.argv.includes(TITLE_OVERLAY_ARG),
@@ -49,7 +49,7 @@ contextBridge.exposeInMainWorld(
       const value: unknown = await ipcRenderer.invoke(STARTUP_SNAPSHOT_CHANNEL, "locale");
       return typeof value === "string" && value.length < 100 ? value : "en";
     },
-    // The first frame's strings, so the renderer paints before loading @pibot/i18n.
+    // The first frame's strings, so the renderer paints before loading @b4drobot/i18n.
     async labels() {
       return parseStartupLabels(await ipcRenderer.invoke(STARTUP_SNAPSHOT_CHANNEL, "labels"));
     },
@@ -79,7 +79,7 @@ contextBridge.exposeInMainWorld(
       assertStartupCacheCleared(await ipcRenderer.invoke(STARTUP_SNAPSHOT_CHANNEL, "clear"));
     },
     timing(value: { method: string; durationMs: number; ok: boolean }) {
-      ipcRenderer.send("pibot:startup-timing", value);
+      ipcRenderer.send("b4drobot:startup-timing", value);
     },
     // The first frame shows what the background is doing while the window attaches.
     onProgress(
@@ -115,7 +115,7 @@ contextBridge.executeInMainWorld({
         const receive = (event: MessageEvent) => {
           if (
             event.source !== window ||
-            event.data?.type !== "pibot:background-result" ||
+            event.data?.type !== "b4drobot:background-result" ||
             event.data.id !== id
           )
             return;
@@ -128,10 +128,10 @@ contextBridge.executeInMainWorld({
           reject(new Error("background_timeout"));
         }, 30_000);
         window.addEventListener("message", receive);
-        window.postMessage({ type: "pibot:background", id, method, params }, "*");
+        window.postMessage({ type: "b4drobot:background", id, method, params }, "*");
       });
     }
-    Object.defineProperty(window, "pibot", {
+    Object.defineProperty(window, "b4drobot", {
       value: Object.freeze({
         platform,
         liveIsland,
@@ -151,14 +151,14 @@ contextBridge.executeInMainWorld({
           const receive = (event: MessageEvent) => {
             if (
               event.source === window &&
-              (event.data === "pibot:port" || event.data?.type === "pibot:port") &&
+              (event.data === "b4drobot:port" || event.data?.type === "b4drobot:port") &&
               event.ports[0]
             ) {
               callback(event.ports[0], { scheduled: event.data?.scheduled === true });
             }
           };
           window.addEventListener("message", receive);
-          window.postMessage("pibot:request-port", "*");
+          window.postMessage("b4drobot:request-port", "*");
           return () => window.removeEventListener("message", receive);
         },
         // Bot browser overlay frames: one port per Bot, separate from the business port.
@@ -187,7 +187,7 @@ contextBridge.executeInMainWorld({
               const receive = (event: MessageEvent) => {
                 if (
                   event.source !== window ||
-                  event.data?.type !== "pibot:updates-result" ||
+                  event.data?.type !== "b4drobot:updates-result" ||
                   event.data.id !== id
                 )
                   return;
@@ -196,12 +196,12 @@ contextBridge.executeInMainWorld({
                 else reject(new Error("updates_unavailable"));
               };
               window.addEventListener("message", receive);
-              window.postMessage({ type: "pibot:updates", id, action }, "*");
+              window.postMessage({ type: "b4drobot:updates", id, action }, "*");
             });
           },
           onState(callback: (state: unknown) => void) {
             const receive = (event: MessageEvent) => {
-              if (event.source === window && event.data?.type === "pibot:updates-state")
+              if (event.source === window && event.data?.type === "b4drobot:updates-state")
                 callback(event.data.state);
             };
             window.addEventListener("message", receive);
@@ -214,7 +214,7 @@ contextBridge.executeInMainWorld({
             const receive = (event: MessageEvent) => {
               if (
                 event.source === window &&
-                event.data?.type === "pibot:system-proxy-result" &&
+                event.data?.type === "b4drobot:system-proxy-result" &&
                 event.data.id === id
               ) {
                 window.removeEventListener("message", receive);
@@ -222,7 +222,7 @@ contextBridge.executeInMainWorld({
               }
             };
             window.addEventListener("message", receive);
-            window.postMessage({ type: "pibot:system-proxy", id }, "*");
+            window.postMessage({ type: "b4drobot:system-proxy", id }, "*");
           });
         },
         exportLogs(): Promise<"saved" | "canceled" | "failed"> {
@@ -231,7 +231,7 @@ contextBridge.executeInMainWorld({
             const receive = (event: MessageEvent) => {
               if (
                 event.source === window &&
-                event.data?.type === "pibot:export-logs-result" &&
+                event.data?.type === "b4drobot:export-logs-result" &&
                 event.data.id === id
               ) {
                 window.removeEventListener("message", receive);
@@ -239,7 +239,7 @@ contextBridge.executeInMainWorld({
               }
             };
             window.addEventListener("message", receive);
-            window.postMessage({ type: "pibot:export-logs", id }, "*");
+            window.postMessage({ type: "b4drobot:export-logs", id }, "*");
           });
         },
       }),
@@ -264,9 +264,9 @@ const backgroundMethods = {
 };
 window.addEventListener("message", (event) => {
   if (event.source !== window) return;
-  if (event.data === "pibot:request-port") ipcRenderer.send("pibot:renderer-ready");
-  if (event.data === "pibot:first-screen-ready") ipcRenderer.send("pibot:first-screen-ready");
-  if (event.data?.type === "pibot:background") {
+  if (event.data === "b4drobot:request-port") ipcRenderer.send("b4drobot:renderer-ready");
+  if (event.data === "b4drobot:first-screen-ready") ipcRenderer.send("b4drobot:first-screen-ready");
+  if (event.data?.type === "b4drobot:background") {
     const { method, id, params } = event.data as { method: unknown; id: unknown; params: unknown };
     if (
       typeof method !== "string" ||
@@ -284,7 +284,7 @@ window.addEventListener("message", (event) => {
     }
     void ipcRenderer
       .invoke(
-        method === "app.restart" ? DESKTOP_RESTART_CHANNEL : "pibot:background",
+        method === "app.restart" ? DESKTOP_RESTART_CHANNEL : "b4drobot:background",
         method === "app.restart" ? params : { method, params },
       )
       .then((reply) => {
@@ -293,14 +293,14 @@ window.addEventListener("message", (event) => {
       })
       .catch(() => ({ ok: false, message: "background_request_failed" }))
       .then((reply) => {
-        window.postMessage({ type: "pibot:background-result", id, reply }, "*");
+        window.postMessage({ type: "b4drobot:background-result", id, reply }, "*");
       })
       .finally(() => {
         backgroundRequests--;
       });
   }
   if (
-    event.data?.type === "pibot:updates" &&
+    event.data?.type === "b4drobot:updates" &&
     typeof event.data.id === "string" &&
     event.data.id.length <= 64 &&
     updateRequests < 8
@@ -313,13 +313,13 @@ window.addEventListener("message", (event) => {
       .invoke(DESKTOP_UPDATES_CHANNEL, request.data)
       .then((state) => ({ ok: true, state: DesktopUpdateStateSchema.parse(state) }))
       .catch(() => ({ ok: false }))
-      .then((reply) => window.postMessage({ type: "pibot:updates-result", id, ...reply }, "*"))
+      .then((reply) => window.postMessage({ type: "b4drobot:updates-result", id, ...reply }, "*"))
       .finally(() => {
         updateRequests--;
       });
   }
   if (
-    event.data?.type === "pibot:system-proxy" &&
+    event.data?.type === "b4drobot:system-proxy" &&
     typeof event.data.id === "string" &&
     event.data.id.length <= 64
   ) {
@@ -330,23 +330,28 @@ window.addEventListener("message", (event) => {
         typeof value === "string" && SYSTEM_PROXY_URL.test(value) ? value : null,
       )
       .catch(() => null)
-      .then((result) => window.postMessage({ type: "pibot:system-proxy-result", id, result }, "*"));
+      .then((result) =>
+        window.postMessage({ type: "b4drobot:system-proxy-result", id, result }, "*"),
+      );
   }
-  if (event.data?.type === "pibot:export-logs" && typeof event.data.id === "string") {
+  if (event.data?.type === "b4drobot:export-logs" && typeof event.data.id === "string") {
     const id = event.data.id;
     void ipcRenderer
-      .invoke("pibot:export-logs")
+      .invoke("b4drobot:export-logs")
       .catch(() => "failed")
-      .then((result) => window.postMessage({ type: "pibot:export-logs-result", id, result }, "*"));
+      .then((result) =>
+        window.postMessage({ type: "b4drobot:export-logs-result", id, result }, "*"),
+      );
   }
 });
-ipcRenderer.on("pibot:port", (event, options: unknown) => {
+ipcRenderer.on("b4drobot:port", (event, options: unknown) => {
   const scheduled =
     !!options &&
     typeof options === "object" &&
     "scheduled" in options &&
     options.scheduled === true;
-  if (event.ports[0]) window.postMessage({ type: "pibot:port", scheduled }, "*", [event.ports[0]]);
+  if (event.ports[0])
+    window.postMessage({ type: "b4drobot:port", scheduled }, "*", [event.ports[0]]);
 });
 ipcRenderer.on(BROWSER_FRAME_CHANNEL, (event, value: unknown) => {
   const botId =
@@ -365,10 +370,10 @@ ipcRenderer.on(BROWSER_FRAME_CHANNEL, (event, value: unknown) => {
     );
   }
 });
-ipcRenderer.on("pibot:status", (_event, envelope: unknown) => {
-  window.postMessage({ type: "pibot:status", envelope }, "*");
+ipcRenderer.on("b4drobot:status", (_event, envelope: unknown) => {
+  window.postMessage({ type: "b4drobot:status", envelope }, "*");
 });
 ipcRenderer.on(DESKTOP_UPDATES_STATE_CHANNEL, (_event, value: unknown) => {
   const state = DesktopUpdateStateSchema.safeParse(value);
-  if (state.success) window.postMessage({ type: "pibot:updates-state", state: state.data }, "*");
+  if (state.success) window.postMessage({ type: "b4drobot:updates-state", state: state.data }, "*");
 });

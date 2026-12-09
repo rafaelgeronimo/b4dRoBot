@@ -3,7 +3,7 @@ import { BackgroundSettingsState, initialBackgroundSnapshot } from "./background
 
 /** Read the owner's preferences through the same bounded lifecycle as the settings page. */
 export function useBackgroundExitBehavior(): "stop" | "continue" | undefined {
-  const bridge = window.pibot?.background;
+  const bridge = window.b4drobot?.background;
   const [snapshot, setSnapshot] = useState(initialBackgroundSnapshot);
   useEffect(() => {
     setSnapshot(initialBackgroundSnapshot);

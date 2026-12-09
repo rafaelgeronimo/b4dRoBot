@@ -1,5 +1,5 @@
-import type { MethodResults } from "@pibot/models-contract/full";
-import { useRpc } from "@pibot/renderer-kit";
+import type { MethodResults } from "@b4drobot/models-contract/full";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 const lifetimeMs = 15_000;

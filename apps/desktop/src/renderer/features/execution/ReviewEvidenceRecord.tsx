@@ -1,6 +1,6 @@
-import type { ReviewSummary } from "@pibot/protocol";
-import { useRpc, useSettings, useT, WorkspaceContext } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ReviewSummary } from "@b4drobot/protocol";
+import { useRpc, useSettings, useT, WorkspaceContext } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useContext, useState } from "react";
 import { ReviewFindings } from "./ReviewFindings.tsx";
 import styles from "./review-evidence.module.css";

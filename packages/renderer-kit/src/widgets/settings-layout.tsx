@@ -1,4 +1,4 @@
-import { Icon, type IconName, IconTile, type Tone as TileTone } from "@pibot/ui";
+import { Icon, type IconName, IconTile, type Tone as TileTone } from "@b4drobot/ui";
 import { type MouseEvent, type ReactNode, useId, useState } from "react";
 import { useT } from "../settings/context.ts";
 import styles from "./settings-layout.module.css";

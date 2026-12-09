@@ -1,5 +1,5 @@
-import { unavailableErrnos, unavailableExecCodes } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/protocol";
+import { unavailableErrnos, unavailableExecCodes } from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/protocol";
 
 // Built-in argument/shape errors say which layer misread its input without quoting a value.
 const builtinErrors = new Set(["TypeError", "RangeError", "SyntaxError"]);

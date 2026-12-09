@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { DiffHunk, ReviewFinding } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { DiffHunk, ReviewFinding } from "@b4drobot/workspaces-contract/full";
 import { type CSSProperties, Fragment, memo, useEffect, useMemo, useRef, useState } from "react";
 import styles from "../changes.module.css";
 import { ChangesIcon } from "../icons.tsx";

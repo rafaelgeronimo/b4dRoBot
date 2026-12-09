@@ -1,4 +1,4 @@
-import type { DeliveryItem, ReportVerdict } from "@pibot/protocol-base";
+import type { DeliveryItem, ReportVerdict } from "@b4drobot/protocol-base";
 
 export function handoffReportVerdict(items: readonly DeliveryItem[]): ReportVerdict | undefined {
   const reports = items.flatMap((item) =>

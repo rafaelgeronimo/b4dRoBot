@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

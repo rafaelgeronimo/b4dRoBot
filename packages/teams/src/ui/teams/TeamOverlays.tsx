@@ -1,4 +1,4 @@
-import { useNavigation } from "@pibot/renderer-kit";
+import { useNavigation } from "@b4drobot/renderer-kit";
 import { ProfessionOverlay } from "../builtin/ProfessionOverlay.tsx";
 import { TemplatePreview } from "../builtin/TemplatePreview.tsx";
 import { TeamExport } from "./TeamExport.tsx";

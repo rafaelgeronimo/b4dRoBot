@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
+import type { ConnectorConnectionFactory } from "@b4drobot/protocol-base";
 import type { JsonSchemaType, JsonSchemaValidator } from "@modelcontextprotocol/client";
-import type { ConnectorConnectionFactory } from "@pibot/protocol-base";
 import { createJsonSchemaValidator } from "./adapter/json-schema-validator.ts";
 
 export function argumentValidator(): NonNullable<ConnectorConnectionFactory["validateArguments"]> {

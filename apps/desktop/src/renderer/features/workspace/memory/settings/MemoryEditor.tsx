@@ -1,6 +1,6 @@
-import type { Memory } from "@pibot/protocol";
-import { AppSelect, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { Memory } from "@b4drobot/protocol";
+import { AppSelect, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./memory-settings.module.css";
 

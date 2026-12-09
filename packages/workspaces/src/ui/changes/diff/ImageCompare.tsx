@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { ChangesImageSide } from "@pibot/workspaces-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { ChangesImageSide } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useState } from "react";
 import styles from "../changes.module.css";
 import { baseName, type ListFile } from "../model.ts";

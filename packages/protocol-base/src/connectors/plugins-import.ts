@@ -37,7 +37,7 @@ export const ClaudePluginComponentSchema = z.strictObject({
     "output-style",
     "theme",
     "workflow",
-    "pibot",
+    "b4drobot",
   ]),
   name: safeText,
   path: safeText.optional(),
@@ -72,12 +72,12 @@ export type ClaudePluginSkill = z.output<typeof ClaudePluginSkillSchema>;
 
 /** Host-only snapshot envelope. It contains metadata and MCP templates, never resource bodies. */
 export const ClaudePluginBundleSchema = z.strictObject({
-  pibotClaudePlugin: z.literal(1),
+  b4drobotClaudePlugin: z.literal(1),
   name: safeText,
   version: safeText,
   versionDeclared: z.boolean().optional(),
   description: safeText,
-  /** A Pi Bot application package is shown in Applications in addition to its runtime connection. */
+  /** A b4dRoBot application package is shown in Applications in addition to its runtime connection. */
   application: z.boolean().default(false),
   applicationId: z
     .string()

@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { basename, join, posix, win32 } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { containsPath } from "@pibot/policy";
-import { RunFileChangesRepo } from "@pibot/storage";
+import { containsPath } from "@b4drobot/policy";
+import { RunFileChangesRepo } from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import type { PersonalMemoryPort } from "./port.ts";
 

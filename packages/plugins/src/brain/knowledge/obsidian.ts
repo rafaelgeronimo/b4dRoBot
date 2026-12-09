@@ -2,7 +2,7 @@ import type { BigIntStats } from "node:fs";
 import { lstat, realpath } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { abortable } from "@pibot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 import {
   createFileTools,
   ExecError,
@@ -10,8 +10,8 @@ import {
   fileIdentity,
   matchesFileIdentity,
   samePathSpelling,
-} from "@pibot/execution";
-import { type KnowledgeConfig, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+} from "@b4drobot/execution";
+import { type KnowledgeConfig, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 import { extractLocalDocument, searchIndexedVault } from "./local-index.ts";
 
 // Local knowledge sources support Obsidian vaults and plain document folders (.md, .txt, .pdf,

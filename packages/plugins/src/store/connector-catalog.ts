@@ -6,9 +6,9 @@ import {
   ConnectorToolSchema,
   connectorAuditEvents,
   IdSchema,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo } from "@pibot/storage";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
+import { transaction } from "@b4drobot/storage";
 import type { ConnectorOperationsRepo } from "./connector-operations.ts";
 import {
   connectorConflict,

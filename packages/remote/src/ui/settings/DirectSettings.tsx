@@ -3,9 +3,9 @@ import {
   DEFAULT_STUN_URL,
   type RemoteDirect,
   StunUrlSchema,
-} from "@pibot/remote-contract";
-import { SettingsLine, SettingsRow, useT } from "@pibot/renderer-kit";
-import { Button, SegmentedControl, TextField } from "@pibot/ui";
+} from "@b4drobot/remote-contract";
+import { SettingsLine, SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl, TextField } from "@b4drobot/ui";
 import { useState } from "react";
 
 const BILIBILI_STUN_URL = AUTO_STUN_URLS[1];

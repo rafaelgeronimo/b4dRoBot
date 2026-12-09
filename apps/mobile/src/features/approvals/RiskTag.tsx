@@ -1,4 +1,4 @@
-import type { Approval } from "@pibot/protocol";
+import type { Approval } from "@b4drobot/protocol";
 import { Text } from "react-native";
 import { useSharedText, useText } from "../../runtime/context.tsx";
 import { type } from "../../theme/scale.ts";

@@ -1,5 +1,5 @@
-import type { SourceAccess } from "@pibot/execution/semantic";
-import { BotsRepo } from "@pibot/storage";
+import type { SourceAccess } from "@b4drobot/execution/semantic";
+import { BotsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import {

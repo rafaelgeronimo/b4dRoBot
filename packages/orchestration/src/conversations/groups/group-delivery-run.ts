@@ -1,6 +1,10 @@
 // A member corrects its persisted handoff contract inside the original run before any send-back.
-import { DeliveryRun, type ToolRunContext, type WorkflowRun } from "@pibot/brain/orchestration-kit";
-import { RpcError } from "@pibot/protocol-base";
+import {
+  DeliveryRun,
+  type ToolRunContext,
+  type WorkflowRun,
+} from "@b4drobot/brain/orchestration-kit";
+import { RpcError } from "@b4drobot/protocol-base";
 import type { GroupHandoffCheckCache } from "./group-handoff-cache.ts";
 import { lightweightHandoff } from "./group-handoff-check.ts";
 import { prepareHandoffCheck } from "./group-handoff-context.ts";

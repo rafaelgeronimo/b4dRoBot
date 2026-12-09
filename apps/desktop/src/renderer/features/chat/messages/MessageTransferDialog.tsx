@@ -1,7 +1,7 @@
-import { forwardCard } from "@pibot/client-core";
-import type { MessageTransferReceipt, MethodParams, MethodResults } from "@pibot/protocol";
-import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button, CloseButton, IconTile } from "@pibot/ui";
+import { forwardCard } from "@b4drobot/client-core";
+import type { MessageTransferReceipt, MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import type { SelectedMessage } from "./MessageActionsContext.tsx";
 import { HandoffPreview, TransferRecipients } from "./MessageTransferParts.tsx";

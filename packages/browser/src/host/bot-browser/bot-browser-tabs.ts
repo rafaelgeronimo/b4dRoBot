@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { BotBrowserOperations } from "../bot-browser.ts";
 import { proxyCredentials } from "../network.ts";
 import { noticePage } from "../page/notice-page.ts";

@@ -1,4 +1,4 @@
-import { decidePortable } from "@pibot/policy/portable";
+import { decidePortable } from "@b4drobot/policy/portable";
 import {
   MemoryCategorySchema,
   MemoryNoteSchema,
@@ -13,7 +13,7 @@ import {
   RpcError,
   type UserQuestion,
   UserQuestionSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import type { DesktopCallHandler } from "../transport/desktop-calls.ts";
 import { cleanJpegBase64 } from "./jpeg.ts";
@@ -30,7 +30,7 @@ const failures: Record<string, string> = {
   phone_consent_denied:
     "用户在手机上拒绝了这次读取，不要重试，除非用户要求 / The user declined on the phone; do not retry unless the user asks",
   phone_permission_denied:
-    "手机系统没有授予 Pi Bot 相应权限：请用户授予后重试 / The phone has not granted Pi Bot the system permission: ask the user to grant it, then retry",
+    "手机系统没有授予 b4dRoBot 相应权限：请用户授予后重试 / The phone has not granted b4dRoBot the system permission: ask the user to grant it, then retry",
   phone_media_not_found:
     "手机上找不到这一项，请重新用 phone_media 列出 / Not found on the phone; list again with phone_media",
   phone_sms_timeout: "等待期间没有收到验证码短信 / No verification code arrived in time",
@@ -89,7 +89,7 @@ export interface OfflineToolDeps {
 
 /**
  * Runs one tool call of an offline reply. Every call goes through the portable policy
- * first (hard rule 6, `@pibot/policy/portable`); only the phone's own capabilities, the choice
+ * first (hard rule 6, `@b4drobot/policy/portable`); only the phone's own capabilities, the choice
  * card and memory proposals exist. A name outside them is refused here as well, though the
  * computer's snapshot never offers one.
  */

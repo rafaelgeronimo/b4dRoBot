@@ -7,10 +7,10 @@ import type {
   ToolRunContext,
   UnattendedSendIntent,
   UnattendedSendLedger,
-} from "@pibot/brain/kit";
-import { migratedOutputPath, migrateLegacyOutputs } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
-import { containsPath } from "@pibot/policy";
+} from "@b4drobot/brain/kit";
+import { migratedOutputPath, migrateLegacyOutputs } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
+import { containsPath } from "@b4drobot/policy";
 import {
   type Message,
   type Routine,
@@ -25,7 +25,7 @@ import {
   type RoutineRun,
   type RoutineRunLedger,
   RoutineRunLedgerSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type LedgerRow, RoutineRunLedgerRepo, type RoutineRunsRepo } from "../../store/index.ts";
 import { fileFacts, listFiles, realDirectory } from "./files.ts";
 import { type LedgerFacts, ledgerText } from "./ledger-text.ts";
@@ -239,11 +239,11 @@ export class RoutineLedger implements UnattendedSendLedger {
     if (boundary.denyWriteRoots.some((root) => containsPath(root, folder, platform)))
       return skip("readonly");
     if (await linkedOnTheWay(boundary.primaryPath, folder)) return skip("outside_primary");
-    // Earlier periods move to `.pibot/out` before they are looked up (idempotent).
+    // Earlier periods move to `.b4drobot/out` before they are looked up (idempotent).
     await migrateLegacyOutputs(boundary.primaryPath, signal).catch(() => signal.throwIfAborted());
     const prior = this.deps.runs.previousPeriod(routine.id, key, record.scheduledFor);
     const priorFolder = prior ? this.context(prior.id)?.outputFolder : undefined;
-    // A period written before the move to `.pibot/out` is read from where it was moved.
+    // A period written before the move to `.b4drobot/out` is read from where it was moved.
     const movedFolder = priorFolder ? migratedOutputPath(priorFolder) : undefined;
     const previousFolder = priorFolder
       ? ((await realDirectory(priorFolder)) ??

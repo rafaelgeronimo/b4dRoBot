@@ -9,7 +9,7 @@ import {
   OfflineToolRecordSchema,
   OfflineUsageSchema,
   UserQuestionSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import type { LocalData } from "../storage/types.ts";
 

@@ -1,4 +1,4 @@
-import { dayDate, dayKey, shiftMonth, todoOnDay } from "@pibot/client-core";
+import { dayDate, dayKey, shiftMonth, todoOnDay } from "@b4drobot/client-core";
 import { useIsFocused } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";

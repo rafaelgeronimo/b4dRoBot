@@ -4,7 +4,7 @@ import {
   type BackgroundFailure,
   BackgroundFailureSchema,
   type BackgroundTask,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 const columns =

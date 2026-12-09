@@ -1,5 +1,5 @@
-import { activeRun, chatController, retryText } from "@pibot/client-core";
-import { createTranslator } from "@pibot/i18n";
+import { activeRun, chatController, retryText } from "@b4drobot/client-core";
+import { createTranslator } from "@b4drobot/i18n";
 import {
   type AgentErrorCode,
   type Bot,
@@ -10,7 +10,7 @@ import {
   type ModelInfo,
   type Port,
   RpcError,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { KeyboardEvent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -31,7 +31,7 @@ vi.mock("../../../../../../packages/renderer-kit/src/rpc/context.ts", async (imp
 vi.mock(
   "../../../../../../packages/renderer-kit/src/settings/context.ts",
   async (importOriginal) => {
-    const { createTranslator } = await import("@pibot/i18n");
+    const { createTranslator } = await import("@b4drobot/i18n");
     return {
       ...(await importOriginal<object>()),
       useT: () => createTranslator(context.language),
@@ -118,7 +118,7 @@ function fixture(history: Message[] = []) {
   const brain = createPeer(b, { methods: Methods, events: Events });
   const bot: Bot = {
     id: crypto.randomUUID(),
-    name: "Pi",
+    name: "RoBot",
     isMain: true,
     category: "chat",
     avatarShape: "blob",
@@ -524,19 +524,19 @@ describe("renderer", () => {
       await f.controller.start();
       context.peer = f.peer;
       context.language = language;
-      vi.stubGlobal("window", { pibot: { platform: "darwin" } });
+      vi.stubGlobal("window", { b4drobot: { platform: "darwin" } });
       const html = renderToStaticMarkup(
         <ComposerDraftProvider>
           <ChatScreen />
         </ComposerDraftProvider>,
       );
       const t = createTranslator(language);
-      expect(html).toContain(t("chat.hello", { name: "Pi" }));
+      expect(html).toContain(t("chat.hello", { name: "RoBot" }));
       expect(html).toContain(t("suggestion.plan"));
       expect(html).not.toContain("Test model");
       expect(html).toContain(t("appMenu.title"));
       expect(html).toContain(t("workspace.new"));
-      expect(html).not.toContain('title="Pi Bot"');
+      expect(html).not.toContain('title="b4dRoBot"');
     },
   );
   it.each(["win32", "linux"])(
@@ -546,14 +546,14 @@ describe("renderer", () => {
       f.data.models = [];
       await f.controller.start();
       context.peer = f.peer;
-      vi.stubGlobal("window", { pibot: { platform } });
+      vi.stubGlobal("window", { b4drobot: { platform } });
       const html = renderToStaticMarkup(
         <ComposerDraftProvider>
           <ChatScreen />
         </ComposerDraftProvider>,
       );
       // The Windows/Linux brand moved into the window title strip (main.tsx), out of the sidebar.
-      expect(html).not.toContain("Pi Bot</strong>");
+      expect(html).not.toContain("b4dRoBot</strong>");
       expect(html).toContain("去设置");
     },
   );
@@ -562,7 +562,7 @@ describe("renderer", () => {
     await f.controller.start();
     await f.controller.send("hello");
     context.peer = f.peer;
-    vi.stubGlobal("window", { pibot: { platform: "darwin" } });
+    vi.stubGlobal("window", { b4drobot: { platform: "darwin" } });
     expect(
       renderToStaticMarkup(
         <ComposerDraftProvider>
@@ -576,7 +576,7 @@ describe("renderer", () => {
           <ChatScreen />
         </ComposerDraftProvider>,
       ),
-    ).toContain('aria-label="Pi 正在回复…"');
+    ).toContain('aria-label="RoBot 正在回复…"');
     const assistant = f.data.history.at(-1) as Message;
     assistant.status = "error";
     assistant.errorCode = "auth_failed";

@@ -27,7 +27,7 @@ export async function createPrivateNetworkProxy(
   const approved = new URL(origin);
   const approvedHost = approved.hostname.replace(/^\[|\]$/g, "");
   const approvedPort = Number(approved.port || (approved.protocol === "https:" ? 443 : 80));
-  const username = "pibot";
+  const username = "b4drobot";
   const password = randomBytes(32).toString("hex");
   const authorization = Buffer.from(
     `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`,
@@ -97,14 +97,14 @@ export async function createPrivateNetworkProxy(
     }
   };
   const challenge =
-    'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="PiBot private network"\r\nConnection: close\r\nContent-Length: 0\r\n\r\n';
+    'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="B4dRoBot private network"\r\nConnection: close\r\nContent-Length: 0\r\n\r\n';
   const deny = (client: Duplex) =>
     client.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
   const server = createServer((req, res) => {
     if (!authenticated(req)) {
       res
         .writeHead(407, {
-          "Proxy-Authenticate": 'Basic realm="PiBot private network"',
+          "Proxy-Authenticate": 'Basic realm="B4dRoBot private network"',
           Connection: "close",
         })
         .end();

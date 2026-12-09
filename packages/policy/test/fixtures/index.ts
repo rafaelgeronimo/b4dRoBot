@@ -1,5 +1,5 @@
 import { pathToFileURL } from "node:url";
-import type { PermissionsSettings, Workplaces } from "@pibot/protocol-base";
+import type { PermissionsSettings, Workplaces } from "@b4drobot/protocol-base";
 import type { FileSystem, Platform, Policy } from "../../src/core/types.ts";
 import { createPolicy } from "../../src/index.ts";
 import { boundaryFixtures } from "./boundary.ts";

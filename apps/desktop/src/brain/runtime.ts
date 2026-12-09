@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { startBrain } from "@pibot/brain-app";
-import type { Port } from "@pibot/protocol";
+import { startBrain } from "@b4drobot/brain-app";
+import type { Port } from "@b4drobot/protocol";
 import type { BrainHost } from "./brain-host.ts";
 
 export interface BrainOptions {
@@ -31,7 +31,9 @@ export interface BrainOptions {
 export function startDesktopBrain(options: BrainOptions): ReturnType<typeof startBrain> {
   return startBrain({
     ...options,
-    ...(options.dev ? { embeddingArtifact: process.env.PIBOT_DEV_MEMORY_EMBEDDING_ARTIFACT } : {}),
+    ...(options.dev
+      ? { embeddingArtifact: process.env.B4DROBOT_DEV_MEMORY_EMBEDDING_ARTIFACT }
+      : {}),
     pluginDir: options.dev
       ? fileURLToPath(new URL("../plugins/", import.meta.url))
       : join(options.resourcesDir, "plugins"),

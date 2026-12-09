@@ -1,5 +1,5 @@
-import type { MethodResults } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import type { MethodResults } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 type VideoModels = MethodResults["videos.models"];

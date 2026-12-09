@@ -6,14 +6,14 @@ import {
   runnerDeviceId,
   signPhoneControl,
   unbase64,
-} from "@pibot/link";
-import type { EndpointRegistrySource } from "@pibot/protocol-base";
+} from "@b4drobot/link";
+import type { EndpointRegistrySource } from "@b4drobot/protocol-base";
 import {
   PHONE_CONTROL_TTL_MS,
   type PhoneControlGrant,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { RunnerControlRepo } from "../../store/runner-control.ts";
 import type { EndpointIdentity } from "../link/port.ts";
 import type { RemoteResources } from "../runtime/context.ts";

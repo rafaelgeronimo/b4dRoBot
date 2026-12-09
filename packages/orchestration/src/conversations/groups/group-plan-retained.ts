@@ -1,6 +1,6 @@
 // Completed step definitions come from the archive so replan prose cannot replay side effects.
-import { GroupPlanSchema } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@pibot/storage";
+import { GroupPlanSchema } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@b4drobot/storage";
 
 type Raw = Record<string, unknown>;
 const object = (value: unknown): value is Raw =>

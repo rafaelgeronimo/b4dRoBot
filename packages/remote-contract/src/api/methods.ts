@@ -1,4 +1,4 @@
-import { CapabilityManifestSchema, EndpointSessionEvents, IdSchema } from "@pibot/protocol-base";
+import { CapabilityManifestSchema, EndpointSessionEvents, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { RemoteBrowserMethods } from "./browser.ts";
 import { defaultRemoteDirect, RemoteDirectSchema, StunUrlSchema } from "./direct.ts";

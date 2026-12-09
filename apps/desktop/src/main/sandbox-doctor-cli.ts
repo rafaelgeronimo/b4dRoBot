@@ -7,7 +7,7 @@ void startSandboxDoctor(process.env, join(dirname(process.execPath), "..")).then
     process.exitCode = code;
   },
   () => {
-    process.stderr.write("pibot sandbox doctor: startup_failed\n");
+    process.stderr.write("b4drobot sandbox doctor: startup_failed\n");
     process.exitCode = 1;
   },
 );

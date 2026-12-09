@@ -1,4 +1,4 @@
-import { runErrorText } from "@pibot/client-core";
+import { runErrorText } from "@b4drobot/client-core";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import type { ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";

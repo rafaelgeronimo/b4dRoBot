@@ -1,12 +1,12 @@
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   ConnectorNetworkBlockedError,
   type DraftResolve,
   type DraftView,
   type PhoneDraftReview,
   RpcError,
-} from "@pibot/protocol-base";
-import { type DraftPayload, DraftsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { type DraftPayload, DraftsRepo, transaction } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import { externalRequest } from "../../core/external-request.ts";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";

@@ -1,4 +1,4 @@
-import type { GroupPlanCard, GroupPlanProgress, MethodParams } from "@pibot/protocol";
+import type { GroupPlanCard, GroupPlanProgress, MethodParams } from "@b4drobot/protocol";
 import { useRuntime } from "../../runtime/context.tsx";
 import type { Caller } from "../chat/controls/scope.ts";
 import { useRemoteValue } from "../chat/controls/use-remote-value.ts";

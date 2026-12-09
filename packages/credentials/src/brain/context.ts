@@ -1,6 +1,6 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
-import type { Approval } from "@pibot/credentials-contract/full";
-import type { AuditRepo } from "@pibot/storage";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import type { Approval } from "@b4drobot/credentials-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
 
 /** A saved-account service has no authority to enqueue, execute or widen runtime permissions. */
 export interface CredentialContext {

@@ -1,4 +1,4 @@
-import type { Approval, EventPayloads, ToolCallRecord } from "@pibot/protocol";
+import type { Approval, EventPayloads, ToolCallRecord } from "@b4drobot/protocol";
 
 export type RunActivityEvent = Exclude<EventPayloads["chat.activity"], { phase: "clear" }>;
 export type LiveRunActivity = RunActivityEvent & { startedAt: number };

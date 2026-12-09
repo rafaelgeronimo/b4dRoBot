@@ -1,4 +1,4 @@
-import type { ClaudePluginComponent } from "@pibot/protocol-base";
+import type { ClaudePluginComponent } from "@b4drobot/protocol-base";
 
 /**
  * One policy table drives both host preview/exclusion and brain final validation.
@@ -62,10 +62,10 @@ export const unsupportedClaudePluginComponents = [
     experimentalFields: [],
   },
   {
-    path: "pibot.json",
-    kind: "pibot",
+    path: "b4drobot.json",
+    kind: "b4drobot",
     reason: "not-supported",
-    manifestFields: ["pibot.json"],
+    manifestFields: ["b4drobot.json"],
     experimentalFields: [],
   },
 ] as const satisfies readonly {

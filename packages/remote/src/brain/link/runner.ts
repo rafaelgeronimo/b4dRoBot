@@ -20,7 +20,7 @@ import {
   runnerRoomKey,
   safetyCode,
   unbase64,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import type { RemoteLinkPort } from "./port.ts";
 import { runnerNetwork } from "./runner-network.ts";
 import type { LinkNetwork } from "./socket.ts";

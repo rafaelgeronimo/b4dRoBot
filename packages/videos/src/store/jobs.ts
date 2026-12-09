@@ -4,8 +4,8 @@ import {
   IdSchema,
   VideoApiSchema,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol-base";
-import { VideoErrorSchema, VideoJobSchema, VideoStatusSchema } from "@pibot/videos-contract";
+} from "@b4drobot/protocol-base";
+import { VideoErrorSchema, VideoJobSchema, VideoStatusSchema } from "@b4drobot/videos-contract";
 import { z } from "zod";
 
 export const WorkspaceIntentSchema = z.strictObject({

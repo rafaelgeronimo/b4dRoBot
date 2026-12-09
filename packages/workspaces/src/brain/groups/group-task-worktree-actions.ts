@@ -1,8 +1,8 @@
 import { join } from "node:path";
-import type { WorkspaceGroups as GroupService } from "@pibot/brain/kit";
-import { managedIdentity } from "@pibot/execution";
-import { transaction } from "@pibot/storage";
-import { ManagedWorktreeSchema, type MethodParams } from "@pibot/workspaces-contract/full";
+import type { WorkspaceGroups as GroupService } from "@b4drobot/brain/kit";
+import { managedIdentity } from "@b4drobot/execution";
+import { transaction } from "@b4drobot/storage";
+import { ManagedWorktreeSchema, type MethodParams } from "@b4drobot/workspaces-contract/full";
 import { preserveManagedFailure } from "../managed/managed-failure.ts";
 import type { ManagedResourcePorts } from "../managed/managed-resource-ports.ts";
 import { managedError, primaryManagedScope } from "../managed/managed-resource-ports.ts";
@@ -103,7 +103,7 @@ export class GroupTaskWorktreeActions {
       tree.path,
       tree.commonDir,
       member.integrationPath,
-      join(tree.sourcePath, ".pibot", "wt"),
+      join(tree.sourcePath, ".b4drobot", "wt"),
     ];
     await this.ports.assertIdle(scope, paths, signal);
     if (await this.ports.referenced(tree.path, signal)) managedError("worktree_bound", "busy");

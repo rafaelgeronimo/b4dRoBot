@@ -1,4 +1,4 @@
-import { useT } from "@pibot/renderer-kit";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "./office.module.css";
 
 const warningKeys = {

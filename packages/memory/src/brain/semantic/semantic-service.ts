@@ -1,13 +1,13 @@
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   type KernelMethodParams,
   type MemoryOwner,
   type MemorySemanticStatus,
   RpcError,
-} from "@pibot/protocol-base";
-import { AuditRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { AuditRepo, BotsRepo } from "@b4drobot/storage";
 import {
   builtinModelKey,
   ensureModel,
@@ -27,7 +27,7 @@ export class SemanticMemory {
   readonly vectors: VectorStore;
   private readonly database: string | null;
   private readonly worker = new MemoryWorker();
-  private readonly archive: string;
+  private readonly modelDir: string;
   private readonly lifetime = new AbortController();
   private readonly audit: AuditRepo;
   private timer?: ReturnType<typeof setTimeout>;
@@ -47,7 +47,7 @@ export class SemanticMemory {
     private readonly localFile?: string,
   ) {
     this.database = ctx.db.location("main");
-    this.archive = join(ctx.dataDir, "memory-models", `${builtinModelKey}.zip`);
+    this.modelDir = join(ctx.dataDir, "memory-models", builtinModelKey);
     this.vectors = new VectorStore(ctx.db);
     this.audit = new AuditRepo(ctx.db, ctx.redactor);
   }
@@ -171,8 +171,8 @@ export class SemanticMemory {
         detail: { actor: "user", reasonCode: "memory_model_download" },
       });
       if (params.action === "retry" && previous.source === "builtin" && !this.loaded)
-        await rm(this.archive, { force: true });
-      await ensureModel(this.archive, this.ctx.fetch, this.localFile, signal);
+        await rm(this.modelDir, { recursive: true, force: true });
+      await ensureModel(this.modelDir, this.ctx.fetch, this.localFile, signal);
     }
     this.downloading = false;
     await this.load(signal);
@@ -215,8 +215,8 @@ export class SemanticMemory {
   private async load(signal: AbortSignal) {
     if (this.loaded && this.worker.running) return;
     const version = this.configuration;
-    if (!(await installedModel(this.archive))) throw new SemanticError("download");
-    const loaded = await this.worker.work("load", { archive: this.archive }, signal);
+    if (!(await installedModel(this.modelDir))) throw new SemanticError("download");
+    const loaded = await this.worker.work("load", { directory: this.modelDir }, signal);
     if (version === this.configuration) this.loaded = loaded;
   }
 

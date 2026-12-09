@@ -1,11 +1,11 @@
-import { imageRunErrorText } from "@pibot/i18n";
+import { imageRunErrorText } from "@b4drobot/i18n";
 import {
   type ImageGenerationResults,
   imageGenerationResultCounts,
   type Message,
-} from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 import { ImagePreview } from "./MessageAttachments.tsx";
 import styles from "./message-image-results.module.css";

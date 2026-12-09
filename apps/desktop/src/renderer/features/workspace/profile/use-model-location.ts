@@ -1,5 +1,5 @@
-import type { Provider } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { Provider } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 
 export function isLoopbackModelUrl(value: string) {

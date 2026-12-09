@@ -13,8 +13,8 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { createBackgroundHeartbeat } from "@pibot/sdk/node";
+} from "@b4drobot/protocol";
+import { createBackgroundHeartbeat } from "@b4drobot/sdk/node";
 import { z } from "zod";
 import { encodeFrameWire } from "../browser-frames/browser-frames-wire.ts";
 import { createBackgroundAcp } from "./background-acp.ts";

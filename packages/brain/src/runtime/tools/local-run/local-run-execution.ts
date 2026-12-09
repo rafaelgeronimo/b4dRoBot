@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { ExecError } from "@pibot/execution";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { ExecError } from "@b4drobot/execution";
 import {
   applyRoutineAutoApprove,
   containsPath,
@@ -10,9 +10,9 @@ import {
   secretWriteOutDenied,
   WINDOWS_ORDINARY_COMMAND,
   WINDOWS_READ_ONLY,
-} from "@pibot/policy";
-import { type Approval, officeRenderOutputPath } from "@pibot/protocol-base";
-import { SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/policy";
+import { type Approval, officeRenderOutputPath } from "@b4drobot/protocol-base";
+import { SettingsRepo } from "@b4drobot/storage";
 import { auditAutoAllow, isAutoAllowed } from "../../../core/auto-allow.ts";
 import type { PreparedTool } from "../../../core/local-types.ts";
 import { runPermissionScope } from "../../../core/run-permissions.ts";

@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import type { GitIdentity } from "@pibot/workspaces-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import type { GitIdentity } from "@b4drobot/workspaces-contract/full";
 import { useState } from "react";
 import { GitInstallCard } from "../../git/GitInstallCard.tsx";
 import styles from "../changes.module.css";

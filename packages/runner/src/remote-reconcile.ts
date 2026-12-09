@@ -1,11 +1,11 @@
-import type { RunCommandOptions } from "@pibot/execution";
+import type { RunCommandOptions } from "@b4drobot/execution";
 import {
   RpcError,
   RpcErrorCodes,
   RunnerBackgroundPageSchema,
   RunnerBackgroundSnapshotSchema,
   RunnerBackgroundSnapshotsSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { confirmBackgroundReconciliation, remoteJob } from "./remote-jobs.ts";
 import type { issueKey, RemoteDeps, Snapshot } from "./remote-state.ts";
 

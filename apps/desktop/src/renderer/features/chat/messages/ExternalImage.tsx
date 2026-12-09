@@ -1,5 +1,5 @@
-import { useRpc, useT, waitRpc } from "@pibot/renderer-kit";
-import { CloseButton } from "@pibot/ui";
+import { useRpc, useT, waitRpc } from "@b4drobot/renderer-kit";
+import { CloseButton } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../composer/attachments.module.css";
 

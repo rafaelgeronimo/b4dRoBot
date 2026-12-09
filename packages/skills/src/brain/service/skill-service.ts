@@ -1,6 +1,10 @@
 import { basename, join, relative, sep } from "node:path";
-import type { SkillPromptEntry } from "@pibot/agent";
-import type { BuiltinMethodsPort, CapabilityContext, SkillInventoryItem } from "@pibot/brain/kit";
+import type { SkillPromptEntry } from "@b4drobot/agent";
+import type {
+  BuiltinMethodsPort,
+  CapabilityContext,
+  SkillInventoryItem,
+} from "@b4drobot/brain/kit";
 import {
   copyScannedSkillPackage,
   folderEntries,
@@ -19,8 +23,8 @@ import {
   skillSlug,
   storedParams,
   storedWorkflow,
-} from "@pibot/brain/kit";
-import { isSafeSecretEnvName } from "@pibot/execution";
+} from "@b4drobot/brain/kit";
+import { isSafeSecretEnvName } from "@b4drobot/execution";
 import {
   type MethodParams,
   RpcError,
@@ -46,8 +50,8 @@ import {
   type SkillUpdateState,
   type TeamSkill,
   withProgressDeadline,
-} from "@pibot/skills-contract/full";
-import { AuditRepo, BotsRepo, GroupsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { AuditRepo, BotsRepo, GroupsRepo, transaction } from "@b4drobot/storage";
 import {
   BuiltinSkillsRepo,
   GroupSkillsRepo,
@@ -101,7 +105,7 @@ type SkillDeps = Pick<
         Pick<CapabilityContext["local"]["deps"], "env" | "userHome" | "tempDir" | "resourcesDir">
       >;
   };
-  /** Programs Pi Bot installed count as found, and installable ones are offered on the card. */
+  /** Programs b4dRoBot installed count as found, and installable ones are offered on the card. */
   tools?: SkillToolLookup;
   roleSkillLabels?: (botId: string, name: string, description: string) => SkillLabels | undefined;
   builtinMethods?: (
@@ -754,7 +758,7 @@ export class SkillService {
       onActivity?: () => void;
       /** Supporting files written in the editor (text or uploads), saved the same way. */
       fileChanges?: readonly SkillFileChange[];
-      /** Preferred folder name (a `.pibot` package's own); falls back to one made from the name. */
+      /** Preferred folder name (a `.b4drobot` package's own); falls back to one made from the name. */
       folder?: string;
       /** Recheck the originating run after the serialized/file-write waits. */
       assertCurrent?: () => void;
@@ -925,7 +929,7 @@ export class SkillService {
                 this.updateScope,
                 created.id,
                 {
-                  // Source versions may be semantic strings; Pi Bot's workflow counter is separate.
+                  // Source versions may be semantic strings; b4dRoBot's workflow counter is separate.
                   sourceVersion:
                     packageDocument.sourceVersion ??
                     (packageDocument.version === undefined
@@ -1438,7 +1442,7 @@ export class SkillService {
     // An open profile panel shows "last used"; without an event it stays at "never".
     this.changed(record.botId, "updated", record.id);
   }
-  /** Every skill of a Bot for a `.pibot` v2 file; unreadable files are skipped, not invented. */
+  /** Every skill of a Bot for a `.b4drobot` v2 file; unreadable files are skipped, not invented. */
   async exportDocuments(botId: string): Promise<TeamSkill[]> {
     const skills: TeamSkill[] = [];
     for (const record of this.repo.forExport(botId)) {
@@ -1451,7 +1455,7 @@ export class SkillService {
     return skills;
   }
   /**
-   * `.pibot` v3: every skill of a Bot with its supporting files, read without following
+   * `.b4drobot` v3: every skill of a Bot with its supporting files, read without following
    * links (the same reader as a folder import). An unreadable skill is skipped, not invented.
    */
   exportPackages(

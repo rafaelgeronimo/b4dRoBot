@@ -1,4 +1,4 @@
-import type { TranslationKey, TranslationVars } from "@pibot/i18n";
+import type { TranslationKey, TranslationVars } from "@b4drobot/i18n";
 import {
   RpcError,
   RpcErrorCodes,
@@ -6,7 +6,7 @@ import {
   type SkillParam,
   type SkillSource,
   type WorkflowSummary,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 type T = (key: TranslationKey, vars?: TranslationVars) => string;
 

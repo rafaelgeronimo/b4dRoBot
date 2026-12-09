@@ -1,6 +1,6 @@
-import { defaultModelFor, type ModelInfo, type Provider } from "@pibot/models-contract/full";
-import { setupStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { defaultModelFor, type ModelInfo, type Provider } from "@b4drobot/models-contract/full";
+import { setupStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useMemo, useState } from "react";
 import detailStyles from "./provider-detail.module.css";
 

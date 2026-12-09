@@ -4,8 +4,8 @@ import {
   RECEIPT_FILES,
   type ReceiptBuckets,
   type RunReceipt,
-} from "@pibot/protocol-base";
-import type { ReceiptAuditRow } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { ReceiptAuditRow } from "@b4drobot/storage";
 
 /** Counts per key; the receipt keeps the largest few and folds the rest into `others`. */
 export class Tally {

@@ -8,7 +8,7 @@ import { z } from "zod";
  * directory, so it also survives the brain going away; removed on restore, on "clear
  * browsing data" and when the user closes the tabs. Only http(s) pages are kept.
  */
-export const SLEEP_FILE = "pibot-tabs.json";
+export const SLEEP_FILE = "b4drobot-tabs.json";
 /** Older lists are dropped: reopening yesterday's pages would surprise more than help. */
 const MAX_AGE_MS = 12 * 60 * 60 * 1000;
 const MAX_TABS = 8;

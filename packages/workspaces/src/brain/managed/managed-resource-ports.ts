@@ -1,7 +1,7 @@
-import type { RunChangesPort } from "@pibot/brain/kit";
-import type { ExecOptions, ExecutionTarget } from "@pibot/execution";
-import type { ManagedRecord } from "@pibot/storage";
-import { type ChangesTarget, RpcError, RpcErrorCodes } from "@pibot/workspaces-contract/full";
+import type { RunChangesPort } from "@b4drobot/brain/kit";
+import type { ExecOptions, ExecutionTarget } from "@b4drobot/execution";
+import type { ManagedRecord } from "@b4drobot/storage";
+import { type ChangesTarget, RpcError, RpcErrorCodes } from "@b4drobot/workspaces-contract/full";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 
 export type ManagedAction =

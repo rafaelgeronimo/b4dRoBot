@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type FolderSelection, FolderSelectionSchema } from "@pibot/protocol-base";
+import { type FolderSelection, FolderSelectionSchema } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export const homeSelection: FolderSelection = { primary: "home", readonly: [] };

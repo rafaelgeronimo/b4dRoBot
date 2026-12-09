@@ -1,18 +1,23 @@
-import type { LocalToolResult } from "@pibot/agent";
-import { boundFileDiff, ExecError, pingLocalHost, readLocalNetworkState } from "@pibot/execution";
-import { privateNetworkHost } from "@pibot/policy";
-import { connectionNeedsUser, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { ChatNoticesRepo } from "@pibot/storage";
-import { executeBrowser, executeBrowserLogin } from "@pibot/tools/browser";
+import type { LocalToolResult } from "@b4drobot/agent";
+import {
+  boundFileDiff,
+  ExecError,
+  pingLocalHost,
+  readLocalNetworkState,
+} from "@b4drobot/execution";
+import { privateNetworkHost } from "@b4drobot/policy";
+import { connectionNeedsUser, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { ChatNoticesRepo } from "@b4drobot/storage";
+import { executeBrowser, executeBrowserLogin } from "@b4drobot/tools/browser";
 import {
   executeBackgroundCommand,
   executeRunCommand,
   executeWriteStdin,
-} from "@pibot/tools/command";
-import { executeFileTool } from "@pibot/tools/files";
-import { executePatch } from "@pibot/tools/patch";
-import { revealInFolder } from "@pibot/tools/reveal";
-import { executeWebFetch, readBlockedPage } from "@pibot/tools/web";
+} from "@b4drobot/tools/command";
+import { executeFileTool } from "@b4drobot/tools/files";
+import { executePatch } from "@b4drobot/tools/patch";
+import { revealInFolder } from "@b4drobot/tools/reveal";
+import { executeWebFetch, readBlockedPage } from "@b4drobot/tools/web";
 import { sendFiles } from "../../conversations/attachments/send-files.ts";
 import { executePersonalTodo } from "../../conversations/bots/personal-todos.ts";
 import { readMessages } from "../../conversations/chat/read-messages.ts";
@@ -548,8 +553,8 @@ export async function executeTool(
 }
 
 /**
- * Maintainers 2026-11-14: network state and a ping to an allowed local device, run by Pi Bot itself
- * with fixed arguments (`@pibot/execution`). Policy already judged the call: state is read-only,
+ * Maintainers 2026-11-14: network state and a ping to an allowed local device, run by b4dRoBot itself
+ * with fixed arguments (`@b4drobot/execution`). Policy already judged the call: state is read-only,
  * and a ping host passed its ask-each-time card for this run.
  */
 async function localNetwork(

@@ -7,8 +7,8 @@ import type {
   GroupExecutionMethods,
   GroupPlanMethods,
   ReviewExecutionMethods,
-} from "@pibot/protocol-base";
-import { DEFAULT_EXECUTION_LIMITS } from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import { DEFAULT_EXECUTION_LIMITS } from "@b4drobot/protocol-base";
 import type { MethodParams, MethodResults } from "../../src/aggregate/api.ts";
 import type { FileCheckpointMethods, ManagedWorktreeMethods } from "../../src/index.ts";
 

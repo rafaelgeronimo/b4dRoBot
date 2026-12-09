@@ -1,4 +1,4 @@
-import { type IconName, IconTile, Switch, type Tone } from "@pibot/ui";
+import { type IconName, IconTile, Switch, type Tone } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import styles from "../shell/routines.module.css";
 

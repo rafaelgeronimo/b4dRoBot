@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { basename, join, resolve } from "node:path";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   boundFileDiff,
   canonicalPath,
@@ -10,7 +10,7 @@ import {
   ExecError,
   resolveDockerConnection,
   sensitiveReadBoundary,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   applyYolo,
   automaticOutsidePatterns,
@@ -27,21 +27,21 @@ import {
   skillInterpreterRuntime,
   skillTokenScript,
   windowsSkillScript,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   CHAT_SEARCH_TARGET,
   type ResolvedWorkplace,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
   GroupsRepo,
   GroupTasksRepo,
   SettingsRepo,
-} from "@pibot/storage";
-import { backgroundInputScope } from "@pibot/tools/command";
+} from "@b4drobot/storage";
+import { backgroundInputScope } from "@b4drobot/tools/command";
 import { messageScope } from "../../conversations/chat/read-messages.ts";
 import { abortable } from "../../core/abort.ts";
 import { auditText } from "../../core/audit-fields.ts";
@@ -235,7 +235,7 @@ async function prepareToolCurrent(
       ? verifiedPolicyWorkspacePaths(context, resolved)
       : undefined;
   // An external agent's request is judged with the HOME the agent really uses, so `~` on
-  // its approval card names the user's folder, not the Bot's home inside Pi Bot's data.
+  // its approval card names the user's folder, not the Bot's home inside b4dRoBot's data.
   const workplace = context.delegatedHome ? { ...resolved, home: context.delegatedHome } : resolved;
   const localCommandHome =
     input.tool === "run_command" &&
@@ -314,7 +314,7 @@ async function prepareToolCurrent(
       {
         ...call,
         tool: "read_file",
-        input: { path: "pibot-image-result", limit: 1 },
+        input: { path: "b4drobot-image-result", limit: 1 },
       },
       signal,
     );
@@ -564,7 +564,7 @@ async function prepareToolCurrent(
           ...(local.skills?.roots?.(context.botId, runPermissionScope(local, context)) ?? []),
         ],
       };
-  // The message names the file Pi Bot itself saved for this Bot, so reading it back needs
+  // The message names the file b4dRoBot itself saved for this Bot, so reading it back needs
   // no card. A remote workplace reads another device's disk, where this desktop path means nothing.
   const attachmentsRoot = remote
     ? undefined
@@ -609,7 +609,7 @@ async function prepareToolCurrent(
     input.tool === "run_command" && !input.args.docker && !input.args.outsideSandbox;
   const commandEnvironment = skillRuntimeApplies ? commandSkill?.environment : undefined;
   signal.throwIfAborted();
-  const pibotServiceEndpoints = local.pibotServiceEndpoints();
+  const b4drobotServiceEndpoints = local.b4drobotServiceEndpoints();
   const resolveHostForBrowser = browserCall
     ? async (host: string, current: AbortSignal) => {
         current.throwIfAborted();
@@ -627,7 +627,7 @@ async function prepareToolCurrent(
     : undefined;
   const policyInput = {
     ...(resolveHostForBrowser ? { resolveHost: resolveHostForBrowser } : {}),
-    ...(pibotServiceEndpoints.length ? { pibotServiceEndpoints } : {}),
+    ...(b4drobotServiceEndpoints.length ? { b4drobotServiceEndpoints } : {}),
     ...(skillBinding && skillRuntimeApplies
       ? { boundSkillScript: { folder: skillBinding.folder, dataDir: local.deps.dataDir } }
       : {}),
@@ -684,7 +684,7 @@ async function prepareToolCurrent(
           managedGitConfiguration: {
             binding: gitConfiguration.managed.binding,
             verifyCurrent: (
-              requirement: import("@pibot/protocol-base").ManagedBranchConfigBinding,
+              requirement: import("@b4drobot/protocol-base").ManagedBranchConfigBinding,
             ) => {
               const handle = gitConfiguration.managed;
               if (!handle) return "changed" as const;
@@ -941,7 +941,7 @@ async function prepareToolCurrent(
       if (runtime === "disabled") reason = "docker_permission_required";
       else if (!requested) reason = "docker_explicit_required";
       else if (input.args.background || context.routineRunId) reason = "docker_unsupported";
-      // An outside-write card opens one folder in Pi Bot's own sandbox; the Docker channel has
+      // An outside-write card opens one folder in b4dRoBot's own sandbox; the Docker channel has
       // none to open.
       else if (result.outsideWriteRoots?.length) reason = "docker_unsupported";
       else if (!settings.network.allowAll) reason = "docker_network_unsupported";
@@ -1214,7 +1214,7 @@ async function prepareToolCurrent(
       ...memoryApprovalFacts(local, context.botId, memoryFacts),
       ...finalResult.facts.filter((fact) => fact.value !== "memory_scope_user"),
     ];
-  // A command Pi Bot runs for an external agent because of websites the agent's sandbox blocks
+  // A command b4dRoBot runs for an external agent because of websites the agent's sandbox blocks
   // reaches exactly the websites its card names, whatever the Bot's network setting allows.
   if (input.tool === "run_command" && context.delegatedNetworkCalls?.has(call.id))
     finalResult.commandNetwork = {
@@ -1264,8 +1264,8 @@ async function prepareToolCurrent(
     roots: workplace.roots,
     cwd,
     // The Bot's own home, even for an external agent's request: `~` above was judged with the
-    // home the agent uses, but a command Pi Bot runs for it (after allow) still runs as the Bot,
-    // and execution refuses any home outside Pi Bot's data (it failed with invalid_input).
+    // home the agent uses, but a command b4dRoBot runs for it (after allow) still runs as the Bot,
+    // and execution refuses any home outside b4dRoBot's data (it failed with invalid_input).
     home: resolved.home,
     authorization,
     boundary: workplace.boundary,
@@ -1435,7 +1435,7 @@ function topicAuthorization(local: LocalService, context: ToolRunContext) {
 }
 
 /**
- * The default Pi's tools carry the kernel's own answer to "is this Pi's direct chat, typed by the
+ * The default RoBot's tools carry the kernel's own answer to "is this RoBot's direct chat, typed by the
  * person here"; the capability's constant request cannot set it, so policy refuses without it.
  */
 function withMainDirect(
@@ -1469,7 +1469,7 @@ function withMainDirect(
       ...(request.operation === "repair" ? { mustAsk: mustAsk(local, context, tool, input) } : {}),
     };
   if (request.category !== "bot_management" && request.category !== "work_dispatch")
-    throw new Error("Main-only tool without a Pi manager category");
+    throw new Error("Main-only tool without a RoBot manager category");
   if (request.category === "bot_management")
     return {
       ...request,
@@ -1493,7 +1493,7 @@ function withMainDirect(
 
 /**
  * Owner decision 2026-11-25: some repairs (stopping a run that still has a live worker, ending a
- * plan, closing a task) show their card even with Pi's "always" level or YOLO. The capability says
+ * plan, closing a task) show their card even with RoBot's "always" level or YOLO. The capability says
  * which calls those are from current state; an answer it cannot give counts as "ask".
  */
 function mustAsk(
@@ -1513,7 +1513,7 @@ function mustAsk(
 }
 
 /**
- * The default Pi's own levels stay out of the "did authorization change while the card was open"
+ * The default RoBot's own levels stay out of the "did authorization change while the card was open"
  * snapshot: the card's own "don't ask again" sets one of them, which must not void the very call
  * it approved. A level lowered to never is still caught: policy judges the call again on allow.
  */

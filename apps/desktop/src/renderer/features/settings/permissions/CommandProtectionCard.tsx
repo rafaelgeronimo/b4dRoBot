@@ -1,7 +1,7 @@
-import { isolationReasonText } from "@pibot/client-core";
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import { layoutStyles, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { isolationReasonText } from "@b4drobot/client-core";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import { layoutStyles, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 
 type Status = MethodResults["permissions.commandProtection"];

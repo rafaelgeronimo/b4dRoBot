@@ -35,7 +35,7 @@ function identityKey(identity: ImageBinaryIdentity): string {
 }
 
 export function imageExportFileName(identity: ImageBinaryIdentity): string {
-  return `pibot-image-${identityKey(identity)}.${identity.extension}`;
+  return `b4drobot-image-${identityKey(identity)}.${identity.extension}`;
 }
 
 /** Publish with link rather than rename: even a last-moment competing target is never overwritten. */
@@ -153,7 +153,7 @@ export async function writeImageBinary(options: ImageBinaryWriteOptions) {
   }
   // A prior delivery removed or moved by the user must not silently recreate their file.
   if (context.previous) throw new ExecError("file_conflict");
-  const temp = join(cwd, `.pibot-${randomUUID()}.tmp`);
+  const temp = join(cwd, `.b4drobot-${randomUUID()}.tmp`);
   if ((await writablePath(temp, cwd, context.writeRoots, context.denyWriteRoots)) !== temp)
     throw new ExecError("outside_workplace");
   const file = await open(

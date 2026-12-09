@@ -1,4 +1,4 @@
-import type { MemoryProposal, MemoryProposalDestination } from "@pibot/protocol";
+import type { MemoryProposal, MemoryProposalDestination } from "@b4drobot/protocol";
 
 /**
  * Where an approved proposal lands. The brain fills `card.destination`; older brains (or rows a
@@ -12,7 +12,7 @@ export function memoryProposalDestination(proposal: MemoryProposal): MemoryPropo
   return "bot";
 }
 
-/** The project folder's own name, so the card can say 「PiBot_web」 instead of a full path. */
+/** The project folder's own name, so the card can say 「B4dRoBot_web」 instead of a full path. */
 export function memoryProposalFolder(proposal: MemoryProposal): string {
   const path = proposal.card?.fileChange?.path ?? proposal.projectPath ?? "";
   // Both separators: Windows paths (drive letters, UNC shares) arrive with backslashes.

@@ -6,7 +6,7 @@ import {
   skillPythonDomains,
   skillPythonPaths,
   skillPythonWriteRoots,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import type { SkillRuntimeTarget } from "./skill-runtime.ts";
 
 /** Share the application's request construction with the offline profile probe. */

@@ -1,5 +1,5 @@
 // Subpath: the desktop preload imports this module; the root evaluates every schema.
-import { CanonicalTimeSchema, IdSchema } from "@pibot/protocol-base/desktop-bridge";
+import { CanonicalTimeSchema, IdSchema } from "@b4drobot/protocol-base/desktop-bridge";
 import { z } from "zod";
 
 export const PowerSupplySchema = z.enum(["ac", "battery", "unknown"]);

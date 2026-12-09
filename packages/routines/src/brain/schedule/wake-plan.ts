@@ -1,9 +1,9 @@
 import { lstat, realpath } from "node:fs/promises";
 import { setImmediate } from "node:timers/promises";
-import { fileIdentity, sameFile, type WakeSource } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
-import { type WakePlan, WakePlanSchema } from "@pibot/protocol";
-import { nextCron } from "@pibot/scheduler";
+import { fileIdentity, sameFile, type WakeSource } from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
+import { type WakePlan, WakePlanSchema } from "@b4drobot/protocol";
+import { nextCron } from "@b4drobot/scheduler";
 import type { RoutineWakeRepo } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 import { appTriggerDueAt } from "../triggers/app-triggers.ts";

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { ConnectorAccessSchema } from "@pibot/plugins-contract/full";
+import { ConnectorAccessSchema } from "@b4drobot/plugins-contract/full";
 
 export interface SkillCopyTarget {
   target_kind: "bot" | "group";

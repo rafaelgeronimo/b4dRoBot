@@ -1,8 +1,13 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { businessConfirmation } from "@pibot/brain/kit";
-import { type Routine, RoutineDraftSchema, type RoutineProposal, RpcError } from "@pibot/protocol";
-import { AuditRepo, transaction } from "@pibot/storage";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import { businessConfirmation } from "@b4drobot/brain/kit";
+import {
+  type Routine,
+  RoutineDraftSchema,
+  type RoutineProposal,
+  RpcError,
+} from "@b4drobot/protocol";
+import { AuditRepo, transaction } from "@b4drobot/storage";
 import { routinePreauthKey } from "../../store/index.ts";
 import { validateNewOnce } from "../schedule/once.ts";
 import { prepareAssociations } from "../triggers/associations.ts";

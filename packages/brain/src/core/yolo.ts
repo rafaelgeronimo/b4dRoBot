@@ -1,17 +1,17 @@
 // Own conversation YOLO, Windows consent, and the release of waiting approvals.
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   applyYolo,
   type PolicyResult,
   SETTINGS_SECURITY_CONFIRM,
   YOLO_REASON,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   type ConversationYolo,
   type ConversationYoloState,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -20,7 +20,7 @@ import {
   GroupTopicsRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { ZodError } from "zod";
 import type { LocalService } from "../local-service.ts";
 import { abortable } from "./abort.ts";

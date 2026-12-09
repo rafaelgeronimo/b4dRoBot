@@ -6,7 +6,7 @@ import {
   looksLikeCredentialValue,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 type Server = ConnectorManifest["servers"][number];
 const same = (before: unknown, after: unknown) => JSON.stringify(before) === JSON.stringify(after);

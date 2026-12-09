@@ -17,7 +17,7 @@ export interface CheckpointResult {
   summary: string;
   usage?: Usage;
   details: {
-    kind: "pibot-checkpoint-v1";
+    kind: "b4drobot-checkpoint-v1";
     body: string;
     users: { id: string; text: string }[];
     writes: string[];
@@ -77,7 +77,7 @@ export function checkpointResult(
     summary: `${base}${evidence.section}`,
     usage,
     details: {
-      kind: "pibot-checkpoint-v1",
+      kind: "b4drobot-checkpoint-v1",
       body,
       users,
       writes,

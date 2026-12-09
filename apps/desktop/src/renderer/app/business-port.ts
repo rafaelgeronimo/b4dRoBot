@@ -1,4 +1,4 @@
-import { type Port, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Port, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { GUI_RPC_CAPACITY, GUI_RPC_QUEUE_LIMIT, guiRpcReservation } from "../../shared/gui-rpc.ts";
 
 /** Only authenticated GUI ports opt into local scheduling envelopes. */
@@ -21,7 +21,7 @@ export function businessPort(port: MessagePort, scheduled = false): Port {
     const timing = timings.get(id);
     timings.delete(id);
     if (timing)
-      window.pibotStartup?.timing({
+      window.b4drobotStartup?.timing({
         method: timing.method,
         durationMs: performance.now() - timing.at,
         ok,

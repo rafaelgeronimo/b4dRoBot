@@ -1,6 +1,6 @@
-import { type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { OfflineDeviceView } from "@pibot/remote-contract";
-import { isKeychainError, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { OfflineDeviceView } from "@b4drobot/remote-contract";
+import { isKeychainError, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** One phone's offline models and Bots on the computer's Devices page. */

@@ -144,7 +144,7 @@ export const DeliveryItemSchema = z.strictObject({
     .optional(),
 });
 export const ReceiptDeliverySchema = z.strictObject({
-  /** Workflow (skill display name) and its `pibot-version`. */
+  /** Workflow (skill display name) and its `b4drobot-version`. */
   workflow: z.string().min(1).max(80),
   version: z.number().int().positive().nullable(),
   /** `failed` = 交付未通过 after the allowed fix rounds; `manual` = only human items remain. */

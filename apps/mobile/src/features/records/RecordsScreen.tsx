@@ -1,4 +1,4 @@
-import { collapseRepeats } from "@pibot/client-core";
+import { collapseRepeats } from "@b4drobot/client-core";
 import { useRouter } from "expo-router";
 import { Fragment, useMemo, useRef, useState } from "react";
 import { RefreshControl, ScrollView, Text, View } from "react-native";

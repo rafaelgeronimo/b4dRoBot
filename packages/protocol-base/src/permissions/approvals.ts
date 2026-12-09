@@ -34,7 +34,7 @@ export const ApprovalFactSchema = z.strictObject({
   risk: RiskSchema.optional(),
   /**
    * Row name in the card's own language, for cards that list a change field by field (the
-   * default Pi's management and dispatch cards); absent rows are named by `kind`.
+   * default RoBot's management and dispatch cards); absent rows are named by `kind`.
    */
   label: z.string().min(1).max(80).optional(),
   labelKey: z
@@ -92,7 +92,7 @@ export const ApprovalSchema = z
     /** ACP editor terminal: the card may be answered "allow for this session" (never a grant). */
     editorSession: z.literal(true).optional(),
     /** The ACP client may show status, but must not offer a permission decision. */
-    pibotConfirmation: z.literal(true).optional(),
+    b4drobotConfirmation: z.literal(true).optional(),
     searchDisclosure: z
       .strictObject({
         provider: z.enum(["duckduckgo", "bing", "keyless"]),

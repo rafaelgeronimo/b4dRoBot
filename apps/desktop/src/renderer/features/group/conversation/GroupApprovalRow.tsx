@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { Approval, Bot } from "@pibot/protocol";
-import { BotAvatar, useT } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Approval, Bot } from "@b4drobot/protocol";
+import { BotAvatar, useT } from "@b4drobot/renderer-kit";
 import { ApprovalCard } from "../../chat/tools/ApprovalCard.tsx";
 import styles from "../group.module.css";
 

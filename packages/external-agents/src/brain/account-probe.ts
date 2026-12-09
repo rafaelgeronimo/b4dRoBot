@@ -1,6 +1,6 @@
 import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { join } from "node:path";
-import type { KnownAgentId } from "@pibot/external-agents-contract";
+import type { KnownAgentId } from "@b4drobot/external-agents-contract";
 import { type LaunchDeps, launchAgent } from "./acp/launch.ts";
 
 export async function probeAccount(

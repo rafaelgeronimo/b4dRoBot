@@ -49,7 +49,7 @@ export async function replaceBinaryFile(
     Number(original.mode & 0o777n) !== ctx.expectedMode
   )
     throw new ExecError("file_conflict");
-  const temp = join(parent, `.pibot-${randomUUID()}.tmp`);
+  const temp = join(parent, `.b4drobot-${randomUUID()}.tmp`);
   if ((await writablePath(temp, ctx.cwd, ctx.writeRoots, ctx.denyWriteRoots)) !== temp)
     throw new ExecError("outside_workplace");
   const file = await open(

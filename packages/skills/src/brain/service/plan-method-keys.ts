@@ -1,5 +1,5 @@
-import { skillContract } from "@pibot/brain/kit";
-import { RpcError, WORKFLOW_LIST_MAX } from "@pibot/skills-contract/full";
+import { skillContract } from "@b4drobot/brain/kit";
+import { RpcError, WORKFLOW_LIST_MAX } from "@b4drobot/skills-contract/full";
 import type { SkillService } from "./skill-service.ts";
 import { findWorkflow } from "./skill-workflows.ts";
 

@@ -1,13 +1,13 @@
-import { useCredentialList } from "@pibot/credentials/ui";
-import { useConnectorPage } from "@pibot/plugins/ui";
+import { useCredentialList } from "@b4drobot/credentials/ui";
+import { useConnectorPage } from "@b4drobot/plugins/ui";
 import {
   type Peer,
   botPanelStyles as styles,
   useNavigation,
   useRpcEvent,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useCallback } from "react";
 
 /**

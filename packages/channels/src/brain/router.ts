@@ -1,4 +1,4 @@
-import type { ChannelTarget } from "@pibot/channels-contract";
+import type { ChannelTarget } from "@b4drobot/channels-contract";
 
 export interface DirectoryEntry {
   target: ChannelTarget;
@@ -10,7 +10,7 @@ export interface DirectoryEntry {
   /** Only actual names and aliases, not abbreviations used for approximate lookup. */
   addressKeys?: string[];
 }
-/** Bots and groups the sender may reach, plus Pi; built per message from the cached lists. */
+/** Bots and groups the sender may reach, plus RoBot; built per message from the cached lists. */
 export interface Directory {
   pi: DirectoryEntry;
   entries: DirectoryEntry[];
@@ -119,7 +119,7 @@ function stripMentions(text: string, tokens: string[]): string {
 export type CommandInput = { name: string; args: string };
 const SLASH = /^\/([^\s/@]+)(?:\s+([\s\S]*))?$/;
 const nativeSlash = /^\/([^\s/@]+)@[^\s]+(?=\s|$)/;
-const reserved = new Set(["switch", "pi", "help", "start"]);
+const reserved = new Set(["switch", "robot", "help", "start"]);
 
 function commandInText(text: string, directory: Directory): CommandInput | undefined {
   const trimmed = text.trim();
@@ -128,7 +128,7 @@ function commandInText(text: string, directory: Directory): CommandInput | undef
     const name = (slash[1] as string).toLowerCase();
     return { name: name === "帮助" ? "help" : name, args: (slash[2] ?? "").trim() };
   }
-  if (/^(?:回到\s*Pi|back\s+to\s+Pi)$/i.test(trimmed)) return { name: "pi", args: "" };
+  if (/^(?:回到\s*RoBot|back\s+to\s+RoBot)$/i.test(trimmed)) return { name: "robot", args: "" };
   if (/^(?:命令|帮助|commands|help)$/i.test(trimmed)) return { name: "help", args: "" };
   if (/^(?:切换|switch)$/i.test(trimmed)) return { name: "switch", args: "" };
   const switching = /^(?:切换|switch)\s+([^\r\n]+)$/i.exec(trimmed);
@@ -138,7 +138,7 @@ function commandInText(text: string, directory: Directory): CommandInput | undef
   return undefined;
 }
 
-/** A registered /pi command with text remains a text envelope for Slack. */
+/** A registered /robot command with text remains a text envelope for Slack. */
 export function prepareMessage(
   input: { text: string; command?: CommandInput },
   directory: Directory,
@@ -157,7 +157,7 @@ export function prepareMessage(
   } else {
     command = commandInText(text, directory);
   }
-  if (command?.name === "pi" && command.args) {
+  if (command?.name === "robot" && command.args) {
     text = command.args;
     command = commandInText(text, directory);
   }
@@ -261,7 +261,7 @@ export function route(input: {
       switching: true,
     };
   }
-  if (command?.name === "pi" && !command.args) return { kind: "switch", target: null };
+  if (command?.name === "robot" && !command.args) return { kind: "switch", target: null };
   if (command?.name === "help" || command?.name === "start")
     return { kind: "help", start: command.name === "start" };
   if (input.quoted) return { kind: "target", target: input.quoted, text, via: "reply" };

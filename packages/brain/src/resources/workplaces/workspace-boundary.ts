@@ -1,14 +1,14 @@
 import { lstat, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileIdentity, samePathSpelling } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
+import { fileIdentity, samePathSpelling } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
 import {
   type ExecutionLocationTarget,
   RpcError,
   type WorkspaceSnapshot,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol-base";
-import type { ManagedRecord } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { ManagedRecord } from "@b4drobot/storage";
 
 export async function workspaceBoundary(
   inputs: { id: string; path: string; role: "primary" | "readonly" | "writable" }[],

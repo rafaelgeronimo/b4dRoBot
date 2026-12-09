@@ -8,7 +8,7 @@ const privatePaths = [
   ".claude",
   ".codex",
   ".git-internal",
-  ".pibot-dev",
+  ".b4drobot-dev",
   "x",
   "agents.internal.md",
   "claude.internal.md",
@@ -41,12 +41,29 @@ const secretPatterns = [
   ["GitHub classic token", /\bgh[pousr]_[A-Za-z0-9]{30,}\b/u],
   ["GitHub fine-grained token", /\bgithub_pat_[A-Za-z0-9_]{30,}\b/u],
   ["AWS access key", /\bAKIA[0-9A-Z]{16}\b/u],
+  // OpenAI-compatible gateways (OmniRoute, Hermes, OpenRouter, …) mostly issue "sk-" keys.
+  ["API key (sk-)", /\bsk-[A-Za-z0-9_-]{24,}/u],
+  ["Google API key", /\bAIza[0-9A-Za-z_-]{35}\b/u],
+  ["Slack token", /\bxox[baprs]-[A-Za-z0-9-]{20,}/u],
+  ["Provider token", /\b(?:gsk|xai|hf|r8)[_-][A-Za-z0-9]{30,}/u],
+  ["Tailscale key", /\btskey-[a-z]+-[A-Za-z0-9-]{16,}/u],
+  ["Tailscale hostname", /\b[a-z0-9-]+\.[a-z0-9-]+\.ts\.net\b/iu],
+  ["Cloudflare tunnel token", /\beyJhIjoi[A-Za-z0-9+/=_-]{40,}/u],
+  ["Signed token (JWT)", /\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{20,}/u],
 ];
+// Key stores, databases and local credential files have no place in the repository.
+const secretFile =
+  /(?:^|\/)(?:[^/]*\.(?:pem|key|p12|pfx|jks|keystore|db|sqlite3?)|id_(?:rsa|ecdsa|ed25519)|credentials\.json|\.dev\.vars|\.cloudflared\/.*)$/u;
+const secretFileFixtures = new Set([
+  "tests/fixtures/role-catalog/test-private.pem",
+  "tests/fixtures/role-catalog/test-public.pem",
+]);
 const pathUnder = (path, prefix) => path === prefix || path.startsWith(`${prefix}/`);
 
 function forbiddenPath(path) {
   const normalized = path.toLowerCase();
   if (privatePaths.some((prefix) => pathUnder(normalized, prefix))) return true;
+  if (secretFile.test(normalized) && !secretFileFixtures.has(normalized)) return true;
   if (normalized.startsWith("docs/")) {
     return !["docs/guide", "docs/privacy", "docs/assets"].some((prefix) =>
       pathUnder(normalized, prefix),
@@ -93,8 +110,8 @@ function indexEntries() {
   });
 }
 
-function collectRange(entries, base, tip) {
-  const commits = git(["rev-list", tip, `^${base}`]).toString("utf8").trim();
+function collectRange(entries, bases, tip) {
+  const commits = git(["rev-list", tip, ...bases.map((base) => `^${base}`)]).toString("utf8").trim();
   for (const commit of commits ? commits.split("\n") : []) {
     const changes = records(
       git([
@@ -144,18 +161,60 @@ function readBlobs(blobs, bytes, sizeByOid, inspect) {
   }
 }
 
-function checkEntries(entries) {
+/**
+ * Personal names (hosts, domains, addresses, user folders) cannot be written into a public rule, so
+ * each clone lists its own in `.git/info/private-terms`, which Git never tracks. One term per line.
+ */
+function privateTerms() {
+  const file = git(["rev-parse", "--git-path", "info/private-terms"]).toString("utf8").trim();
+  let text;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw new Error("Unable to read the private terms list.");
+  }
+  return text
+    .split("\n")
+    .map((line, index) => ({ term: line.trim().toLowerCase(), line: index + 1 }))
+    .filter(({ term }) => term && !term.startsWith("#"));
+}
+
+/** Names of every rule the text breaks; never the matched text itself. */
+function findings(text, terms) {
+  const lower = text.toLowerCase();
+  return [
+    ...secretPatterns.filter(([, pattern]) => pattern.test(text)).map(([name]) => name),
+    ...terms
+      .filter(({ term }) => lower.includes(term))
+      .map(({ line }) => `Private term (line ${line} of .git/info/private-terms)`),
+  ];
+}
+
+/** Commit messages are published with the commits, so they are held to the same rules. */
+function messageViolations(bases, tip, terms) {
+  const log = git(["log", "--format=%H%n%B%x00", tip, ...bases.map((base) => `^${base}`)]);
+  const violations = [];
+  for (const record of records(log)) {
+    const text = record.trimStart();
+    const commit = text.slice(0, 12);
+    for (const name of findings(text.slice(41), terms)) {
+      violations.push(`${name} in the message of commit ${commit}`);
+    }
+  }
+  return violations;
+}
+
+function checkEntries(entries, terms) {
   const violations = new Set();
   const pathsByBlob = new Map();
   const flag = (path, reason) => {
-    const location = secretPatterns.some(([, pattern]) => pattern.test(path))
-      ? "[redacted path]"
-      : JSON.stringify(path);
+    const location = findings(path, terms).length ? "[redacted path]" : JSON.stringify(path);
     violations.add(`${reason} in ${location}`);
   };
   for (const { path, mode, oid } of entries) {
     if (forbiddenPath(path)) flag(path, "Private path");
-    if (secretPatterns.some(([, pattern]) => pattern.test(path))) flag(path, "Credential in path");
+    for (const name of findings(path, terms)) flag(path, `${name} (in path)`);
     if (mode === "160000") continue;
     // Only the known test fixture is exempt. A replacement at the same path is scanned.
     if (
@@ -177,10 +236,8 @@ function checkEntries(entries) {
     sizes.set(oid, size);
   }
   const inspect = (oid, content) => {
-    for (const [name, pattern] of secretPatterns) {
-      if (pattern.test(content)) {
-        for (const path of pathsByBlob.get(oid)) flag(path, name);
-      }
+    for (const name of findings(content, terms)) {
+      for (const path of pathsByBlob.get(oid)) flag(path, name);
     }
   };
   let batch = [];
@@ -198,21 +255,36 @@ function checkEntries(entries) {
   return violations;
 }
 
-function prePushEntries() {
+/** What the remote ref already holds is published; rechecking it on every push only adds minutes. */
+function publishedBases(oid) {
+  const bases = [resolveCommit(publicBaseline)];
+  if (!oid || /^0{40}$/u.test(oid)) return bases;
+  try {
+    bases.push(resolveCommit(oid));
+  } catch {
+    // The remote is ahead with commits this clone lacks: fall back to the full range.
+  }
+  return bases;
+}
+
+function prePushEntries(messages, terms) {
   const entries = [];
   const checked = new Set();
   const updates = readFileSync(0, "utf8").trim();
   for (const update of updates ? updates.split("\n") : []) {
-    const [, oid] = update.split(" ");
+    const [, oid, , remoteOid] = update.split(" ");
     if (oid && /^0{40}$/u.test(oid)) continue;
     if (!oid || !/^[a-f0-9]{40}$/u.test(oid)) throw new Error("Unexpected pre-push ref update.");
     const tip = resolveCommit(oid);
-    if (checked.has(tip)) continue;
-    checked.add(tip);
+    const bases = publishedBases(remoteOid);
+    const range = [tip, ...bases].join(" ");
+    if (checked.has(range)) continue;
+    checked.add(range);
     verifyHistory(tip);
     entries.push(...treeEntries(tip));
     // Also catch private blobs introduced and subsequently deleted before a ref's tip.
-    collectRange(entries, resolveCommit(publicBaseline), tip);
+    collectRange(entries, bases, tip);
+    messages.push(...messageViolations(bases, tip, terms));
   }
   return entries;
 }
@@ -220,19 +292,24 @@ function prePushEntries() {
 try {
   const [mode, base, head] = process.argv.slice(2);
   let entries;
+  const messages = [];
+  const terms = privateTerms();
   if (mode === "--index" && !base) {
     entries = indexEntries();
   } else if (mode === "--pre-push" && !base) {
-    entries = prePushEntries();
+    entries = prePushEntries(messages, terms);
   } else if (mode === "--range" && base && head) {
     const tip = resolveCommit(head);
     verifyHistory(tip);
     entries = treeEntries(tip);
-    collectRange(entries, resolveCommit(base), tip);
+    const bases = [resolveCommit(base)];
+    collectRange(entries, bases, tip);
+    messages.push(...messageViolations(bases, tip, terms));
   } else {
     throw new Error("Usage: check-public-hygiene.mjs --index | --pre-push | --range <base> <head>");
   }
-  const violations = checkEntries(entries);
+  const violations = checkEntries(entries, terms);
+  for (const message of messages) violations.add(message);
   if (violations.size) {
     for (const violation of violations) console.error(violation);
     process.exitCode = 1;

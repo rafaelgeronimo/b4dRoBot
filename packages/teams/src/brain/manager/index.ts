@@ -1,5 +1,5 @@
-// The default Pi's management and dispatch tools: executors, card texts, receipts RPC.
-import type { LocalToolResult } from "@pibot/agent";
+// The default RoBot's management and dispatch tools: executors, card texts, receipts RPC.
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   type CapabilityContext,
   mainAcpCreationRun,
@@ -7,7 +7,7 @@ import {
   type RegisterRpc,
   type ToolCardDescriber,
   type ToolExecutor,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import { PiDispatchesRepo } from "../../store/pi-dispatches.ts";
 import { botCard, groupCard, sendCard } from "./cards.ts";
 import type { RoutingCatalog } from "./catalog.ts";
@@ -23,7 +23,7 @@ export function registerPiManager(
   catalog: RoutingCatalog,
 ) {
   const follower = new DispatchFollower(ctx);
-  // The kernel only offers and allows these in Pi's own direct chat; each executor checks it
+  // The kernel only offers and allows these in RoBot's own direct chat; each executor checks it
   // again so a future routing change can never run them for anyone else.
   const onlyPi =
     (
@@ -41,8 +41,8 @@ export function registerPiManager(
         : {
             text: say(
               context.language,
-              "只有默认 Pi 在和用户的私聊里能用",
-              "Only the default Pi can use this, in its own chat with the person",
+              "只有默认 RoBot 在和用户的私聊里能用",
+              "Only the default RoBot can use this, in its own chat with the person",
             ),
             isError: true,
           };
@@ -55,8 +55,8 @@ export function registerPiManager(
         ...card,
         lead: say(
           language,
-          "这项申请来自 ACP 会话。请核对下方对象，再在 Pi Bot 内确认。",
-          "This request came from an ACP session. Review the details below and confirm in Pi Bot.",
+          "这项申请来自 ACP 会话。请核对下方对象，再在 b4dRoBot 内确认。",
+          "This request came from an ACP session. Review the details below and confirm in b4dRoBot.",
         ),
       };
     };

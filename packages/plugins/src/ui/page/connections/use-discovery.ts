@@ -1,12 +1,12 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import type {
   BringOverResult,
   DiscoveredItem,
   DiscoveredItemKind,
   DiscoveryResult,
-} from "@pibot/plugins-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
-import { useRpc } from "@pibot/renderer-kit";
+} from "@b4drobot/plugins-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { connectorError } from "../../shell/remote.ts";
 

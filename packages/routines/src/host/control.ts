@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   type HostParams,
   RoutineControlSchema,
@@ -7,7 +7,7 @@ import {
   RpcError,
   RpcErrorCodes,
   TrayUpdateSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 import { type Blocker, createPowerLease, type PowerSupply } from "./power/lease.ts";
 import { linuxPower } from "./power/linux.ts";

@@ -18,9 +18,9 @@ export async function main(argv: string[]): Promise<number> {
   }
   // Reading the key from the environment keeps it out of argv, shell history and process listings.
   const provider = command.options.provider;
-  const ambientKey = process.env.PIBOT_API_KEY;
+  const ambientKey = process.env.B4DROBOT_API_KEY;
   // Anything this run starts (the brain, and through it a Bot's commands) inherits this environment.
-  delete process.env.PIBOT_API_KEY;
+  delete process.env.B4DROBOT_API_KEY;
   const keyed =
     provider && !provider.apiKey && ambientKey
       ? { ...command.options, provider: { ...provider, apiKey: ambientKey } }

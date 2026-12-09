@@ -1,5 +1,5 @@
-import { type AuditRange, auditCutoff } from "@pibot/client-core";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import { type AuditRange, auditCutoff } from "@b4drobot/client-core";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { activityTypeCounts } from "./type-filter.ts";
 

@@ -21,9 +21,9 @@ const declarations = await rollup({
   external,
   plugins: [
     {
-      name: "inline-pibot-contract",
+      name: "inline-b4drobot-contract",
       resolveId(id) {
-        if (id === "@pibot/protocol-base")
+        if (id === "@b4drobot/protocol-base")
           return fileURLToPath(
             new URL("../../../packages/protocol-base/src/index.ts", import.meta.url),
           );

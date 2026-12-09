@@ -3,14 +3,14 @@ import {
   approvalDeadline,
   approvalExplanation,
   approvalText,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import type {
   Approval,
   ComputerApprovalRequest,
   ComputerGrantDuration,
-} from "@pibot/computer-use-contract/full";
-import { ApprovalExplanation, approvalStyles, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/computer-use-contract/full";
+import { ApprovalExplanation, approvalStyles, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../computer.module.css";
 import { computerErrorKey, isDesktopApp } from "../presentation.ts";

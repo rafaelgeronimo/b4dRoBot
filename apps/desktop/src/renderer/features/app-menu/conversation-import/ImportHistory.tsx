@@ -1,12 +1,12 @@
-import type { ImportHistoryItem } from "@pibot/protocol";
+import type { ImportHistoryItem } from "@b4drobot/protocol";
 import {
   SettingsRow,
   SettingsSection,
   useRpc,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import styles from "./conversation-import.module.css";
 import {

@@ -1,4 +1,4 @@
-import { type Bot, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type Bot, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { ClientPeer } from "../rpc/peer.ts";
 
 type BotPeer = Pick<ClientPeer, "call">;

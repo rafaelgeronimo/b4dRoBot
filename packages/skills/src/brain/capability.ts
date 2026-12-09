@@ -4,12 +4,12 @@ import type {
   BuiltinMethodsPort,
   RegisterRpc,
   SkillsPort,
-} from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
-import { skillReferenceTools } from "@pibot/skills-contract";
-import { RpcError, RpcErrorCodes, withProgressDeadline } from "@pibot/skills-contract/full";
-import { skillsEn, skillsZh } from "@pibot/skills-contract/i18n";
-import { BotsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
+import { skillReferenceTools } from "@b4drobot/skills-contract";
+import { RpcError, RpcErrorCodes, withProgressDeadline } from "@b4drobot/skills-contract/full";
+import { skillsEn, skillsZh } from "@b4drobot/skills-contract/i18n";
+import { BotsRepo } from "@b4drobot/storage";
 import { SkillLinks } from "./links/skill-links.ts";
 import { PluginSkillHost } from "./plugin-skills.ts";
 import { copyImportedSkill } from "./service/imported-skill-copy.ts";

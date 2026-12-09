@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Message } from "@pibot/protocol-base";
+import type { Message } from "@b4drobot/protocol-base";
 import {
   historyAfter,
   historyAt,

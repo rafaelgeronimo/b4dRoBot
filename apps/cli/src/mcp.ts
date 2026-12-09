@@ -1,5 +1,5 @@
-import { createStdioServer } from "@pibot/plugin-sdk";
-import { RpcError } from "@pibot/protocol";
+import { createStdioServer } from "@b4drobot/plugin-sdk";
+import { RpcError } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { McpOptions } from "./args.ts";
 import { dataDirRefusal } from "./data-dir-guard.ts";
@@ -25,12 +25,12 @@ const result = (value: object) => ({
 export async function runMcp(options: McpOptions): Promise<number> {
   const refused = await dataDirRefusal(options.dataDir);
   if (refused) {
-    process.stderr.write(`pibot mcp: ${refused}\n`);
+    process.stderr.write(`b4drobot mcp: ${refused}\n`);
     return 1;
   }
   const owner = createHeadless(options.dataDir);
   const lifetime = new AbortController();
-  const { server, transport } = createStdioServer("pibot");
+  const { server, transport } = createStdioServer("b4drobot");
   const pending = new Set<Promise<unknown>>();
   let busy = false;
   let closing: Promise<void> | undefined;
@@ -44,7 +44,7 @@ export async function runMcp(options: McpOptions): Promise<number> {
       // A stuck native drain cannot keep a disconnected stdio client alive indefinitely. The
       // claim remains on disk; the next process must not assume that shutdown was certified.
       const deadline = setTimeout(() => {
-        process.stderr.write("pibot mcp: shutdown_timeout\n");
+        process.stderr.write("b4drobot mcp: shutdown_timeout\n");
         process.exit(1);
       }, 10_000);
       deadline.unref();
@@ -56,7 +56,7 @@ export async function runMcp(options: McpOptions): Promise<number> {
         await owner.stop();
         drained = true;
       } catch {
-        process.stderr.write("pibot mcp: shutdown_failed\n");
+        process.stderr.write("b4drobot mcp: shutdown_failed\n");
         exitCode = 1;
       } finally {
         if (drained) clearTimeout(deadline);
@@ -150,18 +150,18 @@ export async function runMcp(options: McpOptions): Promise<number> {
     void close();
   };
   server.server.onerror = () => {
-    process.stderr.write("pibot mcp: protocol_error\n");
+    process.stderr.write("b4drobot mcp: protocol_error\n");
   };
   // Keep handlers installed through the asynchronous drain, including repeated stop signals.
   process.on("SIGINT", interrupt);
   process.on("SIGTERM", terminate);
   void owner.ready.catch((error) => {
-    process.stderr.write(`pibot mcp: ${toolError(error).content[0]?.text}\n`);
+    process.stderr.write(`b4drobot mcp: ${toolError(error).content[0]?.text}\n`);
     return close(1);
   });
   try {
     process.stderr.write(
-      "pibot mcp: headless development data only; credentials are unencrypted\n",
+      "b4drobot mcp: headless development data only; credentials are unencrypted\n",
     );
     await server.connect(transport);
     return await ended;

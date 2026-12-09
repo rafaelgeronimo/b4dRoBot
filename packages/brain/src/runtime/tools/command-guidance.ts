@@ -4,8 +4,8 @@ import {
   PROCESS_LIST_RULE,
   rememberableSystemService,
   type SandboxBlock,
-} from "@pibot/execution";
-import type { CommandInvocation, Platform } from "@pibot/policy";
+} from "@b4drobot/execution";
+import type { CommandInvocation, Platform } from "@b4drobot/policy";
 import { sandboxSignatureGuidance } from "./sandbox-signatures.ts";
 
 /**
@@ -15,7 +15,7 @@ import { sandboxSignatureGuidance } from "./sandbox-signatures.ts";
 const SANDBOX_WRITE_DENIED =
   /operation not permitted|read-only file system|\bEPERM\b|\bEACCES\b|permission denied/i;
 const OUTSIDE_WRITE_GUIDANCE =
-  "写入权限提示：命令在隔离里只能写工作位置。如果失败的是工作位置之外的路径（比如包管理器或构建工具的缓存），用 run_command 的 writePaths 列出这些路径（最多 8 个）后重跑，会先请用户逐次确认；根目录、主目录本身、系统目录、Pi Bot 数据目录和凭据位置仍不能写。不要改用 sudo、chmod 或绕过沙箱。 / Write permission note: sandboxed commands can only write the workplace. If the failing path is outside it (for example a package manager or build tool cache), rerun with run_command writePaths listing those paths (at most 8); the user is asked to confirm that one call. The filesystem root, the home folder itself, system folders, Pi Bot's data folder and credential stores stay blocked. Do not switch to sudo, chmod or sandbox bypasses.";
+  "写入权限提示：命令在隔离里只能写工作位置。如果失败的是工作位置之外的路径（比如包管理器或构建工具的缓存），用 run_command 的 writePaths 列出这些路径（最多 8 个）后重跑，会先请用户逐次确认；根目录、主目录本身、系统目录、b4dRoBot 数据目录和凭据位置仍不能写。不要改用 sudo、chmod 或绕过沙箱。 / Write permission note: sandboxed commands can only write the workplace. If the failing path is outside it (for example a package manager or build tool cache), rerun with run_command writePaths listing those paths (at most 8); the user is asked to confirm that one call. The filesystem root, the home folder itself, system folders, b4dRoBot's data folder and credential stores stay blocked. Do not switch to sudo, chmod or sandbox bypasses.";
 
 const BLOCK_LABELS: Record<SandboxBlock["kinds"][number], string> = {
   outside_workplace_write: "工作位置外写入 / write outside the workplace",
@@ -33,19 +33,19 @@ const BLOCK_ADVICE: Partial<Record<SandboxBlock["kinds"][number], string>> = {
   protected_name:
     "编辑器、Shell 和 Git 的配置名（如 .vscode、.idea、.gitconfig、.bashrc）在工作目录下任意深度都禁止写入，因为它们可能在沙箱外被自动执行；依赖包里自带这些目录也会被拦。 / Editor, shell and Git configuration names (.vscode, .idea, .gitconfig, .bashrc, …) are write-protected at any depth below the working directory because they may run outside the sandbox later; a dependency that ships such a folder is blocked too.",
   git_resource:
-    ".git/hooks 和 .git/config 在沙箱里不能写（钩子和可执行配置）；改 Git 配置用普通 git config 命令，Pi Bot 会按受控做法处理。 / .git/hooks and .git/config cannot be written inside the sandbox (hooks and executable configuration); change Git settings with a plain git config command, which Pi Bot handles through its controlled recipe.",
+    ".git/hooks 和 .git/config 在沙箱里不能写（钩子和可执行配置）；改 Git 配置用普通 git config 命令，b4dRoBot 会按受控做法处理。 / .git/hooks and .git/config cannot be written inside the sandbox (hooks and executable configuration); change Git settings with a plain git config command, which b4dRoBot handles through its controlled recipe.",
   network:
-    "网络被沙箱拦截：联网设置不允许这个地址，或这个程序不走 Pi Bot 的网络代理（ssh、数据库客户端等）。要监听本机端口（开发服务器）用 run_command background=true；要访问某个公网网站，请用户到「设置 → 权限 → 联网 → 允许的网站」添加域名；如果此 Bot 有独立的联网设置，在 Bot 的权限里编辑清单；本地网络设备请在命令里直接写出地址（如 curl http://192.168.1.1），会请用户确认；路由表、Wi-Fi 状态和 ping 用 local_network。 / The sandbox blocked network access: network settings do not allow this host, or the program does not use Pi Bot's proxy (ssh, database clients). To listen on a local port (dev server) use run_command background=true; to reach a site, ask the user to add its domain in Settings → Permissions → Network → Allowed websites; use the Bot's own permissions if it has a network override; for a device on the local network write its address in the command (curl http://192.168.1.1) and the user is asked; for routes, Wi-Fi state and ping use local_network.",
+    "网络被沙箱拦截：联网设置不允许这个地址，或这个程序不走 b4dRoBot 的网络代理（ssh、数据库客户端等）。要监听本机端口（开发服务器）用 run_command background=true；要访问某个公网网站，请用户到「设置 → 权限 → 联网 → 允许的网站」添加域名；如果此 Bot 有独立的联网设置，在 Bot 的权限里编辑清单；本地网络设备请在命令里直接写出地址（如 curl http://192.168.1.1），会请用户确认；路由表、Wi-Fi 状态和 ping 用 local_network。 / The sandbox blocked network access: network settings do not allow this host, or the program does not use b4dRoBot's proxy (ssh, database clients). To listen on a local port (dev server) use run_command background=true; to reach a site, ask the user to add its domain in Settings → Permissions → Network → Allowed websites; use the Bot's own permissions if it has a network override; for a device on the local network write its address in the command (curl http://192.168.1.1) and the user is asked; for routes, Wi-Fi state and ping use local_network.",
   system_service:
     "系统服务被沙箱拦截（剪贴板、打开其他应用、Apple Events 等）；要操作界面或应用，用已授权的操作电脑工具。 / The sandbox blocked a system service (clipboard, opening other apps, Apple Events); use the authorized computer tools to operate apps or the screen.",
   local_service:
     "本机服务或 Docker Unix socket 被沙箱拦截：这不是外网访问。原样再运行同一条命令（同一工作目录，不加 outsideSandbox），会请用户允许这一个本机端口或 socket；放行范围只包括卡片列出的文件夹、程序和端口（或 socket 路径）。 / A local service or Docker Unix socket was blocked; this is not internet access. Run the same command again unchanged (same folder, without outsideSandbox) and the user is asked to allow this one local port or socket; access is limited to the folder, program and port (or socket path) listed on the card.",
   protected_path:
-    "凭据位置、Pi Bot 数据目录、只读参考文件夹等受保护位置不能写，也没有别的办法放开；如实告诉用户。 / Credential stores, Pi Bot's data folder, read-only reference folders and similar protected locations cannot be written and cannot be opened up; tell the user plainly.",
+    "凭据位置、b4dRoBot 数据目录、只读参考文件夹等受保护位置不能写，也没有别的办法放开；如实告诉用户。 / Credential stores, b4dRoBot's data folder, read-only reference folders and similar protected locations cannot be written and cannot be opened up; tell the user plainly.",
   credential_read:
     '凭据和用户配置在沙箱里读不到：沙箱里的 HOME 是 Bot 的私有命令主目录，~/.aws、~/.config/gh、~/.kube、~/.ssh、钥匙串等用户的登录信息和配置都不可读，所以命令行工具会说「找不到凭据」「未登录」或用默认配置；这不说明用户没登录或配置有错，退出码为 0 时输出也不可信。不要建议放宽受保护的读取路径，不要把密钥或凭据复制到工作位置，也不要让用户粘贴密钥。 / Credentials and user configuration cannot be read inside the sandbox: HOME there is the Bot\'s private command home, and the user\'s logins and config (~/.aws, ~/.config/gh, ~/.kube, ~/.ssh, the keychain, …) are unreadable, so command-line tools report "unable to locate credentials", "not logged in" or fall back to defaults. That says nothing about the user\'s real login or config, and even with exit code 0 the output cannot be trusted. Never suggest loosening protected read paths, copying keys or credentials into the workplace, or pasting secrets.',
   protected_read:
-    "浏览器数据、Pi Bot 数据目录等受保护位置在沙箱里不能读，也没有别的办法放开；如实告诉用户。 / Protected locations such as browser data and Pi Bot's data folder cannot be read inside the sandbox and cannot be opened up; tell the user plainly.",
+    "浏览器数据、b4dRoBot 数据目录等受保护位置在沙箱里不能读，也没有别的办法放开；如实告诉用户。 / Protected locations such as browser data and b4dRoBot's data folder cannot be read inside the sandbox and cannot be opened up; tell the user plainly.",
 };
 /** The only two ways to a CLI's real login; nothing else may be offered for it. */
 const CREDENTIAL_TAIL =
@@ -56,7 +56,7 @@ const CREDENTIAL_TAIL =
  * file; without this the model listed the file and the card offered the whole folder.
  */
 const SYSTEM_TEMP_ADVICE =
-  "系统临时文件夹（/tmp、/private/tmp、/var/folders/…/T）本身和里面别的 pibot-* 文件夹在沙箱里都不能写，也不要把其中的文件写进 writePaths；只有 $TMPDIR 里面可以写（它以 / 结尾，后面直接接文件名或再加一个 / 都在里面）。有的程序不管 TMPDIR 直接往 /tmp 写临时文件（macOS 的 diff 读管道或 <(…) 时）：先把内容写到 $TMPDIR 下的文件，再比较两个普通文件。 / The system temp folder itself (/tmp, /private/tmp, /var/folders/…/T) and the other pibot-* folders in it cannot be written in the sandbox; do not list files there in writePaths. Only the inside of $TMPDIR is writable (it ends in /, so a file name right after it, or after one more /, is inside). Some programs write their temp files to /tmp whatever TMPDIR says (macOS diff reading a pipe or <(…)): write the content to a file under $TMPDIR first, then compare two plain files.";
+  "系统临时文件夹（/tmp、/private/tmp、/var/folders/…/T）本身和里面别的 b4drobot-* 文件夹在沙箱里都不能写，也不要把其中的文件写进 writePaths；只有 $TMPDIR 里面可以写（它以 / 结尾，后面直接接文件名或再加一个 / 都在里面）。有的程序不管 TMPDIR 直接往 /tmp 写临时文件（macOS 的 diff 读管道或 <(…) 时）：先把内容写到 $TMPDIR 下的文件，再比较两个普通文件。 / The system temp folder itself (/tmp, /private/tmp, /var/folders/…/T) and the other b4drobot-* folders in it cannot be written in the sandbox; do not list files there in writePaths. Only the inside of $TMPDIR is writable (it ends in /, so a file name right after it, or after one more /, is inside). Some programs write their temp files to /tmp whatever TMPDIR says (macOS diff reading a pipe or <(…)): write the content to a file under $TMPDIR first, then compare two plain files.";
 
 /**
  * A process check the sandbox cannot answer must not become a silent "nothing is running", nor a
@@ -149,7 +149,7 @@ export function sandboxBlockGuidance(
         : outsideSandbox
           ? "如果确实需要，可以用 run_command 的 outsideSandbox: true 重跑同一条命令（同一工作目录），会请用户确认在沙箱外运行这一次，那次运行没有文件和网络隔离。 / If it is really needed, rerun the same command in the same folder with run_command outsideSandbox: true; the user is asked to confirm running it once outside the sandbox, without file or network isolation."
           : "这条命令在沙箱里完成不了：如实告诉用户被拦的位置和原因。不要换命令绕过，也不要主动让用户自己去终端运行。 / This command cannot finish inside the sandbox: tell the user plainly what was blocked and why. Do not work around it with other commands, and do not ask the user to run it in a terminal themselves.";
-  return `沙箱拦截 / Sandbox block: 这条命令有操作被 Pi Bot 命令沙箱拦截，不是文件权限问题；即使退出码为 0，结果也可能不完整（管道或回退会掩盖失败）。 / Pi Bot's command sandbox blocked part of this command; it is not a file permission problem. Even with exit code 0 the result may be incomplete (pipes or fallbacks hide the failure).\n${lines.join("\n")}\n${advice.join("\n")}${tail ? `\n${tail}` : ""}`;
+  return `沙箱拦截 / Sandbox block: 这条命令有操作被 b4dRoBot 命令沙箱拦截，不是文件权限问题；即使退出码为 0，结果也可能不完整（管道或回退会掩盖失败）。 / b4dRoBot's command sandbox blocked part of this command; it is not a file permission problem. Even with exit code 0 the result may be incomplete (pipes or fallbacks hide the failure).\n${lines.join("\n")}\n${advice.join("\n")}${tail ? `\n${tail}` : ""}`;
 }
 
 /** Keep this program-authored rule independent of run IDs, paths, clocks and output. */
@@ -212,8 +212,8 @@ export function commandProcessGuidance(
   )
     return undefined;
   return language === "zh"
-    ? "进程检查提示：lsof/fuser 在 macOS 命令沙箱里能看到当前用户的其他进程，对用户项目路径的「没有匹配」是可信的；看不到的只有 root 或其他用户的进程（沙箱外不加 sudo 也一样）和受保护位置（Pi Bot 数据、浏览器资料、凭据目录）里的文件。查目录里的文件要用 lsof +D <目录>，只写目录名只查目录本身。"
-    : "Process check note: inside the macOS command sandbox lsof/fuser see the user's other processes, so \"no match\" is reliable for the user's project paths; only root's or other users' processes (hidden outside the sandbox too without sudo) and files in protected locations (Pi Bot data, browser profiles, credential stores) are not shown. Use lsof +D <folder> for the files inside a folder; a bare folder argument checks only the folder itself.";
+    ? "进程检查提示：lsof/fuser 在 macOS 命令沙箱里能看到当前用户的其他进程，对用户项目路径的「没有匹配」是可信的；看不到的只有 root 或其他用户的进程（沙箱外不加 sudo 也一样）和受保护位置（b4dRoBot 数据、浏览器资料、凭据目录）里的文件。查目录里的文件要用 lsof +D <目录>，只写目录名只查目录本身。"
+    : "Process check note: inside the macOS command sandbox lsof/fuser see the user's other processes, so \"no match\" is reliable for the user's project paths; only root's or other users' processes (hidden outside the sandbox too without sudo) and files in protected locations (b4dRoBot data, browser profiles, credential stores) are not shown. Use lsof +D <folder> for the files inside a folder; a bare folder argument checks only the folder itself.";
 }
 
 /** A successful system-browser launch should teach the Bot's default browser path once. */
@@ -233,8 +233,8 @@ export function commandBrowserOpenGuidance(
   const target = args[0];
   if (!/^https?:\/\//i.test(target) && !/\.(?:html?)$/i.test(target)) return undefined;
   return language === "zh"
-    ? "下次可以用内置浏览器打开（browser 工具），用户在 Pi Bot 里就能看到。"
-    : "Next time, open it with the built-in browser (the browser tool) so the user can see it in Pi Bot.";
+    ? "下次可以用内置浏览器打开（browser 工具），用户在 b4dRoBot 里就能看到。"
+    : "Next time, open it with the built-in browser (the browser tool) so the user can see it in b4dRoBot.";
 }
 
 /** Diagnostics are hints from untrusted output, not proof of the underlying cause. */
@@ -298,7 +298,7 @@ export function commandFailureGuidance(
   while (literal.args[commandIndex] === "-C" && literal.args[commandIndex + 1] !== undefined)
     commandIndex += 2;
   if (program === "git" && literal.args[commandIndex] === "init")
-    return "Git 初始化提示：仅单条字面命令，cwd/-C和目标均在授权主目录内；Pi Bot在隔离内核祖先、建目录并复验，默认可信空模板不创建示例hooks。显式--template仍受hooks限制；不使用复合cd/shell、展开、bare/separate git dirs、配置覆盖或手动绕过沙箱。全局/系统配置及主目录外/敏感写入仍禁止，user.name/user.email读取仍需原读取范围。失败不能证明OS ACL/全局权限有错，不据此写记忆。 / Git init: one literal command with cwd/-C and destination inside the authorized primary root. Pi Bot checks ancestors, prepares directories in SRT and revalidates; the default trusted empty template omits sample hooks. Explicit --template still has hook restrictions. No compound cd/shell, expansions, bare/separate git dirs, config overrides or manual sandbox bypass. Global/system config and non-primary/sensitive writes remain blocked; user.name/user.email reads need read scope. Failure does not prove OS ACL/global-permission failure; do not memorize that diagnosis.";
+    return "Git 初始化提示：仅单条字面命令，cwd/-C和目标均在授权主目录内；b4dRoBot在隔离内核祖先、建目录并复验，默认可信空模板不创建示例hooks。显式--template仍受hooks限制；不使用复合cd/shell、展开、bare/separate git dirs、配置覆盖或手动绕过沙箱。全局/系统配置及主目录外/敏感写入仍禁止，user.name/user.email读取仍需原读取范围。失败不能证明OS ACL/全局权限有错，不据此写记忆。 / Git init: one literal command with cwd/-C and destination inside the authorized primary root. b4dRoBot checks ancestors, prepares directories in SRT and revalidates; the default trusted empty template omits sample hooks. Explicit --template still has hook restrictions. No compound cd/shell, expansions, bare/separate git dirs, config overrides or manual sandbox bypass. Global/system config and non-primary/sensitive writes remain blocked; user.name/user.email reads need read scope. Failure does not prove OS ACL/global-permission failure; do not memorize that diagnosis.";
   const pip =
     /^pip\d*(?:\.\d+)?$/.test(program) ||
     (/^python\d*(?:\.\d+)?$/.test(program) &&

@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/browser-extension",
+  "name": "@b4drobot/browser-extension",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "scripts": {
@@ -13,6 +13,6 @@
     "package:source": "node scripts-source.mjs"
   },
   "dependencies": {
-    "@pibot/browser-contract": "workspace:0.0.0"
+    "@b4drobot/browser-contract": "workspace:0.0.0"
   }
 }

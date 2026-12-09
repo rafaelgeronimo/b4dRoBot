@@ -1,6 +1,6 @@
 import { extname } from "node:path";
-import type { BinaryToolRun, PreparedTool } from "@pibot/brain/kit";
-import { authorizationSnapshot, redactValue } from "@pibot/brain/kit";
+import type { BinaryToolRun, PreparedTool } from "@b4drobot/brain/kit";
+import { authorizationSnapshot, redactValue } from "@b4drobot/brain/kit";
 import {
   BinaryPublicationError,
   ExecError,
@@ -8,8 +8,8 @@ import {
   libreOfficePlatformSupported,
   owningWriteRoot,
   probeOfficeConverter,
-} from "@pibot/execution";
-import type { OfficeFormat, OfficeToolInput } from "@pibot/office-contract/full";
+} from "@b4drobot/execution";
+import type { OfficeFormat, OfficeToolInput } from "@b4drobot/office-contract/full";
 import { officeAuthor } from "./author.ts";
 import { executeConvert, LIBREOFFICE_NOTES } from "./convert-execute.ts";
 import { OFFICE_FAILURES, OfficeError } from "./errors.ts";
@@ -45,7 +45,7 @@ export async function executeOffice(
       ? encoded
       : JSON.stringify({
           truncated: true,
-          note: "Output exceeds the model's 32 KiB JSON budget. Read a smaller slice or use PiBot's local content preview. Truncated content or formulas must not be used as complete edit values.",
+          note: "Output exceeds the model's 32 KiB JSON budget. Read a smaller slice or use B4dRoBot's local content preview. Truncated content or formulas must not be used as complete edit values.",
         });
   };
   const assertCurrent = () => {
@@ -92,7 +92,7 @@ export async function executeOffice(
               ? LIBREOFFICE_NOTES.libreoffice_platform_unsupported
               : libreOfficeInstalled(local.deps.platform, local.deps.env)
                 ? "available: docx/xlsx/pptx/doc/xls/ppt/rtf/odt/ods/odp→pdf and doc/xls/ppt/rtf/odt/ods/odp→ooxml run one fixed headless LibreOffice recipe inside the command sandbox"
-                : "not installed: docx/xlsx/pptx/doc/xls/ppt/rtf/odt/ods/odp→pdf and doc/xls/ppt/rtf/odt/ods/odp→ooxml need LibreOffice on this computer; Pi Bot never installs it for you",
+                : "not installed: docx/xlsx/pptx/doc/xls/ppt/rtf/odt/ods/odp→pdf and doc/xls/ppt/rtf/odt/ods/odp→ooxml need LibreOffice on this computer; b4dRoBot never installs it for you",
           },
           render:
             local.deps.host.office?.render &&

@@ -1,6 +1,6 @@
 import { lstat } from "node:fs/promises";
 import { join } from "node:path";
-import { fileIdentityKey } from "@pibot/execution";
+import { fileIdentityKey } from "@b4drobot/execution";
 import { abortable } from "../../core/abort.ts";
 import type { ProjectNotes } from "./project-notes.ts";
 

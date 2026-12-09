@@ -1,4 +1,4 @@
-import type { ToolPerformance, ToolPhase, ToolTiming } from "@pibot/protocol-base";
+import type { ToolPerformance, ToolPhase, ToolTiming } from "@b4drobot/protocol-base";
 
 /** Nested waits replace their parent phase, so approval time is never counted as execution. */
 export class ToolTimer implements ToolTiming {

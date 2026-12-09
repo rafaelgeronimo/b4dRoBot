@@ -1,4 +1,4 @@
-import type { LocalToolDefinition } from "@pibot/agent";
+import type { LocalToolDefinition } from "@b4drobot/agent";
 
 type Schema = {
   $ref?: string;

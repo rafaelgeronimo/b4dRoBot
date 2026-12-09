@@ -1,4 +1,4 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 
 /** Peer has no request cancellation; release the UI wait and ignore the outstanding response. */
 async function waitForRpc<T>(call: () => Promise<T>, signal: AbortSignal): Promise<T> {

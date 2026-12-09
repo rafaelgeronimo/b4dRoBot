@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { ChannelCredentials } from "@pibot/channels-contract";
+import type { ChannelCredentials } from "@b4drobot/channels-contract";
 import { z } from "zod";
 import { plainCardMarkdown } from "../switch-card.ts";
 import { filenameFromContentDisposition, readBoundedBytes } from "./download-bytes.ts";

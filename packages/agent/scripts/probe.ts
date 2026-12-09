@@ -18,7 +18,7 @@ type CredentialStore = NonNullable<CreateModelRuntimeOptions["credentials"]>;
 type Credential = NonNullable<Awaited<ReturnType<CredentialStore["read"]>>>;
 
 // This is an SDK investigation, not the T7 production adapter. Keep all state disposable.
-const temporaryRoot = fs.mkdtempSync(join(tmpdir(), "pibot-t2-"));
+const temporaryRoot = fs.mkdtempSync(join(tmpdir(), "b4drobot-t2-"));
 const temporaryHome = join(temporaryRoot, "home");
 const dataDir = join(temporaryRoot, "data");
 const botHome = join(dataDir, "bots", "probe", "home");
@@ -87,7 +87,7 @@ try {
     USERPROFILE: temporaryHome,
     APPDATA: join(temporaryHome, "AppData", "Roaming"),
     XDG_CONFIG_HOME: join(temporaryHome, ".config"),
-    PIBOT_DATA_DIR: dataDir,
+    B4DROBOT_DATA_DIR: dataDir,
     PI_CODING_AGENT_DIR: agentDir,
     PI_OFFLINE: "1",
     PI_SKIP_VERSION_CHECK: "1",
@@ -264,16 +264,16 @@ try {
   };
   registry.registerProvider("probe-custom", {
     ...modelConfig,
-    apiKey: "$PIBOT_PROBE_VALUE",
-    headers: { "X-Probe": "$PIBOT_PROBE_VALUE" },
+    apiKey: "$B4DROBOT_PROBE_VALUE",
+    headers: { "X-Probe": "$B4DROBOT_PROBE_VALUE" },
   });
-  process.env.PIBOT_PROBE_VALUE = "fake-config";
+  process.env.B4DROBOT_PROBE_VALUE = "fake-config";
   const customModel = registry.find("probe-custom", "probe-model");
   assert(customModel);
   assert.equal((await runtime.getAuth(customModel))?.auth.apiKey, "fake-config");
   assert.equal((await runtime.getAuth(customModel))?.auth.headers?.["X-Probe"], "fake-config");
   registry.unregisterProvider("probe-custom");
-  delete process.env.PIBOT_PROBE_VALUE;
+  delete process.env.B4DROBOT_PROBE_VALUE;
   registry.registerProvider("probe-custom", {
     ...modelConfig,
     headers: { "X-Probe": "$$literal-header" },
@@ -304,10 +304,10 @@ try {
     noPromptTemplates: true,
     noThemes: true,
     noContextFiles: true,
-    systemPrompt: "Pi Bot probe",
+    systemPrompt: "b4dRoBot probe",
   });
   await defaultLoader.reload();
-  assert.equal(defaultLoader.getSystemPrompt(), "Pi Bot probe");
+  assert.equal(defaultLoader.getSystemPrompt(), "b4dRoBot probe");
   assert.deepEqual(defaultLoader.getExtensions().extensions, []);
   assert.deepEqual(defaultLoader.getSkills().skills, []);
   assert.deepEqual(defaultLoader.getPrompts().prompts, []);
@@ -322,7 +322,7 @@ try {
     getPrompts: () => ({ prompts: [], diagnostics: [] }),
     getThemes: () => ({ themes: [], diagnostics: [] }),
     getAgentsFiles: () => ({ agentsFiles: [] }),
-    getSystemPrompt: () => "Pi Bot probe",
+    getSystemPrompt: () => "b4dRoBot probe",
     getSystemPromptSource: () => undefined,
     getAppendSystemPrompt: () => [],
     getAppendSystemPromptSources: () => [],

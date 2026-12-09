@@ -5,10 +5,10 @@ import {
   runnerLinkFailure,
   runnerPairCode,
   waitRunnerRetry,
-} from "@pibot/link";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { DeviceNameSchema, type PairStatus } from "@pibot/remote-contract";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/link";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { DeviceNameSchema, type PairStatus } from "@b4drobot/remote-contract";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { roomScope } from "../link/identity.ts";
 import type { EndpointIdentity, RemoteLinkPort } from "../link/port.ts";

@@ -1,10 +1,10 @@
 import { lstat, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { LocalService } from "@pibot/brain/kit";
-import { connectorPreauthIssue } from "@pibot/brain/kit";
-import { containsPath, siteCovers } from "@pibot/policy";
-import type { RoutineDraft, RoutinePreauthInput, WorkspaceSnapshot } from "@pibot/protocol";
-import { AppBlocklistRepo } from "@pibot/storage";
+import type { LocalService } from "@b4drobot/brain/kit";
+import { connectorPreauthIssue } from "@b4drobot/brain/kit";
+import { containsPath, siteCovers } from "@b4drobot/policy";
+import type { RoutineDraft, RoutinePreauthInput, WorkspaceSnapshot } from "@b4drobot/protocol";
+import { AppBlocklistRepo } from "@b4drobot/storage";
 import { prepareAssociations } from "../triggers/associations.ts";
 import { appTriggerIssue } from "../validation/validation.ts";
 

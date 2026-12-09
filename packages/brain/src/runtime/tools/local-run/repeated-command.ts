@@ -1,5 +1,5 @@
-import { type LocalToolResult, toolEffectClass } from "@pibot/agent";
-import { searchKind } from "@pibot/tools/command";
+import { type LocalToolResult, toolEffectClass } from "@b4drobot/agent";
+import { searchKind } from "@b4drobot/tools/command";
 import type { PreparedTool } from "../../../core/local-types.ts";
 import { isCommandCall } from "./local-run-shared.ts";
 

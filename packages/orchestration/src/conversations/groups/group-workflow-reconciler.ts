@@ -1,9 +1,9 @@
-import type { Run } from "@pibot/protocol-base";
+import type { Run } from "@b4drobot/protocol-base";
 import type {
   GroupWorkflowRunRecord,
   GroupWorkflowStepRecord,
   GroupWorkflowsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { stepFailureReason } from "./group-step-failure.ts";
 import { pendingStepQuestion } from "./group-step-question.ts";

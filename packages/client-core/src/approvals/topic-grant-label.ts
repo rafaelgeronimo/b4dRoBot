@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import type { GrantListItem } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import type { GrantListItem } from "@b4drobot/protocol";
 
 export function topicGrantLabel(grant: GrantListItem, t: ReturnType<typeof createTranslator>) {
   const scope = grant.scope;

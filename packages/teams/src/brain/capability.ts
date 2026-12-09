@@ -5,9 +5,9 @@ import {
   type RegisterRpc,
   resolvePersonaLanguage,
   type SkillsPort,
-} from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { AuditRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { AuditRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import { BuiltinMethodTargetsRepo } from "../store/builtin-methods.ts";
 import { packFromEntries } from "./builtin/load.ts";
 import { builtinMethodSource } from "./builtin/method-source.ts";
@@ -31,7 +31,7 @@ async function shippedVersions(dir: string) {
   ] as const) {
     let names: string[] = [];
     try {
-      names = (await readdir(join(dir, folder))).filter((name) => name.endsWith(".pibot"));
+      names = (await readdir(join(dir, folder))).filter((name) => name.endsWith(".b4drobot"));
     } catch {
       // An installer without that folder ships none of them.
     }

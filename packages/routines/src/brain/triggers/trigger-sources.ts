@@ -1,6 +1,6 @@
-import type { LocalService } from "@pibot/brain/kit";
-import { type ConnectionCheckId, type ConnectorTool, RpcError } from "@pibot/protocol";
-import { BotsRepo } from "@pibot/storage";
+import type { LocalService } from "@b4drobot/brain/kit";
+import { type ConnectionCheckId, type ConnectorTool, RpcError } from "@b4drobot/protocol";
+import { BotsRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import {
   AppTriggerError,

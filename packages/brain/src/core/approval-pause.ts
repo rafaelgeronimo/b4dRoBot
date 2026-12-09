@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
-import type { PolicyResult } from "@pibot/policy";
-import type { Approval } from "@pibot/protocol-base";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { PolicyResult } from "@b4drobot/policy";
+import type { Approval } from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "./local-types.ts";
 
 function canonical(value: unknown): unknown {

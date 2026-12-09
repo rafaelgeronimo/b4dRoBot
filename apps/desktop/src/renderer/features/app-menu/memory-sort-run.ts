@@ -1,4 +1,4 @@
-import type { Events, Methods, Peer } from "@pibot/protocol";
+import type { Events, Methods, Peer } from "@b4drobot/protocol";
 
 /** A detached GUI reply is not a stopped model call; every abnormal exit waits for owner drain. */
 export function startMemorySort(peer: Pick<Peer<typeof Methods, typeof Events>, "call">) {

@@ -2,7 +2,7 @@ import {
   type BackgroundCommand,
   MAX_BACKGROUND_COMMANDS_PER_BOT,
   MAX_BACKGROUND_COMMANDS_PER_TOPIC,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 type Language = "zh" | "en";
 export interface BackgroundTextValues {
@@ -35,7 +35,7 @@ const reasons: Record<string, { zh: string; en: string }> = {
     en: "interrupted by restart; stop unverified",
   },
   time_limit: { zh: "已达总时长上限", en: "total time limit reached" },
-  orphaned: { zh: "进程已经不在，由 Pi 清理", en: "its process was gone; cleaned up by Pi" },
+  orphaned: { zh: "进程已经不在，由 RoBot 清理", en: "its process was gone; cleaned up by RoBot" },
 };
 
 function line(row: BackgroundCommand, language: Language) {

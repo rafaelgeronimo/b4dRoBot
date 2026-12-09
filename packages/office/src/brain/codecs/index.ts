@@ -3,7 +3,7 @@ import {
   OfficeContentSchema,
   type OfficeDecoded,
   type OfficeFormat,
-} from "@pibot/protocol-base/office-content";
+} from "@b4drobot/protocol-base/office-content";
 import { OfficePackage } from "../ooxml/package.ts";
 import { readPresentationLayouts } from "../ooxml/presentation/index.ts";
 import { applyWordOperation } from "../ooxml/word/index.ts";
@@ -19,7 +19,7 @@ import {
 import { documentFeatures, hasFormula, readContent, xmlHasUnsafeFields } from "./read.ts";
 import { estimatedXlsxTextHeight, validateContent, writeContent } from "./write.ts";
 
-export type { OfficeDecoded } from "@pibot/office-contract/full";
+export type { OfficeDecoded } from "@b4drobot/office-contract/full";
 
 export async function inspectOffice(
   bytes: Uint8Array,
@@ -74,7 +74,7 @@ export async function createOffice(
   input: OfficeContent,
   images: Record<string, Uint8Array> = {},
   retainedTemplateParts?: Set<string>,
-  author = "Pi Bot · Bot",
+  author = "b4dRoBot · Bot",
 ): Promise<Uint8Array> {
   const content = stableIds(OfficeContentSchema.parse(input));
   validateContent(content);

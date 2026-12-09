@@ -4,7 +4,7 @@ import type {
   LocalService,
   TakeResult,
   ToolRunContext,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   ACTIVE_TASK_STATUSES,
   CONTINUATION_ROOT_CAPACITY,
@@ -12,9 +12,9 @@ import {
   noteContinuationStopped,
   runPermissions,
   taskPermissionsNarrowed,
-} from "@pibot/brain/orchestration-kit";
-import { RpcError, type TaskSummary } from "@pibot/protocol-base";
-import { type ContinuationIntent, RunsRepo, type TaskAuthority } from "@pibot/storage";
+} from "@b4drobot/brain/orchestration-kit";
+import { RpcError, type TaskSummary } from "@b4drobot/protocol-base";
+import { type ContinuationIntent, RunsRepo, type TaskAuthority } from "@b4drobot/storage";
 
 interface ParentIntent {
   /** Absent for an intent restored from an earlier process: only its confirmed round may run. */

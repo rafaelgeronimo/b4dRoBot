@@ -1,7 +1,7 @@
-import type { Settings } from "@pibot/protocol";
-import { setupStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { SegmentedControl } from "@pibot/ui";
-import tokenStyles from "@pibot/ui/tokens.css?raw";
+import type { Settings } from "@b4drobot/protocol";
+import { setupStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { SegmentedControl } from "@b4drobot/ui";
+import tokenStyles from "@b4drobot/ui/tokens.css?raw";
 import { useEffect, useState } from "react";
 
 // Scope the UI package's existing palettes so light and dark previews work

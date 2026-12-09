@@ -6,7 +6,7 @@ import {
   CategorySchema,
   legacyInternalConnectorSummaries,
   quietAuditRules,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Historical automatic captures used the command kind; project them without rewriting history. */
 export const auditKindSql = `CASE WHEN kind='exec.finished'

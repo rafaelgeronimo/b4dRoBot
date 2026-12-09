@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "../pane/bot-browser.module.css";
 

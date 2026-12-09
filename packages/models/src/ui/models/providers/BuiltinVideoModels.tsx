@@ -2,7 +2,7 @@ import {
   type BuiltinVideoProviderId,
   type MethodResults,
   suggestedOpenRouterVideo,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import {
   layoutStyles,
   SettingsLine,
@@ -11,8 +11,8 @@ import {
   useRpc,
   useRpcEvent,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { requirePeer } from "../../setup/operations.ts";
 import { VideoModelPrice } from "./EnableVideoModel.tsx";

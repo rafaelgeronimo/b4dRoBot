@@ -1,5 +1,5 @@
 import { setImmediate } from "node:timers/promises";
-import type { RoutineRunStatus } from "@pibot/protocol";
+import type { RoutineRunStatus } from "@b4drobot/protocol";
 import type { RoutineRunsRepo } from "../../store/index.ts";
 
 // Cursor scope excludes mutable status, so settling a page's last record cannot truncate the scan.

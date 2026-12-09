@@ -31,12 +31,12 @@ export async function validateTarget(
 }
 
 export function requestedTarget(
-  input: { "pibot/bot"?: string; "pibot/group"?: string } | undefined | null,
+  input: { "b4drobot/bot"?: string; "b4drobot/group"?: string } | undefined | null,
   bots: AcpBot[],
   groups: AcpGroup[],
 ): AcpTarget | undefined {
-  if (input?.["pibot/bot"] && input["pibot/group"]) throw new Error("acp_target_ambiguous");
-  const group = input?.["pibot/group"];
+  if (input?.["b4drobot/bot"] && input["b4drobot/group"]) throw new Error("acp_target_ambiguous");
+  const group = input?.["b4drobot/group"];
   if (group) {
     const key = group.startsWith("group:") ? group.slice(6) : group;
     const byId = groups.find((entry) => entry.id === key);
@@ -48,7 +48,7 @@ export function requestedTarget(
     if (named.length !== 1 || !named[0]) throw new Error("acp_group_unavailable");
     return { kind: "group", groupId: named[0].id };
   }
-  const requested = input?.["pibot/bot"];
+  const requested = input?.["b4drobot/bot"];
   if (!requested) return undefined;
   const byId = bots.find((entry) => entry.id === requested);
   const named = byId ? [byId] : bots.filter((entry) => entry.name === requested);

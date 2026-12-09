@@ -1,4 +1,4 @@
-import { IdSchema } from "@pibot/protocol-base";
+import { IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import {
   ChannelAccountSchema,
@@ -25,7 +25,7 @@ export const ChannelMethods = {
     result: z.strictObject({ accounts: z.array(ChannelAccountSchema).max(16) }),
   },
   /**
-   * Connects Pi's bot on a messaging platform. The person read what passes through the platform's
+   * Connects RoBot's bot on a messaging platform. The person read what passes through the platform's
    * servers first (`disclosureAccepted`).
    */
   "channels.connect": {
@@ -39,7 +39,7 @@ export const ChannelMethods = {
     params: z.strictObject({ id: IdSchema, enabled: z.boolean() }),
     result: ChannelAccountSchema,
   },
-  /** Forgets the account, its credentials, people and chat mappings (Pi Bot conversations stay). */
+  /** Forgets the account, its credentials, people and chat mappings (b4dRoBot conversations stay). */
   "channels.remove": {
     params: z.strictObject({ id: IdSchema }),
     result: z.null(),

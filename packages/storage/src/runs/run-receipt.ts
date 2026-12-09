@@ -13,7 +13,7 @@ import {
   IdSchema,
   type ReceiptDelivery,
   ReceiptDeliverySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { readCodeAnalysis } from "./tool-code-analysis.ts";
 

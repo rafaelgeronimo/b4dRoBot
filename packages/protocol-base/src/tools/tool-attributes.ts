@@ -35,7 +35,7 @@ export interface ToolTraits {
 
 /**
  * The kernel catalog's attributes (`packages/brain/src/runtime/tools/tools.ts`). It lives in
- * protocol-base, not in brain, because `@pibot/agent` reads the same names (checkpoint evidence) and
+ * protocol-base, not in brain, because `@b4drobot/agent` reads the same names (checkpoint evidence) and
  * must not depend on brain; protocol-base is the leaf both already depend on. The lint check
  * `tools/dev/tool-attributes.ts` fails when a registered tool has no entry here.
  */

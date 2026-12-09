@@ -1,4 +1,4 @@
-import type { ToolRunContext } from "@pibot/brain/kit";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
 
 /** How a hand-off ended, as the agent run reported it. The reply is redacted agent text. */
 export interface DelegationOutcome {

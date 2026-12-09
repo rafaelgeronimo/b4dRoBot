@@ -59,7 +59,7 @@ export async function verdictRepairScenario(root: string) {
     }
   } });
   const read = <T>(query: (db: DatabaseSync) => T) => {
-    const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+    const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
     try { return query(db); } finally { db.close(); }
   };
   try {
@@ -109,7 +109,7 @@ export async function verdictRepairScenario(root: string) {
     assert.match(summary.content, /Repair failed checks|修复不通过项/u);
     assert.match(summary.content, /Recheck the repair|修复后复验/u);
     assert.match(summary.content, /no item-by-item check|没有逐条核对/u);
-    assert.doesNotMatch(summary.content, /repair\d+_\d+_check|修复不通过项 \/ Repair failed checks|\.pibot\/out/u);
+    assert.doesNotMatch(summary.content, /repair\d+_\d+_check|修复不通过项 \/ Repair failed checks|\.b4drobot\/out/u);
     const outputs = summary.attachments ?? [];
     const reviews = outputs.filter((item) => item.name === "review.md");
     assert.equal(reviews.length, 1, "declared and observed copies share one file card");

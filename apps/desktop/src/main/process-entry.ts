@@ -1,9 +1,9 @@
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import type { TranslationKey } from "@pibot/i18n";
-import { createLogger } from "@pibot/observability";
-import { createRedactor } from "@pibot/secrets";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { createLogger } from "@b4drobot/observability";
+import { createRedactor } from "@b4drobot/secrets";
 import { app, dialog, shell } from "electron";
 import type { prelaunchBackground } from "./background/background-prelaunch.ts";
 import type { prelaunchBrainProcess } from "./brain/brain-process.ts";
@@ -206,7 +206,7 @@ export async function startMain(options: {
       });
     // Trusted routine fixtures need role-level validation before choosing the child's env.
     const forkModule =
-      background && app.hasSingleInstanceLock() && !(dev && originalEnv.PIBOT_ROUTINE_TEST_DIR)
+      background && app.hasSingleInstanceLock() && !(dev && originalEnv.B4DROBOT_ROUTINE_TEST_DIR)
         ? import("./brain/brain-process.ts").then((module) => {
             phase("brain_fork_import", started);
             return module;
@@ -316,7 +316,10 @@ export async function startMain(options: {
       // Translations are loaded only for this dialog; the owner and GUI roles import them
       // themselves, so the startup path does not evaluate both tables before forking the brain.
       const [{ createTranslator, resolveLanguage }, { DATA_DIR_SOCKET_BUDGET_BYTES }] =
-        await Promise.all([import("@pibot/i18n"), import("./background/background-directory.ts")]);
+        await Promise.all([
+          import("@b4drobot/i18n"),
+          import("./background/background-directory.ts"),
+        ]);
       const t = createTranslator(
         resolveLanguage("system", app.getPreferredSystemLanguages()[0] ?? app.getLocale()),
       );
@@ -340,7 +343,7 @@ export async function startMain(options: {
                   // grants Authenticated Users: Modify); the generic text gave no way forward.
                   failure === "background_descriptor_permissions"
                   ? "background.startupDataFolderUnsafe"
-                  : // A deep PIBOT_DATA_DIR leaves no room for the owner's socket path.
+                  : // A deep B4DROBOT_DATA_DIR leaves no room for the owner's socket path.
                     failure === "background_socket_path_too_long"
                     ? "background.startupDataFolderPathTooLong"
                     : "background.startupFailed";

@@ -10,7 +10,7 @@ import {
   HandoffSpecSchema,
   type HandoffState,
   HandoffStateSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export interface HandoffRecord {
   taskId: string;

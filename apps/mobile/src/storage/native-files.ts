@@ -3,7 +3,7 @@ import type { BlobFiles } from "./file-cache.ts";
 
 // The app's cache directory is private to the app, excluded from backups, and may be purged by
 // the OS under storage pressure; the cache index treats a missing blob as a miss.
-const ROOT = "pibot-files";
+const ROOT = "b4drobot-files";
 const file = (name: string) => new File(Paths.cache, ROOT, ...name.split("/"));
 
 export const nativeBlobFiles: BlobFiles = {

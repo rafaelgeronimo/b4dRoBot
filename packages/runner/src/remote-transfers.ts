@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
-import { ExecError } from "@pibot/execution";
-import { MAX_PLAINTEXT } from "@pibot/link";
-import { RpcError, RpcErrorCodes, RunnerTransferDescriptorSchema } from "@pibot/protocol-base";
+import { ExecError } from "@b4drobot/execution";
+import { MAX_PLAINTEXT } from "@b4drobot/link";
+import { RpcError, RpcErrorCodes, RunnerTransferDescriptorSchema } from "@b4drobot/protocol-base";
 import type { BeginParams, IssuedKey, RemoteDeps, TransferChannel } from "./remote-state.ts";
 
 const CHUNK_BYTES = 512 * 1024;

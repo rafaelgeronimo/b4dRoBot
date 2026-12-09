@@ -1,4 +1,4 @@
-import type { Peer } from "@pibot/renderer-kit";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 
 /** Metadata pages never validate evidence; only an explicitly opened record performs that read. */

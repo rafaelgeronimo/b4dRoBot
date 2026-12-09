@@ -1,4 +1,4 @@
-import type { GroupTask, MethodParams } from "@pibot/protocol";
+import type { GroupTask, MethodParams } from "@b4drobot/protocol";
 import { useMemo } from "react";
 import { useRuntime } from "../../../runtime/context.tsx";
 import {

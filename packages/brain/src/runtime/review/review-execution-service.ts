@@ -1,18 +1,18 @@
 import { relative, resolve, sep } from "node:path";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { SemanticError } from "@pibot/execution/semantic";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { SemanticError } from "@b4drobot/execution/semantic";
 import {
   type ReviewProfile,
   type ReviewSummary,
   RpcError,
   type Run,
   type TaskSummary,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type ReviewExecutionRecord,
   ReviewExecutionsRepo,
   ReviewFindingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { redactValue } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";

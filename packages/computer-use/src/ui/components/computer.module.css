@@ -515,7 +515,7 @@ button.stepRow:focus-visible {
  * the 操作电脑 pink stands in. The grant card leads with that edge and a washed header, choices
  * are tinted rows, notes and hints are pills, steps are soft rows with a status chip. Status
  * colours keep their meaning (granted green, missing / blocked red, foreground amber). Doubled selectors win over the shared
- * approval styles in @pibot/renderer-kit without depending on stylesheet order.
+ * approval styles in @b4drobot/renderer-kit without depending on stylesheet order.
  */
 .card.card {
   --tone: var(--chat-c, var(--avatar-pink));

@@ -1,13 +1,13 @@
-import { type ChatPeer, chatReadCache } from "@pibot/client-core";
+import { type ChatPeer, chatReadCache } from "@b4drobot/client-core";
 import {
   canonicalImageModelId,
   type ImageModelInfo,
   type ModelInfo,
   type ModelOverride,
   RpcError,
-} from "@pibot/protocol";
-import { modelDisplayName, useComboboxText, useT } from "@pibot/renderer-kit";
-import { Combobox } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { modelDisplayName, useComboboxText, useT } from "@b4drobot/renderer-kit";
+import { Combobox } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../chat.module.css";
 

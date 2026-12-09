@@ -3,15 +3,15 @@ import type { Dirent } from "node:fs";
 import { lstat, readdir, realpath } from "node:fs/promises";
 import { basename, extname, join, relative, sep } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { abortable, extractAttachment } from "@pibot/brain/kit";
-import { fileIdentity, readBinaryFile, sameFile, samePathSpelling } from "@pibot/execution";
+import { abortable, extractAttachment } from "@b4drobot/brain/kit";
+import { fileIdentity, readBinaryFile, sameFile, samePathSpelling } from "@b4drobot/execution";
 import {
   KnowledgeConfigSchema,
   type KnowledgeFolderSummary,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import {
   fileContext,
@@ -370,7 +370,7 @@ export interface ExtractedLocalDocument {
 
 /**
  * Extracts searchable text for any supported local document (.md, .markdown, .txt, .pdf, .docx)
- * using `@pibot/execution`'s protected exact-path, workspace-identity and descriptor-checked
+ * using `@b4drobot/execution`'s protected exact-path, workspace-identity and descriptor-checked
  * readers (`createFileTools().readFile` and `readBinaryFile`).
  */
 export async function extractLocalDocument(
@@ -393,7 +393,7 @@ export async function extractLocalDocument(
   if (kind === "markdown" || kind === "text") {
     try {
       // Read the entire UTF-8 note up to MAX_TEXT_BYTES (1 MiB, matching the legacy scanner)
-      // through `@pibot/execution`'s protected reader rather than `readFile`, which caps at 2,000
+      // through `@b4drobot/execution`'s protected reader rather than `readFile`, which caps at 2,000
       // lines and 256 KiB and would silently drop content past line 2,000 from search.
       const read = await readBinaryFile({
         ...fileContext(root, signal),

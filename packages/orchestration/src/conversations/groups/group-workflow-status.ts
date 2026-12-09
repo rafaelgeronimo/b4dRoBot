@@ -3,8 +3,8 @@ import {
   type GroupWorkflowStepRecord,
   type GroupWorkflowsRepo,
   MessagesRepo,
-} from "@pibot/storage";
-import { groupPlanText } from "@pibot/teams-contract/i18n";
+} from "@b4drobot/storage";
+import { groupPlanText } from "@b4drobot/teams-contract/i18n";
 import { stepWorkspaces } from "./group-plan-progress.ts";
 import { planMarkdownText, planStepLines, planStepNames } from "./group-plan-summary.ts";
 import type { GroupService } from "./group-service.ts";

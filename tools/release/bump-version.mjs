@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Bumps the Pi Bot release version across all shipped app manifests and scaffolds
+// Bumps the b4dRoBot release version across all shipped app manifests and scaffolds
 // apps/desktop/release-notes/<version>.json if it does not exist yet.
 //
 //   node tools/release/bump-version.mjs 0.1.1
@@ -20,8 +20,6 @@ const manifests = [
   "apps/desktop/package.json",
   "apps/mobile/package.json",
   "apps/runner/package.json",
-  // The pi package (pibot-desktop on npm) is published by the release workflow with each version.
-  "apps/pi-package/package.json",
 ];
 
 for (const relative of manifests) {
@@ -53,5 +51,4 @@ if (!existsSync(notesPath)) {
 console.log(`\nNext steps:`);
 console.log(`  1. Edit apps/desktop/release-notes/${version}.json`);
 console.log(`  2. Run pnpm verify`);
-console.log(`  3. Sync public repo: pnpm release:sync-public --dry-run`);
-console.log(`  4. Push tag v${version}-rc.1 (RC) or v${version} (stable) to trigger GitHub Actions`);
+console.log(`  3. Commit, then tag v${version}`);

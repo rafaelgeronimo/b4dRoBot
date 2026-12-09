@@ -1,6 +1,6 @@
-import { type Attachment, base64Bytes } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import { type Attachment, base64Bytes } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { useRef } from "react";
 import { AttachmentMenu } from "./AttachmentMenu.tsx";
 import styles from "./attachments.module.css";

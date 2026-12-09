@@ -1,4 +1,4 @@
-import type { OfficeValidation } from "@pibot/protocol-base/office-ooxml";
+import type { OfficeValidation } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { WordDocument } from "./document.ts";
 import { headingResolver } from "./headings.ts";
@@ -7,7 +7,7 @@ export function validateWord(
   pkg: OfficePackage,
   add: (code: OfficeValidation["issues"][number]["code"], severity: "notice") => void,
 ) {
-  const d = new WordDocument(pkg, "Pi Bot", ""),
+  const d = new WordDocument(pkg, "b4dRoBot", ""),
     xml = pkg.xml(d.main),
     resolveLevel = headingResolver(pkg, d.main);
   let previous = 0;

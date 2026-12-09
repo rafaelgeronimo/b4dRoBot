@@ -19,7 +19,7 @@ export interface PushRequest {
   kind: "approval" | "run_done" | "run_failed" | "wake";
   route: string;
 }
-const associated = utf8("pibot-push-route-v1");
+const associated = utf8("b4drobot-push-route-v1");
 export function sealPushRoute(key: Uint8Array, routeId: string, random: RandomBytes) {
   const bytes = utf8(routeId);
   if (bytes.length < 1 || bytes.length > 512) throw new LinkError("invalid_push_route");

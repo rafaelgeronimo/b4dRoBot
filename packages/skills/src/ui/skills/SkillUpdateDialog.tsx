@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useSettings } from "@pibot/renderer-kit";
-import type { SkillUpdatePending } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useSettings } from "@b4drobot/renderer-kit";
+import type { SkillUpdatePending } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useMemo } from "react";
 import styles from "./skills.module.css";
 

@@ -1,4 +1,4 @@
-import { groupAcceptanceLabel } from "@pibot/client-core";
+import { groupAcceptanceLabel } from "@b4drobot/client-core";
 import { useEffect, useState } from "react";
 import { Image, Pressable, Text, View } from "react-native";
 import { useLinkState, useRuntime, useSharedText, useText } from "../../../runtime/context.tsx";

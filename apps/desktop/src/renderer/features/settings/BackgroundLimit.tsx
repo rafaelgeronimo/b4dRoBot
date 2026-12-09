@@ -5,8 +5,8 @@ import {
   useRpc,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { TextField } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./BackgroundLimit.module.css";
 

@@ -6,7 +6,7 @@ import {
   GroupExecutionSettingsSchema,
   GroupExecutionUsageSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { ExecutionConflictError } from "../execution/execution.ts";
 import { BudgetRepo } from "../execution/execution-budget.ts";

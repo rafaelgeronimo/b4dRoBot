@@ -3,7 +3,7 @@ import {
   SKILL_IMPORT_MAX_BYTES,
   SkillDescriptionSchema,
   SkillNameSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { SkillImportDetailsSchema } from "./skills.ts";
 

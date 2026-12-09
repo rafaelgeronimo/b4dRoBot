@@ -7,7 +7,7 @@ import {
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/credentials-contract/full";
+} from "@b4drobot/credentials-contract/full";
 import type { CredentialContext } from "../context.ts";
 import type { CredentialService } from "./credentials-service.ts";
 

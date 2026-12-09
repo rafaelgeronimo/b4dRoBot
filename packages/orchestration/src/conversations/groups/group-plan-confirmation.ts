@@ -1,4 +1,4 @@
-import { MessagesRepo } from "@pibot/storage";
+import { MessagesRepo } from "@b4drobot/storage";
 import { planFilenameRequest } from "./group-plan-filenames.ts";
 import type { GroupService } from "./group-service.ts";
 

@@ -12,7 +12,7 @@ import {
   loginItemSyncEnabled,
 } from "../../src/main/window/login-item-scope.ts";
 
-const root = await mkdtemp(join(tmpdir(), "pibot-login-items-"));
+const root = await mkdtemp(join(tmpdir(), "b4drobot-login-items-"));
 let assertions = 0;
 try {
   for (const platform of ["darwin", "win32", "linux"] as const) {
@@ -23,7 +23,7 @@ try {
       for (const dev of [false, true]) {
         const launchEnv = {
           ...env,
-          ...(override === undefined ? {} : { PIBOT_DATA_DIR: override }),
+          ...(override === undefined ? {} : { B4DROBOT_DATA_DIR: override }),
         };
         const scope = { dev, env: launchEnv };
         const expected = !dev && override === undefined;
@@ -39,7 +39,7 @@ try {
         const nextEnv = desktopLaunchEnvironment(scope, dataDir);
         assert.equal(loginItemSyncEnabled({ dev, env: nextEnv }), expected);
         assert.equal(resolveDataDir({ platform, env: nextEnv, homedir: home, dev }), dataDir);
-        assert.equal(launchEnv.PIBOT_DATA_DIR, override, "source environment remains unchanged");
+        assert.equal(launchEnv.B4DROBOT_DATA_DIR, override, "source environment remains unchanged");
         assertions += 5;
       }
     }
@@ -47,12 +47,12 @@ try {
     const dataDir = join(root, platform, "data");
     const syntheticHome = join(root, platform, "home");
     const suffix = createHash("sha256").update(dataDir).digest("hex").slice(0, 16);
-    const label = `org.pibot.background.${suffix}`;
+    const label = `org.b4drobot.background.${suffix}`;
     const files = [
       join(syntheticHome, "Library", "LaunchAgents", `${label}.plist`),
       join(syntheticHome, ".config", "systemd", "user", `${label}.service`),
       join(dataDir, "background-runtime", "task.xml"),
-      join(syntheticHome, ".config", "autostart", "pi-bot.desktop"),
+      join(syntheticHome, ".config", "autostart", "b4drobot.desktop"),
     ];
     for (const file of files) {
       await mkdir(dirname(file), { recursive: true });
@@ -62,7 +62,7 @@ try {
     const manager = createBackgroundManagement({
       platform,
       packaged: true,
-      loginItemsEnabled: loginItemSyncEnabled({ dev: false, env: { PIBOT_DATA_DIR: dataDir } }),
+      loginItemsEnabled: loginItemSyncEnabled({ dev: false, env: { B4DROBOT_DATA_DIR: dataDir } }),
       home: syntheticHome,
       dataDir,
       executable: "synthetic-executable",

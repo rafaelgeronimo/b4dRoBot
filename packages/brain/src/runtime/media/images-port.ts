@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime, LocalToolResult } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime, LocalToolResult } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import type {
   Bot,
   ImageContent,
@@ -10,8 +10,8 @@ import type {
   KernelEvents,
   KernelMethods,
   Peer,
-} from "@pibot/protocol-base";
-import type { ImageArtifactsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { ImageArtifactsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";
@@ -50,7 +50,7 @@ export interface ImagesPort {
     agent: AgentRuntime;
     preferences: ({ provider: string; id: string } | null | undefined)[];
     credentials(provider: string): Promise<void>;
-    logger: import("@pibot/observability").Logger;
+    logger: import("@b4drobot/observability").Logger;
   }): Promise<string>;
   assertVisible(
     context: Pick<ToolRunContext, "botId" | "conversationId" | "groupId" | "threadId" | "runId">,

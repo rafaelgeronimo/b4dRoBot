@@ -5,7 +5,7 @@ import type {
   ExecutionCollectionMethods,
   GroupExecutionMethods,
   ReviewExecutionMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { MethodParams, MethodResults } from "../../src/aggregate/api.ts";
 import type { FileCheckpointMethods, ManagedWorktreeMethods } from "../../src/index.ts";
 
@@ -18,7 +18,7 @@ const tree = {
   botId: id,
   sourcePath: "/project",
   path: "/trees/project",
-  branch: "pibot/worktrees/task",
+  branch: "b4drobot/worktrees/task",
   baseHead: "a".repeat(40),
   head: "b".repeat(40),
   state: "ready" as const,
@@ -42,7 +42,7 @@ const restore = {
   id,
   checkpointId: id,
   state: "done" as const,
-  recoveryPath: "/project/.pibot-file-recovery/op",
+  recoveryPath: "/project/.b4drobot-file-recovery/op",
   items: [],
   createdAt: at,
   updatedAt: at,

@@ -3,7 +3,7 @@ import {
   CredentialTotpSecretSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/credentials-contract/full";
+} from "@b4drobot/credentials-contract/full";
 import type { z } from "zod";
 
 const invalid = () => new RpcError(RpcErrorCodes.invalidParams, "credential_totp_invalid");

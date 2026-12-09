@@ -1,5 +1,5 @@
-import { type BotPanelTab, botPanelStyles as styles, useT } from "@pibot/renderer-kit";
-import { CloseButton } from "@pibot/ui";
+import { type BotPanelTab, botPanelStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { CloseButton } from "@b4drobot/ui";
 import {
   type CSSProperties,
   type ReactNode,
@@ -116,7 +116,7 @@ export function PanelFrame({
                     Node.DOCUMENT_POSITION_FOLLOWING) !==
                     0;
                 if (!coversLast) break;
-                const focusEdge = new CustomEvent("pibot:focus-virtual-edge", {
+                const focusEdge = new CustomEvent("b4drobot:focus-virtual-edge", {
                   cancelable: true,
                   detail: { edge: "last" },
                 });

@@ -1,5 +1,5 @@
-import { ImageContentSchema, KernelMethods } from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
+import { ImageContentSchema, KernelMethods } from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
 import { redactValue } from "./privacy.ts";
 
 /** Only validated image bytes bypass text redaction; envelope and other fields still pass it. */

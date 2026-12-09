@@ -1,7 +1,7 @@
 // Present downloads inside the existing card grid without inventing pre-install role details.
-import type { BuiltinRoleView, RoleCatalogEntry } from "@pibot/protocol";
-import { avatarColors, avatarEyes, avatarShapes, useT } from "@pibot/renderer-kit";
-import { Avatar, GroupAvatar, Icon } from "@pibot/ui";
+import type { BuiltinRoleView, RoleCatalogEntry } from "@b4drobot/protocol";
+import { avatarColors, avatarEyes, avatarShapes, useT } from "@b4drobot/renderer-kit";
+import { Avatar, GroupAvatar, Icon } from "@b4drobot/ui";
 import styles from "./builtin.module.css";
 import { RoleAvatar, roleTone } from "./shared.tsx";
 import type { RoleCatalogBrowser } from "./use-role-catalog.ts";

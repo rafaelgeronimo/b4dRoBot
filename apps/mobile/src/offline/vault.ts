@@ -10,7 +10,7 @@ export interface KeyVault {
 }
 /** Secure-store item names allow only [A-Za-z0-9._-]; both IDs are UUIDs. */
 export const vaultName = (computerId: string, grantId: string) =>
-  `pibot.offline.${computerId}.${grantId}`;
+  `b4drobot.offline.${computerId}.${grantId}`;
 /** Dev probes and the Node acceptance: the same contract in memory. */
 export function memoryVault(): KeyVault & { size(): number; has(c: string, g: string): boolean } {
   const values = new Map<string, string>();

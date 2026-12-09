@@ -1,7 +1,7 @@
-import type { LocalToolResult } from "@pibot/agent";
-import { ExecError, HostSshError, hostSshIntent, verifyPreparedHostSsh } from "@pibot/execution";
-import type { AuditDetail } from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+import type { LocalToolResult } from "@b4drobot/agent";
+import { ExecError, HostSshError, hostSshIntent, verifyPreparedHostSsh } from "@b4drobot/execution";
+import type { AuditDetail } from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { PreparedTool } from "../../core/local-types.ts";
 import type { LocalRun } from "./local-run.ts";
 

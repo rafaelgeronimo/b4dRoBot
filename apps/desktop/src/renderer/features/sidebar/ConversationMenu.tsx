@@ -1,7 +1,7 @@
-import type { SidebarEntry } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { ShareTeamButton } from "@pibot/teams/ui";
-import { Button, type IconName, IconTile, type Tone } from "@pibot/ui";
+import type { SidebarEntry } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { ShareTeamButton } from "@b4drobot/teams/ui";
+import { Button, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { menuKeys, useMenuPopover } from "../workspace/profile/use-menu-popover.ts";
 import styles from "./sidebar.module.css";

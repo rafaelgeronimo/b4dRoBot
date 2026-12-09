@@ -10,7 +10,7 @@ import {
 } from "./adapter.ts";
 
 const fixture = z.object({
-  format: z.literal("pibot-import-fixture-v1"),
+  format: z.literal("b4drobot-import-fixture-v1"),
   topics: z
     .array(
       z.object({

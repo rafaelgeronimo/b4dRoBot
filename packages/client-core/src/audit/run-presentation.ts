@@ -1,4 +1,4 @@
-import type { RoutineHistoryView } from "@pibot/protocol";
+import type { RoutineHistoryView } from "@b4drobot/protocol";
 import type { AuditT } from "./facts.ts";
 import { safeAuditText } from "./facts.ts";
 

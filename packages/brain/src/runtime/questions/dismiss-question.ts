@@ -1,5 +1,5 @@
-import { RpcError } from "@pibot/protocol-base";
-import { MessagesRepo, transaction } from "@pibot/storage";
+import { RpcError } from "@b4drobot/protocol-base";
+import { MessagesRepo, transaction } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { LocalService } from "../../local-service.ts";
 import { readUserQuestion } from "./user-question-source.ts";

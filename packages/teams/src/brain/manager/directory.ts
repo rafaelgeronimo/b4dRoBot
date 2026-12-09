@@ -2,10 +2,10 @@ import {
   type CapabilityContext,
   dispatchThinkingLevel,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { isRetiredModel } from "@pibot/protocol";
-import { GroupTopicsRepo, SettingsRepo } from "@pibot/storage";
-import { piManagerTools } from "@pibot/teams-contract";
+} from "@b4drobot/brain/kit";
+import { isRetiredModel } from "@b4drobot/protocol";
+import { GroupTopicsRepo, SettingsRepo } from "@b4drobot/storage";
+import { piManagerTools } from "@b4drobot/teams-contract";
 import { BuiltinBaselinesRepo } from "../../store/baselines.ts";
 import { PiDispatchesRepo } from "../../store/pi-dispatches.ts";
 import type { RoutingCatalog } from "./catalog.ts";

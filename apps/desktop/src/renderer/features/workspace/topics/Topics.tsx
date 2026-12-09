@@ -1,4 +1,4 @@
-import { type MethodResults, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { type MethodResults, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   actionError,
   useAction,
@@ -6,12 +6,12 @@ import {
   useRpc,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import {
   RoutineTopicLabel,
   RoutineTopicLabelProvider,
   routineTopicTitle,
-} from "@pibot/routines/ui";
+} from "@b4drobot/routines/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTimelineDay } from "../../chat/messages/MessageTime.tsx";
 import { useTopicRestore } from "../../chat/topics/use-topic-archive.ts";

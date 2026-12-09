@@ -1,6 +1,6 @@
-import type { DirectDiagnosticSink, LinkPath, PathLatency, RtcPeerFactory } from "@pibot/link";
-import { RunnerDrainError, runnerRetryDelay, unbase64, waitRunnerRetry } from "@pibot/link";
-import { firstConnection, lanToken } from "@pibot/link/lan";
+import type { DirectDiagnosticSink, LinkPath, PathLatency, RtcPeerFactory } from "@b4drobot/link";
+import { RunnerDrainError, runnerRetryDelay, unbase64, waitRunnerRetry } from "@b4drobot/link";
+import { firstConnection, lanToken } from "@b4drobot/link/lan";
 import { z } from "zod";
 import type { LinkSession, RemoteLinkPort } from "../link/port.ts";
 import { acceptRunnerDirect, dialRunnerAddress } from "../link/runner-direct.ts";

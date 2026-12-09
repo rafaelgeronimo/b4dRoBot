@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/brain-app",
+  "name": "@b4drobot/brain-app",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L4"
   },
   "exports": {
@@ -13,28 +13,28 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/brain": "workspace:0.0.0",
-    "@pibot/browser": "workspace:0.0.0",
-    "@pibot/channels": "workspace:0.0.0",
-    "@pibot/computer-use": "workspace:0.0.0",
-    "@pibot/credentials": "workspace:0.0.0",
-    "@pibot/external-agents": "workspace:0.0.0",
-    "@pibot/images": "workspace:0.0.0",
-    "@pibot/import": "workspace:0.0.0",
-    "@pibot/memory": "workspace:0.0.0",
-    "@pibot/models": "workspace:0.0.0",
-    "@pibot/office": "workspace:0.0.0",
-    "@pibot/orchestration": "workspace:0.0.0",
-    "@pibot/plugin-sdk": "workspace:0.0.0",
-    "@pibot/plugins": "workspace:0.0.0",
-    "@pibot/protocol": "workspace:0.0.0",
-    "@pibot/protocol-base": "workspace:0.0.0",
-    "@pibot/remote": "workspace:0.0.0",
-    "@pibot/routines": "workspace:0.0.0",
-    "@pibot/skills": "workspace:0.0.0",
-    "@pibot/storage": "workspace:0.0.0",
-    "@pibot/teams": "workspace:0.0.0",
-    "@pibot/videos": "workspace:0.0.0",
-    "@pibot/workspaces": "workspace:0.0.0"
+    "@b4drobot/brain": "workspace:0.0.0",
+    "@b4drobot/browser": "workspace:0.0.0",
+    "@b4drobot/channels": "workspace:0.0.0",
+    "@b4drobot/computer-use": "workspace:0.0.0",
+    "@b4drobot/credentials": "workspace:0.0.0",
+    "@b4drobot/external-agents": "workspace:0.0.0",
+    "@b4drobot/images": "workspace:0.0.0",
+    "@b4drobot/import": "workspace:0.0.0",
+    "@b4drobot/memory": "workspace:0.0.0",
+    "@b4drobot/models": "workspace:0.0.0",
+    "@b4drobot/office": "workspace:0.0.0",
+    "@b4drobot/orchestration": "workspace:0.0.0",
+    "@b4drobot/plugin-sdk": "workspace:0.0.0",
+    "@b4drobot/plugins": "workspace:0.0.0",
+    "@b4drobot/protocol": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/remote": "workspace:0.0.0",
+    "@b4drobot/routines": "workspace:0.0.0",
+    "@b4drobot/skills": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:0.0.0",
+    "@b4drobot/teams": "workspace:0.0.0",
+    "@b4drobot/videos": "workspace:0.0.0",
+    "@b4drobot/workspaces": "workspace:0.0.0"
   }
 }

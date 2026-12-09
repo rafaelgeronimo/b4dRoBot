@@ -1,4 +1,4 @@
-import { type Bot, type ModelInfo, resolveThinkingLevel } from "@pibot/protocol";
+import { type Bot, type ModelInfo, resolveThinkingLevel } from "@b4drobot/protocol";
 
 /** A default model chooses the provider, while an explicit role chooses the thinking budget. */
 export function roleThinking(requested: Bot["thinkingLevel"] | undefined, model: ModelInfo | null) {

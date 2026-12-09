@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
-import type { Port } from "@pibot/protocol";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { Port } from "@b4drobot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   PHONE_CALL_ID_PREFIX,
   PHONE_RESULT_MAX_BYTES,
   type PhoneDataMethod,
   PhoneDataMethods,
   phoneDataError,
-} from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
 import type { z } from "zod";
 
 interface Pending {

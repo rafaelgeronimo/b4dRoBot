@@ -190,7 +190,7 @@ export function createWindowsDriver(options: {
       };
       try {
         // Cua is preferred, but Windows' foreground lock can silently reject its activation when
-        // Pi Bot GUI holds focus (e.g. right after clicking Allow on a foreground card). Verify
+        // b4dRoBot GUI holds focus (e.g. right after clicking Allow on a foreground card). Verify
         // the target is both visible and actually frontmost before skipping the Win32 fallback.
         await (await cua.cua()).tool(
           "bring_to_front",

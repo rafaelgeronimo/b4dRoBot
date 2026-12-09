@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import cardStyles from "./chat-cards.module.css";
 import styles from "./execution.module.css";
 import { planHeading } from "./PlanSteps.tsx";

@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Chip } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Chip } from "@b4drobot/ui";
 import { z } from "zod";
 import styles from "../agents/agents.module.css";
 
@@ -21,7 +21,7 @@ const MARK = { completed: "✓", in_progress: "•", pending: "·" } as const;
 
 /**
  * The end of an agent Bot's reply (external-agents.html `chat`): the agent's own plan and a note
- * that its account pays for the turn. Steps, changes and the receipt are Pi Bot's ordinary card.
+ * that its account pays for the turn. Steps, changes and the receipt are b4dRoBot's ordinary card.
  */
 export function AgentReplyFacts({ usage }: { usage: unknown }) {
   const t = useT();

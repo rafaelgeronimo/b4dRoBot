@@ -1,5 +1,5 @@
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
-import { MessagesRepo } from "@pibot/storage";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
+import { MessagesRepo } from "@b4drobot/storage";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { GroupOrchestrationPort } from "../../core/orchestration.ts";
@@ -120,7 +120,7 @@ export function registerUserQuestionRpc(
               assertCurrent();
             },
             continuationSignal,
-            // The default Pi's tools follow the origin of the person's answer.
+            // The default RoBot's tools follow the origin of the person's answer.
             {
               ...display,
               phoneDeviceId,

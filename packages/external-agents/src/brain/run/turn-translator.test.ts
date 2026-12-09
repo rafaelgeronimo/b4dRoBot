@@ -1,8 +1,8 @@
-import { EXTERNAL_AGENT_EXPLICIT_ALWAYS_REQUIRED } from "@pibot/policy";
+import { EXTERNAL_AGENT_EXPLICIT_ALWAYS_REQUIRED } from "@b4drobot/policy";
 import { expect, it, vi } from "vitest";
 import { TurnTranslator } from "./turn-translator.ts";
 
-vi.mock("@pibot/brain/kit", () => ({ auditText: (text: string) => text }));
+vi.mock("@b4drobot/brain/kit", () => ({ auditText: (text: string) => text }));
 
 const reason = EXTERNAL_AGENT_EXPLICIT_ALWAYS_REQUIRED;
 

@@ -1,4 +1,4 @@
-import { type Bot, type ModelInfo, resolveThinkingLevel } from "@pibot/protocol";
+import { type Bot, type ModelInfo, resolveThinkingLevel } from "@b4drobot/protocol";
 
 export function normalizedThinking(
   model: Pick<ModelInfo, "reasoning" | "thinkingLevels">,

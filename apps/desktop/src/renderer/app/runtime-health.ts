@@ -1,5 +1,5 @@
-import type { RuntimeHealth } from "@pibot/protocol";
-import { type Peer, useRpc } from "@pibot/renderer-kit";
+import type { RuntimeHealth } from "@b4drobot/protocol";
+import { type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useMemo, useSyncExternalStore } from "react";
 
 const healthy: RuntimeHealth = { healthy: true, reason: null, botIds: [] };

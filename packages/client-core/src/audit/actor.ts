@@ -1,4 +1,4 @@
-import type { AuditDetail, AuditEntry } from "@pibot/protocol";
+import type { AuditDetail, AuditEntry } from "@b4drobot/protocol";
 
 type Row = Pick<AuditEntry, "kind" | "detail">;
 
@@ -20,7 +20,7 @@ const botSubjectKinds = new Set<string>([
 /**
  * Who acted, as recorded. Program-install rows written before they stored an actor: the
  * confirmation, refusal and removal are clicks on the person's own card (ACP is refused), the
- * offer and the install itself are Pi Bot's own work.
+ * offer and the install itself are b4dRoBot's own work.
  */
 export function auditActor(entry: Row): AuditDetail["actor"] {
   const detail = entry.detail;
@@ -33,7 +33,7 @@ export function auditActor(entry: Row): AuditDetail["actor"] {
 export function isSystemAudit(entry: Row): boolean {
   if (entry.kind === "runtime.drain_failed")
     return entry.detail.reasonCode === "interactive_drain_failed";
-  // Pi Bot's own skill work (built-in sync, a program install it ran), not the Bot's.
+  // b4dRoBot's own skill work (built-in sync, a program install it ran), not the Bot's.
   return (
     (entry.kind === "skill.changed" || entry.kind === "skill.tool.installed") &&
     auditActor(entry) === "system"

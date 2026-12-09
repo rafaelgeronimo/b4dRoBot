@@ -82,8 +82,8 @@ interface Request {
 }
 
 /**
- * Offline replay of a real session file through Pi Bot's request-side trimming, pi-ai's real
- * Codex builder and Pi Bot's payload hook. Prints structure and numbers only (positions, item
+ * Offline replay of a real session file through b4dRoBot's request-side trimming, pi-ai's real
+ * Codex builder and b4dRoBot's payload hook. Prints structure and numbers only (positions, item
  * types, recorded usage), never content.
  *
  * The group reference is not stored in the session file, so `group` adds a synthetic one of the
@@ -93,7 +93,7 @@ interface Request {
  * the run's starting message (identical within a run), the trusted state trailing as a developer
  * message. Without `group` the two columns differ only in where the state sits. Append-only = the
  * run's state pinned right after the starting message (and reference), never re-sent at the end,
- * with pi's system messages merged into the leading one (what every Pi Bot hook once did).
+ * with pi's system messages merged into the leading one (what every b4dRoBot hook once did).
  * Persisted = earlier runs' states and references stay in place, a new run adds its own
  * state (pessimistic: one per run) and, in groups, an update of a tenth of the reference size;
  * tool declarations stay in place (`placeSystemMessages`) with the history made additive

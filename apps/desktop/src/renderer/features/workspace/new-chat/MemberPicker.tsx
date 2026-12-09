@@ -1,5 +1,5 @@
-import { avatarColors, BotAvatar, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Icon } from "@pibot/ui";
+import { avatarColors, BotAvatar, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useId, useRef } from "react";
 import styles from "./new-chat.module.css";
 import type { NewGroupState } from "./use-new-group.ts";

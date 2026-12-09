@@ -1,5 +1,3 @@
-import { McpServer, ProtocolError, type Tool } from "@modelcontextprotocol/server";
-import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import {
   CONNECTOR_AUTH_REQUIRED_META,
   CONNECTOR_INPUT_LANGUAGE,
@@ -12,7 +10,9 @@ import {
   type ConnectorRemoteTool,
   connectorNativeDiagnostics,
   type PluginSignInStatus,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import { McpServer, ProtocolError, type Tool } from "@modelcontextprotocol/server";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod";
 import { openNativeConnection } from "../native/driver.ts";
 
@@ -124,7 +124,7 @@ export async function serveStdio(input: {
     secrets: PluginSecrets;
     host: PluginHost;
   }): Promise<
-    import("@pibot/protocol-base").ConnectorConnection & { signIn?: PluginSignInController }
+    import("@b4drobot/protocol-base").ConnectorConnection & { signIn?: PluginSignInController }
   >;
   native?: {
     app: string;
@@ -134,12 +134,12 @@ export async function serveStdio(input: {
   };
 }): Promise<void> {
   const lifetime = new AbortController();
-  const { server, transport } = createStdioServer(`pibot-${input.id}`);
+  const { server, transport } = createStdioServer(`b4drobot-${input.id}`);
   const secrets: PluginSecrets = {
     get: async (name) =>
       (
         await server.server.request(
-          { method: "pibot/secrets", params: { method: "get", name } },
+          { method: "b4drobot/secrets", params: { method: "get", name } },
           z.object({
             value: z
               .string()
@@ -151,25 +151,25 @@ export async function serveStdio(input: {
       ).value,
     set: async (name, value) => {
       await server.server.request(
-        { method: "pibot/secrets", params: { method: "set", name, value } },
+        { method: "b4drobot/secrets", params: { method: "set", name, value } },
         z.object({ value: z.string().optional() }),
         { signal: lifetime.signal },
       );
     },
     delete: async (name) => {
       await server.server.request(
-        { method: "pibot/secrets", params: { method: "delete", name } },
+        { method: "b4drobot/secrets", params: { method: "delete", name } },
         z.object({ value: z.string().optional() }),
         { signal: lifetime.signal },
       );
     },
   };
-  const token = process.env.PIBOT_MCP_TOKEN;
+  const token = process.env.B4DROBOT_MCP_TOKEN;
   const host: PluginHost = {
     enabledTools: async () =>
       (
         await server.server.request(
-          { method: "pibot/enabled-tools", params: {} },
+          { method: "b4drobot/enabled-tools", params: {} },
           z.object({ tools: z.array(z.string()).max(1000) }),
           { signal: lifetime.signal },
         )
@@ -178,38 +178,38 @@ export async function serveStdio(input: {
       const parsed = new URL(url);
       if (parsed.protocol !== "https:") throw new Error("plugin_external_url_denied");
       await server.server.request(
-        { method: "pibot/open-external", params: { url } },
+        { method: "b4drobot/open-external", params: { url } },
         z.object({}),
         { signal: lifetime.signal },
       );
     },
     startOAuthCallback: (state) =>
       server.server.request(
-        { method: "pibot/oauth-loopback", params: { action: "start", state } },
+        { method: "b4drobot/oauth-loopback", params: { action: "start", state } },
         z.object({ session: z.string(), redirectUri: z.string().url() }),
         { signal: lifetime.signal },
       ),
     waitOAuthCallback: (session) =>
       server.server.request(
-        { method: "pibot/oauth-loopback", params: { action: "wait", session } },
+        { method: "b4drobot/oauth-loopback", params: { action: "wait", session } },
         z.object({ code: z.string().max(4096) }),
         { timeout: 310000, signal: lifetime.signal },
       ),
     cancelOAuthCallback: async () => {
       await server.server.request(
-        { method: "pibot/oauth-loopback", params: { action: "cancel" } },
+        { method: "b4drobot/oauth-loopback", params: { action: "cancel" } },
         z.object({}),
         { signal: lifetime.signal },
       );
     },
     audit: async (event) => {
-      await server.server.request({ method: "pibot/audit", params: event }, z.object({}), {
+      await server.server.request({ method: "b4drobot/audit", params: event }, z.object({}), {
         timeout: 10_000,
         signal: lifetime.signal,
       });
     },
   };
-  delete process.env.PIBOT_MCP_TOKEN;
+  delete process.env.B4DROBOT_MCP_TOKEN;
   let connection: (ConnectorConnection & { signIn?: PluginSignInController }) | undefined;
   const closeConnection = () => {
     const current = connection;
@@ -352,7 +352,7 @@ export async function serveStdio(input: {
     }
   });
   server.server.setRequestHandler(
-    "pibot/sign-in",
+    "b4drobot/sign-in",
     { params: signInParamsSchema },
     async (params, context) => {
       const work = (async () => {

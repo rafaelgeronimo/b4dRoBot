@@ -14,7 +14,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative } from "node:path";
-import type { PluginSignInProgress } from "@pibot/protocol-base";
+import type { PluginSignInProgress } from "@b4drobot/protocol-base";
 import type { PluginAuditEvent } from "../server/stdio.ts";
 import {
   extractPinnedTarGz,
@@ -79,7 +79,7 @@ const missing = (error: NodeJS.ErrnoException) => {
   return undefined;
 };
 
-/** Case-insensitive drive letter comparison on Windows, matching Pi Bot's three-platform rule. */
+/** Case-insensitive drive letter comparison on Windows, matching b4dRoBot's three-platform rule. */
 export function normalizeForContainment(path: string, platform: NodeJS.Platform): string {
   if (platform !== "win32") return path;
   return /^[a-z]:/i.test(path) ? `${path[0]?.toUpperCase()}${path.slice(1)}` : path;

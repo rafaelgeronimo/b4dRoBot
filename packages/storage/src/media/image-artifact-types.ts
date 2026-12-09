@@ -3,7 +3,7 @@ import {
   IdSchema,
   ImageModeSchema,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export const ImageArtifactTargetSchema = z.strictObject({

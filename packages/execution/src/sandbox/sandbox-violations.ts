@@ -28,7 +28,7 @@ const NOISE =
 const KEYCHAIN = /^com\.apple\.(?:SecurityServer|securityd(?:\..+)?|security\..+|secd)$/;
 /**
  * lsof and fuser stat every open file of every process they list, so each run is refused metadata
- * of whatever other apps keep open in protected locations (browser profiles, Pi Bot's own data,
+ * of whatever other apps keep open in protected locations (browser profiles, b4dRoBot's own data,
  * gpg's keyboxd socket in ~/.gnupg, other apps' temp folders). The refusal stays; reporting it only
  * told the Bot its check was incomplete and offered no way on (Mac, 2026-12-06: a cleanup the user
  * had approved ended with nothing deleted). A program merely named lsof gains nothing either: the
@@ -134,7 +134,7 @@ function seatbelt(detail: string, context: ViolationContext): ViolationItem | un
     if (name.startsWith(".zcompdump") || target.split(sep).includes(".zsh_sessions"))
       return undefined;
     // The login record a shell tries to update (Codex's `zsh -l`): no command needs it, and as a
-    // system-folder write it made Pi Bot refuse every "run once outside the sandbox" of that
+    // system-folder write it made b4dRoBot refuse every "run once outside the sandbox" of that
     // command (Mac acceptance 2026-12-06).
     if (target === "/private/var/run/utmpx" || target === "/var/run/utmpx") return undefined;
     if (target === "/dev" || target.startsWith(`/dev${sep}`))
@@ -233,7 +233,7 @@ function proxy(line: string): ViolationItem | undefined {
   if (
     HOST_PORT.test(target) &&
     match[1] === "network-outbound" &&
-    line.endsWith(" (pibot_website_not_allowed)")
+    line.endsWith(" (b4drobot_website_not_allowed)")
   ) {
     try {
       const host = new URL(`http://${target}`).hostname.toLowerCase().replace(/\.$/, "");

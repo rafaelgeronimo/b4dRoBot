@@ -1,6 +1,6 @@
-import type { BrowserDiagnostics } from "@pibot/browser-contract/full";
-import { useT } from "@pibot/renderer-kit";
-import { Chip, type ChipProps, IconTile, SegmentedControl } from "@pibot/ui";
+import type { BrowserDiagnostics } from "@b4drobot/browser-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import { Chip, type ChipProps, IconTile, SegmentedControl } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "../pane/bot-browser.module.css";
 

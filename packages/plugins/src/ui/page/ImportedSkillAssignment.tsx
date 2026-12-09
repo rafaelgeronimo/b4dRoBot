@@ -1,6 +1,6 @@
-import type { ConnectorAccess } from "@pibot/plugins-contract/full";
-import { type Peer, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ConnectorAccess } from "@b4drobot/plugins-contract/full";
+import { type Peer, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import { useConnectorAction, useConnectorRead } from "../shell/remote.ts";
 import { ConnectorAccessEditor } from "./ConnectorAccessEditor.tsx";

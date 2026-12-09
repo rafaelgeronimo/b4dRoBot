@@ -1,6 +1,6 @@
-import type { ArchivedPlan, ExecutionScope, TaskSummary } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile, StatusDot } from "@pibot/ui";
+import type { ArchivedPlan, ExecutionScope, TaskSummary } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { CollectionActions } from "./CollectionActions.tsx";
 import styles from "./execution.module.css";

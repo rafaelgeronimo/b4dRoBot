@@ -1,6 +1,12 @@
-import type { MethodResults } from "@pibot/protocol";
-import { SettingsLine, SettingsRow, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import {
+  SettingsLine,
+  SettingsRow,
+  useRpc,
+  useRpcEvent,
+  useSettings,
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../settings/remote.module.css";
 

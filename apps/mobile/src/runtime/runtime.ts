@@ -7,7 +7,7 @@ import {
   Methods,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { scopeTarget } from "../features/chat/controls/scope.ts";
 import { CachedConversationsSchema } from "../features/conversations/model.ts";
 import { appendPhoneDataLog, readPhoneDataPrefs } from "../features/phone-data/prefs.ts";

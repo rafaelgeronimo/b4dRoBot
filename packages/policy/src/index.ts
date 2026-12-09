@@ -170,7 +170,7 @@ export {
   isCloudMetadataAddress,
   isCloudMetadataHost,
   isLoopbackOrUnspecifiedAddress,
-  matchesPibotServiceEndpoint,
+  matchesB4drobotServiceEndpoint,
   privateCommandHosts,
   privateNetworkHost,
   privateNetworkOrigin,

@@ -1,7 +1,7 @@
 import { join, resolve } from "node:path";
-import { ExecError, sensitiveReadBoundary } from "@pibot/execution";
-import { containsPath, type Platform } from "@pibot/policy";
-import { GroupsRepo } from "@pibot/storage";
+import { ExecError, sensitiveReadBoundary } from "@b4drobot/execution";
+import { containsPath, type Platform } from "@b4drobot/policy";
+import { GroupsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionScope } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";

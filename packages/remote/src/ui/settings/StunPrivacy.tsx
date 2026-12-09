@@ -1,6 +1,6 @@
-import { type RemoteSettings, remoteStunConnection } from "@pibot/remote-contract";
-import { SettingsRow, useT } from "@pibot/renderer-kit";
-import { Chip } from "@pibot/ui";
+import { type RemoteSettings, remoteStunConnection } from "@b4drobot/remote-contract";
+import { SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { Chip } from "@b4drobot/ui";
 
 /** Rows inside the Devices 高级 fold (it used to be a section of its own there). */
 export function StunPrivacy({ settings, compare }: { settings: RemoteSettings; compare: boolean }) {

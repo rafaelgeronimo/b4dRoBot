@@ -1,5 +1,5 @@
 // Programmatic guard deciding what may enter project memory and AGENTS.md.
-import { isSensitiveMemoryText } from "@pibot/policy";
+import { isSensitiveMemoryText } from "@b4drobot/policy";
 
 /**
  * Normalizes a filesystem path for cross-platform prefix comparison (macOS, Linux, Windows).

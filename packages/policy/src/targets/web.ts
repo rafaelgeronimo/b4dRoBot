@@ -1,5 +1,5 @@
 import { isIP } from "node:net";
-import { DomainSchema, isCloudMetadataHost } from "@pibot/protocol-base";
+import { DomainSchema, isCloudMetadataHost } from "@b4drobot/protocol-base";
 import { parse } from "tldts";
 import { PolicyTargetError } from "../core/errors.ts";
 import type { PolicyTrace } from "../core/explain.ts";

@@ -1,5 +1,5 @@
-import type { BackgroundCommand, Run } from "@pibot/protocol-base";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BackgroundCommand, Run } from "@b4drobot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   BackgroundContinuationsRepo,
   BotsRepo,
@@ -9,7 +9,7 @@ import {
   GroupTasksRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import type { LocalService } from "../../local-service.ts";
 import {

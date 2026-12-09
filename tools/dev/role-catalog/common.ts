@@ -5,13 +5,13 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** A file inside a .pibot archive, as team-archive.ts reads and writes it. */
+/** A file inside a .b4drobot archive, as team-archive.ts reads and writes it. */
 export type RawEntry = { path: string; data: Buffer };
 
 export const root = fileURLToPath(new URL("../../../", import.meta.url));
-// The published library is built from a pibot-roles checkout (the full catalog); the
+// The published library is built from a b4drobot-roles checkout (the full catalog); the
 // repository's packages/teams/builtin holds only the offline starter set.
-export const builtin = process.env.PIBOT_ROLE_CATALOG_SOURCE ?? join(root, "../pibot-roles");
+export const builtin = process.env.B4DROBOT_ROLE_CATALOG_SOURCE ?? join(root, "../b4drobot-roles");
 export const readJson = async <T>(path: string): Promise<T> =>
   JSON.parse(await readFile(path, "utf8")) as T;
 export const sha256 = async (path: string) =>
@@ -57,13 +57,13 @@ export async function loadTeamArchive(): Promise<{
   };
 }
 export function archivePath(kind: "roles" | "groups", id: string, version: number) {
-  return `${kind}/${id}.v${version}.pibot`;
+  return `${kind}/${id}.v${version}.b4drobot`;
 }
 export function safeArchivePath(path: string): boolean {
   return (
     path === path.replaceAll("\\", "/") &&
     !path.startsWith("/") &&
     !path.split("/").includes("..") &&
-    /^(roles|groups)\/[a-z0-9][a-z0-9-]*\.v[1-9][0-9]*\.pibot$/.test(path)
+    /^(roles|groups)\/[a-z0-9][a-z0-9-]*\.v[1-9][0-9]*\.b4drobot$/.test(path)
   );
 }

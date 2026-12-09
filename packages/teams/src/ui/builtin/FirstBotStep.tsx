@@ -1,7 +1,7 @@
 // Keep the welcome choice usable after a role is installed from the full browser.
-import type { BuiltinPlan, MethodResults } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import type { BuiltinPlan, MethodResults } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { type Ref, useEffect, useId, useImperativeHandle, useLayoutEffect, useState } from "react";
 import styles from "./builtin.module.css";
 import { RoleBrowser, RoleCard } from "./RolePicker.tsx";

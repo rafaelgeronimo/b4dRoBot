@@ -5,7 +5,7 @@ import {
   IdSchema,
   type ReadMessagesInput,
   ReadMessagesInputSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { visibleImportedRows } from "./conversations.ts";
 import {
   historyAfter,

@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 
 type Source =
   | "app"
@@ -179,7 +179,7 @@ export const securityFields = {
       fallback: [],
       removeOnly: true,
     },
-    // Switch YOLO in the current Pi conversation.
+    // Switch YOLO in the current RoBot conversation.
     yolo: {
       source: "yolo",
       path: "enabled",
@@ -318,25 +318,25 @@ export const securityFields = {
       label: "permissions.category.agent_delegation",
       values: "permissions.level",
     },
-    // Default Pi's Bot and group management level.
+    // Default RoBot's Bot and group management level.
     "levels.bot_management": {
       source: "permission",
       label: "permissions.category.bot_management",
       values: "permissions.level",
     },
-    // Default Pi's dispatch level.
+    // Default RoBot's dispatch level.
     "levels.work_dispatch": {
       source: "permission",
       label: "permissions.category.work_dispatch",
       values: "permissions.level",
     },
-    // Default Pi's repair level.
+    // Default RoBot's repair level.
     "levels.pi_repair": {
       source: "permission",
       label: "permissions.category.pi_repair",
       values: "permissions.level",
     },
-    // Default Pi's ordinary Settings change level.
+    // Default RoBot's ordinary Settings change level.
     "levels.settings_change": {
       source: "permission",
       label: "permissions.category.settings_change",

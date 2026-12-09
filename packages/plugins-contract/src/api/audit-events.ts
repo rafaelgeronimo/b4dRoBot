@@ -3,7 +3,7 @@
  * localized text, and older rows carry only this English summary, so producer and presenter
  * share these constants instead of free text.
  */
-import { legacyInternalConnectorSummaries } from "@pibot/protocol-base";
+import { legacyInternalConnectorSummaries } from "@b4drobot/protocol-base";
 
 export const connectorAuditEvents = {
   intent: legacyInternalConnectorSummaries[0],

@@ -4,11 +4,11 @@ import type {
   BrowserGuard,
   BrowserLogins,
   UserBrowser,
-} from "@pibot/browser/host";
-import { registerBrowserHost, registerBrowserViewHost } from "@pibot/browser/host";
-import type { ComputerGuard } from "@pibot/computer-use/host";
-import type { Logger } from "@pibot/observability";
-import type { createConnectorImportHost } from "@pibot/plugins/host";
+} from "@b4drobot/browser/host";
+import { registerBrowserHost, registerBrowserViewHost } from "@b4drobot/browser/host";
+import type { ComputerGuard } from "@b4drobot/computer-use/host";
+import type { Logger } from "@b4drobot/observability";
+import type { createConnectorImportHost } from "@b4drobot/plugins/host";
 import {
   createPeer,
   HostComputerGuardMethods,
@@ -22,8 +22,8 @@ import {
   RpcError,
   RpcErrorCodes,
   TeamTemplateSchema,
-} from "@pibot/protocol";
-import { assertSafeSecretValue, type Redactor, secretStorageReason } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import { assertSafeSecretValue, type Redactor, secretStorageReason } from "@b4drobot/secrets";
 import { registerCredentialHost } from "../browser-adapter/login-host.ts";
 import type { ComputerHost } from "../computer/computer-host.ts";
 import { openExternalUrl } from "../window/external-url.ts";

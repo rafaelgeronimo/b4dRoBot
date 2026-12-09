@@ -1,13 +1,13 @@
-// The default Pi's health check and repairs: executors, card texts, must-ask rule, list-card RPC.
-import type { LocalToolResult } from "@pibot/agent";
+// The default RoBot's health check and repairs: executors, card texts, must-ask rule, list-card RPC.
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   type CapabilityContext,
   mainDirectRun,
   type RegisterRpc,
   type RpcRequestContext,
   type ToolExecutor,
-} from "@pibot/brain/kit";
-import type { PiRepairRequest } from "@pibot/teams-contract";
+} from "@b4drobot/brain/kit";
+import type { PiRepairRequest } from "@b4drobot/teams-contract";
 import { PiHealthReportsRepo } from "../../store/pi-health.ts";
 import { say } from "../manager/lookup.ts";
 import { repairCard, repairMustAsk } from "./cards.ts";
@@ -16,7 +16,7 @@ import { piRepair } from "./repair.ts";
 import { tapRepair } from "./tap.ts";
 
 export function registerPiHealth(ctx: CapabilityContext, handle: RegisterRpc) {
-  // Like Pi's management tools: the kernel offers and allows these only in Pi's own direct chat,
+  // Like RoBot's management tools: the kernel offers and allows these only in RoBot's own direct chat,
   // and each executor checks it again so a routing change can never run them for anyone else.
   const onlyPi =
     (
@@ -28,8 +28,8 @@ export function registerPiHealth(ctx: CapabilityContext, handle: RegisterRpc) {
         : {
             text: say(
               context.language,
-              "只有默认 Pi 在和用户的私聊里能用",
-              "Only the default Pi can use this, in its own chat with the person",
+              "只有默认 RoBot 在和用户的私聊里能用",
+              "Only the default RoBot can use this, in its own chat with the person",
             ),
             isError: true,
           };

@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { GroupToolError, type ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { GroupToolError, type ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   GROUP_PLAN_FORMAT_LIMIT,
   GROUP_PLAN_MAX_REWRITES,
   type GroupPlanAttempts,
   type KernelMethodParams,
   UserQuestionPauseSchema,
-} from "@pibot/protocol-base";
-import { MessagesRepo, TaskRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { MessagesRepo, TaskRepo, transaction } from "@b4drobot/storage";
 import { resolvePlanLimit } from "./group-plan-limit-choice.ts";
 import type { GroupService } from "./group-service.ts";
 import { stepExecution } from "./group-workflow-execution.ts";

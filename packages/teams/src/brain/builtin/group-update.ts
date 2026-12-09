@@ -1,6 +1,6 @@
-import { textFingerprint } from "@pibot/brain/kit";
-import type { Bot, Group } from "@pibot/protocol";
-import type { BuiltinChange } from "@pibot/teams-contract";
+import { textFingerprint } from "@b4drobot/brain/kit";
+import type { Bot, Group } from "@b4drobot/protocol";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import type { GroupBaseline, Stored } from "../../store/index.ts";
 import type { BuiltinHistory, GroupFingerprint } from "./history.ts";
 import type { BuiltinContent } from "./load.ts";

@@ -1,16 +1,16 @@
-// The default Pi lists, creates, edits, archives and restores Bots and groups through the same
+// The default RoBot lists, creates, edits, archives and restores Bots and groups through the same
 // services the person's own buttons use. Policy already decided the call (and showed the card);
-// here every request is checked again against what Pi may never do.
-import type { LocalToolResult } from "@pibot/agent";
+// here every request is checked again against what RoBot may never do.
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   type CapabilityContext,
   fallbackPersona,
   mainAcpCreationRun,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import type { Bot } from "@pibot/protocol";
-import { RunsRepo, SettingsRepo } from "@pibot/storage";
-import { piManagerTools } from "@pibot/teams-contract";
+} from "@b4drobot/brain/kit";
+import type { Bot } from "@b4drobot/protocol";
+import { RunsRepo, SettingsRepo } from "@b4drobot/storage";
+import { piManagerTools } from "@b4drobot/teams-contract";
 import { PiDispatchesRepo } from "../../store/pi-dispatches.ts";
 import { managerFailure } from "./errors.ts";
 import {
@@ -42,7 +42,7 @@ const done = (text: string, summary: string): LocalToolResult => ({
 type ModelRef = { provider: string; id: string };
 
 /**
- * Which kind of model Pi named. bot_manage takes one `model` field; an image model makes an image
+ * Which kind of model RoBot named. bot_manage takes one `model` field; an image model makes an image
  * Bot and a video model becomes the video model of a chat Bot, so a model from settings_read's
  * image or video list never fails as an unknown chat model.
  */
@@ -120,9 +120,9 @@ function appendManaged(
     botId: context.botId,
     runId: context.runId,
     kind: "pi.managed",
-    summary: `Pi ${code.replace("_", " ")} / Pi 管理 Bot 和群组`,
+    summary: `RoBot ${code.replace("_", " ")} / RoBot 管理 Bot 和群组`,
     detail: {
-      // The person approved it (card or Pi's own "always"); Pi carried it out.
+      // The person approved it (card or RoBot's own "always"); RoBot carried it out.
       actor: "automatic",
       reasonCode: code,
       ...(mainAcpCreationRun(
@@ -193,7 +193,7 @@ export async function teamList(ctx: CapabilityContext, context: ToolRunContext, 
 }
 
 /**
- * Acceptance 2026-11-25: Pi's card changed a Bot's role, but its persona (what it actually follows)
+ * Acceptance 2026-11-25: RoBot's card changed a Bot's role, but its persona (what it actually follows)
  * kept the old duties. A new role now rewrites the persona the way creating the Bot does: the Bot's
  * model drafts it, and the fixed template stands in when that model cannot.
  */
@@ -298,7 +298,7 @@ export async function botManage(
         );
       } catch (error) {
         // Honest outcome: a failure after the Bot was committed (a notice, a follow-up write)
-        // still means the Bot exists, and Pi must say so.
+        // still means the Bot exists, and RoBot must say so.
         const created = activeBotNamed(ctx, a.name);
         if (!created || created.isMain) throw error;
         bot = created;
@@ -336,10 +336,14 @@ export async function botManage(
           `No Bot "${a.bot ?? ""}"; use team_list for names`,
         ),
       );
-    // Pi never changes itself: its permissions and persona are the person's own.
+    // RoBot never changes itself: its permissions and persona are the person's own.
     if (bot.isMain)
       return refusal(
-        say(language, "不能修改你自己（默认 Pi）", "You cannot change yourself (the default Pi)"),
+        say(
+          language,
+          "不能修改你自己（默认 RoBot）",
+          "You cannot change yourself (the default RoBot)",
+        ),
       );
     if (a.action === "archive") {
       if (bot.archivedAt) return done(say(language, "它已经归档了", "Already archived"), bot.name);
@@ -417,7 +421,7 @@ export async function botManage(
       a.role !== undefined && personaFollowsRole(bot, a.role, a.persona)
         ? await personaForRole(ctx, bot, a.role, language, signal)
         : undefined;
-    // Only these fields: permissions, policy levels and every other setting are not Pi's to change.
+    // Only these fields: permissions, policy levels and every other setting are not RoBot's to change.
     const patch = {
       ...(a.name !== undefined ? { name: a.name } : {}),
       ...(a.role !== undefined ? { description: a.role } : {}),

@@ -80,7 +80,7 @@ export async function startFakeLlm(opts: {
         res.writeHead(200, { "content-type": "application/json" }).end(
           JSON.stringify({
             object: "list",
-            data: [{ id: "fake-model", object: "model", created: 0, owned_by: "pibot" }],
+            data: [{ id: "fake-model", object: "model", created: 0, owned_by: "b4drobot" }],
           }),
         );
         return;

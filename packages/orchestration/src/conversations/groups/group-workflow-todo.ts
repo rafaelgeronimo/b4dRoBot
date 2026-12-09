@@ -4,7 +4,7 @@ import {
   type GroupWorkflowRunRecord,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { planReplacementChain } from "./group-workflow-lineage.ts";
 import { workflowOf } from "./group-workflow-snapshot.ts";

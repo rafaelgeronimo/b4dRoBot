@@ -25,7 +25,7 @@ import {
   ResolvedCustomModelSchema,
   SafeSecretSchema,
   WebUrlSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const name = z.string().min(1);

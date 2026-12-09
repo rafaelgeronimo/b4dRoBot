@@ -1,6 +1,6 @@
-import { type Attachment, mediaMime } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { type Attachment, mediaMime } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { MediaPlayer } from "../../file-preview/MediaPlayer.tsx";
 import styles from "./video-job.module.css";

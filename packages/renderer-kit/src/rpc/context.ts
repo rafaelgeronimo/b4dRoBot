@@ -1,4 +1,4 @@
-import type { createPeer, EventPayloads, Events, Methods } from "@pibot/protocol";
+import type { createPeer, EventPayloads, Events, Methods } from "@b4drobot/protocol";
 import { createContext, useContext, useEffect, useRef } from "react";
 
 export type Peer = ReturnType<typeof createPeer<typeof Methods, typeof Events>>;

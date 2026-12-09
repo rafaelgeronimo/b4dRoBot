@@ -1,4 +1,4 @@
-import type { BinaryToolRun, PreparedTool } from "@pibot/brain/kit";
+import type { BinaryToolRun, PreparedTool } from "@b4drobot/brain/kit";
 
 /**
  * Target-facing fields shared by every office read/write call. Kept in its own module so the

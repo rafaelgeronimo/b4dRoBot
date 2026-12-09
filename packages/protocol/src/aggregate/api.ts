@@ -5,9 +5,9 @@ import {
   BrowserExtensionEvents,
   BrowserExtensionMethods,
   BrowserMethods,
-} from "@pibot/browser-contract";
-import { ChannelEvents, ChannelMethods } from "@pibot/channels-contract";
-import { ComputerEvents, ComputerMethods } from "@pibot/computer-use-contract";
+} from "@b4drobot/browser-contract";
+import { ChannelEvents, ChannelMethods } from "@b4drobot/channels-contract";
+import { ComputerEvents, ComputerMethods } from "@b4drobot/computer-use-contract";
 import {
   CredentialEvents,
   CredentialMethods,
@@ -15,12 +15,12 @@ import {
   GoogleCompatMethods,
   UserSecretEvents,
   UserSecretMethods,
-} from "@pibot/credentials-contract";
-import { ExternalAgentEvents, ExternalAgentMethods } from "@pibot/external-agents-contract";
-import { ImageArtifactMethods } from "@pibot/images-contract";
-import { ImportEvents, ImportMethods } from "@pibot/import-contract";
-import { ModelProviderEvents, ModelProviderMethods } from "@pibot/models-contract";
-import { OfficeMethods } from "@pibot/office-contract";
+} from "@b4drobot/credentials-contract";
+import { ExternalAgentEvents, ExternalAgentMethods } from "@b4drobot/external-agents-contract";
+import { ImageArtifactMethods } from "@b4drobot/images-contract";
+import { ImportEvents, ImportMethods } from "@b4drobot/import-contract";
+import { ModelProviderEvents, ModelProviderMethods } from "@b4drobot/models-contract";
+import { OfficeMethods } from "@b4drobot/office-contract";
 import {
   ConnectorActivityMethods,
   ConnectorAppMethods,
@@ -30,7 +30,7 @@ import {
   DiscoveryMethods,
   KnowledgeEvents,
   KnowledgeMethods,
-} from "@pibot/plugins-contract";
+} from "@b4drobot/plugins-contract";
 import {
   AbsolutePathSchema,
   AgentErrorCodeSchema,
@@ -146,7 +146,7 @@ import {
   WorkplaceMethods,
   YoloEvents,
   YoloMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   EndpointEvents,
   EndpointMethods,
@@ -154,13 +154,13 @@ import {
   RemoteHostMethods,
   RemoteMethods,
   RemoteWakeControlSchema,
-} from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
 import {
   RoutineControlSchema,
   RoutineEvents,
   RoutineHostMethods,
   RoutineMethods,
-} from "@pibot/routines-contract";
+} from "@b4drobot/routines-contract";
 import {
   SkillEvents,
   SkillLinkEvents,
@@ -169,7 +169,7 @@ import {
   TeachEvents,
   TeachMethods,
   WorkflowMethods,
-} from "@pibot/skills-contract";
+} from "@b4drobot/skills-contract";
 import {
   BuiltinMethods,
   PiDispatchEvents,
@@ -178,18 +178,18 @@ import {
   PiHealthMethods,
   RoleCatalogMethods,
   TeamMethods,
-} from "@pibot/teams-contract";
-import { VideoEvents, VideoMethods } from "@pibot/videos-contract";
+} from "@b4drobot/teams-contract";
+import { VideoEvents, VideoMethods } from "@b4drobot/videos-contract";
 import {
   ChangesEvents,
   ChangesMethods,
   FileCheckpointMethods,
   ManagedWorktreeMethods,
-} from "@pibot/workspaces-contract";
+} from "@b4drobot/workspaces-contract";
 import { z } from "zod";
 import { InboxMethods } from "./inbox.ts";
 
-export * from "@pibot/protocol-base";
+export * from "@b4drobot/protocol-base";
 
 const name = z.string().min(1);
 const count = z.number().int().nonnegative().safe();
@@ -764,9 +764,9 @@ export const HostMethods = {
   "host.setLoginItem": { params: z.strictObject({ openAtLogin: z.boolean() }), result: z.null() },
 } as const;
 
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 
-export type { EventTable, MethodTable, Params, Payload, Result } from "@pibot/protocol-base";
+export type { EventTable, MethodTable, Params, Payload, Result } from "@b4drobot/protocol-base";
 export type MethodParams = { [K in keyof typeof Methods]: Params<typeof Methods, K> };
 export type MethodResults = { [K in keyof typeof Methods]: Result<typeof Methods, K> };
 export type EventPayloads = { [K in keyof typeof Events]: Payload<typeof Events, K> };

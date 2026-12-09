@@ -2,8 +2,8 @@
 import { constants } from "node:fs";
 import { lstat, open, realpath } from "node:fs/promises";
 import { basename } from "node:path";
-import { canonicalPath, ExecError, sameFile } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
+import { canonicalPath, ExecError, sameFile } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
 import {
   type Attachment,
   attachmentContinuationOf,
@@ -14,8 +14,8 @@ import {
   mediaMime,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { AttachmentsRepo, MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { AttachmentsRepo, MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import { auditLeaf } from "../../core/audit-fields.ts";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

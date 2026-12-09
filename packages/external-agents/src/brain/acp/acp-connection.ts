@@ -1,15 +1,15 @@
 // A minimal ACP (JSON-RPC 2.0 over newline-delimited stdio) client on top of execution's stdio
-// stream. Pi Bot is the client: it sends initialize / session/* requests and answers the agent's
-// requests. Every inbound frame is untrusted and checked by @pibot/acp-schemas at this boundary;
+// stream. b4dRoBot is the client: it sends initialize / session/* requests and answers the agent's
+// requests. Every inbound frame is untrusted and checked by @b4drobot/acp-schemas at this boundary;
 // nothing here logs message content.
 
-import { parseRpcFrame, type RpcFrame, type RpcId } from "@pibot/acp-schemas";
+import { parseRpcFrame, type RpcFrame, type RpcId } from "@b4drobot/acp-schemas";
 import type {
   AgentCommandOutcome,
   ConnectorServerStream,
   SandboxBlock,
   SandboxBlockItem,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 
 /** A JSON-RPC error answer of the agent; `message` is agent text and stays out of logs. */
 export class AcpRemoteError extends Error {
@@ -34,7 +34,7 @@ type NotificationHandler = (params: unknown) => void;
 
 /** Too many frames that are not JSON-RPC means the other side is not an ACP agent. */
 const MAX_INVALID_FRAMES = 20;
-/** Requests the agent may have open toward Pi Bot at once (permission cards wait on a person). */
+/** Requests the agent may have open toward b4dRoBot at once (permission cards wait on a person). */
 const MAX_INBOUND_REQUESTS = 16;
 
 export class AcpConnection {
@@ -167,7 +167,7 @@ export class AcpConnection {
       try {
         handler(frame.params);
       } catch {
-        // A handler failure is Pi Bot's bug; record the method only and keep the session.
+        // A handler failure is b4dRoBot's bug; record the method only and keep the session.
         this.onProtocolNote({ event: "notification_failed", method: frame.method });
       }
       return;

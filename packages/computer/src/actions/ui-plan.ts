@@ -1,4 +1,4 @@
-import type { ComputerUiAction } from "@pibot/protocol-base";
+import type { ComputerUiAction } from "@b4drobot/protocol-base";
 import { ComputerError } from "../core/errors.ts";
 import type { ElementFacts } from "./tree.ts";
 

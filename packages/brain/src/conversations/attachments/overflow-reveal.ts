@@ -1,6 +1,6 @@
 import { lstat, realpath } from "node:fs/promises";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { MessagesRepo } from "@pibot/storage";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { MessagesRepo } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { LocalDependencies } from "../../core/local-types.ts";
 import { invalidAttachment } from "./attachment-files.ts";

@@ -96,7 +96,7 @@ const HIGH_ENTROPY = [
   "wow64",
   "formFactors",
 ];
-const IDENTITY_WORLD = "pibot-identity";
+const IDENTITY_WORLD = "b4drobot-identity";
 
 /**
  * Reads the values in an isolated world of the tab's current page (the page cannot see or alter

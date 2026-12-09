@@ -1,4 +1,4 @@
-import type { BrainCapability, ComputerUsePort } from "@pibot/brain/kit";
+import type { BrainCapability, ComputerUsePort } from "@b4drobot/brain/kit";
 import type { ComputerContext } from "./context.ts";
 import { ComputerGrantService } from "./service/grants/computer-grants.ts";
 import { ComputerHandoffService } from "./service/handoff/computer-handoff.ts";

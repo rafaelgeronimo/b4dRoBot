@@ -1,4 +1,4 @@
-import type { WorkflowRun } from "@pibot/brain/orchestration-kit";
+import type { WorkflowRun } from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupExecutionPlan,
   GroupExecutionPlanSchema,
@@ -10,12 +10,12 @@ import {
   RpcError,
   RpcErrorCodes,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type {
   GroupWorkflowRunRecord,
   GroupWorkflowStepRecord,
   GroupWorkflowsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { PlanWorkplaceSchema } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import type { GroupWorkflowProgress } from "./group-workflow-progress.ts";

@@ -1,4 +1,4 @@
-import { type Acceptance, acceptanceTargetIssue, type Deliverable } from "@pibot/protocol-base";
+import { type Acceptance, acceptanceTargetIssue, type Deliverable } from "@b4drobot/protocol-base";
 
 /**
  * The plan schema stays the contract, but the mistakes real coordinators repeat are

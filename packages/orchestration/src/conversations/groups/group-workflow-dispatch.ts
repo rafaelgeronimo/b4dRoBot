@@ -1,4 +1,4 @@
-import type { QueueInput, WorkflowRun } from "@pibot/brain/orchestration-kit";
+import type { QueueInput, WorkflowRun } from "@b4drobot/brain/orchestration-kit";
 import {
   abortable,
   groupWorkplace,
@@ -8,13 +8,13 @@ import {
   workflowLimits,
   workflowPriced,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   RpcError,
   RpcErrorCodes,
   SkillContractSchema,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BackgroundCommandsRepo,
   BotsRepo,
@@ -24,7 +24,7 @@ import {
   MessagesRepo,
   PowerEventsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { imageStepGeneration } from "./group-image-step.ts";
 import { checkMethodInputs } from "./group-method-inputs.ts";
 import { stepMerged, workspaceFolder, workspaceSteps } from "./group-plan-step-workspaces.ts";
@@ -324,8 +324,8 @@ export class GroupWorkflowDispatcher {
         sameOwner && previousTask ? previousTask.threadConversationId : group.conversationId,
       taskId: sameOwner ? previousTaskId : undefined,
     };
-    // Pi steps select or recover their model in the running step, where a provider change can
-    // wait for approval in Pi's chat. A user-selected override still follows normal admission.
+    // RoBot steps select or recover their model in the running step, where a provider change can
+    // wait for approval in RoBot's chat. A user-selected override still follows normal admission.
     const useDispatchModel =
       workflow.piDispatchId &&
       service.deps.local.models?.dispatchModels &&

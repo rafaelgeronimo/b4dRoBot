@@ -1,6 +1,6 @@
-import type { Approval } from "@pibot/protocol";
-import { approvalStyles as styles, useComboboxText, useSettings } from "@pibot/renderer-kit";
-import { Combobox } from "@pibot/ui";
+import type { Approval } from "@b4drobot/protocol";
+import { approvalStyles as styles, useComboboxText, useSettings } from "@b4drobot/renderer-kit";
+import { Combobox } from "@b4drobot/ui";
 import { useId } from "react";
 
 type Choice = "once" | "bot" | "all";

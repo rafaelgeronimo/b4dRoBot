@@ -12,7 +12,7 @@ import { historyTokens, messageTokens, textTokens } from "../runtime/context-est
 type Message = ContextEvent["messages"][number];
 const userSchema = z.object({ id: z.string(), text: z.string() });
 export const checkpointDetails = z.object({
-  kind: z.literal("pibot-checkpoint-v1"),
+  kind: z.literal("b4drobot-checkpoint-v1"),
   users: z.array(userSchema).max(64),
   body: z.string(),
   writes: z.array(z.string()).max(100).optional(),

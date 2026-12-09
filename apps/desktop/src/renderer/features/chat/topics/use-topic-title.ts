@@ -1,7 +1,7 @@
-import { chatReadCache } from "@pibot/client-core";
-import { ImportSourceSchema, type MethodResults } from "@pibot/protocol";
-import { type Peer, useRpc, useT } from "@pibot/renderer-kit";
-import { routineTopicTitle } from "@pibot/routines/ui";
+import { chatReadCache } from "@b4drobot/client-core";
+import { ImportSourceSchema, type MethodResults } from "@b4drobot/protocol";
+import { type Peer, useRpc, useT } from "@b4drobot/renderer-kit";
+import { routineTopicTitle } from "@b4drobot/routines/ui";
 import { useEffect, useState } from "react";
 
 type Metadata = NonNullable<MethodResults["topics.metadata"]>;

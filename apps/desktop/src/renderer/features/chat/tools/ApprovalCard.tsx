@@ -12,10 +12,10 @@ import {
   isWindowsRunDisclosureFact,
   systemServiceLabel,
   yoloNotCoveredText,
-} from "@pibot/client-core";
-import { ComputerApprovalCard, ComputerApprovalResult } from "@pibot/computer-use/ui";
-import { LoginApprovalCard } from "@pibot/credentials/ui";
-import { type Approval, isPiManagerCategory, type ToolCallRecord } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import { ComputerApprovalCard, ComputerApprovalResult } from "@b4drobot/computer-use/ui";
+import { LoginApprovalCard } from "@b4drobot/credentials/ui";
+import { type Approval, isPiManagerCategory, type ToolCallRecord } from "@b4drobot/protocol";
 import {
   ApprovalExplanation,
   approvalStyles as styles,
@@ -24,8 +24,8 @@ import {
   useRpc,
   useSettings,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Combobox, Icon } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { ConnectorApprovalScope } from "./ConnectorApprovalScope.tsx";
 import { DraftCard } from "./DraftCard.tsx";
@@ -118,7 +118,7 @@ export function ApprovalCard(props: ApprovalCardProps) {
         inbox={props.inbox}
       />
     );
-  // The default Pi's management, dispatch and repair cards list each change and remember as a level.
+  // The default RoBot's management, dispatch and repair cards list each change and remember as a level.
   if (props.approval.status === "pending" && isPiManagerCategory(props.approval.category))
     return (
       <ManagerApprovalCard
@@ -448,7 +448,7 @@ function StandardApprovalCard({
   const remoteTarget =
     approval.editorSession === true ||
     approval.isolation.reason === "acp_editor_terminal_unisolated" ||
-    (approval.isolation.reason === "windows_unisolated" && window.pibot.platform !== "win32") ||
+    (approval.isolation.reason === "windows_unisolated" && window.b4drobot.platform !== "win32") ||
     (approval.grantScope !== undefined &&
       "target" in approval.grantScope &&
       !!approval.grantScope.target &&

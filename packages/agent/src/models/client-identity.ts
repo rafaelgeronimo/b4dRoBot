@@ -49,7 +49,7 @@ function identity(current?: ClientIdentity): ClientIdentity {
   // Attribution describes this app's existing provider requests; it enables no reporting.
   return {
     ...current,
-    attribution: { name: "Pi Bot", url: "https://pibot.space" },
+    attribution: { name: "b4dRoBot", url: "https://github.com/rafaelgeronimo/b4dRoBot" },
   };
 }
 

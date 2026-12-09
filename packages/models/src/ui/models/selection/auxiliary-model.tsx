@@ -1,4 +1,4 @@
-import type { ModelInfo, Provider, Settings } from "@pibot/models-contract/full";
+import type { ModelInfo, Provider, Settings } from "@b4drobot/models-contract/full";
 import {
   layoutStyles,
   SettingsLine,
@@ -8,8 +8,8 @@ import {
   useModelOptions,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Combobox } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Combobox } from "@b4drobot/ui";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { requirePeer } from "../../setup/operations.ts";
 import type { Task } from "../providers/provider-form.tsx";

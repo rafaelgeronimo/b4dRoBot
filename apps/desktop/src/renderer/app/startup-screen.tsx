@@ -11,12 +11,12 @@ import styles from "./startup-display.module.css";
 import { CachedSidebar } from "./startup-sidebar.tsx";
 import { useStartupTheme } from "./startup-theme.ts";
 
-// The first frame. Nothing here may import @pibot/i18n or @pibot/protocol at runtime: either
+// The first frame. Nothing here may import @b4drobot/i18n or @b4drobot/protocol at runtime: either
 // pulls the full translation tables and the shared schema chunk into the first paint. Text comes
-// from the label tables the GUI main process read from @pibot/i18n.
+// from the label tables the GUI main process read from @b4drobot/i18n.
 
 type Language = "zh" | "en";
-/** Same rule as @pibot/i18n resolveLanguage, kept local for the reason above. */
+/** Same rule as @b4drobot/i18n resolveLanguage, kept local for the reason above. */
 export function resolveStartupLanguage(
   setting: "system" | Language,
   systemLocale: string,
@@ -73,7 +73,7 @@ function StepDots({
 function useStartupPhase() {
   const [phase, setPhase] = useState<string | null>(null);
   useEffect(() => {
-    return window.pibotStartup?.onProgress((value) => setPhase(value.phase));
+    return window.b4drobotStartup?.onProgress((value) => setPhase(value.phase));
   }, []);
   return phase;
 }
@@ -104,7 +104,7 @@ export function CachedStartupScreen({
     if (cachedTimingSent) return;
     const frame = setTimeout(() => {
       cachedTimingSent = true;
-      window.pibotStartup?.timing({
+      window.b4drobotStartup?.timing({
         method: "cached_screen",
         durationMs: performance.now(),
         ok: true,

@@ -5,16 +5,16 @@ import {
   isProxyUnavailable,
   type NetworkProxy,
   ProxyCredentialsError,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type KernelMethodParams,
   type KernelMethodResults,
   NetworkProxyConfigSchema,
   ProxyAddressSchema,
   RpcError,
-} from "@pibot/protocol-base";
-import type { Redactor, SecretCipher } from "@pibot/secrets";
-import { NetworkProxyRepo, SecretStore } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { Redactor, SecretCipher } from "@b4drobot/secrets";
+import { NetworkProxyRepo, SecretStore } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 
 export class NetworkProxyService {

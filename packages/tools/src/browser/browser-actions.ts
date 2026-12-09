@@ -1,4 +1,4 @@
-import type { ComputerStepAction } from "@pibot/protocol-base";
+import type { ComputerStepAction } from "@b4drobot/protocol-base";
 import type { BrowserToolInput } from "../runtime/tool-runtime.ts";
 
 export function describe(

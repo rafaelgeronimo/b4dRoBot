@@ -1,4 +1,4 @@
-import { isLanAddress } from "@pibot/link/lan";
+import { isLanAddress } from "@b4drobot/link/lan";
 import { getIpAddressAsync, getNetworkStateAsync, NetworkStateType } from "expo-network";
 
 /**
@@ -11,8 +11,8 @@ async function vpnActive() {
   if (state?.type === NetworkStateType.VPN) return true;
   try {
     // Loaded on demand: Node probes run this transport without the native module.
-    const { pibotAndroid } = await import("../../modules/pibot-android/index.ts");
-    return (await pibotAndroid?.vpnActive()) ?? false;
+    const { b4drobotAndroid } = await import("../../modules/b4drobot-android/index.ts");
+    return (await b4drobotAndroid?.vpnActive()) ?? false;
   } catch {
     return false; // iOS, an older build without the function, or no native runtime.
   }

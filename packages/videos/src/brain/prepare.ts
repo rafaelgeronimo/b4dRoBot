@@ -8,13 +8,13 @@ import {
   prepareTool,
   readManagedImage,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { assertPublicWebTarget, samePathSpelling } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { IMAGE_LIMIT, IMAGE_MIMES, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@pibot/storage";
-import { type GenerateVideo, GenerateVideoSchema } from "@pibot/videos-contract";
-import { videoApprovalText } from "@pibot/videos-contract/i18n";
+} from "@b4drobot/brain/kit";
+import { assertPublicWebTarget, samePathSpelling } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { IMAGE_LIMIT, IMAGE_MIMES, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, BotsRepo, ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
+import { type GenerateVideo, GenerateVideoSchema } from "@b4drobot/videos-contract";
+import { videoApprovalText } from "@b4drobot/videos-contract/i18n";
 import type { WorkspaceIntent } from "../store/jobs.ts";
 import { fitVideo, VideoFitError } from "./fit.ts";
 import { type Frame, providerRoot, videoParameters } from "./provider.ts";

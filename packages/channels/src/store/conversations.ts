@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { ChannelConversation, ChannelTarget } from "@pibot/channels-contract";
+import type { ChannelConversation, ChannelTarget } from "@b4drobot/channels-contract";
 import { pageById, parseTarget, type Row, targetKey, text } from "./rows.ts";
 
 export interface ChannelConversationRecord extends ChannelConversation {
@@ -23,7 +23,7 @@ const MESSAGE_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface ChannelMessageRecord {
   direction: "in" | "out";
-  pibotConversationId: string | null;
+  b4drobotConversationId: string | null;
   runId: string | null;
   target: ChannelTarget | null;
 }
@@ -75,7 +75,7 @@ export class ChannelConversationsRepo {
     }
   }
   /**
-   * First message in a chat creates its record. A private chat talks to Pi by default; a group
+   * First message in a chat creates its record. A private chat talks to RoBot by default; a group
    * waits for the owner to say what it is for.
    */
   ensure(input: {
@@ -140,14 +140,14 @@ export class ChannelConversationsRepo {
     return this.get(id);
   }
 
-  /** The Pi Bot conversation a chat (or one topic in it) uses with a target, per person in DMs. */
+  /** The b4dRoBot conversation a chat (or one topic in it) uses with a target, per person in DMs. */
   thread(conversationId: string, topic: string, target: ChannelTarget): string | undefined {
     const row = this.db
       .prepare(
-        "SELECT pibot_conversation_id FROM channel_threads WHERE channel_conversation_id = ? AND topic = ? AND target = ?",
+        "SELECT b4drobot_conversation_id FROM channel_threads WHERE channel_conversation_id = ? AND topic = ? AND target = ?",
       )
       .get(conversationId, topic, targetKey(target));
-    return row ? String(row.pibot_conversation_id) : undefined;
+    return row ? String(row.b4drobot_conversation_id) : undefined;
   }
   /** The Bot or group a platform topic was opened for. */
   topicTarget(conversationId: string, topic: string): ChannelTarget | null {
@@ -163,35 +163,35 @@ export class ChannelConversationsRepo {
     conversationId: string,
     topic: string,
     target: ChannelTarget,
-    pibotConversationId: string,
+    b4drobotConversationId: string,
     personId: string | null,
   ) {
     this.db
       .prepare(
-        `INSERT INTO channel_threads(channel_conversation_id,topic,target,pibot_conversation_id,person_id,created_at)
+        `INSERT INTO channel_threads(channel_conversation_id,topic,target,b4drobot_conversation_id,person_id,created_at)
          VALUES(?,?,?,?,?,?)
-         ON CONFLICT(channel_conversation_id,topic,target) DO UPDATE SET pibot_conversation_id = excluded.pibot_conversation_id`,
+         ON CONFLICT(channel_conversation_id,topic,target) DO UPDATE SET b4drobot_conversation_id = excluded.b4drobot_conversation_id`,
       )
       .run(
         conversationId,
         topic,
         targetKey(target),
-        pibotConversationId,
+        b4drobotConversationId,
         personId,
         new Date().toISOString(),
       );
   }
-  /** Where replies to a Pi Bot conversation go back to (a conversation can be linked to several chats). */
+  /** Where replies to a b4dRoBot conversation go back to (a conversation can be linked to several chats). */
   chatsFor(
-    pibotConversationId: string,
+    b4drobotConversationId: string,
   ): { conversation: ChannelConversationRecord; topic: string }[] {
     return this.db
       .prepare(
         `SELECT c.*, t.topic AS thread_topic FROM channel_threads t
          JOIN channel_conversations c ON c.id = t.channel_conversation_id
-         WHERE t.pibot_conversation_id = ?`,
+         WHERE t.b4drobot_conversation_id = ?`,
       )
-      .all(pibotConversationId)
+      .all(b4drobotConversationId)
       .map((row) => ({
         conversation: conversation(row as Row),
         topic: String((row as Row).thread_topic),
@@ -206,13 +206,13 @@ export class ChannelConversationsRepo {
   ): boolean {
     const result = this.db
       .prepare(
-        "INSERT OR IGNORE INTO channel_messages(channel_conversation_id,platform_message_id,direction,pibot_conversation_id,run_id,target,created_at) VALUES(?,?,?,?,?,?,?)",
+        "INSERT OR IGNORE INTO channel_messages(channel_conversation_id,platform_message_id,direction,b4drobot_conversation_id,run_id,target,created_at) VALUES(?,?,?,?,?,?,?)",
       )
       .run(
         conversationId,
         platformMessageId,
         message.direction,
-        message.pibotConversationId,
+        message.b4drobotConversationId,
         message.runId,
         message.target ? targetKey(message.target) : null,
         new Date().toISOString(),
@@ -228,7 +228,7 @@ export class ChannelConversationsRepo {
     return row
       ? {
           direction: String(row.direction) as "in" | "out",
-          pibotConversationId: text(row.pibot_conversation_id),
+          b4drobotConversationId: text(row.b4drobot_conversation_id),
           runId: text(row.run_id),
           target: parseTarget(row.target),
         }
@@ -258,7 +258,7 @@ export class ChannelConversationsRepo {
     approvalId: string;
     channelConversationId: string;
     platformMessageId: string;
-    pibotConversationId: string | null;
+    b4drobotConversationId: string | null;
     allowRun: boolean;
     canAnswer: boolean;
     /** The card offered "always allow"; only then may a press or numbered reply remember. */
@@ -267,7 +267,7 @@ export class ChannelConversationsRepo {
     this.db
       .prepare(
         `INSERT OR REPLACE INTO channel_approval_cards
-         (approval_id,channel_conversation_id,platform_message_id,created_at,pibot_conversation_id,allow_run,can_answer,can_remember)
+         (approval_id,channel_conversation_id,platform_message_id,created_at,b4drobot_conversation_id,allow_run,can_answer,can_remember)
          VALUES(?,?,?,?,?,?,?,?)`,
       )
       .run(
@@ -275,7 +275,7 @@ export class ChannelConversationsRepo {
         input.channelConversationId,
         input.platformMessageId,
         new Date().toISOString(),
-        input.pibotConversationId,
+        input.b4drobotConversationId,
         Number(input.allowRun),
         Number(input.canAnswer),
         Number(input.canRemember),
@@ -284,7 +284,7 @@ export class ChannelConversationsRepo {
   approvalCards(approvalId: string) {
     return this.db
       .prepare(
-        `SELECT c.*, a.platform_message_id AS card_message_id, a.pibot_conversation_id, a.allow_run, a.can_answer, a.can_remember
+        `SELECT c.*, a.platform_message_id AS card_message_id, a.b4drobot_conversation_id, a.allow_run, a.can_answer, a.can_remember
          FROM channel_approval_cards a
          JOIN channel_conversations c ON c.id = a.channel_conversation_id WHERE a.approval_id = ?`,
       )
@@ -292,7 +292,7 @@ export class ChannelConversationsRepo {
       .map((row) => ({
         conversation: conversation(row as Row),
         messageId: String((row as Row).card_message_id),
-        pibotConversationId: text(row.pibot_conversation_id),
+        b4drobotConversationId: text(row.b4drobot_conversation_id),
         allowRun: row.allow_run === 1,
         canAnswer: row.can_answer === 1,
         canRemember: row.can_remember === 1,

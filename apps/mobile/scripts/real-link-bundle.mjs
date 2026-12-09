@@ -89,7 +89,7 @@ export async function bundlePhone(repo, root, ref, name = "mobile") {
             path: "network",
             namespace: "probe",
           }));
-          builder.onResolve({ filter: /modules\/pibot-android\/index\.ts$/ }, () => ({
+          builder.onResolve({ filter: /modules\/b4drobot-android\/index\.ts$/ }, () => ({
             path: "android",
             namespace: "probe",
           }));
@@ -101,7 +101,7 @@ export async function bundlePhone(repo, root, ref, name = "mobile") {
               'export async function getIpAddressAsync() { return "0.0.0.0"; }',
               "export function addNetworkStateListener() { return { remove() {} }; }",
             ].join("\n"),
-            android: "export const pibotAndroid = null;",
+            android: "export const b4drobotAndroid = null;",
             rtc: 'export function createNativeMobileRtcPeer() { throw new Error("rtc_unavailable"); }',
           };
           builder.onLoad({ filter: /.*/, namespace: "probe" }, (args) => ({

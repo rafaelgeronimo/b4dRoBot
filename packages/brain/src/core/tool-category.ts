@@ -1,4 +1,4 @@
-import { type CapabilityToolRegistry, declaredPermission } from "@pibot/protocol-base";
+import { type CapabilityToolRegistry, declaredPermission } from "@b4drobot/protocol-base";
 
 const permissionCategories = [
   "run_command",

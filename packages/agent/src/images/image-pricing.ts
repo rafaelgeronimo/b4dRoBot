@@ -1,4 +1,4 @@
-import type { ImageApi, ImageUnitPrice } from "@pibot/protocol-base";
+import type { ImageApi, ImageUnitPrice } from "@b4drobot/protocol-base";
 
 export function imagePrice(
   api: ImageApi,

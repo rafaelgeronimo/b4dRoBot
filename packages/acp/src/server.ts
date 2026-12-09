@@ -1,5 +1,5 @@
 /*
- * ACP v1 translator. The SDK owns framing; Pi Bot's zod schemas (see `schemas.ts`) remain the
+ * ACP v1 translator. The SDK owns framing; b4dRoBot's zod schemas (see `schemas.ts`) remain the
  * input boundary. This file owns the connection: sessions, modes, the model option and the
  * lifetime; one turn's streaming lives in `prompt-turn.ts` and the permission card in
  * `approval.ts`.
@@ -50,7 +50,7 @@ import type { AcpClientPort, AcpTarget } from "./types.ts";
 
 export type { AcpAgentOptions } from "./state.ts";
 
-/** ACP v1 translator. The SDK owns framing; Pi Bot's zod schemas above remain the input boundary. */
+/** ACP v1 translator. The SDK owns framing; b4dRoBot's zod schemas above remain the input boundary. */
 export function createAcpAgent(options: AcpAgentOptions): {
   app: AgentApp;
   dispose(): Promise<void>;
@@ -135,15 +135,15 @@ export function createAcpAgent(options: AcpAgentOptions): {
       .map((bot) => ({
         id: bot.id,
         name: bot.name,
-        description: bot.isMain ? "Pi Bot" : undefined,
+        description: bot.isMain ? "b4dRoBot" : undefined,
       }))
       .concat(
         groups.map((group) => ({
           id: `group:${group.id}`,
           name: group.name,
-          description: "Pi Bot group",
+          description: "b4dRoBot group",
           _meta: {
-            "pibot/target": {
+            "b4drobot/target": {
               kind: "group",
               groupId: group.id,
               coordinatorBotId: group.coordinatorBotId,
@@ -215,14 +215,14 @@ export function createAcpAgent(options: AcpAgentOptions): {
     remember(state);
   };
 
-  const app = agent({ name: "Pi Bot" });
+  const app = agent({ name: "b4dRoBot" });
   app.onRequest(methods.agent.initialize, async ({ params, signal, client }) => {
     if (closing) throw new Error("ACP agent is closing");
     await interactive(options.runtime.ready(signal));
     const settings = await interactive(options.runtime.settings(signal));
     locale = language(settings.language);
     await interactive(refreshTargets(signal));
-    if (!bots.length) throw new Error("Pi Bot has no active Bot");
+    if (!bots.length) throw new Error("b4dRoBot has no active Bot");
     const caps = params.clientCapabilities;
     clientPort = {
       request: (method, value, requestSignal) => {
@@ -276,9 +276,9 @@ export function createAcpAgent(options: AcpAgentOptions): {
     });
     return {
       protocolVersion: Math.min(params.protocolVersion, PROTOCOL_VERSION),
-      agentInfo: { name: "Pi Bot", version: options.version },
+      agentInfo: { name: "b4dRoBot", version: options.version },
       _meta: {
-        "pibot/groups":
+        "b4drobot/groups":
           groupAvailable &&
           [
             options.runtime.groups,
@@ -315,7 +315,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
       try {
         await refreshTargets(signal);
         const settings = await options.runtime.settings(signal);
-        if (input._meta?.["pibot/group"] && !groupAvailable)
+        if (input._meta?.["b4drobot/group"] && !groupAvailable)
           throw new Error("acp_group_unsupported");
         const target = requestedTarget(input._meta, bots, groups) ?? {
           kind: "bot" as const,
@@ -332,10 +332,10 @@ export function createAcpAgent(options: AcpAgentOptions): {
         const roots = [input.cwd, ...(input.additionalDirectories ?? [])];
         // An explicit topic id continues that topic instead of opening one. It is the person's
         // topic, so this session never applies YOLO to it and never archives it on failure.
-        const attachedTopic = input._meta?.["pibot/topic"];
-        if (attachedTopic && !input._meta?.["pibot/bot"] && !input._meta?.["pibot/group"])
+        const attachedTopic = input._meta?.["b4drobot/topic"];
+        if (attachedTopic && !input._meta?.["b4drobot/bot"] && !input._meta?.["b4drobot/group"])
           throw new Error("ACP topic attach needs an explicit target");
-        const yolo = attachedTopic ? false : input._meta?.["pibot/yolo"] === true;
+        const yolo = attachedTopic ? false : input._meta?.["b4drobot/yolo"] === true;
         const topic = await createTargetTopic(
           options.runtime,
           target,
@@ -344,7 +344,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
           signal,
           attachedTopic,
         );
-        const autoCheck = input._meta?.["pibot/autocheck"] !== false;
+        const autoCheck = input._meta?.["b4drobot/autocheck"] !== false;
         const state: SessionState = {
           id,
           botId,
@@ -432,7 +432,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
             sessionId: id,
             modes: modes(modeId),
             configOptions: await configOptions(target, signal),
-            _meta: { "pibot/target": target },
+            _meta: { "b4drobot/target": target },
           };
         } catch (error) {
           sessions.delete(id);
@@ -455,7 +455,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
   );
 
   // Continue an ACP-created session on a new connection; no MCP import and no history replay
-  // (the topic keeps its history in Pi Bot itself). Other folders rebind the session's topics:
+  // (the topic keeps its history in b4dRoBot itself). Other folders rebind the session's topics:
   // maintainers 2026-11-04 keeps one topic per milestone while each task works in its own worktree.
   // Trust is the same as session/new, which registers whatever folders the client names.
   app.onRequest(methods.agent.session.load, ({ params, signal }) =>
@@ -493,7 +493,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
         if (moved) {
           // Only the current Bot's topic moves with the session. Other Bots' topics are dropped
           // (switching mode opens a fresh one in the new folders): sessions made before
-          // _meta pibot/bot kept an empty default-Bot topic, and once the owner removed it every
+          // _meta b4drobot/bot kept an empty default-Bot topic, and once the owner removed it every
           // later load failed on "Unknown topic" (2026-11-05).
           const current = topics.get(modeId);
           if (!current) throw new Error("Unknown ACP session");
@@ -505,7 +505,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
         if (!currentTopic) throw new Error("Unknown ACP session");
         if (!moved && !record.groupRun)
           await createTargetTopic(options.runtime, target, roots, false, signal, currentTopic);
-        const autoCheck = input._meta?.["pibot/autocheck"] !== false;
+        const autoCheck = input._meta?.["b4drobot/autocheck"] !== false;
         // Every load, either way: the brain may still hold an earlier "off" for these topics.
         for (const topicId of topics.values())
           await options.runtime.setAutoCheck?.(topicId, autoCheck, signal);
@@ -526,7 +526,7 @@ export function createAcpAgent(options: AcpAgentOptions): {
         return {
           modes: modes(modeId),
           configOptions: await configOptions(target, signal),
-          _meta: { "pibot/target": target },
+          _meta: { "b4drobot/target": target },
         };
       } catch (error) {
         // Only our own state: another connection may already hold this id after a retry.
@@ -540,8 +540,8 @@ export function createAcpAgent(options: AcpAgentOptions): {
     }),
   );
 
-  // Maintainers 2026-11-05: pibot-dev tidies the topics of finished task sessions. Deleting archives the
-  // session's topics in Pi Bot (they stay under 已归档; nothing is erased) and forgets the record.
+  // Maintainers 2026-11-05: b4drobot-dev tidies the topics of finished task sessions. Deleting archives the
+  // session's topics in b4dRoBot (they stay under 已归档; nothing is erased) and forgets the record.
   // Only an ACP-created session that no connection holds; repeating it is harmless.
   app.onRequest(methods.agent.session.delete, ({ params, signal }) =>
     sessionRequest(signal, async (signal) => {

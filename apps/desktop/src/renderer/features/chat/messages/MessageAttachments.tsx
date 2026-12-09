@@ -1,7 +1,7 @@
 // Present persisted chat attachments through their format-specific preview paths.
-import { type Attachment, canPreviewSvg, mediaMime, previewKind } from "@pibot/protocol";
-import { RevealFileButton, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, CloseButton } from "@pibot/ui";
+import { type Attachment, canPreviewSvg, mediaMime, previewKind } from "@b4drobot/protocol";
+import { RevealFileButton, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton } from "@b4drobot/ui";
 import {
   useCallback,
   useContext,

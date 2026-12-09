@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type Group, GroupTopicSchema, type Page, PageSchema } from "@pibot/protocol-base";
+import { type Group, GroupTopicSchema, type Page, PageSchema } from "@b4drobot/protocol-base";
 import { ConversationsRepo } from "../conversations/conversations.ts";
 import { GroupFoldersRepo } from "./group-folders.ts";
 

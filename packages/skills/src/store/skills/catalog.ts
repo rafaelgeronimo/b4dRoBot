@@ -4,7 +4,7 @@ import {
   IdSchema,
   type SkillCatalogItem,
   SkillCatalogItemSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 const ORIGIN_TOOLS = new Set(["claude-code", "codex", "cursor", "pi", "opencode"]);
 /** Upper bound of copies folded into one row; more Bots than this is far past the UI's limit. */
@@ -262,7 +262,7 @@ export class SkillCatalogRepo {
 
   /**
    * Id and scope of live copies (built-in methods excluded: they never name programs to install),
-   * for the check whether any saved skill still uses a program Pi Bot installed.
+   * for the check whether any saved skill still uses a program b4dRoBot installed.
    */
   liveCopies(limit: number): { id: string; botId: string; groupId: string | null }[] {
     return this.db

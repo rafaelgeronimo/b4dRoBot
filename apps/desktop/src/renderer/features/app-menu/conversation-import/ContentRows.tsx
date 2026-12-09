@@ -1,5 +1,5 @@
-import { SettingsRow, SettingsSection, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Icon, SegmentedControl, Switch } from "@pibot/ui";
+import { SettingsRow, SettingsSection, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, SegmentedControl, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./conversation-import.module.css";
 import { DestinationChip, MoveGroupMenu } from "./DestinationMenus.tsx";

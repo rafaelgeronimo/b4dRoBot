@@ -1,8 +1,8 @@
-import { agentTurnFacts } from "@pibot/external-agents-contract";
+import { agentTurnFacts } from "@b4drobot/external-agents-contract";
 import { createContext, useContext } from "react";
 
 /**
- * An external agent's steps are Pi Bot step records without Pi Bot's command logs. Their
+ * An external agent's steps are b4dRoBot step records without b4dRoBot's command logs. Their
  * output, when the agent reports one, lives in the turn reply's `usage.externalAgent.stepDetails`,
  * which can sit on a later bubble than the step; the history hands the conversation's outputs
  * down so each step row finds its own, and says plainly when the agent reported none.

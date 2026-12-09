@@ -1,4 +1,4 @@
-declare const __PIBOT_DEV_BUILD__: boolean;
-declare const __PIBOT_DEVTOOLS_BUILD__: boolean;
+declare const __B4DROBOT_DEV_BUILD__: boolean;
+declare const __B4DROBOT_DEVTOOLS_BUILD__: boolean;
 
-declare const __PIBOT_COMMIT__: string | null;
+declare const __B4DROBOT_COMMIT__: string | null;

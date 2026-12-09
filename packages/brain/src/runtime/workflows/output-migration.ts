@@ -4,8 +4,8 @@ import { abortable } from "../../core/abort.ts";
 import { LEGACY_OUTPUT_ROOTS, OUTPUT_ROOT_SEGMENTS } from "./workflow-folder.ts";
 
 /**
- * Outputs moved from `<primary>/Pi Bot 产出` (and the
- * older English spellings) to `<primary>/.pibot/out`. The first time a folder is used after the
+ * Outputs moved from `<primary>/b4dRoBot 产出` (and the
+ * older English spellings) to `<primary>/.b4drobot/out`. The first time a folder is used after the
  * upgrade, each entry is renamed into the new root. Only renames on the same file system: nothing
  * is copied, an existing name in the new root is left where it was, and any symbolic link or
  * non-folder on the way skips the folder entirely.
@@ -72,7 +72,7 @@ export async function migrateLegacyOutputs(
 /**
  * Where an output path recorded under a legacy root lives after the migration (a routine's
  * previous period):
- * the last legacy root segment replaced by `.pibot/out`. Undefined when the path has none.
+ * the last legacy root segment replaced by `.b4drobot/out`. Undefined when the path has none.
  */
 export function migratedOutputPath(path: string): string | undefined {
   const parts = path.split(sep);

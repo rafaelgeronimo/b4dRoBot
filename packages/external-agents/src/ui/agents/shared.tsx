@@ -1,8 +1,8 @@
-import { type ExternalAgentId, RpcError } from "@pibot/external-agents-contract/full";
-import { externalAgentsZh } from "@pibot/external-agents-contract/i18n";
-import { AGENT_LOGOS } from "@pibot/external-agents-contract/logos";
-import type { TranslationKey } from "@pibot/i18n";
-import { Icon } from "@pibot/ui";
+import { type ExternalAgentId, RpcError } from "@b4drobot/external-agents-contract/full";
+import { externalAgentsZh } from "@b4drobot/external-agents-contract/i18n";
+import { AGENT_LOGOS } from "@b4drobot/external-agents-contract/logos";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { Icon } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 import styles from "./agents.module.css";
 

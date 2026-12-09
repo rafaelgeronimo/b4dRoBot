@@ -1,8 +1,8 @@
-import type { LocalToolResult } from "@pibot/agent";
-import type { CapabilityContext, ToolCardDescriber, ToolRunContext } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { GroupsRepo } from "@pibot/storage";
-import { piManagerTools } from "@pibot/teams-contract";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { CapabilityContext, ToolCardDescriber, ToolRunContext } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { GroupsRepo } from "@b4drobot/storage";
+import { piManagerTools } from "@b4drobot/teams-contract";
 import type { BuiltinService } from "../builtin/service.ts";
 import type { RoleCatalogService } from "../cloud/role-catalog.ts";
 import { managerFailure } from "./errors.ts";
@@ -84,8 +84,8 @@ export class RoutingCatalog {
     const entry = prepared as Entry | undefined;
     const group = entry?.kind === "group";
     const title = group
-      ? say(language, "Pi 想从模板建立群组", "Pi wants to create a group from a template")
-      : say(language, "Pi 想从角色库安装 Bot", "Pi wants to install a Bot from the catalog");
+      ? say(language, "RoBot 想从模板建立群组", "RoBot wants to create a group from a template")
+      : say(language, "RoBot 想从角色库安装 Bot", "RoBot wants to install a Bot from the catalog");
     if (!entry)
       return {
         title,

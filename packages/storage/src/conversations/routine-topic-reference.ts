@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { MessageSchema } from "@pibot/protocol-base";
+import { MessageSchema } from "@b4drobot/protocol-base";
 import { historyAfter, historyAt, historyOrderDesc } from "./message-order.ts";
 
 const referenceMessage = MessageSchema.pick({

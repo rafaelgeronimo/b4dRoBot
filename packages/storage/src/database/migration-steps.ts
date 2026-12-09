@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { botNameKey, freeBotName } from "@pibot/protocol-base";
+import { botNameKey, freeBotName } from "@b4drobot/protocol-base";
 import { migrateMemorySearch } from "../bots/memory-search.ts";
 import { migrateScopedMemory } from "./memory-migration.ts";
 import { migrateMessageHistoryOrder } from "./message-order-migration.ts";
@@ -34,7 +34,7 @@ function uniqueBotNames(db: DatabaseSync): void {
 }
 
 /**
- * Data changes SQL cannot express (Unicode folding), named by a `-- pibot:step <name>` first line
+ * Data changes SQL cannot express (Unicode folding), named by a `-- b4drobot:step <name>` first line
  * in the migration file and run inside that migration's transaction.
  */
 export const migrationSteps: Readonly<Record<string, (db: DatabaseSync) => void>> = {

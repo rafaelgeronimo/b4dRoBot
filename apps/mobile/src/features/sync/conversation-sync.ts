@@ -1,4 +1,4 @@
-import { type Message, previewKind } from "@pibot/protocol";
+import { type Message, previewKind } from "@b4drobot/protocol";
 import type { FileCache } from "../../storage/file-cache.ts";
 import { StoredTopicsSchema, storeKeys } from "../../storage/phone-store.ts";
 import type { MobileStorage } from "../../storage/state.ts";

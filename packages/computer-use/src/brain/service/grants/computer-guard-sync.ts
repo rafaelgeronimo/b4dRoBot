@@ -1,10 +1,10 @@
-import type { HostCall } from "@pibot/brain/kit";
+import type { HostCall } from "@b4drobot/brain/kit";
 import type {
   ComputerGuardAction,
   ComputerGuardEntry,
   HostComputerGuardMethods,
-} from "@pibot/computer-use-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/computer-use-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import { delay } from "./computer-foreground.ts";
 
 const POLL_WAIT_MS = 20_000;

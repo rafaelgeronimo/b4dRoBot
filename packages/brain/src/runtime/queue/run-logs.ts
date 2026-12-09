@@ -1,9 +1,14 @@
 import { constants } from "node:fs";
 import { open, realpath, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
-import { commandLogRoot, sameFile } from "@pibot/execution";
-import { IdSchema, type KernelMethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import type { ToolCallsRepo } from "@pibot/storage";
+import { commandLogRoot, sameFile } from "@b4drobot/execution";
+import {
+  IdSchema,
+  type KernelMethodParams,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/protocol-base";
+import type { ToolCallsRepo } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { LocalDependencies } from "../../core/local-types.ts";
 import { pruneCommandLogs } from "./command-log-retention.ts";
@@ -62,7 +67,7 @@ export class RunLogs {
     const name = basename(stored);
     const layouts = (data: string) => {
       const home = join(data, "bots", botId, "home");
-      return [commandLogRoot(home), join(home, ".pibot")].flatMap((path) => [
+      return [commandLogRoot(home), join(home, ".b4drobot")].flatMap((path) => [
         join(path, "runs", `${runId}.log`),
         ...(name.endsWith(".log") && IdSchema.safeParse(name.slice(0, -4)).success
           ? [join(path, "background", name)]

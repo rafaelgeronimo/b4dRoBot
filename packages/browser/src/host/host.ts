@@ -8,8 +8,8 @@ import {
   type Result,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import type { BotBrowser } from "./bot-browser.ts";
 import { inspectNode } from "./debug/debug-inspect.ts";
 import { screenshotViewport } from "./debug/debug-viewport.ts";

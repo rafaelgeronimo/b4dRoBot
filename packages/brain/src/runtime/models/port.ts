@@ -1,4 +1,4 @@
-import type { AgentAuthPorts, AgentRuntimeDeps } from "@pibot/agent";
+import type { AgentAuthPorts, AgentRuntimeDeps } from "@b4drobot/agent";
 import type {
   Bot,
   DispatchModel,
@@ -6,7 +6,7 @@ import type {
   Settings,
   ToolSettingsAction,
   VideoProviderConfig,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Model selection is used by the kernel, while its persistence belongs to the capability. */
 export interface ModelSettingsPort {

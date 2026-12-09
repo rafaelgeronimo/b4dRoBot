@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import type { SkillContract } from "@pibot/skills-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import type { SkillContract } from "@b4drobot/skills-contract/full";
 import {
   EditorField,
   EditorRow,

@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { Bot } from "@pibot/plugins-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Bot } from "@b4drobot/plugins-contract/full";
 import {
   BotAvatar,
   hostPlatform,
@@ -10,13 +10,13 @@ import {
   useRpc,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import type {
   SkillImportDetails,
   SkillLinkListing,
   SkillLinkResolution,
-} from "@pibot/skills-contract";
-import { Button, Combobox, TextField } from "@pibot/ui";
+} from "@b4drobot/skills-contract";
+import { Button, Combobox, TextField } from "@b4drobot/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ImportPlugin } from "../../setup/ImportPlugin.tsx";
 import { useConnectorsPorts } from "../../shell/ports.tsx";

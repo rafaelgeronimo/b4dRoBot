@@ -1,4 +1,4 @@
-import type { CapabilityContext, SkillsPort } from "@pibot/brain/kit";
+import type { CapabilityContext, SkillsPort } from "@b4drobot/brain/kit";
 import { ImportedSkillCopiesRepo } from "../store/imported-skill-copies.ts";
 import type { PluginsRepo } from "../store/index.ts";
 import { importedPluginSkillList } from "./imported-plugin-skills.ts";

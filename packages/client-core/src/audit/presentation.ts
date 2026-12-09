@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type AuditEntry,
   type AuditKind,
@@ -7,7 +7,7 @@ import {
   isQuietAudit,
   PI_REPAIR_ACTIONS,
   type PiRepairAction,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { toolNameKey } from "../tools/presentation.ts";
 import { agentAuditResult, agentAuditSummary, isAgentAudit } from "./agent-audit.ts";
 import { channelAuditResult, channelAuditSummary, isChannelAudit } from "./channel-audit.ts";
@@ -172,7 +172,7 @@ const kindGroups: Record<AuditKind, readonly [AuditGroup, ...AuditGroup[]]> = {
   "skill.changed": ["connectors"],
   // Preparing a runtime installs a skill's dependencies, so it belongs beside the skill it serves.
   "skill.runtime.prepared": ["connectors"],
-  // A program installed into Pi Bot's own folder for a skill; it belongs beside that skill.
+  // A program installed into b4dRoBot's own folder for a skill; it belongs beside that skill.
   "skill.tool.installed": ["connectors"],
   "skill.downloaded": ["connectors"],
   // A system installer the user started from a Git card; it ran outside the sandbox.

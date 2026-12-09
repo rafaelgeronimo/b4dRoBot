@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type AttachmentInput,
   AttachmentInputSchema,
@@ -7,7 +7,7 @@ import {
   IMAGE_LIMIT,
   type IMAGE_MIMES,
   MAX_ATTACHMENTS,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export interface DraftAttachment {

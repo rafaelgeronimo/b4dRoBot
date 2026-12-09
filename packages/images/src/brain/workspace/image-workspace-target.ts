@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { activeGroup, prepareTool } from "@pibot/brain/kit";
-import { ExecError, imageExportFileName } from "@pibot/execution";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { activeGroup, prepareTool } from "@b4drobot/brain/kit";
+import { ExecError, imageExportFileName } from "@b4drobot/execution";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -10,7 +10,7 @@ import {
   type ImageArtifactTarget,
   MessagesRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** Only the persisted private artifact intent may supply an output destination. */
 export type ImageWorkspaceTarget = ImageArtifactTarget;

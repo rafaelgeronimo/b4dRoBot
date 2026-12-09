@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { parentPort, workerData } from "node:worker_threads";
-import { configureChatSearchRedactor } from "@pibot/storage/chat-search-index";
+import { configureChatSearchRedactor } from "@b4drobot/storage/chat-search-index";
 import { z } from "zod";
 import { CleanupRequest, type CleanupResult } from "./cleanup-messages.ts";
 import { ImportReclamation } from "./reclamation.ts";

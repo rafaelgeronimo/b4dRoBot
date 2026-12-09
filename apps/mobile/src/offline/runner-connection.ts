@@ -4,7 +4,7 @@ import {
   openPhoneRunnerSession,
   type SocketConstructor,
   unbase64,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import type { MobileStorage } from "../storage/state.ts";
 import { readCredential } from "../transport/credential.ts";
 import { discoverLan } from "../transport/lan-discovery.ts";

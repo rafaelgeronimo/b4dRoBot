@@ -1,4 +1,4 @@
-import { ExecError } from "@pibot/execution";
+import { ExecError } from "@b4drobot/execution";
 import { type acquireRunnerLock, removeRunnerState, writeRunnerState } from "./state.ts";
 
 function drainFailed(error: unknown): boolean {

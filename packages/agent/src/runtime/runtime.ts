@@ -1,23 +1,22 @@
-// Builds the pi runtime using Pi Bot configuration and credential ports.
+// Builds the pi runtime using b4dRoBot configuration and credential ports.
 import { resolve } from "node:path";
-import type { Provider } from "@earendil-works/pi-ai";
-import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import {
   CustomProviderFetchSchema,
   IMPORTED_MAGPIE_PREFIX,
   imageApiRequiresKey,
   importedMagpieRoute,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   CHATGPT_CODEX_PROVIDER,
   CHATGPT_PLAN_PROVIDER,
   CHATGPT_PLAN_PROVIDERS,
   isChatGPTPlanProvider,
   MAGPIE_PROVIDER,
-  MODELGO_PROVIDER,
   magpiePort,
-} from "@pibot/protocol-base/provider-catalog";
-import { assertSafeSecretValue } from "@pibot/secrets";
+} from "@b4drobot/protocol-base/provider-catalog";
+import { assertSafeSecretValue } from "@b4drobot/secrets";
+import type { Provider } from "@earendil-works/pi-ai";
+import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import { cloudAuth, oauthStore } from "../auth/auth-adapter.ts";
 import { literalBedrock } from "../auth/bedrock-literal.ts";
 import { chatGPTSubscriptionAccess } from "../auth/chatgpt-access.ts";
@@ -46,7 +45,6 @@ import { listProviderCatalog } from "../models/catalog.ts";
 import { identifyProvider } from "../models/client-identity.ts";
 import { createCustomModelResolver } from "../models/custom-models.ts";
 import { createModelCatalogCache } from "../models/model-catalog-cache.ts";
-import { modelgoModels } from "../models/modelgo.ts";
 import { type CatalogSnapshot, withOpenRouterCatalog } from "../models/openrouter-catalog.ts";
 import { createAuxiliaryModelSelector } from "./auxiliary-model.ts";
 import { CacheDiagnosticsMemory } from "./cache-diagnostic.ts";
@@ -183,7 +181,7 @@ export function createRuntimeContext(deps: AgentRuntimeDeps) {
     const magpie = id.startsWith(IMPORTED_MAGPIE_PREFIX)
       ? deps.customProviders().find((config) => config.id === id)
       : undefined;
-    const key = saved ?? (magpie && importedMagpieRoute(magpie) ? "magpie-pibot" : undefined);
+    const key = saved ?? (magpie && importedMagpieRoute(magpie) ? "magpie-b4drobot" : undefined);
     if (key !== undefined) {
       assertSupportedCredential(key);
       assertSafeSecretValue(key);
@@ -330,7 +328,7 @@ export function createRuntimeContext(deps: AgentRuntimeDeps) {
       });
     }
     // Built from pi's own ChatGPT-backend provider as captured before its retired id was replaced
-    // above, so the plan gets Pi Bot's wrappers once through registerNativeProvider. A closed
+    // above, so the plan gets b4dRoBot's wrappers once through registerNativeProvider. A closed
     // release registers no plan provider.
     const chatgpt = chatGPTSignIn(CHATGPT_PLAN_PROVIDER, deps.auth);
     const codex = providers.find((provider) => provider.id === "openai-codex");
@@ -357,23 +355,6 @@ export function createRuntimeContext(deps: AgentRuntimeDeps) {
       settleAuth = async () => {
         await Promise.all([chatgpt?.settled(), codexSignIn?.settled()]);
       };
-    runtime.registerProvider(MODELGO_PROVIDER.id, {
-      name: MODELGO_PROVIDER.name,
-      baseUrl: MODELGO_PROVIDER.baseUrl,
-      api: "openai-completions",
-      models: modelgoModels(),
-    });
-    const modelgo = runtime.getProvider(MODELGO_PROVIDER.id);
-    if (!modelgo) throw new AgentError("internal");
-    registerNativeProvider({
-      ...modelgo,
-      refreshModels: undefined,
-      auth: {
-        apiKey: literalAuth(deps.auth?.mode(MODELGO_PROVIDER.id) !== "oauth", () =>
-          deps.hasApiKey(MODELGO_PROVIDER.id),
-        ),
-      },
-    });
     for (const config of custom) {
       await breathe();
       const endpoint = customProviderEndpoints(config);

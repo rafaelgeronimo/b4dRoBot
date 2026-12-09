@@ -1,5 +1,5 @@
-import type { Methods } from "@pibot/protocol";
-import type { RemoteWakeReason } from "@pibot/remote-contract";
+import type { Methods } from "@b4drobot/protocol";
+import type { RemoteWakeReason } from "@b4drobot/remote-contract";
 export interface RemoteKernelEvent {
   method: string;
   payload: unknown;

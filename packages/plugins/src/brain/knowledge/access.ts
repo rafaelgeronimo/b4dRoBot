@@ -5,7 +5,7 @@
  */
 import { join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   type ConnectorCallInput,
   ConnectorToolError,
@@ -16,14 +16,14 @@ import {
   runPermissionSources,
   runPermissions,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { samePathSpelling, sensitiveReadBoundary } from "@pibot/execution";
+} from "@b4drobot/brain/kit";
+import { samePathSpelling, sensitiveReadBoundary } from "@b4drobot/execution";
 import {
   type KnowledgeConfig,
   type KnowledgeSource,
   type KnowledgeTargets,
   RpcError,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import type { CallAuthorization, KnowledgeToolContext, KnowledgeToolDeps } from "./common.ts";
 import type { NotionAccess } from "./notion.ts";
 import { resolveKnowledgeActor } from "./notion-account.ts";
@@ -35,7 +35,7 @@ import type { VaultAccess } from "./obsidian.ts";
  *
  * Owner decision 2026-11-05: assigning a vault to this Bot or group *is* the consent to read it, so
  * an "ask" here is taken as allowed and no card is raised; the audit record below is where that
- * consent stays visible. A "deny" (system folders, Pi Bot's own data, secrets) still refuses, which
+ * consent stays visible. A "deny" (system folders, b4dRoBot's own data, secrets) still refuses, which
  * keeps a mistakenly chosen home folder from becoming readable. Only sources assigned to this Bot
  * or group reach this function at all: `selectSources` reads the assignment on every call.
  */

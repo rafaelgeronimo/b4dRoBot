@@ -4,11 +4,10 @@ import {
   MAGPIE_PROVIDER,
   type Provider,
   providerPlan,
-  sponsorProvider,
-} from "@pibot/models-contract/full";
-import type { useTask } from "@pibot/renderer-kit";
-import { setupStyles as styles, TaskStatus, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, TextField } from "@pibot/ui";
+} from "@b4drobot/models-contract/full";
+import type { useTask } from "@b4drobot/renderer-kit";
+import { setupStyles as styles, TaskStatus, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, TextField } from "@b4drobot/ui";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { requirePeer, saveKey, testProvider, writeCredential } from "../../setup/operations.ts";
 import modelStyles from "../models.module.css";
@@ -81,7 +80,6 @@ export function ProviderForm({
         </strong>
       </aside>
     );
-  const sponsor = sponsorProvider(provider.id);
   const showSaved =
     saved !== undefined && provider.auth === "apiKey" && provider.configured && !key;
   const test = async () => {
@@ -136,14 +134,7 @@ export function ProviderForm({
             {providerMonogram(provider.id, provider.name)}
           </span>
           <div>
-            <h2>
-              {provider.name}
-              {sponsor && (
-                <span className={detailStyles.sponsorBadge}>
-                  <Chip tone="violet">{t("models.sponsor.label")}</Chip>
-                </span>
-              )}
-            </h2>
+            <h2>{provider.name}</h2>
             <p className={styles.note}>
               {t(`models.auth.${provider.auth}`)} · {modelCountText(provider, t)}
             </p>
@@ -159,27 +150,6 @@ export function ProviderForm({
         <p className={styles.note}>
           {t("models.planKey", { plan: providerPlan(provider.id)?.name ?? "" })}
         </p>
-      )}
-      {sponsor && <p className={styles.note}>{t("models.sponsor.note")}</p>}
-      {sponsor && (
-        <div className={detailStyles.sponsorLinks}>
-          <a
-            className={detailStyles.sponsorLink}
-            href={sponsor.websiteUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("models.sponsor.getKey")}
-          </a>
-          <a
-            className={detailStyles.sponsorLink}
-            href={sponsor.docsUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("models.sponsor.docs")}
-          </a>
-        </div>
       )}
       {provider.baseUrl && (
         <p className={styles.note}>{t("models.endpoint", { url: provider.baseUrl })}</p>

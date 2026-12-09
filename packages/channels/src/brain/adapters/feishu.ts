@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import { z } from "zod";
 import { filenameFromContentDisposition, readBoundedBytes } from "./download-bytes.ts";
 import { buildFeishuCard } from "./feishu-cards.ts";
@@ -926,9 +926,9 @@ export function feishuAdapter(config: FeishuAdapterConfig = {}): ChannelAdapter 
         // rather than recording the switch under an open_id separate from the incoming chat_id.
         const chatId = handlers.privateChatId?.(operatorId) ?? operatorId;
         const name =
-          parsed.data.event_key === "pibot_pi"
-            ? "pi"
-            : parsed.data.event_key === "pibot_help"
+          parsed.data.event_key === "b4drobot_pi"
+            ? "robot"
+            : parsed.data.event_key === "b4drobot_help"
               ? "help"
               : "switch";
         await handlers.message({
@@ -965,7 +965,7 @@ export function feishuAdapter(config: FeishuAdapterConfig = {}): ChannelAdapter 
             ? "group"
             : "dm");
 
-        const whoAction = typeof value.pibot_who === "string" ? value.pibot_who : undefined;
+        const whoAction = typeof value.b4drobot_who === "string" ? value.b4drobot_who : undefined;
         if (whoAction && ["open", "search", "pick"].includes(whoAction)) {
           // Old cards remain clickable. All switching goes through normal message admission,
           // not an adapter-local selection that only changes the card text.
@@ -1001,7 +1001,8 @@ export function feishuAdapter(config: FeishuAdapterConfig = {}): ChannelAdapter 
           return undefined;
         }
 
-        const actionData = typeof value.pibot_action === "string" ? value.pibot_action : undefined;
+        const actionData =
+          typeof value.b4drobot_action === "string" ? value.b4drobot_action : undefined;
         if (!actionData) return undefined;
         const name = (await resolvePersonName(operatorId, signal)) ?? operatorId;
         if (signal.aborted) return undefined;

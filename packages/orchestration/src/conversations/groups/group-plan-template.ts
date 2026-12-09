@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { GroupContextPart } from "@pibot/agent";
-import type { ToolRunContext, WorkspaceFileAccess } from "@pibot/brain/orchestration-kit";
+import type { GroupContextPart } from "@b4drobot/agent";
+import type { ToolRunContext, WorkspaceFileAccess } from "@b4drobot/brain/orchestration-kit";
 import {
   type Bot,
   GROUP_PLAN_MAX_REWRITES,
@@ -18,8 +18,8 @@ import {
   SkillContractSchema,
   type WorkflowInput,
   WorkflowInputNameSchema,
-} from "@pibot/protocol-base";
-import { GroupPlansRepo, MessagesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { GroupPlansRepo, MessagesRepo } from "@b4drobot/storage";
 import { ATTACHMENT_INPUT, planAttachmentInputs } from "./group-plan-inputs.ts";
 import { validateGroupPlan } from "./group-plan-validation.ts";
 import type { GroupService } from "./group-service.ts";

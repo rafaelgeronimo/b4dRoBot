@@ -1,12 +1,12 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 import {
   DEFAULT_GROUP_EXECUTION_LIMITS,
   type ExecutionSettings,
   type Group,
   type MethodResults,
-} from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { BudgetEditor } from "../execution/BudgetEditor.tsx";
 import styles from "./group.module.css";

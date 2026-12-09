@@ -44,7 +44,7 @@ export const connectorSandboxZh = {
   "connectors.network.confirmRevoke": "确认撤销",
   "connectors.network.confirmAllow": "确认允许",
   "connectors.network.remoteConsent":
-    "重试连接时，Pi Bot 可以向此网站发送请求和此连接已保存的密钥。",
+    "重试连接时，b4dRoBot 可以向此网站发送请求和此连接已保存的密钥。",
   "connectors.network.error": "连接访问 {host} 时被拦下。",
   "connectors.network.errorAction": "可在此连接的设置中点击「允许」。",
   "connectors.network.reason.private": "本机、局域网和云元数据地址不能访问。",
@@ -73,7 +73,7 @@ export const connectorSandboxZh = {
   "connectors.outsideSandbox.badge": "沙箱外运行",
   "connectors.outsideSandbox.alwaysTitle": "沙箱外运行说明",
   "connectors.outsideSandbox.alwaysFallback":
-    "{name} 的官方程序在沙箱里无法登录，所以会在沙箱外以你的身份运行：它能访问你的账号能访问的文件和网络。Pi Bot 会固定版本、每次运行前校验，并记录每次运行。",
+    "{name} 的官方程序在沙箱里无法登录，所以会在沙箱外以你的身份运行：它能访问你的账号能访问的文件和网络。b4dRoBot 会固定版本、每次运行前校验，并记录每次运行。",
   "connectors.outsideSandbox.endpoints": "请求发送给：{domains}",
   "connectors.signIn.title": "账号登录",
   "connectors.signIn.status.signed_in": "已登录",
@@ -114,7 +114,7 @@ export const connectorSandboxZh = {
   "connectors.outsideSandbox.title": "沙箱",
   "connectors.outsideSandbox.switch": "在沙箱外运行（以你的身份）",
   "connectors.outsideSandbox.note":
-    "在 macOS 和 Linux 上，Pi Bot 默认阻止这条连接读取某些敏感位置的文件，例如默认的 SSH 密钥文件夹和部分浏览器的用户资料文件夹。Pi Bot 也会阻止它读取 Pi Bot 的数据文件夹，插件获准访问的文件夹除外。连接仍可能读取你的账户有权读取的其他文件，包括你的文档。Pi Bot 也会限制它能写入的位置和能访问的网站。打开此开关时，系统会先请你确认。确认后，Pi Bot 会解除上述限制，连接会以你的账户权限运行。Bot 调用这条连接的工具时仍遵循上面的确认设置，并留下记录。",
+    "在 macOS 和 Linux 上，b4dRoBot 默认阻止这条连接读取某些敏感位置的文件，例如默认的 SSH 密钥文件夹和部分浏览器的用户资料文件夹。b4dRoBot 也会阻止它读取 b4dRoBot 的数据文件夹，插件获准访问的文件夹除外。连接仍可能读取你的账户有权读取的其他文件，包括你的文档。b4dRoBot 也会限制它能写入的位置和能访问的网站。打开此开关时，系统会先请你确认。确认后，b4dRoBot 会解除上述限制，连接会以你的账户权限运行。Bot 调用这条连接的工具时仍遵循上面的确认设置，并留下记录。",
   "connectors.outsideSandbox.cancelled": "已取消，它仍在沙箱里运行。",
   "connectors.outsideSandbox.on": "正以你的身份运行，没有沙箱隔离。关掉后回到沙箱里运行。",
   "connectors.outsideSandbox.reconfirm": "这个 MCP 的配置变了，之前的确认已失效。请重新确认。",
@@ -129,9 +129,9 @@ export const connectorSandboxZh = {
   "connectors.startFailure.launcher.uvx":
     "无法启动 uvx。这条连接用它打开 Python 程序。安装包含 uvx 的 uv，再重试。",
   "connectors.startFailure.launcherIssue.windows_wrapper":
-    "Pi Bot 在 Windows 上无法直接打开 {program} 的命令脚本。请向连接提供方获取 Windows 可执行程序或在线连接地址，更新配置后再试。",
+    "b4dRoBot 在 Windows 上无法直接打开 {program} 的命令脚本。请向连接提供方获取 Windows 可执行程序或在线连接地址，更新配置后再试。",
   "connectors.startFailure.launcherIssue.configured_path":
-    "Pi Bot 无法从连接设置中保存的位置打开 {program}。如果程序已安装，请更新为它现在的位置，或向连接提供方获取更新后的配置，然后重试。",
+    "b4dRoBot 无法从连接设置中保存的位置打开 {program}。如果程序已安装，请更新为它现在的位置，或向连接提供方获取更新后的配置，然后重试。",
   "connectors.startFailure.installNode": "下载 Node.js 长期支持版",
   "connectors.startFailure.installUv": "查看 uv 安装说明",
   "connectors.startFailure.alreadyInstalled": "已经装过？",
@@ -142,7 +142,7 @@ export const connectorSandboxZh = {
   "connectors.startFailure.advanced": "高级",
   "connectors.startFailure.title": "没能启动的原因",
   "connectors.startFailure.reason.sandbox_start_failed":
-    "Pi Bot 未能启动打开这条连接所需的系统保护。请在「设置 › 权限」检查后重试。",
+    "b4dRoBot 未能启动打开这条连接所需的系统保护。请在「设置 › 权限」检查后重试。",
   "connectors.startFailure.reason.sandbox_denied": "沙箱挡住了它需要的东西，它因此没能启动。",
   "connectors.startFailure.reason.command_not_found":
     "找不到或无法打开这条连接需要的程序。请按连接提供方的说明安装，再重试。",
@@ -159,7 +159,7 @@ export const connectorSandboxZh = {
   "connectors.startFailure.reason.outside_sandbox_reconfirm":
     "配置变了，需要重新确认在沙箱外运行，所以没有启动。",
   "connectors.startFailure.reason.location_refused":
-    "它要从一个受保护的文件夹启动（例如 Pi Bot 自己的数据文件夹，或另一个连接的文件夹），为了你的数据安全没有启动它。如果它是导入的插件包，删除后重新导入；如果是你写的配置，把它的工作文件夹改到别处。",
+    "它要从一个受保护的文件夹启动（例如 b4dRoBot 自己的数据文件夹，或另一个连接的文件夹），为了你的数据安全没有启动它。如果它是导入的插件包，删除后重新导入；如果是你写的配置，把它的工作文件夹改到别处。",
   "connectors.startFailure.reason.config_invalid":
     "它保存的启动设置不能用（例如环境变量的名字不合规），所以没有启动。改好它的来源配置后重新带过来。",
   "connectors.startFailure.reason.proxy_scheme":
@@ -189,7 +189,7 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.nativeConfirmationWaiting":
     "Please confirm in the system dialog. If a confirmation dialog is already open, answer it first.",
   "connectors.startFailure.reason.command_not_found_windows":
-    "Pi Bot couldn’t find the program this connection needs.",
+    "b4dRoBot couldn’t find the program this connection needs.",
   "connectors.importReason.manifest_not_found":
     "No plugin manifest, MCP configuration or importable skill was found. Select the plugin root folder.",
   "connectors.importReason.mcp_duplicate":
@@ -233,7 +233,7 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.network.confirmRevoke": "Confirm revocation",
   "connectors.network.confirmAllow": "Confirm and allow",
   "connectors.network.remoteConsent":
-    "When you retry, Pi Bot can send requests and this connection’s saved keys to this website.",
+    "When you retry, b4dRoBot can send requests and this connection’s saved keys to this website.",
   "connectors.network.error": "The connection was blocked from reaching {host}.",
   "connectors.network.errorAction":
     "Choose Allow next to the blocked website in the connection’s settings.",
@@ -265,7 +265,7 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.outsideSandbox.badge": "Runs outside the sandbox",
   "connectors.outsideSandbox.alwaysTitle": "Runs outside the sandbox",
   "connectors.outsideSandbox.alwaysFallback":
-    "{name}'s official program cannot sign in inside the sandbox, so it runs outside the sandbox as you: it can access the files and network your account can access. Pi Bot pins the version, verifies it before every run, and records every run.",
+    "{name}'s official program cannot sign in inside the sandbox, so it runs outside the sandbox as you: it can access the files and network your account can access. b4dRoBot pins the version, verifies it before every run, and records every run.",
   "connectors.outsideSandbox.endpoints": "Requests sent to: {domains}",
   "connectors.signIn.title": "Account sign-in",
   "connectors.signIn.status.signed_in": "Signed in",
@@ -313,7 +313,7 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.outsideSandbox.title": "Sandbox",
   "connectors.outsideSandbox.switch": "Run outside the sandbox (as you)",
   "connectors.outsideSandbox.note":
-    "On macOS and Linux, Pi Bot blocks the connection from reading files in certain sensitive locations by default, such as the default SSH key folder and some browser profile folders. Pi Bot also blocks reads from its own data folder, except in folders granted to the plugin. The connection may still read other files your account can read, including your documents. Pi Bot also limits where it can write files and which websites it can reach. Turning on this switch opens a system dialog. If you confirm, Pi Bot removes these limits and the connection runs with your account’s permissions. Bot tool calls still follow the confirmation setting above and are logged.",
+    "On macOS and Linux, b4dRoBot blocks the connection from reading files in certain sensitive locations by default, such as the default SSH key folder and some browser profile folders. b4dRoBot also blocks reads from its own data folder, except in folders granted to the plugin. The connection may still read other files your account can read, including your documents. b4dRoBot also limits where it can write files and which websites it can reach. Turning on this switch opens a system dialog. If you confirm, b4dRoBot removes these limits and the connection runs with your account’s permissions. Bot tool calls still follow the confirmation setting above and are logged.",
   "connectors.outsideSandbox.cancelled": "Cancelled; it still runs in the sandbox.",
   "connectors.outsideSandbox.on":
     "Running as you, without the sandbox. Turn it off to return to the sandbox.",
@@ -330,9 +330,9 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.startFailure.launcher.uvx":
     "Couldn’t start uvx, which opens the Python program for this connection. Install uv, which includes uvx, then try again.",
   "connectors.startFailure.launcherIssue.windows_wrapper":
-    "Pi Bot can’t open the command script for {program} directly on Windows. Ask the connection provider for a Windows executable or a hosted connection URL, then update the connection and retry.",
+    "b4dRoBot can’t open the command script for {program} directly on Windows. Ask the connection provider for a Windows executable or a hosted connection URL, then update the connection and retry.",
   "connectors.startFailure.launcherIssue.configured_path":
-    "Pi Bot couldn’t open {program} at the location saved in this connection. If it’s installed, update the location or ask the connection provider for an updated configuration, then retry.",
+    "b4dRoBot couldn’t open {program} at the location saved in this connection. If it’s installed, update the location or ask the connection provider for an updated configuration, then retry.",
   "connectors.startFailure.installNode": "Download Node.js LTS",
   "connectors.startFailure.installUv": "Open uv installation instructions",
   "connectors.startFailure.alreadyInstalled": "Already installed?",
@@ -343,11 +343,11 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.startFailure.advanced": "Advanced",
   "connectors.startFailure.title": "Why it did not start",
   "connectors.startFailure.reason.sandbox_start_failed":
-    "Pi Bot couldn’t start the system protection needed to open this connection. Check Settings → Permissions, then retry.",
+    "b4dRoBot couldn’t start the system protection needed to open this connection. Check Settings → Permissions, then retry.",
   "connectors.startFailure.reason.sandbox_denied":
     "The sandbox blocked something it needs, so it did not start.",
   "connectors.startFailure.reason.command_not_found":
-    "Pi Bot couldn’t open the program this connection needs. Follow the connection provider’s installation instructions, then try again.",
+    "b4dRoBot couldn’t open the program this connection needs. Follow the connection provider’s installation instructions, then try again.",
   "connectors.startFailure.reason.password_prompt":
     "This connection needs you to sign in using Terminal.",
   "connectors.startFailure.reason.login_required": "This connection requires you to sign in first.",
@@ -361,7 +361,7 @@ export const connectorSandboxEn: Record<keyof typeof connectorSandboxZh, string>
   "connectors.startFailure.reason.outside_sandbox_reconfirm":
     "Its configuration changed, so running outside the sandbox needs a new confirmation; it was not started.",
   "connectors.startFailure.reason.location_refused":
-    "It would start from a protected folder (such as Pi Bot's own data folder or another connection's folder), so it was not started to keep your data safe. If it is an imported plugin package, remove it and import it again; if you wrote its configuration, move its working folder elsewhere.",
+    "It would start from a protected folder (such as b4dRoBot's own data folder or another connection's folder), so it was not started to keep your data safe. If it is an imported plugin package, remove it and import it again; if you wrote its configuration, move its working folder elsewhere.",
   "connectors.startFailure.reason.config_invalid":
     "Its saved start settings cannot be used (for example an environment variable name is not valid), so it was not started. Fix its source configuration, then bring it over again.",
   "connectors.startFailure.reason.proxy_scheme":

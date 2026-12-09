@@ -6,8 +6,8 @@ import type {
   Run,
   RunOriginRecord,
   RunStopCause,
-} from "@pibot/protocol-base";
-import type { TaskAuthority } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { TaskAuthority } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { ChatRun } from "./chat-run.ts";
 
@@ -26,7 +26,7 @@ export interface QueueInput {
   /** Group workflow cost caps fail closed when a member model has no known price. */
   enforceBudgetCost?: boolean;
   /**
-   * This run resumes an interrupted one (user's 「继续」). `note` is Pi Bot's trusted
+   * This run resumes an interrupted one (user's 「继续」). `note` is b4dRoBot's trusted
    * runtime note (interrupted, which calls have an unknown outcome); never from RPC or tool input.
    */
   resume?: { fromRunId: string; note: string };

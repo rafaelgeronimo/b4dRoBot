@@ -4,9 +4,9 @@ import {
   isManagedFolderRepository,
   managedFolderRepository,
   managedIdentity,
-} from "@pibot/execution";
-import type { GroupMemberWorkspace } from "@pibot/storage";
-import { RpcError } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import type { GroupMemberWorkspace } from "@b4drobot/storage";
+import { RpcError } from "@b4drobot/workspaces-contract/full";
 import { groupWorkplace } from "../runtime.ts";
 import type { GroupMemberWorktrees } from "./group-member-worktrees.ts";
 import { stepActor } from "./group-step-merge.ts";
@@ -16,7 +16,7 @@ import { groupWorktreeOperation } from "./group-worktree-operation.ts";
 
 const DONE = new Set(["integrated", "removed"]);
 
-/** The folder a step workspace mirrors: the primary itself, or the one owning Pi Bot's repo. */
+/** The folder a step workspace mirrors: the primary itself, or the one owning b4dRoBot's repo. */
 function primaryOf(member: GroupMemberWorkspace) {
   const candidate = path.dirname(path.dirname(path.dirname(member.integrationPath)));
   return isManagedFolderRepository(candidate, member.integrationPath)
@@ -41,7 +41,7 @@ function log(owner: GroupMemberWorktrees, event: string, fields: Record<string, 
 /**
  * Removes a step workspace that will never be merged (a redone attempt, a conflict the plan moved
  * past, an ended plan). Its work is committed to its own branch first, and that branch stays, as
- * for every other cleanup of a managed worktree; inside Pi Bot's folder repository the whole
+ * for every other cleanup of a managed worktree; inside b4dRoBot's folder repository the whole
  * repository goes with the plan, so only the records are closed here.
  */
 export async function discardStepWorkspace(
@@ -73,7 +73,7 @@ export async function discardStepWorkspace(
     const group = owner.current(context, member);
     const baseline = await groupWorkplace(local, context.botId, group, signal);
     const host = owner.host(baseline.boundary);
-    const parentPath = host.paths.join(tree.sourcePath, ".pibot", "wt");
+    const parentPath = host.paths.join(tree.sourcePath, ".b4drobot", "wt");
     const authority = await groupWorktreeAuthority(
       local,
       context,
@@ -127,7 +127,7 @@ export async function discardStepWorkspace(
   }
 }
 
-/** Pi Bot's folder repository of a plan, once none of its step workspaces is still running. */
+/** b4dRoBot's folder repository of a plan, once none of its step workspaces is still running. */
 export async function endPlanWorkspaces(
   owner: GroupMemberWorktrees,
   primaryPath: string,
@@ -165,12 +165,12 @@ export async function endPlanWorkspaces(
 /** Repositories a crash may have left behind, found by their fixed place in the folder. */
 export async function managedPlanKeys(primaryPath: string) {
   try {
-    const names = await readdir(path.join(primaryPath, ".pibot", "managed-git"));
+    const names = await readdir(path.join(primaryPath, ".b4drobot", "managed-git"));
     return names.filter((name) => {
       try {
         return isManagedFolderRepository(primaryPath, managedFolderRepository(primaryPath, name));
       } catch {
-        return false; // Not a name Pi Bot ever creates; it is left alone.
+        return false; // Not a name b4dRoBot ever creates; it is left alone.
       }
     });
   } catch {

@@ -5,10 +5,10 @@ import { extname } from "node:path";
 import { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { createZstdDecompress } from "node:zlib";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { sensitiveReadBoundary } from "@pibot/execution";
-import type { ImportSource } from "@pibot/import-contract";
-import { containsPath, nodeFileSystem, protectedPaths } from "@pibot/policy";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { sensitiveReadBoundary } from "@b4drobot/execution";
+import type { ImportSource } from "@b4drobot/import-contract";
+import { containsPath, nodeFileSystem, protectedPaths } from "@b4drobot/policy";
 import { ImportFailure, type ImportFile, type ImportInput } from "./adapter.ts";
 import {
   aiBoundaryRootFor,

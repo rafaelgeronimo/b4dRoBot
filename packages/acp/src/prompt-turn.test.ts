@@ -3,10 +3,10 @@ import { runPromptTurn } from "./prompt-turn.ts";
 import type { AcpRuntimePort } from "./types.ts";
 
 it.each([
-  ["zh", "等待在 Pi Bot 内确认"],
-  ["en", "Waiting for confirmation in Pi Bot"],
+  ["zh", "等待在 b4dRoBot 内确认"],
+  ["en", "Waiting for confirmation in b4dRoBot"],
 ] as const)(
-  "reports Pi Bot confirmation without opening an editor permission card (%s)",
+  "reports b4dRoBot confirmation without opening an editor permission card (%s)",
   async (language, title) => {
     const signal = new AbortController().signal;
     const resolveApproval = vi.fn();
@@ -41,7 +41,7 @@ it.each([
             risk: "normal",
             title: "Create Bot",
             facts: [],
-            pibotConfirmation: true,
+            b4drobotConfirmation: true,
           },
         });
         receive({

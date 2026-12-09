@@ -1,5 +1,5 @@
 import type { McpServer } from "@agentclientprotocol/sdk";
-import { thinkingLevelsForModel } from "@pibot/protocol-base/thinking";
+import { thinkingLevelsForModel } from "@b4drobot/protocol-base/thinking";
 import { groupRuntime } from "./runtime-group.ts";
 import type { AcpFolderStaging, AcpRpcPort } from "./runtime-rpc.ts";
 import type { AcpMcpPreview, AcpRuntimePort } from "./types.ts";

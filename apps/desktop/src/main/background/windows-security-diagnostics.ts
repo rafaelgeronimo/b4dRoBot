@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import { z } from "zod";
 import { PowerShellWorkerError } from "./powershell-worker.ts";
 

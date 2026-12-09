@@ -1,9 +1,9 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   DESKTOP_RESTART_CHANNEL,
   DesktopRestartRequestSchema,
   DesktopRestartResultSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { type BrowserWindow, ipcMain } from "electron";
 
 /** Acknowledge before normal quit retires the window and its authenticated owner connection. */

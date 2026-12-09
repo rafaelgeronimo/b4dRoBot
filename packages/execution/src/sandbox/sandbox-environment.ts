@@ -13,16 +13,16 @@ export function sandboxLauncherPath(platform: NodeJS.Platform) {
 // exception because the wrapper needed a system-only path to start the sandbox.
 export const sandboxEnvironmentSetup = `
 while :; do
-  IFS= read -r -d '' __pibot_env_entry || exit 125
-  [[ -n "$__pibot_env_entry" ]] || break
-  __pibot_env_name=\${__pibot_env_entry%%=*}
-  case "$__pibot_env_name" in
+  IFS= read -r -d '' __b4drobot_env_entry || exit 125
+  [[ -n "$__b4drobot_env_entry" ]] || break
+  __b4drobot_env_name=\${__b4drobot_env_entry%%=*}
+  case "$__b4drobot_env_name" in
     PATH) ;;
-    *) if declare -p "$__pibot_env_name" >/dev/null 2>&1; then continue; fi ;;
+    *) if declare -p "$__b4drobot_env_name" >/dev/null 2>&1; then continue; fi ;;
   esac
-  export -- "$__pibot_env_entry" || exit 125
+  export -- "$__b4drobot_env_entry" || exit 125
 done
-unset __pibot_env_entry __pibot_env_name
+unset __b4drobot_env_entry __b4drobot_env_name
 `;
 
 /** Send the guest environment without publishing it in process arguments or on disk. */

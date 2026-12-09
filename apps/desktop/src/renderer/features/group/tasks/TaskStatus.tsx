@@ -1,6 +1,6 @@
-import { runErrorText } from "@pibot/i18n";
-import type { GroupTask, GroupTaskBrief } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import { runErrorText } from "@b4drobot/i18n";
+import type { GroupTask, GroupTaskBrief } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import type { GroupSnapshot } from "../data.ts";
 import styles from "../group.module.css";
 

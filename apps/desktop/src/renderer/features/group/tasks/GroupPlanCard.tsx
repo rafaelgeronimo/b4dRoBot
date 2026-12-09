@@ -1,14 +1,14 @@
-import { budgetAmount } from "@pibot/client-core";
-import { localizedPlanStepTitle } from "@pibot/i18n";
+import { budgetAmount } from "@b4drobot/client-core";
+import { localizedPlanStepTitle } from "@b4drobot/i18n";
 import {
   type GroupPlanCard as GroupPlanCardData,
   GroupPlanCardSchema,
   type GroupPlanProgress,
   type Message,
-} from "@pibot/protocol";
-import { visibleTaskText } from "@pibot/protocol-base";
-import { BotAvatar, useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { visibleTaskText } from "@b4drobot/protocol-base";
+import { BotAvatar, useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { Markdown } from "../../chat/messages/Markdown.tsx";
 import { RelaxationDetails } from "../../receipt/RelaxationDetails.tsx";

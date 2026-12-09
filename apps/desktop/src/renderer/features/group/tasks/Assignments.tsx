@@ -1,7 +1,7 @@
-import { runErrorText } from "@pibot/i18n";
-import type { GroupTask, Message, MethodResults } from "@pibot/protocol";
-import { botAvatarLook, useT } from "@pibot/renderer-kit";
-import { Chip, type Tone } from "@pibot/ui";
+import { runErrorText } from "@b4drobot/i18n";
+import type { GroupTask, Message, MethodResults } from "@b4drobot/protocol";
+import { botAvatarLook, useT } from "@b4drobot/renderer-kit";
+import { Chip, type Tone } from "@b4drobot/ui";
 import type { ActivityState } from "../../chat/tools/local-activity.ts";
 import { RunApprovals } from "../../execution/RunApprovals.tsx";
 import type { GroupSnapshot } from "../data.ts";

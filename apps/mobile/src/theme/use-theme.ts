@@ -1,4 +1,4 @@
-import { tokens } from "@pibot/ui/tokens";
+import { tokens } from "@b4drobot/ui/tokens";
 import { Platform, StyleSheet } from "react-native";
 import { useDisplay } from "./display.tsx";
 

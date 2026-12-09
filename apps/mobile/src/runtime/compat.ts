@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 
 /**
  * What the connected desktop said in the `app.about` handshake. `level` is absent when the

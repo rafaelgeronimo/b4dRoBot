@@ -102,7 +102,7 @@ export async function startRuntime(memory = false) {
       if (child.exitCode !== null) throw new Error("wrangler_exited");
       try {
         const response = await fetch(`${base}/_probe`, { signal: AbortSignal.timeout(1000) });
-        if ((await response.text()) === "pibot-probe-ready") break;
+        if ((await response.text()) === "b4drobot-probe-ready") break;
       } catch {
         /* Local startup has not published its listener yet. */
       }

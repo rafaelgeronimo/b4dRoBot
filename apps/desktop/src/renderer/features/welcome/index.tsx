@@ -1,6 +1,6 @@
-import { hostPlatform, TaskStatus, useRpc, useSettings, useTask } from "@pibot/renderer-kit";
-import { type FirstBotHandle, type FirstBotStatus, FirstBotStep } from "@pibot/teams/ui";
-import { Avatar, Button, IconTile, Logo } from "@pibot/ui";
+import { hostPlatform, TaskStatus, useRpc, useSettings, useTask } from "@b4drobot/renderer-kit";
+import { type FirstBotHandle, type FirstBotStatus, FirstBotStep } from "@b4drobot/teams/ui";
+import { Avatar, Button, IconTile, Logo } from "@b4drobot/ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import shared from "../../../../../../packages/renderer-kit/src/widgets/setup/setup.module.css";
 import { StarterCards } from "../chat/screen/StarterCards.tsx";
@@ -20,7 +20,7 @@ const LAST = 4;
  * and a restart resumes there; earlier steps never resume, so no model or Bot is set up twice.
  * Local storage is enough: it lives in this data directory and only skips pages already passed.
  */
-const RESUME_KEY = "pibot.welcome.resume";
+const RESUME_KEY = "b4drobot.welcome.resume";
 const RESUMABLE = new Set([3, LAST]);
 function resumedStep() {
   try {
@@ -157,7 +157,7 @@ export function WelcomeFlow({ onDone: finishWelcome }: { onDone(): void }) {
               />
             </>
           )}
-          {/* A first run brings at most one Bot besides Pi; groups wait for later. */}
+          {/* A first run brings at most one Bot besides RoBot; groups wait for later. */}
           {step === 2 && (
             <FirstBotStep
               ref={botStep}
@@ -189,7 +189,7 @@ export function WelcomeFlow({ onDone: finishWelcome }: { onDone(): void }) {
                 <h1>{t("welcome.pi.title")}</h1>
                 <p className={shared.note}>{t("welcome.pi.subtitle")}</p>
               </div>
-              {/* The hello reads as Pi's first chat message: a small Pi beside a Bot bubble. */}
+              {/* The hello reads as RoBot's first chat message: a small RoBot beside a Bot bubble. */}
               <div className={styles.helloRow}>
                 <span aria-hidden="true" className={styles.helloAvatar}>
                   <Avatar

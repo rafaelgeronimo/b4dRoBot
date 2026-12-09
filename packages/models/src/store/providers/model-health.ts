@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { ModelHealthReasonSchema } from "@pibot/models-contract";
+import { ModelHealthReasonSchema } from "@b4drobot/models-contract";
 import { z } from "zod";
 
 const outcome = z.object({

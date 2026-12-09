@@ -1,4 +1,4 @@
-import type { BotSession } from "@pibot/agent";
+import type { BotSession } from "@b4drobot/agent";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import type { ChatRun } from "../queue/chat-run.ts";

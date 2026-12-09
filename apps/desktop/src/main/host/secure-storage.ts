@@ -1,5 +1,5 @@
-import type { Logger } from "@pibot/observability";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { Logger } from "@b4drobot/observability";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 export interface StorageCipher {
   isAsyncEncryptionAvailable(): Promise<boolean>;
@@ -15,7 +15,7 @@ export interface StorageHealth {
   healthy(): void;
 }
 
-const PROBE = "pibot-keyring-readiness-v1";
+const PROBE = "b4drobot-keyring-readiness-v1";
 
 /** Serialize native work; timed-out entries retain their bounded slot until native settlement. */
 export function createSecureStorage(

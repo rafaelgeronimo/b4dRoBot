@@ -2,9 +2,9 @@ import type { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { lstatSync, realpathSync } from "node:fs";
 import { join } from "node:path";
-import type { ChangesScope, ManagedConfigOwnerProof, WorkspaceLocal } from "@pibot/brain/kit";
-import { matchesFileIdentity } from "@pibot/execution";
-import { ManagedWorktreesRepo } from "@pibot/storage";
+import type { ChangesScope, ManagedConfigOwnerProof, WorkspaceLocal } from "@b4drobot/brain/kit";
+import { matchesFileIdentity } from "@b4drobot/execution";
+import { ManagedWorktreesRepo } from "@b4drobot/storage";
 import { managedError } from "./managed-resource-ports.ts";
 
 const cleanupFailed = (error: unknown) =>

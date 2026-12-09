@@ -1,4 +1,4 @@
-import type { SearchConfig } from "@pibot/protocol";
+import type { SearchConfig } from "@b4drobot/protocol";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
@@ -11,8 +11,8 @@ import {
   useRpcEvent,
   useT,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { requirePeer, writeCredential } from "./operations.ts";
 import css from "./search-settings.module.css";

@@ -1,6 +1,6 @@
 // Run one headless chat while keeping streaming and committed reply order separate.
 import { setTimeout as wait } from "node:timers/promises";
-import { type Events, type Methods, type Peer, RpcError } from "@pibot/protocol";
+import { type Events, type Methods, type Peer, RpcError } from "@b4drobot/protocol";
 import type { Api, RunOptions } from "./args.ts";
 import { appDataDirReason, protectedDataDirReason } from "./data-dir-guard.ts";
 import { createHeadless, type Headless } from "./headless.ts";

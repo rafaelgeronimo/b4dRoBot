@@ -1,5 +1,5 @@
-import type { GroupTask } from "@pibot/protocol-base";
-import { ConversationsRepo } from "@pibot/storage";
+import type { GroupTask } from "@b4drobot/protocol-base";
+import { ConversationsRepo } from "@b4drobot/storage";
 import { handoffUnmet } from "./group-handoff-check.ts";
 import type { GroupService } from "./group-service.ts";
 

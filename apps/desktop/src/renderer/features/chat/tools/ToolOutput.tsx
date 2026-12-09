@@ -1,4 +1,4 @@
-import { approvalStyles as styles, useT } from "@pibot/renderer-kit";
+import { approvalStyles as styles, useT } from "@b4drobot/renderer-kit";
 import { useLayoutEffect, useRef } from "react";
 export function ToolOutput({
   output,

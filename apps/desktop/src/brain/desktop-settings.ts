@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type Port, type Settings, SettingsSchema } from "@pibot/protocol";
+import { type Port, type Settings, SettingsSchema } from "@b4drobot/protocol";
 
 export function desktopSettingsPort(port: Port, onSettings: (settings: Settings) => void) {
   const pending = new Set<string>();

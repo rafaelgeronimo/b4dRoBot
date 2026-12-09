@@ -7,7 +7,7 @@ import {
   type ExecutionTarget,
   fileIdentity,
   matchesFileIdentity,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import { z } from "zod";
 import { waitForResponse } from "./request-wait.ts";
 import type { AcpClientPort } from "./types.ts";
@@ -281,7 +281,7 @@ export function createAcpExecutionTarget(options: {
     },
     async runCommand(input) {
       if (!capabilities.terminal) capabilityMissing("command_failed");
-      // The editor terminal is not Pi Bot's sandbox; there is nothing to leave here.
+      // The editor terminal is not b4dRoBot's sandbox; there is nothing to leave here.
       if (Object.keys(input.secretEnv ?? {}).length || input.docker || input.outsideSandbox)
         unsupported();
       input.signal.throwIfAborted();
@@ -386,7 +386,7 @@ export function createAcpExecutionTarget(options: {
                 timedOut: false,
                 stopped: false,
                 durationMs: Date.now() - started,
-                logPath: resolve(input.botHome, ".pibot", "acp", `${input.runId}.log`),
+                logPath: resolve(input.botHome, ".b4drobot", "acp", `${input.runId}.log`),
                 truncatedOutput: final.output,
               };
             }
@@ -410,7 +410,7 @@ export function createAcpExecutionTarget(options: {
               timedOut: false,
               stopped: false,
               durationMs: Date.now() - started,
-              logPath: resolve(input.botHome, ".pibot", "acp", `${input.runId}.log`),
+              logPath: resolve(input.botHome, ".b4drobot", "acp", `${input.runId}.log`),
               truncatedOutput: snapshot.output,
             };
           }
@@ -428,7 +428,7 @@ export function createAcpExecutionTarget(options: {
           timedOut: timeout.aborted,
           stopped: false,
           durationMs: Date.now() - started,
-          logPath: resolve(input.botHome, ".pibot", "acp", `${input.runId}.log`),
+          logPath: resolve(input.botHome, ".b4drobot", "acp", `${input.runId}.log`),
           truncatedOutput: previous,
         };
       } finally {

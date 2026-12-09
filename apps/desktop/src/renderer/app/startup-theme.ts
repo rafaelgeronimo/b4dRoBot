@@ -1,5 +1,5 @@
-import { resolveTheme, type ThemeSetting } from "@pibot/ui";
-import { tokens } from "@pibot/ui/tokens";
+import { resolveTheme, type ThemeSetting } from "@b4drobot/ui";
+import { tokens } from "@b4drobot/ui/tokens";
 import { type CSSProperties, useSyncExternalStore } from "react";
 
 const query = "(prefers-color-scheme: dark)";

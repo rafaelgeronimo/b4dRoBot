@@ -79,7 +79,7 @@ export async function runImageProvidersProbe(root: string) {
       if (url.pathname.endsWith("/upload/image")) {
         assert.match(req.headers["content-type"] ?? "", /^multipart\/form-data; boundary=/);
         const packet = await read(req);
-        assert.match(packet, /name="image"; filename="pibot-[\w-]+\.png"/);
+        assert.match(packet, /name="image"; filename="b4drobot-[\w-]+\.png"/);
         assert.match(packet, /name="type"\r\n\r\ninput/);
         json(res, { name: "uploaded.png", type: "input", subfolder: "references" });
       } else if (url.pathname.endsWith("/prompt")) {

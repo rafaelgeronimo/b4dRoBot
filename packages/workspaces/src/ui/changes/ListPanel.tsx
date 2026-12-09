@@ -1,4 +1,4 @@
-import { useT } from "@pibot/renderer-kit";
+import { useT } from "@b4drobot/renderer-kit";
 import { useMemo } from "react";
 import styles from "./changes.module.css";
 import { FileList, type FileListActions, formatCount, pluralCount } from "./diff/FileList.tsx";

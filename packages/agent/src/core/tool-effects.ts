@@ -1,4 +1,4 @@
-import { appCapabilityTools, officeRenderOutputPath } from "@pibot/protocol-base";
+import { appCapabilityTools, officeRenderOutputPath } from "@b4drobot/protocol-base";
 
 /**
  * What repeating a tool call can do, which decides crash recovery, replay interception
@@ -104,7 +104,7 @@ const TOOL_EFFECTS: Readonly<Record<string, ToolEffectClass>> = {
   review_start: "local_effect",
   review_finding: "local_effect",
   delivery_evidence: "local_effect",
-  // Collaboration stays inside Pi Bot: other Bots on this machine get work, nothing leaves it.
+  // Collaboration stays inside b4dRoBot: other Bots on this machine get work, nothing leaves it.
   task_spawn: "local_effect",
   task_message: "local_effect",
   task_cancel: "local_effect",

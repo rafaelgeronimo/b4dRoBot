@@ -1,7 +1,7 @@
-import { AttachmentService, type CapabilityContext } from "@pibot/brain/kit";
-import { BinaryPublicationError, binaryRevision, writeBinaryFile } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { BotsRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
+import { AttachmentService, type CapabilityContext } from "@b4drobot/brain/kit";
+import { BinaryPublicationError, binaryRevision, writeBinaryFile } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { BotsRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import type { JobRecord } from "../store/jobs.ts";
 
 export function ownerAvailable(ctx: CapabilityContext, job: JobRecord) {

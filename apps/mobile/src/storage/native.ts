@@ -75,12 +75,12 @@ export async function openLocalData(): Promise<LocalData> {
   };
 }
 export const secretData: SecretData = {
-  get: (id) => SecureStore.getItemAsync(`pibot.link.${id}`),
+  get: (id) => SecureStore.getItemAsync(`b4drobot.link.${id}`),
   async set(id, value) {
     if (value.length > 2000) throw new Error("credential_limit");
-    await SecureStore.setItemAsync(`pibot.link.${id}`, value, {
+    await SecureStore.setItemAsync(`b4drobot.link.${id}`, value, {
       keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
     });
   },
-  remove: (id) => SecureStore.deleteItemAsync(`pibot.link.${id}`),
+  remove: (id) => SecureStore.deleteItemAsync(`b4drobot.link.${id}`),
 };

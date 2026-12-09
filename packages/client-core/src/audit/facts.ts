@@ -1,5 +1,5 @@
-import { type createTranslator, policyReasonKey, type TranslationKey } from "@pibot/i18n";
-import type { AuditDetail, AuditEntry } from "@pibot/protocol";
+import { type createTranslator, policyReasonKey, type TranslationKey } from "@b4drobot/i18n";
+import type { AuditDetail, AuditEntry } from "@b4drobot/protocol";
 import { auditActor, auditOwnerHidden } from "./actor.ts";
 import { agentAuditFacts, isAgentAudit } from "./agent-audit.ts";
 import { channelAuditFacts, isChannelAudit } from "./channel-audit.ts";
@@ -194,7 +194,7 @@ export const auditReasonKeys: Record<string, TranslationKey> = {
   network_denied: "audit.reason.network",
   local_network_denied: "audit.reason.privateNetwork",
   cloud_metadata_denied: "audit.reason.cloudMetadata",
-  pibot_local_service_denied: "audit.reason.pibotLocalService",
+  b4drobot_local_service_denied: "audit.reason.b4drobotLocalService",
   private_network_only: "audit.reason.privateNetwork",
   permission_never: "audit.reason.permission",
   category_unavailable: "audit.reason.unsupported",
@@ -245,7 +245,7 @@ export const auditReasonKeys: Record<string, TranslationKey> = {
 };
 /**
  * Refusals whose writer stored only its own fixed sentence, no code (records from before the code
- * was added, and writers that still do). Matched against Pi Bot's constant English half only, so
+ * was added, and writers that still do). Matched against b4dRoBot's constant English half only, so
  * no free text from a record ever becomes the shown reason.
  */
 const reasonSentences: readonly (readonly [string, TranslationKey])[] = [

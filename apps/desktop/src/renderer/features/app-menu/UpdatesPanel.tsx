@@ -1,6 +1,6 @@
-import type { DesktopUpdateState } from "@pibot/protocol";
-import { useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, type DotState, Logo, StatusDot } from "@pibot/ui";
+import type { DesktopUpdateState } from "@b4drobot/protocol";
+import { useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, type DotState, Logo, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { openWebsite } from "./AppPanels.tsx";
 import styles from "./app-menu.module.css";
@@ -169,6 +169,18 @@ export function UpdatesPanel() {
     checked.current = true;
     if (!state || !["downloading", "downloaded", "installing"].includes(state.phase)) check();
   }, [state, bridgeFailed, check]);
+  if (state?.reason === "off")
+    return (
+      <>
+        <div className={styles.brand}>
+          <Logo size={64} />
+        </div>
+        <p role="status">{t("appMenu.update.reason.off")}</p>
+        <p className={styles.note}>
+          {t("appMenu.currentVersion", { version: state.currentVersion })}
+        </p>
+      </>
+    );
   const legacy = state?.reason === "dev" || (!state && bridgeFailed);
   const result = fallback.result;
   const idle = !state || ["idle", "current", "available", "error"].includes(state.phase);

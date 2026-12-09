@@ -6,7 +6,7 @@ import {
   assertSupportedHeaders,
   type CustomProviderConfig,
   listProviderCatalog,
-} from "@pibot/agent";
+} from "@b4drobot/agent";
 import {
   ADDED_MODELS_LIMIT,
   AddedModelIdSchema,
@@ -27,9 +27,14 @@ import {
   RpcErrorCodes,
   type VideoProviderConfig,
   validImageModelOptions,
-} from "@pibot/models-contract/full";
-import { assertSafeSecretValue, keyHint, type Redactor, type SecretCipher } from "@pibot/secrets";
-import { type SecretStore, transaction } from "@pibot/storage";
+} from "@b4drobot/models-contract/full";
+import {
+  assertSafeSecretValue,
+  keyHint,
+  type Redactor,
+  type SecretCipher,
+} from "@b4drobot/secrets";
+import { type SecretStore, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { ProvidersRepo } from "../../store/index.ts";
 import {

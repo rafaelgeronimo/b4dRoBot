@@ -1,12 +1,12 @@
-import type { BotBrowsers, BrowserLogins } from "@pibot/browser/host";
-import type { Logger } from "@pibot/observability";
+import type { BotBrowsers, BrowserLogins } from "@b4drobot/browser/host";
+import type { Logger } from "@b4drobot/observability";
 import {
   type CredentialHostMethods,
   type Params,
   type Result,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { systemPreferences } from "electron";
 
 type M = typeof CredentialHostMethods;

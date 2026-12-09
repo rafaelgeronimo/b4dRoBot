@@ -1,6 +1,6 @@
-import type { RoutineDraft } from "@pibot/protocol";
-import { useSettings } from "@pibot/renderer-kit";
-import { Button, type IconName, IconTile, type Tone } from "@pibot/ui";
+import type { RoutineDraft } from "@b4drobot/protocol";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "../shell/routines.module.css";
 import { CalendarFields } from "./CalendarFields.tsx";

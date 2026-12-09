@@ -1,5 +1,5 @@
-import type { ConnectorManifest } from "@pibot/plugins-contract/full";
-import { connectorsEn, connectorsZh } from "@pibot/plugins-contract/i18n";
+import type { ConnectorManifest } from "@b4drobot/plugins-contract/full";
+import { connectorsEn, connectorsZh } from "@b4drobot/plugins-contract/i18n";
 
 // The add form used to save its own hint as the description; rows imported then still carry it.
 const FORM_HINTS = new Set([

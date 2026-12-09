@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type BotHooksConfig, BotHooksConfigSchema, IdSchema } from "@pibot/protocol-base";
+import { type BotHooksConfig, BotHooksConfigSchema, IdSchema } from "@b4drobot/protocol-base";
 
 /** Bot-local settings stay separate from app defaults and portable team templates. */
 export class BotHooksRepo {

@@ -33,11 +33,11 @@ export function unixBrowserExtensionPlatform(): BrowserExtensionPlatform {
     async createLauncher({ dataDir, executable, entry, args: extraArgs }) {
       const path = join(dataDir, "browser-extension", "native-host.sh");
       await mkdir(dirname(path), { recursive: true, mode: 0o700 });
-      const flags = extraArgs ?? ["--pibot-browser-native-host"];
+      const flags = extraArgs ?? ["--b4drobot-browser-native-host"];
       const args = [shell(executable), ...(entry ? [shell(entry)] : []), ...flags.map(shell)];
       await writeFile(
         path,
-        `#!/bin/sh\nPIBOT_DATA_DIR=${shell(dataDir)} exec ${args.join(" ")} "$@"\n`,
+        `#!/bin/sh\nB4DROBOT_DATA_DIR=${shell(dataDir)} exec ${args.join(" ")} "$@"\n`,
         { mode: 0o700 },
       );
       await chmod(path, 0o700);

@@ -1,5 +1,5 @@
 // Registers memory services and owns the lifetime of the maintenance workers.
-import type { BrainCapability } from "@pibot/brain/kit";
+import type { BrainCapability } from "@b4drobot/brain/kit";
 import { registerGroupMemoryRpc } from "./group-memory-service.ts";
 import { createImportDistillation } from "./import-distillation.ts";
 import { MemoryDream } from "./memory-dream.ts";

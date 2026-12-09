@@ -1,4 +1,4 @@
-import type { Params, Payload, Result } from "@pibot/protocol-base";
+import type { Params, Payload, Result } from "@b4drobot/protocol-base";
 import { ConnectorActivityMethods } from "./api/activity.ts";
 import { DiscoveryMethods } from "./api/discovery.ts";
 import { type KnowledgeEvents, KnowledgeMethods } from "./api/knowledge.ts";

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { ExecError, isProxyFailure } from "@pibot/execution";
+import { ExecError, isProxyFailure } from "@b4drobot/execution";
 import {
   IMAGE_LIMIT,
   type ImageContent,
@@ -8,8 +8,8 @@ import {
   type KernelMethodParams,
   type KernelMethodResults,
   RpcError,
-} from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, MessagesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
 import { runPermissions } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";
 import { checkedImage } from "./attachment-files.ts";

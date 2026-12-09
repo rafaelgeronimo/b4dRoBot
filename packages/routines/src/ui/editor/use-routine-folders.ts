@@ -1,11 +1,11 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import type {
   FolderSelection,
   MethodResults,
   RoutineDraft,
   WorkingFolder,
   Workplaces,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   type FolderEntry,
   type FolderModel,
@@ -17,7 +17,7 @@ import {
   without,
   withPrimary,
   withReadonly,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 /**

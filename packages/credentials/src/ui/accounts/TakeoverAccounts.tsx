@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/credentials-contract/full";
-import { type Peer, useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/credentials-contract/full";
+import { type Peer, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./credentials.module.css";
 

@@ -1,5 +1,5 @@
-import { setupStyles as styles, TaskStatus, useRpc, useT, useTask } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { setupStyles as styles, TaskStatus, useRpc, useT, useTask } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef } from "react";
 import { requirePeer, SetupError } from "../../setup/operations.ts";
 

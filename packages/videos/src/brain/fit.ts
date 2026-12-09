@@ -1,5 +1,5 @@
-import type { VideoApi, VideoModelSupport } from "@pibot/protocol-base";
-import type { GenerateVideo } from "@pibot/videos-contract";
+import type { VideoApi, VideoModelSupport } from "@b4drobot/protocol-base";
+import type { GenerateVideo } from "@b4drobot/videos-contract";
 
 /**
  * A request after it was fitted to what the chosen model accepts. Aspect ratios and sizes can

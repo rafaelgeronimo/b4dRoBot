@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 -- Routine triggers that read a connection ("connection") or the local calendar
 -- ("calendar"), and the run reasons they start. SQLite cannot widen a CHECK in place, so both
 -- tables are rebuilt with every current column, index and constraint; the unattended views read

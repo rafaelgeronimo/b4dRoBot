@@ -81,7 +81,7 @@ async function capture(): Promise<Digest> {
     if (!["PATH", "TMPDIR", "TMP", "TEMP", "SystemRoot", "WINDIR"].includes(name))
       delete process.env[name];
   }
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-tool-plane-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-tool-plane-")));
   // The repository uses TypeScript syntax beyond Node's strip-only loader. Reuse the same Vite
   // jiti loader as the cache acceptance probe instead of introducing another transpiler.
   const desktop = createRequire(new URL("../../apps/desktop/package.json", import.meta.url));

@@ -24,8 +24,8 @@ export type RunQueueOperations = ReturnType<RunQueue["operationContext"]>;
 
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
 import {
   type KernelEvents,
   type KernelMethods,
@@ -35,7 +35,7 @@ import {
   type RunOriginRecord,
   type RunStopCause,
   type RuntimeHealth,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   ApprovalPausesRepo,
   AuditRepo,
@@ -49,7 +49,7 @@ import {
   type SupersededPause,
   ToolJournalRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import type { LocalService } from "../../local-service.ts";
 import { FORCE_RELEASE_TIMEOUT_MS } from "../continuation/continuation-limits.ts";
@@ -388,7 +388,7 @@ export class RunQueue {
     const externalTopic = !!this.deps.db
       .prepare(
         `SELECT 1 FROM channel_group_scopes WHERE group_id=?
-         UNION ALL SELECT 1 FROM channel_guest_topics WHERE pibot_conversation_id=? LIMIT 1`,
+         UNION ALL SELECT 1 FROM channel_guest_topics WHERE b4drobot_conversation_id=? LIMIT 1`,
       )
       .get(input.groupId ?? null, input.conversationId);
     if (
@@ -650,7 +650,7 @@ export class RunQueue {
   }
   /**
    * Stops a run whose row says queued or running while no entry owns it (the person asked, through
-   * Pi's repair). A run with a live entry answers `live`: the caller uses the normal stop instead.
+   * RoBot's repair). A run with a live entry answers `live`: the caller uses the normal stop instead.
    */
   stopOrphan(id: string): Promise<OrphanStopResult> {
     return stopOrphanStep.call(this.operationContext(), id, "user");

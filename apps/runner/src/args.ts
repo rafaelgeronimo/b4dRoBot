@@ -30,7 +30,7 @@ export type RunnerArguments =
 
 export function usage() {
   return [
-    runnerText("用法：pibot runner <命令>", "Usage: pibot runner <command>"),
+    runnerText("用法：b4drobot runner <命令>", "Usage: b4drobot runner <command>"),
     runnerText(
       "  start / stop / status             启动、停止或查看状态",
       "  start / stop / status             Start, stop or check status",
@@ -57,7 +57,7 @@ export function usage() {
       "可以通过 --proxy 指定设备连接用的代理。想在忘记口令后重新配对，可用 --data-dir 选择一个新的空文件夹，再在电脑上移除旧配对。",
       "Use --proxy to choose a proxy for device connections. If you forgot the passphrase, use --data-dir to choose a fresh, empty folder and remove the old pairing on your computer.",
     ),
-    "  PIBOT_DATA_DIR, PIBOT_RUNNER_RELAY, PIBOT_RUNNER_PASSPHRASE",
+    "  B4DROBOT_DATA_DIR, B4DROBOT_RUNNER_RELAY, B4DROBOT_RUNNER_PASSPHRASE",
     "  HTTPS_PROXY, HTTP_PROXY, ALL_PROXY, NO_PROXY",
   ].join("\n");
 }

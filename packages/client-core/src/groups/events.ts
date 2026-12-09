@@ -1,4 +1,4 @@
-import { GroupPlanCardSchema } from "@pibot/protocol";
+import { GroupPlanCardSchema } from "@b4drobot/protocol";
 import type { GroupSession } from "./session.ts";
 
 export function start(this: GroupSession) {

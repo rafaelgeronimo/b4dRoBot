@@ -1,13 +1,13 @@
-import { ConnectorDetails, useConnectorAction, useConnectorOperations } from "@pibot/plugins/ui";
-import type { InboxItem } from "@pibot/protocol";
+import { ConnectorDetails, useConnectorAction, useConnectorOperations } from "@b4drobot/plugins/ui";
+import type { InboxItem } from "@b4drobot/protocol";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
   useNavigation,
   useRpcEvent,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import styles from "./inbox.module.css";
 

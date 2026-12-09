@@ -1,5 +1,11 @@
-import type { Bot, Group, SidebarEntry } from "@pibot/protocol";
-import { groupColor, type Summary, useRpc, useSettings, useWorkspace } from "@pibot/renderer-kit";
+import type { Bot, Group, SidebarEntry } from "@b4drobot/protocol";
+import {
+  groupColor,
+  type Summary,
+  useRpc,
+  useSettings,
+  useWorkspace,
+} from "@b4drobot/renderer-kit";
 import { useEffect } from "react";
 import type { StartupSnapshot } from "../../shared/startup-snapshot.ts";
 import { firstSentence, messagePreview, summaryPreview } from "../features/sidebar/preview.ts";
@@ -32,7 +38,7 @@ function snapshotEntry(
       );
   return {
     key: entry.conversationKey,
-    name: (group?.name ?? bot?.name)?.slice(0, 200) ?? "Pi Bot",
+    name: (group?.name ?? bot?.name)?.slice(0, 200) ?? "b4dRoBot",
     unread: entry.unread,
     ...(entry.pinnedAt ? { pinned: true } : {}),
     ...(bot?.isMain ? { main: true } : {}),
@@ -102,7 +108,7 @@ export function StartupCapture() {
     };
     const timer = setTimeout(() => {
       setSnapshot(snapshot);
-      void window.pibotStartup?.save(snapshot).catch(() => {
+      void window.b4drobotStartup?.save(snapshot).catch(() => {
         /* A display cache cannot reject authoritative UI updates. */
       });
     }, 500);

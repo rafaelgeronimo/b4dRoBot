@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
+import type { Bot } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 type ByLanguage = { zh: string[]; en: string[] };

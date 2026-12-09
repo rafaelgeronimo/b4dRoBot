@@ -1,4 +1,4 @@
-import { HostMethods } from "@pibot/protocol";
+import { HostMethods } from "@b4drobot/protocol";
 import { GlobalWorkerOptions, getDocument } from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.mjs?url";
 import { z } from "zod";

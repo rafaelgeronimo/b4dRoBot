@@ -1,4 +1,4 @@
-import { attachmentContinuationOf, type Message } from "@pibot/protocol";
+import { attachmentContinuationOf, type Message } from "@b4drobot/protocol";
 
 export interface ReplyReceiptPosition {
   /** Null suppresses a duplicate footer; a missing owner row can still use its receipt ID. */

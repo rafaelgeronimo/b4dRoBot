@@ -1,4 +1,4 @@
-import type { ManagedResourceKey } from "@pibot/i18n";
+import type { ManagedResourceKey } from "@b4drobot/i18n";
 
 const errors = {
   managed_exclude_unsafe: "errors.managed_exclude_unsafe",

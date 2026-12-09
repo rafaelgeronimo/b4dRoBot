@@ -1,4 +1,4 @@
-import type { BrowserBlocked } from "@pibot/browser-contract/full";
+import type { BrowserBlocked } from "@b4drobot/browser-contract/full";
 import type { BotBrowserOperations } from "../bot-browser.ts";
 import { Keyframes } from "../page/keyframes.ts";
 import { isRestorable, writeSleep } from "../sleep.ts";

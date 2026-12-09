@@ -7,7 +7,7 @@ import {
   gitNetworkSettings,
   gitWriteCommand,
   runGitWriteDirect,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import { type ChangesScope, changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { notRepoError, probeRepo } from "../git/changes-repo.ts";
@@ -88,7 +88,7 @@ export async function executeWrite(
   scope: ChangesScope,
   input: {
     action: "changes.discard" | "changes.commit" | "changes.refWrite" | "changes.sync";
-    failure?: (output: string) => import("@pibot/workspaces-contract/full").ChangesErrorCode;
+    failure?: (output: string) => import("@b4drobot/workspaces-contract/full").ChangesErrorCode;
     verify?: (signal: AbortSignal) => Promise<void>;
     mode: WriteMode;
     program: string;
@@ -119,7 +119,7 @@ async function executeUnlocked(
   const root = scope.root.path;
   if (service.writing.has(root)) throw changesError("changes_busy");
   service.writing.add(root);
-  const work = join(scope.home, ".pibot", "changes-ops", randomUUID());
+  const work = join(scope.home, ".b4drobot", "changes-ops", randomUUID());
   const audit = service.local.approvals.audit;
   const started = performance.now();
   let cleanupUncertain = false;

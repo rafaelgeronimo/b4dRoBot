@@ -1,6 +1,6 @@
-import { abortable } from "@pibot/brain/orchestration-kit";
-import { type Bot, type Group, GroupQuickStartsSchema, RpcError } from "@pibot/protocol-base";
-import { BotsRepo, SettingsRepo } from "@pibot/storage";
+import { abortable } from "@b4drobot/brain/orchestration-kit";
+import { type Bot, type Group, GroupQuickStartsSchema, RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 const MAX_ANNOUNCEMENT_CHARS = 1200;

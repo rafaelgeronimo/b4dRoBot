@@ -15,18 +15,18 @@ On this page:
 
 ## Install a runner
 
-Download the runner from [pibot.space](https://pibot.space). The runner's version number matches the desktop app.
+Build the runner from the source (`pnpm runner:package`). Its version number matches the desktop app.
 
 | System | Form | Notes |
 |---|---|---|
-| Windows | `.exe` installer (per user, no administrator needed) | Tray app; adds the `pibot` command to your user PATH; Start menu entries for pairing and status; optional start at sign-in |
+| Windows | `.exe` installer (per user, no administrator needed) | Tray app; adds the `b4drobot` command to your user PATH; Start menu entries for pairing and status; optional start at sign-in |
 | macOS | Tray app | Status, pairing, logs and quit from the menu bar |
-| Linux | `.deb` / `.rpm` | Command-line program installed to `/opt/pibot-runner`, command `pibot`; needs `bubblewrap` and `socat` |
+| Linux | `.deb` / `.rpm` | Command-line program installed to `/opt/b4drobot-runner`, command `b4drobot`; needs `bubblewrap` and `socat` |
 
 To keep a Linux runner running for your user:
 
 ```sh
-systemctl --user enable --now pibot-runner
+systemctl --user enable --now b4drobot-runner
 ```
 
 > Screenshot to be added: the Windows / macOS runner tray menu.
@@ -35,7 +35,7 @@ systemctl --user enable --now pibot-runner
 
 Pairing exchanges a one-time code through the relay; after that both ends talk end-to-end encrypted, and connect directly when they're on the same local network.
 
-**On your computer (Pi Bot):**
+**On your computer (b4dRoBot):**
 
 1. Open Settings › Remote access.
 2. Turn on **Allow paired devices to connect**. The text below the switch explains what the relay can see (IP addresses, connection times, frame sizes and presence; it forwards end-to-end encrypted data without storing chats).
@@ -45,12 +45,12 @@ Pairing exchanges a one-time code through the relay; after that both ends talk e
 
 **On the runner machine:**
 
-4. Copy the code shown on your computer. Paste it in Pair… in the runner tray, or run `pibot runner pair "<code>"`. The code lasts 10 minutes and can be used once. New code or closing the card invalidates it. Optionally add `--name "Build box"`.
-5. A custom relay is included after `@` and saved automatically. For an older runner, run `pibot runner pair` without a code and use Enter a code on the computer.
+4. Copy the code shown on your computer. Paste it in Pair… in the runner tray, or run `b4drobot runner pair "<code>"`. The code lasts 10 minutes and can be used once. New code or closing the card invalidates it. Optionally add `--name "Build box"`.
+5. A custom relay is included after `@` and saved automatically. For an older runner, run `b4drobot runner pair` without a code and use Enter a code on the computer.
 
 ![Add runner](../images/en/devices-add-runner.png)
 
-Once paired, the runner appears under Runners in Settings › Remote access with its online status and connection path (Direct · LAN / Direct · NAT traversal / Via relay). Both ends must use the same relay (the official relay by default).
+Once paired, the runner appears under Runners in Settings › Remote access with its online status and connection path (Direct · LAN / Direct · NAT traversal / Via relay). Both ends must use the same relay (there is no default relay; you host your own).
 
 ## Have a topic work in a runner folder
 
@@ -65,8 +65,8 @@ A runner won't hand its own data folder, system folders or a disk root to a Bot;
 
 Commands and file access on a runner go through the same permission checks and approvals on your computer as local work; approval cards name the runner.
 
-- **Linux / macOS runners**: commands run in the runner's isolated environment (Linux needs `bubblewrap` and `socat`; Pi Bot shows the install command when they're missing).
-- **Windows runners** run commands without a sandbox. Supported read-only commands run when permissions allow. Ordinary commands ask unless auto-approve mode and consent to unisolated execution are enabled. Dangerous commands and commands Pi can’t parse still ask.
+- **Linux / macOS runners**: commands run in the runner's isolated environment (Linux needs `bubblewrap` and `socat`; b4dRoBot shows the install command when they're missing).
+- **Windows runners** run commands without a sandbox. Supported read-only commands run when permissions allow. Ordinary commands ask unless auto-approve mode and consent to unisolated execution are enabled. Dangerous commands and commands RoBot can’t parse still ask.
 
 When a runner is offline, steps waiting for it fail with the reason; wait for it to reconnect, or switch to a local folder.
 
@@ -75,7 +75,7 @@ When a runner is offline, steps waiting for it fail with the reason; wait for it
 In Settings › Remote access, click a runner to rename it, see the capabilities it offers Bots, or **Revoke pairing**.
 
 - **Revoke pairing**: the runner can no longer connect.
-- If the runner is offline, the revocation can't be delivered; choose **Remove anyway**. Trust on this computer is revoked at once and the runner can't connect, but it keeps its own pairing file until you run `pibot runner revoke` on that machine.
+- If the runner is offline, the revocation can't be delivered; choose **Remove anyway**. Trust on this computer is revoked at once and the runner can't connect, but it keeps its own pairing file until you run `b4drobot runner revoke` on that machine.
 
 ## Running the runner
 
@@ -84,22 +84,22 @@ In Settings › Remote access, click a runner to rename it, see the capabilities
 **Linux (command line)**:
 
 ```sh
-pibot runner start                 # foreground, Ctrl+C stops it
-pibot runner start --daemon        # background
-pibot runner install-service       # write the systemd user service (not started yet)
-systemctl --user enable --now pibot-runner
+b4drobot runner start                 # foreground, Ctrl+C stops it
+b4drobot runner start --daemon        # background
+b4drobot runner install-service       # write the systemd user service (not started yet)
+systemctl --user enable --now b4drobot-runner
 loginctl enable-linger "$USER"     # optional: keep running after you log out
 ```
 
 The runner keeps its device key in the system's credential store when there is one (macOS Keychain, Windows, Linux Secret Service). On a Linux server without a graphical session and Secret Service, it uses an encrypted file instead, which needs a passphrase:
 
 - When run interactively it asks for the passphrase.
-- In the background or under systemd, put the passphrase in `~/.config/pibot-runner/env` (permissions 600):
+- In the background or under systemd, put the passphrase in `~/.config/b4drobot-runner/env` (permissions 600):
 
   ```sh
-  mkdir -p ~/.config/pibot-runner
-  printf 'PIBOT_RUNNER_PASSPHRASE=%s\n' 'your passphrase' > ~/.config/pibot-runner/env
-  chmod 600 ~/.config/pibot-runner/env
+  mkdir -p ~/.config/b4drobot-runner
+  printf 'B4DROBOT_RUNNER_PASSPHRASE=%s\n' 'your passphrase' > ~/.config/b4drobot-runner/env
+  chmod 600 ~/.config/b4drobot-runner/env
   ```
 
   Without a passphrase the runner stops with `passphrase_required`.
@@ -108,15 +108,15 @@ On a server with a fixed address, `--listen <IP:port>` (repeatable) lets the des
 
 ## Using a self-hosted relay
 
-Copy the code from your computer and paste it on the runner. The code includes the validated relay address, saved after pairing. An explicit conflicting `--relay` is rejected. Codes without a suffix use `--relay`, the environment, or the official relay. The legacy flow supports `pibot runner pair --relay wss://relay.example.com`.
+Copy the code from your computer and paste it on the runner. The code includes the validated relay address, saved after pairing. An explicit conflicting `--relay` is rejected. Codes without a suffix use `--relay` or the environment. The legacy flow supports `b4drobot runner pair --relay wss://relay.example.com`.
 
 ## Status, logs and common problems
 
-- `pibot runner status` shows whether it runs, whether it is paired and how it is connected; add `--json` for scripts.
-- Data and logs: macOS `~/Library/Application Support/Pi Bot Runner`; Windows `%LOCALAPPDATA%\Pi Bot Runner`; Linux `~/.local/share/pibot-runner` (or `$XDG_DATA_HOME/pibot-runner`). Logs are in `logs/<date>.log` there; the tray's **Open logs** opens that folder.
+- `b4drobot runner status` shows whether it runs, whether it is paired and how it is connected; add `--json` for scripts.
+- Data and logs: macOS `~/Library/Application Support/b4dRoBot Runner`; Windows `%LOCALAPPDATA%\b4dRoBot Runner`; Linux `~/.local/share/b4drobot-runner` (or `$XDG_DATA_HOME/b4drobot-runner`). Logs are in `logs/<date>.log` there; the tray's **Open logs** opens that folder.
 - The desktop shows the runner offline: first check both ends use the same relay, then look for `connection_failed` in the runner log.
 - `passphrase_required`: see the passphrase notes above.
-- To pair with another computer: remove the runner in the old Pi Bot first, then run `pibot runner pair` on the runner.
+- To pair with another computer: remove the runner in the old b4dRoBot first, then run `b4drobot runner pair` on the runner.
 
 ## Running from source
 
@@ -124,22 +124,22 @@ In the open-source repository you can run it without packaging (Node at the vers
 
 ```sh
 pnpm install
-node apps/runner/bin/pibot.mjs runner pair --data-dir ./runner-data
-node apps/runner/bin/pibot.mjs runner start --data-dir ./runner-data
+node apps/runner/bin/b4drobot.mjs runner pair --data-dir ./runner-data
+node apps/runner/bin/b4drobot.mjs runner start --data-dir ./runner-data
 pnpm runner:package               # build the runner package for this platform
 ```
 
 ## Command-line reference
 
 ```text
-pibot runner start [--daemon] [--listen <IP:port>]   start (Linux can run as a --daemon)
-pibot runner stop                                   stop
-pibot runner status [--json]                        show status
-pibot runner pair [<code>] [--name <device name>] [--relay <wss://…>]   create a one-time pairing code
-pibot runner revoke                                 delete this runner's pairing
-pibot runner tray                                   start the tray app (Windows / macOS)
-pibot runner install-service / uninstall-service    install / remove the Linux systemd user service
-pibot --version                                     version
+b4drobot runner start [--daemon] [--listen <IP:port>]   start (Linux can run as a --daemon)
+b4drobot runner stop                                   stop
+b4drobot runner status [--json]                        show status
+b4drobot runner pair [<code>] [--name <device name>] [--relay <wss://…>]   create a one-time pairing code
+b4drobot runner revoke                                 delete this runner's pairing
+b4drobot runner tray                                   start the tray app (Windows / macOS)
+b4drobot runner install-service / uninstall-service    install / remove the Linux systemd user service
+b4drobot --version                                     version
 ```
 
-Environment variables: `PIBOT_DATA_DIR` sets the runner's data folder; `PIBOT_RUNNER_RELAY` sets the relay (official `wss://relay.pibot.space` by default); `PIBOT_RUNNER_PASSPHRASE` decrypts the local credential file when starting without a graphical session.
+Environment variables: `B4DROBOT_DATA_DIR` sets the runner's data folder; `B4DROBOT_RUNNER_RELAY` sets the relay (no default); `B4DROBOT_RUNNER_PASSPHRASE` decrypts the local credential file when starting without a graphical session.

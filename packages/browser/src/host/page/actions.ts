@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import type { Cdp } from "../cdp.ts";
 import type { BotTab } from "../tab.ts";
 import type { Mark } from "./phases.ts";

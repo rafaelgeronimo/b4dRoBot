@@ -1,5 +1,5 @@
-import { createTranslator, type Language } from "@pibot/i18n";
-import type { RoutineDraft } from "@pibot/protocol";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import type { RoutineDraft } from "@b4drobot/protocol";
 
 /**
  * Routine times read like the rest of the app: date plus 24-hour minutes, no seconds. The bare

@@ -1,5 +1,5 @@
-import type { Bot, EventPayloads, Group } from "@pibot/protocol";
-import { type Peer, waitRpc } from "@pibot/renderer-kit";
+import type { Bot, EventPayloads, Group } from "@b4drobot/protocol";
+import { type Peer, waitRpc } from "@b4drobot/renderer-kit";
 
 export function statusKey(status: EventPayloads["chat.status"]) {
   return status.runId ?? JSON.stringify([status.conversationId, status.botId]);

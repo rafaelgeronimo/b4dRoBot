@@ -1,7 +1,7 @@
 // Main-process boot check: start the built background owner (out/main) with a throwaway data
 // directory and wait for a utility -> host RPC round trip and owner readiness. Renderer smoke and acceptance
 // never start the main process, so a bundle that crashes there (2026-10-21: an external
-// @pibot/* import loaded as TypeScript source) would otherwise show up only in a packaged app.
+// @b4drobot/* import loaded as TypeScript source) would otherwise show up only in a packaged app.
 // Usage: node tools/dev/owner-smoke.mjs <apps/desktop>
 import { spawn } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
@@ -21,8 +21,8 @@ let cancelled = false;
 const cancel = () => { cancelled = true; failure = "owner_cancelled"; };
 process.once("SIGINT", cancel);
 process.once("SIGTERM", cancel);
-const child = spawn(electron, [app, "--no-first-run", "--pibot-background"], {
-  env: { ...process.env, PIBOT_DATA_DIR: data, ELECTRON_ENABLE_LOGGING: "1" },
+const child = spawn(electron, [app, "--no-first-run", "--b4drobot-background"], {
+  env: { ...process.env, B4DROBOT_DATA_DIR: data, ELECTRON_ENABLE_LOGGING: "1" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 let exited = false;

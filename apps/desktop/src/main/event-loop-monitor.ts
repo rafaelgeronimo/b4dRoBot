@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /** Drift survives a stalled main thread and is emitted when that thread can run again. */
 export function monitorMainEventLoop(logger: Pick<Logger, "warn">) {

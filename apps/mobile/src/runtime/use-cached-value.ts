@@ -1,4 +1,4 @@
-import type { Events } from "@pibot/protocol";
+import type { Events } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import { fileErrorKey } from "../features/files/errors.ts";

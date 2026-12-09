@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { AuditRepo, BotsRepo } from "@pibot/storage";
+import { AuditRepo, BotsRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import { pushScope, roomScope } from "../link/identity.ts";
 import type { RemoteLinkPort } from "../link/port.ts";

@@ -1,4 +1,4 @@
-import { approvalPausesAtDeadline } from "@pibot/client-core";
+import { approvalPausesAtDeadline } from "@b4drobot/client-core";
 import { useRouter } from "expo-router";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useLinkState, useText } from "../../runtime/context.tsx";

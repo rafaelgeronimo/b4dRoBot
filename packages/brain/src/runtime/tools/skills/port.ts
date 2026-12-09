@@ -1,4 +1,4 @@
-import type { LocalToolCall, LocalToolResult, SkillPromptEntry } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult, SkillPromptEntry } from "@b4drobot/agent";
 import type {
   Skill,
   SkillDocument,
@@ -10,7 +10,7 @@ import type {
   SkillSource,
   TeamSkill,
   TeamSkillReimport,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { PackageFile } from "../../../resources/packages/skill-package.ts";
 import type {
   ScannedSkillPackage,
@@ -100,14 +100,14 @@ export interface SkillsPort {
         skillId: string;
         name: string;
         groupId?: string;
-        /** Pi Bot can install this program for the person from a card (never by itself). */
-        offer?: import("@pibot/protocol-base").SkillToolOffer;
+        /** b4dRoBot can install this program for the person from a card (never by itself). */
+        offer?: import("@b4drobot/protocol-base").SkillToolOffer;
       }
     | undefined
   >;
 
   /**
-   * Programs Pi Bot installed that this Bot's enabled skills use; their folders go on the command
+   * Programs b4dRoBot installed that this Bot's enabled skills use; their folders go on the command
    * PATH for this Bot only. Local targets only.
    */
   toolIds?(botId: string, groupId: string | undefined, signal: AbortSignal): Promise<string[]>;
@@ -191,7 +191,7 @@ export interface SkillsPort {
     runtime?: SkillManagedRuntime,
   ): Promise<
     | {
-        environment?: NonNullable<import("@pibot/execution").RunCommandOptions["skillEnv"]>;
+        environment?: NonNullable<import("@b4drobot/execution").RunCommandOptions["skillEnv"]>;
         missing?: {
           skillId: string;
           name: string;
@@ -330,6 +330,6 @@ export interface SkillInventoryItem {
   name: string;
   source: SkillSource;
   fingerprint: string | null;
-  /** `pibot-version` of the installed copy (null when it has none or is unreadable). */
+  /** `b4drobot-version` of the installed copy (null when it has none or is unreadable). */
   version: number | null;
 }

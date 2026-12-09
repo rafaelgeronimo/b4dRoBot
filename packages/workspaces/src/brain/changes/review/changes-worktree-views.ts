@@ -9,23 +9,23 @@ import {
   realpathSync,
 } from "node:fs";
 import { basename, join } from "node:path";
-import type { WorkspaceLocal as LocalService, WorktreeReceipt } from "@pibot/brain/kit";
+import type { WorkspaceLocal as LocalService, WorktreeReceipt } from "@b4drobot/brain/kit";
 import {
   createGitReader,
   managedIdentity,
   matchesFileIdentity,
   sensitiveReadBoundary,
-} from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { type ManagedIdentity, ManagedWorktreesRepo } from "@pibot/storage";
+} from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { type ManagedIdentity, ManagedWorktreesRepo } from "@b4drobot/storage";
 import {
   ManagedWorktreeSchema,
   RpcError,
   type WorktreeView,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import type { ChangesRoot } from "../changes-scope.ts";
 
-export type { WorktreeReceipt } from "@pibot/brain/kit";
+export type { WorktreeReceipt } from "@b4drobot/brain/kit";
 
 const same = (a: ManagedIdentity, b: ManagedIdentity) =>
   a.path === b.path && a.device === b.device && a.inode === b.inode;

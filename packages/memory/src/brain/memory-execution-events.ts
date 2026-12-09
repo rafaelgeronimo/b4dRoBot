@@ -3,9 +3,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor, MemoryExecutionEvent } from "@pibot/brain/kit";
-import type { MemoryEvidenceRef } from "@pibot/protocol-base";
-import { MemoryProjectsRepo, seenRepeatedly } from "@pibot/storage";
+import type { BrainRedactor, MemoryExecutionEvent } from "@b4drobot/brain/kit";
+import type { MemoryEvidenceRef } from "@b4drobot/protocol-base";
+import { MemoryProjectsRepo, seenRepeatedly } from "@b4drobot/storage";
 import { isDurableProjectFact } from "./memory-project-filter.ts";
 import type { MemoryService } from "./memory-service.ts";
 

@@ -1,8 +1,8 @@
-import { type ChatPeer, deliveryItemRow } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import type { Bot, GroupTask, GroupTaskBrief, GroupTaskBriefStep } from "@pibot/protocol";
-import { BotAvatar, useSettings } from "@pibot/renderer-kit";
-import { Icon, type IconName, IconTile, type Tone } from "@pibot/ui";
+import { type ChatPeer, deliveryItemRow } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Bot, GroupTask, GroupTaskBrief, GroupTaskBriefStep } from "@b4drobot/protocol";
+import { BotAvatar, useSettings } from "@b4drobot/renderer-kit";
+import { Icon, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { Markdown } from "../../chat/messages/Markdown.tsx";
 import { OfficePreviewContext } from "../../office/preview-context.tsx";

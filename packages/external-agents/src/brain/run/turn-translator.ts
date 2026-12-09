@@ -1,16 +1,16 @@
-// ACP `session/update` → Pi Bot's chat: text streams into replies (words after steps start
-// a new message), tool calls become steps with the icon of the Pi Bot tool they resemble, the
+// ACP `session/update` → b4dRoBot's chat: text streams into replies (words after steps start
+// a new message), tool calls become steps with the icon of the b4dRoBot tool they resemble, the
 // agent's plan is kept for the reply's card. Agent text is untrusted: redacted, capped, never HTML.
 import { randomUUID } from "node:crypto";
-import type { RequestPermissionParams, SessionUpdate, ToolKind } from "@pibot/acp-schemas";
+import type { RequestPermissionParams, SessionUpdate, ToolKind } from "@b4drobot/acp-schemas";
 import {
   auditText,
   type ChatReplies,
   type LocalService,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import type { ExternalAgentId } from "@pibot/external-agents-contract";
-import { ChatNoticesRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import type { ExternalAgentId } from "@b4drobot/external-agents-contract";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import { maskAccount } from "../privacy/account-mask.ts";
 
@@ -164,7 +164,7 @@ export class TurnTranslator {
   ) {}
 
   /**
-   * A step Pi Bot records itself (a bridge call): the agent's words after it still start a new
+   * A step b4dRoBot records itself (a bridge call): the agent's words after it still start a new
    * reply, as after any other step.
    */
   markStep() {
@@ -277,7 +277,7 @@ export class TurnTranslator {
     return { output, exitCode: this.steps.get(toolCallId)?.exitCode };
   }
 
-  /** Pi Bot tool names the agent's steps resemble (a group step's completion reads them). */
+  /** b4dRoBot tool names the agent's steps resemble (a group step's completion reads them). */
   toolNames() {
     return [...new Set([...this.steps.values()].map((step) => step.tool))];
   }
@@ -327,7 +327,7 @@ export class TurnTranslator {
         ? (value as Record<string, unknown>)[name]
         : undefined;
     };
-    // The exit code goes on the step like a Pi Bot command's (Codex: rawOutput.exit_code or
+    // The exit code goes on the step like a b4dRoBot command's (Codex: rawOutput.exit_code or
     // _meta.terminal_exit; Cursor: rawOutput.exitCode).
     const exit =
       rawObject.exit_code ?? rawObject.exitCode ?? metaField("terminal_exit", "exit_code");
@@ -389,7 +389,7 @@ export class TurnTranslator {
     if (output) {
       this.reported.toolOutput = true;
       detail.output = outputText(output, this.local.deps.redactor);
-      // Live: the step shows what the agent saw, like a Pi Bot command's output.
+      // Live: the step shows what the agent saw, like a b4dRoBot command's output.
       if (!this.context.executionTaskId)
         this.local.deps.peer.emit("chat.tool", {
           botId: this.context.botId,
@@ -567,7 +567,7 @@ export class TurnTranslator {
       ...refusal,
       ...(step.exitCode !== undefined ? { exitCode: step.exitCode } : {}),
     });
-    // A refused step is already audited with Pi Bot's decision (external_agent.permission).
+    // A refused step is already audited with b4dRoBot's decision (external_agent.permission).
     if (status !== "blocked") this.auditStep(step, status, durationMs);
     this.replies.event({ type: "activity", activity: { phase: "waiting_model" } });
   }

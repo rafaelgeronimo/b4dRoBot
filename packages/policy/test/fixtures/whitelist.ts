@@ -134,11 +134,11 @@ for (const [program, args, reads, writes] of [
   ["rsync", "/work/a /work/b", ["/work/a"], ["/work/b"]],
 ] as const)
   cases.push(
-    unknown(`${program} ${args} --pibot-unknown`.trim(), [program], {
+    unknown(`${program} ${args} --b4drobot-unknown`.trim(), [program], {
       reads: [...reads],
       writes: [...writes],
       readonly: false,
-      unknownOptions: ["--pibot-unknown"],
+      unknownOptions: ["--b4drobot-unknown"],
     }),
   );
 for (const subcommand of [
@@ -158,12 +158,12 @@ for (const subcommand of [
 ]) {
   const readOnly = ["status", "log", "diff", "show"].includes(subcommand);
   cases.push(
-    unknown(`git ${subcommand} --pibot-unknown`, ["git"], {
+    unknown(`git ${subcommand} --b4drobot-unknown`, ["git"], {
       reads: ["/work"],
       writes: readOnly ? [] : ["/work"],
       network: ["push", "fetch", "pull", "clone"].includes(subcommand),
       readonly: false,
-      unknownOptions: ["--pibot-unknown"],
+      unknownOptions: ["--b4drobot-unknown"],
     }),
   );
 }
@@ -178,19 +178,19 @@ cases.push(
     readonly: false,
     unknownOptions: ["-Q"],
   }),
-  unknown("dd if=/work/a of=/work/b pibot-unknown=value", ["dd"], {
+  unknown("dd if=/work/a of=/work/b b4drobot-unknown=value", ["dd"], {
     reads: ["/work/a"],
     writes: ["/work/b"],
-    unknownOptions: ["pibot-unknown"],
+    unknownOptions: ["b4drobot-unknown"],
   }),
   unknown("git status -n", ["git"], { reads: ["/work"], unknownOptions: ["-n"] }),
 );
 for (const wrapper of ["env", "time", "xargs", "nohup", "nice", "timeout", "command", "builtin"]) {
   cases.push(
     unknown(
-      `${wrapper} --pibot-unknown ${wrapper === "timeout" ? "5 " : ""}ls /work/data`,
+      `${wrapper} --b4drobot-unknown ${wrapper === "timeout" ? "5 " : ""}ls /work/data`,
       ["ls"],
-      { reads: ["/work/data"], unknownOptions: ["--pibot-unknown"], readonly: false },
+      { reads: ["/work/data"], unknownOptions: ["--b4drobot-unknown"], readonly: false },
     ),
   );
 }

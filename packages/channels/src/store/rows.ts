@@ -1,5 +1,5 @@
 import type { SQLOutputValue } from "node:sqlite";
-import { type ChannelTarget, ChannelTargetSchema } from "@pibot/channels-contract";
+import { type ChannelTarget, ChannelTargetSchema } from "@b4drobot/channels-contract";
 
 export type Row = Record<string, SQLOutputValue>;
 export const text = (value: SQLOutputValue | undefined) =>

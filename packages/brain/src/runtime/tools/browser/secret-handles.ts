@@ -1,11 +1,11 @@
-import { isSafeSecretEnvName } from "@pibot/execution";
+import { isSafeSecretEnvName } from "@b4drobot/execution";
 import {
   type BrowserRequest,
   type BrowserSecretUse,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { PreparedTool, ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 import type { ToolInput } from "../tools.ts";

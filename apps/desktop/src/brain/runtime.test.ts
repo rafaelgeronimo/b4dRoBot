@@ -6,7 +6,7 @@ import { startDesktopBrain } from "./runtime.ts";
 const module = vi.hoisted(() => ({
   startBrain: vi.fn(async () => ({ stop: async () => {} })),
 }));
-vi.mock("@pibot/brain-app", () => module);
+vi.mock("@b4drobot/brain-app", () => module);
 
 describe("desktop brain adapter", () => {
   it("passes the exact planned options to the real brain", async () => {

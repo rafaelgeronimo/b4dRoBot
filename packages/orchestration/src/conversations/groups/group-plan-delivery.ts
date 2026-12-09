@@ -5,14 +5,14 @@ import {
   resolveWorkflowFolder,
   type WorkspaceFileAccess,
   workflowOutputRoots,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   DeliverablePathSchema,
   GROUP_PLAN_MAX_CHARS,
   GroupPlanToolSchema,
   type PlanDelivery,
   SkillContractSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { screenshotEvidenceText } from "./group-verdict-evidence.ts";
 import { isCodeFile } from "./group-verification-facts.ts";
 
@@ -30,7 +30,7 @@ function canonicalPath(path: string, name: string, folder: string, paths = pathA
       continue;
     }
     const parts = value.split("/");
-    // `.pibot/out` is two segments; the older roots are one.
+    // `.b4drobot/out` is two segments; the older roots are one.
     const two = `${parts[0] ?? ""}/${parts[1] ?? ""}`.toLowerCase();
     if (roots.has(two)) parts.splice(0, 2);
     else if (roots.has(parts[0]?.toLowerCase() ?? "")) parts.shift();

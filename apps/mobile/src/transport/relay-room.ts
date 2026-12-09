@@ -4,7 +4,7 @@ import {
   type RoomTicket,
   type SocketConstructor,
   type SocketLike,
-} from "@pibot/link";
+} from "@b4drobot/link";
 
 import { reportLinkEvent } from "./diagnostics.ts";
 import { reportSocketRetired, retireSocket } from "./retire-socket.ts";

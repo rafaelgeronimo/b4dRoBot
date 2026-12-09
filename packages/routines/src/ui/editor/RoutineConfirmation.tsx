@@ -1,5 +1,5 @@
-import { useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useId, useLayoutEffect, useRef } from "react";
 import styles from "../shell/routines.module.css";
 

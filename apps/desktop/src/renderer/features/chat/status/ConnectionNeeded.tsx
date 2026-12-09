@@ -1,7 +1,7 @@
-import type { ChatNotice, ConnectionAvailability, ConnectionTarget } from "@pibot/protocol";
-import { connectionNeedsUser } from "@pibot/protocol";
-import { useNavigation, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatNotice, ConnectionAvailability, ConnectionTarget } from "@b4drobot/protocol";
+import { connectionNeedsUser } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../../autocheck/auto-check.module.css";
 

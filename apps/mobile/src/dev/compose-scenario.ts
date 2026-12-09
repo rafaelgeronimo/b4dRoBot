@@ -4,7 +4,7 @@ import {
   PHONE_CALL_ID_PREFIX,
   type Port,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { MESSAGE_FILE_BYTES, SHARE_SLICE_BYTES } from "../features/share/upload.ts";
 import { MobileRuntime } from "../runtime/runtime.ts";
 import { toBase64 } from "../storage/base64.ts";

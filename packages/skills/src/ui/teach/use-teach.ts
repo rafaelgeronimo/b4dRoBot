@@ -1,12 +1,12 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type Peer, useRpcEvent } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { type Peer, useRpcEvent } from "@b4drobot/renderer-kit";
 import {
   type Recording,
   RpcError,
   type Skill,
   type SkillDraft,
   type SkillParam,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { teachErrorKey } from "./step-text.ts";
 

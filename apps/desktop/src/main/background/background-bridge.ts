@@ -3,7 +3,7 @@ import {
   IndependentBackgroundMethods,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { BrowserWindow, IpcMain } from "electron";
 import { z } from "zod";
 
@@ -20,7 +20,7 @@ export function registerBackgroundBridge(
 ) {
   let closed = false;
   const timers = new Set<ReturnType<typeof setTimeout>>();
-  ipc.handle("pibot:background", async (event, input: unknown) => {
+  ipc.handle("b4drobot:background", async (event, input: unknown) => {
     try {
       if (
         closed ||
@@ -89,6 +89,6 @@ export function registerBackgroundBridge(
   return () => {
     closed = true;
     for (const timer of timers) clearTimeout(timer);
-    ipc.removeHandler("pibot:background");
+    ipc.removeHandler("b4drobot:background");
   };
 }

@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import { type Message, messageVisibleText } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import { type Message, messageVisibleText } from "@b4drobot/protocol";
 
 type Translate = ReturnType<typeof createTranslator>;
 type RoutineTrigger = NonNullable<Message["routineTrigger"]>;

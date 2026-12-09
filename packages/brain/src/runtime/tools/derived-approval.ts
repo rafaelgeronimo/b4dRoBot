@@ -1,6 +1,6 @@
-import type { LocalToolCall } from "@pibot/agent";
-import type { PolicyResult } from "@pibot/policy";
-import { explainPolicyResult } from "@pibot/policy";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { PolicyResult } from "@b4drobot/policy";
+import { explainPolicyResult } from "@b4drobot/policy";
 import { auditToolFields } from "../../core/audit-fields.ts";
 import type { PreparedTool } from "../../core/local-types.ts";
 import { toolPermissionCategory } from "../../core/tool-category.ts";

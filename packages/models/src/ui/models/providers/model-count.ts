@@ -1,4 +1,4 @@
-import type { useT } from "@pibot/renderer-kit";
+import type { useT } from "@b4drobot/renderer-kit";
 
 /**
  * A local / custom endpoint lists its models only after it is set up, so "Models: 0" before that

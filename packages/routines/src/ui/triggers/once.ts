@@ -19,7 +19,7 @@ export function onceLocalTime(at: string, timezone: string) {
   );
   return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}:${values.second}.${values.fractionalSecond}`;
 }
-export { onceText } from "@pibot/client-core";
+export { onceText } from "@b4drobot/client-core";
 export function offsetText(minutes: number) {
   const value = Math.abs(minutes);
   return `UTC${minutes < 0 ? "−" : "+"}${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;

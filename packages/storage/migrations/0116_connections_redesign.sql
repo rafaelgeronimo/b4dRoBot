@@ -1,7 +1,7 @@
 -- Where a brought-over skill or installation came from. origin_tool is shown
 -- (「从 Claude Code 带过来」); origin_key is the scan's stable key of that item (tool + real path /
 -- config entry), so a rescan recognises it even after it was renamed 「x 2」. Both NULL for
--- everything made in Pi Bot. Copies given to other Bots keep them.
+-- everything made in b4dRoBot. Copies given to other Bots keep them.
 ALTER TABLE skills ADD COLUMN origin_tool TEXT
   CHECK(origin_tool IS NULL OR origin_tool IN ('claude-code','codex','cursor','pi','opencode'));
 ALTER TABLE skills ADD COLUMN origin_key TEXT;
@@ -24,10 +24,10 @@ INSERT OR IGNORE INTO connector_tool_overrides(
   FROM connector_tools t
   JOIN connectors c ON c.id=t.connector_id AND c.catalog_version=t.catalog_version
   JOIN plugin_installations p ON p.id=c.plugin_installation_id
-  WHERE p.source_kind='builtin' AND p.plugin_id IN ('pibot.github','pibot.notion','pibot.figma')
+  WHERE p.source_kind='builtin' AND p.plugin_id IN ('b4drobot.github','b4drobot.notion','b4drobot.figma')
     AND c.removed_at IS NULL;
 UPDATE plugin_installations SET source_kind='json'
-WHERE source_kind='builtin' AND plugin_id IN ('pibot.github','pibot.notion','pibot.figma');
+WHERE source_kind='builtin' AND plugin_id IN ('b4drobot.github','b4drobot.notion','b4drobot.figma');
 
 -- Their capability ids are gone from the app: drop the trusted mappings and any selection of them
 -- (a selection only chose which connection serves the capability; access and data are untouched).

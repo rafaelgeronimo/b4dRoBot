@@ -1,4 +1,4 @@
-import type { CustomImageModel, CustomProvider, ImageApi } from "@pibot/models-contract/full";
+import type { CustomImageModel, CustomProvider, ImageApi } from "@b4drobot/models-contract/full";
 
 export type ImageProviderLabel = `media.provider.${"seedream" | "dashscope" | "xai" | "comfyui"}`;
 

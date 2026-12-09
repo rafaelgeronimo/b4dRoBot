@@ -1,6 +1,6 @@
-import type { Bot } from "@pibot/protocol";
-import { botAvatarLook } from "@pibot/renderer-kit/bot-avatar";
-import { Avatar, GroupAvatar } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { botAvatarLook } from "@b4drobot/renderer-kit/bot-avatar";
+import { Avatar, GroupAvatar } from "@b4drobot/ui";
 import type { StartupAvatarLook } from "../../shared/startup-snapshot.ts";
 import styles from "./startup-display.module.css";
 

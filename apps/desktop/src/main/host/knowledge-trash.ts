@@ -1,6 +1,6 @@
-import { ExecError } from "@pibot/execution";
-import { markdownSnapshot } from "@pibot/execution/markdown-files";
-import { type HostParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { ExecError } from "@b4drobot/execution";
+import { markdownSnapshot } from "@b4drobot/execution/markdown-files";
+import { type HostParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 export async function trashKnowledgeNote(
   input: HostParams["host.knowledge.trashNote"],

@@ -1,6 +1,6 @@
 // Explain this computer's Windows direct-run consent on the card that asks for it.
-import { approvalStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { approvalStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 
 /**
  * "Agree and run directly" opens this first: the consent is device-wide and outlives the card, so

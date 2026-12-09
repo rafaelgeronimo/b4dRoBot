@@ -15,8 +15,8 @@ export async function prepareBrainResources(options: {
   let root = options.packagedResourcesDir;
   if (options.dev) {
     const desktopRequire = createRequire(join(options.desktopDir, "package.json"));
-    const execRequire = createRequire(desktopRequire.resolve("@pibot/execution"));
-    const policyRequire = createRequire(desktopRequire.resolve("@pibot/policy"));
+    const execRequire = createRequire(desktopRequire.resolve("@b4drobot/execution"));
+    const policyRequire = createRequire(desktopRequire.resolve("@b4drobot/policy"));
     const rgRequire = createRequire(execRequire.resolve("@vscode/ripgrep"));
     const cpu = options.arch === "arm" ? "arm" : options.arch;
     root = join(options.outputDir, "..", "native-resources", `dev-${options.platform}-${cpu}`);

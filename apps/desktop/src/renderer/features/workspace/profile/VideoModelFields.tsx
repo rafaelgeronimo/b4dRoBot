@@ -1,11 +1,11 @@
-import type { ModelPreference } from "@pibot/protocol";
+import type { ModelPreference } from "@b4drobot/protocol";
 import {
   botPanelStyles as styles,
   useComboboxText,
   useNavigation,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, Combobox, type ComboboxOption, Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Combobox, type ComboboxOption, Icon, IconTile } from "@b4drobot/ui";
 import type { useVideoCatalog } from "./video-catalog.ts";
 
 const key = ({ provider, id }: ModelPreference) => JSON.stringify([provider, id]);

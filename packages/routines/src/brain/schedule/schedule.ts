@@ -1,9 +1,15 @@
 // Coordinates durable trigger checkpoints across recovery scans and native watchers.
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import type { Routine, RoutineRun, RoutineTrigger, RoutineTriggerState } from "@pibot/protocol";
-import { latestCron, nextCron, scanFolder, snapshotChanges, watchFolder } from "@pibot/scheduler";
-import { transaction } from "@pibot/storage";
+import type { Routine, RoutineRun, RoutineTrigger, RoutineTriggerState } from "@b4drobot/protocol";
+import {
+  latestCron,
+  nextCron,
+  scanFolder,
+  snapshotChanges,
+  watchFolder,
+} from "@b4drobot/scheduler";
+import { transaction } from "@b4drobot/storage";
 import { RoutineSchedulerStateRepo } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 

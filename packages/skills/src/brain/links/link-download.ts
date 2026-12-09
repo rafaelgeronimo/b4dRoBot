@@ -1,6 +1,6 @@
 import { open } from "node:fs/promises";
-import { type NetworkProxy, withPublicDownload } from "@pibot/execution";
-import { SKILL_IMPORT_MAX_BYTES } from "@pibot/skills-contract/full";
+import { type NetworkProxy, withPublicDownload } from "@b4drobot/execution";
+import { SKILL_IMPORT_MAX_BYTES } from "@b4drobot/skills-contract/full";
 import { checkStatus, type LinkSource, linkError, responseSize } from "./link-source.ts";
 
 /** Disk bytes are bounded independently of HEAD and GET headers; the source owner removes failures. */

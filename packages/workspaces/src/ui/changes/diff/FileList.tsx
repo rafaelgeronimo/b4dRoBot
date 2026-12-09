@@ -1,4 +1,4 @@
-import { PopupMenu, RevealFileButton, type RevealFileSource, useT } from "@pibot/renderer-kit";
+import { PopupMenu, RevealFileButton, type RevealFileSource, useT } from "@b4drobot/renderer-kit";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "../changes.module.css";
 import { useCheckpointSelection } from "../history/FileCheckpoints.tsx";

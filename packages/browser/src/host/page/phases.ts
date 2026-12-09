@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /** A Bot browser action slower than this logs where its time went. */
 const SLOW_MS = 2000;

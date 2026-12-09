@@ -1,7 +1,7 @@
-import { PendingImportedSkills, TargetConnections } from "@pibot/plugins/ui";
-import { AppSelect, BotAvatar, botPanelStyles as panelStyles, useT } from "@pibot/renderer-kit";
-import { SkillsSection } from "@pibot/skills/ui";
-import { IconTile } from "@pibot/ui";
+import { PendingImportedSkills, TargetConnections } from "@b4drobot/plugins/ui";
+import { AppSelect, BotAvatar, botPanelStyles as panelStyles, useT } from "@b4drobot/renderer-kit";
+import { SkillsSection } from "@b4drobot/skills/ui";
+import { IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { MemorySummary } from "../../workspace/memory/MemorySummary.tsx";
 import type { GroupSnapshot } from "../data.ts";

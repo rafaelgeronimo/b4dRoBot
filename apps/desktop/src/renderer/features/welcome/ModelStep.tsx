@@ -6,14 +6,13 @@ import {
   ProviderRegion,
   providerCatalog,
   providerGroups,
-} from "@pibot/models/ui";
+} from "@b4drobot/models/ui";
 import {
   CHATGPT_PLAN_PROVIDER,
-  isSponsorProvider,
   MAGPIE_PROVIDER,
   magpiePort,
   providerFamily,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   TaskStatus,
   useComboboxText,
@@ -22,8 +21,8 @@ import {
   useSettings,
   useT,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Combobox, type IconName, IconTile, type Tone } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Combobox, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import {
   type Ref,
   useCallback,
@@ -48,7 +47,7 @@ import { RECOMMENDED_ROUTES, RecommendedSetup } from "./RecommendedSetup.tsx";
 import { useModelDirectory } from "./useModelDirectory.ts";
 import styles from "./welcome.module.css";
 
-type Mode = "recommended" | "chatgpt" | "local" | "provider" | "magpie" | "sponsor";
+type Mode = "recommended" | "chatgpt" | "local" | "provider" | "magpie";
 const CHATGPT_PLANS = [
   "welcome.model.plan.go",
   "welcome.model.plan.plus",
@@ -150,7 +149,6 @@ export function ModelStep({
   const catalog = allCatalog.filter(
     (entry) => entry.id !== MAGPIE_PROVIDER.id || magpieDetected || magpieSelected,
   );
-  const sponsors = catalog.filter((entry) => isSponsorProvider(entry.id) && entry.available);
   const recommended = catalog.find(
     (entry) => entry.id === route.provider && entry.auth === "apiKey" && entry.available,
   );
@@ -198,18 +196,16 @@ export function ModelStep({
     ? configuredTextModels(providers, current?.models ?? []).filter(
         (entry) =>
           (entry.provider !== MAGPIE_PROVIDER.id || magpieDetected || magpieSelected) &&
-          (mode === "sponsor"
-            ? entry.provider === chosen?.id
-            : mode === "local"
-              ? entry.provider === "ollama"
-              : mode === "magpie"
-                ? entry.provider === MAGPIE_PROVIDER.id
-                : mode === "recommended"
-                  ? entry.provider === route.provider
-                  : mode === "chatgpt"
-                    ? // Only plan models: an OpenAI API key is the 「API Key」 route, not this one.
-                      onPlan && entry.provider === CHATGPT_PLAN_PROVIDER
-                    : true),
+          (mode === "local"
+            ? entry.provider === "ollama"
+            : mode === "magpie"
+              ? entry.provider === MAGPIE_PROVIDER.id
+              : mode === "recommended"
+                ? entry.provider === route.provider
+                : mode === "chatgpt"
+                  ? // Only plan models: an OpenAI API key is the 「API Key」 route, not this one.
+                    onPlan && entry.provider === CHATGPT_PLAN_PROVIDER
+                  : true),
       )
     : [];
   const grouped = groupedProviderCatalog(catalog);
@@ -432,60 +428,8 @@ export function ModelStep({
           </label>
         ))}
       </fieldset>
-      {sponsors.length > 0 && (
-        <fieldset className={styles.routes} data-sponsor-category>
-          <legend className={styles.routeCategory}>{t("models.sponsor.section")}</legend>
-          {sponsors.map((sponsor) => {
-            const checked = mode === "sponsor" && chosen?.id === sponsor.id;
-            return (
-              <label
-                key={sponsor.id}
-                className={styles.route}
-                data-checked={checked || undefined}
-                data-disabled={locked || undefined}
-              >
-                <IconTile icon="network" tone="violet" size="lg" className={styles.routeTile} />
-                <span className={styles.routeText}>
-                  <strong>
-                    {sponsor.name}
-                    <Chip tone="violet">{t("models.sponsor.label")}</Chip>
-                  </strong>
-                  <span>{t(`models.auth.${sponsor.auth}`)}</span>
-                </span>
-                <input
-                  type="radio"
-                  className={styles.radio}
-                  name={routeName}
-                  value={sponsor.id}
-                  checked={checked}
-                  disabled={locked}
-                  onChange={() =>
-                    request(() => {
-                      setDirty(false);
-                      setModel("");
-                      setSelection({ epoch, identity: providerIdentity(sponsor) });
-                      setMode("sponsor");
-                    })
-                  }
-                />
-              </label>
-            );
-          })}
-        </fieldset>
-      )}
       {mode && (
         <div className={styles.routeBody}>
-          {mode === "sponsor" && chosen && (
-            <ProviderForm
-              key={`${epoch}:${providerIdentity(chosen)}`}
-              provider={chosen}
-              task={formTask}
-              refresh={refreshForm}
-              onDirtyChange={onDirtyChange}
-              compact
-              saved={modelPicker}
-            />
-          )}
           {mode === "magpie" && magpieProvider && (
             <>
               <ProviderForm

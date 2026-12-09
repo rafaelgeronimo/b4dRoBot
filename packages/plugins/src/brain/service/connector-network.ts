@@ -2,7 +2,7 @@ import {
   type ConnectorNetworkAttempt,
   connectorNetworkRefusal,
   connectorNetworkSite,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type Connector,
   type ConnectorBlockedSite,
@@ -12,9 +12,9 @@ import {
   connectorAuditEvents,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { connectorSandboxEn, connectorSandboxZh } from "@pibot/plugins-contract/i18n";
-import { CONNECTOR_NETWORK_CONFIRMATION, connectorNetworkPolicy } from "@pibot/policy";
+} from "@b4drobot/plugins-contract/full";
+import { connectorSandboxEn, connectorSandboxZh } from "@b4drobot/plugins-contract/i18n";
+import { CONNECTOR_NETWORK_CONFIRMATION, connectorNetworkPolicy } from "@b4drobot/policy";
 import { remoteNetworkSite } from "../../store/plugin-settings.ts";
 import type { ConnectorNetworkCall } from "./connector-runtime.ts";
 import type { ConnectorServiceOperations } from "./connector-service.ts";

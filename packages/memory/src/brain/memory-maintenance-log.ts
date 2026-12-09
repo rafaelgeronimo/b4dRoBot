@@ -1,8 +1,8 @@
 // Emits one content-free receipt when a claimed maintenance attempt settles.
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import { AgentErrorCodeSchema, type MemoryModelFallback } from "@pibot/protocol-base";
-import { AuditRepo, memoryAttemptReceipt } from "@pibot/storage";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import { AgentErrorCodeSchema, type MemoryModelFallback } from "@b4drobot/protocol-base";
+import { AuditRepo, memoryAttemptReceipt } from "@b4drobot/storage";
 
 type Task = "extraction" | "organization";
 type Attempt = { id: string; botId: string; conversationId?: string };

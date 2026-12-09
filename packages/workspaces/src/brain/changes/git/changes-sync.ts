@@ -1,5 +1,5 @@
-import { gitNetworkBranch, gitTemporaryRef } from "@pibot/execution";
-import type { ChangesErrorCode, MethodParams } from "@pibot/workspaces-contract/full";
+import { gitNetworkBranch, gitTemporaryRef } from "@b4drobot/execution";
+import type { ChangesErrorCode, MethodParams } from "@b4drobot/workspaces-contract/full";
 import { changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { prepare } from "../write/changes-write.ts";

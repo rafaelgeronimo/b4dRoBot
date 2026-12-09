@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Persisted starter suggestions for empty group topics (JSON array of strings; NULL = not stored
 -- yet) and their provenance ('template' | 'generated'). Older builds ignore both nullable columns.
 ALTER TABLE groups ADD COLUMN quick_starts TEXT;

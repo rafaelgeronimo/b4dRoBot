@@ -1,5 +1,5 @@
-import { RpcError } from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage";
+import { RpcError } from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 export async function archiveGroup(service: GroupService, groupId: string) {

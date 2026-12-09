@@ -1,7 +1,7 @@
-import { ChannelsSettingsPage } from "@pibot/channels/ui";
-import { RemoteSettingsPage } from "@pibot/remote/ui";
-import { useT } from "@pibot/renderer-kit";
-import { SegmentedControl } from "@pibot/ui";
+import { ChannelsSettingsPage } from "@b4drobot/channels/ui";
+import { RemoteSettingsPage } from "@b4drobot/remote/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./remote-access.module.css";
 

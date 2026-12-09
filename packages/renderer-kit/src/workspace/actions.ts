@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function actionError(error: unknown): TranslationKey {

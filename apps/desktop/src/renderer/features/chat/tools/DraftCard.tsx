@@ -3,22 +3,22 @@ import {
   connectorToolLabel,
   toolDisplayName,
   yoloNotCoveredText,
-} from "@pibot/client-core";
+} from "@b4drobot/client-core";
 import {
   type Approval,
   connectionWriteRememberable,
   type DraftStatus,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   ApprovalExplanation,
   approvalStyles as styles,
   useRpc,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { CalendarDraftDetails, calendarDraftContent } from "./CalendarDraftDetails.tsx";
 import lively from "./lively.module.css";

@@ -1,11 +1,11 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type BuiltinCatalog,
   type BuiltinRoleView,
   CategorySchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   avatarColors,
   avatarEyes,
@@ -14,8 +14,8 @@ import {
   useRpc,
   useSettings,
   type useT,
-} from "@pibot/renderer-kit";
-import { Avatar, Icon, type IconName } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Avatar, Icon, type IconName } from "@b4drobot/ui";
 import { type CSSProperties, useCallback, useEffect, useState } from "react";
 import styles from "./builtin.module.css";
 

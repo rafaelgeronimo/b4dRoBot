@@ -8,12 +8,12 @@ export type {
   KernelMethodResults,
   RunEventPage,
   RunEventSummary,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 export {
+  type B4dRoBotClient,
   type CallOptions,
-  createPiBotClient,
-  createPiBotClientFromPeer,
-  type PiBotClient,
+  createB4dRoBotClient,
+  createB4dRoBotClientFromPeer,
   type ProductPeer,
 } from "./client.ts";
 export type { RunEventStreamOptions } from "./run-event-stream.ts";

@@ -1,4 +1,4 @@
-import { toolSummaryLabel } from "@pibot/client-core";
+import { toolSummaryLabel } from "@b4drobot/client-core";
 import {
   createPeer,
   Methods,
@@ -7,7 +7,7 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { writePhoneDataPrefs } from "../features/phone-data/prefs.ts";
 import type { PhoneMediaSource, PhoneSmsSource } from "../features/phone-data/serve.ts";
 import type { ShareFiles } from "../features/share/upload.ts";
@@ -428,7 +428,7 @@ export async function runPhoneDataScenario(desktop: PhoneDataDesktop) {
   desktop.reconnectPhone();
   await new Promise((r) => setTimeout(r, 100));
 
-  // 6. Share to Pi Bot: a text file through the outbox, uploaded in slices, then chat.send.
+  // 6. Share to b4dRoBot: a text file through the outbox, uploaded in slices, then chat.send.
   const content = new TextEncoder().encode("shared notes line\n".repeat(60_000)); // ~1 MB: two slices
   const blob = share.add(content);
   await ios.runtime.send(

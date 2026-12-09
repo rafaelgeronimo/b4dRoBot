@@ -1,5 +1,5 @@
-import type { Bot, Routine } from "@pibot/protocol";
-import { type Peer, waitRpc } from "@pibot/renderer-kit";
+import type { Bot, Routine } from "@b4drobot/protocol";
+import { type Peer, waitRpc } from "@b4drobot/renderer-kit";
 
 export type TimelineBot = Pick<Bot, "id" | "name" | "avatarColor" | "archivedAt">;
 export type TimelineRoutine = Pick<Routine, "id" | "name" | "deletedAt">;

@@ -1,13 +1,13 @@
-import type { Api, Model } from "@earendil-works/pi-ai";
-import { getSupportedThinkingLevels } from "@earendil-works/pi-ai/models";
-import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
 import {
   type CustomModel,
   type CustomModelCapabilities,
   CustomModelSchema,
   type ResolvedCustomModel,
   ThinkingLevelSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import type { Api, Model } from "@earendil-works/pi-ai";
+import { getSupportedThinkingLevels } from "@earendil-works/pi-ai/models";
+import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
 
 // Duplicate IDs in aggregators must not win over the originating provider by catalog order.
 const origins = ["openai", "anthropic", "deepseek", "google", "mistral", "xai"];
@@ -82,7 +82,7 @@ export function createCustomModelResolver() {
       thinkingLevels: modelThinkingLevels({
         ...effective,
         api: "openai-completions",
-        provider: "pibot-custom",
+        provider: "b4drobot-custom",
         baseUrl: "http://127.0.0.1",
       }),
       // A catalog match names its source; a family estimate says so (推断 / inferred);

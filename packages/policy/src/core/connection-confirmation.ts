@@ -4,7 +4,7 @@ import {
   type ConnectorConfirmationMode,
   type ConnectorTool,
   connectionConfirmation,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   DISPATCH_FOLDER_CONFIRM,
   DISPATCH_MODEL_CONFIRM,
@@ -26,7 +26,7 @@ import type { PolicyRequest, PolicyResult } from "./types.ts";
 
 // The mode → decision mapping lives in the contract so the renderer can show the same answer;
 // policy owns the request built from it and the reason codes it produces.
-export { connectionConfirmation, connectionWriteRememberable } from "@pibot/protocol-base";
+export { connectionConfirmation, connectionWriteRememberable } from "@b4drobot/protocol-base";
 
 /** Fixed reason of a call the person must answer now; nothing remembered or automatic answers it. */
 export const CONNECTION_CONFIRMATION_REASON = "connector_confirmation_required";

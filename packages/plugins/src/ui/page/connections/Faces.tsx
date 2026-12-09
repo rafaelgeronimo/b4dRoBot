@@ -1,6 +1,6 @@
-import type { Bot, Group } from "@pibot/plugins-contract/full";
-import { BotAvatar, type BotAvatarSource, useSettings } from "@pibot/renderer-kit";
-import { GroupAvatar } from "@pibot/ui";
+import type { Bot, Group } from "@b4drobot/plugins-contract/full";
+import { BotAvatar, type BotAvatarSource, useSettings } from "@b4drobot/renderer-kit";
+import { GroupAvatar } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import styles from "./connections.module.css";
 

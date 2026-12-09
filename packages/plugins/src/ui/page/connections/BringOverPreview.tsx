@@ -1,8 +1,8 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { Bot, BringOverPreview } from "@pibot/plugins-contract/full";
-import { useSettings } from "@pibot/renderer-kit";
-import type { SkillImportDetails } from "@pibot/skills-contract";
-import { Icon } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Bot, BringOverPreview } from "@b4drobot/plugins-contract/full";
+import { useSettings } from "@b4drobot/renderer-kit";
+import type { SkillImportDetails } from "@b4drobot/skills-contract";
+import { Icon } from "@b4drobot/ui";
 import { memo, useState } from "react";
 import { useConnectorsPorts } from "../../shell/ports.tsx";
 import styles from "./connections.module.css";

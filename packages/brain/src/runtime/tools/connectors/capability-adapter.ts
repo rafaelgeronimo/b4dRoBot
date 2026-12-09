@@ -4,10 +4,10 @@ import {
   type LocalToolDefinition,
   type ToolEffectClass,
   toolEffectClass,
-} from "@pibot/agent";
-import { connectorCallRequest, type PolicyRequest, type PolicyResult } from "@pibot/policy";
-import { CAPABILITIES, type CapabilityId, type ConnectorTool } from "@pibot/protocol-base";
-import { webFetchInputChars } from "@pibot/tools/web";
+} from "@b4drobot/agent";
+import { connectorCallRequest, type PolicyRequest, type PolicyResult } from "@b4drobot/policy";
+import { CAPABILITIES, type CapabilityId, type ConnectorTool } from "@b4drobot/protocol-base";
+import { webFetchInputChars } from "@b4drobot/tools/web";
 import type { PreparedTool, ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 import type { ToolInput } from "../tools.ts";

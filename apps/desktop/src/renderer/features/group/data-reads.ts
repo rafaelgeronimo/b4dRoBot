@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { Group, GroupTask } from "@pibot/protocol";
-import { waitRpc } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { Group, GroupTask } from "@b4drobot/protocol";
+import { waitRpc } from "@b4drobot/renderer-kit";
 import { findBots } from "../workspace/bot-directory.ts";
 import type { PublicRun } from "./data.ts";
 
@@ -10,7 +10,7 @@ export async function readGroupBots(peer: ChatPeer, group: Group, signal: AbortS
     (page) => waitRpc(() => peer.call("bots.list", page, { signal }), signal),
     signal,
   );
-  // Archived/missing members retain history without becoming the main Pi.
+  // Archived/missing members retain history without becoming the main RoBot.
   return group.members.flatMap(({ botId }) => {
     const bot = found.get(botId);
     return bot && !bot.archivedAt ? [bot] : [];

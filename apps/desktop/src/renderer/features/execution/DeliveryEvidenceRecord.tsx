@@ -1,6 +1,6 @@
-import type { DeliveryEvidence } from "@pibot/protocol";
-import { useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { DeliveryEvidence } from "@b4drobot/protocol";
+import { useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { RunLogButton } from "../run-log/Viewer.tsx";
 import { EvidenceScreenshot } from "./EvidenceScreenshot.tsx";

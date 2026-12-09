@@ -5,11 +5,11 @@ import { FuseV1Options, FuseVersion, flipFuses, getCurrentFuseWire } from "@elec
 import type { PackageMode } from "./package-options.ts";
 
 export function packagedElectron(directory: string, platform: string) {
-  if (platform === "linux" && existsSync(join(directory, "pi-bot-bin")))
-    return join(directory, "pi-bot-bin");
+  if (platform === "linux" && existsSync(join(directory, "b4drobot-bin")))
+    return join(directory, "b4drobot-bin");
   return join(
     directory,
-    platform === "darwin" ? "Pi Bot.app" : platform === "win32" ? "Pi Bot.exe" : "pi-bot",
+    platform === "darwin" ? "b4dRoBot.app" : platform === "win32" ? "b4dRoBot.exe" : "b4drobot",
   );
 }
 
@@ -17,8 +17,8 @@ export function packageFuseSettings(mode: PackageMode) {
   const release = mode === "release";
   return {
     version: FuseVersion.V1,
-    // Option a (maintainers 2026-11-14): nothing may run code as Pi Bot. Child Node workloads
-    // use the separately signed helper (resources/bin/node), so Pi Bot's own executable cannot be
+    // Option a (maintainers 2026-11-14): nothing may run code as b4dRoBot. Child Node workloads
+    // use the separately signed helper (resources/bin/node), so b4dRoBot's own executable cannot be
     // started as Node (RunAsNode), handed code through NODE_OPTIONS, or attached to with
     // --inspect, in test builds as much as in releases (test builds are installed and used).
     [FuseV1Options.RunAsNode]: false,

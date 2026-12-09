@@ -1,8 +1,8 @@
 import { lstat, mkdir, mkdtemp, readdir, realpath, rm, unlink } from "node:fs/promises";
 import { join } from "node:path";
 
-const RUN_PREFIX = "pibot-run-";
-const JOB_PREFIX = "pibot-job-";
+const RUN_PREFIX = "b4drobot-run-";
+const JOB_PREFIX = "b4drobot-job-";
 /** Callers that never release (one-off Git writes) cannot grow this without bound. */
 const LIVE_RUNS = 64;
 /** A crashed brain leaves its folders; turns end within hours, background jobs may run for days. */

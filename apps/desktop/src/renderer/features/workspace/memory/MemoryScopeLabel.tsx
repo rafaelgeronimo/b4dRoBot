@@ -1,5 +1,5 @@
-import type { MemoryProposal } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { MemoryProposal } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 
 export function MemoryScopeLabel({ scope }: Pick<MemoryProposal, "scope">) {
   const t = useT();

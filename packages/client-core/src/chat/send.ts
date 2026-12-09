@@ -7,7 +7,7 @@ import {
   RpcError,
   RpcErrorCodes,
   slashHelpRequest,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { activeRun } from "./selectors.ts";
 import type { ChatSession } from "./session.ts";
 

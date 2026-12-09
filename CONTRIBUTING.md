@@ -1,4 +1,4 @@
-# Contributing to Pi Bot
+# Contributing to b4dRoBot
 
 Thank you for helping. Issues and pull requests are welcome.
 
@@ -20,7 +20,7 @@ Thank you for helping. Issues and pull requests are welcome.
 ```sh
 nvm use
 pnpm install
-pnpm dev                    # PIBOT_DATA_DIR=<folder> keeps a separate data folder
+pnpm dev                    # B4DROBOT_DATA_DIR=<folder> keeps a separate data folder
 pnpm check:changed main     # quick checks while you work
 pnpm verify                 # required before a pull request is merged
 ```

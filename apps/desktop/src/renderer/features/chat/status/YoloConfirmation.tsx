@@ -4,10 +4,10 @@ import {
   isolationReasonText,
   sameYoloScope,
   yoloScopeUnavailable,
-} from "@pibot/client-core";
-import type { ConversationYolo } from "@pibot/protocol";
-import { useAction, useNavigation, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { ConversationYolo } from "@b4drobot/protocol";
+import { useAction, useNavigation, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { Overlay } from "../../workspace/Overlay.tsx";
 import styles from "./yolo.module.css";
@@ -52,7 +52,7 @@ export function YoloConfirmation({
   const windowsDirectRun = knownScope?.windowsDirectRun;
   const windows = isolation?.available === false && isolation.reason === "windows_unisolated";
   const canConsent =
-    windows && window.pibot.platform === "win32" && windowsDirectRun !== "unavailable";
+    windows && window.b4drobot.platform === "win32" && windowsDirectRun !== "unavailable";
   const consented =
     windowsDirectRun === undefined
       ? settings?.yoloUnisolatedCommands === true

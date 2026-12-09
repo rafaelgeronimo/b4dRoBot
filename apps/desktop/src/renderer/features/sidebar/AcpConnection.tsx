@@ -1,6 +1,6 @@
-import { type MethodResults, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { type Peer, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, StatusDot } from "@pibot/ui";
+import { type MethodResults, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { type Peer, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./sidebar.module.css";
 

@@ -1,4 +1,4 @@
-import type { ReportVerdict } from "@pibot/protocol-base";
+import type { ReportVerdict } from "@b4drobot/protocol-base";
 
 export function reportVerdict(text: string): ReportVerdict | undefined {
   let fence: string | undefined;

@@ -22,7 +22,7 @@ export const GitRefNameSchema = z
     (name) =>
       /^[A-Za-z0-9_][A-Za-z0-9_./-]*$/.test(name) &&
       name !== "HEAD" &&
-      !name.startsWith("pibot/") &&
+      !name.startsWith("b4drobot/") &&
       !name.includes("..") &&
       !name.includes("//") &&
       name

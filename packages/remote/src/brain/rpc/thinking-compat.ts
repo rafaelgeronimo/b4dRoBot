@@ -6,7 +6,7 @@ import {
   type MethodResults,
   type ModelOverride,
   type ThinkingLevel,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export function legacyThinkingLevel(level: ThinkingLevel): ThinkingLevel {
   return level === "xhigh" || level === "max" ? "high" : level;

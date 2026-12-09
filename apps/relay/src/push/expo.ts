@@ -1,4 +1,4 @@
-import type { PushRequest } from "@pibot/link/room";
+import type { PushRequest } from "@b4drobot/link/room";
 import { readJson } from "./body.ts";
 
 const EXPO_URL = "https://exp.host/--/api/v2/push/send";
@@ -48,7 +48,7 @@ export async function sendExpo(
             data: { kind: "wake", id: push.route },
           }
         : {
-            title: "Pi Bot",
+            title: "b4dRoBot",
             body: bodies[push.kind],
             data: { route: push.route, kind: push.kind },
             channelId: channels[push.kind],

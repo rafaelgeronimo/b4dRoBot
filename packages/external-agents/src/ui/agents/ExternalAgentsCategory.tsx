@@ -1,6 +1,10 @@
-import { AGENTS, type ExternalAgentId, type KnownAgentId } from "@pibot/external-agents-contract";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Chip } from "@pibot/ui";
+import {
+  AGENTS,
+  type ExternalAgentId,
+  type KnownAgentId,
+} from "@b4drobot/external-agents-contract";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Chip } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./agents.module.css";
 import { CreateAgentDialog } from "./CreateAgentDialog.tsx";

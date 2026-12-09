@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Memory, MemoryProposal } from "@pibot/protocol-base";
+import type { Memory, MemoryProposal } from "@b4drobot/protocol-base";
 import { MemoriesRepo } from "../bots/memory.ts";
 import { transaction } from "../database/database.ts";
 

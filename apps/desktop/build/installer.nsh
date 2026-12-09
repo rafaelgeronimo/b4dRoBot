@@ -1,21 +1,21 @@
 ; electron-builder includes build/installer.nsh automatically.
 ; "Open at login" (on by default) is an HKCU Run value named after the AppUserModelID set in
 ; src/main/index.ts. The default uninstaller leaves it behind, so every login afterwards tried to
-; start a Pi Bot.exe that no longer exists. Remove it, and Task Manager's enabled/disabled flag.
+; start a b4dRoBot.exe that no longer exists. Remove it, and Task Manager's enabled/disabled flag.
 !macro customUnInstall
-  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "app.pibot.desktop"
-  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "app.pibot.desktop"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "app.b4drobot.desktop"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "app.b4drobot.desktop"
 !macroend
 
 ; Windows acceptance 2026-11-12: electron-builder's default "is the app running" check stops every
-; process whose path starts with $INSTDIR ("...\Programs\Pi Bot"), and the separate runner lives in
-; "...\Programs\Pi Bot Runner", so every desktop install or upgrade silently stopped the runner.
+; process whose path starts with $INSTDIR ("...\Programs\b4dRoBot"), and the separate runner lives in
+; "...\Programs\b4dRoBot Runner", so every desktop install or upgrade silently stopped the runner.
 ; Same logic as the default (_CHECK_APP_RUNNING in allowOnlyOneInstallerInstance.nsh), matching the
 ; install folder itself ("$INSTDIR\") instead of the name prefix.
 !include "getProcessInfo.nsh"
 Var pid
 
-!macro PIBOT_FIND_PROCESS _FILE _RETURN
+!macro B4DROBOT_FIND_PROCESS _FILE _RETURN
   ${if} $IsPowerShellAvailable == 0
     nsExec::Exec `"$PowerShellPath" -C "if ((Get-CimInstance -ClassName Win32_Process | ? {$$_.Path -and $$_.Path.StartsWith('$INSTDIR\', 'CurrentCultureIgnoreCase')}).Count -gt 0) { exit 0 } else { exit 1 }"`
     Pop ${_RETURN}
@@ -25,7 +25,7 @@ Var pid
   ${endIf}
 !macroend
 
-!macro PIBOT_KILL_PROCESS _FILE _FORCE
+!macro B4DROBOT_KILL_PROCESS _FILE _FORCE
   Push $0
   ${if} ${_FORCE} == 1
     ${if} $IsPowerShellAvailable == 0
@@ -51,42 +51,42 @@ Var pid
     ${if} ${isUpdated}
       Sleep 300
     ${endIf}
-    !insertmacro PIBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
+    !insertmacro B4DROBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
     ${if} $R0 == 0
       ${if} ${isUpdated}
         Sleep 1000
-        Goto pibotStopProcess
+        Goto b4drobotStopProcess
       ${endIf}
-      MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "$(appRunning)" /SD IDOK IDOK pibotStopProcess
+      MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "$(appRunning)" /SD IDOK IDOK b4drobotStopProcess
       Quit
-      pibotStopProcess:
+      b4drobotStopProcess:
       DetailPrint "$(appClosing)"
-      !insertmacro PIBOT_KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 0
+      !insertmacro B4DROBOT_KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 0
       Sleep 300
       StrCpy $R1 0
-      pibotLoop:
+      b4drobotLoop:
         IntOp $R1 $R1 + 1
-        !insertmacro PIBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
+        !insertmacro B4DROBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
         ${if} $R0 == 0
           Sleep 1000
-          !insertmacro PIBOT_KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 1
-          !insertmacro PIBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
+          !insertmacro B4DROBOT_KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 1
+          !insertmacro B4DROBOT_FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
           ${if} $R0 == 0
             DetailPrint `Waiting for "${PRODUCT_NAME}" to close.`
             Sleep 2000
           ${else}
-            Goto pibotNotRunning
+            Goto b4drobotNotRunning
           ${endIf}
         ${else}
-          Goto pibotNotRunning
+          Goto b4drobotNotRunning
         ${endIf}
         ${if} $R1 > 1
-          MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY pibotLoop
+          MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY b4drobotLoop
           Quit
         ${else}
-          Goto pibotLoop
+          Goto b4drobotLoop
         ${endIf}
-      pibotNotRunning:
+      b4drobotNotRunning:
     ${endIf}
   ${endIf}
 !macroend
@@ -102,7 +102,7 @@ Var pid
   ${OrIfNot} ${FileExists} "$INSTDIR\resources\wasm\web-tree-sitter.wasm"
   ${OrIfNot} ${FileExists} "$INSTDIR\resources\wasm\tree-sitter-bash.wasm"
   ${OrIfNot} ${FileExists} "$INSTDIR\resources\plugins\*.*"
-    DetailPrint "Some Pi Bot files are missing; extracting them again."
+    DetailPrint "Some b4dRoBot files are missing; extracting them again."
     !ifndef ZIP_COMPRESSION
       ${If} ${FileExists} "$PLUGINSDIR\app-$packageArch.7z"
         Push $OUTDIR

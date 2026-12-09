@@ -1,11 +1,11 @@
-# Pi Bot 自建中继 Docker 镜像
+# b4dRoBot 自建中继 Docker 镜像
 
 此镜像把同一份 `apps/relay` Worker、Cloudflare `workerd`、Caddy TLS 入口和可选 coturn STUN 放在一个非 root 容器里。容器内中继只监听 `127.0.0.1`；外部只暴露 Caddy 的 HTTPS 和 STUN UDP 端口。任一进程退出，tini/入口脚本都会结束容器。
 
 ## 构建与启动
 
 ```sh
-pnpm --filter @pibot/relay image
+pnpm --filter @b4drobot/relay image
 cp apps/relay/docker/docker-compose.yml relay-compose.yml
 # 公网：TLS_MODE=public、DOMAIN=relay.example.com，并把 80/443 转给 HTTPS_PORT
 # 内网：TLS_MODE=internal，改 DOMAIN 和 HTTPS_PORT（例如 8443）

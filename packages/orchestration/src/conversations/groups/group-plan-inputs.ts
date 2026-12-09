@@ -1,7 +1,7 @@
 import { basename, extname } from "node:path";
-import { localWorkspaceFiles, type WorkspaceFileAccess } from "@pibot/brain/orchestration-kit";
-import type { GroupExecutionPlan, GroupPlanCard } from "@pibot/protocol-base";
-import { AttachmentsRepo, MessagesRepo } from "@pibot/storage";
+import { localWorkspaceFiles, type WorkspaceFileAccess } from "@b4drobot/brain/orchestration-kit";
+import type { GroupExecutionPlan, GroupPlanCard } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, MessagesRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 type PlanInput = GroupExecutionPlan["inputs"][number];

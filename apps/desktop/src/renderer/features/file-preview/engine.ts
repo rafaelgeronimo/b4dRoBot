@@ -1,4 +1,4 @@
-import type { PreviewFile } from "@pibot/protocol";
+import type { PreviewFile } from "@b4drobot/protocol";
 import type { OpenFile, ReadingState } from "./state.ts";
 export interface ViewerProps {
   file: OpenFile;

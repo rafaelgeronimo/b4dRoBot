@@ -1,4 +1,4 @@
-import type { TaskSummary } from "@pibot/protocol-base";
+import type { TaskSummary } from "@b4drobot/protocol-base";
 import { continuationPromptsPrompts } from "./prompts/continuation-prompts.ts";
 
 /**

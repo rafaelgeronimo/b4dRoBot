@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { GroupContextPart, PromptContext } from "@pibot/agent";
-import type { BrainRedactor, ToolRunContext } from "@pibot/brain/orchestration-kit";
-import { activeGroup } from "@pibot/brain/orchestration-kit";
+import type { GroupContextPart, PromptContext } from "@b4drobot/agent";
+import type { BrainRedactor, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import { activeGroup } from "@b4drobot/brain/orchestration-kit";
 import {
   type Group,
   type GroupTask,
@@ -9,7 +9,7 @@ import {
   RpcError,
   type Run,
   resolveGroupMentions,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   GroupCyclesRepo,
@@ -17,7 +17,7 @@ import {
   GroupWorkflowsRepo,
   MessagesRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { groupImageDelivery, groupImageSourceRun } from "./group-image-metadata.ts";
 import { groupImageReferences } from "./group-image-references.ts";
 import { templatePromptPart, templateRequest } from "./group-plan-template.ts";
@@ -398,8 +398,8 @@ export async function agentStepBrief(
   lines.push(
     context.groupMemberWorktreeId
       ? context.language === "zh"
-        ? "工作位置：你在这一步自己的工作区里改文件；Pi Bot 检查通过后合并。"
-        : "Workspace: make changes in this step's own folder; Pi Bot will merge them after checks."
+        ? "工作位置：你在这一步自己的工作区里改文件；b4dRoBot 检查通过后合并。"
+        : "Workspace: make changes in this step's own folder; b4dRoBot will merge them after checks."
       : context.language === "zh"
         ? "工作位置：你直接在群的工作文件夹里工作，改动立即生效。"
         : "Workspace: you work directly in the group's folder; changes take effect immediately.",

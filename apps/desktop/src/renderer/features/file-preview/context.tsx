@@ -1,4 +1,4 @@
-import { useRpc } from "@pibot/renderer-kit";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { createContext, useCallback, useEffect, useState } from "react";
 import type { SidePaneSlot } from "../side-pane/SidePane.tsx";
 import type { SidePaneControl } from "../side-pane/use-side-pane.ts";

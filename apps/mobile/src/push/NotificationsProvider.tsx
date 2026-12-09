@@ -1,4 +1,4 @@
-import type { EventPayloads } from "@pibot/protocol";
+import type { EventPayloads } from "@b4drobot/protocol";
 import { useGlobalSearchParams, usePathname, useRootNavigationState, useRouter } from "expo-router";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";

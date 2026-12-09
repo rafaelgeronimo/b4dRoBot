@@ -4,10 +4,10 @@ import {
   approvalFactText,
   approvalText,
   yoloNotCoveredText,
-} from "@pibot/client-core";
-import { type Approval, isPiManagerCategory } from "@pibot/protocol";
-import { approvalStyles as styles, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import { type Approval, isPiManagerCategory } from "@b4drobot/protocol";
+import { approvalStyles as styles, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import lively from "./lively.module.css";
 import own from "./manager-card.module.css";
@@ -21,8 +21,8 @@ type Decide = (
 ) => Promise<void>;
 
 /**
- * The default Pi's management, dispatch and repair cards (owner-approved look 2026-11-24): what changes,
- * row by row, and one "don't ask again" box that sets Pi's own level for that kind to always.
+ * The default RoBot's management, dispatch and repair cards (owner-approved look 2026-11-24): what changes,
+ * row by row, and one "don't ask again" box that sets RoBot's own level for that kind to always.
  */
 export function ManagerApprovalCard({
   approval,

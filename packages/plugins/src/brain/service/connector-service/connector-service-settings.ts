@@ -1,7 +1,7 @@
 // 高级 → 设置: an installed package's plain settings (a folder, a region, a client id) changed
 // after install. Secret settings keep their own replace flow and are never read or listed here.
 import { join } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 import {
   type ConnectorPreview,
   editablePluginSettings,

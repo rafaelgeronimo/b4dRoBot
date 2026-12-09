@@ -1,6 +1,6 @@
-import { hostPlatform, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import type { MethodResults } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { hostPlatform, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import type { MethodResults } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { skillError } from "./presentation.ts";
 import styles from "./skills.module.css";

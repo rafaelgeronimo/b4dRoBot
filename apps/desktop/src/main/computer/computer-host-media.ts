@@ -1,5 +1,5 @@
-import type { DisplayCapture, ImageCodec, RawImage } from "@pibot/computer";
-import { ComputerError } from "@pibot/computer";
+import type { DisplayCapture, ImageCodec, RawImage } from "@b4drobot/computer";
+import { ComputerError } from "@b4drobot/computer";
 import { desktopCapturer, nativeImage, screen } from "electron";
 
 /**

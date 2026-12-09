@@ -1,22 +1,22 @@
-// The default Pi hands a message or task to another Bot (a new topic of its own) or to a group (a
+// The default RoBot hands a message or task to another Bot (a new topic of its own) or to a group (a
 // new group topic, planned by its coordinator as usual). The receiver works under its own
-// permissions. Pi gets the topic immediately; the receipt follows the work independently.
+// permissions. RoBot gets the topic immediately; the receipt follows the work independently.
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import {
   type CapabilityContext,
   mainDirectRun,
   type ToolExecutor,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import type { DispatchModelNeeds } from "@pibot/protocol";
-import { BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import type { DispatchModelNeeds } from "@b4drobot/protocol";
+import { BotsRepo, SettingsRepo } from "@b4drobot/storage";
 import {
   PI_DISPATCHES_PER_TURN,
   type PiDispatchStatus,
   piManagerTools,
-} from "@pibot/teams-contract";
+} from "@b4drobot/teams-contract";
 import { type FollowedDispatch, PiDispatchesRepo } from "../../store/pi-dispatches.ts";
 import { dispatchModelError, recordDispatchModels } from "./dispatch-models.ts";
 import type { DispatchApproval } from "./dispatch-policy.ts";
@@ -151,7 +151,7 @@ export class DispatchFollower {
     this.start();
   }
 
-  /** Keeps receipts current after Pi's turn stopped waiting (and after a restart). */
+  /** Keeps receipts current after RoBot's turn stopped waiting (and after a restart). */
   start() {
     if (this.timer || this.stopped) return;
     this.timer = setInterval(() => {
@@ -249,8 +249,8 @@ export async function dispatchWork(
     return refusal(
       say(
         language,
-        "只有默认 Pi 在私聊里能派活",
-        "Only the default Pi can assign work, in its own chat",
+        "只有默认 RoBot 在私聊里能派活",
+        "Only the default RoBot can assign work, in its own chat",
       ),
     );
   const repo = new PiDispatchesRepo(ctx.db);
@@ -263,7 +263,7 @@ export async function dispatchWork(
       ),
     );
   const pi = new BotsRepo(ctx.db).get(context.botId);
-  if (!pi) return refusal("Pi unavailable");
+  if (!pi) return refusal("RoBot unavailable");
   const bot = kind === "bot" ? findBot(ctx.db, args.target) : undefined;
   const group = kind === "group" ? findGroup(ctx.db, args.target) : undefined;
   const target = bot ?? group;
@@ -277,7 +277,7 @@ export async function dispatchWork(
     );
   if (args.imageGeneration && bot?.category !== "image")
     return refusal(say(language, "请选择图片 Bot。", "Choose an image Bot."));
-  // Loop guard: Pi never hands work to itself, so nothing it sends can come back as its own turn.
+  // Loop guard: RoBot never hands work to itself, so nothing it sends can come back as its own turn.
   if (bot?.isMain)
     return refusal(say(language, "不能派活给你自己", "You cannot assign work to yourself"));
   if (group?.paused)
@@ -337,7 +337,7 @@ export async function dispatchWork(
   const id = randomUUID();
   const folderName = folder ? oneLine(ctx.redactor.redact(folder.name), 255) || "—" : undefined;
   const title = shortDispatchTitle(ctx.redactor.redact(args.title));
-  const topicTitle = say(language, `${title} · 来自 Pi`, `${title} · From Pi`);
+  const topicTitle = say(language, `${title} · 来自 RoBot`, `${title} · From RoBot`);
   const targetName = oneLine(ctx.redactor.redact(target.name), 200) || "—";
   const dispatchTopic = {
     title: topicTitle,
@@ -371,7 +371,7 @@ export async function dispatchWork(
   dispatchTopic.signal.throwIfAborted();
   repo.create({
     id,
-    piBotId: pi.id,
+    b4dRoBotId: pi.id,
     piRunId: context.runId,
     piMessageId: context.messageId,
     toolCallId: call.id,
@@ -474,7 +474,7 @@ export async function dispatchWork(
       botId: context.botId,
       runId: context.runId,
       kind: "pi.dispatched",
-      summary: "Pi assigned work / Pi 派了活",
+      summary: "RoBot assigned work / RoBot 派了活",
       detail: {
         actor: "automatic",
         reasonCode: kind === "bot" ? "dispatch_bot" : "dispatch_group",
@@ -494,7 +494,7 @@ export async function dispatchWork(
       }),
     );
   }
-  // Give fast failures a chance to reach the same receipt Pi reads before its next reply.
+  // Give fast failures a chance to reach the same receipt RoBot reads before its next reply.
   // Longer work still runs independently, and the tool returns a point-in-time status.
   const grace = Date.now() + 750;
   try {
@@ -540,7 +540,7 @@ export async function dispatchWork(
   const island =
     settings.liveIsland !== false &&
     (settings.liveIslandKinds?.includes(kind === "group" ? "group" : "chat") ?? true);
-  // Pi relays this to the person, who would otherwise expect the task to run without cards.
+  // RoBot relays this to the person, who would otherwise expect the task to run without cards.
   const commandsAsk =
     autoApprove && ctx.local.deps.platform === "win32" && settings.yoloUnisolatedCommands !== true;
   return {

@@ -6,8 +6,8 @@ import {
   isolationReasonText,
   isWindowsDirectRunApproval,
   isWindowsRunDisclosureFact,
-} from "@pibot/client-core";
-import type { Approval } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { Approval } from "@b4drobot/protocol";
 import { Pressable, Text, View } from "react-native";
 import { useLanguage, useLinkState, useSharedText, useText } from "../../runtime/context.tsx";
 import { mono, radius, space, type } from "../../theme/scale.ts";

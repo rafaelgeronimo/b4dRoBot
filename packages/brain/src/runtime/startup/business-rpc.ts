@@ -1,6 +1,6 @@
 import type { AsyncLocalStorage } from "node:async_hooks";
-import { AgentError, mapAgentError } from "@pibot/agent";
-import { ExecError } from "@pibot/execution";
+import { AgentError, mapAgentError } from "@b4drobot/agent";
+import { ExecError } from "@b4drobot/execution";
 import {
   type AcpAttachmentPort,
   type createPeer,
@@ -12,8 +12,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type RunOriginRecord,
-} from "@pibot/protocol-base";
-import { BotNameTakenError, ConversationsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotNameTakenError, ConversationsRepo } from "@b4drobot/storage";
 import {
   PI_SETTINGS_METHODS,
   type PiSettingsRpc,
@@ -45,7 +45,7 @@ interface StartupContext {
   requests: Set<Promise<unknown>>;
   backgroundPrefixes: string[];
   interactiveRequests: Set<Promise<unknown>>;
-  logger: import("@pibot/observability").Logger;
+  logger: import("@b4drobot/observability").Logger;
   peer: ReturnType<typeof createPeer<typeof KernelMethods, typeof KernelEvents>>;
 }
 
@@ -235,15 +235,15 @@ export function registerBusinessRpc<K extends keyof typeof KernelMethods>(
   ctx.peer.handle(
     method,
     invoke as (
-      params: import("@pibot/protocol-base").Params<typeof KernelMethods, K>,
+      params: import("@b4drobot/protocol-base").Params<typeof KernelMethods, K>,
       context: RpcRequestContext,
-    ) => Promise<import("@pibot/protocol-base").Result<typeof KernelMethods, K>>,
+    ) => Promise<import("@b4drobot/protocol-base").Result<typeof KernelMethods, K>>,
   );
   return invoke;
 }
 
-/** Route Pi's validated settings plans through the UI's registered RPC entry points. */
-export function piSettingsRpc(methods: import("@pibot/protocol-base").MethodTable) {
+/** Route RoBot's validated settings plans through the UI's registered RPC entry points. */
+export function piSettingsRpc(methods: import("@b4drobot/protocol-base").MethodTable) {
   const handlers = new Map<
     string,
     (params: unknown, context: RpcRequestContext) => Promise<unknown>

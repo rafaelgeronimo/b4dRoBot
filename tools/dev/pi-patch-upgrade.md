@@ -1,12 +1,12 @@
 # Upgrading pi with the add-only patches
 
-Pi Bot applies three upgrade-related patches. The `pi-coding-agent` patch is **add-only**
+b4dRoBot applies three upgrade-related patches. The `pi-coding-agent` patch is **add-only**
 (new files and `exports` keys) so it re-applies cleanly on new versions.
 
 | Package | What the patch adds |
 |---|---|
 | `@earendil-works/pi-coding-agent` | `dist/sdk.js` + `.d.ts` (headless SDK entry without `modes/*`), `dist/version.js` + `.d.ts`, `dist/truncate.js` + `.d.ts`, generated `dist/context-helpers.js` and `dist/async-session.js` with their declarations, and the five matching `exports` keys |
-| `@earendil-works/pi-ai` | OAuth GET/state check, Pi Bot callback page, and the `./env-api-keys` export |
+| `@earendil-works/pi-ai` | OAuth GET/state check, b4dRoBot callback page, and the `./env-api-keys` export |
 | `@google/genai` | Preserve errors carried by successful HTTP streams for every CJS/ESM/browser entry |
 
 ## Steps for a new pi version `X`
@@ -35,7 +35,7 @@ changing the generator's source hash for an SDK upgrade, verify the parser, cons
 and migration behavior against the new packaged SDK.
 
 ```sh
-node packages/agent/scripts/pi-async-session.ts --source packages/agent/node_modules/@earendil-works/pi-coding-agent --output .pibot-dev/async-session.js
+node packages/agent/scripts/pi-async-session.ts --source packages/agent/node_modules/@earendil-works/pi-coding-agent --output .b4drobot-dev/async-session.js
 ```
 
 Compare the generated files with the patched package. Recheck truncated and malformed JSONL,
@@ -51,7 +51,7 @@ JSON record and SDK migration/indexing can still run synchronously.
 生成命令（先用当前工作区精确安装包路径）：
 
 ```sh
-node packages/agent/scripts/pi-context-helpers.ts --source packages/agent/node_modules/@earendil-works/pi-coding-agent --output .pibot-dev/context-helpers.js
+node packages/agent/scripts/pi-context-helpers.ts --source packages/agent/node_modules/@earendil-works/pi-coding-agent --output .b4drobot-dev/context-helpers.js
 ```
 
 输出同时带三个源文件的 SHA256 与函数名清单，放入 add-only 补丁的 dist/context-helpers.js；重新安装后须与生成结果逐字一致，再用 ignored 探针对同输入比较上游 SDK 的 projection/token 返回值，核对入口零 import 和启动图不含 TUI/config。新版本或编译输出格式变化时生成器明确失败，需要重新核闭包，不能手工近似实现。SDK 装载器只做 dynamic import，复用 ESM 内置缓存，不另设 loaded/loading 全局。

@@ -1,6 +1,6 @@
-import type { KernelRegisterRpc, LocalService } from "@pibot/brain/orchestration-kit";
-import { RpcError } from "@pibot/protocol-base";
-import { RunsRepo } from "@pibot/storage";
+import type { KernelRegisterRpc, LocalService } from "@b4drobot/brain/orchestration-kit";
+import { RpcError } from "@b4drobot/protocol-base";
+import { RunsRepo } from "@b4drobot/storage";
 
 export function registerTaskRpc(handle: KernelRegisterRpc, local: LocalService) {
   const tasks = local.tasks;

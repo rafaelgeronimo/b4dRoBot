@@ -1,5 +1,5 @@
-import type { LocalToolDefinition } from "@pibot/agent";
-import type { PermissionLevels, SearchConfig } from "@pibot/protocol-base";
+import type { LocalToolDefinition } from "@b4drobot/agent";
+import type { PermissionLevels, SearchConfig } from "@b4drobot/protocol-base";
 import { capabilitiesPrompts } from "./prompts/capabilities.ts";
 
 export interface CapabilityFacts {

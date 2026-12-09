@@ -1,12 +1,12 @@
-import type { BrowserExtensionStatusSchema } from "@pibot/browser-contract";
+import type { BrowserExtensionStatusSchema } from "@b4drobot/browser-contract";
 import {
   type BrowserBlocked,
   type BrowserRules,
   browserPrivateNetworkHost,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import type { z } from "zod";
 import { approvedPrivateOrigin } from "./network.ts";
 import type { BrowserGuard } from "./types.ts";

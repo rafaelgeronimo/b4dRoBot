@@ -6,6 +6,8 @@ import { ReleaseVersionSchema } from "../bots/app-profile.ts";
  * because installing restarts the whole app, brain included.
  */
 export const DesktopUpdateReasonSchema = z.enum([
+  // This build has no update source, so it never checks.
+  "off",
   // Development run: nothing is installed, so there is nothing to replace.
   "dev",
   // Squirrel.Mac only accepts an update signed like the running app; an ad-hoc signature has no
@@ -69,10 +71,10 @@ export const DesktopUpdateActionSchema = z.strictObject({
 export type DesktopUpdateAction = z.infer<typeof DesktopUpdateActionSchema>["action"];
 
 /** Main -> renderer push channel and renderer -> main request channel. */
-export const DESKTOP_UPDATES_CHANNEL = "pibot:updates";
-export const DESKTOP_UPDATES_STATE_CHANNEL = "pibot:updates-state";
+export const DESKTOP_UPDATES_CHANNEL = "b4drobot:updates";
+export const DESKTOP_UPDATES_STATE_CHANNEL = "b4drobot:updates-state";
 
 /** Explicit application restart; separate from brain restart and update installation. */
-export const DESKTOP_RESTART_CHANNEL = "pibot:restart-app";
+export const DESKTOP_RESTART_CHANNEL = "b4drobot:restart-app";
 export const DesktopRestartRequestSchema = z.strictObject({ action: z.literal("restart") });
 export const DesktopRestartResultSchema = z.strictObject({ status: z.literal("requested") });

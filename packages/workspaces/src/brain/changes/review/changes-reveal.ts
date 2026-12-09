@@ -1,8 +1,8 @@
 import { lstat, realpath } from "node:fs/promises";
 import { isAbsolute, resolve } from "node:path";
-import { directoryIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { type MethodParams, RpcError, RpcErrorCodes } from "@pibot/workspaces-contract/full";
+import { directoryIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/workspaces-contract/full";
 import { changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import { turnFile } from "./changes-file.ts";

@@ -1,6 +1,6 @@
-import type { SidebarEntry, SidebarGroup } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button, IconTile, TextField } from "@pibot/ui";
+import type { SidebarEntry, SidebarGroup } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, IconTile, TextField } from "@b4drobot/ui";
 import { useState } from "react";
 import { Overlay } from "../workspace/Overlay.tsx";
 import { DeleteConversationDialog } from "../workspace/topics/DeleteConversationDialog.tsx";

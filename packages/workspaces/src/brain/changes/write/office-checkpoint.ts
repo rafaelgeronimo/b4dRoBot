@@ -2,14 +2,14 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, open, readdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { BeforeWrite, RunChangesPort, ToolRunContext } from "@pibot/brain/kit";
-import { checkpointParents, type ExecutionTarget, managedIdentity } from "@pibot/execution";
+import type { BeforeWrite, RunChangesPort, ToolRunContext } from "@b4drobot/brain/kit";
+import { checkpointParents, type ExecutionTarget, managedIdentity } from "@b4drobot/execution";
 import {
   type CheckpointRecord,
   FileCheckpointsRepo,
   RunFileChangesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 const LIMIT = 100 * 1024 * 1024;
 const BUDGET = 2 * 1024 * 1024 * 1024;

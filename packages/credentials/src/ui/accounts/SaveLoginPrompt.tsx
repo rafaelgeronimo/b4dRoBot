@@ -1,6 +1,12 @@
-import { type CredentialCapture, credentialSiteLabel } from "@pibot/credentials-contract/full";
-import { isKeychainError, KeychainErrorCard, useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { type CredentialCapture, credentialSiteLabel } from "@b4drobot/credentials-contract/full";
+import {
+  isKeychainError,
+  KeychainErrorCard,
+  useRpc,
+  useRpcEvent,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./credentials.module.css";
 import { useBrowserBots, useCredentialStatus } from "./use-credentials.ts";

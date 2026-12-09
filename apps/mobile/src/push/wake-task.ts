@@ -1,5 +1,5 @@
-import { resolveLanguage } from "@pibot/i18n";
-import { openPushRoute, unbase64 } from "@pibot/link";
+import { resolveLanguage } from "@b4drobot/i18n";
+import { openPushRoute, unbase64 } from "@b4drobot/link";
 import { getLocales } from "expo-localization";
 import * as Notifications from "expo-notifications";
 import * as TaskManager from "expo-task-manager";
@@ -11,7 +11,7 @@ import { readDisplayPrefs } from "../theme/display.tsx";
 import { readCredential } from "../transport/credential.ts";
 import { readNotifyPrefs } from "./prefs.ts";
 
-const TASK = "pibot-phone-wake-v1";
+const TASK = "b4drobot-phone-wake-v1";
 const Push = z.strictObject({ kind: z.literal("wake"), id: z.string().max(1024) });
 const Ticket = z.strictObject({ id: z.string().uuid(), expires: z.string() });
 /** Installed from the entry module, including when Expo launches JS without mounting React. */

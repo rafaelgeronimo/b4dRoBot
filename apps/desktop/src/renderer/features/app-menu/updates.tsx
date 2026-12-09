@@ -1,5 +1,5 @@
-import type { DesktopUpdateAction, DesktopUpdateState, MethodResults } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import type { DesktopUpdateAction, DesktopUpdateState, MethodResults } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import {
   createContext,
   type ReactNode,
@@ -46,7 +46,7 @@ export function UpdatesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let pushed = false,
       alive = true;
-    const bridge = window.pibot.updates;
+    const bridge = window.b4drobot.updates;
     // Every change is pushed; request replies could arrive after a newer push, so only the
     // initial read uses one, and only until the first push.
     const off = bridge.onState((next) => {
@@ -67,7 +67,7 @@ export function UpdatesProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const run = useCallback((action: DesktopUpdateAction) => {
-    void window.pibot.updates.run(action).then(
+    void window.b4drobot.updates.run(action).then(
       () => setBridgeFailed(false),
       () => setBridgeFailed(true),
     );

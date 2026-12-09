@@ -1,5 +1,5 @@
-import type { createTranslator } from "@pibot/i18n";
-import { type Approval, credentialSiteLabel, type RoutinePreauthInput } from "@pibot/protocol";
+import type { createTranslator } from "@b4drobot/i18n";
+import { type Approval, credentialSiteLabel, type RoutinePreauthInput } from "@b4drobot/protocol";
 import { approvalFactText } from "./facts.ts";
 
 /**

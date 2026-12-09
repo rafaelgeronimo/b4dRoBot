@@ -4,19 +4,19 @@ import type {
   ConnectorDiagnostics,
   ConnectorSourceDetails,
   MethodResults,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   CONNECTOR_STARTUP_MAX_SECONDS,
   ConnectorStartupWaitSchema,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   SettingsFold,
   SettingsLine,
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { type ReactNode, useId, useState } from "react";
 import { ConnectorNetworkEditor } from "../ConnectorNetworkEditor.tsx";
 import { ConnectorSandboxSection } from "../ConnectorSandbox.tsx";

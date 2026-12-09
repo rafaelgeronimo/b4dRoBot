@@ -1,4 +1,4 @@
-import { type ToolPaths, toolGroupSummary, toolSteps } from "@pibot/client-core";
+import { type ToolPaths, toolGroupSummary, toolSteps } from "@b4drobot/client-core";
 import {
   ComputerRunNotice,
   isComputerTool,
@@ -8,10 +8,10 @@ import {
   stepReason,
   useComputerStates,
   useRunSteps,
-} from "@pibot/computer-use/ui";
-import type { Approval, Message, ToolCallRecord } from "@pibot/protocol";
-import { approvalStyles as styles, useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+} from "@b4drobot/computer-use/ui";
+import type { Approval, Message, ToolCallRecord } from "@b4drobot/protocol";
+import { approvalStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useEffect, useId, useState } from "react";
 import { BackgroundLine } from "../status/BackgroundLine.tsx";
 import { SandboxBlockLine, useSandboxNotices } from "../status/SandboxNotices.tsx";

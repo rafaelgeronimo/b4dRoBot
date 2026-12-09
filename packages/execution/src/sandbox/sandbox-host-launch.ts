@@ -62,7 +62,7 @@ export async function prepareSandboxHost(options: {
   const dir =
     parent.length + 8 + SOCKET_NAME_ROOM <= SOCKET_PATH_LIMIT
       ? await mkdtemp(join(parent, "h"))
-      : await mkdtemp(join(await realpath("/tmp"), "pibot-srt-"));
+      : await mkdtemp(join(await realpath("/tmp"), "b4drobot-srt-"));
   const env: NodeJS.ProcessEnv = {
     PATH: sandboxLauncherPath(process.platform),
     HOME: options.systemHome,
@@ -71,7 +71,7 @@ export async function prepareSandboxHost(options: {
     TMPDIR: dir,
   };
   return {
-    // The separately signed helper Node, never Pi Bot's own executable.
+    // The separately signed helper Node, never b4dRoBot's own executable.
     executable: childNodeRuntime().executable,
     args: options.args ?? [options.scriptPath ?? hostScript()],
     env,

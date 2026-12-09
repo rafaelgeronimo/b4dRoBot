@@ -1,6 +1,6 @@
-import { emptyActivity, replyReceiptPositions } from "@pibot/client-core";
-import { BotAvatar } from "@pibot/renderer-kit";
-import { Button, Card } from "@pibot/ui";
+import { emptyActivity, replyReceiptPositions } from "@b4drobot/client-core";
+import { BotAvatar } from "@b4drobot/renderer-kit";
+import { Button, Card } from "@b4drobot/ui";
 import { type ComponentProps, Fragment } from "react";
 import { MessageExecutionCards } from "../../execution/MessageExecutionCards.tsx";
 import { MessageMemoryNotices } from "../../workspace/memory/MemoryNotices.tsx";

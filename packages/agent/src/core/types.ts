@@ -13,10 +13,10 @@ import type {
   PermissionLevels,
   ResolvedCustomModel,
   ThinkingLevel,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { AgentNetwork } from "../network/network.ts";
 
-export type { AgentErrorCode, ModelInfo } from "@pibot/protocol-base";
+export type { AgentErrorCode, ModelInfo } from "@b4drobot/protocol-base";
 export type CustomProviderConfig = Omit<CustomProvider, "id" | "apiKey"> & { id: string };
 
 export interface ProviderCatalogEntry {
@@ -147,7 +147,7 @@ export interface CacheDiagnostic {
   /** type/role of the last three input items. */
   tail: string[];
   /**
-   * Indices of Pi Bot's runtime state items. Append-only (Responses APIs): earlier
+   * Indices of b4dRoBot's runtime state items. Append-only (Responses APIs): earlier
    * indices stay put and a new one appears only when the state changed mid-run.
    */
   states: number[];
@@ -275,11 +275,11 @@ export interface PromptContext {
   routineSummary?: string;
   routineResume?: string;
   /**
-   * Pi Bot's note on a run the user resumed after a restart cut it off: that it was
+   * b4dRoBot's note on a run the user resumed after a restart cut it off: that it was
    * interrupted and which calls have an unknown outcome (tool names and classes only).
    */
   runResume?: string;
-  /** Pi Bot's own run ledger facts (output folder, previous period, earlier attempts). */
+  /** b4dRoBot's own run ledger facts (output folder, previous period, earlier attempts). */
   routineLedger?: string;
   group?: {
     /** Fixed lines (safety notice, identity); never trimmed. */
@@ -442,12 +442,12 @@ export interface LocalToolResult {
     /** Program metadata only; never extracted from a text result. */
     errorCode?: string;
     /** Program-owned recovery action surfaced directly on the tool step. */
-    settingsAction?: import("@pibot/protocol-base").ToolSettingsAction;
+    settingsAction?: import("@b4drobot/protocol-base").ToolSettingsAction;
     /** Fixed execution check, distinct from the outcome of the dispatched operation. */
     executionCheck?: ExecutionCheckCode;
     userRejected?: boolean;
     resultCount?: number | null;
-    open_topic?: import("@pibot/protocol-base").OpenTopicAction;
+    open_topic?: import("@b4drobot/protocol-base").OpenTopicAction;
     fallback?: "browser";
     fallbackReason?: "http_status" | "anti_bot_page" | "js_required";
   };
@@ -461,7 +461,7 @@ export interface LocalToolDefinition {
   parameters: Record<string, unknown>;
   /** The brain selected a connector implementation for this stable capability tool. */
   capabilityImplementation?: {
-    capabilityId: import("@pibot/protocol-base").CapabilityId;
+    capabilityId: import("@b4drobot/protocol-base").CapabilityId;
     connectorId: string;
   };
   loadGroup?: { id: string; description: string };
@@ -706,7 +706,7 @@ export interface AgentRuntime {
   /**
    * The model description a paired phone needs to stream this model itself (pi-ai's own
    * fields, no credential). Undefined when the model is not usable now or its API is not one the
-   * phone runtime has (`@pibot/agent/portable`).
+   * phone runtime has (`@b4drobot/agent/portable`).
    */
   portableModel?(providerId: string, modelId: string): Promise<PortableModelDescriptor | undefined>;
   /** Same eligibility as portableModel, indexed by model id for one provider catalog read. */

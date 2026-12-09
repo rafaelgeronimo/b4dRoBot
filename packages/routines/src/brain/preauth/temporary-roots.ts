@@ -1,4 +1,4 @@
-import type { WorkspaceSnapshot } from "@pibot/protocol";
+import type { WorkspaceSnapshot } from "@b4drobot/protocol";
 
 /**
  * The boundary a routine's consent is compared with and stored as, without the read-only folders

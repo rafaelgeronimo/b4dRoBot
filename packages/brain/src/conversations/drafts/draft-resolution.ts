@@ -1,4 +1,4 @@
-import { effectiveLevel } from "@pibot/policy";
+import { effectiveLevel } from "@b4drobot/policy";
 import {
   ConnectorCallError,
   ConnectorNetworkBlockedError,
@@ -7,8 +7,8 @@ import {
   type DraftView,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { type DraftPayload, type DraftsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { type DraftPayload, type DraftsRepo, transaction } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import { externalRequest } from "../../core/external-request.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";

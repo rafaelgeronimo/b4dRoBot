@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-export const NODE_HELPER_IDENTIFIER = "app.pibot.node-helper";
+export const NODE_HELPER_IDENTIFIER = "app.b4drobot.node-helper";
 
 /**
  * Option a: the helper Node gets its own code identity (identifier, hardened runtime,
- * its own entitlements), so the keychain never treats it as Pi Bot even when one certificate signs
+ * its own entitlements), so the keychain never treats it as b4dRoBot even when one certificate signs
  * both. Signed after electron-builder's pass and before the bundle is sealed again.
  */
 export async function signNodeHelper(
@@ -39,7 +39,7 @@ export async function signNodeHelper(
   return helper;
 }
 
-/** The helper is signed separately from Pi Bot: another identifier, no Pi Bot entitlements. */
+/** The helper is signed separately from b4dRoBot: another identifier, no b4dRoBot entitlements. */
 export async function verifyNodeHelper(app: string, native: boolean) {
   const helper = join(app, "Contents", "Resources", "bin", "node");
   const { stderr } = await run("/usr/bin/codesign", ["-dvv", "--entitlements", ":-", helper], {

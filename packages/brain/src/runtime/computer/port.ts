@@ -1,5 +1,5 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { PolicyResult } from "@pibot/policy";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { PolicyResult } from "@b4drobot/policy";
 import type {
   Approval,
   ComputerApp,
@@ -10,8 +10,8 @@ import type {
   ComputerStepPage,
   ComputerStepResult,
   Grant,
-} from "@pibot/protocol-base";
-import type { AuditRepo, GrantsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { AuditRepo, GrantsRepo } from "@b4drobot/storage";
 import type { ApprovalService } from "../../core/approvals.ts";
 import type { LocalDependencies, ToolRunContext } from "../../core/local-types.ts";
 import type { ComputerInput } from "./input.ts";
@@ -50,7 +50,7 @@ export interface ComputerStepInput {
   stage: "background" | "foreground";
   target: string;
   result: ComputerStepResult;
-  image?: import("@pibot/protocol-base").ImageContent;
+  image?: import("@b4drobot/protocol-base").ImageContent;
   action?: ComputerStepAction;
   page?: ComputerStepPage;
   handoff?: ComputerStepHandoff;
@@ -61,7 +61,7 @@ export interface ComputerRuntime {
     context: ComputerRunContext,
   ):
     | import("../../core/host-call.ts").HostCall<
-        typeof import("@pibot/protocol-base").HostComputerMethods
+        typeof import("@b4drobot/protocol-base").HostComputerMethods
       >
     | undefined;
   releaseComputerHost(runId: string): void;
@@ -101,13 +101,13 @@ export interface ComputerRuntime {
   /** Record a non-rememberable computer operation (e.g. coordinates) during a routine's first run. */
   recordNonRememberable?(
     context: ComputerRunContext,
-    op: import("@pibot/protocol-base").RoutineNonRememberableOp,
+    op: import("@b4drobot/protocol-base").RoutineNonRememberableOp,
   ): void;
   /** Record a computer step blocked when its approval timed out in a routine run. */
   recordBlockedStep?(
     context: ComputerRunContext,
     step: Omit<
-      import("@pibot/protocol-base").RoutineBlockedStep,
+      import("@b4drobot/protocol-base").RoutineBlockedStep,
       "id" | "status" | "rerunRoutineRunId" | "resolvedAt"
     >,
   ): void;

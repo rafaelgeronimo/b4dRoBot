@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { type Peer, useAction, useRpc, waitRpc } from "@pibot/renderer-kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { type Peer, useAction, useRpc, waitRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function routineError(error: unknown) {

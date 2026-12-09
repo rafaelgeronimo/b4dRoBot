@@ -39,7 +39,7 @@ export function buildWeComTemplateCard(
   message: OutboundMessage,
   taskId: string,
 ): Record<string, unknown> {
-  const name = senderName(message) ?? "Pi";
+  const name = senderName(message) ?? "RoBot";
   const plain = markdownToPlain(message.markdown).trim();
   const lines = plain.split("\n").filter((line) => line.trim().length > 0);
   const title = (message.card?.title ?? lines[0] ?? name).slice(0, 64);
@@ -48,7 +48,7 @@ export function buildWeComTemplateCard(
   const buttons = (message.buttons ?? []).flat();
   // A switch card can have six command buttons plus two navigation buttons. Keep both
   // navigation buttons within WeCom's six-button limit.
-  const navigation = buttons.filter((b) => b.data === "im:/switch" || b.data === "im:/pi");
+  const navigation = buttons.filter((b) => b.data === "im:/switch" || b.data === "im:/robot");
   const flatButtons = navigation.length
     ? [
         ...buttons.filter((b) => !navigation.includes(b)).slice(0, 6 - navigation.length),

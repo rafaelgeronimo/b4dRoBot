@@ -1,6 +1,6 @@
 // Keep implicit Windows approval tied to the same paths and permissions as file tools.
 import { win32 } from "node:path";
-import type { ApprovalFact } from "@pibot/protocol-base";
+import type { ApprovalFact } from "@b4drobot/protocol-base";
 import {
   literalWindowsReadCommand,
   windowsLiteralPath,

@@ -153,7 +153,7 @@ export const ConnectorConfirmationModeSchema = z.enum(["read_write", "always_ask
 export type ConnectorConfirmationMode = z.infer<typeof ConnectorConfirmationModeSchema>;
 
 /**
- * The only reading of a connection's confirmation mode. Policy (`@pibot/policy`
+ * The only reading of a connection's confirmation mode. Policy (`@b4drobot/policy`
  * re-exports this with the request builder), YOLO, routine pre-authorization, routine triggers,
  * "always do this" grants and the draft card all ask it, so no path can forget a mode.
  *

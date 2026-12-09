@@ -1,4 +1,4 @@
-import { useSettings } from "@pibot/renderer-kit";
+import { useSettings } from "@b4drobot/renderer-kit";
 import { type RefObject, useLayoutEffect } from "react";
 
 function resize(input: HTMLTextAreaElement) {

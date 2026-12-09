@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/plugin-image-inspiration",
+  "name": "@b4drobot/plugin-image-inspiration",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "scripts": {
@@ -13,6 +13,6 @@
     "build:refresh": "pnpm run fetch-data && pnpm run build"
   },
   "dependencies": {
-    "@pibot/plugin-sdk": "workspace:0.0.0"
+    "@b4drobot/plugin-sdk": "workspace:0.0.0"
   }
 }

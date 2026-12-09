@@ -98,7 +98,7 @@ export async function openPhoneRunnerSession(options: {
   };
   try {
     return await firstConnection<{
-      port: import("@pibot/protocol-base").Port;
+      port: import("@b4drobot/protocol-base").Port;
       signal: AbortSignal;
       path: "lan" | "punched" | "relay";
       close(): Promise<void>;

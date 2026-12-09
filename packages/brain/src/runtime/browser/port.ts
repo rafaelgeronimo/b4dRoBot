@@ -1,5 +1,5 @@
-import type { Logger } from "@pibot/observability";
-import type { PolicyResult } from "@pibot/policy";
+import type { Logger } from "@b4drobot/observability";
+import type { PolicyResult } from "@b4drobot/policy";
 import type {
   BrowserHostMethods,
   BrowserPage,
@@ -12,19 +12,19 @@ import type {
   HostBrowserView,
   PermissionsSettings,
   WorkspaceSnapshot,
-} from "@pibot/protocol-base";
-import type { BrowserToolInput } from "@pibot/tools/runtime";
+} from "@b4drobot/protocol-base";
+import type { BrowserToolInput } from "@b4drobot/tools/runtime";
 import type { HostCall } from "../../core/host-call.ts";
 /** Host port behind the overlay, injected through `BrainHost.browserView`. */
 export interface BrowserViewHost {
   scoped?(groupId: string): BrowserViewHost;
   clearGroupData?(groupId: string): Promise<void>;
   debug?(
-    params: import("@pibot/protocol-base").KernelHostParams["host.browser.view.debug"],
-  ): Promise<import("@pibot/protocol-base").BrowserDiagnostics>;
+    params: import("@b4drobot/protocol-base").KernelHostParams["host.browser.view.debug"],
+  ): Promise<import("@b4drobot/protocol-base").BrowserDiagnostics>;
   inspectPoint?(
-    params: import("@pibot/protocol-base").KernelHostParams["host.browser.view.inspectPoint"],
-  ): Promise<import("@pibot/protocol-base").BrowserElementSummary>;
+    params: import("@b4drobot/protocol-base").KernelHostParams["host.browser.view.inspectPoint"],
+  ): Promise<import("@b4drobot/protocol-base").BrowserElementSummary>;
   state(botId: string): Promise<HostBrowserView>;
   visible(botId: string, visible: boolean, display?: BrowserViewDisplay): Promise<HostBrowserView>;
   /** `window: false` keeps the page hidden on the computer. */
@@ -125,8 +125,8 @@ export interface BrowserEnvironment {
   googleCompat: { enabled(scope: { botId: string } | { groupId: string }): boolean };
   /** Private/intranet origins a person allowed for one run. */
   privateNetwork: { origins(runId: string): string[] };
-  /** Pi Bot's own active LAN service endpoints that stay hard-denied in the browser host. */
-  pibotServiceEndpoints?(): readonly { host: string; port: number }[];
+  /** b4dRoBot's own active LAN service endpoints that stay hard-denied in the browser host. */
+  b4drobotServiceEndpoints?(): readonly { host: string; port: number }[];
   /** The user's setting "use my own browser first" (absent = yes). */
   userBrowser: { preferred(): boolean };
 }
@@ -192,6 +192,6 @@ export type BrowserActionInput = BrowserToolInput;
 export interface BrowserActionResult {
   page?: BrowserPage;
   text: string;
-  image?: import("@pibot/protocol-base").ImageContent;
+  image?: import("@b4drobot/protocol-base").ImageContent;
   localFile?: { relativePath: string; extension: string };
 }

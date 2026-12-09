@@ -2,14 +2,14 @@ import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypt
 import type { BigIntStats } from "node:fs";
 import { lstat, opendir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { fileIdentityKey } from "@pibot/execution";
+import { fileIdentityKey } from "@b4drobot/execution";
 import {
   type Group,
   type KernelMethodParams,
   type KernelMethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { abortable } from "../../core/abort.ts";
 import type { LocalService } from "../../local-service.ts";

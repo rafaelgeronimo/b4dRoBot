@@ -1,5 +1,5 @@
 // Lets users choose the browser route and check the extension connection.
-import type { BrowserExtensionStatusSchema } from "@pibot/protocol";
+import type { BrowserExtensionStatusSchema } from "@b4drobot/protocol";
 import {
   SettingsPage,
   SettingsRow,
@@ -9,8 +9,8 @@ import {
   useRpcEvent,
   useT,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import type { z } from "zod";
 import { browserExtensionStores } from "../../app/browser-extension-store.ts";

@@ -4,9 +4,9 @@ import {
   memoryGraphLayout,
   memoryGraphRadius,
   memoryGraphTone,
-} from "@pibot/client-core";
-import type { MemoryGraphEdge, MemoryGraphNode } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+} from "@b4drobot/client-core";
+import type { MemoryGraphEdge, MemoryGraphNode } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./memory-graph.module.css";
 

@@ -1,5 +1,5 @@
-import type { AgentRuntime } from "@pibot/agent";
-import { canonicalImageModelId, type ImageMode, RpcError } from "@pibot/images-contract/full";
+import type { AgentRuntime } from "@b4drobot/agent";
+import { canonicalImageModelId, type ImageMode, RpcError } from "@b4drobot/images-contract/full";
 
 export async function requireImageModel(
   agent: AgentRuntime,

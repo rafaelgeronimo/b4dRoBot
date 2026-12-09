@@ -1,4 +1,4 @@
-import { UnsafeSandboxEnvironmentError } from "@pibot/execution/host-environment";
+import { UnsafeSandboxEnvironmentError } from "@b4drobot/execution/host-environment";
 
 import { isRunnerMessageCode, type RunnerMessageCode, runnerMessages } from "./messages.ts";
 

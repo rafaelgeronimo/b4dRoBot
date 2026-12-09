@@ -1,4 +1,4 @@
-import type { Group } from "@pibot/protocol-base";
+import type { Group } from "@b4drobot/protocol-base";
 import type { GroupService } from "./group-service.ts";
 
 const HELD = new Set(["pending", "ready", "starting"]);

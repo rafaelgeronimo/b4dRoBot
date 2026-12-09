@@ -1,4 +1,4 @@
-import { type Peer, useRpc, useRpcEvent, useT, waitRpc } from "@pibot/renderer-kit";
+import { type Peer, useRpc, useRpcEvent, useT, waitRpc } from "@b4drobot/renderer-kit";
 import {
   invalidReasonKey,
   operationText,
@@ -6,8 +6,8 @@ import {
   useRoutineAction,
   useRoutineNavigation,
   useRoutineRefresh,
-} from "@pibot/routines/ui";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/routines/ui";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useId, useState } from "react";
 import { FoldHeading } from "../FoldHeading.tsx";
 import styles from "./permissions.module.css";

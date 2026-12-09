@@ -1,4 +1,4 @@
-import type { OfficeFormat, OfficeLocator } from "@pibot/protocol-base";
+import type { OfficeFormat, OfficeLocator } from "@b4drobot/protocol-base";
 import { DOC_REL, type OfficePackage, STRICT_REL } from "./package.ts";
 import { headingResolver } from "./word/headings.ts";
 import { attribute, type Element, elements, leafText, type XmlPart } from "./xml.ts";

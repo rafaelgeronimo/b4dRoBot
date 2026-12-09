@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol-base";
+import type { Port } from "@b4drobot/protocol-base";
 import { LinkError } from "../core/bytes.ts";
 import {
   ROOM_PERIOD_MS,

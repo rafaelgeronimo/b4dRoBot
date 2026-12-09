@@ -1,6 +1,6 @@
-import { ProfileBrowser } from "@pibot/browser/ui";
-import { ProfileComputer } from "@pibot/computer-use/ui";
-import { useT } from "@pibot/renderer-kit";
+import { ProfileBrowser } from "@b4drobot/browser/ui";
+import { ProfileComputer } from "@b4drobot/computer-use/ui";
+import { useT } from "@b4drobot/renderer-kit";
 import { usePermissions } from "../../settings/permissions/use-permissions.ts";
 import {
   PermissionActivity,

@@ -1,5 +1,5 @@
-import type { BackgroundCommand } from "@pibot/protocol-base";
-import { backgroundCompletionTrigger } from "@pibot/storage";
+import type { BackgroundCommand } from "@b4drobot/protocol-base";
+import { backgroundCompletionTrigger } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 export type CompletionRow = Omit<BackgroundCommand, "ports" | "portsVisible">;

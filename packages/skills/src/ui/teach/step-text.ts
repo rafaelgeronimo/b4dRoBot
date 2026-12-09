@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcError, RpcErrorCodes, type TeachStep } from "@pibot/skills-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcError, RpcErrorCodes, type TeachStep } from "@b4drobot/skills-contract/full";
 
 type T = (key: TranslationKey, values?: Record<string, string | number>) => string;
 

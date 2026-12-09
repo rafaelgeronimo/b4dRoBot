@@ -9,8 +9,8 @@ import {
   type HostBrowserRemoteFrame,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/browser-contract/full";
+import type { Logger } from "@b4drobot/observability";
 import type { BotBrowser, BotBrowsers, BrowserFrame } from "../index.ts";
 
 /**

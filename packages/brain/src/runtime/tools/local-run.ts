@@ -2,7 +2,7 @@ import {
   automaticOutsidePatterns,
   OUTSIDE_SANDBOX_REASON,
   OUTSIDE_WRITE_REASON,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import { ToolTimer } from "../../core/tool-timing.ts";
 import { observeProjectNotes } from "../notes/project-notes-observe.ts";
 import { commandHandleEnvironment, validateCommandHandles } from "./browser/secret-handles.ts";
@@ -47,8 +47,8 @@ import type {
   LocalToolPorts,
   LocalToolResult,
   ToolSetSnapshot,
-} from "@pibot/agent";
-import { mapAgentError } from "@pibot/agent";
+} from "@b4drobot/agent";
+import { mapAgentError } from "@b4drobot/agent";
 import {
   ExecError,
   type ExecutionTarget,
@@ -56,8 +56,13 @@ import {
   rememberableSystemService,
   type SandboxBlock,
   samePathSpelling,
-} from "@pibot/execution";
-import { containsPath, type Platform, type PolicyResult, soleInvokedProgram } from "@pibot/policy";
+} from "@b4drobot/execution";
+import {
+  containsPath,
+  type Platform,
+  type PolicyResult,
+  soleInvokedProgram,
+} from "@b4drobot/policy";
 import {
   type AuditDetail,
   CAPABILITIES,
@@ -65,15 +70,15 @@ import {
   officeRenderOutputPath,
   RpcError,
   type ToolStatus,
-} from "@pibot/protocol-base";
-import { BotsRepo, SettingsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, SettingsRepo, transaction } from "@b4drobot/storage";
 import type {
   BrowserToolPort,
   PreparedToolView,
   ToolCallView,
   ToolRuntime,
-} from "@pibot/tools/runtime";
-import { RunWebCache } from "@pibot/tools/web";
+} from "@b4drobot/tools/runtime";
+import { RunWebCache } from "@b4drobot/tools/web";
 import { extractAttachment } from "../../conversations/attachments/extract-attachment.ts";
 import { redactAiConfig } from "../../core/ai-config-redaction.ts";
 import { collaborationRefusal } from "../../core/assignment-refusal.ts";
@@ -222,7 +227,7 @@ export class LocalRun implements ToolRuntime {
   constructor(
     readonly local: LocalService,
     readonly context: ToolRunContext,
-    private readonly connectionCommand?: import("@pibot/protocol-base").ConnectorCommand,
+    private readonly connectionCommand?: import("@b4drobot/protocol-base").ConnectorCommand,
   ) {
     context.toolTiming = (id) => this.timing(id);
     context.sandboxBlocks ??= new SandboxBlockRegistry();
@@ -983,7 +988,7 @@ export class LocalRun implements ToolRuntime {
           runPermissionScope(this.local, this.context),
         );
   }
-  /** Programs Pi Bot installed for this Bot's skills; best-effort, never blocks the command. */
+  /** Programs b4dRoBot installed for this Bot's skills; best-effort, never blocks the command. */
   async commandSkillToolIds(signal: AbortSignal) {
     if (this.remote || !this.local.skills?.toolIds) return undefined;
     try {
@@ -1027,7 +1032,7 @@ export class LocalRun implements ToolRuntime {
     return runPermissionScope(this.local, this.context);
   }
   commandPrivateHosts() {
-    // Windows and runners have no Pi Bot sandbox proxy here; policy never asks for them either.
+    // Windows and runners have no b4dRoBot sandbox proxy here; policy never asks for them either.
     if (this.remote || this.local.deps.platform === "win32") return [];
     return this.local.privateNetwork.hosts(this.context.runId);
   }
@@ -1748,7 +1753,7 @@ export class LocalRun implements ToolRuntime {
     }
   }
   /**
-   * A step Pi Bot itself starts in this run (the automatic check). It takes exactly the
+   * A step b4dRoBot itself starts in this run (the automatic check). It takes exactly the
    * path of a model's tool call — the same gate, card, YOLO, write lock, execution, audit and
    * step record — so there is no second way to run a command.
    */

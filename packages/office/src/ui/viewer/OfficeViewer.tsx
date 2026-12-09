@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { StatusDot } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { StatusDot } from "@b4drobot/ui";
 import type { DocxViewer } from "@silurus/ooxml/docx";
 import type { PptxViewer } from "@silurus/ooxml/pptx";
 import type { XlsxSheetViewer } from "@silurus/ooxml/xlsx";

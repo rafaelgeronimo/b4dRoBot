@@ -1,34 +1,34 @@
 // Assembles the Simplified Chinese strings for the shared interface.
-import { botBrowserZh, browserDebugZh } from "@pibot/browser-contract/i18n";
-import { channelsZh } from "@pibot/channels-contract/i18n";
+import { botBrowserZh, browserDebugZh } from "@b4drobot/browser-contract/i18n";
+import { channelsZh } from "@b4drobot/channels-contract/i18n";
 import {
   computerGuardZh,
   computerHandoffZh,
   computerUseZh,
-} from "@pibot/computer-use-contract/i18n";
-import { credentialsZh, secretZh } from "@pibot/credentials-contract/i18n";
-import { externalAgentsZh } from "@pibot/external-agents-contract/i18n";
-import { mediaZh } from "@pibot/images-contract/i18n";
-import { providersZh } from "@pibot/models-contract/i18n";
-import { officeZh } from "@pibot/office-contract/i18n";
+} from "@b4drobot/computer-use-contract/i18n";
+import { credentialsZh, secretZh } from "@b4drobot/credentials-contract/i18n";
+import { externalAgentsZh } from "@b4drobot/external-agents-contract/i18n";
+import { mediaZh } from "@b4drobot/images-contract/i18n";
+import { providersZh } from "@b4drobot/models-contract/i18n";
+import { officeZh } from "@b4drobot/office-contract/i18n";
 import {
   connectionDrawerZh,
   connectionsZh,
   connectorsZh,
   knowledgeZh,
-} from "@pibot/plugins-contract/i18n";
-import { remoteZh } from "@pibot/remote-contract/i18n";
-import { routineProposalsZh, routinesZh } from "@pibot/routines-contract/i18n";
-import { skillsZh, teachZh, workflowsZh } from "@pibot/skills-contract/i18n";
+} from "@b4drobot/plugins-contract/i18n";
+import { remoteZh } from "@b4drobot/remote-contract/i18n";
+import { routineProposalsZh, routinesZh } from "@b4drobot/routines-contract/i18n";
+import { skillsZh, teachZh, workflowsZh } from "@b4drobot/skills-contract/i18n";
 import {
   builtinZh,
   piHealthZh,
   piManagerZh,
   piSettingsZh,
   teamsZh,
-} from "@pibot/teams-contract/i18n";
-import { videoZh } from "@pibot/videos-contract/i18n";
-import { changesZh, managedResourcesZh } from "@pibot/workspaces-contract/i18n";
+} from "@b4drobot/teams-contract/i18n";
+import { videoZh } from "@b4drobot/videos-contract/i18n";
+import { changesZh, managedResourcesZh } from "@b4drobot/workspaces-contract/i18n";
 import { mergeTranslations } from "./merge-translations.ts";
 import { activityZh } from "./sections/activity.ts";
 import { activityPlainZh } from "./sections/activity-plain.ts";
@@ -74,7 +74,7 @@ import { workspaceZh } from "./sections/workspace.ts";
 import { yoloZh } from "./sections/yolo.ts";
 
 const common = {
-  "app.name": "Pi Bot",
+  "app.name": "b4dRoBot",
   "common.back": "上一步",
   "common.continue": "继续",
   "common.getStarted": "开始使用",
@@ -119,17 +119,18 @@ const common = {
   "chatFont.small": "小",
   "chatFont.medium": "中",
   "chatFont.large": "大",
-  "welcome.title": "认识一下 Pi Bot",
+  "welcome.title": "认识一下 b4dRoBot",
   "welcome.subtitle": "你的 Bot 团队，在你自己的电脑上干活",
   "welcome.progress": "第 {step} 步，共 {total} 步",
   "welcome.value.team.title": "一群 Bot 帮你干活",
-  "welcome.value.team.body": "先和 Pi 聊起来；之后可以在侧栏新建更多 Bot、拉群聊，让它们分工干活。",
+  "welcome.value.team.body":
+    "先和 RoBot 聊起来；之后可以在侧栏新建更多 Bot、拉群聊，让它们分工干活。",
   "welcome.value.local.title": "在你自己的电脑上",
   "welcome.value.local.body": "聊天记录和设置留在本机。使用在线模型时，消息会发送给你选择的厂商。",
   "welcome.value.approval.title": "要动手时先问你",
   "welcome.value.approval.body":
     "列目录、读写文件、运行命令和读网页时按权限设置处理，需要时会先问你。",
-  "welcome.model.title": "Pi 用哪个模型",
+  "welcome.model.title": "RoBot 用哪个模型",
   "welcome.model.subtitle": "之后可以在设置里更换。",
   "welcome.model.route": "模型来源",
   "welcome.model.recommended": "推荐 · OpenRouter",
@@ -173,15 +174,15 @@ const common = {
   "welcome.computer.title": "系统权限",
   "welcome.computer.body": "让 Bot 能操作电脑上的应用；每次操作仍按权限设置确认。",
   "welcome.computer.later": "稍后再说",
-  "welcome.computer.restartHint": "开启屏幕录制后，如果仍未生效，请重启 Pi Bot。",
-  "welcome.computer.restart": "重启 Pi Bot",
-  "welcome.computer.restartFailed": "没能重启 Pi Bot，请完全退出后重新打开。",
+  "welcome.computer.restartHint": "开启屏幕录制后，如果仍未生效，请重启 b4dRoBot。",
+  "welcome.computer.restart": "重启 b4dRoBot",
+  "welcome.computer.restartFailed": "没能重启 b4dRoBot，请完全退出后重新打开。",
   "welcome.pi.title": "认识你的主 Bot",
   "welcome.pi.subtitle":
-    "Pi 是你的主 Bot。先聊聊你的想法；之后可以在侧栏新建更多 Bot、拉群聊或设置例行任务。",
+    "RoBot 是你的主 Bot。先聊聊你的想法；之后可以在侧栏新建更多 Bot、拉群聊或设置例行任务。",
   "welcome.pi.hello":
-    "你好，我是 Pi。告诉我你想做什么，我们可以一起梳理思路、起草文字或讨论问题。我可以在工作位置里读写文件、运行命令，也可以读网页；需要时会先征求你的同意。",
-  "welcome.pi.chat": "和 Pi 聊聊",
+    "你好，我是 RoBot。告诉我你想做什么，我们可以一起梳理思路、起草文字或讨论问题。我可以在工作位置里读写文件、运行命令，也可以读网页；需要时会先征求你的同意。",
+  "welcome.pi.chat": "和 RoBot 聊聊",
   "suggestion.plan": "帮我规划今天的工作",
   "suggestion.write": "帮我起草一封邮件",
   "suggestion.learn": "用简单的话解释一个概念",
@@ -192,7 +193,7 @@ const common = {
   "suggestion.image.avatar": "画一个扁平风格的卡通头像",
   "sidebar.chats": "会话",
   "sidebar.mainBot": "主 Bot",
-  "sidebar.piLabel": "Pi · 你的主 Bot",
+  "sidebar.piLabel": "RoBot · 你的主 Bot",
   "sidebar.settings": "设置",
   "startup.cached": "上次的界面（只读缓存）",
   "startup.connecting": "正在连接后台…",
@@ -206,10 +207,10 @@ const common = {
   "startup.readonly": "连接完成前无法发送、审批或修改设置。缓存不代表已发送。",
   "startup.clearFailed": "界面缓存未能清除，旧预览可能仍在磁盘上。请重试；运行历史尚未清理。",
   "startup.installIncomplete":
-    "Pi Bot 的安装不完整，缺了一部分程序文件（常见原因是更新时安装被打断）。重新下载安装包覆盖安装就能恢复，聊天、Bot 和设置都在，不会丢。",
+    "b4dRoBot 的安装不完整，缺了一部分程序文件（常见原因是更新时安装被打断）。重新下载安装包覆盖安装就能恢复，聊天、Bot 和设置都在，不会丢。",
   "startup.installDownload": "下载安装包",
   "startup.newerData":
-    "此数据由更新版本的 Pi Bot 创建，当前版本无法打开。请升级 Pi Bot 后重试；不要删除数据。",
+    "此数据由更新版本的 b4dRoBot 创建，当前版本无法打开。请升级 b4dRoBot 后重试；不要删除数据。",
   "startup.clear": "清除启动快速预览",
   "startup.clearNote":
     "仅清除下次打开软件时的侧栏和最近消息快速预览缓存，不会删除任何聊天记录或数据。",
@@ -254,38 +255,38 @@ const common = {
   "settings.browserSection": "浏览器",
   "settings.browserDefault": "默认浏览器",
   "settings.browserUnknown": "未知",
-  "settings.browserExtension": "Pi Bot 浏览器扩展",
+  "settings.browserExtension": "b4dRoBot 浏览器扩展",
   "settings.browserExtensionStatus.connected": "已连接",
   "settings.browserExtensionActive": "Bot 正在用 {name}：默认浏览器里的扩展没连上",
   "settings.browserExtensionStatus.installed": "未连接（以前连接过）",
   "settings.browserExtensionStatus.not_installed": "尚未检测到扩展",
   "settings.browserExtensionStatus.unsupported": "使用 Bot 自带浏览器",
   "settings.browserExtensionStatus.separate_data_dir":
-    "请在使用默认数据目录的已安装 Pi Bot 中注册浏览器扩展。",
+    "请在使用默认数据目录的已安装 b4dRoBot 中注册浏览器扩展。",
   "settings.browserExtensionStatus.other_instance":
-    "浏览器扩展已连接到另一个 Pi Bot。点「在这里连接」可改为连接这里。",
+    "浏览器扩展已连接到另一个 b4dRoBot。点「在这里连接」可改为连接这里。",
   "settings.browserExtensionInstall": "打开商店页",
   "settings.browserExtensionCheck": "检查连接",
   "settings.browserExtensionRetry": "重试连接",
   "settings.browserExtensionEdgeHelp":
     "可从 Chrome 网上应用店安装。Edge 如有提示，请选择允许来自其他商店的扩展。",
   "settings.browserExtensionSafariHelp":
-    "Safari 没有 Pi Bot 扩展。Bot 会自动用自带浏览器。如果想用你已有的登录状态，可以在 Chrome 或 Firefox 中安装扩展。",
+    "Safari 没有 b4dRoBot 扩展。Bot 会自动用自带浏览器。如果想用你已有的登录状态，可以在 Chrome 或 Firefox 中安装扩展。",
   "settings.browserExtensionStoreHelp":
-    "如果 Chrome 网上应用店打不开，请检查浏览器的网络或代理设置。也可以在 Firefox 中安装 Pi Bot 浏览器扩展，或继续用 Bot 自带的浏览器。",
-  "settings.browserExtensionCheckHelp": "在浏览器工具栏打开 Pi Bot 扩展，再点「检查连接」。",
+    "如果 Chrome 网上应用店打不开，请检查浏览器的网络或代理设置。也可以在 Firefox 中安装 b4dRoBot 浏览器扩展，或继续用 Bot 自带的浏览器。",
+  "settings.browserExtensionCheckHelp": "在浏览器工具栏打开 b4dRoBot 扩展，再点「检查连接」。",
   "settings.browserExtensionStatus.registration_failed":
-    "Pi Bot 没能设置与浏览器的连接。请点「重试连接」。",
+    "b4dRoBot 没能设置与浏览器的连接。请点「重试连接」。",
   "settings.browserExtensionConnectHere": "在这里连接",
   "settings.browserPreference": "使用方式",
   "settings.browserPreferenceUser": "优先用你的浏览器（用你的登录）",
-  "settings.browserPreferenceBot": "只用 Pi Bot 自带的 Bot 浏览器",
+  "settings.browserPreferenceBot": "只用 b4dRoBot 自带的 Bot 浏览器",
   "settings.startup": "启动",
   "settings.openAtLogin": "登录时启动",
-  "settings.openAtLoginNote": "登录这台电脑后自动启动 Pi Bot。",
+  "settings.openAtLoginNote": "登录这台电脑后自动启动 b4dRoBot。",
   "settings.showTrayIcon": "显示托盘图标",
   "settings.showTrayIconNote":
-    "关闭窗口后 Pi Bot 继续在后台运行，可以从托盘或菜单栏打开；要完全退出，用托盘菜单里的「完全退出」。",
+    "关闭窗口后 b4dRoBot 继续在后台运行，可以从托盘或菜单栏打开；要完全退出，用托盘菜单里的「完全退出」。",
   "settings.about": "关于",
   "settings.exportLogs": "导出日志",
   "settings.exportLogsNote":
@@ -319,7 +320,7 @@ const common = {
     "没有找到可清理的 {days} 天前的任务记录或临时文件。清理时仍会清空启动预览。",
   "settings.runCleanupEstimateError": "暂时无法估算可清理大小，你可以重试估算，或直接继续清理。",
   "settings.runCleanupEstimateIncomplete":
-    "目前只估算了 Pi Bot 能检查的文件。可以重试，获取更完整的估算。",
+    "目前只估算了 b4dRoBot 能检查的文件。可以重试，获取更完整的估算。",
   "settings.runCleanupEstimateRetry": "重试估算",
   "settings.runCleanupDays": "天数",
   "settings.backgroundCommands": "后台命令",
@@ -346,7 +347,7 @@ const common = {
   "errors.import_format_claude": "无法识别 Claude 导出文件的格式。",
   "errors.no_model": "还没有可用的模型。请先在设置里配置厂商并为这个 Bot 选择模型。",
   "errors.secrets_unavailable":
-    "暂时无法读取系统密钥库里的凭据（更新应用后可能需要重新授权）。请重试并在系统弹窗中选择允许；如仍失败，请完全退出 Pi Bot 后重新打开。",
+    "暂时无法读取系统密钥库里的凭据（更新应用后可能需要重新授权）。请重试并在系统弹窗中选择允许；如仍失败，请完全退出 b4dRoBot 后重新打开。",
   "errors.subscription_unsupported": "订阅登录暂不支持，请改用 API Key。",
   "errors.claude_subscription_unsupported": "Claude 订阅登录已停止支持，请改用 API Key。",
   "errors.chatgpt_reconnect_required": "订阅登录暂不支持，请改用 API Key。",
@@ -366,10 +367,10 @@ const common = {
     "模型厂商拒绝了这次请求（模型名或参数不被支持）。直接重试不会成功，请换一个模型或检查模型设置。",
   "errors.aborted": "回复已停止，已生成的内容会保留。",
   "errors.internal": "出现了内部错误。请重试；如果仍然失败，请导出日志联系开发者。",
-  "tray.open": "打开 Pi Bot",
+  "tray.open": "打开 b4dRoBot",
   "tray.quit": "退出",
-  "tray.backgroundTitle": "Pi Bot 仍在后台运行",
-  "tray.backgroundBody": "可以从托盘打开 Pi Bot。要完全退出，请使用托盘菜单中的「完全退出」。",
+  "tray.backgroundTitle": "b4dRoBot 仍在后台运行",
+  "tray.backgroundBody": "可以从托盘打开 b4dRoBot。要完全退出，请使用托盘菜单中的「完全退出」。",
 } as const;
 
 export const zhSections = {
@@ -383,7 +384,7 @@ export const zhSections = {
     "audit.topicFolderRemoved": "话题移除可写文件夹",
     "audit.topicFolderMoved": "话题工作文件夹换到执行端「{name}」的 {folder}",
     "audit.topicFolderMoveDeclined": "拒绝把话题换到执行端「{name}」的 {folder}",
-    "audit.outputsMigrated": "旧产出移到 .pibot/out：{moved} 项，{skipped} 项因同名留在原处",
+    "audit.outputsMigrated": "旧产出移到 .b4drobot/out：{moved} 项，{skipped} 项因同名留在原处",
   },
   policyExplanationZh,
   providersZh,

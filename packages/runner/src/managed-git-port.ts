@@ -10,15 +10,15 @@ import {
   type ManagedGitRepository,
   managedWorktreePath,
   prepareManagedProject,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import type {
   ManagedGitPort,
   RunnerManagedGitExecuteParams,
   RunnerManagedGitExecuteResult,
   RunnerManagedGitInspectParams,
   RunnerManagedGitPrepareParams,
-} from "@pibot/protocol-base";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { commitManifest } from "./managed-git-manifest.ts";
 
 export { changedPaths, DELETED } from "./managed-git-manifest.ts";
@@ -93,7 +93,7 @@ export function createManagedGitPort(
   };
   const destination = (binding: Binding) => {
     if (!binding.managedId) throw new Error("managed_git_binding_invalid");
-    const parent = join(sourceRoot(binding), ".pibot", "wt");
+    const parent = join(sourceRoot(binding), ".b4drobot", "wt");
     const path = managedWorktreePath(parent, sourceRoot(binding), binding.managedId);
     // The control side computes the same path with this platform's rules; any other is refused.
     if (binding.destination && binding.destination !== path)

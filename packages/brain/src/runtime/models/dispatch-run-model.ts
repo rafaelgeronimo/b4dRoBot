@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { AgentError, mapAgentError } from "@pibot/agent";
-import { DISPATCH_MODEL_CONFIRM, explainPolicyResult } from "@pibot/policy";
+import { AgentError, mapAgentError } from "@b4drobot/agent";
+import { DISPATCH_MODEL_CONFIRM, explainPolicyResult } from "@b4drobot/policy";
 import {
   type Bot,
   type DispatchModel,
@@ -15,7 +15,7 @@ import {
   RpcError,
   RpcErrorCodes,
   resolveThinkingLevel,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -30,7 +30,7 @@ import {
   SettingsRepo,
   ToolCallsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { ChatRun, RunDependencies } from "../queue/chat-run.ts";
@@ -51,7 +51,7 @@ const sameModel = (a?: { provider: string; id: string }, b?: { provider: string;
 const sameOverride = (a?: ModelOverride, b?: ModelOverride) =>
   sameModel(a, b) && a?.thinkingLevel === b?.thinkingLevel;
 
-/** Prepared card data from the runtime, never accepted as Pi tool input. */
+/** Prepared card data from the runtime, never accepted as RoBot tool input. */
 export interface DispatchRecoveryCard {
   dispatchRecovery: true;
   title: string;
@@ -161,7 +161,7 @@ export class DispatchRunModel {
     }
     if (override || (run.groupId && !task)) return;
 
-    // The Pi marker comes from a kernel-created source message or its inherited group plan.
+    // The RoBot marker comes from a kernel-created source message or its inherited group plan.
     const workflows = new GroupWorkflowsRepo(deps.db);
     const step = task && workflows.byTask(task.id);
     const workflow = step && workflows.get(step.workflowRunId);

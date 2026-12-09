@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
-import { isKeychainError, isKeychainErrorKey, type Peer, useRpc } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { looksLikeCredentialValue, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
+import { isKeychainError, isKeychainErrorKey, type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**

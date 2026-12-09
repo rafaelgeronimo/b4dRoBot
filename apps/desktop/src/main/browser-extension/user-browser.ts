@@ -1,7 +1,7 @@
 import { access, readFile, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { createNavigationCheck, type UserBrowser } from "@pibot/browser/host";
+import { createNavigationCheck, type UserBrowser } from "@b4drobot/browser/host";
 import { browserPlatform as botBrowserPlatform } from "../browser-adapter/platform.ts";
 import type { DesktopRegistrationSkipReason } from "../window/login-item-scope.ts";
 import { type BrowserDetection, detectDefaultBrowser } from "./browser-detection.ts";
@@ -153,7 +153,7 @@ export async function createUserBrowser(options: {
   const home = homedir();
   const log = (event: string, browser: NativeBrowser, reason: string) =>
     options.logger.info(JSON.stringify({ module: "browser-extension", event, browser, reason }));
-  // The manifest names one launcher; which Pi Bot it belongs to is that launcher's data folder.
+  // The manifest names one launcher; which b4dRoBot it belongs to is that launcher's data folder.
   const launcherFor = (browser: NativeBrowser) =>
     nativeManifestLauncher({ platform: process.platform, home, browser });
   const exists = (path: string) =>
@@ -202,7 +202,7 @@ export async function createUserBrowser(options: {
       )
         continue;
       const current = await launcherFor(browser);
-      // Another Pi Bot whose launcher still exists keeps its manifest unless the user confirms.
+      // Another b4dRoBot whose launcher still exists keeps its manifest unless the user confirms.
       if (current && current !== ownLauncher && (await exists(current)) && !request.takeOver) {
         other = true;
         log("register_kept_other", browser, "other_instance");

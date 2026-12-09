@@ -15,18 +15,18 @@ export const CategorySchema = z.enum([
   "web",
   // Handing work to an external agent Bot (delegate_to_agent).
   "agent_delegation",
-  // The default Pi only: create, edit, archive and restore Bots and groups.
+  // The default RoBot only: create, edit, archive and restore Bots and groups.
   "bot_management",
-  // The default Pi only: send a message or task to another Bot or a group.
+  // The default RoBot only: send a message or task to another Bot or a group.
   "work_dispatch",
-  // The default Pi only: repair stuck Bots and groups through the services' own paths.
+  // The default RoBot only: repair stuck Bots and groups through the services' own paths.
   "pi_repair",
-  // The default Pi only: propose changes to Settings.
+  // The default RoBot only: propose changes to Settings.
   "settings_change",
 ]);
 /**
- * Owner decisions 2026-11-24 / 2026-11-25: these levels exist only on the default Pi. The global
- * value stays at its "ask" default and is never shown or set; Pi's own override is the one switch.
+ * Owner decisions 2026-11-24 / 2026-11-25: these levels exist only on the default RoBot. The global
+ * value stays at its "ask" default and is never shown or set; RoBot's own override is the one switch.
  */
 export const PI_MANAGER_CATEGORIES = [
   "bot_management",
@@ -108,7 +108,7 @@ export const DockerRuntimeSchema = z.enum(["disabled", "orbstack", "desktop", "e
  */
 export const SshHostAliasSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/);
 /**
- * Only a bare file name in ~/.ssh: Pi Bot never rewrites the user's config, so a stored identity
+ * Only a bare file name in ~/.ssh: b4dRoBot never rewrites the user's config, so a stored identity
  * must stay a single path segment (no separators, no "." / "..", no control characters).
  */
 export const SshIdentityFileSchema = z.string().regex(/^(?!\.{1,2}$)[^/\\\p{Cc}]{1,255}$/u);

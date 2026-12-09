@@ -44,7 +44,7 @@
   color: var(--text2);
   font-size: 13px;
 }
-/* Where the shared tabs sit on this page; their look comes from @pibot/ui Tabs. */
+/* Where the shared tabs sit on this page; their look comes from @b4drobot/ui Tabs. */
 .tabs {
   flex: none;
   width: min(560px, calc(100% - 72px));

@@ -1,5 +1,5 @@
 // To-dos tab (maintainers 2026-11-20). Colour, sticker and editor labels shared with the desktop
-// come from @pibot/i18n (personalTodos.*).
+// come from @b4drobot/i18n (personalTodos.*).
 export const todosZh = {
   todos: "待办",
   todoDayCount: "{date} · {count} 项",

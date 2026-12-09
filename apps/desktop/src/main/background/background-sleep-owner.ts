@@ -3,7 +3,7 @@ import type {
   BrainWakeReasonSchema,
   IndependentBackgroundState,
   WakePlan,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { z } from "zod";
 import type { createBrainWakeBridge } from "../brain/brain-wake-bridge.ts";
 import { createLightWatches, type LightWatches } from "./background-light-watch.ts";

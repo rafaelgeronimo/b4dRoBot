@@ -1,4 +1,4 @@
-import type { BackgroundPreferences } from "@pibot/protocol";
+import type { BackgroundPreferences } from "@b4drobot/protocol";
 import { startBrainHost } from "../brain/brain-host.ts";
 import { retireBrain } from "../brain/retire-brain.ts";
 import type { reserveDescriptor } from "./background-directory.ts";

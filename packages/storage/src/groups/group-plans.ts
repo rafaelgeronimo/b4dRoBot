@@ -6,7 +6,7 @@ import {
   type GroupPlanCard,
   GroupPlanCardSchema,
   type Message,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { MessagesRepo } from "../workspace/repositories.ts";
 
 /** Plans are versioned message metadata, separate from the engine's durable step ledger. */

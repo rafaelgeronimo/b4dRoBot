@@ -1,11 +1,11 @@
-/** Messaging apps: Settings, Bot profile, and what Pi itself writes inside a messaging app. */
+/** Messaging apps: Settings, Bot profile, and what RoBot itself writes inside a messaging app. */
 export const channelsZh = {
   "channels.title": "通讯软件",
   "channels.tab.devices": "手机和电脑",
   "channels.tab.messaging": "通讯软件",
   "channels.lead":
-    "在常用的通讯软件里找 Pi：发送「切换」或 /switch 换 Bot，直接输入「名字 + 空格 + 内容」只发一条，审批和通知也能在那里处理。电脑需要开着。",
-  "channels.subtitle": "在 Telegram、飞书、钉钉、企业微信、Slack、Discord 里找 Pi 和其他 Bot。",
+    "在常用的通讯软件里找 RoBot：发送「切换」或 /switch 换 Bot，直接输入「名字 + 空格 + 内容」只发一条，审批和通知也能在那里处理。电脑需要开着。",
+  "channels.subtitle": "在 Telegram、飞书、钉钉、企业微信、Slack、Discord 里找 RoBot 和其他 Bot。",
   "channels.section.platforms": "通讯软件",
   "channels.section.platformsConnected": "通讯软件 · {count} 个已连接",
   "channels.platform.telegram": "Telegram",
@@ -25,13 +25,13 @@ export const channelsZh = {
   "channels.status.connected": "已连接",
   "channels.status.error": "连接出错",
   "channels.status.ownerLabel": "主人：{owner}",
-  "channels.status.waitingOwner": "请在 {platform} 里私聊 Pi 绑定主人",
+  "channels.status.waitingOwner": "请在 {platform} 里私聊 RoBot 绑定主人",
   "channels.connect": "连接",
   "channels.reconnect": "重新连接",
   "channels.disconnect": "断开",
   "channels.remove": "移除",
   "channels.removeConfirm":
-    "移除 {platform} 连接？这会忘记该平台的凭据、授权的人和群对应关系，Pi Bot 里的历史对话不会删除。",
+    "移除 {platform} 连接？这会忘记该平台的凭据、授权的人和群对应关系，b4dRoBot 里的历史对话不会删除。",
   "channels.manage": "管理",
   "channels.edit": "编辑",
   "channels.save": "保存",
@@ -45,11 +45,11 @@ export const channelsZh = {
   "channels.connecting": "正在验证并连接…",
   "channels.connectedSuccess": "已连上 {platform}！",
   "channels.connectedNext":
-    "现在打开 {platform}，给 Pi 发一句「你好」试试。第一条私聊会给你一个配对码，回到这里点「允许」就绑定为主人。",
+    "现在打开 {platform}，给 RoBot 发一句「你好」试试。第一条私聊会给你一个配对码，回到这里点「允许」就绑定为主人。",
   "channels.openProxy": "检查代理设置",
   "channels.disclosure.title": "连接前请了解",
   "channels.disclosure.body":
-    "在{platform}里和 Pi 说的话、Bot 的回复和通知，会经过{company}的服务器。Pi Bot 自己不经手这些消息，只在你的电脑上处理。电脑睡眠或关机时，Pi 不会回复。",
+    "在{platform}里和 RoBot 说的话、Bot 的回复和通知，会经过{company}的服务器。b4dRoBot 自己不经手这些消息，只在你的电脑上处理。电脑睡眠或关机时，RoBot 不会回复。",
   "channels.disclosure.accept": "我了解，继续",
   "channels.company.telegram": "Telegram",
   "channels.company.feishu": "飞书（字节跳动）",
@@ -63,7 +63,7 @@ export const channelsZh = {
   "channels.wizard.credentialsNote": "凭据只保存在这台电脑的系统钥匙串里，不会写入日志或发给模型。",
   "channels.wizard.telegram.step1Title": "在 Telegram 里建一个机器人",
   "channels.wizard.telegram.step1Body":
-    "打开 Telegram，搜索官方账号 @BotFather 并开始对话，发送 /newbot，按提示给机器人起名字（例如 Pi）和用户名（以 bot 结尾）。",
+    "打开 Telegram，搜索官方账号 @BotFather 并开始对话，发送 /newbot，按提示给机器人起名字（例如 RoBot）和用户名（以 bot 结尾）。",
   "channels.wizard.telegram.step2Title": "可选：开启话题与内联候选",
   "channels.wizard.telegram.step2Body":
     "如果想在私聊里按话题区分不同 Bot，或在输入框用机器人的用户名打开内联候选，可以在 @BotFather 里打开对应开关（Inline Mode / Topics）。不开也能正常使用 /switch。",
@@ -75,9 +75,9 @@ export const channelsZh = {
     "在「事件与回调」选择「使用长连接接收事件」并订阅接收消息事件（im.message.receive_v1），在「权限管理」开通收发消息权限、「上传、下载图片或文件资源」（收发图片和文件要用）和「获取用户基本信息」（contact:user.base:readonly，用于显示名字），然后发布一个版本。",
   "channels.wizard.feishu.step3Title": "可选：添加机器人菜单",
   "channels.wizard.feishu.step3Body":
-    "在开发者后台「机器人 › 自定义菜单」添加以下三项并填写对应 Event Key。在「事件与回调」订阅机器人菜单事件（application.bot.menu_v6），发布新版本后即可点击菜单操作。不配置也可以发送「切换」「回到 Pi」「命令」。",
+    "在开发者后台「机器人 › 自定义菜单」添加以下三项并填写对应 Event Key。在「事件与回调」订阅机器人菜单事件（application.bot.menu_v6），发布新版本后即可点击菜单操作。不配置也可以发送「切换」「回到 RoBot」「命令」。",
   "channels.wizard.feishu.menuSwitch": "切换 Bot",
-  "channels.wizard.feishu.menuPi": "回到 Pi",
+  "channels.wizard.feishu.menuPi": "回到 RoBot",
   "channels.wizard.feishu.menuHelp": "命令",
   "channels.wizard.dingtalk.step1Title": "在钉钉开放平台创建企业内部应用",
   "channels.wizard.dingtalk.step1Body":
@@ -96,7 +96,7 @@ export const channelsZh = {
     "打开 api.slack.com/apps 新建应用，在 Socket Mode 里开启长连接并生成 App-Level Token（xapp- 开头，带 connections:write 权限）。",
   "channels.wizard.slack.step2Title": "开通权限并安装到工作区",
   "channels.wizard.slack.step2Body":
-    "① OAuth & Permissions › Bot Token Scopes 添加 chat:write、im:history、app_mentions:read、files:read、files:write、users:read、commands；② Event Subscriptions 打开 Enable Events，在 Subscribe to bot events 添加 message.im 和 app_mention（少了 message.im 私信就收不到）；③ App Home 勾选「Allow users to send Slash commands and messages from the messages tab」；④ Slash Commands 新建 /pi（Socket Mode 不用填网址），Interactivity & Shortcuts 打开 Interactivity。Slack 会把 / 开头的消息当成它自己的命令，所以在 Slack 里用 /pi 选命令。然后安装到工作区（改过权限或事件要点 Reinstall），复制 Bot User OAuth Token（xoxb- 开头）。",
+    "① OAuth & Permissions › Bot Token Scopes 添加 chat:write、im:history、app_mentions:read、files:read、files:write、users:read、commands；② Event Subscriptions 打开 Enable Events，在 Subscribe to bot events 添加 message.im 和 app_mention（少了 message.im 私信就收不到）；③ App Home 勾选「Allow users to send Slash commands and messages from the messages tab」；④ Slash Commands 新建 /robot（Socket Mode 不用填网址），Interactivity & Shortcuts 打开 Interactivity。Slack 会把 / 开头的消息当成它自己的命令，所以在 Slack 里用 /robot 选命令。然后安装到工作区（改过权限或事件要点 Reinstall），复制 Bot User OAuth Token（xoxb- 开头）。",
   "channels.wizard.discord.step1Title": "在 Discord Developer Portal 创建应用",
   "channels.wizard.discord.step1Body":
     "打开 discord.com/developers/applications 新建应用，进入 Bot 页面开启 Message Content Intent，然后复制 Bot Token。",
@@ -134,12 +134,12 @@ export const channelsZh = {
   "channels.pairing.detail":
     "配对码 {code} · {minutes} 分钟内有效。核对对方收到的配对码，一致再允许。",
   "channels.pairing.ownerNote": "申请成为主人 · {platform} · 获准后能找所有 Bot 和群，能审批",
-  "channels.pairing.authorizedNote": "申请授权 · {platform} · 获准后只能找 Pi",
+  "channels.pairing.authorizedNote": "申请授权 · {platform} · 获准后只能找 RoBot",
   "channels.pairing.approve": "允许",
   "channels.pairing.reject": "拒绝",
-  "channels.people.title": "能找 Pi 的人",
-  "channels.people.section": "能找 Pi 的人 · {count}",
-  "channels.people.empty": "连上通讯软件后，在里面私聊 Pi 完成配对，就会出现在这里。",
+  "channels.people.title": "能找 RoBot 的人",
+  "channels.people.section": "能找 RoBot 的人 · {count}",
+  "channels.people.empty": "连上通讯软件后，在里面私聊 RoBot 完成配对，就会出现在这里。",
   "channels.people.owner": "主人",
   "channels.people.authorized": "已授权",
   "channels.people.ownerNote": "主人 · {platform} · 能找所有 Bot 和群，能审批",
@@ -152,24 +152,24 @@ export const channelsZh = {
   "channels.people.nameHintSlack":
     "在 Slack 应用后台添加 users:read 权限并重新安装应用后显示名字。",
   "channels.people.allowed": "能找：{list}",
-  "channels.people.allowedPi": "只能找 Pi",
+  "channels.people.allowedPi": "只能找 RoBot",
   "channels.people.allowedAll": "所有 Bot 和群",
   "channels.people.editTitle": "编辑 {name} 的权限",
   "channels.people.editHint":
-    "Pi 始终可用。勾选允许对方找的其他 Bot 和群；危险操作仍需主人本人审批。",
+    "RoBot 始终可用。勾选允许对方找的其他 Bot 和群；危险操作仍需主人本人审批。",
   "channels.people.remove": "移除此人",
   "channels.groups.title": "IM 群对应",
   "channels.groups.section": "IM 群对应 · {count}",
   "channels.groups.pending": "等待确认",
   "channels.groups.active": "已启用",
   "channels.groups.blocked": "已停用",
-  "channels.groups.unmapped": "尚未指定对应的 Pi Bot 群",
+  "channels.groups.unmapped": "尚未指定对应的 b4dRoBot 群",
   "channels.groups.mappedTo": "对应：{name}",
   "channels.groups.configure": "设置",
   "channels.groups.editTitle": "设置群「{title}」",
-  "channels.groups.targetLabel": "对应的 Pi Bot 群或 Bot",
+  "channels.groups.targetLabel": "对应的 b4dRoBot 群或 Bot",
   "channels.groups.statusLabel": "群状态",
-  "channels.groups.emptyGroups": "还没有可用的 Pi Bot 群",
+  "channels.groups.emptyGroups": "还没有可用的 b4dRoBot 群",
   "channels.notify.title": "审批和通知",
   "channels.notify.approvals": "在私聊里审批",
   "channels.notify.approvalsNote":
@@ -182,7 +182,7 @@ export const channelsZh = {
   "channels.notify.sendToHint": "不勾选具体私聊时，自动发到主人最近用过的那个私聊。",
   "channels.notify.summaries": "通知里带内容摘要",
   "channels.notify.summariesHint":
-    "关闭时只发「小研：回复完成」这类短句，内容在 Pi Bot 里看。打开后摘要会经过平台的服务器。",
+    "关闭时只发「小研：回复完成」这类短句，内容在 b4dRoBot 里看。打开后摘要会经过平台的服务器。",
   "channels.notify.quiet": "免打扰时段",
   "channels.notify.quietNote": "期间只发审批，其他通知结束后合并成一条",
   "channels.notify.quietOff": "关闭",
@@ -199,7 +199,7 @@ export const channelsZh = {
   "channels.notify.event.background_done": "后台任务结束",
   "channels.privacy.title": "隐私详情",
   "channels.privacy.body":
-    "通讯软件接入默认关闭。开启后，本机直接向对应平台官方服务器建立出站连接，不经过 Pi Bot 的中继或任何第三方服务器。发出的消息、回复和通知会经过该平台的服务器，并受其隐私政策约束。你发给 Bot 的图片和文件会下载到这台电脑的 Pi Bot 数据目录。机器人令牌与密钥只保存在系统钥匙串里，消息正文不写入数据库或审计日志。",
+    "通讯软件接入默认关闭。开启后，本机直接向对应平台官方服务器建立出站连接，不经过 b4dRoBot 的中继或任何第三方服务器。发出的消息、回复和通知会经过该平台的服务器，并受其隐私政策约束。你发给 Bot 的图片和文件会下载到这台电脑的 b4dRoBot 数据目录。机器人令牌与密钥只保存在系统钥匙串里，消息正文不写入数据库或审计日志。",
   "channels.profile.title": "在哪能找到我",
   "channels.profile.empty":
     "还没有连接通讯软件。在设置 › 远程访问 › 通讯软件里连接后，就能在那里切换到这个 Bot 或输入它的名字直达。",
@@ -215,16 +215,16 @@ export const channelsZh = {
   "channels.source": "来自 {platform}",
   "channels.sourceNamed": "来自 {platform} · {name}",
 
-  // Written by Pi inside the messaging app, in the owner's language.
+  // Written by RoBot inside the messaging app, in the owner's language.
   "channels.im.pairing":
-    "你好，我是 Pi。你的配对码是 {code}，请让 Pi Bot 的主人在电脑上确认（1 小时内有效）。",
+    "你好，我是 RoBot。你的配对码是 {code}，请让 b4dRoBot 的主人在电脑上确认（1 小时内有效）。",
   "channels.im.pairingOwner":
-    "你好，我是 Pi。请在电脑上的 Pi Bot 里确认配对码 {code}，确认后你就是主人（1 小时内有效）。",
+    "你好，我是 RoBot。请在电脑上的 b4dRoBot 里确认配对码 {code}，确认后你就是主人（1 小时内有效）。",
   "channels.im.needsOwner": "需要主人授权后才能用。",
   "channels.im.groupPending": "等主人确认（已在私聊里发给主人确认这个群怎么用）。",
   "channels.im.groupSetup":
-    "我被拉进了群「{title}」。这个群对应 Pi Bot 里的哪个群、哪些 Bot 参与、谁能指挥？",
-  "channels.im.groupSetup.createNew": "新建 Pi Bot 群「{title}」",
+    "我被拉进了群「{title}」。这个群对应 b4dRoBot 里的哪个群、哪些 Bot 参与、谁能指挥？",
+  "channels.im.groupSetup.createNew": "新建 b4dRoBot 群「{title}」",
   "channels.im.groupSetup.bindExisting": "绑定「{name}」",
   "channels.im.groupSetup.block": "停用此群",
   "channels.im.groupSetup.bound": "已将群「{title}」绑定到「{target}」。群里谁可以指挥？",
@@ -236,8 +236,8 @@ export const channelsZh = {
   "channels.im.stranger.dm": "需要主人授权后才能用。你的配对码是 {code}，已通知主人确认。",
   "channels.im.stranger.cardTitle": "新的授权请求",
   "channels.im.stranger.cardBody":
-    "{name} 在 {platform} 私聊了 Pi，请求授权使用（配对码：{code}）。",
-  "channels.im.stranger.approved": "已允许 {name} 使用 Pi（默认只能找 Pi）。",
+    "{name} 在 {platform} 私聊了 RoBot，请求授权使用（配对码：{code}）。",
+  "channels.im.stranger.approved": "已允许 {name} 使用 RoBot（默认只能找 RoBot）。",
   "channels.im.stranger.declined": "已拒绝 {name} 的授权请求。",
   "channels.im.stranger.expired": "这条授权请求已过期或已处理。",
   "channels.im.picker.fuzzy": "没找到完全匹配的「{name}」，你是不是要找下面其中一个？",
@@ -252,50 +252,51 @@ export const channelsZh = {
   "channels.im.question.answeredElsewhere": "已在其他端回答。",
   "channels.im.question.expired": "这个问题已经回答或失效。",
   "channels.im.question.batchMore":
-    "另有 {count} 个决定在 Pi Bot 的「需要你」里等你，按挡住的步数排好了。",
-  "channels.im.notAllowed": "你还不能找{name}。可以请主人在 Pi Bot 里给你开通。",
+    "另有 {count} 个决定在 b4dRoBot 的「需要你」里等你，按挡住的步数排好了。",
+  "channels.im.notAllowed": "你还不能找{name}。可以请主人在 b4dRoBot 里给你开通。",
   "channels.im.multiBotNoGroup":
-    "这几个 Bot 还没有共同的群。请主人在 Pi Bot 里建好群，再在这里找它们。",
+    "这几个 Bot 还没有共同的群。请主人在 b4dRoBot 里建好群，再在这里找它们。",
   "channels.im.whoTitle": "找谁？",
   "channels.im.whoNumbered": "回数字选择：",
   "channels.im.ambiguous": "有几个叫「{name}」的，你找哪个？",
   "channels.im.notFound": "没找到「{name}」。",
-  "channels.im.openInPiBot": "在 Pi Bot 里打开",
-  "channels.im.offline": "电脑上的 Pi Bot 没在运行，打开后再说。",
+  "channels.im.openInB4dRoBot": "在 b4dRoBot 里打开",
+  "channels.im.offline": "电脑上的 b4dRoBot 没在运行，打开后再说。",
   "channels.im.hello":
-    "你好，我是 Pi。直接说事就行；发 /switch 换 Bot，或输入「名字 + 空格 + 内容」只发一条。",
+    "你好，我是 RoBot。直接说事就行；发 /switch 换 Bot，或输入「名字 + 空格 + 内容」只发一条。",
   "channels.im.hello.text":
-    "你好，我是 Pi。直接说事就行；发「切换」换 Bot，或直接输入「名字 + 空格 + 内容」只发一条。",
+    "你好，我是 RoBot。直接说事就行；发「切换」换 Bot，或直接输入「名字 + 空格 + 内容」只发一条。",
   "channels.im.hello.feishuMenu": "也可以点下方菜单。",
   "channels.im.hello.slashMenu": "也可以点 / 菜单。",
   "channels.im.slackHint":
-    "Slack 可能拦截未注册的斜杠命令。可以直接输入「名字 + 空格 + 内容」，或在 /pi 后面写命令再提交。",
+    "Slack 可能拦截未注册的斜杠命令。可以直接输入「名字 + 空格 + 内容」，或在 /robot 后面写命令再提交。",
   "channels.im.switch.heading": "选择要切换的 Bot 或群。",
-  "channels.im.selectionGone": "上次选择的 Bot 或群已不可用，发「切换」重新选择，或发「回到 Pi」。",
+  "channels.im.selectionGone":
+    "上次选择的 Bot 或群已不可用，发「切换」重新选择，或发「回到 RoBot」。",
   "channels.im.switch.title": "已切到 {name}",
   "channels.im.switch.body":
-    "现在在和 {name} 说话，之后的消息都发给它；回到 Pi 点下面或发「回到 Pi」（/pi）。",
+    "现在在和 {name} 说话，之后的消息都发给它；回到 RoBot 点下面或发「回到 RoBot」（/robot）。",
   "channels.im.switch.again": "换一个",
-  "channels.im.switch.pi": "回到 Pi",
+  "channels.im.switch.pi": "回到 RoBot",
   "channels.im.switch.menu": "切换 Bot",
   "channels.im.switch.help": "命令和帮助",
   "channels.im.help.switch":
     "发 /switch（切换）选择 Bot，或发 /switch 名字（切换 名字）直接切换；之后的消息都发给它。",
   "channels.im.help.once":
     "只想发一条：输入「名字 + 空格 + 内容」，不会切换 Bot。在群里先 @ 本平台的机器人。",
-  "channels.im.help.pi": "发 /pi（回到 Pi）回到 Pi，群里回到这个群默认的目标。",
+  "channels.im.help.pi": "发 /robot（回到 RoBot）回到 RoBot，群里回到这个群默认的目标。",
   "channels.im.help.list": "当前 Bot 的命令：",
   "channels.im.help.empty": "当前 Bot 暂无其他命令。",
   "channels.im.help.more": "发 /help（命令）看常用命令",
   "channels.im.help.rest":
-    "……还有 {count} 个，直接发 /命令名 就能用，全部列表在 Pi Bot 里这个 Bot 的输入框打 / 查看。",
+    "……还有 {count} 个，直接发 /命令名 就能用，全部列表在 b4dRoBot 里这个 Bot 的输入框打 / 查看。",
   "channels.im.command.unknown": "当前 Bot 没有 /{name} 这个命令。",
   "channels.im.failed": "没能交给{name}，请稍后再试。",
   "channels.im.approval.title": "{bot} 需要你确认",
   "channels.im.approval.once": "允许这一次",
   "channels.im.approval.round": "这一轮都允许",
   "channels.im.approval.deny": "拒绝",
-  "channels.im.approval.localOnly": "这一步需要到 Pi Bot 里处理（电脑或手机端）。",
+  "channels.im.approval.localOnly": "这一步需要到 b4dRoBot 里处理（电脑或手机端）。",
   "channels.im.approval.ownerOnly": "只有主人能审批。",
   "channels.im.approval.resolved": "已在{place}处理：{decision}",
   "channels.im.approval.expired": "这条审批已经过期。",
@@ -306,7 +307,7 @@ export const channelsZh = {
   "channels.im.approval.numberInvalid": "这条审批没有这个选项，请回复上面列出的数字。",
   "channels.im.approval.oneTimeOnly": "这条审批已暂停，现在只能「允许这一次」或「拒绝」。",
   "channels.im.notice.reply_done": "{bot}：回复完成",
-  "channels.im.file.notSent": "「{name}」没发到这里（{reason}），在 Pi Bot 里能看到",
+  "channels.im.file.notSent": "「{name}」没发到这里（{reason}），在 b4dRoBot 里能看到",
   "channels.im.file.tooLarge": "超过这个平台的大小上限",
   "channels.im.file.unsupported": "这个平台暂时不能发文件",
   "channels.im.file.failed": "上传失败",
@@ -351,9 +352,9 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.tab.devices": "Phones & computers",
   "channels.tab.messaging": "Messaging apps",
   "channels.lead":
-    "Reach Pi in the messaging apps you already use. Send /switch to change Bots, or type a name, a space, and your message to reach one for a single message. Handle approvals and notices there too. This computer must be on.",
+    "Reach RoBot in the messaging apps you already use. Send /switch to change Bots, or type a name, a space, and your message to reach one for a single message. Handle approvals and notices there too. This computer must be on.",
   "channels.subtitle":
-    "Reach Pi and your other Bots from Telegram, Feishu / Lark, DingTalk, WeCom, Slack and Discord.",
+    "Reach RoBot and your other Bots from Telegram, Feishu / Lark, DingTalk, WeCom, Slack and Discord.",
   "channels.section.platforms": "Messaging apps",
   "channels.section.platformsConnected": "Messaging apps · {count} connected",
   "channels.platform.telegram": "Telegram",
@@ -373,13 +374,13 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.status.connected": "Connected",
   "channels.status.error": "Connection problem",
   "channels.status.ownerLabel": "Owner: {owner}",
-  "channels.status.waitingOwner": "Message Pi in {platform} to link as owner",
+  "channels.status.waitingOwner": "Message RoBot in {platform} to link as owner",
   "channels.connect": "Connect",
   "channels.reconnect": "Reconnect",
   "channels.disconnect": "Disconnect",
   "channels.remove": "Remove",
   "channels.removeConfirm":
-    "Remove the {platform} connection? This forgets its credentials, authorized people and group mappings. Your Pi Bot conversations stay.",
+    "Remove the {platform} connection? This forgets its credentials, authorized people and group mappings. Your b4dRoBot conversations stay.",
   "channels.manage": "Manage",
   "channels.edit": "Edit",
   "channels.save": "Save",
@@ -393,11 +394,11 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.connecting": "Checking credentials and connecting…",
   "channels.connectedSuccess": "Connected to {platform}!",
   "channels.connectedNext":
-    'Open {platform} and send Pi a quick "hello". Your first private message gives you a pairing code — come back here and click Allow to become the owner.',
+    'Open {platform} and send RoBot a quick "hello". Your first private message gives you a pairing code — come back here and click Allow to become the owner.',
   "channels.openProxy": "Check proxy settings",
   "channels.disclosure.title": "Before you connect",
   "channels.disclosure.body":
-    "What you say to Pi in {platform}, your Bots' replies and notifications pass through {company}'s servers. Pi Bot itself does not handle these messages anywhere but on your computer. Pi does not reply while your computer sleeps or is off.",
+    "What you say to RoBot in {platform}, your Bots' replies and notifications pass through {company}'s servers. b4dRoBot itself does not handle these messages anywhere but on your computer. RoBot does not reply while your computer sleeps or is off.",
   "channels.disclosure.accept": "I understand, continue",
   "channels.company.telegram": "Telegram",
   "channels.company.feishu": "Feishu / Lark (ByteDance)",
@@ -412,7 +413,7 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
     "Credentials are stored only in this computer's keychain. They are never logged or sent to any model.",
   "channels.wizard.telegram.step1Title": "Create a bot in Telegram",
   "channels.wizard.telegram.step1Body":
-    "Open Telegram, search for @BotFather, send /newbot, and choose a display name (such as Pi) and a username ending in bot.",
+    "Open Telegram, search for @BotFather, send /newbot, and choose a display name (such as RoBot) and a username ending in bot.",
   "channels.wizard.telegram.step2Title": "Optional: turn on topics and inline mode",
   "channels.wizard.telegram.step2Body":
     "If you want separate topics per Bot or inline suggestions using your robot’s username, enable Inline Mode and Topics in @BotFather. /switch works without them.",
@@ -424,9 +425,9 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
     "Under Events & Callbacks, choose persistent connection and subscribe to im.message.receive_v1. Grant message read/send permissions and the permissions to upload and download images and files (needed to send and receive them) and get basic user information (contact:user.base:readonly, to display names), then publish a version.",
   "channels.wizard.feishu.step3Title": "Optional: add a bot menu",
   "channels.wizard.feishu.step3Body":
-    "Under Bot › Custom menu in the developer console, add the three items below with their Event Keys. Subscribe to the bot menu event (application.bot.menu_v6) under Events & Callbacks, then publish a new version. You can also send “switch”, “back to Pi”, or “commands” without a menu.",
+    "Under Bot › Custom menu in the developer console, add the three items below with their Event Keys. Subscribe to the bot menu event (application.bot.menu_v6) under Events & Callbacks, then publish a new version. You can also send “switch”, “back to RoBot”, or “commands” without a menu.",
   "channels.wizard.feishu.menuSwitch": "Switch Bot",
-  "channels.wizard.feishu.menuPi": "Back to Pi",
+  "channels.wizard.feishu.menuPi": "Back to RoBot",
   "channels.wizard.feishu.menuHelp": "Commands",
   "channels.wizard.dingtalk.step1Title": "Create an enterprise app in DingTalk",
   "channels.wizard.dingtalk.step1Body":
@@ -445,7 +446,7 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
     "Open api.slack.com/apps, create an app, enable Socket Mode, and generate an App-Level Token (xapp-...) with connections:write.",
   "channels.wizard.slack.step2Title": "Grant permissions and install to workspace",
   "channels.wizard.slack.step2Body":
-    '① Under OAuth & Permissions › Bot Token Scopes add chat:write, im:history, app_mentions:read, files:read, files:write, users:read and commands; ② under Event Subscriptions turn on Enable Events and add the bot events message.im and app_mention (without message.im, DMs never arrive); ③ under App Home tick "Allow users to send Slash commands and messages from the messages tab"; ④ under Slash Commands create /pi (no URL needed with Socket Mode) and turn on Interactivity under Interactivity & Shortcuts. Slack treats any message starting with / as its own command, so in Slack pick commands with /pi. Then install the app (Reinstall after changing scopes or events) and copy the Bot User OAuth Token (xoxb-...).',
+    '① Under OAuth & Permissions › Bot Token Scopes add chat:write, im:history, app_mentions:read, files:read, files:write, users:read and commands; ② under Event Subscriptions turn on Enable Events and add the bot events message.im and app_mention (without message.im, DMs never arrive); ③ under App Home tick "Allow users to send Slash commands and messages from the messages tab"; ④ under Slash Commands create /robot (no URL needed with Socket Mode) and turn on Interactivity under Interactivity & Shortcuts. Slack treats any message starting with / as its own command, so in Slack pick commands with /pi. Then install the app (Reinstall after changing scopes or events) and copy the Bot User OAuth Token (xoxb-...).',
   "channels.wizard.discord.step1Title": "Create an app in Discord Developer Portal",
   "channels.wizard.discord.step1Body":
     "Open discord.com/developers/applications, create an app, turn on Message Content Intent on the Bot page, and copy the Bot Token.",
@@ -473,12 +474,12 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.failure.network_unreachable":
     "Cannot reach {platform}'s servers. Check your network or proxy settings.",
   "channels.failure.rate_limited":
-    "{platform} is limiting how fast Pi can send. It recovers by itself.",
+    "{platform} is limiting how fast RoBot can send. It recovers by itself.",
   "channels.failure.taken_by_other_computer":
     "Another computer is connected to this bot. Only one computer can connect at a time.",
   "channels.failure.session_expired": "The session expired. Reconnect to continue.",
   "channels.failure.platform_unavailable":
-    "{platform} is temporarily unavailable. Pi Bot retries by itself.",
+    "{platform} is temporarily unavailable. b4dRoBot retries by itself.",
   "channels.failure.unsupported": "The {platform} adapter is not enabled in this build yet.",
   "channels.failure.secrets_unavailable":
     "Cannot read the system keychain. Unlock it and try again.",
@@ -492,13 +493,13 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
     "Pairing code {code} · valid for {minutes} more minutes. Check it matches the code they received.",
   "channels.pairing.ownerNote":
     "Owner request · {platform} · all Bots and groups, can approve if allowed",
-  "channels.pairing.authorizedNote": "Access request · {platform} · Pi only if allowed",
+  "channels.pairing.authorizedNote": "Access request · {platform} · RoBot only if allowed",
   "channels.pairing.approve": "Allow",
   "channels.pairing.reject": "Decline",
-  "channels.people.title": "People who can reach Pi",
-  "channels.people.section": "People who can reach Pi · {count}",
+  "channels.people.title": "People who can reach RoBot",
+  "channels.people.section": "People who can reach RoBot · {count}",
   "channels.people.empty":
-    "After connecting a messaging app, send Pi a private message to pair — you will appear here.",
+    "After connecting a messaging app, send RoBot a private message to pair — you will appear here.",
   "channels.people.owner": "Owner",
   "channels.people.authorized": "Authorized",
   "channels.people.ownerNote": "Owner · {platform} · all Bots and groups, can approve",
@@ -512,24 +513,24 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.people.nameHintSlack":
     "To display names, grant users:read in the Slack app settings and reinstall the app.",
   "channels.people.allowed": "Can reach: {list}",
-  "channels.people.allowedPi": "Pi only",
+  "channels.people.allowedPi": "RoBot only",
   "channels.people.allowedAll": "All Bots and groups",
   "channels.people.editTitle": "Edit access for {name}",
   "channels.people.editHint":
-    "Pi is always reachable. Pick any other Bots or groups they may message; sensitive actions still need the owner's approval.",
+    "RoBot is always reachable. Pick any other Bots or groups they may message; sensitive actions still need the owner's approval.",
   "channels.people.remove": "Remove person",
   "channels.groups.title": "Mapped IM groups",
   "channels.groups.section": "Mapped IM groups · {count}",
   "channels.groups.pending": "Waiting for setup",
   "channels.groups.active": "Active",
   "channels.groups.blocked": "Blocked",
-  "channels.groups.unmapped": "Not linked to a Pi Bot group yet",
+  "channels.groups.unmapped": "Not linked to a b4dRoBot group yet",
   "channels.groups.mappedTo": "Linked to: {name}",
   "channels.groups.configure": "Configure",
   "channels.groups.editTitle": 'Configure group "{title}"',
-  "channels.groups.targetLabel": "Linked Pi Bot group or Bot",
+  "channels.groups.targetLabel": "Linked b4dRoBot group or Bot",
   "channels.groups.statusLabel": "Group status",
-  "channels.groups.emptyGroups": "No Pi Bot groups yet",
+  "channels.groups.emptyGroups": "No b4dRoBot groups yet",
   "channels.notify.title": "Approvals and notifications",
   "channels.notify.approvals": "Approve in the private chat",
   "channels.notify.approvalsNote":
@@ -560,7 +561,7 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.notify.event.background_done": "Background task finished",
   "channels.privacy.title": "Privacy details",
   "channels.privacy.body":
-    "Messaging app connections are off by default. When enabled, this computer connects directly to each platform's official servers — never through Pi Bot's relay or any third-party service. Messages, replies and notifications pass through that platform's servers under its privacy policy. Images and files you send to a Bot are downloaded to Pi Bot's data folder on this computer. Bot tokens and secrets stay in your system keychain, and message text is never saved to the channel database or audit log.",
+    "Messaging app connections are off by default. When enabled, this computer connects directly to each platform's official servers — never through b4dRoBot's relay or any third-party service. Messages, replies and notifications pass through that platform's servers under its privacy policy. Images and files you send to a Bot are downloaded to b4dRoBot's data folder on this computer. Bot tokens and secrets stay in your system keychain, and message text is never saved to the channel database or audit log.",
   "channels.profile.title": "Where to find me",
   "channels.profile.empty":
     "No messaging apps connected yet. Connect one in Settings › Remote access › Messaging apps to switch to this Bot or reach it by name.",
@@ -579,15 +580,15 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.sourceNamed": "From {platform} · {name}",
 
   "channels.im.pairing":
-    "Hi, I'm Pi. Your pairing code is {code}. Ask the owner of this Pi Bot to confirm it on their computer (valid for 1 hour).",
+    "Hi, I'm RoBot. Your pairing code is {code}. Ask the owner of this b4dRoBot to confirm it on their computer (valid for 1 hour).",
   "channels.im.pairingOwner":
-    "Hi, I'm Pi. Confirm the pairing code {code} in Pi Bot on your computer to become the owner (valid for 1 hour).",
-  "channels.im.needsOwner": "Owner authorization is required before you can use Pi.",
+    "Hi, I'm RoBot. Confirm the pairing code {code} in b4dRoBot on your computer to become the owner (valid for 1 hour).",
+  "channels.im.needsOwner": "Owner authorization is required before you can use RoBot.",
   "channels.im.groupPending":
     "Waiting for owner confirmation (sent a setup card to the owner in private chat).",
   "channels.im.groupSetup":
-    'I was added to the group "{title}". Which Pi Bot group should it use, which Bots take part, and who may direct them?',
-  "channels.im.groupSetup.createNew": 'Create Pi Bot group "{title}"',
+    'I was added to the group "{title}". Which b4dRoBot group should it use, which Bots take part, and who may direct them?',
+  "channels.im.groupSetup.createNew": 'Create b4dRoBot group "{title}"',
   "channels.im.groupSetup.bindExisting": 'Link to "{name}"',
   "channels.im.groupSetup.block": "Block this group",
   "channels.im.groupSetup.bound": 'Linked group "{title}" to "{target}". Who may direct it?',
@@ -600,8 +601,8 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
     "Owner authorization is required. Your pairing code is {code} — I've notified the owner.",
   "channels.im.stranger.cardTitle": "New access request",
   "channels.im.stranger.cardBody":
-    "{name} messaged Pi on {platform} requesting access (code: {code}).",
-  "channels.im.stranger.approved": "Allowed {name} to reach Pi (Pi only by default).",
+    "{name} messaged RoBot on {platform} requesting access (code: {code}).",
+  "channels.im.stranger.approved": "Allowed {name} to reach RoBot (RoBot only by default).",
   "channels.im.stranger.declined": "Declined {name}'s access request.",
   "channels.im.stranger.expired": "This access request has expired or was already handled.",
   "channels.im.picker.fuzzy": 'No exact match for "{name}". Did you mean one of these?',
@@ -616,32 +617,32 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.im.question.answeredElsewhere": "Answered elsewhere.",
   "channels.im.question.expired": "This question was already answered or expired.",
   "channels.im.question.batchMore":
-    "More decisions waiting in Needs you in Pi Bot: {count}, sorted by how many steps each one blocks.",
-  "channels.im.notAllowed": "You can't reach {name} yet. Ask the owner to allow it in Pi Bot.",
+    "More decisions waiting in Needs you in b4dRoBot: {count}, sorted by how many steps each one blocks.",
+  "channels.im.notAllowed": "You can't reach {name} yet. Ask the owner to allow it in b4dRoBot.",
   "channels.im.multiBotNoGroup":
-    "These Bots don't share a group yet. Ask the owner to create one in Pi Bot, then reach them here.",
+    "These Bots don't share a group yet. Ask the owner to create one in b4dRoBot, then reach them here.",
   "channels.im.whoTitle": "Who do you want?",
   "channels.im.whoNumbered": "Reply with a number:",
   "channels.im.ambiguous": 'There is more than one "{name}". Which one?',
   "channels.im.notFound": 'Couldn\'t find "{name}".',
-  "channels.im.openInPiBot": "Open in Pi Bot",
-  "channels.im.offline": "Pi Bot isn't running on the computer. Try again once it's open.",
+  "channels.im.openInB4dRoBot": "Open in b4dRoBot",
+  "channels.im.offline": "b4dRoBot isn't running on the computer. Try again once it's open.",
   "channels.im.hello":
-    "Hi, I'm Pi. Just tell me what you need; send /switch to change Bots, or type a name, a space, and your message to reach a Bot for one message.",
+    "Hi, I'm RoBot. Just tell me what you need; send /switch to change Bots, or type a name, a space, and your message to reach a Bot for one message.",
   "channels.im.hello.text":
-    "Hi, I'm Pi. Just tell me what you need. Send “switch” to change Bots, or type a name, a space, and your message for a one-off message.",
+    "Hi, I'm RoBot. Just tell me what you need. Send “switch” to change Bots, or type a name, a space, and your message for a one-off message.",
   "channels.im.hello.feishuMenu": "You can also tap the menu below.",
   "channels.im.hello.slashMenu": "You can also use the / menu.",
   "channels.im.slackHint":
-    "Slack may block slash commands that aren't registered. Type a name, a space and your message, or enter the command after /pi and submit it.",
+    "Slack may block slash commands that aren't registered. Type a name, a space and your message, or enter the command after /robot and submit it.",
   "channels.im.switch.heading": "Choose the Bot or group to switch to.",
   "channels.im.selectionGone":
-    "The selected Bot or group is no longer available. Send “switch” to choose another or “back to Pi” to go back.",
+    "The selected Bot or group is no longer available. Send “switch” to choose another or “back to RoBot” to go back.",
   "channels.im.switch.title": "Switched to {name}",
   "channels.im.switch.body":
-    "You’re talking to {name} now. Future messages go there; tap below or send “back to Pi” (/pi) to return.",
+    "You’re talking to {name} now. Future messages go there; tap below or send “back to RoBot” (/robot) to return.",
   "channels.im.switch.again": "Switch again",
-  "channels.im.switch.pi": "Back to Pi",
+  "channels.im.switch.pi": "Back to RoBot",
   "channels.im.switch.menu": "Switch Bot",
   "channels.im.switch.help": "Commands and help",
   "channels.im.help.switch":
@@ -649,12 +650,12 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.im.help.once":
     "For one message only: type a name, a space, and your message. This won’t switch Bots. In a group, @ the platform’s robot first.",
   "channels.im.help.pi":
-    "Send /pi (back to Pi) to return to Pi, or to the group’s default destination in a group chat.",
+    "Send /robot (back to RoBot) to return to RoBot, or to the group’s default destination in a group chat.",
   "channels.im.help.list": "Current Bot’s commands:",
   "channels.im.help.empty": "The current Bot has no other commands.",
   "channels.im.help.more": "Send /help (commands) for the main ones.",
   "channels.im.help.rest":
-    "…and {count} more. Send /name to use one; type / in this Bot’s message box in Pi Bot for the full list.",
+    "…and {count} more. Send /name to use one; type / in this Bot’s message box in b4dRoBot for the full list.",
   "channels.im.command.unknown": "The current Bot doesn’t have a /{name} command.",
   "channels.im.failed": "Couldn't pass this to {name}. Try again in a moment.",
   "channels.im.approval.title": "{bot} needs your OK",
@@ -662,7 +663,7 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.im.approval.round": "Allow for this round",
   "channels.im.approval.deny": "Deny",
   "channels.im.approval.localOnly":
-    "Please handle this step in Pi Bot (on your computer or phone).",
+    "Please handle this step in b4dRoBot (on your computer or phone).",
   "channels.im.approval.ownerOnly": "Only the owner can approve.",
   "channels.im.approval.resolved": "Handled on the {place}: {decision}",
   "channels.im.approval.expired": "This approval has expired.",
@@ -675,7 +676,7 @@ export const channelsEn: { [K in keyof typeof channelsZh]: string } = {
   "channels.im.approval.oneTimeOnly":
     "This approval is paused. You can only allow it once or deny it now.",
   "channels.im.notice.reply_done": "{bot}: reply finished",
-  "channels.im.file.notSent": '"{name}" was not sent here ({reason}); it is in Pi Bot',
+  "channels.im.file.notSent": '"{name}" was not sent here ({reason}); it is in b4dRoBot',
   "channels.im.file.tooLarge": "over this platform's size limit",
   "channels.im.file.unsupported": "this platform cannot take files yet",
   "channels.im.file.failed": "upload failed",

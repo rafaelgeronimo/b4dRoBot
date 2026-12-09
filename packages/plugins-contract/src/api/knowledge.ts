@@ -1,4 +1,4 @@
-import { IdSchema, KnowledgeVaultSchema } from "@pibot/protocol-base";
+import { IdSchema, KnowledgeVaultSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // Knowledge sources are references to something the person already keeps elsewhere
@@ -28,7 +28,7 @@ export type KnowledgeKind = z.output<typeof KnowledgeKindSchema>;
 const LocalKnowledgeConfigFields = {
   path: z.string().min(1).max(32768),
   // Recorded when the folder is added, in execution's own encoding (see
-  // `@pibot/execution` file-identity), so a folder that was moved or replaced fails closed
+  // `@b4drobot/execution` file-identity), so a folder that was moved or replaced fails closed
   // instead of silently searching whichever folder now sits at the same path. Absent on
   // records created before that, which require the user to select the folder again.
   device: z.string().min(1).max(64).nullish(),

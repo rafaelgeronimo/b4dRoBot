@@ -1,4 +1,4 @@
-import type { Message, MethodParams } from "@pibot/protocol";
+import type { Message, MethodParams } from "@b4drobot/protocol";
 import { appendReplyDelta } from "../chat/reply-delta.ts";
 import type { ChatPeer } from "../chat/types.ts";
 import { append, confirmAppend } from "./additions.ts";

@@ -1,6 +1,6 @@
-import { type ComputerApp, sameAppId } from "@pibot/computer-use-contract/full";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { type ComputerApp, sameAppId } from "@b4drobot/computer-use-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "../computer.module.css";
 import {

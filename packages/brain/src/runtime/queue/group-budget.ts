@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { ExecutionLimits } from "@pibot/protocol-base";
+import type { ExecutionLimits } from "@b4drobot/protocol-base";
 import {
   GroupCyclesRepo,
   GroupExecutionLimitsRepo,
@@ -7,7 +7,7 @@ import {
   MessagesRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** The durable root, not model arguments or the last member to run, owns the cycle identity. */
 export class GroupBudgetGuard {

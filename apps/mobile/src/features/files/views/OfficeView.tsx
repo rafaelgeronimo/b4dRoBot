@@ -1,4 +1,4 @@
-import type { OfficeCell, OfficePreview } from "@pibot/protocol";
+import type { OfficeCell, OfficePreview } from "@b4drobot/protocol";
 import { ScrollView, Text, View } from "react-native";
 import { useText } from "../../../runtime/context.tsx";
 import { useColors } from "../../../theme/use-theme.ts";

@@ -16,10 +16,10 @@
  * lives in `updates/bot.ts` and `updates/group.ts`, the card in `updates/preview.ts`, the
  * restore in `updates/restore.ts`.
  */
-import type { RegisterRpc } from "@pibot/brain/kit";
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { BotsRepo, GroupsRepo, transaction } from "@pibot/storage";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { BotsRepo, GroupsRepo, transaction } from "@b4drobot/storage";
 import { BuiltinBaselinesRepo } from "../../store/index.ts";
 import { applyBot, autoBot, botPlan } from "./updates/bot.ts";
 import {

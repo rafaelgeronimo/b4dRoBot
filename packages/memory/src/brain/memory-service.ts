@@ -7,15 +7,15 @@ import type {
   MemoryRecallObservation,
   MemoryRecallRequest,
   RegisterRpc,
-} from "@pibot/brain/kit";
-import { requireGroupMember } from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
+import { requireGroupMember } from "@b4drobot/brain/kit";
 import {
   isSensitiveMemoryText,
   type MemoryWriteFacts,
   type MemoryWriteOrigin,
   memoryWritePolicy,
   mustAskNow,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   type KernelEvents,
   type KernelMethods,
@@ -27,7 +27,7 @@ import {
   type Page,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -47,7 +47,7 @@ import {
   SimilarMemoryError,
   sameMemoryRevision,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { createGroupMemoryOperations } from "./group-memory-operations.ts";
 import {
   computeConfidence,
@@ -183,7 +183,7 @@ export class MemoryService {
   }
 
   /**
-   * Reads external edits from the Pi Bot section of a project's AGENTS.md back into SQLite as
+   * Reads external edits from the b4dRoBot section of a project's AGENTS.md back into SQLite as
    * explicit project notes. Idempotent across repeated calls and bounded by section hash.
    */
   syncProjectFile(botId: string, projectPath: string): number {

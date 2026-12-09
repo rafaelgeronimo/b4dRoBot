@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { isAbsolute } from "node:path";
-import type { BrainCapability } from "@pibot/brain/kit";
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import { MAX_REPLY_ATTACHMENTS, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import { MAX_REPLY_ATTACHMENTS, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   AttachmentsRepo,
   AuditRepo,
@@ -10,7 +10,7 @@ import {
   GroupsRepo,
   MessagesRepo,
   resolveAttachmentPath,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { z } from "zod";
 import {
   type ChannelPairingRecord,

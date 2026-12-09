@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { GroupGoogleCompatSchema, IdSchema } from "@pibot/credentials-contract/full";
+import { GroupGoogleCompatSchema, IdSchema } from "@b4drobot/credentials-contract/full";
 
 export class GroupGoogleCompatRepo {
   constructor(private readonly db: DatabaseSync) {}

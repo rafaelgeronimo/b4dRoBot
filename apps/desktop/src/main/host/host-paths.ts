@@ -1,6 +1,6 @@
 import { realpath, stat } from "node:fs/promises";
 import { isAbsolute, relative, sep } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 function validPath(path: string) {
   if (!isAbsolute(path) || /[\0\r\n]/.test(path))

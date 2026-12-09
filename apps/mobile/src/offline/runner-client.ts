@@ -1,4 +1,4 @@
-import { sha256Hex } from "@pibot/link";
+import { sha256Hex } from "@b4drobot/link";
 import {
   createPeer,
   type Params,
@@ -10,7 +10,7 @@ import {
   RunnerTransferDescriptorSchema,
   runnerEvents,
   runnerMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { toBase64 } from "../storage/base64.ts";
 import { fromBase64 } from "./jpeg.ts";
 

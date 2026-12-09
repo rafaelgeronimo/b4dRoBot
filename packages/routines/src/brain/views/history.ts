@@ -1,4 +1,4 @@
-import type { RoutineHistoryQuery } from "@pibot/protocol";
+import type { RoutineHistoryQuery } from "@b4drobot/protocol";
 import type { RoutineService } from "../service.ts";
 
 export function routineHistory(

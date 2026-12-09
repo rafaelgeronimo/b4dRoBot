@@ -1,5 +1,5 @@
-import type { Peer } from "@pibot/renderer-kit";
-import type { IconName } from "@pibot/ui";
+import type { Peer } from "@b4drobot/renderer-kit";
+import type { IconName } from "@b4drobot/ui";
 import { type ComponentType, createContext, type ReactNode, useContext } from "react";
 /** App-shell features are injected; browser UI does not load another capability's UI. */
 export interface BrowserUiPorts {

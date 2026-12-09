@@ -15,7 +15,7 @@ CREATE TABLE knowledge_managed_installations (
 INSERT OR IGNORE INTO knowledge_managed_installations(installation_id, created_at)
 SELECT p.id, strftime('%Y-%m-%dT%H:%M:%fZ','now')
 FROM plugin_installations p
-WHERE p.plugin_id='pibot.notion'
+WHERE p.plugin_id='b4drobot.notion'
   AND EXISTS (
     SELECT 1 FROM connectors c
     JOIN knowledge_sources k ON c.id=json_extract(k.config_json,'$.connectorId')
@@ -30,7 +30,7 @@ WHERE p.plugin_id='pibot.notion'
 INSERT OR IGNORE INTO knowledge_managed_installations(installation_id, created_at)
 SELECT p.id, strftime('%Y-%m-%dT%H:%M:%fZ','now')
 FROM plugin_installations p
-WHERE p.plugin_id='pibot.notion'
+WHERE p.plugin_id='b4drobot.notion'
   AND p.status='installed'
   AND p.created_at >= '2026-11-05T08:55:00.000Z'
   AND json_array_length(p.manifest_json,'$.servers')=1

@@ -1,4 +1,4 @@
-# @pibot/secrets
+# @b4drobot/secrets
 
 纯 Node 密钥边界，目前不提供数据库存储或生产加密实现。
 
@@ -12,4 +12,4 @@
 
 `SecretCipher` 接受一般 `Uint8Array`；protocol 的 host 参数类型目前推导为 `Uint8Array<ArrayBuffer>`。传入 host RPC 前可用 `new Uint8Array(value)` 复制，以兼容可能来自 SharedArrayBuffer 的视图；测试桩展示了这个边界。
 
-依赖仅为现有工作区 `@pibot/protocol`，精确指定 `workspace:0.0.0`。SecretStore 的 `set / get / has / remove / hint` 数据库实现不在本包。
+依赖仅为现有工作区 `@b4drobot/protocol`，精确指定 `workspace:0.0.0`。SecretStore 的 `set / get / has / remove / hint` 数据库实现不在本包。

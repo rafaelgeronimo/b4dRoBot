@@ -1,13 +1,13 @@
 {
-  "name": "@pibot/runner-app",
+  "name": "@b4drobot/runner-app",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "bin": {
-    "pibot": "./bin/pibot.mjs"
+    "b4drobot": "./bin/b4drobot.mjs"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -19,17 +19,17 @@
     "resedit": "1.7.2"
   },
   "dependencies": {
-    "@pibot/execution": "workspace:*",
-    "@pibot/link": "workspace:*",
-    "@pibot/policy": "workspace:*",
-    "@pibot/protocol-base": "workspace:*",
-    "@pibot/runner": "workspace:*",
-    "@pibot/secrets": "workspace:*",
+    "@b4drobot/execution": "workspace:*",
+    "@b4drobot/link": "workspace:*",
+    "@b4drobot/policy": "workspace:*",
+    "@b4drobot/protocol-base": "workspace:*",
+    "@b4drobot/runner": "workspace:*",
+    "@b4drobot/secrets": "workspace:*",
     "multicast-dns": "7.2.5",
     "node-datachannel": "0.33.6",
     "ws": "8.22.0",
     "@napi-rs/image": "1.16.0",
-    "@pibot/computer": "workspace:*",
+    "@b4drobot/computer": "workspace:*",
     "quickjs-wasi": "3.6.2"
   }
 }

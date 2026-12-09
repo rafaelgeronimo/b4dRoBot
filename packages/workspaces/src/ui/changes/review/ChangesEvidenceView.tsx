@@ -1,5 +1,5 @@
-import { useComboboxText, useT } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon } from "@pibot/ui";
+import { useComboboxText, useT } from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { WorkspaceEvidencePanel as ReviewEvidencePanel } from "../../shell/ports.tsx";
 import styles from "./changes-evidence.module.css";

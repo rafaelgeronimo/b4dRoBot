@@ -1,4 +1,4 @@
-import type { OfficeDecoded } from "@pibot/office-contract/full";
+import type { OfficeDecoded } from "@b4drobot/office-contract/full";
 
 const CACHE_LIMIT = 1_000_000;
 export function extractOfficeText(decoded: OfficeDecoded) {

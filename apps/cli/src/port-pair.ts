@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol";
+import type { Port } from "@b4drobot/protocol";
 
 /**
  * The brain talks to its caller over a `Port`; in the app that is an Electron MessagePort. A pair of

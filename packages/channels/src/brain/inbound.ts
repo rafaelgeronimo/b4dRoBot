@@ -1,5 +1,5 @@
-import type { ChannelTarget } from "@pibot/channels-contract";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import type { ChannelTarget } from "@b4drobot/channels-contract";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import { z } from "zod";
 import {
   type ChannelAccountRecord,
@@ -44,7 +44,7 @@ const CreatedGroupSchema = z.object({ id: z.string(), name: z.string() });
 
 /**
  * One message from a messaging app: who sent it, may they, where does it go (program rules,
- * never the model), and hand it to the same admission as a message typed in Pi Bot.
+ * never the model), and hand it to the same admission as a message typed in b4dRoBot.
  */
 export class InboundHandler {
   private readonly groupBuffer = new Map<string, BufferedGroupMessage[]>();
@@ -143,7 +143,7 @@ export class InboundHandler {
     }
   }
 
-  /** Consumes buffered untrusted IM group context to prepend when an authorized speaker addresses Pi. */
+  /** Consumes buffered untrusted IM group context to prepend when an authorized speaker addresses RoBot. */
   private consumeGroupContext(accountId: string, m: InboundMessage): string {
     const key = this.bufferKey(accountId, m.chatId, m.topic);
     const entries = this.groupBuffer.get(key);
@@ -177,7 +177,7 @@ export class InboundHandler {
     let person = this.repos.people.find(account.id, m.sender.id);
 
     // IM group messages from unauthorized speakers or unaddressed chatter NEVER trigger a run;
-    // keep them in the bounded rolling context window for when an authorized speaker addresses Pi.
+    // keep them in the bounded rolling context window for when an authorized speaker addresses RoBot.
     if (m.chatKind === "group") {
       if (!person) {
         this.bufferGroupMessage(account.id, m);
@@ -205,7 +205,7 @@ export class InboundHandler {
     if (
       !this.repos.conversations.recordMessage(conversation.id, m.messageId, {
         direction: "in",
-        pibotConversationId: null,
+        b4drobotConversationId: null,
         runId: null,
         target: null,
       })
@@ -248,7 +248,7 @@ export class InboundHandler {
       );
     } catch {
       this.log.warn({ module: "channels.inbound", code: "route_unavailable" });
-      return this.reply(account, m, t["channels.im.failed"].replace("{name}", "Pi"));
+      return this.reply(account, m, t["channels.im.failed"].replace("{name}", "RoBot"));
     }
     const { decided, directory, commands, current, fallback, fallbackAvailable } = routing;
     // An explicit command / named address is not an implicit answer to an unrelated open
@@ -299,7 +299,7 @@ export class InboundHandler {
     if (decided.kind === "help") {
       if (decided.start) return this.reply(account, m, channelHello(account.platform, language));
       if (!this.allowed(person, current, directory.pi.target)) {
-        const name = (await this.directory.name(current, this.signal)) ?? "Pi";
+        const name = (await this.directory.name(current, this.signal)) ?? "RoBot";
         return this.reply(account, m, t["channels.im.notAllowed"].replace("{name}", name));
       }
       return this.reply(account, m, channelHelp(account.platform, language, commands));
@@ -324,7 +324,7 @@ export class InboundHandler {
 
     if (decided.kind === "unknown_command") {
       if (!this.allowed(person, current, directory.pi.target)) {
-        const name = (await this.directory.name(current, this.signal)) ?? "Pi";
+        const name = (await this.directory.name(current, this.signal)) ?? "RoBot";
         return this.reply(account, m, t["channels.im.notAllowed"].replace("{name}", name));
       }
       return this.reply(account, m, channelUnknownCommand(decided.name, commands, language));
@@ -365,7 +365,7 @@ export class InboundHandler {
     }
 
     const target = decided.target;
-    const name = (await this.directory.name(target, this.signal)) ?? "Pi";
+    const name = (await this.directory.name(target, this.signal)) ?? "RoBot";
     // Directing an IM group never widens what an authorized person may reach (spec §6).
     if (!this.allowed(person, target, directory.pi.target))
       return this.reply(account, m, t["channels.im.notAllowed"].replace("{name}", name));
@@ -545,7 +545,7 @@ export class InboundHandler {
   }
 
   /**
-   * Routes a multi-Bot mention (`@BotA @BotB ...`) to an existing Pi Bot group with the exact
+   * Routes a multi-Bot mention (`@BotA @BotB ...`) to an existing b4dRoBot group with the exact
    * same member set (that the sender is permitted to use), or creates a temporary group on demand.
    */
   private async handleMultiBot(
@@ -580,7 +580,7 @@ export class InboundHandler {
         return;
       }
     } else if (person.role !== "owner" || conversation.kind !== "dm" || m.topic) {
-      // Creating Bots or groups is the owner's own Pi management (main-direct only): contacts and
+      // Creating Bots or groups is the owner's own RoBot management (main-direct only): contacts and
       // IM groups never create one, they are told to ask the owner.
       this.reply(account, m, t["channels.im.multiBotNoGroup"]);
       return;
@@ -669,7 +669,7 @@ export class InboundHandler {
     };
     this.connection(account.id)?.typing?.(m.chatId, m.topic);
     const t = this.t();
-    let attachments: import("@pibot/protocol-base").AttachmentInput[] = [];
+    let attachments: import("@b4drobot/protocol-base").AttachmentInput[] = [];
     if (m.attachments?.length) {
       const prepared = await prepareInboundAttachments({
         items: m.attachments,
@@ -701,7 +701,7 @@ export class InboundHandler {
     }
     const dispatch = (
       outgoingText: string,
-      outgoingAttachments: import("@pibot/protocol-base").AttachmentInput[],
+      outgoingAttachments: import("@b4drobot/protocol-base").AttachmentInput[],
     ) => {
       const authorized = person.role === "authorized";
       const own = person.role === "owner" && kind === "dm" && !m.topic;

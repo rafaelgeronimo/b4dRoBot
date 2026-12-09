@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { type BackgroundCommand, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { approvalStyles as styles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { type BackgroundCommand, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { approvalStyles as styles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { BackgroundCommandCompact } from "../../execution/BackgroundCommandCompact.tsx";
 import { BackgroundPortButtons } from "../../execution/BackgroundPortButtons.tsx";

@@ -1,6 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
-import { type CapabilityContext, requireImageModel, type ToolRunContext } from "@pibot/brain/kit";
-import { createTranslator } from "@pibot/i18n";
+import {
+  type CapabilityContext,
+  requireImageModel,
+  type ToolRunContext,
+} from "@b4drobot/brain/kit";
+import { createTranslator } from "@b4drobot/i18n";
 import {
   IdSchema,
   isPiManagerCategory,
@@ -12,8 +16,8 @@ import {
   ModelPreferenceSchema,
   piSettingsTools,
   type ToolSettingsAction,
-} from "@pibot/protocol";
-import { BotsRepo, ConversationsRepo, GroupsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { BotsRepo, ConversationsRepo, GroupsRepo, SettingsRepo } from "@b4drobot/storage";
 import { fieldsFor, type ScopeKind, type SettingsField } from "./fields.ts";
 
 type Rpc = NonNullable<CapabilityContext["rpc"]["settings"]>;

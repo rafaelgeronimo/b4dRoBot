@@ -1,5 +1,5 @@
-import { Button } from "@pibot/ui";
-import type { ChangeFile, ChangesStatus, ChangesTarget } from "@pibot/workspaces-contract/full";
+import { Button } from "@b4drobot/ui";
+import type { ChangeFile, ChangesStatus, ChangesTarget } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import type {
   ManagedResourcesApi,

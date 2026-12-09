@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { AgentError } from "@pibot/agent";
-import type { WorkspaceLocal as LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { allowedByYolo } from "@pibot/brain/kit";
-import { sensitiveReadBoundary } from "@pibot/execution";
-import { containsPath, explainPolicyResult, type PolicyResult } from "@pibot/policy";
-import { ToolCallsRepo } from "@pibot/storage";
-import { RpcError, type WorkspaceSnapshot } from "@pibot/workspaces-contract/full";
+import { AgentError } from "@b4drobot/agent";
+import type { WorkspaceLocal as LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { allowedByYolo } from "@b4drobot/brain/kit";
+import { sensitiveReadBoundary } from "@b4drobot/execution";
+import { containsPath, explainPolicyResult, type PolicyResult } from "@b4drobot/policy";
+import { ToolCallsRepo } from "@b4drobot/storage";
+import { RpcError, type WorkspaceSnapshot } from "@b4drobot/workspaces-contract/full";
 import { auditYolo, authorizationSnapshot, runPermissions, runYolo } from "../runtime.ts";
 
 export class UnansweredWorktreeApproval extends AgentError {

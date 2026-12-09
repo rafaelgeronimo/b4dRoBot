@@ -5,9 +5,9 @@ import { startBrowserNativeEntry } from "./browser-native-entry.ts";
 
 void startBrowserNativeEntry({
   env: process.env,
-  dev: typeof __PIBOT_DEV_BUILD__ !== "undefined" && __PIBOT_DEV_BUILD__,
+  dev: typeof __B4DROBOT_DEV_BUILD__ !== "undefined" && __B4DROBOT_DEV_BUILD__,
 }).then(
-  // Exit explicitly: the browser keeps stdin open, so a host whose Pi Bot quit or restarted would
+  // Exit explicitly: the browser keeps stdin open, so a host whose b4dRoBot quit or restarted would
   // otherwise stay alive, and the extension, which reconnects only when the host exits, would stay
   // attached to it until the browser restarts.
   (code) => process.exit(code),

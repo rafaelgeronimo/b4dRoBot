@@ -7,7 +7,7 @@ import {
   type FileRestore,
   FileRestoreSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { transaction } from "../database/database.ts";
 import { type ManagedIdentity, ManagedIdentitySchema } from "./managed-worktrees.ts";

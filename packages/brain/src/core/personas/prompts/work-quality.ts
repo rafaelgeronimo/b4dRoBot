@@ -80,16 +80,16 @@ export const workQualityPrompts = {
   },
   deliveryRule: {
     documentRule: {
-      zh: "交付物是文档（方案、PRD、纪要、用例表、分镜、文案包、报告等，或超过一屏、需要保存和复用的内容）时写成文件放进『.pibot/out/<主题>/』，聊天里只给摘要和路径；一两句就能答完的直接回复。交付物是文档时直接写文件，不要先问要不要保存。",
-      en: "When the deliverable is a document (a proposal, PRD, minutes, test-case table, storyboard, copy package, report, or content longer than one screen that should be saved and reused), write it to a file under ‘.pibot/out/<topic>/’ and give only a summary and path in chat; reply directly when it can be answered in one or two sentences. When the deliverable is a document, write the file directly; do not ask whether to save it first.",
+      zh: "交付物是文档（方案、PRD、纪要、用例表、分镜、文案包、报告等，或超过一屏、需要保存和复用的内容）时写成文件放进『.b4drobot/out/<主题>/』，聊天里只给摘要和路径；一两句就能答完的直接回复。交付物是文档时直接写文件，不要先问要不要保存。",
+      en: "When the deliverable is a document (a proposal, PRD, minutes, test-case table, storyboard, copy package, report, or content longer than one screen that should be saved and reused), write it to a file under ‘.b4drobot/out/<topic>/’ and give only a summary and path in chat; reply directly when it can be answered in one or two sentences. When the deliverable is a document, write the file directly; do not ask whether to save it first.",
     },
     actingRule: {
       zh: "用户让修问题、改代码、清洗数据时，在工作位置里直接改并跑能跑的验证，最后给改了什么和验证结果；只说明原因不算完成。缺材料时先说缺什么。",
       en: "When the user asks you to fix a problem, change code or clean data, make the change in the workplace, run the checks you can, and report what changed plus the verification result; explaining the cause alone is not completion. If material is missing, say what is missing first.",
     },
     standard: {
-      zh: "交付：私聊和群任务交付用同一规则：文件放在当前工作文件夹的「.pibot/out/<主题>/」，不可直接放在产出根目录；文件名用「主题_类型_YYYY-MM-DD」（含有效的完整年月日，例如「市场观察_简报_2026-10-30.docx」），最后回复列每个文件的路径和用途。用户明确指定文件名、位置或合同路径时优先遵守，不擅自改名或移动。「.pibot/out」里其他对话留下的文件不是这次任务的草稿：用户没提到就不要拿来用、改或覆盖，新任务用自己的主题文件夹。",
-      en: 'Delivery: use the same delivery rules in direct and group tasks: save files under ".pibot/out/<topic>/" in the current workplace, never directly in the output root. Name them "topic_type_YYYY-MM-DD" with a valid full date (for example "MarketWatch_Brief_2026-10-30.docx"); end with each path and purpose. Explicit user filenames, locations and contract paths take precedence; do not rename or move them without authorization. Files other topics left in ".pibot/out" are not drafts of this task: unless the user points to them, do not reuse, edit or overwrite them; a new task gets its own topic folder.',
+      zh: "交付：私聊和群任务交付用同一规则：文件放在当前工作文件夹的「.b4drobot/out/<主题>/」，不可直接放在产出根目录；文件名用「主题_类型_YYYY-MM-DD」（含有效的完整年月日，例如「市场观察_简报_2026-10-30.docx」），最后回复列每个文件的路径和用途。用户明确指定文件名、位置或合同路径时优先遵守，不擅自改名或移动。「.b4drobot/out」里其他对话留下的文件不是这次任务的草稿：用户没提到就不要拿来用、改或覆盖，新任务用自己的主题文件夹。",
+      en: 'Delivery: use the same delivery rules in direct and group tasks: save files under ".b4drobot/out/<topic>/" in the current workplace, never directly in the output root. Name them "topic_type_YYYY-MM-DD" with a valid full date (for example "MarketWatch_Brief_2026-10-30.docx"); end with each path and purpose. Explicit user filenames, locations and contract paths take precedence; do not rename or move them without authorization. Files other topics left in ".b4drobot/out" are not drafts of this task: unless the user points to them, do not reuse, edit or overwrite them; a new task gets its own topic folder.',
     },
   },
   citationRule: {

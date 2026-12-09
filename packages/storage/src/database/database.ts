@@ -60,7 +60,7 @@ type Migration = { file: string; version: number };
 
 /**
  * Additive migrations (nullable columns, indexes, triggers) that a build without them can keep
- * using are marked `-- pibot:compatible` in their leading comments and recorded here instead of
+ * using are marked `-- b4drobot:compatible` in their leading comments and recorded here instead of
  * in `schema_migrations`. Every released build refuses a database whose `schema_migrations`
  * holds a version it does not know (`database_newer_than_app`); keeping these versions out of
  * that ledger lets someone go back to the previous release without losing access to their data
@@ -73,7 +73,7 @@ const COMPATIBLE_LEDGER = "schema_migrations_compatible";
 function isCompatible(sql: string): boolean {
   for (const line of sql.replace(/^\uFEFF/, "").split(/\r?\n/)) {
     if (!line.startsWith("--")) return false;
-    if (/^-- pibot:compatible\s*$/.test(line)) return true;
+    if (/^-- b4drobot:compatible\s*$/.test(line)) return true;
   }
   return false;
 }
@@ -120,8 +120,8 @@ function planMigrations(db: DatabaseSync, dir: string): Migration[] {
 
 function applyMigration(db: DatabaseSync, dir: string, { file, version }: Migration): void {
   const sql = readFileSync(join(dir, file), "utf8");
-  const rebuild = /^\uFEFF?-- pibot:rebuild-referenced-tables\r?\n/.test(sql);
-  const stepName = /^\uFEFF?-- pibot:step ([a-z0-9-]+)\r?\n/.exec(sql)?.[1];
+  const rebuild = /^\uFEFF?-- b4drobot:rebuild-referenced-tables\r?\n/.test(sql);
+  const stepName = /^\uFEFF?-- b4drobot:step ([a-z0-9-]+)\r?\n/.exec(sql)?.[1];
   const step = stepName === undefined ? undefined : migrationSteps[stepName];
   if (stepName !== undefined && !step) throw new Error("Unknown migration step");
   const compatible = isCompatible(sql);

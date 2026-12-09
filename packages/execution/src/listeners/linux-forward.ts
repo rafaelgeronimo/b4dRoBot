@@ -109,7 +109,7 @@ export function createNamespaceForwarder() {
     }));
     const { nsenter, socat } = await tools;
     if (!nsenter || !socat) return undefined;
-    dir ??= await mkdtemp(join(tmpdir(), "pibot-forward-"));
+    dir ??= await mkdtemp(join(tmpdir(), "b4drobot-forward-"));
     const socket = join(dir, `${port}.sock`);
     const relay = spawn(
       nsenter,

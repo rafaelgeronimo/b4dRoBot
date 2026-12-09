@@ -1,4 +1,4 @@
-import type { BrowserInputEvent, HostBrowserInputEvent } from "@pibot/browser-contract/full";
+import type { BrowserInputEvent, HostBrowserInputEvent } from "@b4drobot/browser-contract/full";
 
 // Windows virtual key codes CDP needs for keys that do something without producing text.
 const KEY_CODES: Readonly<Record<string, number>> = {

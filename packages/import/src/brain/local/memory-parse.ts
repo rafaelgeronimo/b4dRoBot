@@ -1,6 +1,6 @@
 // Parses Codex and Claude Code markdown memory stores into reviewable memory supplements.
 import { readdir, readFile } from "node:fs/promises";
-import type { MemorySourceLabel } from "@pibot/protocol-base";
+import type { MemorySourceLabel } from "@b4drobot/protocol-base";
 import type { ProjectRef } from "../adapter.ts";
 import type { Supplement } from "../exports/supplement.ts";
 import { authorizeRootedFile, type HostPaths } from "../source.ts";

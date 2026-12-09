@@ -1,11 +1,11 @@
 import { posix, win32 } from "node:path";
-import type { GroupTask, Run } from "@pibot/protocol-base";
+import type { GroupTask, Run } from "@b4drobot/protocol-base";
 import {
   DeliveryEvidenceRepo,
   MessagesRepo,
   RunFileChangesRepo,
   RunReceiptRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 export function groupCompletionFacts(service: GroupService, task: GroupTask, run: Run | undefined) {

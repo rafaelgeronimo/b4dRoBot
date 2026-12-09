@@ -2,7 +2,7 @@ import Constants from "expo-constants";
 import { isDevice } from "expo-device";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
-import { pibotAndroid } from "../../modules/pibot-android/index.ts";
+import { b4drobotAndroid } from "../../modules/b4drobot-android/index.ts";
 import { nativeWait } from "../runtime/native-wait.ts";
 
 /**
@@ -34,7 +34,11 @@ export function pushAvailability(): PushAvailability {
 export async function expoPushToken(signal: AbortSignal) {
   const id = projectId();
   if (!id || pushAvailability() !== "ready") throw new Error("push_unavailable");
-  if (Platform.OS === "android" && pibotAndroid && !(await pibotAndroid.googleServicesAvailable()))
+  if (
+    Platform.OS === "android" &&
+    b4drobotAndroid &&
+    !(await b4drobotAndroid.googleServicesAvailable())
+  )
     throw new Error("push_unavailable");
   const token = await nativeWait(
     Notifications.getExpoPushTokenAsync({ projectId: id }),

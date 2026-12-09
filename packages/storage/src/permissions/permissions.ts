@@ -6,7 +6,7 @@ import {
   PermissionsPatchSchema,
   type PermissionsSettings,
   PermissionsSettingsSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { defined } from "../database/paging.ts";
 
@@ -34,7 +34,7 @@ export const DEFAULT_PERMISSIONS = Object.freeze({
     web: "always",
     // Each hand-off to an external agent asks until the user allows it for good.
     agent_delegation: "ask",
-    // Only the default Pi's own override is ever changed; the default asks every time.
+    // Only the default RoBot's own override is ever changed; the default asks every time.
     bot_management: "ask",
     work_dispatch: "ask",
     pi_repair: "ask",

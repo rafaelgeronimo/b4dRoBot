@@ -2,7 +2,7 @@
  * Renderer kit: the renderer's kernel API, what a capability's `/ui` entry may use from
  * the app shell. It owns the React contexts and their value types (brain RPC, settings and
  * language, navigation, workspace data) and the shared shell widgets; the desktop app owns the
- * providers that fill those contexts. Like `@pibot/brain/kit` on the brain side, this file is the
+ * providers that fill those contexts. Like `@b4drobot/brain/kit` on the brain side, this file is the
  * complete list of what capabilities depend on.
  */
 export { ApprovalExplanation } from "./components/ApprovalExplanation.tsx";

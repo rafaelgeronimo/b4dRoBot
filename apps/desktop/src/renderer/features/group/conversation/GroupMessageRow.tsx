@@ -1,13 +1,13 @@
 // Renders one group message without re-rendering the full streaming conversation.
-import { type ChatPeer, silentWake } from "@pibot/client-core";
+import { type ChatPeer, silentWake } from "@b4drobot/client-core";
 import {
   GroupExecutionReceiptSchema,
   GroupWorkflowDecisionSchema,
   type Message,
   memoryNoted,
-} from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ComponentProps, memo, type ReactNode, useMemo } from "react";
 import { AdditionStatus } from "../../chat/composer/SendOptions.tsx";
 import { ChatMessage } from "../../chat/messages/ChatMessage.tsx";

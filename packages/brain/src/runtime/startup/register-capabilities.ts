@@ -9,9 +9,9 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import type { InboxSource, SecretStore } from "@pibot/storage";
-import { SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { InboxSource, SecretStore } from "@b4drobot/storage";
+import { SettingsRepo } from "@b4drobot/storage";
 import type { BotService } from "../../conversations/bots/bot-service.ts";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import type { ChatNoticeService } from "../../conversations/chat/chat-notices.ts";
@@ -46,10 +46,10 @@ interface StartupContext {
   chat: ChatService;
   db: import("node:sqlite").DatabaseSync;
   dataDir: string;
-  logger: import("@pibot/observability").Logger;
+  logger: import("@b4drobot/observability").Logger;
   redactor: ReturnType<typeof createBrainRedactor>;
   peer: ReturnType<typeof createPeer<typeof KernelMethods, typeof KernelEvents>>;
-  agent: import("@pibot/agent").AgentRuntime;
+  agent: import("@b4drobot/agent").AgentRuntime;
   botBusiness: BotService;
   handle: KernelRegisterRpc;
   settingsRpc: import("../../core/business-rpc.ts").PiSettingsRpc;
@@ -211,7 +211,7 @@ export async function registerCapabilities(ctx: StartupContext) {
             preferred: () => new SettingsRepo(ctx.db).get().browserExtensionPreference === "user",
           },
           privateNetwork: ctx.capabilities.privateNetwork,
-          pibotServiceEndpoints: () => ctx.capabilities.pibotServiceEndpoints(),
+          b4drobotServiceEndpoints: () => ctx.capabilities.b4drobotServiceEndpoints(),
         },
         notices: ctx.chatNotices,
         beginTakeover: (id) => ctx.resources.beginBrowserTakeover(id),

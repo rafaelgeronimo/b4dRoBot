@@ -1,5 +1,5 @@
 import { basename, extname } from "node:path";
-import { containsPath } from "@pibot/policy";
+import { containsPath } from "@b4drobot/policy";
 
 /**
  * What counts as "changed code". Source files only: docs, data and lock files do not

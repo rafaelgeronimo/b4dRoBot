@@ -1,4 +1,4 @@
-import type { WorkspaceLocal as LocalService } from "@pibot/brain/kit";
+import type { WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
 import {
   findGit,
   type GitInstallPlan,
@@ -6,9 +6,9 @@ import {
   gitVersion,
   runGitInstaller,
   waitForGit,
-} from "@pibot/execution";
-import { BotsRepo } from "@pibot/storage";
-import type { GitSetupStatus } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { BotsRepo } from "@b4drobot/storage";
+import type { GitSetupStatus } from "@b4drobot/workspaces-contract/full";
 
 /** Apple's installer downloads and installs for several minutes; past this the card says so. */
 const XCODE_WAIT_MS = 20 * 60_000;
@@ -18,7 +18,7 @@ type Failure = NonNullable<GitSetupStatus["reason"]>;
 
 /**
  * Installs Git system-wide when the user clicks 「安装」 on a Git card (maintainers 2026-11-21):
- * macOS and Linux only; Windows ships Git with Pi Bot. One install at a time per brain; every
+ * macOS and Linux only; Windows ships Git with b4dRoBot. One install at a time per brain; every
  * start and end is audited with the command, never the installer's output.
  */
 export class GitSetup {

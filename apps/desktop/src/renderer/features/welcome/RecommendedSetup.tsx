@@ -1,14 +1,14 @@
-import type { Language, TranslationKey } from "@pibot/i18n";
-import { ProviderForm, type Task } from "@pibot/models/ui";
-import type { ModelInfo, Provider } from "@pibot/protocol";
-import { modelDisplayName, useComboboxText, useT } from "@pibot/renderer-kit";
+import type { Language, TranslationKey } from "@b4drobot/i18n";
+import { ProviderForm, type Task } from "@b4drobot/models/ui";
+import type { ModelInfo, Provider } from "@b4drobot/protocol";
+import { modelDisplayName, useComboboxText, useT } from "@b4drobot/renderer-kit";
 import {
   type BrandGlyph,
   Combobox,
   type ComboboxOption,
   type IconName,
   type Tone,
-} from "@pibot/ui";
+} from "@b4drobot/ui";
 import { useState } from "react";
 import shared from "../../../../../../packages/renderer-kit/src/widgets/setup/setup.module.css";
 import styles from "./welcome.module.css";

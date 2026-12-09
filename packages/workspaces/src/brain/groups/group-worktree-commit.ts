@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { WorkspaceLocal as LocalService } from "@pibot/brain/kit";
+import type { WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
 import {
   createGitReader,
   type ManagedGit,
   type ManagedGitAuthority,
   type ManagedGitRepository,
-} from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { RpcError } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/workspaces-contract/full";
 import { parseStatus } from "../changes/git/changes-git.ts";
 
 /** Files a member's commit must never carry, local or on a runner (Git paths use `/`). */
@@ -18,7 +18,7 @@ export function sensitiveOutputPath(path: string) {
     .split("/")
     .some(
       (part) =>
-        ["..", ".git", ".pibot", ".ssh", ".aws", ".gnupg"].includes(part) ||
+        ["..", ".git", ".b4drobot", ".ssh", ".aws", ".gnupg"].includes(part) ||
         part === ".env" ||
         part.startsWith(".env.") ||
         /\.(?:pem|p12|pfx|key)$/i.test(part),
@@ -41,7 +41,7 @@ export async function commitGroupWorktree(
   });
   // The fixed recipe reads these files inside its sandbox, which reads the Bot home but not the
   // system temp folder (the same place changes-write keeps its pathspec and message files).
-  const directory = join(authority.home, ".pibot", "group-commits", randomUUID());
+  const directory = join(authority.home, ".b4drobot", "group-commits", randomUUID());
   try {
     const result = await reader.run(
       { op: "status" },
@@ -102,8 +102,8 @@ export async function commitGroupWorktree(
           kind: "commit",
           pathspecFile: pathspec,
           messageFile: message,
-          name: "Pi Bot",
-          email: "pibot@localhost",
+          name: "b4dRoBot",
+          email: "b4drobot@localhost",
         },
       ],
       authority,

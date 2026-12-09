@@ -79,7 +79,7 @@ export default async function prepareM1Resources(context) {
     `${context.packager.platform.buildConfigurationKey}-${arch}`,
     "bin",
   );
-  // Child Node workloads run on this helper, never on Pi Bot's executable.
+  // Child Node workloads run on this helper, never on b4dRoBot's executable.
   await prepareNodeHelper(desktop, context.electronPlatformName, arch, binDirectory);
   // Only Windows bundles Git; macOS and Linux use the system's.
   if (context.electronPlatformName === "win32") await prepareMinGit(desktop, arch, binDirectory);

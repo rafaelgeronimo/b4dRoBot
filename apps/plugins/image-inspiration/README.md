@@ -4,14 +4,14 @@
 
 In Connections, add Image Inspiration and grant access to the Bots that should search it. The service reads its bundled catalog locally. The Content desk writer searches it while preparing stylised visuals.
 
-- `inspiration_search` 按英文关键词 `query` 检索。Pi Bot 会在检索前尝试用模型将非拉丁文字的关键词译成英文。可用 `style`、`layout`、`theme` 缩小范围，`limit` 为 1–25，默认为 8。Search by English keywords. Pi Bot tries to translate keywords written in non-Latin scripts before searching. Narrow by style, layout or theme, and choose a limit of 1–25 (default 8).
+- `inspiration_search` 按英文关键词 `query` 检索。b4dRoBot 会在检索前尝试用模型将非拉丁文字的关键词译成英文。可用 `style`、`layout`、`theme` 缩小范围，`limit` 为 1–25，默认为 8。Search by English keywords. b4dRoBot tries to translate keywords written in non-Latin scripts before searching. Narrow by style, layout or theme, and choose a limit of 1–25 (default 8).
 - `inspiration_get` 用搜索结果里的 `id` 查看完整配方与出处。Use an ID from search to get the recipe, guidance and provenance.
 
 ## 构建 / Build
 
 ```sh
-pnpm --filter @pibot/plugin-image-inspiration build:refresh
-pnpm --filter @pibot/plugin-image-inspiration build
+pnpm --filter @b4drobot/plugin-image-inspiration build:refresh
+pnpm --filter @b4drobot/plugin-image-inspiration build
 ```
 
 `build:refresh` 用 curl 检查固定提交的 MIT 许可证并刷新 `data/inspirations.json`。`build` 使用已保存的目录，离线生成可导入的 Claude Code 插件文件夹 `dist/image-inspiration-plugin/`，其中含 MCP 服务与双语查库技能。

@@ -1,7 +1,7 @@
 // Opens one topic's ACP session on a running process: resumes the stored session when the agent
 // can, else starts a new one, then applies the topic's saved picks with the agent's own values.
 import { setTimeout as delay } from "node:timers/promises";
-import { loadSessionResult, newSessionResult } from "@pibot/acp-schemas";
+import { loadSessionResult, newSessionResult } from "@b4drobot/acp-schemas";
 import type { AgentPreferences } from "../../store/index.ts";
 import { AcpRemoteError } from "./acp-connection.ts";
 import { AgentModelRefused, type AgentSession, applyModel } from "./agent-process.ts";
@@ -18,9 +18,9 @@ export interface SessionOpenInput {
   preferences: AgentPreferences;
   /** Agent-specific `_meta` for session/new and session/load (Claude: its own sandbox off). */
   sessionMeta?: Record<string, unknown>;
-  /** Pi Bot's default mode when the user picked none (Claude: "default", which asks). */
+  /** b4dRoBot's default mode when the user picked none (Claude: "default", which asks). */
   defaultMode?: string;
-  /** The session's `pibot` MCP server; new, loaded and resumed sessions alike. */
+  /** The session's `b4drobot` MCP server; new, loaded and resumed sessions alike. */
   mcpServers?: readonly unknown[];
 }
 
@@ -66,7 +66,7 @@ export async function openSession(
         );
       } catch (error) {
         if (error instanceof AcpRemoteError && error.code === AUTH_REQUIRED) throw error;
-        // A lost or expired session starts fresh; the topic's history stays in Pi Bot.
+        // A lost or expired session starts fresh; the topic's history stays in b4dRoBot.
         note({ event: "agent_resume_failed", method, agentId: input.agentId });
         session.sessionId = "";
         state = undefined;

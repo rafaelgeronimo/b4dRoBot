@@ -1,7 +1,7 @@
-import type { Bot, ChatRecovery, Message } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import { useChangesLink } from "@pibot/workspaces/ui";
+import type { Bot, ChatRecovery, Message } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import { useChangesLink } from "@b4drobot/workspaces/ui";
 import { useEffect, useState } from "react";
 import styles from "../chat.module.css";
 

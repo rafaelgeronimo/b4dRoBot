@@ -9,7 +9,7 @@ import {
   type SidebarGroup,
   SidebarGroupSchema,
   SidebarKeySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { defined } from "../database/paging.ts";
 import { visibleImportedRows } from "./conversations.ts";

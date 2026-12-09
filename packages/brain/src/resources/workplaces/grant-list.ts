@@ -3,8 +3,8 @@ import {
   type KernelMethodParams,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { ConversationsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ConversationsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 /** Display the current authority, never the stale root where a topic grant was first created. */

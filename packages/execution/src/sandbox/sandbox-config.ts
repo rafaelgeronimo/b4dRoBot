@@ -35,7 +35,7 @@ export const SAFE_SYSTEM_SERVICES = [
 ] as const;
 
 /** Sandbox host sockets live under the exec temp dir: short enough for 104-byte socket paths. */
-export const SANDBOX_HOST_DIR = "pibot-srt";
+export const SANDBOX_HOST_DIR = "b4drobot-srt";
 
 async function isExecutable(path: string) {
   const real = await realpath(path).catch(() => undefined);

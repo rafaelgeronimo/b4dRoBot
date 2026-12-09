@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate } from "node:timers/promises";
-import { ConnectorAccessSchema, connectorAuditEvents } from "@pibot/plugins-contract/full";
-import { type AuditRepo, transaction } from "@pibot/storage";
+import { ConnectorAccessSchema, connectorAuditEvents } from "@b4drobot/plugins-contract/full";
+import { type AuditRepo, transaction } from "@b4drobot/storage";
 
 /** Each installation settles independently; a broken legacy grant cannot open its tools. */
 export async function migrateConnectionAccess(

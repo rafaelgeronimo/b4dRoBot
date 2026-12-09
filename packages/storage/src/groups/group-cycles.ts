@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { GroupCycleSchema, HANDOFF_LIMIT } from "@pibot/protocol-base";
+import { GroupCycleSchema, HANDOFF_LIMIT } from "@b4drobot/protocol-base";
 import { GroupsRepo } from "./groups.ts";
 
 export class GroupCyclesRepo {

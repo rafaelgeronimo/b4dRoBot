@@ -1,6 +1,6 @@
 import { isAbsolute, join, posix, win32 } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
-import type { ComputerInput, ComputerPrepared, HostCall } from "@pibot/brain/kit";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { ComputerInput, ComputerPrepared, HostCall } from "@b4drobot/brain/kit";
 import type {
   ComputerApp,
   ComputerDelivery,
@@ -10,8 +10,8 @@ import type {
   HostComputerMethods,
   ImageContent,
   Result,
-} from "@pibot/computer-use-contract/full";
-import { sameAppId, windowVisibilityReason } from "@pibot/computer-use-contract/full";
+} from "@b4drobot/computer-use-contract/full";
+import { sameAppId, windowVisibilityReason } from "@b4drobot/computer-use-contract/full";
 import type { ComputerExecutionRun } from "../../context.ts";
 import { STOPPED_BY_USER } from "../grants/computer-grants.ts";
 import { handoffCall } from "../handoff/computer-handoff-run.ts";
@@ -29,10 +29,10 @@ type Input = ComputerInput;
 type Outcome<K extends keyof typeof HostComputerMethods> = Result<typeof HostComputerMethods, K>;
 
 // Model-facing screenshots: long edge near the vision models' native size, bounded bytes so five
-// stay well inside the 20 MB image budget of one tool result (pibot-tools).
+// stay well inside the 20 MB image budget of one tool result (b4drobot-tools).
 const SCREENSHOT_EDGE = 1568;
 const SCREENSHOT_BYTES = 1024 * 1024;
-const DISPLAY_APP_ID = "pibot.display";
+const DISPLAY_APP_ID = "b4drobot.display";
 // Recent screenshots per run, for attaching to the pointer steps that click on them.
 const SHOTS_KEPT = 3;
 
@@ -252,7 +252,7 @@ async function executeWith(
         };
       }
       attemptedForeground = true;
-      // After clicking Allow in Pi Bot, Pi Bot holds the foreground; explicitly bring the target
+      // After clicking Allow in b4dRoBot, b4dRoBot holds the foreground; explicitly bring the target
       // window to the front before sending foreground input so assertFrontmost succeeds.
       const brought = await host.call(
         "host.computer.bringToFront",

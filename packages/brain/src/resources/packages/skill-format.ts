@@ -6,7 +6,7 @@ import {
   SkillVerifiedMetadataSchema,
   type WorkflowVerification,
   type WorkflowWarning,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 // The plain-text SKILL.md format is shared with the renderer's editor (protocol-base).
 export {
@@ -19,7 +19,7 @@ export {
   storedVerified,
   storedVersion,
   storedWorkflow,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** The checker warns above these (body lines, hard stop rules). */
 export const WORKFLOW_BODY_LINES = 60;

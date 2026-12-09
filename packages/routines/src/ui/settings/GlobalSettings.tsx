@@ -1,4 +1,4 @@
-import type { RoutineSettings } from "@pibot/protocol";
+import type { RoutineSettings } from "@b4drobot/protocol";
 import {
   AppSelect,
   layoutStyles,
@@ -8,8 +8,8 @@ import {
   SettingsSection,
   useRpc,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { useRoutinePower, useRoutinesPorts } from "../shell/ports.tsx";
 import { useRemote, useRoutineAction } from "../shell/remote.ts";

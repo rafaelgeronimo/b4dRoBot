@@ -3,7 +3,7 @@ import type {
   Connector,
   ConnectorTool,
   PluginInstallation,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 export interface CapabilityMatchInput {
   connector: Connector;

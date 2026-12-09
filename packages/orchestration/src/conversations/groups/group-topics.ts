@@ -12,8 +12,13 @@ import {
   validateModelOverride,
   verifyDispatchFolder,
   workspaceBoundary,
-} from "@pibot/brain/orchestration-kit";
-import { type Group, type KernelMethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+} from "@b4drobot/brain/orchestration-kit";
+import {
+  type Group,
+  type KernelMethodParams,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -25,7 +30,7 @@ import {
   ManagedWorktreesRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 export class GroupTopicsService {
   readonly repo: GroupTopicsRepo;

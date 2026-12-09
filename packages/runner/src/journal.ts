@@ -4,7 +4,7 @@ import {
   type RunnerJournalEntry,
   RunnerJournalEntrySchema,
   RunnerTargetIdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export const RUNNER_IDEMPOTENCY_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 export const RUNNER_IDEMPOTENCY_MAX_ENTRIES = 10_000;

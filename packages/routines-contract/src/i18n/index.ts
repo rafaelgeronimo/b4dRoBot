@@ -1,5 +1,5 @@
 /**
- * Routines copy in both languages. Pure data, so the `@pibot/i18n` aggregate table can
+ * Routines copy in both languages. Pure data, so the `@b4drobot/i18n` aggregate table can
  * spread it without depending on the routines implementation; the `zh` and `en` tables must keep
  * the same keys (the aggregate's `satisfies TranslationTable` checks it).
  */

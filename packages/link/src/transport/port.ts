@@ -3,7 +3,7 @@ import {
   PortCancelMessageSchema,
   PortReservedMessageSchema,
   type PortStreamMessageSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { z } from "zod";
 import { LinkError, MAX_PLAINTEXT, text, utf8 } from "../core/bytes.ts";
 import type { NoiseChannel } from "../noise/channel.ts";
@@ -61,7 +61,7 @@ export function encryptedPort(
     }
     const reserved = PortReservedMessageSchema.safeParse(value);
     if (reserved.success) {
-      if (reserved.data.$pibot === "rpc.cancel") {
+      if (reserved.data.$b4drobot === "rpc.cancel") {
         for (const listener of cancelListeners) {
           try {
             listener(reserved.data.id);
@@ -85,7 +85,7 @@ export function encryptedPort(
       value !== null &&
       typeof value === "object" &&
       !Array.isArray(value) &&
-      Object.hasOwn(value, "$pibot")
+      Object.hasOwn(value, "$b4drobot")
     ) {
       try {
         options.onError?.("invalid_reserved_message");
@@ -127,7 +127,7 @@ export function encryptedPort(
       };
     },
     cancelRequest(id) {
-      send(PortCancelMessageSchema.parse({ $pibot: "rpc.cancel", id }));
+      send(PortCancelMessageSchema.parse({ $b4drobot: "rpc.cancel", id }));
     },
     onRequestCancel(listener) {
       if (closed) throw new LinkError("port_closed");

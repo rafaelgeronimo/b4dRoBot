@@ -1,4 +1,4 @@
-import { type IconName, IconTile, type Tone } from "@pibot/ui";
+import { type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 import styles from "./starter-cards.module.css";
 

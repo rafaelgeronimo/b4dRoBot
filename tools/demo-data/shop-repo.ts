@@ -1,4 +1,4 @@
-// Deterministic fake TypeScript project repo (~shop) for Pi's project-folder dispatch.
+// Deterministic fake TypeScript project repo (~shop) for RoBot's project-folder dispatch.
 import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -33,7 +33,7 @@ const TSCONFIG_JSON = `{
 
 const GITIGNORE = `node_modules/
 dist/
-.pibot/
+.b4drobot/
 *.db
 *.db-wal
 *.db-shm

@@ -1,5 +1,5 @@
-import type { RoutineDraft } from "@pibot/protocol";
-import type { useSettings } from "@pibot/renderer-kit";
+import type { RoutineDraft } from "@b4drobot/protocol";
+import type { useSettings } from "@b4drobot/renderer-kit";
 
 type Trigger = RoutineDraft["triggers"][number];
 type T = ReturnType<typeof useSettings>["t"];

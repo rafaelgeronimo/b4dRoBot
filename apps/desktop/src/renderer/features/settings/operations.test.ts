@@ -1,5 +1,12 @@
-import { createPeer, Events, Methods, type Port, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import {
+  createPeer,
+  Events,
+  Methods,
+  type Port,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   choosePiModel,
@@ -41,7 +48,7 @@ function fixture() {
   const botId = "00000000-0000-4000-8000-000000000001";
   const bot = {
     id: botId,
-    name: "Pi",
+    name: "RoBot",
     isMain: true,
     category: "chat" as const,
     avatarShape: "blob",
@@ -132,7 +139,7 @@ describe("setup RPC operations", () => {
       expect(updates).not.toHaveBeenCalled();
     },
   );
-  it("selects Pi's requested model only from available models", async () => {
+  it("selects RoBot's requested model only from available models", async () => {
     const { client, updates } = fixture();
     await choosePiModel(client, "openai", "test-model");
     expect(updates).toHaveBeenCalledWith(
@@ -153,7 +160,7 @@ describe("setup RPC operations", () => {
     });
     expect(updates).not.toHaveBeenCalled();
   });
-  it("registers the explicitly selected Ollama model before assigning it to Pi", async () => {
+  it("registers the explicitly selected Ollama model before assigning it to RoBot", async () => {
     const { client, server, model, updates } = fixture();
     const upsert = vi.fn(async () => ({ id: "ollama" }));
     server.handle("customProviders.upsert", upsert);

@@ -53,7 +53,7 @@ async function content(file: PatchFile, before: string | null, signal: AbortSign
 }
 
 async function temporary(path: string, context: FileContext, content?: string, mode = 0o600) {
-  const temp = join(dirname(path), `.pibot-${randomUUID()}.tmp`);
+  const temp = join(dirname(path), `.b4drobot-${randomUUID()}.tmp`);
   if ((await writablePath(temp, context.cwd, context.writeRoots, context.denyWriteRoots)) !== temp)
     throw new ExecError("outside_workplace");
   const file = await open(
@@ -81,7 +81,7 @@ async function publicationSupported(
   file: { path: string; stat: BigIntStats },
   context: FileContext,
 ) {
-  const probe = join(dirname(file.path), `.pibot-${randomUUID()}.tmp`);
+  const probe = join(dirname(file.path), `.b4drobot-${randomUUID()}.tmp`);
   await writablePath(probe, context.cwd, context.writeRoots, context.denyWriteRoots);
   try {
     await link(file.path, probe);

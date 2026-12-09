@@ -8,7 +8,7 @@ import {
   RpcError,
   RpcErrorCodes,
   type TeamTemplate,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { ResolvedTeam, TeamSkillPackage } from "../teams/team-archive.ts";
 import type { BuiltinContent, BuiltinPack } from "./load.ts";
 
@@ -17,7 +17,7 @@ export interface PlanContext {
   /** Active Bots created from each role, newest first (only consulted with `reuseExisting`). */
   existing: ReadonlyMap<string, { id: string; name: string }>;
   takenNames: ReadonlySet<string>;
-  /** How a built-in folder becomes a team: the same reader as a user's `.pibot` import. */
+  /** How a built-in folder becomes a team: the same reader as a user's `.b4drobot` import. */
   read(pack: BuiltinPack): ResolvedTeam;
 }
 type Selection = Required<BuiltinSelection>;
@@ -150,7 +150,7 @@ export function mergeSelection(
       },
     },
     template: {
-      format: "pibot-team",
+      format: "b4drobot-team",
       version: 3,
       bots: kept.map((ref) => roles.get(ref)?.bot as Bot),
       groups,

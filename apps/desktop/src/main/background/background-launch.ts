@@ -1,8 +1,11 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { type FSWatcher, watch } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
-import type { Logger } from "@pibot/observability";
-import { type BackgroundWire, IndependentBackgroundStateSchema } from "@pibot/protocol/background";
+import type { Logger } from "@b4drobot/observability";
+import {
+  type BackgroundWire,
+  IndependentBackgroundStateSchema,
+} from "@b4drobot/protocol/background";
 import { desktopLaunchEnvironment } from "../window/login-item-scope.ts";
 import { connectBackground } from "./background-connection.ts";
 import {
@@ -35,7 +38,7 @@ export const pause = (milliseconds: number, signal: AbortSignal) =>
   });
 
 /** Marks an owner the GUI started; its absence means a login item (launchd / systemd / tasks). */
-export const GUI_LAUNCH_FLAG = "--pibot-from-gui";
+export const GUI_LAUNCH_FLAG = "--b4drobot-from-gui";
 
 /** Budget for reaching a live owner, or for a freshly spawned one to accept connections. */
 const CONNECT_BUDGET_MS = 30_000;
@@ -77,7 +80,7 @@ export async function launchBackground(options: {
   version: string;
   dev: boolean;
   env: Readonly<NodeJS.ProcessEnv>;
-  /** The owner command: this executable with `--pibot-background` (and the dev app path). */
+  /** The owner command: this executable with `--b4drobot-background` (and the dev app path). */
   owner: { file: string; args: readonly string[] };
   receive(message: BackgroundWire): void;
   closed(): void;
@@ -364,7 +367,7 @@ export async function launchBackground(options: {
         // listener, where a socket would refuse the connection (ECONNREFUSED, handled above). A
         // live claimant is still starting: wait within the budget. Waiting trusts nothing; it
         // must still pass every identity check. Giving up here left a crashed owner's successor
-        // unreachable ("quit the old Pi Bot completely and reopen", Windows 2026-11-04).
+        // unreachable ("quit the old b4dRoBot completely and reopen", Windows 2026-11-04).
         // Our own spawned owner may also be between claims (replacing a dead predecessor's file
         // took 6 s on the Windows test machine), so an unreadable descriptor is not a stop either.
         // While it swaps the claim file, the private-file check of a half-written descriptor can

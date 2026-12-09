@@ -220,7 +220,9 @@ async function main() {
       const token = SandboxManager.getProxyAuthToken();
       if (!token) throw new Error("proxy_unavailable");
       // Per-host proxy capability, never argv, payload, logs, model input or remote SendEnv.
-      payload.env.PIBOT_HOST_SSH_PROXY_AUTH = Buffer.from(`pibot:${token}`).toString("base64");
+      payload.env.B4DROBOT_HOST_SSH_PROXY_AUTH = Buffer.from(`b4drobot:${token}`).toString(
+        "base64",
+      );
     }
     const command = payload.hostSsh
       ? fixedHostSshCommand(payload.hostSsh, http as number)

@@ -8,15 +8,15 @@
  * policy requests live in `policy.ts`.
  */
 import { isDeepStrictEqual } from "node:util";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/kit";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
 import {
   type KnowledgeConfig,
   KnowledgeReadInputSchema,
   KnowledgeSearchInputSchema,
   type KnowledgeSource,
   RpcError,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { auditVaultRead, notionAccess, vaultAccess } from "./access.ts";
 import {
   type CallAuthorization,

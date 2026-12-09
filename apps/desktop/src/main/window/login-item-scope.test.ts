@@ -3,7 +3,7 @@ import { desktopLaunchEnvironment, desktopRegistrationSkipReason } from "./login
 
 describe("Windows packaged test launch scope", () => {
   it("skips account-wide registration without relying on a data-dir argument surviving", () => {
-    expect(desktopRegistrationSkipReason({ dev: false, env: { PIBOT_TEST_PACKAGE: "1" } })).toBe(
+    expect(desktopRegistrationSkipReason({ dev: false, env: { B4DROBOT_TEST_PACKAGE: "1" } })).toBe(
       "test_package",
     );
   });
@@ -11,12 +11,12 @@ describe("Windows packaged test launch scope", () => {
   it("keeps the explicit registration boundary and pins the resolved child data root", () => {
     const scope = {
       dev: false,
-      env: { PIBOT_DATA_DIR: "D:\\fixture", PIBOT_TEST_PACKAGE: "1" },
+      env: { B4DROBOT_DATA_DIR: "D:\\fixture", B4DROBOT_TEST_PACKAGE: "1" },
     };
     expect(desktopRegistrationSkipReason(scope)).toBe("separate_data_dir");
     expect(desktopLaunchEnvironment(scope, "D:\\canonical")).toEqual({
-      PIBOT_DATA_DIR: "D:\\canonical",
-      PIBOT_TEST_PACKAGE: "1",
+      B4DROBOT_DATA_DIR: "D:\\canonical",
+      B4DROBOT_TEST_PACKAGE: "1",
     });
   });
 

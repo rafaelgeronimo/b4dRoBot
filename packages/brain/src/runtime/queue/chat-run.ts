@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { PromptContext, SessionEvent } from "@pibot/agent";
+import type { PromptContext, SessionEvent } from "@b4drobot/agent";
 import {
   AgentError,
   type AgentRuntime,
@@ -12,9 +12,9 @@ import {
   mapAgentError,
   type OpenSessionOptions,
   responseMaxTokens,
-} from "@pibot/agent";
-import { windowsDisplayPath } from "@pibot/execution";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/agent";
+import { windowsDisplayPath } from "@b4drobot/execution";
+import type { Logger } from "@b4drobot/observability";
 import {
   type Bot,
   type ImageContent,
@@ -26,7 +26,7 @@ import {
   MessageSchema,
   type Peer,
   RpcError,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotSessionsRepo,
   ChatAdditionsRepo,
@@ -38,7 +38,7 @@ import {
   RunRecoveryRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { ChatReplies } from "../../conversations/chat/chat-replies.ts";
 import { initialImportedHistory } from "../../conversations/chat/imported-history.ts";
 import { abortable } from "../../core/abort.ts";
@@ -136,7 +136,7 @@ export interface ChatRun {
     approvalWaitMs: number;
     sessionFile: string;
     summary?: string;
-    /** The owner's ledger facts for this run (trusted, Pi Bot's own records). */
+    /** The owner's ledger facts for this run (trusted, b4dRoBot's own records). */
     ledger?: string;
     resumeFacts?: string;
     resumeDecision?: ToolRunContext["routineResume"];
@@ -157,7 +157,7 @@ export interface ChatRun {
   routineFailureCode?: string;
   controller: AbortController;
   signal: AbortSignal;
-  stopCause?: import("@pibot/protocol-base").RunStopCause;
+  stopCause?: import("@b4drobot/protocol-base").RunStopCause;
   session?: BotSession;
   selectedModel?: { provider: string; id: string };
   finished: Promise<void>;
@@ -264,7 +264,7 @@ export async function generateRun(
       ? { ...reviewedBot, thinkingLevel: thinking }
       : reviewedBot;
   // An external agent thinks with its own account and model; the capability runs the turn.
-  // A review of its code by another Bot is that Bot's thinking in Pi Bot's own runtime.
+  // A review of its code by another Bot is that Bot's thinking in b4dRoBot's own runtime.
   if (storedBot.kind === "agent" && !reviewer) {
     if (run.externalRequest) return failAgentRun(deps, run, "agent_external_request");
     if (deps.local?.externalAgentProvider)
@@ -725,7 +725,7 @@ export async function generateRun(
       [];
     run.signal.throwIfAborted();
     tools = local?.run(toolContext, userCommand);
-    // A picked Pi Bot skill still means "use this skill", the same request the old menu
+    // A picked b4dRoBot skill still means "use this skill", the same request the old menu
     // wrote out in the draft. Keep it in this turn's context, after the cached system prefix.
     const skillCommand =
       !tools?.connectionInstruction() && userCommand?.startsWith("/")

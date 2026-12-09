@@ -1,9 +1,9 @@
-import type { ExecutionTopic } from "@pibot/client-core";
-import type { ExecutionMode, ExecutionSettings, TaskSummary, TodoPlan } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import type { ExecutionTopic } from "@b4drobot/client-core";
+import type { ExecutionMode, ExecutionSettings, TaskSummary, TodoPlan } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
-export type { ExecutionTopic } from "@pibot/client-core";
+export type { ExecutionTopic } from "@b4drobot/client-core";
 
 export function useExecutionWorkspace(
   bots: readonly { id: string; name: string }[],

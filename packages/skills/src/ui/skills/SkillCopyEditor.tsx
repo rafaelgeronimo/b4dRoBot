@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { useAction, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import type { SkillDocument, SkillPackageFile } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useAction, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import type { SkillDocument, SkillPackageFile } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { skillError } from "./presentation.ts";
 import { SkillEditor } from "./SkillEditor.tsx";
@@ -78,7 +78,7 @@ export function SkillCopyEditor({
       initial={data.document}
       files={data.files}
       scope={{ botId, groupId, skillId }}
-      botName={bots.find((bot) => bot.id === botId)?.name ?? "Pi"}
+      botName={bots.find((bot) => bot.id === botId)?.name ?? "RoBot"}
       busy={task.busy}
       onCancel={close}
       onSubmit={async (next, files) => {

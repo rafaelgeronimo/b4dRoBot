@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { Text } from "react-native";
 import { useLinkState, useRuntime, useText } from "../../../runtime/context.tsx";
 import { type } from "../../../theme/scale.ts";

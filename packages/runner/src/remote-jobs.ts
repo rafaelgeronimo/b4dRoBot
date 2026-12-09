@@ -1,5 +1,5 @@
-import type { BackgroundJob, RunCommandOptions } from "@pibot/execution";
-import { RpcError, RpcErrorCodes, RunnerBackgroundSnapshotSchema } from "@pibot/protocol-base";
+import type { BackgroundJob, RunCommandOptions } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes, RunnerBackgroundSnapshotSchema } from "@b4drobot/protocol-base";
 import {
   type BackgroundEnd,
   issueKey,

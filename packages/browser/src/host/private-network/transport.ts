@@ -1,5 +1,5 @@
-import type { BrowserRules } from "@pibot/browser-contract/full";
-import { browserPrivateOrigin } from "@pibot/browser-contract/full";
+import type { BrowserRules } from "@b4drobot/browser-contract/full";
+import { browserPrivateOrigin } from "@b4drobot/browser-contract/full";
 import { applyProxy } from "../network.ts";
 import type { Session } from "../platform.ts";
 import { type PrivateNetworkDial, privateNetworkDial } from "./destination.ts";
@@ -75,7 +75,7 @@ export class PrivateNetworkTransport {
           origin,
           this.dial,
           this.budget,
-          rules.pibotServiceEndpoints,
+          rules.b4drobotServiceEndpoints,
         );
         if (revision !== this.revision) {
           await proxy.revoke();

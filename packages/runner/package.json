@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/runner",
+  "name": "@b4drobot/runner",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L4"
   },
   "exports": {
@@ -14,8 +14,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/execution": "workspace:*",
-    "@pibot/link": "workspace:*",
-    "@pibot/protocol-base": "workspace:*"
+    "@b4drobot/execution": "workspace:*",
+    "@b4drobot/link": "workspace:*",
+    "@b4drobot/protocol-base": "workspace:*"
   }
 }

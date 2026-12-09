@@ -1,7 +1,7 @@
 // The desktop composition owns import registration, guarded source selection, and shutdown.
-import type { BrainCapability } from "@pibot/brain/kit";
-import type { ImportParams } from "@pibot/import-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import type { ImportParams } from "@b4drobot/import-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { ImportStore } from "../store/index.ts";
 import { ImportJobs } from "./jobs.ts";
 

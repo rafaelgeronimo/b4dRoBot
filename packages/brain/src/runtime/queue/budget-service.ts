@@ -1,20 +1,20 @@
 // Track and enforce execution budgets across model requests and tool calls.
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { ModelRequestMetrics } from "@pibot/agent";
+import type { ModelRequestMetrics } from "@b4drobot/agent";
 import {
   AgentError,
   type AgentRequestObserver,
   type LocalToolCall,
   type LocalToolResult,
-} from "@pibot/agent";
+} from "@b4drobot/agent";
 import {
   BUDGET_RAISE_SHARE,
   BUDGET_RAISES_MAX,
   type BudgetSnapshot,
   type ExecutionLimits,
-} from "@pibot/protocol-base";
-import { BudgetRepo, CheckpointRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BudgetRepo, CheckpointRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { GroupBudgetGuard } from "./group-budget.ts";
 

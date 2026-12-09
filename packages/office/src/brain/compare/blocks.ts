@@ -1,4 +1,4 @@
-import type { OfficeChangeItem } from "@pibot/office-contract";
+import type { OfficeChangeItem } from "@b4drobot/office-contract";
 import type { OfficePackage } from "../ooxml/package.ts";
 
 /** One line per object: the panel lists changes, so a long paragraph must not push the rest off. */

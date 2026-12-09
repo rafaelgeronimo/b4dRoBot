@@ -1,4 +1,4 @@
-import type { BrowserInputEvent } from "@pibot/browser-contract/full";
+import type { BrowserInputEvent } from "@b4drobot/browser-contract/full";
 import { type RefObject, useEffect } from "react";
 import { frameRect } from "../pane/frame-fit.ts";
 import type { FrameMeta } from "../pane/use-browser-frames.ts";

@@ -1,21 +1,21 @@
 import { realpath } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
-import { type PreparedTool, reviewerChoices, type ToolRunContext } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
+import type { LocalToolResult } from "@b4drobot/agent";
+import { type PreparedTool, reviewerChoices, type ToolRunContext } from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
 import {
   BotsRepo,
   ReviewFindingsRepo,
   RunFileChangesRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import {
   type MethodParams,
   type MethodResults,
   type ReviewSeverity,
   RpcError,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import type { ChangesService } from "../changes-service.ts";
 
 /**

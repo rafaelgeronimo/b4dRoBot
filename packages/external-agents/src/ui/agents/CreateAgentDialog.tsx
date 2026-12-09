@@ -4,10 +4,10 @@ import {
   type CustomAgent,
   type DetectedAgent,
   type ExternalAgentId,
-} from "@pibot/external-agents-contract";
-import { AGENT_COLORS } from "@pibot/external-agents-contract/logos";
-import { hostPlatform, Overlay, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/external-agents-contract";
+import { AGENT_COLORS } from "@b4drobot/external-agents-contract/logos";
+import { hostPlatform, Overlay, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, SegmentedControl } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import styles from "./agents.module.css";

@@ -1,15 +1,15 @@
 // Which repair a pi_repair call means. A fix the person tapped on the check card travels with the
 // message it sent (program-set usage, never text), so the call carries no ids and words typed to
 // look like a tap change nothing. Otherwise the model names check, item and action itself.
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { MessagesRepo, RunsRepo } from "@pibot/storage";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import {
   messageRepairRequest,
   type PiHealthItem,
   type PiRepairAction,
   type PiRepairRequest,
   piHealthTools,
-} from "@pibot/teams-contract";
+} from "@b4drobot/teams-contract";
 import { PiHealthReportsRepo } from "../../store/pi-health.ts";
 import { type Language, say } from "../manager/lookup.ts";
 
@@ -60,7 +60,7 @@ export function repairRequest(
   if (check === undefined || item === undefined || action === undefined) {
     if (!tapped) return { error: "no_tapped_fix" };
     if (action !== undefined && action !== tapped.action) return { error: "not_the_tapped_fix" };
-    // When Pi re-ran pi_health_check in this tapped turn (e.g. after a refusal or state change),
+    // When RoBot re-ran pi_health_check in this tapped turn (e.g. after a refusal or state change),
     // bind the no-arg repair to that fresh check so the stale comparison sees the new snapshot.
     const fresher = latestRunCheckFor(ctx, context, tapped.item, tapped.action);
     return fresher ? { ...tapped, check: fresher } : tapped;
@@ -73,7 +73,7 @@ export function repairRequest(
   return { check, item, action };
 }
 
-/** The report Pi wrote in this very chat, and the listed item with that fix. */
+/** The report RoBot wrote in this very chat, and the listed item with that fix. */
 export function listedReportItem(
   ctx: CapabilityContext,
   context: ToolRunContext,

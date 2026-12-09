@@ -1,7 +1,7 @@
-import { createTranslator } from "@pibot/i18n";
-import { ModelsSettings, ProviderForm } from "@pibot/models/ui";
-import type { Bot, ModelInfo, Provider, Settings } from "@pibot/protocol";
-import { useTask } from "@pibot/renderer-kit";
+import { createTranslator } from "@b4drobot/i18n";
+import { ModelsSettings, ProviderForm } from "@b4drobot/models/ui";
+import type { Bot, ModelInfo, Provider, Settings } from "@b4drobot/protocol";
+import { useTask } from "@b4drobot/renderer-kit";
 import { parseHTML } from "linkedom";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -40,7 +40,7 @@ vi.mock("../../../../../../packages/renderer-kit/src/settings/context.ts", async
   useSettings: () => ({ settings: state.settings, language: "en", t, update: vi.fn() }),
   useT: () => t,
 }));
-vi.mock("@pibot/ui", async (original) => ({
+vi.mock("@b4drobot/ui", async (original) => ({
   ...(await original<object>()),
   Combobox: () => null,
 }));
@@ -78,7 +78,7 @@ const models: ModelInfo[] = [
 ];
 const mainBot: Bot = {
   id: "00000000-0000-4000-8000-000000000001",
-  name: "Pi",
+  name: "RoBot",
   isMain: true,
   category: "chat",
   avatarShape: "blob",

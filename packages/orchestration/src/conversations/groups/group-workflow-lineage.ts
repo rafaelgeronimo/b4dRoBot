@@ -1,5 +1,5 @@
-import { RpcError } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord } from "@pibot/storage";
+import { RpcError } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { progressOf } from "./group-workflow-progress.ts";
 import { workflowOf } from "./group-workflow-snapshot.ts";

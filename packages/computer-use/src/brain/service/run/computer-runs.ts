@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { ComputerRunContext } from "@pibot/brain/kit";
-import { auditText, resolvePersonaLanguage } from "@pibot/brain/kit";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
+import { auditText, resolvePersonaLanguage } from "@b4drobot/brain/kit";
 import {
   type ComputerApp,
   type ComputerFailure,
@@ -10,8 +10,8 @@ import {
   type ComputerWindowVisibility,
   RpcError,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
-import { AppBlocklistRepo, BotsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/computer-use-contract/full";
+import { AppBlocklistRepo, BotsRepo, SettingsRepo } from "@b4drobot/storage";
 
 import type { ComputerContext } from "../../context.ts";
 import { delay, ForegroundLock } from "../grants/computer-foreground.ts";
@@ -374,7 +374,7 @@ export class ComputerRuns {
     grant: RunGrant,
     request: ComputerForeground,
     signal: AbortSignal,
-    /** Clicking Allow inside desktop Pi Bot resets the HID idle clock; do not mistake it for user input in the target app. */
+    /** Clicking Allow inside desktop b4dRoBot resets the HID idle clock; do not mistake it for user input in the target app. */
     skipIdleWait = false,
   ): Promise<boolean> {
     run.context.executionClock?.pause("computer_user_activity");

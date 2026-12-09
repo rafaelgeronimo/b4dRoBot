@@ -8,7 +8,7 @@ const unrelatedPermissions = [
   "android.permission.SYSTEM_ALERT_WINDOW",
 ];
 
-/** The upstream plugin assumes calls with media; Pi Bot only uses encrypted DataChannels. */
+/** The upstream plugin assumes calls with media; b4dRoBot only uses encrypted DataChannels. */
 export const withDataOnlyWebRtc: ConfigPlugin = (config) => {
   // Merger removal markers also prevent dependency manifests from restoring these permissions.
   config = AndroidConfig.Permissions.withBlockedPermissions(config, unrelatedPermissions);

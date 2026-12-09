@@ -1,4 +1,4 @@
-import type { ChannelPlatform } from "@pibot/channels-contract";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
 import { dingtalkAdapter } from "./dingtalk.ts";
 import { discordAdapter } from "./discord.ts";
 import { feishuAdapter } from "./feishu.ts";

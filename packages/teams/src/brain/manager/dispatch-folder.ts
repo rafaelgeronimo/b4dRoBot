@@ -1,6 +1,6 @@
 import { posix, win32 } from "node:path";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { MessagesRepo } from "@pibot/storage";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { MessagesRepo } from "@b4drobot/storage";
 
 export function personSuppliedFolder(
   ctx: CapabilityContext,

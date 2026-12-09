@@ -1,6 +1,6 @@
 import { lstat } from "node:fs/promises";
+import { isChatGPTPlanProvider } from "@b4drobot/protocol-base/provider-catalog";
 import type { Api, Model } from "@earendil-works/pi-ai";
-import { isChatGPTPlanProvider } from "@pibot/protocol-base/provider-catalog";
 import { AgentError, mapAgentError } from "../../core/errors.ts";
 import type { AgentRuntime, PortableModelDescriptor } from "../../core/types.ts";
 import type { RuntimeContext } from "../runtime.ts";

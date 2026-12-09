@@ -1,10 +1,10 @@
-# @pibot/brain
+# @b4drobot/brain
 
 Pure Node business orchestration; no Electron, pi imports, tools or subprocess execution.
 
 ```ts
-import { startBrain } from "@pibot/brain";
-import { createOrchestrationFactory } from "@pibot/orchestration";
+import { startBrain } from "@b4drobot/brain";
+import { createOrchestrationFactory } from "@b4drobot/orchestration";
 
 const brain = await startBrain({
   port,
@@ -24,7 +24,7 @@ is used only by explicit `providers.importFromEnv`. Main must retain its own ori
 environment: run brain in the dedicated utilityProcess, never initialize it in main.
 `startBrain` intentionally sanitizes the brain process environment using `dataDir`.
 
-Initialization runs migrations, ensures Pi, creates a redactor and SecretStore,
+Initialization runs migrations, ensures RoBot, creates a redactor and SecretStore,
 hydrates custom providers, creates AgentRuntime, and registers 17 handlers.
 Protocol itself owns the eighteenth method, `events.resume`, including sequence
 assignment and replay. `brain.status` remains main's responsibility.
@@ -54,8 +54,8 @@ protocol requires UUIDs on this event, its transient run/message ids do not refe
 persisted rows. A busy Bot rejects with -32011; it does not fail the active run.
 Accepted sends immediately return ids; events carry the asynchronous result.
 Each DM retains one JSONL path, reopened per run so changed models, thinking levels
-and language settings apply. Pi personas use the explicit language or Node's system
-locale; both ask Pi to follow the user's language.
+and language settings apply. RoBot personas use the explicit language or Node's system
+locale; both ask RoBot to follow the user's language.
 
 SQLite checkpoints accumulated output every 500 ms, then flushes on success/error/abort.
 The schema has no stop_reason column, so successful usage JSON retains the usage fields
@@ -71,7 +71,7 @@ Outbound messages and history are redacted; known credential prefixes are held a
 stream delta boundaries. Known credentials in user prompts are also redacted before
 passing them to the pi session, avoiding their persistence in user-message JSONL.
 
-`piVersion` comes from the bundled SDK's `VERSION`, exposed by `@pibot/agent`;
+`piVersion` comes from the bundled SDK's `VERSION`, exposed by `@b4drobot/agent`;
 there is no second version constant to maintain. Packaged migration resource placement belongs to packaging; this
 entry point uses store's default migration directory, which must accompany its code.
 

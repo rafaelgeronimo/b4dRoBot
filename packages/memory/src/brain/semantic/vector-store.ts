@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryOwner } from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage/transactions";
+import type { MemoryOwner } from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage/transactions";
 import { SemanticError } from "./model-file.ts";
 
 export type SemanticSource = "builtin" | "ollama";

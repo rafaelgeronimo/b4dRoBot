@@ -1,13 +1,13 @@
-import type { QueueInput } from "@pibot/brain/orchestration-kit";
-import { collaborationAuditFields, continuationKey } from "@pibot/brain/orchestration-kit";
-import { type Group, interruptedRun, RpcError, type Run } from "@pibot/protocol-base";
+import type { QueueInput } from "@b4drobot/brain/orchestration-kit";
+import { collaborationAuditFields, continuationKey } from "@b4drobot/brain/orchestration-kit";
+import { type Group, interruptedRun, RpcError, type Run } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type GroupEvent,
   GroupEventsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { continueGroup } from "./group-continuation.ts";
 import {
   completionText,

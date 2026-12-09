@@ -1,10 +1,10 @@
-import type { DeliveryEvidence, Run } from "@pibot/protocol-base";
+import type { DeliveryEvidence, Run } from "@b4drobot/protocol-base";
 import {
   DeliveryEvidenceRepo,
   GroupAcceptanceEvidenceRepo,
   type GroupWorkflowStepRecord,
   type HandoffRecord,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** A screenshot-specific criterion uses the existing wire contract, so older clients can render it. */

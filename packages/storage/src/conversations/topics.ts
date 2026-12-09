@@ -5,7 +5,7 @@ import {
   type KernelMethodParams,
   type KernelMethodResults,
   KernelMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { modelOverrideProjection } from "../database/model-override.ts";
 import { ConversationsRepo, importProjection, visibleImportedRows } from "./conversations.ts";

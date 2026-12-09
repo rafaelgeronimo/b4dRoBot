@@ -2,7 +2,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import type {
   BrainRedactor,
   ChatRun,
@@ -12,7 +12,7 @@ import type {
   RunQueue,
   ToolRunContext,
   WorkflowRun,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   prepareWorkflow,
   RoutineClock,
@@ -20,8 +20,8 @@ import {
   routineOperationHash,
   routineWorkplace,
   workflowUserText,
-} from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+} from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 import {
   type Approval,
   type Routine,
@@ -32,7 +32,7 @@ import {
   RpcError,
   SkillContractSchema,
   type WorkflowBinding,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   ApprovalsRepo,
   AuditRepo,
@@ -42,7 +42,7 @@ import {
   RunsRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import {
   RoutineRunsRepo,
   RoutineSchedulerStateRepo,
@@ -222,7 +222,7 @@ export class RoutineExecution {
     const draft = routine ?? record.trialDraft;
     if (!draft) throw new RpcError(-32602, "Missing routine draft");
     const bot = new BotsRepo(this.deps.db).get(record.botId);
-    // An external agent Bot thinks with its own program and account, so it has no Pi Bot
+    // An external agent Bot thinks with its own program and account, so it has no b4dRoBot
     // model or provider credentials; it must be able to start here instead (Windows: confirmed).
     const agent = bot?.kind === "agent";
     if (!bot || bot.archivedAt || (!agent && (!bot.modelId || !bot.modelProvider))) {
@@ -232,7 +232,7 @@ export class RoutineExecution {
     if (agent) {
       const readiness =
         this.deps.local.externalAgentProvider?.stepReadiness?.(bot.id) ?? "unavailable";
-      // A bound workflow skill runs inside Pi Bot's model loop, which an agent does not use.
+      // A bound workflow skill runs inside b4dRoBot's model loop, which an agent does not use.
       if (readiness !== "ok" || draft.workflow || verification) {
         this.finish(
           record.id,

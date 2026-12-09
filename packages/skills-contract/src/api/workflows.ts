@@ -15,7 +15,7 @@ import {
   WorkflowPrecheckFailureSchema,
   WorkflowVerificationSchema,
   WorkflowWarningSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** A Bot lists at most this many workflow skills (its skills are bounded the same way). */

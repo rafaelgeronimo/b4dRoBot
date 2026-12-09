@@ -1,4 +1,4 @@
-import { rendererRecoveryText } from "@pibot/i18n/renderer-recovery";
+import { rendererRecoveryText } from "@b4drobot/i18n/renderer-recovery";
 import { Component, type ReactNode, useEffect } from "react";
 import type { RendererRecoveryFault } from "../../shared/renderer-recovery.ts";
 import styles from "./startup-display.module.css";
@@ -16,13 +16,13 @@ export function RendererRecovery({
   const text = rendererRecoveryText[language];
   const theme = useStartupTheme("system");
   useEffect(() => {
-    window.pibotStartup?.reportFault(fault);
+    window.b4drobotStartup?.reportFault(fault);
   }, [fault]);
   return (
     <main className={styles.recovery} lang={language} style={theme}>
       <h1 role="alert">{text.title}</h1>
       <p>{text.detail}</p>
-      <button type="button" onClick={() => window.pibotStartup?.reloadWindow()}>
+      <button type="button" onClick={() => window.b4drobotStartup?.reloadWindow()}>
         {text.reload}
       </button>
     </main>

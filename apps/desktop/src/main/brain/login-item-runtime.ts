@@ -3,7 +3,7 @@
  * brain child are told about. The queue lives here so `brain-host.ts` only awaits it on stop.
  */
 import { homedir } from "node:os";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import { app } from "electron";
 import { getLoginItem, setLoginItem } from "../window/login-item.ts";
 import { createLoginItemSync } from "../window/login-item-scope.ts";

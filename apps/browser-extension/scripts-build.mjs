@@ -17,8 +17,8 @@ for (const browser of ["chrome", "firefox"]) {
     tsconfigRaw: { compilerOptions: { alwaysStrict: true } },
     write: false,
     define: {
-      __PIBOT_BROWSER__: JSON.stringify(browser),
-      __PIBOT_VERSION__: JSON.stringify(manifest.version),
+      __B4DROBOT_BROWSER__: JSON.stringify(browser),
+      __B4DROBOT_VERSION__: JSON.stringify(manifest.version),
     },
   });
   for (const file of result.outputFiles)
@@ -33,7 +33,7 @@ for (const browser of ["chrome", "firefox"]) {
     // `key` pins the Chrome extension id; Firefox identifies the add-on by its gecko id instead.
     delete manifest.key;
     // Mozilla requires new add-ons to declare data collection. Pages a Bot reads and the
-    // addresses it visits go to the Pi Bot app on this computer (and from there to the model
+    // addresses it visits go to the b4dRoBot app on this computer (and from there to the model
     // provider the user chose), so both are declared; nothing else leaves the browser.
     manifest.browser_specific_settings.gecko.data_collection_permissions = {
       required: ["websiteContent", "websiteActivity"],
@@ -48,7 +48,7 @@ for (const browser of ["chrome", "firefox"]) {
   await writeFile(`${out}/popup.css`, await readFile("popup.css"));
   // The app's theme tokens, so the popup uses the same colours, fonts and radii in both themes.
   await writeFile(`${out}/tokens.css`, await readFile("../../packages/ui/src/theme/tokens.css"));
-  // The app's own icon (apps/desktop/build/icons), so the toolbar shows the same Pi Bot.
+  // The app's own icon (apps/desktop/build/icons), so the toolbar shows the same b4dRoBot.
   await cp("_locales", `${out}/_locales`, { recursive: true });
   await cp("icons", `${out}/icons`, { recursive: true });
 }

@@ -1,4 +1,4 @@
-import type { Bot, CapabilityToolRegistry, ModelInfo } from "@pibot/protocol-base";
+import type { Bot, CapabilityToolRegistry, ModelInfo } from "@b4drobot/protocol-base";
 import { type CapabilityFacts, capabilityPrompt } from "./capabilities.ts";
 import { piPersonas, piSystemPrompt } from "./pi.ts";
 import { historicalPiPersonas } from "./pi-history.ts";

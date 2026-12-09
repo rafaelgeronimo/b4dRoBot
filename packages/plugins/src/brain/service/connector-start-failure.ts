@@ -1,9 +1,9 @@
 // One fixed reason per stdio MCP that did not come up. Exec reports facts; this turns
 // them into the sentence the person reads and the codes the log keeps. Matching runs on the
 // redacted stderr tail only; nothing of it reaches the log.
-import { type ConnectorServerDiagnosis, ConnectorStartError, ExecError } from "@pibot/execution";
-import type { ConnectorStartFailure, ConnectorStartReason } from "@pibot/plugins-contract/full";
-import { ConnectorStartFailureSchema } from "@pibot/plugins-contract/full";
+import { type ConnectorServerDiagnosis, ConnectorStartError, ExecError } from "@b4drobot/execution";
+import type { ConnectorStartFailure, ConnectorStartReason } from "@b4drobot/plugins-contract/full";
+import { ConnectorStartFailureSchema } from "@b4drobot/plugins-contract/full";
 
 /**
  * A server waiting for a terminal password (Python getpass without a TTY warns and prompts on

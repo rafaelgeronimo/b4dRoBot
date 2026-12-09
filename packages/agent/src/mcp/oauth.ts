@@ -1,5 +1,10 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { createServer, type ServerResponse } from "node:http";
+import {
+  ConnectorAuthenticationError,
+  type ConnectorOAuthAuthorization,
+  type ConnectorOAuthStorage,
+} from "@b4drobot/protocol-base";
 import { oauthErrorHtml, oauthSuccessHtml } from "@earendil-works/pi-ai/utils/oauth-page";
 import {
   auth,
@@ -7,11 +12,6 @@ import {
   SdkHttpError,
   UnauthorizedError,
 } from "@modelcontextprotocol/client";
-import {
-  ConnectorAuthenticationError,
-  type ConnectorOAuthAuthorization,
-  type ConnectorOAuthStorage,
-} from "@pibot/protocol-base";
 import { z } from "zod";
 
 const tokensSchema = z
@@ -71,7 +71,7 @@ export async function createConnectorOAuthProvider(
   return {
     redirectUrl: interactive?.redirectUrl ?? state.redirectUrl,
     clientMetadata: {
-      client_name: "Pi Bot",
+      client_name: "b4dRoBot",
       redirect_uris: [
         interactive?.redirectUrl ?? state.redirectUrl ?? "http://127.0.0.1/oauth/callback",
       ],
@@ -224,7 +224,7 @@ export async function authorizeConnectorOAuth(
       })) !== "AUTHORIZED"
     )
       throw new ConnectorAuthenticationError();
-    callbackResponse?.end(oauthSuccessHtml("You can return to Pi Bot."));
+    callbackResponse?.end(oauthSuccessHtml("You can return to b4dRoBot."));
   } catch (error) {
     signal.throwIfAborted();
     if (error instanceof ConnectorAuthenticationError) throw error;
@@ -233,7 +233,7 @@ export async function authorizeConnectorOAuth(
     if (callbackResponse && !callbackResponse.writableEnded) {
       callbackResponse.statusCode = 400;
       callbackResponse.end(
-        oauthErrorHtml("Authorization could not be completed. Return to Pi Bot to try again."),
+        oauthErrorHtml("Authorization could not be completed. Return to b4dRoBot to try again."),
       );
     }
     signal.removeEventListener("abort", cancel);

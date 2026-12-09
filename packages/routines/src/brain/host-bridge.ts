@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { abortable } from "@pibot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 import {
   RoutineControlSchema,
   type RoutineSummarySchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
-import { BotsRepo, PowerEventsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { BotsRepo, PowerEventsRepo } from "@b4drobot/storage";
 import type { RoutineService } from "./service.ts";
 
 // The host refuses a brain whose epoch it ended (replacement, quit) with `closed`. It has already
@@ -127,9 +127,9 @@ export class RoutineHostService {
         await this.service.deps.host
           .notify?.(
             {
-              title: "Pi Bot",
+              title: "b4dRoBot",
               botId,
-              body: "你 7 天没打开 Pi Bot，例行任务已暂停 / Routines paused after 7 days away",
+              body: "你 7 天没打开 b4dRoBot，例行任务已暂停 / Routines paused after 7 days away",
             },
             this.service.signal(),
           )

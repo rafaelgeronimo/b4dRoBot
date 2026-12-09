@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppState, Platform } from "react-native";
-import { pibotAndroid } from "../../../modules/pibot-android/index.ts";
+import { b4drobotAndroid } from "../../../modules/b4drobot-android/index.ts";
 
 type Limits = { restricted: boolean; optimized: boolean };
 
@@ -11,7 +11,7 @@ type Limits = { restricted: boolean; optimized: boolean };
 export function useBackgroundLimits() {
   const [limits, setLimits] = useState<Limits>();
   useEffect(() => {
-    const android = Platform.OS === "android" ? pibotAndroid : null;
+    const android = Platform.OS === "android" ? b4drobotAndroid : null;
     if (!android) return;
     let alive = true;
     const read = () =>
@@ -35,7 +35,7 @@ export function useBackgroundLimits() {
   return {
     notice: limits?.restricted ? "restricted" : limits?.optimized ? "optimized" : undefined,
     open: () =>
-      void pibotAndroid?.openBatterySettings().catch(() => {
+      void b4drobotAndroid?.openBatterySettings().catch(() => {
         /* No settings page to open: the notice text still says where to look. */
       }),
   } as const;

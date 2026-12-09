@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type SearchConfig, SearchConfigSchema } from "@pibot/protocol-base";
+import { type SearchConfig, SearchConfigSchema } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export class SearchSettingsRepo {

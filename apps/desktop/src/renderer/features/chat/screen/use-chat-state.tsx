@@ -1,9 +1,9 @@
-import { activeRun, chatController, currentImageModel, groupActivity } from "@pibot/client-core";
-import { useAgentOptions } from "@pibot/external-agents/ui";
-import type { AgentAccountStatus } from "@pibot/external-agents-contract";
-import type { TranslationKey } from "@pibot/i18n";
-import type { ExecutionMode, FolderSelection } from "@pibot/protocol";
-import { folderLabel, useNavigation, useT } from "@pibot/renderer-kit";
+import { activeRun, chatController, currentImageModel, groupActivity } from "@b4drobot/client-core";
+import { useAgentOptions } from "@b4drobot/external-agents/ui";
+import type { AgentAccountStatus } from "@b4drobot/external-agents-contract";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { ExecutionMode, FolderSelection } from "@b4drobot/protocol";
+import { folderLabel, useNavigation, useT } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRuntimeHealth } from "../../../app/runtime-health.ts";
 import { useDisplayConversation } from "../../../app/startup-display.tsx";
@@ -62,7 +62,7 @@ export function useChatState({ peer, target, visible, disconnected }: ConnectedC
   useDisplayConversation({
     botId: state.bot?.id,
     topicId: state.conversationId,
-    name: state.bot?.name ?? "Pi Bot",
+    name: state.bot?.name ?? "b4dRoBot",
     bot: state.bot,
     complete: !state.hasMore,
     messages: state.messages,
@@ -166,7 +166,7 @@ export function useChatState({ peer, target, visible, disconnected }: ConnectedC
   const messageContent = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   const anchor = useRef<{ height: number; top: number } | undefined>(undefined);
-  const name = state.bot?.name ?? "Pi";
+  const name = state.bot?.name ?? "RoBot";
   const notices = usePlacedNotices(
     disconnected ? null : peer,
     state.conversationId,

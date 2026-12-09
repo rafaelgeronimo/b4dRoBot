@@ -1,6 +1,6 @@
-import type { ComputerStep } from "@pibot/computer-use-contract/full";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, CloseButton } from "@pibot/ui";
+import type { ComputerStep } from "@b4drobot/computer-use-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../computer.module.css";
 import {

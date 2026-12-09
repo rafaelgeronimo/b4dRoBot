@@ -1,9 +1,9 @@
 import { open, realpath } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
-import type { GitReadOperation } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { RunsRepo } from "@pibot/storage";
-import type { ChangesDiff, ChangesTurn, MethodParams } from "@pibot/workspaces-contract/full";
+import type { GitReadOperation } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { RunsRepo } from "@b4drobot/storage";
+import type { ChangesDiff, ChangesTurn, MethodParams } from "@b4drobot/workspaces-contract/full";
 import { type ChangesScope, changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";
 import {

@@ -1,4 +1,8 @@
-import { type OnceTimeInput, OnceTimeInputSchema, type OnceTimeResult } from "@pibot/protocol-base";
+import {
+  type OnceTimeInput,
+  OnceTimeInputSchema,
+  type OnceTimeResult,
+} from "@b4drobot/protocol-base";
 
 // Work in wall-clock components, never let Date silently normalize a gap or choose a fold.
 export function resolveOnceTime(input: OnceTimeInput, signal?: AbortSignal): OnceTimeResult {

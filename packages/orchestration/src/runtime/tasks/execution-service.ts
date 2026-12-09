@@ -1,10 +1,10 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import type {
   KernelRegisterRpc,
   LocalService,
   ToolRunContext,
-} from "@pibot/brain/orchestration-kit";
-import { canAskUser, redactValue, toolInputFailure } from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
+import { canAskUser, redactValue, toolInputFailure } from "@b4drobot/brain/orchestration-kit";
 import {
   AskUserToolSchema,
   type ExecutionLimits,
@@ -18,7 +18,7 @@ import {
   type TodoUpdate,
   TodoUpdateSchema,
   UserQuestionSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -26,7 +26,7 @@ import {
   ExecutionRepo,
   GroupsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { GroupExecutionService, registerGroupExecutionRpc } from "./group-execution-service.ts";
 import { executionServicePrompts } from "./prompts/execution-service.ts";
 

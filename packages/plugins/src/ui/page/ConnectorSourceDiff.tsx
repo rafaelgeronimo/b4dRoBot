@@ -1,5 +1,5 @@
-import type { ConnectorSourceDetails } from "@pibot/plugins-contract/full";
-import { useT } from "@pibot/renderer-kit";
+import type { ConnectorSourceDetails } from "@b4drobot/plugins-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "./connectors.module.css";
 
 export function ConnectorSourceDiff({ details }: { details: ConnectorSourceDetails }) {

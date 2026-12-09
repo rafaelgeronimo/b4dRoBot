@@ -1,8 +1,8 @@
-import { approvalText } from "@pibot/client-core";
-import type { InboxItem } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
-import { useRoutineAction, useRoutineNavigation } from "@pibot/routines/ui";
-import { Button } from "@pibot/ui";
+import { approvalText } from "@b4drobot/client-core";
+import type { InboxItem } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { useRoutineAction, useRoutineNavigation } from "@b4drobot/routines/ui";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { ApprovalCard } from "../../chat/tools/ApprovalCard.tsx";
 import styles from "./inbox.module.css";

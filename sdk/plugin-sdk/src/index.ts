@@ -9,12 +9,12 @@ export type {
   PluginSignInProgress,
   PluginSignInRequest,
   PluginSignInStatus,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export {
   ConnectorAuthenticationError,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export * from "./app/portable.ts";
 export * from "./app/types.ts";
 export {

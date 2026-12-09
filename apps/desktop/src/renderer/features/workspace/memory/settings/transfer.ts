@@ -1,4 +1,4 @@
-import { MemorySchema } from "@pibot/protocol";
+import { MemorySchema } from "@b4drobot/protocol";
 import { z } from "zod";
 
 export const TRANSFER_LIMIT = 1024 * 1024;
@@ -13,9 +13,8 @@ export type ImportEntry = z.infer<typeof transferEntry>;
 export function decodeMemories(text: string): ImportEntry[] {
   if (new TextEncoder().encode(text).length > TRANSFER_LIMIT)
     throw new Error("memory_import_limit");
-  const match = /^# Pi Bot memory export\r?\n\r?\n```pibot-memory\r?\n([\s\S]*)\r?\n```\s*$/.exec(
-    text,
-  );
+  const match =
+    /^# b4dRoBot memory export\r?\n\r?\n```b4drobot-memory\r?\n([\s\S]*)\r?\n```\s*$/.exec(text);
   if (!match) throw new Error("memory_import_format");
   return transfer.parse(JSON.parse(match[1] ?? "")).entries;
 }
@@ -23,7 +22,7 @@ export function encodeMemories(entries: ImportEntry[]): string {
   const data = transfer.parse({ version: 1, entries });
   // Escape backticks so user text cannot close the data fence.
   const body = JSON.stringify(data, null, 2).replaceAll("`", "\\u0060");
-  const text = `# Pi Bot memory export\n\n\`\`\`pibot-memory\n${body}\n\`\`\`\n`;
+  const text = `# b4dRoBot memory export\n\n\`\`\`b4drobot-memory\n${body}\n\`\`\`\n`;
   if (new TextEncoder().encode(text).length > TRANSFER_LIMIT)
     throw new Error("memory_export_limit");
   return text;

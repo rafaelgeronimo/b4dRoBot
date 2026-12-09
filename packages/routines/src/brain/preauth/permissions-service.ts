@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import { connectorPreauthIssue, routineSelectionFor } from "@pibot/brain/kit";
-import { containsPath, isPublicRoutineDomain, preauthInvalidReason } from "@pibot/policy";
+import { connectorPreauthIssue, routineSelectionFor } from "@b4drobot/brain/kit";
+import { containsPath, isPublicRoutineDomain, preauthInvalidReason } from "@b4drobot/policy";
 import {
   type Approval,
   type Routine,
@@ -16,8 +16,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type WorkspaceSnapshot,
-} from "@pibot/protocol";
-import { AppBlocklistRepo, BotsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { AppBlocklistRepo, BotsRepo, transaction } from "@b4drobot/storage";
 import { RoutinePreauthRepo, routinePreauthKey } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 import { paidImageMatchesBot } from "../validation/validation.ts";

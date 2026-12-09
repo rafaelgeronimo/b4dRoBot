@@ -1,8 +1,8 @@
-import { safeAuditText } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import type { BackgroundCommandRecord, Bot } from "@pibot/protocol";
-import { useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile, StatusDot } from "@pibot/ui";
+import { safeAuditText } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { BackgroundCommandRecord, Bot } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile, StatusDot } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { BackgroundPortButtons } from "../../execution/BackgroundPortButtons.tsx";
 import { requestBrowserPane } from "../../side-pane/browser-requests.ts";
@@ -34,7 +34,7 @@ function placeLabel(row: BackgroundCommandRecord, t: T) {
   });
 }
 
-/** Who ended it and why: you, the Bot (by name) or Pi Bot itself. */
+/** Who ended it and why: you, the Bot (by name) or b4dRoBot itself. */
 function ending(row: BackgroundCommandRecord, botName: string, t: T) {
   if (row.status === "exited")
     return {

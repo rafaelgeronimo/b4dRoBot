@@ -1,4 +1,4 @@
-import { approvalFactText } from "@pibot/client-core";
+import { approvalFactText } from "@b4drobot/client-core";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useOffline, useOfflineEngine } from "../../offline/OfflineProvider.tsx";

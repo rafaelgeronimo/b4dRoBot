@@ -3,7 +3,7 @@ import {
   type MemoryMaintenanceStatus,
   type MethodResults,
   memoryFailureNeedsSettings,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   layoutStyles,
   SettingsLine,
@@ -13,8 +13,8 @@ import {
   useRpcEvent,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { MemoryFallbackNotice } from "../workspace/memory/MemoryFallbackNotice.tsx";
 import menu from "./app-menu.module.css";

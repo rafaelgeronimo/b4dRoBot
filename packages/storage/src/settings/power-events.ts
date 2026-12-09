@@ -5,7 +5,7 @@ import {
   PageSchema,
   type PowerEvent,
   PowerEventSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export class PowerEventsRepo {
   constructor(private readonly db: DatabaseSync) {}
   append(event: PowerEvent) {

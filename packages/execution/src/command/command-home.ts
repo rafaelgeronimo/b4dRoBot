@@ -26,10 +26,14 @@ export async function prepareCommandHome(botHome: string) {
     await lstat(gitConfig);
   } catch (error) {
     if (!missing(error)) throw error;
-    await writeFile(gitConfig, "[user]\n\tname = Pi Bot\n\temail = pibot@users.noreply.local\n", {
-      flag: "wx",
-      mode: 0o600,
-    }).catch((error: unknown) => {
+    await writeFile(
+      gitConfig,
+      "[user]\n\tname = b4dRoBot\n\temail = b4drobot@users.noreply.local\n",
+      {
+        flag: "wx",
+        mode: 0o600,
+      },
+    ).catch((error: unknown) => {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
     });
   }

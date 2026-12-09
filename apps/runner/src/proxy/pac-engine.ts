@@ -87,7 +87,7 @@ export function createPacEngine(options: { resolve?: PacResolve; myIp?: () => st
       }),
     });
     try {
-      const resolver = vm.newFunction("__pibotResolve", (name) => {
+      const resolver = vm.newFunction("__b4drobotResolve", (name) => {
         const key = name?.isString ? name.toString().toLowerCase() : "";
         if (answers.has(key)) {
           const value = answers.get(key);
@@ -96,10 +96,10 @@ export function createPacEngine(options: { resolve?: PacResolve; myIp?: () => st
         if (key && misses.size < DNS_HOSTS) misses.add(key);
         return vm.null;
       });
-      vm.setProp(vm.global, "__pibotResolve", resolver);
+      vm.setProp(vm.global, "__b4drobotResolve", resolver);
       resolver.dispose();
       const address = vm.newString(ip);
-      vm.setProp(vm.global, "__pibotMyIp", address);
+      vm.setProp(vm.global, "__b4drobotMyIp", address);
       address.dispose();
       vm.evalCode(PAC_HELPERS, "pac-helpers.js").dispose();
       vm.evalCode(script, "proxy.pac").dispose();

@@ -3,7 +3,7 @@ import type {
   PreparedAttachments,
   QueueInput,
   WorkflowRun,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   quotedAttachmentIds,
   quotedPrompt,
@@ -12,10 +12,10 @@ import {
   type UserMessageDisplay,
   userMessageUsage,
   validateImageInputs,
-} from "@pibot/brain/orchestration-kit";
-import type { GroupPlanTemplateRun, GroupTask, KernelMethodParams } from "@pibot/protocol-base";
-import { RpcError } from "@pibot/protocol-base";
-import { MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/brain/orchestration-kit";
+import type { GroupPlanTemplateRun, GroupTask, KernelMethodParams } from "@b4drobot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
+import { MessagesRepo, transaction } from "@b4drobot/storage";
 import { chatControl } from "./group-chat-control.ts";
 import { confirmGroupNotice } from "./group-confirmation.ts";
 import { mentions } from "./group-context.ts";
@@ -171,7 +171,7 @@ export class GroupSender {
       const targets: {
         bot: Awaited<ReturnType<GroupService["model"]>>["bot"];
         files: PreparedAttachments;
-        override: import("@pibot/protocol-base").ModelOverride | undefined;
+        override: import("@b4drobot/protocol-base").ModelOverride | undefined;
       }[] = [];
       for (const id of ids) {
         const { bot, model, effective, override } = await this.service.model(

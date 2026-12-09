@@ -1,5 +1,5 @@
 // Review expertise is shared data so every group can choose an independent member.
-import type { GroupVerificationRules, VerificationKind } from "@pibot/protocol-base";
+import type { GroupVerificationRules, VerificationKind } from "@b4drobot/protocol-base";
 
 export const ROLE_VERIFICATION_KINDS: Readonly<Record<string, readonly VerificationKind[]>> = {
   "qa-engineer": ["code"],

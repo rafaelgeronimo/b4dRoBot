@@ -1,10 +1,10 @@
 import { lstatSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import { dirname } from "node:path";
-import { canonicalExistingPathSync, fileIdentity, samePathSpelling } from "@pibot/execution";
-import { OUTSIDE_WRITE_REASON } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, RunsRepo, TopicFoldersRepo } from "@pibot/storage";
+import { canonicalExistingPathSync, fileIdentity, samePathSpelling } from "@b4drobot/execution";
+import { OUTSIDE_WRITE_REASON } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, RunsRepo, TopicFoldersRepo } from "@b4drobot/storage";
 import { abortable } from "../../../core/abort.ts";
 import type { ApprovalFolderChange } from "../../../core/approval-folder-change.ts";
 import { auditText } from "../../../core/audit-fields.ts";

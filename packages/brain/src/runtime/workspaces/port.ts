@@ -1,10 +1,10 @@
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import type {
   CommandResult,
   GitReader,
   GitWriteOperation,
   ManagedGitRepository,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import type {
   ChangesDiff,
   ChangesTarget,
@@ -12,8 +12,8 @@ import type {
   FileRestore,
   Group,
   Run,
-} from "@pibot/protocol-base";
-import type { GroupMemberWorkspace, ManagedRecord, RunFileChangesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { GroupMemberWorkspace, ManagedRecord, RunFileChangesRepo } from "@b4drobot/storage";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { groupWorkplace } from "../../resources/groups/group-workplace.ts";
 import type { ChangesScope, WorktreeReceipt } from "./types.ts";
@@ -131,7 +131,7 @@ export interface ChangesPort {
 }
 /**
  * A group plan step that writes in its own workspace (maintainers 2026-11-14). The output folder is
- * outside Git (`.pibot` is excluded), so its files are carried into and out of the workspace.
+ * outside Git (`.b4drobot` is excluded), so its files are carried into and out of the workspace.
  */
 export interface PlanStepWorkspace {
   /** The plan chain's budget root: a replacement plan keeps the same managed folder repository. */
@@ -187,7 +187,7 @@ export interface GroupWorktreesPort {
   endPlan(primaryPath: string, planKey: string): Promise<void>;
   /** Workspaces not yet merged or removed (bounded), for the cleanup sweep. */
   openWorkspaces(): GroupMemberWorkspace[];
-  /** Plan keys of Pi Bot's folder repositories present in a local folder (restart cleanup). */
+  /** Plan keys of b4dRoBot's folder repositories present in a local folder (restart cleanup). */
   managedPlanKeys(primaryPath: string): Promise<string[]>;
   workplace(
     context: ToolRunContext,

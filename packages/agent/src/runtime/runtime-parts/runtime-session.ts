@@ -136,7 +136,7 @@ export function createSessionOperations({
               cache: checkpointCache,
               contextWindow: model.contextWindow,
               selfRetainingBoundary: () =>
-                manager.appendCustomEntry("pibot_checkpoint_boundary", { version: 1 }),
+                manager.appendCustomEntry("b4drobot_checkpoint_boundary", { version: 1 }),
               identity: () =>
                 JSON.stringify([manager.getSessionId(), opts.botId, compaction?.scopeVersion?.()]),
               unattended: opts.unattended,
@@ -540,7 +540,7 @@ export function createSessionOperations({
               }
             }
             if (opts.retryBoundary && !retryBound) {
-              const entry = manager.appendCustomEntry("pibot_retry_boundary", {
+              const entry = manager.appendCustomEntry("b4drobot_retry_boundary", {
                 messageId: opts.retryBoundary.messageId,
               });
               opts.retryBoundary.record(entry, manager.getSessionFile() as string);
@@ -611,7 +611,7 @@ export function createSessionOperations({
           (enabled) => settings.setRetryEnabled(enabled),
           opts.retryBoundary
             ? (messageId) => {
-                const entry = manager.appendCustomEntry("pibot_retry_boundary", { messageId });
+                const entry = manager.appendCustomEntry("b4drobot_retry_boundary", { messageId });
                 opts.retryBoundary?.record(entry, manager.getSessionFile() as string, messageId);
               }
             : undefined,

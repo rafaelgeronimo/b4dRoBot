@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import type { BotSession } from "@pibot/agent";
-import type { ChatNotice } from "@pibot/protocol-base";
+import type { BotSession } from "@b4drobot/agent";
+import type { ChatNotice } from "@b4drobot/protocol-base";
 import type { ChatReplies } from "../../conversations/chat/chat-replies.ts";
 import { auditText } from "../../core/audit-fields.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";

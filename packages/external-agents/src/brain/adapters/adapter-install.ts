@@ -15,7 +15,7 @@ import {
 } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { withPublicDownload } from "@pibot/execution";
+import { withPublicDownload } from "@b4drobot/execution";
 import {
   ADAPTER_MANIFESTS,
   type AdapterManifest,
@@ -35,7 +35,7 @@ const HOSTS = new Set(["registry.npmjs.org"]);
 const MAX_UNPACKED = 96 * 1024 * 1024;
 const MAX_TOTAL = 256 * 1024 * 1024;
 const PARALLEL = 6;
-const CODEX_PATCHED_ENTRY = `index-pibot-${CODEX_ADAPTER_PATCHED_SHA256.slice(0, 16)}.mjs`;
+const CODEX_PATCHED_ENTRY = `index-b4drobot-${CODEX_ADAPTER_PATCHED_SHA256.slice(0, 16)}.mjs`;
 
 export class AdapterInstallError extends Error {
   constructor(readonly reason: "network" | "checksum" | "archive" | "unsupported") {
@@ -121,7 +121,7 @@ export class AdapterStore {
     return join(this.root, agent, ADAPTER_MANIFESTS[agent].version);
   }
 
-  /** The script Pi Bot's own Node runs. */
+  /** The script b4dRoBot's own Node runs. */
   entry(agent: AdapterAgent) {
     const manifest: AdapterManifest = ADAPTER_MANIFESTS[agent];
     if (agent === "codex") return join(this.folder(agent), CODEX_PATCHED_ENTRY);
@@ -149,7 +149,7 @@ export class AdapterStore {
       codexAdapterHash(await readFile(entry)) === CODEX_ADAPTER_PATCHED_SHA256
     )
       return true;
-    // Upgrade an existing Pi Bot download without modifying the original verified source.
+    // Upgrade an existing b4dRoBot download without modifying the original verified source.
     const source = join(folder, "index.mjs");
     if (!(await lstat(source)).isFile()) return false;
     const patched = patchCodexAdapter(await readFile(source));

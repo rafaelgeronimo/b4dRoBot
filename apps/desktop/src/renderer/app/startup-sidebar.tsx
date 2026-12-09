@@ -1,5 +1,5 @@
-import { botAvatarLook, groupColor } from "@pibot/renderer-kit/bot-avatar";
-import { Avatar, Button, Icon, IconTile } from "@pibot/ui";
+import { botAvatarLook, groupColor } from "@b4drobot/renderer-kit/bot-avatar";
+import { Avatar, Button, Icon, IconTile } from "@b4drobot/ui";
 import type { CSSProperties } from "react";
 import type { StartupTranslate } from "../../shared/startup-labels.ts";
 import type { StartupSnapshot } from "../../shared/startup-snapshot.ts";

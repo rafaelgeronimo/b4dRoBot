@@ -1,4 +1,4 @@
-import type { Workplaces } from "@pibot/protocol-base";
+import type { Workplaces } from "@b4drobot/protocol-base";
 import { command, type Fixture, unknown } from "./types.ts";
 
 const folderId = "00000000-0000-4000-8000-000000000003";

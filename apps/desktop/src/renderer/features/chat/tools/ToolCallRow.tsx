@@ -7,12 +7,12 @@ import {
   toolNameKey,
   toolStatusKey,
   toolSummaryLabel,
-} from "@pibot/client-core";
-import { EnableVideoModel } from "@pibot/models/ui";
-import type { ToolCallRecord } from "@pibot/protocol";
-import { approvalStyles as styles, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { SkillProgramForStep } from "@pibot/skills/ui";
-import { Button, Chip, Icon } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import { EnableVideoModel } from "@b4drobot/models/ui";
+import type { ToolCallRecord } from "@b4drobot/protocol";
+import { approvalStyles as styles, useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import { SkillProgramForStep } from "@b4drobot/skills/ui";
+import { Button, Chip, Icon } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useHistoryOutput } from "../../run-log/use-history-output.ts";
 import { RunLogButton } from "../../run-log/Viewer.tsx";
@@ -92,7 +92,7 @@ export function ToolCallRow({
   const writesFile = ["write_file", "edit_file", "office_create", "office_edit"].includes(
     tool.tool,
   );
-  // An external agent's step has no Pi Bot command log; its output is what the agent reported.
+  // An external agent's step has no b4dRoBot command log; its output is what the agent reported.
   const agentSteps = useAgentSteps();
   const agent = tool.toolCallId.startsWith("acp-")
     ? (agentSteps.agentName ?? agentSteps.agentNames?.get(botId))

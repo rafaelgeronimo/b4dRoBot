@@ -1,4 +1,4 @@
-import type { OfficePreview } from "@pibot/protocol";
+import type { OfficePreview } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import type { MobileKey } from "../../i18n/messages.ts";
 import { useLinkState, useRuntime } from "../../runtime/context.tsx";

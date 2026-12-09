@@ -1,6 +1,6 @@
-import { groupAcceptanceLabel } from "@pibot/client-core";
-import type { GroupPlanProgress } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import { groupAcceptanceLabel } from "@b4drobot/client-core";
+import type { GroupPlanProgress } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { useState } from "react";
 import { DeliveryRecordDetails } from "../../execution/DeliveryEvidenceRecord.tsx";
 import styles from "./group-plan.module.css";

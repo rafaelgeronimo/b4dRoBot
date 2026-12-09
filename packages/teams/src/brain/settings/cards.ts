@@ -1,5 +1,9 @@
-import type { ToolCardDescriber } from "@pibot/brain/kit";
-import { createTranslator, directRunPermissionStatusKey, type TranslationKey } from "@pibot/i18n";
+import type { ToolCardDescriber } from "@b4drobot/brain/kit";
+import {
+  createTranslator,
+  directRunPermissionStatusKey,
+  type TranslationKey,
+} from "@b4drobot/i18n";
 import type { SettingsPlan, SettingsRow } from "./plan.ts";
 
 type Translate = ReturnType<typeof createTranslator>;

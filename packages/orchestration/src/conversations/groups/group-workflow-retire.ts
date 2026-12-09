@@ -1,5 +1,5 @@
-import { type GroupTask, RpcError } from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@pibot/storage";
+import { type GroupTask, RpcError } from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord, GroupWorkflowStepRecord } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** Inside replacement admission's transaction: retire only unfinished tasks of the old graph. */

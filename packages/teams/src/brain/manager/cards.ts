@@ -1,10 +1,14 @@
-// What the default Pi's approval cards list: exactly what changes, field by field.
+// What the default RoBot's approval cards list: exactly what changes, field by field.
 import type { DatabaseSync } from "node:sqlite";
-import type { CapabilityContext, DispatchRecoveryCard, ToolCardDescriber } from "@pibot/brain/kit";
-import type { ApprovalFact } from "@pibot/protocol";
-import { BotsRepo } from "@pibot/storage";
-import { piManagerTools } from "@pibot/teams-contract";
-import { piManagerEn, piManagerZh } from "@pibot/teams-contract/i18n";
+import type {
+  CapabilityContext,
+  DispatchRecoveryCard,
+  ToolCardDescriber,
+} from "@b4drobot/brain/kit";
+import type { ApprovalFact } from "@b4drobot/protocol";
+import { BotsRepo } from "@b4drobot/storage";
+import { piManagerTools } from "@b4drobot/teams-contract";
+import { piManagerEn, piManagerZh } from "@b4drobot/teams-contract/i18n";
 import { dispatchModelError, dispatchModelFacts } from "./dispatch-models.ts";
 import type { DispatchApproval } from "./dispatch-policy.ts";
 import {
@@ -31,7 +35,7 @@ const row = (label: string, value: string): ApprovalFact => ({
 });
 
 function piName(db: DatabaseSync) {
-  return new BotsRepo(db).getMain()?.name ?? "Pi";
+  return new BotsRepo(db).getMain()?.name ?? "RoBot";
 }
 
 function modelText(language: Language, value: string | undefined) {
@@ -109,12 +113,12 @@ export function botCard(db: DatabaseSync): ToolCardDescriber {
           ? invalid(
               language,
               "pi_self",
-              "不能修改你自己（默认 Pi）",
-              "You cannot change yourself (the default Pi)",
+              "不能修改你自己（默认 RoBot）",
+              "You cannot change yourself (the default RoBot)",
             )
           : invalid(
               language,
-              "pi_bot_unknown",
+              "b4drobot_unknown",
               `没有叫「${a.bot ?? ""}」的 Bot；先用 team_list 看名字，或问用户是不是要先新建`,
               `No Bot named "${a.bot ?? ""}"; check team_list, or ask the person whether to create it first`,
             ),
@@ -384,7 +388,7 @@ export function sendCard(
           ? {
               invalid: invalid(
                 language,
-                kind === "bot" ? "pi_bot_unknown" : "pi_group_unknown",
+                kind === "bot" ? "b4drobot_unknown" : "pi_group_unknown",
                 `没有叫「${ref}」的${kind === "bot" ? " Bot" : "群组"}（或已归档）；先用 team_list 看名字`,
                 `No active ${kind === "bot" ? "Bot" : "group"} named "${ref}"; check team_list for names`,
               ),

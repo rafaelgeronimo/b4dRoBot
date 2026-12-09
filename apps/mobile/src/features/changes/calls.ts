@@ -1,4 +1,4 @@
-import { Methods } from "@pibot/protocol";
+import { Methods } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { Caller } from "../chat/controls/scope.ts";
 

@@ -2,7 +2,7 @@ import {
   IndependentBackgroundStateSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol/background";
+} from "@b4drobot/protocol/background";
 import type { connectBackground } from "./background-connection.ts";
 import { waitBackgroundExit } from "./background-exit.ts";
 

@@ -1,4 +1,4 @@
-import type { GroupTask, MethodResults } from "@pibot/protocol";
+import type { GroupTask, MethodResults } from "@b4drobot/protocol";
 
 type ExecutionTask = MethodResults["groups.execution.tasks"]["items"][number];
 export function groupTaskIsChild(task: GroupTask, coordinatorBotId: string) {

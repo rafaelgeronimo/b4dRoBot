@@ -3,10 +3,10 @@ import { constants } from "node:fs";
 import { chmod, cp, lstat, mkdir, open, opendir, realpath, rename, rm } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import {
-  PortablePiBotApplicationSchema,
+  PortableB4dRoBotApplicationSchema,
   parseClaudePluginManifest,
   pluginText,
-} from "@pibot/plugin-sdk";
+} from "@b4drobot/plugin-sdk";
 import {
   hasPluginCommandSubstitution,
   implicitPluginConfigKeys,
@@ -16,7 +16,7 @@ import {
   normalizePluginConfigField,
   PLUGIN_CONFIG_MAX_BYTES,
   unsupportedClaudePluginComponents,
-} from "@pibot/plugins-contract";
+} from "@b4drobot/plugins-contract";
 import type {
   ClaudePluginComponent,
   ClaudePluginConfigField,
@@ -24,7 +24,7 @@ import type {
   ConnectorCommandConfirmation,
   ConnectorImportHost,
   ConnectorImportOrigin,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   ClaudePluginBundleSchema,
   IdSchema,
@@ -34,7 +34,7 @@ import {
   SKILL_IMPORT_MAX_BYTES,
   SKILL_IMPORT_MAX_FILES,
   withProgressDeadline,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { commandConfirmationDialog } from "./command-confirmation.ts";
 import { rejectSymlink } from "./import-error.ts";
 import { importFileChanges } from "./import-file-changes.ts";
@@ -511,7 +511,7 @@ export function createConnectorImportHost(options: {
     }
     // Installed applications use the same card metadata as shipped apps, with only a portable
     // server entry: declarations cannot grant fixed system services or trusted sandbox escapes.
-    const applicationPath = join(root, "pibot.json");
+    const applicationPath = join(root, "b4drobot.json");
     const applicationSource = (await exists(applicationPath))
       ? record(
           JSON.parse(
@@ -534,16 +534,16 @@ export function createConnectorImportHost(options: {
     if (rejectsAlways(manifest) || rejectsAlways(applicationSource))
       throw new RpcError(RpcErrorCodes.pluginImportInvalid, "outside_sandbox_always_builtin_only");
     const application =
-      applicationSource?.format === "pibot-application"
-        ? PortablePiBotApplicationSchema.parse(applicationSource)
+      applicationSource?.format === "b4drobot-application"
+        ? PortableB4dRoBotApplicationSchema.parse(applicationSource)
         : undefined;
     if (application) {
-      files.set("pibot.json", Buffer.from(JSON.stringify(application)));
-      configNames.add("pibot.json");
+      files.set("b4drobot.json", Buffer.from(JSON.stringify(application)));
+      configNames.add("b4drobot.json");
       manifest = {
         ...manifest,
         name: application.id,
-        pibotApp: true,
+        b4drobotApp: true,
         description: application.card.description.zh,
       };
     }
@@ -744,7 +744,7 @@ export function createConnectorImportHost(options: {
       experimentalFields,
     } of unsupportedClaudePluginComponents) {
       if (
-        (path !== "pibot.json" || !application) &&
+        (path !== "b4drobot.json" || !application) &&
         ((await exists(join(root, path))) ||
           manifestFields.some((field) => manifest[field] !== undefined) ||
           experimentalFields.some((field) => experimental?.[field] !== undefined))
@@ -765,12 +765,12 @@ export function createConnectorImportHost(options: {
     if (!manifestPath && !rootMcp && !skills.length && !components.length)
       failure("manifest_not_found");
     const bundle = ClaudePluginBundleSchema.parse({
-      pibotClaudePlugin: 1,
+      b4drobotClaudePlugin: 1,
       name: String(manifest.name ?? entry.fallbackName ?? basename(root)),
       version: String(manifest.version ?? "0.0.0"),
       versionDeclared: manifest.version !== undefined,
       description: String(manifest.description ?? "Imported Claude Code plugin"),
-      application: manifest.pibotApp === true,
+      application: manifest.b4drobotApp === true,
       ...(application ? { applicationId: application.id } : {}),
       ...(application ? { applicationCard: application.card } : {}),
       mcpServers,
@@ -779,7 +779,7 @@ export function createConnectorImportHost(options: {
       components,
     });
     files.set(
-      ".pibot-plugin.json",
+      ".b4drobot-plugin.json",
       Buffer.from(JSON.stringify({ schemaVersion: 1, name: bundle.name, skills: bundle.skills })),
     );
     const relocated = await connectorSnapshot(

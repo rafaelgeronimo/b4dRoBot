@@ -1,6 +1,6 @@
-import { type MethodResults, memoryFailureNeedsSettings, RpcError } from "@pibot/protocol";
-import { useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { type MethodResults, memoryFailureNeedsSettings, RpcError } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { MemoryFallbackNotice } from "../workspace/memory/MemoryFallbackNotice.tsx";
 import styles from "../workspace/memory/settings/memory-settings.module.css";

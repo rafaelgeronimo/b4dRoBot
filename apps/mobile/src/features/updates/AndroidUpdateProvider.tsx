@@ -11,11 +11,12 @@ import {
   useState,
 } from "react";
 import { AppState, Platform } from "react-native";
-import { pibotAndroid } from "../../../modules/pibot-android/index.ts";
+import { b4drobotAndroid } from "../../../modules/b4drobot-android/index.ts";
 import { useOfflineEngine } from "../../offline/OfflineProvider.tsx";
 import { useRuntime } from "../../runtime/context.tsx";
 import {
   type AndroidUpdate,
+  androidUpdatesAvailable,
   downloadAndroidUpdate,
   fetchAndroidUpdate,
   installAndroidUpdate,
@@ -75,7 +76,8 @@ function useUpdateChecks(onResult: (update: AndroidUpdate) => void, busy: () => 
         const { selectedId, status } = runtime.getSnapshot();
         return !!selectedId && (status === "offline" || offline.getSnapshot().unreachable);
       };
-      if (Platform.OS !== "android" || current.current || busy()) return;
+      if (Platform.OS !== "android" || !androidUpdatesAvailable() || current.current || busy())
+        return;
       if (offlineMode()) {
         if (!automatic) setFeedback("failed");
         return;
@@ -282,11 +284,11 @@ function useUpdateOwner() {
   }, [busy]);
 
   const settings = async () => {
-    if (!pibotAndroid || !verified.current || settingsTrip.current) return;
+    if (!b4drobotAndroid || !verified.current || settingsTrip.current) return;
     const trip = { leftApp: false };
     settingsTrip.current = trip;
     try {
-      await pibotAndroid.openInstallSettings();
+      await b4drobotAndroid.openInstallSettings();
     } catch {
       // Keep the verified offer so the user can retry opening Android settings.
       if (settingsTrip.current === trip) settingsTrip.current = undefined;

@@ -1,4 +1,4 @@
-import type { ClaudePluginConfigField } from "@pibot/protocol-base";
+import type { ClaudePluginConfigField } from "@b4drobot/protocol-base";
 
 // Shared by MCP env/header migration and userConfig. Keep this conservative:
 // an untrusted manifest may make a field stricter, but never downgrade these signals.

@@ -3,8 +3,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type UserSecretMeta,
-} from "@pibot/credentials-contract/full";
-import type { TranslationKey } from "@pibot/i18n";
+} from "@b4drobot/credentials-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   isKeychainError,
   KeychainErrorCard,
@@ -13,8 +13,8 @@ import {
   useRpcEvent,
   useSettings,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, type IconName, IconTile, type Tone } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { SecretFeedback, SecretPagination } from "./feedback.tsx";
 import { SecretPanelShell } from "./panel.tsx";

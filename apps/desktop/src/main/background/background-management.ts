@@ -2,13 +2,13 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { IndependentBackgroundState } from "@pibot/protocol";
+import type { IndependentBackgroundState } from "@b4drobot/protocol";
 import { createLinuxBackgroundAutostart } from "./linux-background-autostart.ts";
 import { createWindowsBackgroundTask } from "./windows-background-task.ts";
 
 // electron-builder.yml appId. Without it macOS lists the login item under the signing
-// certificate's name instead of Pi Bot (maintainers 2026-10-31).
-const MAC_BUNDLE_ID = "app.pibot.desktop";
+// certificate's name instead of b4dRoBot (maintainers 2026-10-31).
+const MAC_BUNDLE_ID = "app.b4drobot.desktop";
 
 type Management = IndependentBackgroundState["management"];
 type Command = (
@@ -62,7 +62,7 @@ export function createBackgroundManagement(options: {
 }) {
   const command = options.command ?? managementCommand;
   const suffix = createHash("sha256").update(options.dataDir).digest("hex").slice(0, 16);
-  const label = `org.pibot.background.${suffix}`;
+  const label = `org.b4drobot.background.${suffix}`;
   if (options.platform === "win32")
     return createWindowsBackgroundTask({
       label,
@@ -203,11 +203,11 @@ export function createBackgroundManagement(options: {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     }
     await mkdir(dirname(path), { recursive: true, mode: 0o700 });
-    const args = [options.executable, "--pibot-background"];
+    const args = [options.executable, "--b4drobot-background"];
     const contents =
       options.platform === "darwin"
         ? `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${label}</string><key>ProgramArguments</key><array>${args.map((arg) => `<string>${xml(arg)}</string>`).join("")}</array><key>AssociatedBundleIdentifiers</key><array><string>${MAC_BUNDLE_ID}</string></array><key>RunAtLoad</key><true/><key>KeepAlive</key><false/></dict></plist>`
-        : `[Unit]\nDescription=Pi Bot background\n[Service]\nExecStart="${options.executable.replaceAll('"', '\\"')}" --pibot-background\nRestart=no\n[Install]\nWantedBy=default.target\n`;
+        : `[Unit]\nDescription=b4dRoBot background\n[Service]\nExecStart="${options.executable.replaceAll('"', '\\"')}" --b4drobot-background\nRestart=no\n[Install]\nWantedBy=default.target\n`;
     await writeFile(path, contents, { mode: 0o600 });
     try {
       if (options.platform === "darwin") {

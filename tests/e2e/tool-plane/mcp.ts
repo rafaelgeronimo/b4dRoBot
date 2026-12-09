@@ -32,10 +32,10 @@ const { connectorCapabilityDefinition, prepareCapabilityConnector } = (await loa
 const { executeCapabilityConnector } = (await loader.import(
   "../../../packages/brain/src/runtime/tools/connectors/capability-execute.ts",
 )) as { executeCapabilityConnector(...args: unknown[]): Promise<{ text: string }> };
-const { pibotCapabilitiesExtension } = (await loader.import(
-  "../../../packages/agent/src/extensions/pibot-capabilities.ts",
+const { b4drobotCapabilitiesExtension } = (await loader.import(
+  "../../../packages/agent/src/extensions/b4drobot-capabilities.ts",
 )) as {
-  pibotCapabilitiesExtension(
+  b4drobotCapabilitiesExtension(
     ...args: unknown[]
   ): (pi: { registerTool(tool: unknown): void }) => void;
 };
@@ -261,7 +261,7 @@ assert.equal(adaptedReadFile.description, builtinReadFile.description);
 assert.deepEqual(adaptedReadFile.parameters, builtinReadFile.parameters);
 assert.equal(adaptedReadFile.executionMode, builtinReadFile.executionMode);
 let registered: Record<string, unknown> | undefined;
-pibotCapabilitiesExtension(
+b4drobotCapabilitiesExtension(
   { capabilityDefinitions: [adaptedReadFile] },
   new Map(),
 )({ registerTool: (tool) => (registered = tool as Record<string, unknown>) });
@@ -364,7 +364,7 @@ const deniedRun = {
   mapPageError: () => "internal",
   auditInput: (fields: unknown, input: unknown) => audit.push({ fields, input }),
 };
-// A private target is refused before anything else, exactly as Pi Bot's own fetcher would.
+// A private target is refused before anything else, exactly as b4dRoBot's own fetcher would.
 await assert.rejects(
   executeCapabilityConnector(
     deniedRun,

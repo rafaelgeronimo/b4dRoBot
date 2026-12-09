@@ -1,13 +1,13 @@
-import { RpcError } from "@pibot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 import type {
   DeviceView,
   PairStatus,
   RemoteDirect,
   RemoteSettings,
   RemoteState,
-} from "@pibot/remote-contract";
-import { RelayUrlSchema } from "@pibot/remote-contract";
-import { isKeychainError, type Peer, useRpc } from "@pibot/renderer-kit";
+} from "@b4drobot/remote-contract";
+import { RelayUrlSchema } from "@b4drobot/remote-contract";
+import { isKeychainError, type Peer, useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useRemoteSettings() {

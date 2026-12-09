@@ -1,6 +1,6 @@
-import { deliverySources, replyCitationFacts } from "@pibot/brain/orchestration-kit";
-import type { Message } from "@pibot/protocol-base";
-import { BotsRepo, MessagesRepo } from "@pibot/storage";
+import { deliverySources, replyCitationFacts } from "@b4drobot/brain/orchestration-kit";
+import type { Message } from "@b4drobot/protocol-base";
+import { BotsRepo, MessagesRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** An explicit finish can publish a thread's result before chat-run writes its final metadata. */

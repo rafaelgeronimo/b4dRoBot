@@ -1,4 +1,4 @@
-import type { RunWorkflow } from "@pibot/storage";
+import type { RunWorkflow } from "@b4drobot/storage";
 import { skillContract } from "../../resources/packages/skill-format.ts";
 import type { SkillsPort } from "../tools/skills/port.ts";
 import type { WorkflowRun } from "./workflow-prepare.ts";

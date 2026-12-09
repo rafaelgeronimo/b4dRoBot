@@ -1,5 +1,5 @@
-import type { Logger } from "@pibot/observability";
-import { createRedactor } from "@pibot/secrets";
+import type { Logger } from "@b4drobot/observability";
+import { createRedactor } from "@b4drobot/secrets";
 import { app, type BrowserWindow, utilityProcess } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startBrainHost } from "./brain-host.ts";
@@ -124,7 +124,7 @@ describe("desktop brain lifecycle", () => {
     expect(utilityProcess.fork).toHaveBeenCalledTimes(3);
     expect(window.webContents.postMessage).toHaveBeenCalledTimes(3);
     expect(window.webContents.send.mock.calls.at(-1)).toEqual([
-      "pibot:status",
+      "b4drobot:status",
       expect.objectContaining({
         method: "brain.status",
         params: expect.objectContaining({ payload: { state: "failed" } }),

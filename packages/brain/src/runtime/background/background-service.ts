@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   type BackgroundJob,
   commandLogRoot,
   type FileContext,
   type RunCommandOptions,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   type AuditDetail,
   type BackgroundCommand,
@@ -16,15 +16,15 @@ import {
   MAX_BACKGROUND_COMMANDS_PER_TOPIC,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type BackgroundCommandRow,
   BackgroundCommandsRepo,
   RunsRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
-import { backgroundInputScope, backgroundText } from "@pibot/tools/command";
+} from "@b4drobot/storage";
+import { backgroundInputScope, backgroundText } from "@b4drobot/tools/command";
 import { abortable } from "../../core/abort.ts";
 import { auditText } from "../../core/audit-fields.ts";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
@@ -233,7 +233,7 @@ export class BackgroundService {
   }
 
   /**
-   * Pi's repair, on the person's request: a row still marked running that no live job owns. The
+   * RoBot's repair, on the person's request: a row still marked running that no live job owns. The
    * same orphan cleanup a restart does runs for this one row first; only a confirmed stop ends the
    * row, since a process that is still there must not disappear from the list.
    */

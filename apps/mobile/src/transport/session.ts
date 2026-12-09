@@ -3,7 +3,7 @@ import {
   type PathByeReason,
   type PathLatency,
   pathLatencyDisplayChanged,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import {
   createPeer,
   Events,
@@ -12,7 +12,7 @@ import {
   RpcError,
   RpcErrorCodes,
   relayReasonFromFailure,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import type { MobileStorage } from "../storage/state.ts";
 import { readCredential, sanitizeLanAddresses, withLanAddresses } from "./credential.ts";

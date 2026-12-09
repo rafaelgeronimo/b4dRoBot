@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /**
  * Evaluating the pi SDK's module graph blocks the brain's only thread for about a second even

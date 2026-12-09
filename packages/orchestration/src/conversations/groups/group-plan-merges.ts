@@ -1,5 +1,5 @@
-import type { StepMerge } from "@pibot/brain/orchestration-kit";
-import { type GroupWorkflowRunRecord, MessagesRepo, transaction } from "@pibot/storage";
+import type { StepMerge } from "@b4drobot/brain/orchestration-kit";
+import { type GroupWorkflowRunRecord, MessagesRepo, transaction } from "@b4drobot/storage";
 import { stepMerged, stepTaskId } from "./group-plan-step-workspaces.ts";
 import { planStepTitles } from "./group-plan-summary.ts";
 import type { GroupService } from "./group-service.ts";
@@ -15,7 +15,7 @@ const SWEEP_MS = 30_000;
 const MERGE_MS = 10 * 60_000;
 
 /**
- * Maintainers 2026-11-14: Pi Bot merges each passed writing step into the group folder, one at a time
+ * Maintainers 2026-11-14: b4dRoBot merges each passed writing step into the group folder, one at a time
  * per group and in plan order, under the same integration policy as any other merge (the
  * coordinator is not woken per step). A conflict blocks the step with its files so the
  * coordinator can redo it from the merged base; the sweep removes workspaces nothing needs.
@@ -188,7 +188,7 @@ export class GroupPlanMerges {
 
   /**
    * Removes workspaces nothing needs any more (a redone attempt, a replaced or ended plan) and
-   * Pi Bot's folder repositories of ended plans; restarts merges a crash interrupted.
+   * b4dRoBot's folder repositories of ended plans; restarts merges a crash interrupted.
    */
   sweep(startup = false) {
     if (this.stopped || this.sweeping) return this.sweeping;
@@ -287,7 +287,7 @@ export class GroupPlanMerges {
     this.service.changed(record.groupId, "updated");
   }
 
-  /** A plan ended: its leftover workspaces and Pi Bot's folder repository go. */
+  /** A plan ended: its leftover workspaces and b4dRoBot's folder repository go. */
   ended(record: GroupWorkflowRunRecord) {
     const planKey = record.budgetRootRunId;
     if (this.stopped || !planKey || this.engine.repo.chainActive(planKey)) return;
@@ -317,10 +317,10 @@ function planPrimary(workflow: ReturnType<typeof workflowOf>) {
   );
 }
 
-/** The folder a workspace mirrors: Pi Bot's folder repository sits three levels below it. */
+/** The folder a workspace mirrors: b4dRoBot's folder repository sits three levels below it. */
 function primaryOf(integrationPath: string) {
   const parts = integrationPath.split(/[\\/]/);
-  return parts.at(-2) === "managed-git" && parts.at(-3) === ".pibot"
+  return parts.at(-2) === "managed-git" && parts.at(-3) === ".b4drobot"
     ? parts.slice(0, -3).join(integrationPath.includes("\\") ? "\\" : "/")
     : "";
 }
@@ -349,8 +349,8 @@ function turnsReason(reason: string, zh: boolean) {
       return zh ? "这次建独立工作区没有成功" : "setting up its own workspace failed this time";
     case "group_workspace_cleanup_pending":
       return zh
-        ? "之前的独立工作区还没清理完，重启 Pi Bot 后才能再建"
-        : "an earlier workspace here is still being cleaned up; restart Pi Bot to use own workspaces again";
+        ? "之前的独立工作区还没清理完，重启 b4dRoBot 后才能再建"
+        : "an earlier workspace here is still being cleaned up; restart b4dRoBot to use own workspaces again";
     case "worktree_quota":
       return zh
         ? "这个仓库的独立工作区已达上限"

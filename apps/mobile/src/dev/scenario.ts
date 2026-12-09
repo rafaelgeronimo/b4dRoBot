@@ -1,5 +1,5 @@
-import type { SocketConstructor } from "@pibot/link";
-import { Methods, RpcError } from "@pibot/protocol";
+import type { SocketConstructor } from "@b4drobot/link";
+import { Methods, RpcError } from "@b4drobot/protocol";
 import { MobileRuntime } from "../runtime/runtime.ts";
 import { memoryBlobFiles } from "../storage/file-cache.ts";
 import { MobileStorage } from "../storage/state.ts";

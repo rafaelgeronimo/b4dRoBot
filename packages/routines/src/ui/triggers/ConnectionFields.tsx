@@ -1,6 +1,6 @@
-import type { ConnectionTrigger, MethodResults } from "@pibot/protocol";
-import { type Peer, useNavigation, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+import type { ConnectionTrigger, MethodResults } from "@b4drobot/protocol";
+import { type Peer, useNavigation, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { useRemote } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

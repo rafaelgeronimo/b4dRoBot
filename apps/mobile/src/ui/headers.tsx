@@ -1,6 +1,6 @@
 /** Shared navigation headers keep compatibility actions consistent across screens. */
 
-import { PHONE_COMPAT_LEVEL, PIBOT_WEBSITE_URL } from "@pibot/protocol";
+import { B4DROBOT_WEBSITE_URL, PHONE_COMPAT_LEVEL } from "@b4drobot/protocol";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
 import type { ReactNode } from "react";
@@ -208,7 +208,7 @@ function CompatBanner() {
   const version = about?.version ?? "";
   const download = () => {
     if (Platform.OS !== "android" || !androidUpdate.state.update) {
-      void Linking.openURL(PIBOT_WEBSITE_URL).catch(() => showLink(PIBOT_WEBSITE_URL));
+      void Linking.openURL(B4DROBOT_WEBSITE_URL).catch(() => showLink(B4DROBOT_WEBSITE_URL));
       return;
     }
     if (androidUpdate.state.phase === "unknown_sources") void androidUpdate.settings();

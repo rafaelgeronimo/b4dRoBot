@@ -1,12 +1,7 @@
 // Displays searchable provider tiles and configured providers.
-import {
-  isSponsorProvider,
-  MAGPIE_PROVIDER,
-  type Provider,
-  providerFamily,
-} from "@pibot/models-contract/full";
-import { setupStyles as styles, useT } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import { MAGPIE_PROVIDER, type Provider, providerFamily } from "@b4drobot/models-contract/full";
+import { setupStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { useState } from "react";
 import { providerIdentity } from "../../setup/operations.ts";
 import modelStyles from "../models.module.css";
@@ -41,7 +36,7 @@ export function ProviderCatalog({
   onAddModels?(provider: Provider, ids: string[], button: HTMLElement): void;
 }) {
   const t = useT();
-  const [group, setGroup] = useState<(typeof groups)[number] | "sponsor">(initialGroup);
+  const [group, setGroup] = useState<(typeof groups)[number]>(initialGroup);
   const [search, setSearch] = useState("");
   const named = namedProviders(
     providers,
@@ -55,18 +50,15 @@ export function ProviderCatalog({
   const configured = providerCatalog(named, t("setup.customLabel"), t("models.payAsYouGo"), t)
     .filter((provider) => provider.configured)
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
-  const hasSponsors = catalog.some((provider) => isSponsorProvider(provider.id));
   const query = search.trim().toLowerCase();
   const visible = catalog.filter(
     (provider) =>
       (provider.id !== MAGPIE_PROVIDER.id || magpieDetected) &&
       (query
-        ? `${provider.id} ${provider.name} ${t(`models.auth.${provider.auth}`)} ${isSponsorProvider(provider.id) ? `${t("models.sponsor.label")} ${t("models.sponsor.section")}` : ""}`
+        ? `${provider.id} ${provider.name} ${t(`models.auth.${provider.auth}`)}`
             .toLowerCase()
             .includes(query)
-        : group === "sponsor"
-          ? isSponsorProvider(provider.id)
-          : group === "all" || provider.group === group),
+        : group === "all" || provider.group === group),
   );
   const renderProvider = (provider: Provider, saved = false) => (
     <ProviderTile
@@ -85,11 +77,6 @@ export function ProviderCatalog({
           {saved && provider.auth !== "custom" && providerFamily(provider.id)
             ? ` · ${t(`models.region.${providerFamily(provider.id)?.variants.find(([id]) => id === provider.id)?.[1] ?? "global"}`)}`
             : ""}
-          {isSponsorProvider(provider.id) && (
-            <span className={modelStyles.sponsorBadge}>
-              <Chip tone="violet">{t("models.sponsor.label")}</Chip>
-            </span>
-          )}
         </>
       }
       note={
@@ -184,15 +171,6 @@ export function ProviderCatalog({
               {t(`models.groupShort.${item}`)}
             </button>
           ))}
-          {hasSponsors && (
-            <button
-              type="button"
-              aria-pressed={group === "sponsor"}
-              onClick={() => setGroup("sponsor")}
-            >
-              {t("models.sponsor.section")}
-            </button>
-          )}
         </fieldset>
         <div className={modelStyles.providers}>
           {visible.map((provider) => renderProvider(provider))}

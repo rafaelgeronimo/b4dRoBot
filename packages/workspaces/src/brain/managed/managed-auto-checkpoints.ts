@@ -1,15 +1,15 @@
 import { lstatSync, realpathSync } from "node:fs";
-import { AgentError } from "@pibot/agent";
-import type { WorkspaceLocal as LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { intersectTaskPermissions } from "@pibot/brain/kit";
-import { fileIdentity } from "@pibot/execution";
-import { FileCheckpointsRepo, RunFileChangesRepo } from "@pibot/storage";
+import { AgentError } from "@b4drobot/agent";
+import type { WorkspaceLocal as LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { intersectTaskPermissions } from "@b4drobot/brain/kit";
+import { fileIdentity } from "@b4drobot/execution";
+import { FileCheckpointsRepo, RunFileChangesRepo } from "@b4drobot/storage";
 import {
   type CheckpointCapture,
   RpcError,
   RpcErrorCodes,
   type Run,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 import {
   authorizationSnapshot,

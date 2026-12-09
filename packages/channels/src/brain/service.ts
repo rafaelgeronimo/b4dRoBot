@@ -5,9 +5,9 @@ import {
   ChannelCredentialsSchema,
   type ChannelFailure,
   type ChannelPlatform,
-} from "@pibot/channels-contract";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+} from "@b4drobot/channels-contract";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   type ChannelAccountRecord,
   type ChannelConversationRecord,
@@ -555,7 +555,7 @@ export class ChannelsService {
             ),
           )
           .catch(() => {
-            // They see Pi answer their next message anyway.
+            // They see RoBot answer their next message anyway.
           });
     }
     this.d.changed(account.platform);
@@ -744,7 +744,7 @@ export class ChannelsService {
       live.backoff = 1000;
       connection.start?.();
       this.d.changed(account.platform);
-      // Approvals that expired while Pi Bot was closed must not leave live buttons behind.
+      // Approvals that expired while b4dRoBot was closed must not leave live buttons behind.
       void this.approvals.sweep(account.id);
       const liveConnection = connection;
       void liveConnection

@@ -1,13 +1,13 @@
+import type { Port } from "@b4drobot/protocol-base";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
-import type { Port } from "@pibot/protocol-base";
 import { base64url, LinkError, utf8 } from "../core/bytes.ts";
 import type { LinkWire } from "./path-endpoint.ts";
 import { PathSession, type PathSessionOptions } from "./path-session.ts";
 import { createRunnerDrain, RunnerDrainError } from "./runner-retry.ts";
 
-export const LAN_SERVICE = "pibot-link";
-export const LAN_PROLOGUE = utf8("pibot-link-lan-v1");
+export const LAN_SERVICE = "b4drobot-link";
+export const LAN_PROLOGUE = utf8("b4drobot-link-lan-v1");
 
 /** Discovery is untrusted; never turn a DNS-SD response into a public-network request. */
 export function isLanAddress(value: string) {
@@ -28,7 +28,7 @@ export function lanToken(key: Uint8Array, instance: string) {
   if (key.length !== 32) throw new LinkError("invalid_lan_key");
   // DNS labels are case-insensitive: lowercase hex avoids changing the routing commitment.
   if (!/^[0-9a-f]{32}$/.test(instance)) throw new LinkError("invalid_lan_instance");
-  return base64url(hmac(sha256, key, utf8(`pibot-lan-route-v1:${instance}`)));
+  return base64url(hmac(sha256, key, utf8(`b4drobot-lan-route-v1:${instance}`)));
 }
 
 /** The LAN socket is signaling-only. Business is released only after the direct commit. */

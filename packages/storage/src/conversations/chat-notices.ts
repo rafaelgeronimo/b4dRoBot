@@ -7,7 +7,7 @@ import {
   ChatNoticeSchema,
   IdSchema,
   type Page,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { readPage } from "../database/paging.ts";
 
 const columns =
@@ -267,7 +267,7 @@ export class ChatNoticesRepo {
     return updated;
   }
 
-  /** How Pi Bot's own run of the blocked command ended; the caller matched the command/cwd. */
+  /** How b4dRoBot's own run of the blocked command ended; the caller matched the command/cwd. */
   markSandboxRerun(
     id: string,
     runId: string,

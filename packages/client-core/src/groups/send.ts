@@ -1,4 +1,4 @@
-import type { AttachmentInput, DraftTopicOptions } from "@pibot/protocol";
+import type { AttachmentInput, DraftTopicOptions } from "@b4drobot/protocol";
 import { waitRpc } from "../rpc/wait.ts";
 import { groupRequestError } from "./request-error.ts";
 import type { GroupSession } from "./session.ts";

@@ -1,8 +1,8 @@
-import { PREVIEW_DATA_CHUNK } from "@pibot/protocol";
+import { PREVIEW_DATA_CHUNK } from "@b4drobot/protocol";
 import type { LinkConnection, PendingFile } from "../../transport/link-port.ts";
 
 /**
- * Files shared into Pi Bot or attached in a chat's composer, kept in app storage until their
+ * Files shared into b4dRoBot or attached in a chat's composer, kept in app storage until their
  * message is sent.
  */
 export interface ShareFiles {

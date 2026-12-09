@@ -2,14 +2,14 @@
 // detail panel reads. Turning it on needs the person's click in the native host dialog; nothing
 // else (a Bot, YOLO, a remembered grant, the phone) reaches this path.
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { connectorDigest } from "@pibot/brain/kit";
-import { aiConfigReadBoundary } from "@pibot/execution";
+import { connectorDigest } from "@b4drobot/brain/kit";
+import { aiConfigReadBoundary } from "@b4drobot/execution";
 import type {
   Connector,
   ConnectorDiagnostics,
   ConnectorServer,
-} from "@pibot/plugins-contract/full";
-import { connectorAuditEvents, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
+import { connectorAuditEvents, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
 import type { ConnectorServiceOperations } from "../connector-service.ts";
 
 export const OUTSIDE_SANDBOX_ACK = "outside-sandbox-ack";

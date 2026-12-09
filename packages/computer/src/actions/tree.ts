@@ -1,4 +1,4 @@
-import type { ComputerElement } from "@pibot/protocol-base";
+import type { ComputerElement } from "@b4drobot/protocol-base";
 import type { RawElement, Rect } from "../core/types.ts";
 import { TEXT_ROLE } from "./secure-input.ts";
 

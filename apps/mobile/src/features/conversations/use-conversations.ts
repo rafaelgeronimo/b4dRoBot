@@ -1,4 +1,4 @@
-import type { Bot, Group, SidebarEntry } from "@pibot/protocol";
+import type { Bot, Group, SidebarEntry } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import { useLinkState, useRuntime } from "../../runtime/context.tsx";
 import type { MobileRuntime } from "../../runtime/runtime.ts";

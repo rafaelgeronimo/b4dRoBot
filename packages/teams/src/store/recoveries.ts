@@ -5,7 +5,7 @@ import {
   LevelSchema,
   SkillDocumentSchema,
   ThinkingLevelSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 
 const language = z.enum(["zh", "en"]);

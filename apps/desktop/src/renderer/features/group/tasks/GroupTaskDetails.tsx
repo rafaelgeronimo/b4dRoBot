@@ -1,8 +1,8 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask } from "@pibot/protocol";
-import { visibleTaskText } from "@pibot/protocol-base";
-import { BotAvatar, botAvatarLook, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask } from "@b4drobot/protocol";
+import { visibleTaskText } from "@b4drobot/protocol-base";
+import { BotAvatar, botAvatarLook, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useEffect, useState } from "react";
 import { ModelOverrideControl } from "../../chat/topics/ModelOverrideControl.tsx";
 import { BackgroundCommands } from "../../execution/BackgroundCommands.tsx";
@@ -50,7 +50,7 @@ export function GroupTaskDetails({
   const resultMessageId = execution.page?.resultMessageId;
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("pibot.group-task-tab");
+    const saved = sessionStorage.getItem("b4drobot.group-task-tab");
     if (saved === "description" || saved === "children" || saved === "history") {
       setTab(saved);
     }
@@ -58,7 +58,7 @@ export function GroupTaskDetails({
 
   const selectTab = (next: TaskTab) => {
     setTab(next);
-    sessionStorage.setItem("pibot.group-task-tab", next);
+    sessionStorage.setItem("b4drobot.group-task-tab", next);
   };
 
   return (

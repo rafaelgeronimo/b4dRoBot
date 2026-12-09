@@ -1,9 +1,9 @@
-import type { WorkspaceFileAccess } from "@pibot/brain/orchestration-kit";
+import type { WorkspaceFileAccess } from "@b4drobot/brain/orchestration-kit";
 import {
   type ImageGenerationOptions,
   ImagePromptSchema,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { handoffPaths } from "./group-handoff-check.ts";
 import type { StoredWorkflow } from "./group-workflow-snapshot.ts";

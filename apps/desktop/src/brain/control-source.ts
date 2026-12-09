@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 // Input ownership remains here until every subscribed async consumer has drained.
 export function createControlSource<T>(key: (value: T) => string | undefined, failed?: () => void) {

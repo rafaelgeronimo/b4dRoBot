@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { basename, isAbsolute } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 export type MacOfficeAppQuery = (
   id: string,

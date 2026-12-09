@@ -1,4 +1,4 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
 import type { CredentialService } from "./credentials-service.ts";
 
 /** Saved accounts, registered through brain's single RPC wrapper (validation, errors). */

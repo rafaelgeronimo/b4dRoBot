@@ -2,8 +2,8 @@
 name: media-desk-review
 description: "Review user-supplied publishing metrics (pasted tables or CSV) and AI-vs-edited draft diffs to propose evidence-backed writing rules."
 metadata:
-  pibot-name: "Content Review & Rule Learning"
-  pibot-version: "1"
+  b4drobot-name: "Content Review & Rule Learning"
+  b4drobot-version: "1"
 ---
 
 # Content Review & Rule Learning (Media Desk)

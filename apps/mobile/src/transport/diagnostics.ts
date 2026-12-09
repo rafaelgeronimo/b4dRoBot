@@ -3,7 +3,7 @@ import {
   DirectDiagnosticSchema,
   NoiseHandshakeError,
   type PathEvent,
-} from "@pibot/link";
+} from "@b4drobot/link";
 
 /** Own error codes only (snake_case); anything else may carry addresses or keys. */
 const FIXED_CODE = /^[a-z][a-z0-9_]{2,60}$/;

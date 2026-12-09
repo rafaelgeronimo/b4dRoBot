@@ -1,15 +1,15 @@
-import { AgentBotProfile, AgentPanel } from "@pibot/external-agents/ui";
-import { PendingImportedSkills, TargetConnections } from "@pibot/plugins/ui";
+import { AgentBotProfile, AgentPanel } from "@b4drobot/external-agents/ui";
+import { PendingImportedSkills, TargetConnections } from "@b4drobot/plugins/ui";
 import {
   BotAvatar,
   botAvatarLook,
   botPanelStyles as styles,
   useNavigation,
   useT,
-} from "@pibot/renderer-kit";
-import { BotRoutines } from "@pibot/routines/ui";
-import { SkillsSection } from "@pibot/skills/ui";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { BotRoutines } from "@b4drobot/routines/ui";
+import { SkillsSection } from "@b4drobot/skills/ui";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { UsedFolders } from "../../folders/UsedFolders.tsx";
 import { MemoryPanel } from "../memory/MemoryPanel.tsx";

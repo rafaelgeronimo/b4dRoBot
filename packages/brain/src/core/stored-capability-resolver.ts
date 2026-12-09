@@ -10,8 +10,8 @@ import {
   type CapabilitySource,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { BotsRepo, CapabilitySelectionRepo, GroupsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, CapabilitySelectionRepo, GroupsRepo } from "@b4drobot/storage";
 import type { ConnectorsPort } from "../runtime/tools/connectors/port.ts";
 import type { CapabilityResolver } from "./capability-resolver.ts";
 import type { PermissionService } from "./permissions.ts";
@@ -176,7 +176,7 @@ export class StoredCapabilityResolver implements CapabilityResolver {
   }
 
   /**
-   * Per mapped capability, use Pi Bot's own trusted native app first, otherwise the first in
+   * Per mapped capability, use b4dRoBot's own trusted native app first, otherwise the first in
    * discovery order. One connection per capability keeps the model from seeing duplicate
    * implementations.
    */

@@ -1,4 +1,4 @@
-import type { ComputerRuntime, ComputerToolRun } from "@pibot/brain/kit";
+import type { ComputerRuntime, ComputerToolRun } from "@b4drobot/brain/kit";
 import type { ComputerGrantService } from "./service/grants/computer-grants.ts";
 import type { ComputerHandoffService } from "./service/handoff/computer-handoff.ts";
 import type { ComputerSteps } from "./service/steps/computer-steps.ts";

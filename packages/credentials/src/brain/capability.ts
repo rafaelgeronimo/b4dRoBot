@@ -1,4 +1,4 @@
-import type { BrainCapability } from "@pibot/brain/kit";
+import type { BrainCapability } from "@b4drobot/brain/kit";
 import { registerCredentialRpc } from "./accounts/credentials-rpc.ts";
 import { CredentialService } from "./accounts/credentials-service.ts";
 import { GoogleCompatService } from "./accounts/google-compat.ts";

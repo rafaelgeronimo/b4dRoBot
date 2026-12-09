@@ -3,7 +3,7 @@ import { enableCompileCache, flushCompileCache } from "node:module";
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { resolveDataDir } from "@pibot/storage/data-dir";
+import { resolveDataDir } from "@b4drobot/storage/data-dir";
 import { app, powerMonitor } from "electron";
 import { bundleIdentity, pruneCompileCache } from "../shared/bundle-identity.ts";
 import { guardConsoleStreams } from "../shared/console-guard.ts";
@@ -33,23 +33,23 @@ app.on("web-contents-created", (_event, contents) => {
   contents.setWebRTCIPHandlingPolicy("disable_non_proxied_udp");
 });
 const entryAtMs = Math.round(performance.now());
-const { PIBOT_DATA_DIR_DISPLAY_PATH: inheritedDataDirDisplayPath, ...entryEnv } = process.env;
+const { B4DROBOT_DATA_DIR_DISPLAY_PATH: inheritedDataDirDisplayPath, ...entryEnv } = process.env;
 if (process.platform === "win32" && app.isPackaged) {
   try {
     const metadata = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as {
-      pibotBuildMode?: unknown;
+      b4drobotBuildMode?: unknown;
     };
-    if (metadata.pibotBuildMode === "test") entryEnv.PIBOT_TEST_PACKAGE = "1";
+    if (metadata.b4drobotBuildMode === "test") entryEnv.B4DROBOT_TEST_PACKAGE = "1";
   } catch {
     // An ordinary development bundle may not contain packaging metadata.
   }
 }
 // Feed CLI-only launches through the same data-root and child-launch logic as env overrides.
-if (!entryEnv.PIBOT_DATA_DIR && app.commandLine.hasSwitch("user-data-dir"))
-  entryEnv.PIBOT_DATA_DIR = app.commandLine.getSwitchValue("user-data-dir");
+if (!entryEnv.B4DROBOT_DATA_DIR && app.commandLine.hasSwitch("user-data-dir"))
+  entryEnv.B4DROBOT_DATA_DIR = app.commandLine.getSwitchValue("user-data-dir");
 const originalEnv = Object.freeze(entryEnv);
 const dev = !app.isPackaged;
-const background = process.argv.includes("--pibot-background");
+const background = process.argv.includes("--b4drobot-background");
 const embedded = false;
 if (process.platform === "linux") {
   app.enableSandbox();
@@ -63,15 +63,15 @@ if (process.argv.includes("--sandbox-doctor")) {
     )
     .then((code) => app.exit(code))
     .catch(() => {
-      process.stderr.write("pibot sandbox doctor: startup_failed\n");
+      process.stderr.write("b4drobot sandbox doctor: startup_failed\n");
       app.exit(1);
     });
-} else if (process.platform === "linux" && process.argv.includes("--pibot-sandbox-probe")) {
+} else if (process.platform === "linux" && process.argv.includes("--b4drobot-sandbox-probe")) {
   void import("./linux/sandbox-probe.ts")
     .then(({ probeChromiumSandbox }) => probeChromiumSandbox())
     .then(() => app.exit(0))
     .catch(() => app.exit(1));
-} else if (process.argv.includes("--pibot-browser-native-host")) {
+} else if (process.argv.includes("--b4drobot-browser-native-host")) {
   // Started by the user's browser for the extension; no window, no Dock icon.
   if (process.platform === "darwin") app.setActivationPolicy("prohibited");
   void import("./browser-extension/browser-native-entry.ts")
@@ -85,7 +85,7 @@ if (process.argv.includes("--sandbox-doctor")) {
     )
     .then((code) => app.exit(code))
     .catch(() => {
-      process.stderr.write("pibot acp: protocol_error\n");
+      process.stderr.write("b4drobot acp: protocol_error\n");
       app.exit(1);
     });
 } else {
@@ -108,7 +108,7 @@ if (process.argv.includes("--sandbox-doctor")) {
     // Use the same Windows identity as the brain's asynchronous filesystem checks and journals.
     const dataDir =
       process.platform === "win32" ? realpathSync.native(requested) : realpathSync(requested);
-    // A paired process pins the actual root in PIBOT_DATA_DIR and forwards its display spelling
+    // A paired process pins the actual root in B4DROBOT_DATA_DIR and forwards its display spelling
     // separately. Keep that hint tied to the same root if the drive's mapping has changed.
     let dataDirDisplayPath: string | undefined;
     if (process.platform === "win32") {
@@ -122,10 +122,10 @@ if (process.argv.includes("--sandbox-doctor")) {
         }
       }
     }
-    app.setName(dev ? "Pi Bot Dev" : "Pi Bot");
-    if (process.platform === "win32" && !dev) app.setAppUserModelId("app.pibot.desktop");
-    // Align Wayland app_id and X11 WM_CLASS with /usr/share/applications/pi-bot.desktop before ready.
-    if (process.platform === "linux" && !dev) app.setDesktopName("pi-bot.desktop");
+    app.setName(dev ? "b4dRoBot Dev" : "b4dRoBot");
+    if (process.platform === "win32" && !dev) app.setAppUserModelId("app.b4drobot.desktop");
+    // Align Wayland app_id and X11 WM_CLASS with /usr/share/applications/b4drobot.desktop before ready.
+    if (process.platform === "linux" && !dev) app.setDesktopName("b4drobot.desktop");
     const roleDir = background || embedded ? dataDir : join(dataDir, "gui-instance");
     mkdirSync(roleDir, { recursive: true, mode: 0o700 });
     app.setPath("userData", roleDir);
@@ -184,8 +184,8 @@ if (process.argv.includes("--sandbox-doctor")) {
                   file: process.execPath,
                   args: [
                     ...(dev ? [app.getAppPath()] : []),
-                    "--pibot-background",
-                    "--pibot-from-gui",
+                    "--b4drobot-background",
+                    "--b4drobot-from-gui",
                     ...process.argv.filter((arg) => arg.startsWith("--password-store=")),
                   ],
                 },

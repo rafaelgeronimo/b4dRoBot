@@ -5,7 +5,7 @@ import {
   type RtcPeerLike,
   type RtcState,
   rtcCandidateType,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import {
   BRIDGE_PEERS,
   BRIDGE_REQUESTS,

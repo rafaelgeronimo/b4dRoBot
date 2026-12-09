@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/policy",
+  "name": "@b4drobot/policy",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "cross"
   },
   "exports": {
@@ -15,7 +15,7 @@
     "fixtures": "node scripts/fixtures.mjs"
   },
   "dependencies": {
-    "@pibot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
     "tldts": "7.4.19",
     "tree-sitter-bash": "0.25.1",
     "web-tree-sitter": "0.27.1",

@@ -136,7 +136,7 @@ const count = z.number().int().nonnegative().safe();
 const noParams = z.union([z.undefined(), z.strictObject({})]);
 const ok = z.strictObject({ ok: z.literal(true) });
 
-/** RPC events owned by the kernel. Capability events are composed by `@pibot/brain-app`. */
+/** RPC events owned by the kernel. Capability events are composed by `@b4drobot/brain-app`. */
 export const KernelEvents = {
   ...AcpEvents,
   ...CapabilityEvents,

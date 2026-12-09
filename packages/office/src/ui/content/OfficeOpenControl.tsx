@@ -1,6 +1,6 @@
-import type { OfficeApps, PreviewSource } from "@pibot/office-contract/full";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon, IconTile } from "@pibot/ui";
+import type { OfficeApps, PreviewSource } from "@b4drobot/office-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import { officeFormat } from "./format.ts";
 import styles from "./office.module.css";

@@ -1,5 +1,5 @@
-import type { TaskSummary } from "@pibot/protocol";
-import type { ChipProps, DotState } from "@pibot/ui";
+import type { TaskSummary } from "@b4drobot/protocol";
+import type { ChipProps, DotState } from "@b4drobot/ui";
 
 /** One task status reads the same as a dot and as a chip wherever the task appears. */
 export function taskDot(status: TaskSummary["status"]): DotState {

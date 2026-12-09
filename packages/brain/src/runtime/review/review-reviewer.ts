@@ -1,6 +1,6 @@
-import type { Bot } from "@pibot/protocol-base";
-import { ReviewProfileSchema } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+import type { Bot } from "@b4drobot/protocol-base";
+import { ReviewProfileSchema } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import type { LocalService } from "../../local-service.ts";
 
@@ -39,7 +39,7 @@ export function resolveReviewer(local: Pick<LocalService, "deps">, author: Bot, 
  * The reviewer's memory, connections and permissions never come along.
  */
 export function reviewerBrain(author: Bot, reviewer: Bot): Bot {
-  // An external agent's code reviewed by a Pi Bot Bot: the child thinks in Pi Bot's runtime.
+  // An external agent's code reviewed by a b4dRoBot Bot: the child thinks in b4dRoBot's runtime.
   const { kind: _kind, ...identity } = author;
   return {
     ...identity,

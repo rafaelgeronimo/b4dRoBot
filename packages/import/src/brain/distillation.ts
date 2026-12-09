@@ -1,12 +1,12 @@
 // Quotes and processes the same redacted message text, one conversation at a time.
 import { randomUUID } from "node:crypto";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import type {
   DistillationFailureReason,
   ImportDistillationQuote,
   ImportStatus,
-} from "@pibot/import-contract";
-import { AgentErrorCodeSchema, classifyMemoryLayer } from "@pibot/protocol-base";
+} from "@b4drobot/import-contract";
+import { AgentErrorCodeSchema, classifyMemoryLayer } from "@b4drobot/protocol-base";
 import { ImportFailure } from "../store/failure.ts";
 import type { ImportStore } from "../store/index.ts";
 import { normalized, type ReviewedMemory } from "../store/memories.ts";

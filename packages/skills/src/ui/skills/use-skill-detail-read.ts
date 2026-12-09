@@ -1,5 +1,5 @@
-import { useRpc } from "@pibot/renderer-kit";
-import type { MethodResults } from "@pibot/skills-contract/full";
+import { useRpc } from "@b4drobot/renderer-kit";
+import type { MethodResults } from "@b4drobot/skills-contract/full";
 import { useEffect, useState } from "react";
 import { skillError } from "./presentation.ts";
 

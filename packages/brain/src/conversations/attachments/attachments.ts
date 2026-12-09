@@ -3,7 +3,7 @@ import { realpathSync } from "node:fs";
 import { opendir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   type AttachmentInput,
   AttachmentInputSchema,
@@ -18,8 +18,8 @@ import {
   RpcError,
   RpcErrorCodes,
   THUMBNAIL_BYTES,
-} from "@pibot/protocol-base";
-import { AttachmentsRepo, storedAttachmentPath } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { AttachmentsRepo, storedAttachmentPath } from "@b4drobot/storage";
 import type { OfficePort } from "../../runtime/media/office-port.ts";
 import {
   AttachmentBatch,

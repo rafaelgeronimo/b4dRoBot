@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { AuditDetail } from "@pibot/protocol-base";
+import type { AuditDetail } from "@b4drobot/protocol-base";
 
 export interface CachedWebResult {
   text: string;

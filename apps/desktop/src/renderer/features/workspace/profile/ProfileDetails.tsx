@@ -1,19 +1,19 @@
-import { BotChannelsSection } from "@pibot/channels/ui";
+import { BotChannelsSection } from "@b4drobot/channels/ui";
 import {
   type Bot,
   canonicalImageModelId,
   resolveThinkingLevel,
   thinkingLevelsForModel,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   botPanelStyles as styles,
   useComboboxText,
   useModelOptions,
   useNavigation,
   useT,
-} from "@pibot/renderer-kit";
-import { BuiltinNorms, BuiltinUpdate, RoleLine } from "@pibot/teams/ui";
-import { Button, Combobox, Icon, IconTile, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { BuiltinNorms, BuiltinUpdate, RoleLine } from "@b4drobot/teams/ui";
+import { Button, Combobox, Icon, IconTile, SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { ProfileAutoCheck } from "../../autocheck/ProfileAutoCheck.tsx";
 import { UsedFolders } from "../../folders/UsedFolders.tsx";

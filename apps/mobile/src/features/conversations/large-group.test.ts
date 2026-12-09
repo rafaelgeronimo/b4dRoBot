@@ -1,5 +1,5 @@
-import { mentionOptions, pickedMentions } from "@pibot/client-core";
-import type { Bot, Group } from "@pibot/protocol";
+import { mentionOptions, pickedMentions } from "@b4drobot/client-core";
+import type { Bot, Group } from "@b4drobot/protocol";
 import { expect, it } from "vitest";
 import { PhoneStore, storeKeys } from "../../storage/phone-store.ts";
 import type { LocalData } from "../../storage/types.ts";

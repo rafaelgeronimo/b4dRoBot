@@ -1,4 +1,4 @@
-import { type Peer, useRpcEvent, useSettings } from "@pibot/renderer-kit";
+import { type Peer, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 import { useConnectorRead } from "../shell/remote.ts";
 import { ConnectorFeedback, ConnectorPagination } from "./ConnectorFeedback.tsx";

@@ -6,7 +6,7 @@ export const CODEX_ADAPTER_SOURCE_SHA256 =
 export const CODEX_ADAPTER_PATCHED_SHA256 =
   "bf4115cca4c968fc11a04fecc1c6970a4097371d824a394b279d1f9ffb277968";
 
-export const CODEX_MANAGED_APPROVALS = "PIBOT_CODEX_MANAGED_APPROVALS";
+export const CODEX_MANAGED_APPROVALS = "B4DROBOT_CODEX_MANAGED_APPROVALS";
 
 const runtime = `process.env.${CODEX_MANAGED_APPROVALS}`;
 const enabled = `(${runtime} === "outer" || ${runtime} === "native")`;
@@ -15,8 +15,8 @@ const replacements = [
   ['        trust_level: "trusted"', `        trust_level: ${enabled} ? "untrusted" : "trusted"`],
   [
     '    return await this.sendRequest({ method: "turn/start", params });',
-    `    if (${runtime} === "outer" && params.permissions !== "pibot-outer") {
-      throw new Error("Pi Bot's outer sandbox permission profile is unavailable");
+    `    if (${runtime} === "outer" && params.permissions !== "b4drobot-outer") {
+      throw new Error("b4dRoBot's outer sandbox permission profile is unavailable");
     }
     if (${enabled}) {
       params = { ...params, approvalPolicy: "untrusted", approvalsReviewer: "user" };
@@ -31,7 +31,7 @@ const replacements = [
   [
     '    return await this.sendRequest({ method: "review/start", params });',
     // Review starts a native turn without turn/start's explicit permission fields.
-    `    if (${enabled}) throw new Error("Native review cannot use Pi Bot's approval policy");
+    `    if (${enabled}) throw new Error("Native review cannot use b4dRoBot's approval policy");
     return await this.sendRequest({ method: "review/start", params });`,
   ],
   [
@@ -53,7 +53,7 @@ const replacements = [
       params: { ...params, approvalPolicy: "untrusted", approvalsReviewer: "user" }
     });
     if (response.approvalPolicy !== "untrusted" || response.approvalsReviewer !== "user") {
-      throw new Error("Codex did not activate Pi Bot's approval policy");
+      throw new Error("Codex did not activate b4dRoBot's approval policy");
     }
     return response;`,
       ] as const,

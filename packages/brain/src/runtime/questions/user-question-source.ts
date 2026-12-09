@@ -1,4 +1,4 @@
-import { type Message, RpcError, UserQuestionPauseSchema } from "@pibot/protocol-base";
+import { type Message, RpcError, UserQuestionPauseSchema } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -7,7 +7,7 @@ import {
   hasRoutineQuestionUserOrigin,
   MessagesRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 
 const pauseOf = (message: Message | undefined) => {

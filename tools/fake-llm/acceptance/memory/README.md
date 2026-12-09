@@ -15,7 +15,7 @@ node tools/fake-llm/acceptance/memory/index.ts --real \
   --cache-read-price <当前缓存读取美元每百万token> --cap-usd 0.3
 ```
 
-密钥预先由负责人放入 `PIBOT_EVAL_API_KEY`；脚本不读任何其他凭据，不接受密钥参数或认证 header。`--api` 支持和 `pnpm eval roles --real` 相同的四类 API，`--header Name:value` 只接受非认证 header。价格参数名称和单位同 roles，运行者填写实际价格；未填真实价格即拒绝。每次模型 HTTP 请求（含重试和辅助模型）先累计保守的输入 UTF-8 字节数加开销、输出上限费用，不依赖缓存折扣，不退还预留；达到上限或无法确定输出上限即拒绝，可能比实际花费更早停止。`reservedUpperBoundUsd` 是预留上界，不能当厂商账单。
+密钥预先由负责人放入 `B4DROBOT_EVAL_API_KEY`；脚本不读任何其他凭据，不接受密钥参数或认证 header。`--api` 支持和 `pnpm eval roles --real` 相同的四类 API，`--header Name:value` 只接受非认证 header。价格参数名称和单位同 roles，运行者填写实际价格；未填真实价格即拒绝。每次模型 HTTP 请求（含重试和辅助模型）先累计保守的输入 UTF-8 字节数加开销、输出上限费用，不依赖缓存折扣，不退还预留；达到上限或无法确定输出上限即拒绝，可能比实际花费更早停止。`reservedUpperBoundUsd` 是预留上界，不能当厂商账单。
 
 | 项 | 造数与判据 | 假模型的证明边界 |
 | --- | --- | --- |

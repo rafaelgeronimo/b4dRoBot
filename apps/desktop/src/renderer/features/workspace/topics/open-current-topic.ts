@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { Peer, View } from "@pibot/renderer-kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { Peer, View } from "@b4drobot/renderer-kit";
 
 /** Resolve the current marker before choosing a controller; never rebind a cached live stream. */
 export async function openCurrentTopic(

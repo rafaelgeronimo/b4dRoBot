@@ -13,7 +13,7 @@ import {
   missingPluginConfigValue,
   pluginConfigFieldVisible,
   unsupportedClaudePluginComponents,
-} from "@pibot/plugins-contract";
+} from "@b4drobot/plugins-contract";
 import {
   type ClaudePluginBundle,
   ClaudePluginBundleSchema,
@@ -25,7 +25,7 @@ import {
   IdSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { parseJsonc } from "../discovery/formats.ts";
 import { importWorkingDirectory } from "../import-working-directory.ts";
 import { compatibleSource } from "./connector-import-compat.ts";
@@ -617,7 +617,7 @@ function sanitizeServer(
           const scheme = /^(Bearer|Basic|Token|ApiKey) +/i.exec(headerValue);
           const value = headerValue.slice(scheme?.[0].length ?? 0);
           const variable = /^\$\{(?:env:)?([A-Z][A-Z0-9_]{0,63})\}$/.exec(value)?.[1];
-          const name = variable ?? `PIBOT_MCP_AUTH_HEADER_${index}`;
+          const name = variable ?? `B4DROBOT_MCP_AUTH_HEADER_${index}`;
           if (!variable) {
             if (value.includes("${") || Object.hasOwn(env, name))
               throw invalid("connector_paste_commandCredential");
@@ -849,7 +849,7 @@ export function normalizeConnectorSource(
     ...manifest.servers.flatMap((server) => [server.id, ...server.networkDomains]),
   ]);
   if (
-    manifest.id.startsWith("pibot.") ||
+    manifest.id.startsWith("b4drobot.") ||
     manifest.servers.some((server) => server.transport === "builtin")
   )
     throw invalid("Builtin drivers are available only from the trusted application catalog");

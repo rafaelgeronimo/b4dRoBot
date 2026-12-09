@@ -1,4 +1,4 @@
-import { runOriginFacts, storedRunOrigin } from "@pibot/client-core";
+import { runOriginFacts, storedRunOrigin } from "@b4drobot/client-core";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";

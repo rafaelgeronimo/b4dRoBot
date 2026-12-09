@@ -1,4 +1,4 @@
-import type { Approval, Message, MethodParams } from "@pibot/protocol";
+import type { Approval, Message, MethodParams } from "@b4drobot/protocol";
 
 type GroupApprovalPage = MethodParams["approvals.groupTimeline"];
 

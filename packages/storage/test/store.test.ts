@@ -4,8 +4,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { BotSchema, GroupSchema, MessageSchema } from "@pibot/protocol-base";
-import { createRedactor, type SecretCipher } from "@pibot/secrets";
+import { BotSchema, GroupSchema, MessageSchema } from "@b4drobot/protocol-base";
+import { createRedactor, type SecretCipher } from "@b4drobot/secrets";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProvidersRepo } from "../../models/src/store/index.ts";
 import {
@@ -29,14 +29,14 @@ import {
 let dir: string;
 let db: DatabaseSync;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "pibot-store-"));
+  dir = mkdtempSync(join(tmpdir(), "b4drobot-store-"));
   const dataDir = resolveDataDir({
     platform: process.platform,
-    env: { PIBOT_DATA_DIR: dir },
+    env: { B4DROBOT_DATA_DIR: dir },
     homedir: dir,
     dev: true,
   });
-  db = openDatabase(join(dataDir, "pibot.db"));
+  db = openDatabase(join(dataDir, "b4drobot.db"));
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -85,7 +85,7 @@ it.each([false, true])(
     const eighth = ids[7];
     if (!eighth) throw new Error("Missing eighth member fixture");
     groups.addMember(group.id, eighth);
-    using reopened = openDatabase(join(dir, "pibot.db"));
+    using reopened = openDatabase(join(dir, "b4drobot.db"));
     const stored = GroupSchema.parse(new GroupsRepo(reopened).get(group.id));
     expect(stored.members.map(({ botId }) => botId)).toEqual(ids);
     expect(stored.members.map(({ position }) => position)).toEqual(ids.map((_, index) => index));
@@ -96,14 +96,14 @@ it.each([false, true])(
 
 describe("resolveDataDir", () => {
   it.each([
-    ["darwin", false, {}, "/home/test/Library/Application Support/Pi Bot"],
-    ["darwin", true, {}, "/home/test/Library/Application Support/Pi Bot Dev"],
-    ["linux", false, {}, "/home/test/.local/share/pi-bot"],
-    ["linux", true, {}, "/home/test/.local/share/pi-bot-dev"],
-    ["linux", false, { XDG_DATA_HOME: "/xdg" }, "/xdg/pi-bot"],
-    ["linux", true, { XDG_DATA_HOME: "/xdg" }, "/xdg/pi-bot-dev"],
-    ["win32", false, { APPDATA: "C:\\Roaming" }, "C:\\Roaming\\Pi Bot"],
-    ["win32", true, { APPDATA: "C:\\Roaming" }, "C:\\Roaming\\Pi Bot Dev"],
+    ["darwin", false, {}, "/home/test/Library/Application Support/b4dRoBot"],
+    ["darwin", true, {}, "/home/test/Library/Application Support/b4dRoBot Dev"],
+    ["linux", false, {}, "/home/test/.local/share/b4drobot"],
+    ["linux", true, {}, "/home/test/.local/share/b4drobot-dev"],
+    ["linux", false, { XDG_DATA_HOME: "/xdg" }, "/xdg/b4drobot"],
+    ["linux", true, { XDG_DATA_HOME: "/xdg" }, "/xdg/b4drobot-dev"],
+    ["win32", false, { APPDATA: "C:\\Roaming" }, "C:\\Roaming\\b4dRoBot"],
+    ["win32", true, { APPDATA: "C:\\Roaming" }, "C:\\Roaming\\b4dRoBot Dev"],
   ] as const)("%s dev=%s env=%j", (platform, dev, env, expected) => {
     const frozenEnv = Object.freeze(env);
     expect(resolveDataDir({ platform, dev, env: frozenEnv, homedir: "/home/test" })).toBe(expected);
@@ -111,7 +111,7 @@ describe("resolveDataDir", () => {
 
   it.each([false, true])("uses the Windows roaming fallback dev=%s", (dev) => {
     expect(resolveDataDir({ platform: "win32", dev, env: {}, homedir: "C:\\Users\\test" })).toBe(
-      `C:\\Users\\test\\AppData\\Roaming\\${dev ? "Pi Bot Dev" : "Pi Bot"}`,
+      `C:\\Users\\test\\AppData\\Roaming\\${dev ? "b4dRoBot Dev" : "b4dRoBot"}`,
     );
   });
 
@@ -122,7 +122,7 @@ describe("resolveDataDir", () => {
           platform,
           dev,
           homedir: dir,
-          env: { PIBOT_DATA_DIR: dir, APPDATA: "ignored", XDG_DATA_HOME: "ignored" },
+          env: { B4DROBOT_DATA_DIR: dir, APPDATA: "ignored", XDG_DATA_HOME: "ignored" },
         }),
       ).toBe(dir);
     }
@@ -382,7 +382,7 @@ describe("database and migrations", () => {
     runMigrations(db);
     expect(db.prepare("SELECT * FROM schema_migrations").all()).toEqual(versions);
     db.close();
-    db = openDatabase(join(dir, "pibot.db"));
+    db = openDatabase(join(dir, "b4drobot.db"));
     runMigrations(db);
     expect(new BotsRepo(db).get(bot.id)).toEqual(bot);
   }, 20_000);
@@ -555,11 +555,11 @@ describe("repositories", () => {
     );
   });
 
-  it("ensures Pi once and preserves later model, avatar and persona edits", () => {
+  it("ensures RoBot once and preserves later model, avatar and persona edits", () => {
     const bots = new BotsRepo(db);
     const pi = bots.ensureMainBot("test persona");
     expect(pi).toMatchObject({
-      name: "Pi",
+      name: "RoBot",
       isMain: true,
       avatarShape: "blob",
       avatarColor: "violet",
@@ -922,7 +922,7 @@ describe("repositories", () => {
         baseUrl: "http://127.0.0.1:11434/v1",
         api: "openai-completions",
         models: [{ id: "local-model", maxTokens: 2048 }],
-        headers: { "X-Client": "Pi Bot" },
+        headers: { "X-Client": "b4dRoBot" },
         compat: { supportsDeveloperRole: false },
       },
     });
@@ -1043,7 +1043,7 @@ describe("SecretStore", () => {
     await store.set("provider:test", "another", "another-8888");
     // Search the database and WAL bytes as well as the queried columns.
     db.exec("PRAGMA wal_checkpoint(FULL)");
-    for (const filename of ["pibot.db", "pibot.db-wal"]) {
+    for (const filename of ["b4drobot.db", "b4drobot.db-wal"]) {
       const bytes = readFileSync(join(dir, filename));
       for (const secret of [value, "replacement-5678", "other-9999", "another-8888"]) {
         expect(bytes.includes(secret)).toBe(false);

@@ -1,4 +1,4 @@
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
 import {
   ApprovalChangedError,
   allowedByYolo,
@@ -7,11 +7,11 @@ import {
   prepareTool,
   toolFingerprint,
   workspaceBoundary,
-} from "@pibot/brain/kit";
-import { canonicalPath, ExecError } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/images-contract/full";
-import { containsPath, explainPolicyResult, recordPolicyStep } from "@pibot/policy";
-import { imageArtifactFingerprint } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { canonicalPath, ExecError } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/images-contract/full";
+import { containsPath, explainPolicyResult, recordPolicyStep } from "@b4drobot/policy";
+import { imageArtifactFingerprint } from "@b4drobot/storage";
 import { generatedImageSource } from "./image-workspace-source.ts";
 import type { ImageWorkspaceTarget, imageSaveCall } from "./image-workspace-target.ts";
 

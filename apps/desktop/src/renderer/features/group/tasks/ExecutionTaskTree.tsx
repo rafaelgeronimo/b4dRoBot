@@ -1,6 +1,6 @@
-import type { TaskSummary } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import type { TaskSummary } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import { TaskDetails } from "../../execution/TaskDetails.tsx";
 import styles from "../group.module.css";

@@ -1,7 +1,7 @@
-import { IdSchema } from "@pibot/protocol-base";
+import { IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
-/** Messaging apps Pi can be reached through. Each has exactly one account: Pi. */
+/** Messaging apps RoBot can be reached through. Each has exactly one account: RoBot. */
 export const ChannelPlatformSchema = z.enum([
   "telegram",
   "feishu",
@@ -47,7 +47,7 @@ export const ChannelStatusSchema = z.enum(["off", "connecting", "connected", "er
 export const ChannelAccountSchema = z.strictObject({
   id: IdSchema,
   platform: ChannelPlatformSchema,
-  /** The platform's own name for Pi's bot (e.g. a Telegram @username), shown in Settings. */
+  /** The platform's own name for RoBot's bot (e.g. a Telegram @username), shown in Settings. */
   label: z.string().max(200).nullable(),
   enabled: z.boolean(),
   status: ChannelStatusSchema,
@@ -66,7 +66,7 @@ export type ChannelTarget = z.infer<typeof ChannelTargetSchema>;
 
 /**
  * The owner can reach every Bot and group and approve; an authorized person reaches only what the
- * owner allowed (default: Pi only) and never approves.
+ * owner allowed (default: RoBot only) and never approves.
  */
 export const ChannelPersonSchema = z.strictObject({
   id: IdSchema,
@@ -75,14 +75,14 @@ export const ChannelPersonSchema = z.strictObject({
   /** True when the platform has supplied only an account identifier. */
   nameUnresolved: z.literal(true).optional(),
   role: z.enum(["owner", "authorized"]),
-  /** null: every Bot and group (owner); otherwise the allowed targets. Pi is always allowed. */
+  /** null: every Bot and group (owner); otherwise the allowed targets. RoBot is always allowed. */
   allowed: z.array(ChannelTargetSchema).max(500).nullable(),
   createdAt: z.iso.datetime(),
 });
 export type ChannelPerson = z.infer<typeof ChannelPersonSchema>;
 
 export const PairingCodeSchema = z.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
-/** Someone asked Pi for access in a private chat; the owner confirms by matching the code. */
+/** Someone asked RoBot for access in a private chat; the owner confirms by matching the code. */
 export const ChannelPairingSchema = z.strictObject({
   id: IdSchema,
   accountId: IdSchema,
@@ -95,7 +95,7 @@ export const ChannelPairingSchema = z.strictObject({
 });
 export type ChannelPairing = z.infer<typeof ChannelPairingSchema>;
 
-/** One chat on the platform: a private chat with a person, or a group Pi was added to. */
+/** One chat on the platform: a private chat with a person, or a group RoBot was added to. */
 export const ChannelConversationSchema = z.strictObject({
   id: IdSchema,
   accountId: IdSchema,

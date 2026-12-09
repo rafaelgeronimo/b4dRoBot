@@ -1,6 +1,6 @@
-import type { MethodResults, ReviewSummary } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MethodResults, ReviewSummary } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./review-evidence.module.css";
 

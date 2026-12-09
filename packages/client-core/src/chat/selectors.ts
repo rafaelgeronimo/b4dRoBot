@@ -1,4 +1,4 @@
-import type { TranslationKey, TranslationVars } from "@pibot/i18n";
+import type { TranslationKey, TranslationVars } from "@b4drobot/i18n";
 import {
   type ConversationYolo,
   canonicalImageModelId,
@@ -7,7 +7,7 @@ import {
   imageGenerationUsage,
   imageReplacementDeclined,
   type Message,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 import type { ChatState } from "./types.ts";
 export function activeRun(state: ChatState) {

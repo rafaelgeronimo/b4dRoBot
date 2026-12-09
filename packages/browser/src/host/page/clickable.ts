@@ -55,7 +55,7 @@ const labelResult = z.object({ result: z.object({ value: z.string().max(200) }) 
 
 /** Supplement AX refs for visible custom controls; never read form values or secret fields. */
 export async function clickableNodes(cdp: Cdp, signal?: AbortSignal) {
-  const group = "pibot-snapshot-clickable";
+  const group = "b4drobot-snapshot-clickable";
   const nodes = new Map<number, string>();
   const deadline = Date.now() + 8000;
   const send: Cdp["send"] = (method, params) => {
@@ -74,7 +74,7 @@ export async function clickableNodes(cdp: Cdp, signal?: AbortSignal) {
     const { executionContextId } = z.object({ executionContextId: z.number() }).parse(
       await send("Page.createIsolatedWorld", {
         frameId: frameTree.frame.id,
-        worldName: "pibot-snapshot",
+        worldName: "b4drobot-snapshot",
       }),
     );
     const found = array.parse(

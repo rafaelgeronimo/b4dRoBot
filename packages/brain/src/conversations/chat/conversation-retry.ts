@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { forkRetrySession } from "@pibot/agent";
-import type { KernelEvents, KernelMethods, Peer } from "@pibot/protocol-base";
-import { messageForward, messageVisibleText, RpcError } from "@pibot/protocol-base";
+import { forkRetrySession } from "@b4drobot/agent";
+import type { KernelEvents, KernelMethods, Peer } from "@b4drobot/protocol-base";
+import { messageForward, messageVisibleText, RpcError } from "@b4drobot/protocol-base";
 import {
   AttachmentsRepo,
   AuditRepo,
@@ -10,7 +10,7 @@ import {
   TopicFoldersRepo,
   TopicsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import { resolvePersonaLanguage } from "../../core/personas/language.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";

@@ -1,5 +1,5 @@
-import type { Logger } from "@pibot/observability";
-import type { RoutineControlSchema } from "@pibot/protocol";
+import type { Logger } from "@b4drobot/observability";
+import type { RoutineControlSchema } from "@b4drobot/protocol";
 
 type Control = ReturnType<typeof RoutineControlSchema.parse>;
 export function routineOutbox(logger: Logger) {

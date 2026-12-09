@@ -1,9 +1,9 @@
+import type { ConnectorConnectionOptions } from "@b4drobot/protocol-base";
 import {
   SSEClientTransport,
   StreamableHTTPClientTransport,
   type Transport,
 } from "@modelcontextprotocol/client";
-import type { ConnectorConnectionOptions } from "@pibot/protocol-base";
 import { TOOL_CALL_ID_REQUEST_META_KEY } from "./adapter/utils.ts";
 import { boundedMcpResponse } from "./bounded-json-response.ts";
 import { createConnectorOAuthProvider } from "./oauth.ts";

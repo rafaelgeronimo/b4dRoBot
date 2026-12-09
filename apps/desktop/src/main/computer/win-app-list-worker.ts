@@ -4,7 +4,7 @@
  * inside a blocking native UniFFI poll, which stalled the Electron main event loop for ~7.6 s on
  * cold startup when run in-process.
  */
-import { ComputerError, createCuaLoader, fromThrown, scrubDriverText } from "@pibot/computer";
+import { ComputerError, createCuaLoader, fromThrown, scrubDriverText } from "@b4drobot/computer";
 import type { AppInfo as CuaAppInfo, CuaDriverLike } from "@trycua/cua-driver";
 import { guardConsoleStreams } from "../../shared/console-guard.ts";
 import {

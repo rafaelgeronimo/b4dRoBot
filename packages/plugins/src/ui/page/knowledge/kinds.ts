@@ -1,5 +1,5 @@
-import type { KnowledgeKind } from "@pibot/plugins-contract/full";
-import type { IconName, Tone } from "@pibot/ui";
+import type { KnowledgeKind } from "@b4drobot/plugins-contract/full";
+import type { IconName, Tone } from "@b4drobot/ui";
 
 /** One tile per source kind, shared by the tab's rows and the detail panel. */
 export const KIND_ICON: Record<KnowledgeKind, IconName> = {

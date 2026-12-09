@@ -1,7 +1,7 @@
-import { commandNetworkNoteKey } from "@pibot/i18n";
-import { DomainSchema, type Permissions } from "@pibot/protocol";
-import { PermissionRow, botPanelStyles as styles, useT } from "@pibot/renderer-kit";
-import { Button, Icon, TextField } from "@pibot/ui";
+import { commandNetworkNoteKey } from "@b4drobot/i18n";
+import { DomainSchema, type Permissions } from "@b4drobot/protocol";
+import { PermissionRow, botPanelStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, TextField } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import type { PermissionUpdate } from "../../settings/permissions/use-permissions.ts";
 
@@ -55,7 +55,7 @@ export function ProfileNetwork({
       <PermissionRow<"list" | "all">
         icon={{ name: "network", tone: "green" }}
         label={t("permissions.allowNetwork")}
-        note={`${t(network.allowAll ? "permissions.webNetworkOn" : "permissions.webNetworkOff")} ${t(commandNetworkNoteKey(window.pibot.platform, network.allowAll))}`}
+        note={`${t(network.allowAll ? "permissions.webNetworkOn" : "permissions.webNetworkOff")} ${t(commandNetworkNoteKey(window.b4drobot.platform, network.allowAll))}`}
         value={network.allowAll ? "all" : "list"}
         overridden={!inherited}
         disabled={disabled}
@@ -106,7 +106,7 @@ export function ProfileNetwork({
             <summary className={styles.note}>{t("permissions.networkDetails")}</summary>
             <small className={styles.note}>{t("permissions.networkExceptions")}</small>
           </details>
-          {window.pibot.platform !== "win32" && (
+          {window.b4drobot.platform !== "win32" && (
             <small className={styles.note}>
               {t(
                 network.allowAll

@@ -17,9 +17,9 @@ import {
   PluginInstallationSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo } from "@pibot/storage";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo } from "@b4drobot/storage";
+import { readPage, transaction } from "@b4drobot/storage";
 import {
   connectorConflict,
   connectorMissing,

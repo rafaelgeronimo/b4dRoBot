@@ -4,7 +4,7 @@ import {
   DuckDuckGoError,
   isProxyFailure,
   SearchStatusError,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import { ZodError } from "zod";
 import { auditProviderName } from "../../core/audit-fields.ts";
 import type { PreparedTool } from "../../core/local-types.ts";
@@ -96,8 +96,8 @@ export function failure(
       )
     : reason === "dns_blocked"
       ? new SearchRunError(
-          `当前网络的 DNS 把 ${provider} 解析到本机或内网地址，搜索被网络拦截（Pi Bot 不连接这类地址）`,
-          `Your network's DNS resolves ${provider} to a local or private address, so the network blocks this search provider (Pi Bot does not connect to such addresses)`,
+          `当前网络的 DNS 把 ${provider} 解析到本机或内网地址，搜索被网络拦截（b4dRoBot 不连接这类地址）`,
+          `Your network's DNS resolves ${provider} to a local or private address, so the network blocks this search provider (b4dRoBot does not connect to such addresses)`,
         )
       : reason === "blocked"
         ? new SearchRunError(

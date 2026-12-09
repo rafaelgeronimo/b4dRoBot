@@ -1,4 +1,4 @@
-import type { ModelOverride } from "@pibot/protocol";
+import type { ModelOverride } from "@b4drobot/protocol";
 import type { ChatSession } from "./session.ts";
 
 /**

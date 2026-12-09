@@ -1,5 +1,5 @@
-import { localizedPlanStepTitle } from "@pibot/i18n";
-import { GroupPlanCardSchema, type Message, visibleTaskText } from "@pibot/protocol";
+import { localizedPlanStepTitle } from "@b4drobot/i18n";
+import { GroupPlanCardSchema, type Message, visibleTaskText } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useLanguage, useSharedText, useText } from "../../../runtime/context.tsx";

@@ -5,14 +5,14 @@ import {
   folderEntries,
   type RegisterRpc,
   skillResourceDigests,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   RpcError,
   RpcErrorCodes,
   SKILL_UPDATE_TEXT_MAX_CHARS,
   type SkillUpdateState,
   type SkillUpdateSummary,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import type { SkillRecord } from "../../store/index.ts";
 import { extractLinkArchive, runtimeTag } from "../links/link-archive.ts";
 import { downloadArchive } from "../links/link-download.ts";

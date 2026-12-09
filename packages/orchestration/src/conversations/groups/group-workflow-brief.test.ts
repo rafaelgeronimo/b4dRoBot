@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { GroupExecutionPlanSchema } from "@pibot/protocol-base";
+import { GroupExecutionPlanSchema } from "@b4drobot/protocol-base";
 import { expect, it } from "vitest";
 import { stepHandoff, stepInstructions } from "./group-workflow-brief.ts";
 
 it.each([
-  ["zh", "Pi Bot 当前界面语言为中文", "The Pi Bot interface language is English"],
-  ["en", "The Pi Bot interface language is English", "Pi Bot 当前界面语言为中文"],
+  ["zh", "b4dRoBot 当前界面语言为中文", "The b4dRoBot interface language is English"],
+  ["en", "The b4dRoBot interface language is English", "b4dRoBot 当前界面语言为中文"],
 ] as const)(
   "sets the document's default language to %s without changing its planned filename",
   (language, expected, other) => {

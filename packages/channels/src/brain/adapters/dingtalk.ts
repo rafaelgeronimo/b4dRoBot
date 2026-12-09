@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import { z } from "zod";
 import { filenameFromContentDisposition, readBoundedBytes } from "./download-bytes.ts";
 import {
@@ -260,7 +260,7 @@ function fileExtension(name: string): string {
 
 /**
  * Picks how DingTalk can carry the file: images it renders inline, office/archive files as a file
- * card. Other formats are rejected by media/upload, so they never leave Pi Bot.
+ * card. Other formats are rejected by media/upload, so they never leave b4dRoBot.
  */
 function dingTalkMedia(file: OutboundFile): { type: "image" | "file"; ext: string; name: string } {
   const ext = fileExtension(file.name);
@@ -358,8 +358,8 @@ function isAllowedDownloadUrl(rawUrl: string, apiBaseUrl?: string): boolean {
 }
 
 function stripLeadingBotMention(text: string): string {
-  // DingTalk group messages sometimes retain a leading `@Pi ` or `@PiBot ` prefix.
-  return text.replace(/^\s*@pi(?:\s*bot)?(?:\s+|$)/i, "").trim();
+  // DingTalk group messages sometimes retain a leading `@RoBot ` or `@B4dRoBot ` prefix.
+  return text.replace(/^\s*@(?:robot|b4drobot)(?:\s+|$)/i, "").trim();
 }
 
 function buildStreamUrl(endpoint: string, ticket: string): string {
@@ -372,14 +372,14 @@ function buildCardButtons(buttons: OutboundButton[][] | undefined) {
   return buttons.flat().map((button, index) => ({
     id: `btn_${index}`,
     label: button.label,
-    action: "pibot_action",
+    action: "b4drobot_action",
     params: { data: button.data },
   }));
 }
 
 function buildCardParamMap(message: OutboundMessage, flowStatus?: string): Record<string, string> {
   const header = senderHeader(message);
-  const title = message.card?.title ?? (header ? header : "Pi");
+  const title = message.card?.title ?? (header ? header : "RoBot");
   const params: Record<string, string> = {
     title,
     content: message.markdown,
@@ -601,7 +601,7 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
               { type: "CALLBACK", topic: TOPIC_BOT_MESSAGE },
               { type: "CALLBACK", topic: TOPIC_CARD_CALLBACK },
             ],
-            ua: "pibot-channels/0.1",
+            ua: "b4drobot-channels/0.1",
           },
           reqSignal,
         );
@@ -645,7 +645,7 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
       ): Promise<string> => {
         const meta = inferChatMeta(chatId);
         const header = senderHeader(message);
-        const title = message.card?.title ?? header ?? "Pi";
+        const title = message.card?.title ?? header ?? "RoBot";
         const t = handlers.language?.() === "en" ? channelsEn : channelsZh;
         const pickerFallback = message.card?.kind === "picker";
         const rows = message.buttons?.flat() ?? [];
@@ -683,7 +683,7 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
                     btnOrientation: "0",
                     btns: message.buttons.flat().map((b) => ({
                       title: b.label,
-                      actionURL: `pibot://action?data=${encodeURIComponent(b.data)}`,
+                      actionURL: `b4drobot://action?data=${encodeURIComponent(b.data)}`,
                     })),
                   },
                 }
@@ -910,13 +910,13 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
 
         // Both old picker entry points and old picker selections are switching requests.
         if (
-          actionTag === "pibot_who" ||
-          dataValue === "pibot:who" ||
-          actionIds.includes("pibot_who") ||
-          actionTag === "pibot_pick"
+          actionTag === "b4drobot_who" ||
+          dataValue === "b4drobot:who" ||
+          actionIds.includes("b4drobot_who") ||
+          actionTag === "b4drobot_pick"
         ) {
           const args =
-            actionTag === "pibot_pick"
+            actionTag === "b4drobot_pick"
               ? typeof params.name === "string"
                 ? params.name
                 : typeof params.target === "string"
@@ -1152,7 +1152,7 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
               Boolean(senderHeader(message)));
 
           if (wantsCard) {
-            const outTrackId = `pibot-card-${randomUUID()}`;
+            const outTrackId = `b4drobot-card-${randomUUID()}`;
             try {
               await createAndDeliverCard(
                 chatId,
@@ -1248,7 +1248,7 @@ export function dingtalkAdapter(config: DingTalkAdapterConfig = {}): ChannelAdap
           let state = activeStreams.get(streamId);
 
           if (!state) {
-            const outTrackId = `pibot-stream-${streamId}-${randomUUID().slice(0, 8)}`;
+            const outTrackId = `b4drobot-stream-${streamId}-${randomUUID().slice(0, 8)}`;
             try {
               await createAndDeliverCard(
                 chatId,

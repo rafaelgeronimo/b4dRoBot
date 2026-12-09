@@ -1,5 +1,5 @@
-import type { TodoPlan } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { TodoPlan } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./execution.module.css";
 

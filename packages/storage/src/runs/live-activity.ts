@@ -3,7 +3,7 @@ import {
   type LiveActivityItem,
   LiveActivityItemSchema,
   type UiNavigation,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 const MAX_ITEMS = 20;
 const MAX_TITLE = 200;

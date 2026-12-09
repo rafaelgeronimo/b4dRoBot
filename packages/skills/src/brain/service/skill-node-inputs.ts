@@ -1,4 +1,4 @@
-import { SKILL_NODE_DOMAINS } from "@pibot/execution";
+import { SKILL_NODE_DOMAINS } from "@b4drobot/execution";
 import { z } from "zod";
 
 const packageName = z

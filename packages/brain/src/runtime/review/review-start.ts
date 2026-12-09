@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolResult } from "@pibot/agent";
+import type { LocalToolResult } from "@b4drobot/agent";
 import {
   type ReviewProfile,
   ReviewStartSchema,
   type ReviewSummary,
   RpcError,
   type TaskSummary,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type ReviewExecutionRecord,
   type ReviewExecutionsRepo,
   ReviewSourceSchema,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import type { WriteLockOwner } from "../../resources/workplaces/folder-write-lock.ts";

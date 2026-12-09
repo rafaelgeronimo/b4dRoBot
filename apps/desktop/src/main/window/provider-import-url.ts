@@ -3,9 +3,9 @@ import {
   type ProviderImportIntent,
   ProviderImportRequestSchema,
   parseProviderImportEndpoint,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
-const prefix = /^pibot:\/\/provider\/import(?=[?#]|$)/i;
+const prefix = /^b4drobot:\/\/provider\/import(?=[?#]|$)/i;
 export function isProviderImportUrl(value: string): boolean {
   return prefix.test(value);
 }

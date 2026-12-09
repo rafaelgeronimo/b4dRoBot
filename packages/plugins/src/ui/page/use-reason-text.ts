@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 
 /**
  * Words for every reason code the recent-use list can carry, so the person never reads
@@ -30,7 +30,7 @@ const reasonKeys: Record<string, TranslationKey> = {
   privilege_escalation_denied: "audit.reason.privilege",
   local_network_denied: "audit.reason.privateNetwork",
   cloud_metadata_denied: "audit.reason.cloudMetadata",
-  pibot_local_service_denied: "audit.reason.pibotLocalService",
+  b4drobot_local_service_denied: "audit.reason.b4drobotLocalService",
   domain_not_allowed: "audit.reason.network",
   permission_never: "audit.reason.permission",
   category_unavailable: "audit.reason.unsupported",

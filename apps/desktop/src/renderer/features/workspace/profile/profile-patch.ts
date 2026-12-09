@@ -1,8 +1,8 @@
-import type { Bot, MethodParams, ModelInfo } from "@pibot/protocol";
+import type { Bot, MethodParams, ModelInfo } from "@b4drobot/protocol";
 
-import { normalizedThinking } from "@pibot/renderer-kit";
+import { normalizedThinking } from "@b4drobot/renderer-kit";
 
-export { normalizedThinking } from "@pibot/renderer-kit";
+export { normalizedThinking } from "@b4drobot/renderer-kit";
 
 // Unrelated edits must not revalidate an unchanged model whose provider may have been removed.
 export function profilePatch(

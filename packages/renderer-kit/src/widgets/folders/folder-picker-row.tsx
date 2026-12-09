@@ -1,4 +1,4 @@
-import { Icon, IconTile } from "@pibot/ui";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useT } from "../../settings/context.ts";
 import styles from "./folders.module.css";
 import { type FolderEntry, type FolderModel, MAX_REFERENCES } from "./selection.ts";

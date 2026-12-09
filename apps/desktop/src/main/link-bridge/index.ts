@@ -74,7 +74,7 @@ export function createLinkBridge(options: {
   };
   const ensureWindow = () => {
     if (window) return;
-    const channel = `pibot:link-bridge-${randomUUID()}`;
+    const channel = `b4drobot:link-bridge-${randomUUID()}`;
     const root = join(options.outputDir, "..", "renderer");
     isolatedSession ??= session.fromPartition(`link-bridge-${randomUUID()}`);
     const created = new BrowserWindow({

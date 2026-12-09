@@ -1,9 +1,9 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { ComputerHandoffCard } from "@pibot/computer-use/ui";
-import type { ChatNotice, Message } from "@pibot/protocol";
-import { approvalStyles, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import { GitInstallCard } from "@pibot/workspaces/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { ComputerHandoffCard } from "@b4drobot/computer-use/ui";
+import type { ChatNotice, Message } from "@b4drobot/protocol";
+import { approvalStyles, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import { GitInstallCard } from "@b4drobot/workspaces/ui";
 import { memo, useEffect, useMemo, useState } from "react";
 import { AutoCheckProposal, AutoCheckResult } from "../../autocheck/AutoCheckNotices.tsx";
 import { RunnerMoveCard } from "../../folders/RunnerMoveCard.tsx";

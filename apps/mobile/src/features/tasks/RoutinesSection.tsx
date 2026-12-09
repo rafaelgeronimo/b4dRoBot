@@ -1,4 +1,4 @@
-import { isIndefinitePause } from "@pibot/protocol";
+import { isIndefinitePause } from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";

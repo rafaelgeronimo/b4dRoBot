@@ -1,5 +1,5 @@
-import { hostPlatform, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { hostPlatform, useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useId, useState } from "react";
 import { AppDialog } from "../AppDialog.tsx";
 import styles from "./conversation-import.module.css";

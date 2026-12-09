@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 export const TOPIC_PAGE_SIZE = 50;

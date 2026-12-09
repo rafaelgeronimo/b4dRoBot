@@ -1,6 +1,6 @@
 /*
  * Lively layer for the in-chat tool steps, approval and draft cards. The base look stays in
- * @pibot/renderer-kit's approval styles (shared with the inbox); these classes sit beside them in
+ * @b4drobot/renderer-kit's approval styles (shared with the inbox); these classes sit beside them in
  * the chat only. Doubled selectors win over the base without depending on stylesheet order.
  */
 

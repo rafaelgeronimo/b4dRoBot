@@ -1,5 +1,5 @@
-import { forwardCard } from "@pibot/client-core";
-import type { MessageForward } from "@pibot/protocol";
+import { forwardCard } from "@b4drobot/client-core";
+import type { MessageForward } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useLanguage, useSharedText } from "../../../runtime/context.tsx";

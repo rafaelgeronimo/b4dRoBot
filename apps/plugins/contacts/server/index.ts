@@ -1,4 +1,4 @@
-import { serveStdio } from "@pibot/plugin-sdk";
+import { serveStdio } from "@b4drobot/plugin-sdk";
 import { contactAccessPromptMs, contactScripts, contactTools } from "./contacts.ts";
 
 await serveStdio({

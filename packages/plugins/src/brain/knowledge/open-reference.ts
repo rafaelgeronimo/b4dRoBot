@@ -1,10 +1,10 @@
 import { lstat } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { abortable, activeGroup, visibleGroupMessage } from "@pibot/brain/kit";
-import { type FileIdentity, fileIdentity } from "@pibot/execution";
-import { IdSchema, RpcError, RpcErrorCodes } from "@pibot/plugins-contract/full";
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import { abortable, activeGroup, visibleGroupMessage } from "@b4drobot/brain/kit";
+import { type FileIdentity, fileIdentity } from "@b4drobot/execution";
+import { IdSchema, RpcError, RpcErrorCodes } from "@b4drobot/plugins-contract/full";
+import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { KnowledgeRepo } from "../../store/index.ts";
 import {
   localDocumentKind,
@@ -254,7 +254,7 @@ function notePathFromLink(file: string, hasSource: boolean): string {
   if (parts.some((part) => !part || part === "." || part === ".." || part.startsWith(".")))
     throw referenceInvalid();
   const extension = extname(file).toLowerCase();
-  // Before source IDs, Pi Bot only cited Markdown and stripped its final extension.
+  // Before source IDs, b4dRoBot only cited Markdown and stripped its final extension.
   if (!hasSource) return extension === ".md" ? file : `${file}.md`;
   if (!extension) return `${file}.md`;
   if (!localDocumentKind(file)) throw referenceInvalid();

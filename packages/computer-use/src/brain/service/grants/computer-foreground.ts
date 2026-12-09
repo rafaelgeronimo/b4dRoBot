@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/computer-use-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/computer-use-contract/full";
 
 export interface ForegroundLease {
   readonly runId: string;

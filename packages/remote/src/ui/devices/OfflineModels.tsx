@@ -1,5 +1,5 @@
-import { KeychainErrorCard, SettingsLine, SettingsRow, useT } from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+import { KeychainErrorCard, SettingsLine, SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import styles from "../settings/remote.module.css";
 import { useOfflineModels } from "./use-offline-models.ts";
 

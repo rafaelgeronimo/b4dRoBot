@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { lstat, readdir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import type { ExecutionTarget } from "@pibot/execution";
-import { fileIdentityKey, sameFile } from "@pibot/execution";
+import type { ExecutionTarget } from "@b4drobot/execution";
+import { fileIdentityKey, sameFile } from "@b4drobot/execution";
 import { z } from "zod";
 import { abortable } from "../../core/abort.ts";
 
-const ignored = new Set([".git", ".pibot", ".codex", ".pnpm-store", ".cache", "coverage"]);
+const ignored = new Set([".git", ".b4drobot", ".codex", ".pnpm-store", ".cache", "coverage"]);
 const manifest = z.object({ scripts: z.record(z.string(), z.string().max(4000)).optional() });
 export interface CheckInputs {
   source: string;

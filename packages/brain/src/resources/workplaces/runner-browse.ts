@@ -1,7 +1,7 @@
 // Browse authenticated runners without creating workplace authority.
 import { posix, win32 } from "node:path";
-import { ExecError } from "@pibot/execution";
-import { RpcError, RpcErrorCodes, type RunnerBrowse } from "@pibot/protocol-base";
+import { ExecError } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes, type RunnerBrowse } from "@b4drobot/protocol-base";
 import type { ExecutionTargets } from "./execution-targets.ts";
 
 /**

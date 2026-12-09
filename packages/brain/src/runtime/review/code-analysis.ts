@@ -1,5 +1,5 @@
-import type { LocalToolResult } from "@pibot/agent";
-import { type CodeAnalysis, CodeAnalysisSchema } from "@pibot/protocol-base";
+import type { LocalToolResult } from "@b4drobot/agent";
+import { type CodeAnalysis, CodeAnalysisSchema } from "@b4drobot/protocol-base";
 
 const syntaxFact = Symbol("program-code-analysis");
 type SyntaxResult = LocalToolResult & { [syntaxFact]?: CodeAnalysis };

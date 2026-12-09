@@ -5,22 +5,22 @@ import type {
   PreviewSourceDeps,
   PreviewSourceFile,
   RpcRequestContext,
-} from "@pibot/brain/kit";
-import { previewSource, previewSourceError, redactValue } from "@pibot/brain/kit";
-import type { ExecutionTarget } from "@pibot/execution";
+} from "@b4drobot/brain/kit";
+import { previewSource, previewSourceError, redactValue } from "@b4drobot/brain/kit";
+import type { ExecutionTarget } from "@b4drobot/execution";
 import {
   type MethodParams,
   type MethodResults,
   OfficePreviewSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/office-contract/full";
+} from "@b4drobot/office-contract/full";
 import { officeContentPage } from "./content-page.ts";
 import { OfficeError } from "./errors.ts";
 import { officeFormat } from "./execute.ts";
 import type { OfficeWorkers } from "./worker.ts";
 
-type Handle = <K extends keyof typeof import("@pibot/office-contract/full").Methods>(
+type Handle = <K extends keyof typeof import("@b4drobot/office-contract/full").Methods>(
   method: K,
   action: (params: MethodParams[K], context: RpcRequestContext) => Promise<MethodResults[K]>,
 ) => void;

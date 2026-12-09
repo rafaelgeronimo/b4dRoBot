@@ -1,4 +1,4 @@
-import { dayKey } from "@pibot/client-core";
+import { dayKey } from "@b4drobot/client-core";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MobileKey } from "../../i18n/messages.ts";
 import { useLinkState, useRuntime } from "../../runtime/context.tsx";

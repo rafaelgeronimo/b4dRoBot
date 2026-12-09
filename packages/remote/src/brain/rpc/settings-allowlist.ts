@@ -1,4 +1,4 @@
-import { IdSchema, type Methods, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { IdSchema, type Methods, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 /**
  * Bot and group settings on the phone. The same brain methods the desktop

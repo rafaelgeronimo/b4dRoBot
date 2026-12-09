@@ -1,11 +1,11 @@
-import { redactValue } from "@pibot/brain/orchestration-kit";
+import { redactValue } from "@b4drobot/brain/orchestration-kit";
 import {
   GroupExecutionPlanSchema,
   GroupVerificationSchema,
   groupPlanNeedsConfirmation,
   RpcError,
-} from "@pibot/protocol-base";
-import { BotsRepo, GroupExecutionLimitsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, GroupExecutionLimitsRepo } from "@b4drobot/storage";
 import { planConfirmationRequired } from "./group-plan-confirmation.ts";
 import { assertRelaxationConfirmation } from "./group-plan-relaxations.ts";
 import { validateGroupPlan } from "./group-plan-validation.ts";

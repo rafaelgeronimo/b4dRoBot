@@ -1,7 +1,7 @@
-import { workspaceFiles } from "@pibot/brain/orchestration-kit";
-import type { GroupTask, HandoffResult, WorkspaceSnapshot } from "@pibot/protocol-base";
-import { DeliverablePathSchema, RpcError } from "@pibot/protocol-base";
-import { DeliveryEvidenceRepo } from "@pibot/storage";
+import { workspaceFiles } from "@b4drobot/brain/orchestration-kit";
+import type { GroupTask, HandoffResult, WorkspaceSnapshot } from "@b4drobot/protocol-base";
+import { DeliverablePathSchema, RpcError } from "@b4drobot/protocol-base";
+import { DeliveryEvidenceRepo } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 
@@ -36,7 +36,7 @@ export async function exportEvidenceManifest(
   if (
     !boundary.writeRoots.includes(primary) ||
     relative.length < 3 ||
-    relative[0] !== ".pibot" ||
+    relative[0] !== ".b4drobot" ||
     relative[1] !== "out" ||
     relative.some((name) => !name || name === "..")
   )

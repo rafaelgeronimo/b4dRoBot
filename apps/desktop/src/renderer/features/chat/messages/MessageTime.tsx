@@ -1,4 +1,4 @@
-import { useSettings } from "@pibot/renderer-kit";
+import { useSettings } from "@b4drobot/renderer-kit";
 import { memo, useEffect, useState } from "react";
 import styles from "../chat.module.css";
 import { messageTimeLabel } from "./message-time-label.ts";

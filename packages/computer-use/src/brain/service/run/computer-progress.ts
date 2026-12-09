@@ -1,5 +1,5 @@
-import type { LocalToolResult } from "@pibot/agent";
-import type { ComputerInput, ComputerRunContext } from "@pibot/brain/kit";
+import type { LocalToolResult } from "@b4drobot/agent";
+import type { ComputerInput, ComputerRunContext } from "@b4drobot/brain/kit";
 import type { ComputerExecutionRun } from "../../context.ts";
 
 export const COMPUTER_FAILURE_LIMIT = 6;

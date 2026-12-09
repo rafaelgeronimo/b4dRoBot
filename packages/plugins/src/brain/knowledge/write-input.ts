@@ -4,7 +4,7 @@ import {
   KnowledgeUpdateInputSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 
 export function isKnowledgeWrite(tool: string): tool is KnowledgeWriteTool {
   return tool === "knowledge_create" || tool === "knowledge_update" || tool === "knowledge_delete";

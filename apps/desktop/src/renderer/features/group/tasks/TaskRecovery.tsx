@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type Bot, type GroupTask, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type Bot, type GroupTask, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { saveBotModel } from "../../chat/status/ModelRecovery.tsx";
@@ -101,7 +101,7 @@ export function TaskRecovery({
       )}
       <div className={styles.taskActions}>
         {bot?.kind === "agent" ? (
-          // An external agent has no Pi Bot model to pick: retry it as it is.
+          // An external agent has no b4dRoBot model to pick: retry it as it is.
           <AgentRetry peer={peer} task={task} bot={bot} runId={failure.runId} refresh={refresh} />
         ) : (
           <Button variant="secondary" disabled={!bot} onClick={() => setDialog(true)}>

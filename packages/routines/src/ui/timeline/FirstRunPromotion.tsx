@@ -1,6 +1,6 @@
-import type { RoutinePreauthInput } from "@pibot/protocol";
-import { type Peer, useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { RoutinePreauthInput } from "@b4drobot/protocol";
+import { type Peer, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { operationKey } from "../preauth/PreauthEditor.tsx";
 import { useRemote, useRoutineAction } from "../shell/remote.ts";

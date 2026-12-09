@@ -1,11 +1,11 @@
-import type { ImagesFunction } from "@earendil-works/pi-ai";
-import { getAttributionHeaders } from "@earendil-works/pi-ai/utils/identity";
 import {
   type CustomImageModel,
   type ImageApi,
   ImageContentSchema,
   MAX_ATTACHMENTS,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import type { ImagesFunction } from "@earendil-works/pi-ai";
+import { getAttributionHeaders } from "@earendil-works/pi-ai/utils/identity";
 import { z } from "zod";
 import { AgentError, mapAgentError } from "../core/errors.ts";
 import type { ImageUrlFetch } from "../core/types.ts";
@@ -171,12 +171,12 @@ export function imageAdapter(
       }))
         if (value !== null && value !== undefined) headers.set(key, value);
       const key = options?.apiKey;
-      if (key && key !== "pibot-keyless") {
+      if (key && key !== "b4drobot-keyless") {
         if (wire === "google-images") headers.set("x-goog-api-key", key);
         else headers.set("Authorization", `Bearer ${key}`);
       }
       if (wire === "seedream-images" || wire === "dashscope-images" || wire === "xai-images") {
-        if (!key || key === "pibot-keyless") throw new AgentError("auth_failed");
+        if (!key || key === "b4drobot-keyless") throw new AgentError("auth_failed");
         const transport = new ImageTransport(base, signal, fetch, headers, ports.fetchImageUrl);
         const inputs = responseValue(references, images);
         if (wire === "seedream-images")

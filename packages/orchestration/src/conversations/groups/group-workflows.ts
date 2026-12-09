@@ -6,7 +6,7 @@ import {
   type KernelMethodParams,
   RpcError,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   type GroupWorkflowRunRecord,
@@ -14,7 +14,7 @@ import {
   GroupWorkflowsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { HandoffGate } from "./group-handoffs.ts";
 import { GroupPlanMerges } from "./group-plan-merges.ts";
 import { persistPlanOutputs, preparePlanOutputs } from "./group-plan-output-attachments.ts";

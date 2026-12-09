@@ -1,4 +1,4 @@
-import type { IconName, Tone } from "@pibot/ui";
+import type { IconName, Tone } from "@b4drobot/ui";
 import type { ActivityType } from "./type-filter.ts";
 
 /** One colour and mark per record type, shared by the row tile and the detail badge. */

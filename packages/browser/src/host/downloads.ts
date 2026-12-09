@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync } from "node:fs";
 import { basename, extname, join } from "node:path";
-import { type BrowserDownload, type BrowserRules, RpcError } from "@pibot/browser-contract/full";
+import { type BrowserDownload, type BrowserRules, RpcError } from "@b4drobot/browser-contract/full";
 import type { DownloadItem, HostEvent, Session, WebContents } from "./platform.ts";
 
 const MAX_BYTES = 500 * 1024 * 1024;

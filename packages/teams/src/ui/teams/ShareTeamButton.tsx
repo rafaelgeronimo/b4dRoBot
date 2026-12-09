@@ -1,6 +1,6 @@
-import type { MethodParams } from "@pibot/protocol";
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { MethodParams } from "@b4drobot/protocol";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 
 export function ShareTeamButton({
   target,

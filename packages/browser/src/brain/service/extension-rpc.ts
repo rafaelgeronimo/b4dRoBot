@@ -1,16 +1,16 @@
 // Keeps browser extension settings and owner reports on the brain RPC boundary.
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   type BrowserExtensionStatusSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
+} from "@b4drobot/browser-contract/full";
 import {
   ChatNoticesRepo,
   DEFAULT_BROWSER_EXTENSION_PREFERENCE,
   RunsRepo,
   SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { z } from "zod";
 
 type Status = z.infer<typeof BrowserExtensionStatusSchema>;

@@ -1,4 +1,4 @@
-import type { Params, Payload, ProviderSchema, Result } from "@pibot/protocol-base";
+import type { Params, Payload, ProviderSchema, Result } from "@b4drobot/protocol-base";
 import type { z } from "zod";
 import type { ModelProviderEvents, ModelProviderMethods } from "./api/methods.ts";
 

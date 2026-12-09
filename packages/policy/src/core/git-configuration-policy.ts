@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { normalizeSensitiveGitConfigurationKey } from "@pibot/protocol-base";
+import { normalizeSensitiveGitConfigurationKey } from "@b4drobot/protocol-base";
 import { canonicalPath, containsPath, pathApi } from "../paths/paths.ts";
 import { protectedPaths } from "../paths/protected-paths.ts";
 import { GIT_CONFIGURATION_CONFIRMATION_REASON } from "./confirmation-reasons.ts";

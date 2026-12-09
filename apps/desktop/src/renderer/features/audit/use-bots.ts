@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import type { Bot } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { auditRead } from "./rpc.ts";
 

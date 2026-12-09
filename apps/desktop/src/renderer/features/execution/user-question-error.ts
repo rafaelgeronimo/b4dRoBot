@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 /** Never display a raw server error: only known refusal categories are user-facing. */
 export function userQuestionError(error: unknown) {

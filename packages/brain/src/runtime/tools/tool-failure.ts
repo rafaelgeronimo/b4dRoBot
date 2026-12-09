@@ -1,18 +1,18 @@
-import { type LocalToolResult, toolErrorLog } from "@pibot/agent";
+import { type LocalToolResult, toolErrorLog } from "@b4drobot/agent";
 import {
   ExecError,
   isProxyAuthenticationFailure,
   isProxyUnavailable,
   ProxyCredentialsError,
-} from "@pibot/execution";
-import { SemanticError } from "@pibot/execution/semantic";
+} from "@b4drobot/execution";
+import { SemanticError } from "@b4drobot/execution/semantic";
 import {
   type AuditDetail,
   RpcError,
   RpcErrorCodes,
   RunnerExecutionErrorSchema,
   runnerExecutionCheck,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { collaborationRefusal } from "../../core/assignment-refusal.ts";
 import { GroupToolError } from "../../core/collaboration-tool-error.ts";
 import type { PreparedTool } from "../../core/local-types.ts";

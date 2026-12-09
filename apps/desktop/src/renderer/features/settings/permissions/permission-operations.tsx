@@ -1,8 +1,8 @@
 // Keep global permission controls and their explanations consistent.
-import type { TranslationKey } from "@pibot/i18n";
-import type { Category, Level, PermissionLevels } from "@pibot/protocol";
-import { SettingsRow, useT } from "@pibot/renderer-kit";
-import { type IconName, SegmentedControl, type Tone } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Category, Level, PermissionLevels } from "@b4drobot/protocol";
+import { SettingsRow, useT } from "@b4drobot/renderer-kit";
+import { type IconName, SegmentedControl, type Tone } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import yoloStyles from "../../chat/status/yolo.module.css";
 
@@ -63,7 +63,7 @@ export function LevelRow({
   change(category: Category, level: Level): void;
 }) {
   const t = useT();
-  const windowsCommand = category === "run_command" && window.pibot.platform === "win32";
+  const windowsCommand = category === "run_command" && window.b4drobot.platform === "win32";
   const short = info ? SHORT[category] : undefined;
   const long = t(
     windowsCommand ? "permissions.info.run_command.windows" : `permissions.note.${category}`,

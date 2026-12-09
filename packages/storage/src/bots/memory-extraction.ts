@@ -1,7 +1,7 @@
 // Persists the extraction queue, including interrupted attempts and their usage.
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryModelFallback } from "@pibot/protocol-base";
+import type { MemoryModelFallback } from "@b4drobot/protocol-base";
 import { visibleImportedRows } from "../conversations/conversations.ts";
 import { transaction } from "../database/database.ts";
 import { nonNegativeCost } from "./memory-dream.ts";

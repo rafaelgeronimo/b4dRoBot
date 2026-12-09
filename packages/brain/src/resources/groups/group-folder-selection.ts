@@ -1,8 +1,8 @@
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { fileIdentity, samePathSpelling, windowsPathName } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { fileIdentity, samePathSpelling, windowsPathName } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import type { LocalService } from "../../local-service.ts";
 import { assertWritableFolders } from "../workplaces/writable-folders.ts";
 

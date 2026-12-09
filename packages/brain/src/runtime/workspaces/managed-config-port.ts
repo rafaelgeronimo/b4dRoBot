@@ -1,5 +1,8 @@
-import type { GitConfigurationIntent, RegisteredBranchConfigurationPlan } from "@pibot/execution";
-import type { ManagedBranchConfigBinding, ManagedConfigCall } from "@pibot/protocol-base";
+import type {
+  GitConfigurationIntent,
+  RegisteredBranchConfigurationPlan,
+} from "@b4drobot/execution";
+import type { ManagedBranchConfigBinding, ManagedConfigCall } from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../core/local-types.ts";
 
 export interface ManagedConfigOwnerProof {

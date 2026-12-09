@@ -1,6 +1,6 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import type { MethodResults } from "@pibot/workspaces-contract/full";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import type { MethodResults } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useMemo, useState } from "react";
 import { ChangesIcon } from "../icons.tsx";
 import type { ChangesPaneModel } from "../use-changes-pane.ts";

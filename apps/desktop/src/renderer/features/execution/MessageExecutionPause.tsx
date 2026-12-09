@@ -1,6 +1,6 @@
-import type { Message } from "@pibot/protocol";
-import { ExecutionStallSchema, UserQuestionPauseSchema } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { Message } from "@b4drobot/protocol";
+import { ExecutionStallSchema, UserQuestionPauseSchema } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "./execution.module.css";
 import { UserQuestionCard } from "./UserQuestionCard.tsx";
 

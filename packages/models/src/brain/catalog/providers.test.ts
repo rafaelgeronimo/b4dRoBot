@@ -1,6 +1,6 @@
-import type { ModelInfo } from "@pibot/models-contract/full";
-import { createRedactor, type SecretCipher } from "@pibot/secrets";
-import { openDatabase, runMigrations, SecretStore } from "@pibot/storage";
+import type { ModelInfo } from "@b4drobot/models-contract/full";
+import { createRedactor, type SecretCipher } from "@b4drobot/secrets";
+import { openDatabase, runMigrations, SecretStore } from "@b4drobot/storage";
 import { expect, it, vi } from "vitest";
 import { dispatchModels } from "./dispatch-models.ts";
 import { ProviderStore } from "./providers.ts";

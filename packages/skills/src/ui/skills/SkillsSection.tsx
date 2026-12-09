@@ -1,6 +1,6 @@
-import { useAction, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import type { Skill } from "@pibot/skills-contract/full";
-import { Button } from "@pibot/ui";
+import { useAction, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import type { Skill } from "@b4drobot/skills-contract/full";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useSkillsPorts } from "../shell/ports.tsx";
 import { useWorkflows } from "../workflows/use-workflows.ts";

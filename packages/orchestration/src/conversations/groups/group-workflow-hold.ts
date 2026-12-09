@@ -1,11 +1,11 @@
 // A plan that cannot go on by itself waits for the user's choice on its card instead of ending.
-import { type KernelMethodParams, RpcError, type WorkflowStep } from "@pibot/protocol-base";
+import { type KernelMethodParams, RpcError, type WorkflowStep } from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 import { pendingStepDecision } from "./group-step-question.ts";
 import { stepExecution } from "./group-workflow-execution.ts";

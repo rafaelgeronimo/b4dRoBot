@@ -1,6 +1,6 @@
-import { abortable, skillContract, type ToolRunContext } from "@pibot/brain/orchestration-kit";
-import type { SkillContract } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+import { abortable, skillContract, type ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import type { SkillContract } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /** Bounded so a large group never turns the end-of-run check into a long skill scan. */

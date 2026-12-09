@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   mustAskNow,
   nonRememberableReason,
   preauthorizableOperation,
   routineCommandPreauthDomains,
-} from "@pibot/policy";
-import type { RoutineNonRememberableReason, RoutinePreauthInput } from "@pibot/protocol-base";
+} from "@b4drobot/policy";
+import type { RoutineNonRememberableReason, RoutinePreauthInput } from "@b4drobot/protocol-base";
 import type { PreparedTool } from "../../core/local-types.ts";
 import { toolPermissionCategory } from "../../core/tool-category.ts";
 import type { LocalService } from "../../local-service.ts";

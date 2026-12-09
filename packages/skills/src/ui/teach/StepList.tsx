@@ -1,6 +1,6 @@
-import { type Peer, useT } from "@pibot/renderer-kit";
-import type { TeachStep } from "@pibot/skills-contract/full";
-import { CloseButton, Icon } from "@pibot/ui";
+import { type Peer, useT } from "@b4drobot/renderer-kit";
+import type { TeachStep } from "@b4drobot/skills-contract/full";
+import { CloseButton, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { stepSite, stepText } from "./step-text.ts";
 import styles from "./teach.module.css";

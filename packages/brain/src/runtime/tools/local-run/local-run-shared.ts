@@ -1,5 +1,5 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { type AuditDetail, writeFileTools } from "@pibot/protocol-base";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { type AuditDetail, writeFileTools } from "@b4drobot/protocol-base";
 import type { PreparedTool } from "../../../core/local-types.ts";
 import type { ToolTimer } from "../../../core/tool-timing.ts";
 import type { questionPendingFailure, toolInputFailure, toolNotLoadedFailure } from "../tools.ts";
@@ -53,7 +53,7 @@ export function approvalResult<T extends { canRemember?: boolean }>(
 
 export interface State {
   inputTranslation?: string;
-  settingsAction?: import("@pibot/protocol-base").ToolSettingsAction;
+  settingsAction?: import("@b4drobot/protocol-base").ToolSettingsAction;
   timing: ToolTimer;
   call: LocalToolCall;
   recordId: string;
@@ -90,7 +90,7 @@ export interface State {
     | ReturnType<typeof questionPendingFailure>;
   /** The step (or an operation derived from it) was allowed by YOLO, with this risk. */
   yolo?: "normal" | "danger";
-  /** Automatic check started by Pi Bot itself (runSynthetic); not journalled. */
+  /** Automatic check started by b4dRoBot itself (runSynthetic); not journalled. */
   synthetic?: boolean;
   /** Admission classification only; execution revalidates the policy proof after waiting. */
   batchParallel?: boolean;

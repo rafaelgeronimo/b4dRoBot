@@ -1,4 +1,4 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
 import type { ManagedResources } from "./managed-resources.ts";
 
 /** User actions only, registered through the existing validated/redacted RPC wrapper. */

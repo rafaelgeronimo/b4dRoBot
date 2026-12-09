@@ -25,7 +25,7 @@ export const SKIPPED_DIRECTORIES = new Set([
   ".git",
   ".hg",
   ".svn",
-  ".pibot",
+  ".b4drobot",
   "node_modules",
   "__pycache__",
   "venv",

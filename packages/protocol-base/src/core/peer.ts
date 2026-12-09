@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Shapes every method/event table shares; the aggregated tables live in `@pibot/protocol`. */
+/** Shapes every method/event table shares; the aggregated tables live in `@b4drobot/protocol`. */
 export type MethodTable = Record<
   string,
   { params: z.ZodType; result: z.ZodType; timeoutMs?: number }
@@ -50,18 +50,18 @@ export interface Port {
 
 const PortRequestIdSchema = z.string().min(1).max(128);
 export const PortCancelMessageSchema = z.strictObject({
-  $pibot: z.literal("rpc.cancel"),
+  $b4drobot: z.literal("rpc.cancel"),
   id: PortRequestIdSchema,
 });
 /** Request-scoped streaming control frame. Business events never enter this channel. */
 export const PortStreamMessageSchema = z.strictObject({
-  $pibot: z.literal("rpc.stream"),
+  $b4drobot: z.literal("rpc.stream"),
   id: PortRequestIdSchema,
   sequence: z.number().int().nonnegative().safe(),
   done: z.boolean(),
   chunk: z.unknown().optional(),
 });
-export const PortReservedMessageSchema = z.discriminatedUnion("$pibot", [
+export const PortReservedMessageSchema = z.discriminatedUnion("$b4drobot", [
   PortCancelMessageSchema,
   PortStreamMessageSchema,
 ]);
@@ -380,7 +380,7 @@ export function createPeer<M extends MethodTable, E extends EventTable>(
                   controller.signal.throwIfAborted();
                   if (typeof id !== "string") return;
                   port.sendStream?.({
-                    $pibot: "rpc.stream",
+                    $b4drobot: "rpc.stream",
                     id,
                     sequence: streamSequence++,
                     done: false,
@@ -399,7 +399,7 @@ export function createPeer<M extends MethodTable, E extends EventTable>(
         throw invalidResult();
       }
       if (typeof id === "string" && port.sendStream)
-        port.sendStream({ $pibot: "rpc.stream", id, sequence: streamSequence, done: true });
+        port.sendStream({ $b4drobot: "rpc.stream", id, sequence: streamSequence, done: true });
       if (id !== undefined && !closed) port.post({ jsonrpc: "2.0", id, result: validated.data });
     } catch (error) {
       if (!controller.signal.aborted) {

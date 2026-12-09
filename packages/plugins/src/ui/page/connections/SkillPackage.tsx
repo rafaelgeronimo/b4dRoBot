@@ -1,6 +1,6 @@
-import type { PluginSummary } from "@pibot/plugins-contract/full";
-import { type Peer, useSettings } from "@pibot/renderer-kit";
-import { Icon, IconTile } from "@pibot/ui";
+import type { PluginSummary } from "@b4drobot/plugins-contract/full";
+import { type Peer, useSettings } from "@b4drobot/renderer-kit";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { useConnectorRead } from "../../shell/remote.ts";
 import { ConnectorFeedback } from "../ConnectorFeedback.tsx";

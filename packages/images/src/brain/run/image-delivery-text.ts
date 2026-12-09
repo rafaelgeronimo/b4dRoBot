@@ -1,4 +1,4 @@
-import type { ImageDelivery } from "@pibot/images-contract/full";
+import type { ImageDelivery } from "@b4drobot/images-contract/full";
 
 export function imageDeliveryText(language: "zh" | "en", delivery?: ImageDelivery) {
   const zh = language === "zh";

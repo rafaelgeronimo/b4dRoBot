@@ -1,5 +1,5 @@
 // The official Douyin Open Platform CLI (closed source, ByteDance), pinned and verified.
-import type { PinnedArchiveSpec, PinnedRelease } from "@pibot/plugin-sdk";
+import type { PinnedArchiveSpec, PinnedRelease } from "@b4drobot/plugin-sdk";
 
 /**
  * Pinned release. Archives and `SHA256SUMS-<version>` are versioned files on the official CDN, so

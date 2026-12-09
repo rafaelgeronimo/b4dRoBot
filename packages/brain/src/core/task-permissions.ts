@@ -1,4 +1,4 @@
-import type { ExecutionMode, PermissionsSettings } from "@pibot/protocol-base";
+import type { ExecutionMode, PermissionsSettings } from "@b4drobot/protocol-base";
 
 const rank = { never: 0, ask: 1, always: 2 };
 

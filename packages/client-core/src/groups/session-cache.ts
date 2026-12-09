@@ -1,4 +1,4 @@
-import type { Bot, Group, Message } from "@pibot/protocol";
+import type { Bot, Group, Message } from "@b4drobot/protocol";
 import type { ChatPeer } from "../chat/types.ts";
 import type { GroupTarget } from "./types.ts";
 

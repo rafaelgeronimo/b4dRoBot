@@ -1,6 +1,6 @@
-import type { Bot } from "@pibot/protocol";
-import { BotAvatar, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { BotAvatar, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { type ReactNode, useRef } from "react";
 import styles from "./chat.module.css";
 

@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import { visibleGroupMessage } from "@pibot/brain/orchestration-kit";
-import { type Group, ImageDeliverySchema, type Message } from "@pibot/protocol-base";
-import { AttachmentsRepo, ImageArtifactsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import { visibleGroupMessage } from "@b4drobot/brain/orchestration-kit";
+import { type Group, ImageDeliverySchema, type Message } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, ImageArtifactsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 
 export function groupImageDelivery(message: Message, db?: DatabaseSync, group?: Group) {
   const sourceRunId = db && group ? groupImageSourceRun(db, group, message) : undefined;

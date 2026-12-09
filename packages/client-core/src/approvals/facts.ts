@@ -1,6 +1,6 @@
-import type { createTranslator, TranslationKey } from "@pibot/i18n";
-import { isolationReasonText, runErrorText, zh } from "@pibot/i18n";
-import { type Approval, type ApprovalFact, CHAT_SEARCH_TARGET } from "@pibot/protocol";
+import type { createTranslator, TranslationKey } from "@b4drobot/i18n";
+import { isolationReasonText, runErrorText, zh } from "@b4drobot/i18n";
+import { type Approval, type ApprovalFact, CHAT_SEARCH_TARGET } from "@b4drobot/protocol";
 
 export { isolationReasonText, runErrorText };
 
@@ -192,7 +192,7 @@ export function approvalFactText(fact: ApprovalFact, t: ReturnType<typeof create
   if (fact.kind === "program" && /^script:[0-9a-f]+$/.test(fact.value))
     return t("facts.value.scriptByContent");
   if (fact.value === CHAT_SEARCH_TARGET) return t("facts.value.currentChatHistory");
-  // A Bot's own folder in Pi Bot's data (`…/bots/<id>/home`): its name, not the long data path.
+  // A Bot's own folder in b4dRoBot's data (`…/bots/<id>/home`): its name, not the long data path.
   if (fact.kind === "cwd" && /[\\/]bots[\\/][0-9a-f-]{36}[\\/]home[\\/]?$/i.test(fact.value))
     return t("folders.home");
   if (fact.kind === "network" && fact.value === "network_target_unknown")

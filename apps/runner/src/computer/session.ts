@@ -1,5 +1,5 @@
-import type { SessionState } from "@pibot/computer";
-import { ComputerError } from "@pibot/computer";
+import type { SessionState } from "@b4drobot/computer";
+import { ComputerError } from "@b4drobot/computer";
 import { probe } from "./process.ts";
 
 const WINDOWS_SESSION = `

@@ -1,4 +1,4 @@
-import type { InboxItem, MethodParams, MethodResults } from "@pibot/protocol";
+import type { InboxItem, MethodParams, MethodResults } from "@b4drobot/protocol";
 
 /** Presentation groups only: persisted source kinds and card labels keep their own identity. */
 export const inboxGroups = {

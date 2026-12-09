@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { Peer } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { type ComponentType, createContext, type ReactNode, useContext } from "react";
 
 /** Borrowed app-shell pieces, supplied by desktop; never import another capability's UI. */

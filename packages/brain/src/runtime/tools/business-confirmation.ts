@@ -1,7 +1,7 @@
-import type { LocalToolCall } from "@pibot/agent";
-import { explainPolicyResult } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, GroupsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { explainPolicyResult } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, GroupsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { auditYolo, runYolo } from "../../core/yolo.ts";
 import type { LocalService } from "../../local-service.ts";

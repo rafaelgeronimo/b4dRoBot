@@ -1,4 +1,4 @@
-import { type BrowserViewport, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { type BrowserViewport, RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import { screenshotTab } from "../page/actions.ts";
 import type { Mark } from "../page/phases.ts";
 import type { BotTab } from "../tab.ts";

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { IdSchema } from "@pibot/protocol-base";
+import { IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { CleanupManifest } from "../database/cleanup.ts";
 

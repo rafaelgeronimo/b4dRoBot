@@ -1,5 +1,5 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   RpcError,
   TaskCancelSchema,
@@ -7,7 +7,7 @@ import {
   type TaskSpawn,
   TaskSpawnSchema,
   TaskStatusInputSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { TaskService } from "./task-service.ts";
 
 export async function executeTaskTool(
@@ -29,7 +29,7 @@ export async function executeTaskTool(
         task,
         ...childModelNote(service, context, input, task.id),
         scheduling:
-          "Independent task. Update the authorized TODO plan, then use todo_pause reason=waiting_tasks and finish this turn to release shared write ownership. Pi Bot checks results and continues that parent's authorized unfinished plan after children drain; genuine needs_user/review/checkpoint/blocked pauses remain stopped. Do not compete with children for the same write folder or repeatedly poll while holding it.",
+          "Independent task. Update the authorized TODO plan, then use todo_pause reason=waiting_tasks and finish this turn to release shared write ownership. b4dRoBot checks results and continues that parent's authorized unfinished plan after children drain; genuine needs_user/review/checkpoint/blocked pauses remain stopped. Do not compete with children for the same write folder or repeatedly poll while holding it.",
       };
     } else if (call.tool === "task_status")
       result = service.status(context, TaskStatusInputSchema.parse(call.input));

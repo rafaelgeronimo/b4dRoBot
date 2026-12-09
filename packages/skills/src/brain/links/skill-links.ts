@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { type CapabilityContext, type RegisterRpc, redactValue } from "@pibot/brain/kit";
-import { withPublicDownload } from "@pibot/execution";
+import { type CapabilityContext, type RegisterRpc, redactValue } from "@b4drobot/brain/kit";
+import { withPublicDownload } from "@b4drobot/execution";
 import {
   progressDeadline,
   RpcError,
@@ -14,7 +14,7 @@ import {
   type SkillLinkOrigin,
   type SkillLinkResolution,
   SkillLinkResolutionSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { digestFolder } from "../service/shared-packages.ts";
 import type { SkillImports } from "../service/skill-import.ts";
 import type { SkillServices } from "../service/skill-services.ts";

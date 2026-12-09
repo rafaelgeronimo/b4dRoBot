@@ -1,11 +1,11 @@
-import type { KernelRegisterRpc, LocalService } from "@pibot/brain/orchestration-kit";
-import { type ExecutionCollectionChange, RpcError } from "@pibot/protocol-base";
+import type { KernelRegisterRpc, LocalService } from "@b4drobot/brain/orchestration-kit";
+import { type ExecutionCollectionChange, RpcError } from "@b4drobot/protocol-base";
 import {
   ExecutionCollectionRepo,
   ExecutionConflictError,
   TaskConflictError,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** Synchronous admission and transaction leave no await gap for a new run to enter. */
 export function registerExecutionCollectionRpc(handle: KernelRegisterRpc, local: LocalService) {

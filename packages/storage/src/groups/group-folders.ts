@@ -1,7 +1,12 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { AbsolutePathSchema, type Group, GroupFolderSchema, IdSchema } from "@pibot/protocol-base";
+import {
+  AbsolutePathSchema,
+  type Group,
+  GroupFolderSchema,
+  IdSchema,
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export class GroupFoldersRepo {

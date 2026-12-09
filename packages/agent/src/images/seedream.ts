@@ -1,4 +1,4 @@
-import type { CustomImageModel, ImageContent } from "@pibot/protocol-base";
+import type { CustomImageModel, ImageContent } from "@b4drobot/protocol-base";
 import { AgentError } from "../core/errors.ts";
 import { type ImageDimensions, seedreamSize } from "./image-dimensions.ts";
 import { dataUrl, type ImageTransport } from "./provider-transport.ts";

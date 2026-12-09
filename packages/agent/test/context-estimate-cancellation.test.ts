@@ -15,7 +15,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
 
 it.each(["first", "second"] as const)("cancels only the %s caller", async (cancelled) => {
   vi.clearAllMocks();
-  const dir = await mkdtemp(join(tmpdir(), "pibot-context-estimate-"));
+  const dir = await mkdtemp(join(tmpdir(), "b4drobot-context-estimate-"));
   const file = join(dir, "session.jsonl");
   let release: (() => void) | undefined;
   const ready = new Promise<void>((resolve) => {

@@ -1,6 +1,6 @@
-import { runSystemInstaller, systemPackageInstallPlan } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+import { runSystemInstaller, systemPackageInstallPlan } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { LocalService } from "../../local-service.ts";
 

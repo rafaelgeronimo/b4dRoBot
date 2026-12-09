@@ -6,8 +6,8 @@ import type { Options } from "./options.ts";
 
 /** Only certified Worker exit permits deletion: no model or SQLite handle can still use the root. */
 export async function supervise(o: Options, argv: string[]) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-memory-acceptance-")));
-  const keep = Boolean(process.env.PIBOT_EVAL_KEEP);
+  const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-memory-acceptance-")));
+  const keep = Boolean(process.env.B4DROBOT_EVAL_KEEP);
   let worker: Worker | undefined;
   let exited = false;
   try {
@@ -23,7 +23,7 @@ export async function supervise(o: Options, argv: string[]) {
       "WINDIR",
     ])
       if (process.env[name] !== undefined) env[name] = process.env[name];
-    if (o.real) env.PIBOT_EVAL_API_KEY = o.key;
+    if (o.real) env.B4DROBOT_EVAL_API_KEY = o.key;
     worker = new Worker(new URL("./index.ts", import.meta.url), {
       workerData: { root },
       argv,

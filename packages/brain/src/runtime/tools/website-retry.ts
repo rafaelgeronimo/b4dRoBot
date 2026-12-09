@@ -1,4 +1,4 @@
-import type { ChatNotice } from "@pibot/protocol-base";
+import type { ChatNotice } from "@b4drobot/protocol-base";
 
 type Warning = Extract<ChatNotice, { kind: "agent_warning" }>;
 const RETRY_MS = 120_000;

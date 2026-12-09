@@ -8,10 +8,10 @@ import type {
   ChannelPairing,
   ChannelPerson,
   ChannelTarget,
-} from "@pibot/channels-contract";
-import { ChannelFailureSchema, DEFAULT_NOTIFY_EVENTS } from "@pibot/channels-contract";
-import type { Bot, Group } from "@pibot/protocol";
-import { isKeychainError, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+} from "@b4drobot/channels-contract";
+import { ChannelFailureSchema, DEFAULT_NOTIFY_EVENTS } from "@b4drobot/channels-contract";
+import type { Bot, Group } from "@b4drobot/protocol";
+import { isKeychainError, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useState } from "react";
 
 const DEFAULT_NOTIFY: ChannelNotifySettings = {

@@ -1,8 +1,8 @@
 // Turn the confirmed choices of one preview into a run plan, refusing anything not reviewed.
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { importTargetProject } from "@pibot/import-contract";
-import type { ImportParams } from "@pibot/import-contract/full";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { importTargetProject } from "@b4drobot/import-contract";
+import type { ImportParams } from "@b4drobot/import-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import type { ImportStore } from "../store/index.ts";
 import { type DistillationPlan, sameDistillationScope } from "./distillation.ts";
 import { selectPersona, selectPlan } from "./memory-review.ts";

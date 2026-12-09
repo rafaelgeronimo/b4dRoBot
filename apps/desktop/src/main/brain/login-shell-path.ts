@@ -6,8 +6,8 @@ import type { Readable } from "node:stream";
 
 const TIMEOUT_MS = 3_000;
 const MAX_OUTPUT = 64 * 1024;
-const MARK_START = "__PIBOT_PATH_START__";
-const MARK_END = "__PIBOT_PATH_END__";
+const MARK_START = "__B4DROBOT_PATH_START__";
+const MARK_END = "__B4DROBOT_PATH_END__";
 
 export function readCachedLoginShellPath(dataDir: string, _platform: NodeJS.Platform): string[] {
   try {

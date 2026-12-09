@@ -7,8 +7,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type Settings,
-} from "@pibot/protocol-base";
-import { BotsRepo, ConversationYoloRepo, GroupsRepo, SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationYoloRepo, GroupsRepo, SettingsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../local-service.ts";
 import { abortable } from "./abort.ts";
 import { auditText } from "./audit-fields.ts";

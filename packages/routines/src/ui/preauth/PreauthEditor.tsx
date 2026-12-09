@@ -2,9 +2,9 @@ import {
   type RoutinePreauth,
   type RoutinePreauthInput,
   RoutinePreauthInputSchema,
-} from "@pibot/protocol";
-import { type Peer, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { type Peer, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import { useRemote } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

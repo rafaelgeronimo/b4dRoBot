@@ -17,7 +17,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { dirname, isAbsolute, join, delimiter as posixDelimiter, relative, win32 } from "node:path";
-import { AGENTS, type CustomAgent, type KnownAgentId } from "@pibot/external-agents-contract";
+import { AGENTS, type CustomAgent, type KnownAgentId } from "@b4drobot/external-agents-contract";
 import { type LaunchDeps, launchAgent } from "../acp/launch.ts";
 
 /** Cursor took 3.3 s alone on an idle Mac (2026-11-14) and timed out at 10 s while the app ran. */
@@ -122,7 +122,7 @@ export async function findOnPath(
     // Only stats: every candidate at once, then the first one in search order wins.
     const candidates = dirs.flatMap((dir) => extensions.map((ext) => join_(dir, `${name}${ext}`)));
     const found = await Promise.all(candidates.map((path) => executable(path, deps.platform)));
-    // Never treat something inside Pi Bot's own data as the user's agent.
+    // Never treat something inside b4dRoBot's own data as the user's agent.
     const hit = found.find(
       (path) =>
         path && !inside(dataDir, path, deps.platform) && !inside(deps.dataDir, path, deps.platform),
@@ -216,7 +216,7 @@ export function versionFromPath(agentId: KnownAgentId, program: string) {
 
 /**
  * `--version` results by program file (canonical path, size, mtime, inode): an unchanged binary
- * never starts a process again, also after a restart (a small JSON file in Pi Bot's data).
+ * never starts a process again, also after a restart (a small JSON file in b4dRoBot's data).
  */
 export class VersionCache {
   private entries?: Map<string, string | null>;

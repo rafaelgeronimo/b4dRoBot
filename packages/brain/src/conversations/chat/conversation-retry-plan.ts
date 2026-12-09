@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { inspectRetrySession, resolveSessionFile } from "@pibot/agent";
-import { chatAddition, type KernelMethodParams, RpcError } from "@pibot/protocol-base";
+import { inspectRetrySession, resolveSessionFile } from "@b4drobot/agent";
+import { chatAddition, type KernelMethodParams, RpcError } from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   ConversationRetriesRepo,
@@ -11,7 +11,7 @@ import {
   MessagesRepo,
   RunFileChangesRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 type Source = KernelMethodParams["chat.retryPreview"];
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -101,7 +101,7 @@ export function createConversationRetryPlan({
         if (!changes.length && !checkpoints.hasWriteToolEvidence(run.id)) continue;
         if (current.isAddition && run.id === current.run.id)
           throw new RpcError(-32602, "retry_files_unavailable");
-        // Files changed in a folder Pi Bot cannot manage cannot be put back: refuse, as before.
+        // Files changed in a folder b4dRoBot cannot manage cannot be put back: refuse, as before.
         if (!files.managed) throw new RpcError(-32602, "retry_files_unavailable");
         if (
           !run.finishedAt ||

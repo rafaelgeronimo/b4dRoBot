@@ -1,4 +1,4 @@
-import type { GrantScope } from "@pibot/protocol-base";
+import type { GrantScope } from "@b4drobot/protocol-base";
 import { NESTED_SCRIPT } from "../commands/invocations.ts";
 import { scriptLoadsCode } from "../commands/script-loads.ts";
 import { loadsOtherCode, scriptRun } from "../commands/scripts.ts";

@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { RawEntry } from "@pibot/brain/kit";
-import { SkillDocumentSchema, TeamTemplateSchema } from "@pibot/protocol";
+import type { RawEntry } from "@b4drobot/brain/kit";
+import { SkillDocumentSchema, TeamTemplateSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { ResolvedTeam } from "../teams/team-archive.ts";
 

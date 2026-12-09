@@ -5,7 +5,7 @@ import {
   PermissionsSettingsSchema,
   SessionFileSchema,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 // Trusted adapter assertions, never proof manufactured by a renderer or by SQLite.

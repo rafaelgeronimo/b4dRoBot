@@ -5,7 +5,7 @@ import {
   RpcErrorCodes,
   THUMBNAIL_BYTES,
   type ThumbnailContentSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import type { z } from "zod";
 
 type ThumbnailContent = z.infer<typeof ThumbnailContentSchema>;

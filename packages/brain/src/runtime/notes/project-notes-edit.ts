@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { posix, win32 } from "node:path";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const BOM = String.fromCharCode(0xfeff);
 
-const OPEN = "<!-- pibot:notes -->";
-const CLOSE = "<!-- /pibot:notes -->";
+const OPEN = "<!-- b4drobot:notes -->";
+const CLOSE = "<!-- /b4drobot:notes -->";
 export const projectNotesInput = z.strictObject({
   text: z
     .string()
@@ -55,7 +55,7 @@ export function projectNotesEdit(input: z.infer<typeof projectNotesInput>, langu
   )
     throw invalid();
   const eol = before.includes("\r\n") ? "\r\n" : "\n";
-  const title = language === "zh" ? "Pi Bot 记下的项目背景" : "Project notes from Pi Bot";
+  const title = language === "zh" ? "b4dRoBot 记下的项目背景" : "Project notes from b4dRoBot";
   const section = [OPEN, `## ${title}`, "", input.text.replace(/\r?\n/g, eol), CLOSE].join(eol);
   const oldSection = start >= 0 ? before.slice(start, end + CLOSE.length) : "";
   const content =

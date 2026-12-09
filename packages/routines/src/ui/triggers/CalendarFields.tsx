@@ -1,6 +1,6 @@
-import type { CalendarTrigger, MethodResults } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button, SegmentedControl } from "@pibot/ui";
+import type { CalendarTrigger, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl } from "@b4drobot/ui";
 import { useState } from "react";
 import { useRoutineAction } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

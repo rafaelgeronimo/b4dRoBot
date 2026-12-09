@@ -3,7 +3,7 @@ import {
   AcceptanceCheckSchema,
   DeliverableSchema,
   deliverableKind,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { z } from "zod";
 
 /**

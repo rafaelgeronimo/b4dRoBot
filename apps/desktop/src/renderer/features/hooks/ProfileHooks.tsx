@@ -1,6 +1,6 @@
-import type { Bot, BotHooksConfig } from "@pibot/protocol";
-import { botPanelStyles as styles, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile, Switch } from "@pibot/ui";
+import type { Bot, BotHooksConfig } from "@b4drobot/protocol";
+import { botPanelStyles as styles, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile, Switch } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import hookStyles from "./hooks.module.css";
 

@@ -1,7 +1,7 @@
 // Revalidate writable roots against the owning host’s protected locations.
-import { sensitiveReadBoundary, windowsSystemDrive, windowsSystemTrees } from "@pibot/execution";
-import { nodeFileSystem, protectedPaths } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
+import { sensitiveReadBoundary, windowsSystemDrive, windowsSystemTrees } from "@b4drobot/execution";
+import { nodeFileSystem, protectedPaths } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
 import { abortable } from "../../core/abort.ts";
 import type { LocalDependencies } from "../../core/local-types.ts";
 

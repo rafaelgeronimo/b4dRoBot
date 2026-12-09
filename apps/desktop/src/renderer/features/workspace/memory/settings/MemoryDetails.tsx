@@ -1,6 +1,6 @@
-import type { MemoryOwner, MethodResults } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { MemoryOwner, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "./memory-settings.module.css";
 
@@ -59,7 +59,7 @@ export function MemoryDetails({ owner, id }: { owner: MemoryOwner; id: string })
       {data?.sources.length
         ? data.sources.map((source) => (
             <p className={styles.meta} key={source.key}>
-              {/* Without a conversation it was typed here; "Pi · 手动保存 / 导入…" read as both. */}
+              {/* Without a conversation it was typed here; "RoBot · 手动保存 / 导入…" read as both. */}
               {source.conversationTitle && source.botName
                 ? t("memorySettings.source", {
                     bot: source.botName,

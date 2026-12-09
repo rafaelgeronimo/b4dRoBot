@@ -21,7 +21,7 @@ import {
 } from "./socket-recovery-io.mjs";
 
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
-const root = await realpath(await mkdtemp(join(tmpdir(), "pibot-socket-recovery-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "b4drobot-socket-recovery-")));
 const disk = persistedPhoneStorage(root);
 const { a, b } = memoryPorts();
 const desktop = createPeer(b, { methods: Methods, events: Events });

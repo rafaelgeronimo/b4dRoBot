@@ -1,4 +1,4 @@
-import type { Credential, GoogleCompatScope, UserSecretMeta } from "@pibot/protocol-base";
+import type { Credential, GoogleCompatScope, UserSecretMeta } from "@b4drobot/protocol-base";
 
 export type SecretUse = { name: string; revision: number };
 /** Only runtime needs: revision/assignment checks and transient values for an authorized command. */

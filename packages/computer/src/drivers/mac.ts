@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { ComputerAppIdSchema } from "@pibot/protocol-base";
+import { ComputerAppIdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { ComputerError, notDelivered } from "../core/errors.ts";
 import type {

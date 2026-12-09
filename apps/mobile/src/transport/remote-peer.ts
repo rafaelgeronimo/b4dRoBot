@@ -5,7 +5,7 @@ import {
   type Port,
   RemoteEvents,
   RemoteMethods,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { createLenient, lenientMethods } from "./lenient.ts";
 
 // Phone-session metadata comes from the remote capability's contract; chat.send carries the

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import { MemoriesRepo, type MemoryUndoRepo, sameMemoryRevision } from "@pibot/storage";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import { MemoriesRepo, type MemoryUndoRepo, sameMemoryRevision } from "@b4drobot/storage";
 export function undoableMemory(
   db: DatabaseSync,
   botId: string,

@@ -1,4 +1,4 @@
-import type { BackgroundCommand } from "@pibot/protocol";
+import type { BackgroundCommand } from "@b4drobot/protocol";
 
 export function compareBackgroundCommands(a: BackgroundCommand, b: BackgroundCommand) {
   return (

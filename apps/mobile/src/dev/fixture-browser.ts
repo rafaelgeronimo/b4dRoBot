@@ -1,4 +1,4 @@
-import type { BrowserState, createPeer, Events, Methods } from "@pibot/protocol";
+import type { BrowserState, createPeer, Events, Methods } from "@b4drobot/protocol";
 
 /** Explicit, memory-only development fixture for the Bot browser view. */
 type ServerPeer = ReturnType<typeof createPeer<typeof Methods, typeof Events>>;

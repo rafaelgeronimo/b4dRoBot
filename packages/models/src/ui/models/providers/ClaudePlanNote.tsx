@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { IconTile } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { IconTile } from "@b4drobot/ui";
 import css from "./plan-signin.module.css";
 
 // Anthropic's page on the API credit that Max / Team plans include; amounts live there only.

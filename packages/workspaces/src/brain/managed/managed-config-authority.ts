@@ -3,16 +3,16 @@ import type {
   ManagedBranchConfigurationPort,
   ManagedConfigOwnerProof,
   WorkspaceLocal,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   ExecError,
   gitConfigurationDigest,
   managedBranchConfigurationIntent,
   prepareRegisteredBranchConfiguration,
   verifyRegisteredBranchConfiguration,
-} from "@pibot/execution";
-import { BotsRepo, ConversationsRepo } from "@pibot/storage";
-import type { ManagedBranchConfigBinding } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { BotsRepo, ConversationsRepo } from "@b4drobot/storage";
+import type { ManagedBranchConfigBinding } from "@b4drobot/workspaces-contract/full";
 import type { ManagedResourceLifecycle } from "./managed-resource-lifecycle.ts";
 import { managedScopeKey, primaryManagedScope } from "./managed-resource-ports.ts";
 import { ManagedServiceLifetime } from "./managed-service-lifetime.ts";

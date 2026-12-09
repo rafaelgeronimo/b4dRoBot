@@ -1,5 +1,9 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type KernelMethodParams, type KernelMethodResults, RpcError } from "@pibot/protocol-base";
+import {
+  type KernelMethodParams,
+  type KernelMethodResults,
+  RpcError,
+} from "@b4drobot/protocol-base";
 import { ConversationsRepo } from "../conversations/conversations.ts";
 import { MessagesRepo } from "../workspace/repositories.ts";
 

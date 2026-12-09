@@ -1,5 +1,5 @@
-import type { RoutineDraft } from "@pibot/protocol";
-import { AppSelect, DateField, type Peer, useSettings } from "@pibot/renderer-kit";
+import type { RoutineDraft } from "@b4drobot/protocol";
+import { AppSelect, DateField, type Peer, useSettings } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRemote } from "../shell/remote.ts";
 import styles from "../shell/routines.module.css";

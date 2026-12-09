@@ -1,8 +1,8 @@
 // Stuck approvals, runs, topics and background commands: each rule compares what the records
 // say with what the owning service really holds right now (see live.ts).
 import type { DatabaseSync } from "node:sqlite";
-import { ConversationsRepo } from "@pibot/storage";
-import { PI_HEALTH_GRACE_MS, PI_HEALTH_LONG_RUN_MS } from "@pibot/teams-contract";
+import { ConversationsRepo } from "@b4drobot/storage";
+import { PI_HEALTH_GRACE_MS, PI_HEALTH_LONG_RUN_MS } from "@b4drobot/teams-contract";
 import {
   type PendingApprovalRow,
   PiHealthScansRepo,

@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { hostPlatform, useT } from "@pibot/renderer-kit";
-import { Button, type IconName, IconTile, type Tone } from "@pibot/ui";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { hostPlatform, useT } from "@b4drobot/renderer-kit";
+import { Button, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { useRef } from "react";
 import { menuKeys, useMenuPopover } from "../workspace/profile/use-menu-popover.ts";
 import styles from "./sidebar.module.css";

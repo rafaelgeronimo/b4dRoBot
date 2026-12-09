@@ -2,8 +2,8 @@
 import { promises as fs } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
-import type { Logger } from "@pibot/observability";
-import { createRedactor } from "@pibot/secrets";
+import type { Logger } from "@b4drobot/observability";
+import { createRedactor } from "@b4drobot/secrets";
 import { startBackgroundOwner } from "../../src/main/background/background-owner.ts";
 import { app, ownerProbe } from "./probe-background-owner-electron.ts";
 
@@ -76,7 +76,7 @@ try {
     dev: true,
     originalEnv:
       scenario === "init-fail-child"
-        ? { PIBOT_DATA_DIR: directory, PIBOT_ROUTINE_TEST_DIR: directory }
+        ? { B4DROBOT_DATA_DIR: directory, B4DROBOT_ROUTINE_TEST_DIR: directory }
         : {},
     logger,
     redactor: createRedactor(),

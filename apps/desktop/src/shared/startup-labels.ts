@@ -1,10 +1,10 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 
 /**
  * The only strings the first frame draws (starting page and cached screen). The renderer's
  * first paint used to evaluate both full translation tables and, through them, the shared zod /
  * protocol chunk (~1.7 MB of script) before anything appeared. The GUI main process reads these
- * from @pibot/i18n and hands them over with the display snapshot, so the text still comes from
+ * from @b4drobot/i18n and hands them over with the display snapshot, so the text still comes from
  * the one translation source.
  */
 export const STARTUP_LABEL_KEYS = [
@@ -55,7 +55,7 @@ export type StartupTranslate = (
   vars?: Readonly<Record<string, string | number>>,
 ) => string;
 
-/** Same placeholder rule as @pibot/i18n `t`; none of these keys has plural forms. */
+/** Same placeholder rule as @b4drobot/i18n `t`; none of these keys has plural forms. */
 export function startupTranslator(labels: StartupLabels): StartupTranslate {
   return (key, vars) =>
     labels[key].replace(/\{(\w+)\}/g, (placeholder: string, name: string) =>

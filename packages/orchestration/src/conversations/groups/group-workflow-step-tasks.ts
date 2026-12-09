@@ -1,5 +1,5 @@
-import type { GroupTask } from "@pibot/protocol-base";
-import { type GroupWorkflowRunRecord, transaction } from "@pibot/storage";
+import type { GroupTask } from "@b4drobot/protocol-base";
+import { type GroupWorkflowRunRecord, transaction } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /**

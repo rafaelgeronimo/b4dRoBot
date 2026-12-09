@@ -3,15 +3,15 @@
 // pool borrows connections; dispatch permissions are enforced per call and
 // never inherited from a plugin manifest.
 
-import { ConnectorToolError } from "@pibot/brain/kit";
-import type { ConnectorOperation } from "@pibot/plugins-contract/full";
+import { ConnectorToolError } from "@b4drobot/brain/kit";
+import type { ConnectorOperation } from "@b4drobot/plugins-contract/full";
 import {
   CONNECTOR_INPUT_LANGUAGE,
   ConnectorAuthenticationError,
   ConnectorNativeError,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import type { ConnectorCatalogRepo } from "../../../store/index.ts";
 import type { ConnectorPoolTarget } from "../../pool/pool.ts";
 import { importSecretPrefix, USER_SECRET_SCOPE } from "../connector-import.ts";

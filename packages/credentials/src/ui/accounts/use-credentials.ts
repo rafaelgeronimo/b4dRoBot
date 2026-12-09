@@ -1,6 +1,10 @@
-import type { Credential, CredentialStatus, MethodResults } from "@pibot/credentials-contract/full";
-import { RpcError } from "@pibot/credentials-contract/full";
-import { isKeychainError, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type {
+  Credential,
+  CredentialStatus,
+  MethodResults,
+} from "@b4drobot/credentials-contract/full";
+import { RpcError } from "@b4drobot/credentials-contract/full";
+import { isKeychainError, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Bot = MethodResults["bots.list"][number];

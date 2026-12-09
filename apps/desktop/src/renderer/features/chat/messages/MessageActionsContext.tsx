@@ -1,7 +1,7 @@
-import { messageShownText } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
-import { useRpc, useSettings, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { messageShownText } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
+import { useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import {
   createContext,
   type ReactNode,

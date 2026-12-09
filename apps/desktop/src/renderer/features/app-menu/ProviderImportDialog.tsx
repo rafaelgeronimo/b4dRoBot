@@ -1,7 +1,7 @@
-import { FacePicker } from "@pibot/plugins/ui";
-import { importedMagpieRoute, type UiNavigation } from "@pibot/protocol";
-import { useNavigation, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { FacePicker } from "@b4drobot/plugins/ui";
+import { importedMagpieRoute, type UiNavigation } from "@b4drobot/protocol";
+import { useNavigation, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { AppDialog } from "./AppDialog.tsx";
 import styles from "./provider-import.module.css";
@@ -70,7 +70,7 @@ function ProviderImportReview({
       // Strict-mode effect replay must not cancel a review that is still mounted.
       cancelTimer.current = setTimeout(() => {
         if (!consumed.current) {
-          void window.pibot.resolveProviderImport({ id: preview.id, botIds: null }).catch(() => {
+          void window.b4drobot.resolveProviderImport({ id: preview.id, botIds: null }).catch(() => {
             // Closing the owner attachment also clears its review; the brain keeps a bounded TTL.
           });
         }
@@ -83,7 +83,7 @@ function ProviderImportReview({
     applying.current = true;
     setChanging(true);
     try {
-      await window.pibot.resolveProviderImport({ id: preview.id, botIds: [...selected] });
+      await window.b4drobot.resolveProviderImport({ id: preview.id, botIds: [...selected] });
       close();
     } catch {
       setFailed(true);

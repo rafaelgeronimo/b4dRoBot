@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { memoryWritePolicy } from "@pibot/policy";
-import type { ApprovalFact } from "@pibot/protocol-base";
-import { BotsRepo, GroupsRepo } from "@pibot/storage";
+import { memoryWritePolicy } from "@b4drobot/policy";
+import type { ApprovalFact } from "@b4drobot/protocol-base";
+import { BotsRepo, GroupsRepo } from "@b4drobot/storage";
 import { auditText } from "../../core/audit-fields.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionScope } from "../../core/run-permissions.ts";

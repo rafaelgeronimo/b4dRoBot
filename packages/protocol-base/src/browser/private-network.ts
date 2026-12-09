@@ -127,7 +127,7 @@ function isLoopbackOrUnspecifiedIpv4(octets: readonly number[]): boolean {
   return a === 127 || a === 0;
 }
 
-/** Loopback and unspecified targets (includes Pi Bot's own loopback services). */
+/** Loopback and unspecified targets (includes b4dRoBot's own loopback services). */
 export function isLoopbackOrUnspecifiedAddress(raw: string): boolean {
   const host = bare(raw);
   if (!host) return false;
@@ -235,8 +235,8 @@ function canonicalHostKey(raw: string): string {
   return groups.map((g) => g.toString(16).padStart(4, "0")).join(":");
 }
 
-/** Whether (host, port) hits one of Pi Bot's own active local or LAN service endpoints. */
-export function matchesPibotServiceEndpoint(
+/** Whether (host, port) hits one of b4dRoBot's own active local or LAN service endpoints. */
+export function matchesB4drobotServiceEndpoint(
   host: string,
   port: number,
   endpoints: readonly { host: string; port: number }[] | undefined,

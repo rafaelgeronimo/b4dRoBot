@@ -1,4 +1,4 @@
-import { type LiveRunActivity, runActivityText } from "@pibot/client-core";
+import { type LiveRunActivity, runActivityText } from "@b4drobot/client-core";
 import { useEffect, useId, useRef, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";

@@ -1,4 +1,8 @@
-import { endpointCapabilityCatalog, type MethodParams, type MethodResults } from "@pibot/protocol";
+import {
+  endpointCapabilityCatalog,
+  type MethodParams,
+  type MethodResults,
+} from "@b4drobot/protocol";
 
 export type EndpointPage = MethodResults["endpoints.list"];
 export type EndpointRow = EndpointPage["items"][number];

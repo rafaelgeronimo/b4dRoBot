@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { type DiagnosticsSnapshot, DiagnosticsSnapshotSchema } from "@pibot/protocol";
+import { type DiagnosticsSnapshot, DiagnosticsSnapshotSchema } from "@b4drobot/protocol";
 import { createZip, type ZipEntry } from "../host/zip.ts";
 import { readLogTail } from "./log-tail.ts";
 

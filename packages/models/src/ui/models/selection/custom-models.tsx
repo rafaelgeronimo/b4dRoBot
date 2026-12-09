@@ -1,5 +1,5 @@
-import { setupStyles as styles, useT } from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+import { setupStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import detailStyles from "../providers/provider-detail.module.css";
 import { type ModelRow, modelRow } from "./custom-model-state.ts";
 

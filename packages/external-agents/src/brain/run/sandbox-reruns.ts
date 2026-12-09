@@ -1,17 +1,17 @@
 // An external agent's own command that its sandbox refused while it ran. The sandbox is fixed at
-// launch, so nothing the person allows can let the agent's terminal past it; Pi Bot can tell only
+// launch, so nothing the person allows can let the agent's terminal past it; b4dRoBot can tell only
 // afterwards, from the sandbox's own reports and the command's output, that this is why it failed
-// (a command whose reach Pi Bot sees before it runs goes through `runForAgent` instead). As for
-// its own Bots (owner 2026-12-05), Pi Bot then shows the block and offers to run that exact command
+// (a command whose reach b4dRoBot sees before it runs goes through `runForAgent` instead). As for
+// its own Bots (owner 2026-12-05), b4dRoBot then shows the block and offers to run that exact command
 // once outside the sandbox itself, after the person's card, and hands the result to the agent.
 import { resolve } from "node:path";
-import type { SessionUpdate } from "@pibot/acp-schemas";
+import type { SessionUpdate } from "@b4drobot/acp-schemas";
 import {
   type AgentCommandOutcome,
   isSharedTempItem,
   type SandboxBlock,
   type SandboxBlockItem,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import type { TurnPermissionCalls } from "./permission-bridge.ts";
 
 type CallUpdate = Extract<SessionUpdate, { sessionUpdate: "tool_call" | "tool_call_update" }>;
@@ -39,8 +39,8 @@ export interface SandboxRerunPorts {
   /** The agent session's sandbox: what it refused that this command needed. */
   commandBlock(input: AgentCommandOutcome): Promise<SandboxBlock | undefined>;
   /**
-   * Pi Bot's own rerun of the command, card first (the bridge turn's queue). `offering` runs once
-   * Pi Bot will run it, before the card is answered.
+   * b4dRoBot's own rerun of the command, card first (the bridge turn's queue). `offering` runs once
+   * b4dRoBot will run it, before the card is answered.
    */
   rerun(
     input: { command: string; cwd: string; stepId: string },
@@ -48,7 +48,7 @@ export interface SandboxRerunPorts {
     offering: () => void,
   ): Promise<RerunOutcome>;
   /**
-   * Stops the agent's running turn so it waits for Pi Bot's result instead of working on from
+   * Stops the agent's running turn so it waits for b4dRoBot's result instead of working on from
    * the failure; false when no turn of the agent is running.
    */
   pause(): boolean;
@@ -76,7 +76,7 @@ export class SandboxReruns {
     private readonly calls: TurnPermissionCalls,
     /** The session folder: a command's relative folder is resolved against it. */
     private readonly cwd: string,
-    /** Steps whose request Pi Bot refused (or ran itself): their failure is not the sandbox's. */
+    /** Steps whose request b4dRoBot refused (or ran itself): their failure is not the sandbox's. */
     private readonly refused: ReadonlySet<string>,
     /**
      * Home-relative folders the agent itself reads at every prompt and works without (Antigravity
@@ -126,8 +126,8 @@ export class SandboxReruns {
 
   private async check(id: string, command: string, cwd: string, output: string, key: string) {
     // The agent only saw its command fail and would work on from that (Mac retest 2026-12-06:
-    // Codex redid an edit Pi Bot's run had already made, and the second run's failure arrived
-    // after its final answer). So its turn is stopped while Pi Bot runs the command, and the
+    // Codex redid an edit b4dRoBot's run had already made, and the second run's failure arrived
+    // after its final answer). So its turn is stopped while b4dRoBot runs the command, and the
     // result is its next prompt; a paused agent must always hear how that ended.
     let paused = false;
     let told = false;
@@ -154,7 +154,10 @@ export class SandboxReruns {
       }
       const allowed = result.outcome.allowed;
       // The reason codes stay visible on the records page (audit-quiet.ts excludes them by name).
-      this.ports.audit(allowed, allowed ? "pibot_reran_blocked_command" : "pibot_rerun_refused");
+      this.ports.audit(
+        allowed,
+        allowed ? "b4drobot_reran_blocked_command" : "b4drobot_rerun_refused",
+      );
       if (result.outcome.allowed)
         tell(
           rerunNote(
@@ -201,11 +204,11 @@ function blockedText(block: SandboxBlock, language: "zh" | "en") {
 const shownCommand = (command: string) =>
   command.length > 2_000 ? `${command.slice(0, 2_000)}…` : command;
 
-/** The agent's turn was stopped for Pi Bot's run, which then did not happen. */
+/** The agent's turn was stopped for b4dRoBot's run, which then did not happen. */
 function notRerunNote(command: string, language: "zh" | "en") {
   return language === "zh"
-    ? `[Pi Bot] 你刚才运行的命令被沙箱拦下了，你自己的终端放不开这个限制。Pi Bot 为此暂停了你上一轮，准备替你运行它，但没有获准（或没能运行），所以这条命令没有执行。不要再自己运行它；换一种不需要它的做法接着做，做不到就告诉用户需要什么、为什么。\n命令：${shownCommand(command)}`
-    : `[Pi Bot] The command you just ran was blocked by the sandbox, which your own terminal cannot get past. Pi Bot paused your last turn to run it for you, but that was not allowed (or could not run), so the command was not carried out. Do not run it again yourself; carry on another way that does not need it, or tell the user what you need and why.\nCommand: ${shownCommand(command)}`;
+    ? `[b4dRoBot] 你刚才运行的命令被沙箱拦下了，你自己的终端放不开这个限制。b4dRoBot 为此暂停了你上一轮，准备替你运行它，但没有获准（或没能运行），所以这条命令没有执行。不要再自己运行它；换一种不需要它的做法接着做，做不到就告诉用户需要什么、为什么。\n命令：${shownCommand(command)}`
+    : `[b4dRoBot] The command you just ran was blocked by the sandbox, which your own terminal cannot get past. b4dRoBot paused your last turn to run it for you, but that was not allowed (or could not run), so the command was not carried out. Do not run it again yourself; carry on another way that does not need it, or tell the user what you need and why.\nCommand: ${shownCommand(command)}`;
 }
 
 function rerunNote(
@@ -223,8 +226,8 @@ function rerunNote(
   const shown = shownCommand(command);
   const why = paused
     ? language === "zh"
-      ? "Pi Bot 为此暂停了你上一轮，免得你在结果出来前接着做。"
-      : "Pi Bot paused your last turn for this, so you would not carry on before the result."
+      ? "b4dRoBot 为此暂停了你上一轮，免得你在结果出来前接着做。"
+      : "b4dRoBot paused your last turn for this, so you would not carry on before the result."
     : "";
   const blocked = blockedText(block, language);
   // Only the person's writes were opened, never the system temp folder: a tool that puts its temp
@@ -236,6 +239,6 @@ function rerunNote(
         : "\nTemp folders outside $TMPDIR (/tmp and the like) are not opened: keep temp files inside $TMPDIR; to compare content, write it to a file under $TMPDIR first and compare two plain files (not diff - or diff <(…))."
       : "";
   return language === "zh"
-    ? `[Pi Bot] 你刚才运行的命令被沙箱拦下了（${blocked}），你自己的终端放不开这个限制。经 Pi Bot 放行后，Pi Bot 已${outside ? "在沙箱外" : "放开被拦的写入位置"}替你运行了一次${result.isError ? "，但没有成功" : ""}。${why}不要再自己运行这条命令，按下面的结果继续。${temp}\n命令：${shown}\n结果：\n${output}`
-    : `[Pi Bot] The command you just ran was blocked by the sandbox (${blocked}), which your own terminal cannot get past. Pi Bot allowed it and ran it once for you ${outside ? "outside the sandbox" : "with the blocked write locations opened"}${result.isError ? ", but it did not succeed" : ""}.${why ? ` ${why}` : ""} Do not run this command again yourself; continue from this result.${temp}\nCommand: ${shown}\nResult:\n${output}`;
+    ? `[b4dRoBot] 你刚才运行的命令被沙箱拦下了（${blocked}），你自己的终端放不开这个限制。经 b4dRoBot 放行后，b4dRoBot 已${outside ? "在沙箱外" : "放开被拦的写入位置"}替你运行了一次${result.isError ? "，但没有成功" : ""}。${why}不要再自己运行这条命令，按下面的结果继续。${temp}\n命令：${shown}\n结果：\n${output}`
+    : `[b4dRoBot] The command you just ran was blocked by the sandbox (${blocked}), which your own terminal cannot get past. b4dRoBot allowed it and ran it once for you ${outside ? "outside the sandbox" : "with the blocked write locations opened"}${result.isError ? ", but it did not succeed" : ""}.${why ? ` ${why}` : ""} Do not run this command again yourself; continue from this result.${temp}\nCommand: ${shown}\nResult:\n${output}`;
 }

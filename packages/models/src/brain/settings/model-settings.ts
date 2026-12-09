@@ -1,7 +1,7 @@
 // Keeps model selections consistent with the available catalog.
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
-import { abortable, requireImageModel } from "@pibot/brain/kit";
+import type { AgentRuntime } from "@b4drobot/agent";
+import { abortable, requireImageModel } from "@b4drobot/brain/kit";
 import {
   type Bot,
   type CustomProvider,
@@ -11,8 +11,8 @@ import {
   RpcError,
   RpcErrorCodes,
   resolveThinkingLevel,
-} from "@pibot/models-contract/full";
-import { type BotsRepo, type SettingsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/models-contract/full";
+import { type BotsRepo, type SettingsRepo, transaction } from "@b4drobot/storage";
 import type { ProviderStore } from "../catalog/providers.ts";
 
 export class ModelSettings {
@@ -23,7 +23,7 @@ export class ModelSettings {
       providers: ProviderStore;
       bots: BotsRepo;
       settings: SettingsRepo;
-      images?(): import("@pibot/brain/kit").ImagesPort | undefined;
+      images?(): import("@b4drobot/brain/kit").ImagesPort | undefined;
     },
   ) {}
 

@@ -1,7 +1,7 @@
-import type { ContinuationResumeResult } from "@pibot/protocol";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ContinuationResumeResult } from "@b4drobot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { usePendingContinuations } from "../../app/continuations.ts";
 import styles from "./continuation-prompt.module.css";

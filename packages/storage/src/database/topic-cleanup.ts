@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { IdSchema } from "@pibot/protocol-base";
+import { IdSchema } from "@b4drobot/protocol-base";
 import type { CleanupManifest } from "./cleanup.ts";
 import { transaction } from "./transactions.ts";
 
@@ -168,11 +168,11 @@ function deleteExternalRefs(
   // Channel bindings / routes (`channel_guest_topics` cascades on conversations delete).
   db.prepare(
     `DELETE FROM channel_approval_cards
-     WHERE pibot_conversation_id IN (SELECT value FROM json_each(?))
+     WHERE b4drobot_conversation_id IN (SELECT value FROM json_each(?))
         OR approval_id IN (SELECT value FROM json_each(?))`,
   ).run(convJson, approvalJson);
   db.prepare(
-    "DELETE FROM channel_threads WHERE pibot_conversation_id IN (SELECT value FROM json_each(?))",
+    "DELETE FROM channel_threads WHERE b4drobot_conversation_id IN (SELECT value FROM json_each(?))",
   ).run(convJson);
   db.prepare(
     `DELETE FROM channel_reply_routes
@@ -181,7 +181,7 @@ function deleteExternalRefs(
   ).run(msgJson, runJson);
   db.prepare(
     `DELETE FROM channel_messages
-     WHERE pibot_conversation_id IN (SELECT value FROM json_each(?))
+     WHERE b4drobot_conversation_id IN (SELECT value FROM json_each(?))
         OR run_id IN (SELECT value FROM json_each(?))`,
   ).run(convJson, runJson);
 
@@ -212,7 +212,7 @@ function deleteExternalRefs(
         OR run_id IN (SELECT value FROM json_each(?))`,
   ).run(convJson, runJson);
 
-  // Clear target pointers on Pi dispatches that targeted this topic.
+  // Clear target pointers on RoBot dispatches that targeted this topic.
   db.prepare(
     `UPDATE pi_dispatches SET target_conversation_id = NULL, target_run_id = NULL
      WHERE target_conversation_id IN (SELECT value FROM json_each(?))

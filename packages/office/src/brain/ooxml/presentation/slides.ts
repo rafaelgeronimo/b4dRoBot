@@ -1,4 +1,4 @@
-import type { OfficeContent, PresentationLayoutId } from "@pibot/protocol-base/office-content";
+import type { OfficeContent, PresentationLayoutId } from "@b4drobot/protocol-base/office-content";
 import type { addBuiltinMaster } from "./masters.ts";
 import { nativeObject } from "./objects.ts";
 import { bg, colorOverride, ns, type PresentationParts, pptType, shapeTree } from "./parts.ts";

@@ -1,12 +1,12 @@
-import type { PlanStepWorkspace, ToolRunContext } from "@pibot/brain/kit";
+import type { PlanStepWorkspace, ToolRunContext } from "@b4drobot/brain/kit";
 import {
   ExecError,
   findGit,
   ManagedExecError,
   ManagedFolderError,
   managedFolderRepository,
-} from "@pibot/execution";
-import { type Group, RpcError } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { type Group, RpcError } from "@b4drobot/workspaces-contract/full";
 import { isManagedCleanupFailure } from "../managed/managed-failure.ts";
 import type { groupWorkplace } from "../runtime.ts";
 import type { GroupMemberWorktrees } from "./group-member-worktrees.ts";
@@ -53,7 +53,7 @@ export function prepareFailureCode(error: unknown) {
 
 /**
  * Where a writing plan step works (maintainers 2026-11-14): a clean Git repository gets an ordinary
- * managed worktree; any other folder on this desktop gets one branched from Pi Bot's own
+ * managed worktree; any other folder on this desktop gets one branched from b4dRoBot's own
  * repository for the plan inside that folder; a runner folder needs the runner's managed Git.
  * Whatever cannot have a workspace takes turns in the shared folder, with a fixed reason.
  */
@@ -130,7 +130,7 @@ export async function prepareStepWorktree(
     repository.common.path === repository.git.path;
   let place = baseline;
   if (!usable) {
-    // Pi Bot's own repository is a desktop facility; a runner folder must already be Git.
+    // b4dRoBot's own repository is a desktop facility; a runner folder must already be Git.
     if (remote) return turns(repository ? "runner_folder_dirty" : "runner_folder_not_git");
     const managed = managedFolderRepository(primary, step.planKey);
     try {
@@ -165,7 +165,7 @@ export async function prepareStepWorktree(
     } catch (error) {
       if (error instanceof ManagedFolderError && error.folderCode === "managed_folder_too_large")
         return turns(error.folderCode);
-      // Most Windows computers have no Git and Pi Bot ships none: parallel steps take turns in
+      // Most Windows computers have no Git and b4dRoBot ships none: parallel steps take turns in
       // the shared folder instead of failing every one of them as an internal error.
       if (error instanceof ExecError && error.code === "git_unavailable")
         return turns("git_unavailable");
@@ -195,7 +195,7 @@ export async function prepareStepWorktree(
 /**
  * The safety net for a workspace that could not be set up (a Git or process failure while
  * creating it): the step takes turns in the shared folder instead of ending as an internal error.
- * Only records change here. A half-created tree stays for the existing cleanup: inside Pi Bot's
+ * Only records change here. A half-created tree stays for the existing cleanup: inside b4dRoBot's
  * folder repository it goes with the repository when the plan ends, and a tree whose cleanup
  * is uncertain keeps its lock until a restart (that folder then reports cleanup pending).
  */

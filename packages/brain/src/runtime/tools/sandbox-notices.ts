@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { basename } from "node:path";
-import type { SandboxBlock } from "@pibot/execution";
+import type { SandboxBlock } from "@b4drobot/execution";
 import {
   LISTED_OUTSIDE_SANDBOX_REASON,
   OUTSIDE_SANDBOX_REASON,
   OUTSIDE_WRITE_REASON,
-} from "@pibot/policy";
-import type { Approval } from "@pibot/protocol-base";
-import { ChatNoticesRepo } from "@pibot/storage";
+} from "@b4drobot/policy";
+import type { Approval } from "@b4drobot/protocol-base";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionScope } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";
@@ -149,8 +149,8 @@ export function linkSandboxApproval(
 }
 
 /**
- * Pi Bot ran an external agent's blocked command for it (or was not allowed to). The agent's own
- * step keeps its failure; its block line now says how Pi Bot's run ended, so the row and the
+ * b4dRoBot ran an external agent's blocked command for it (or was not allowed to). The agent's own
+ * step keeps its failure; its block line now says how b4dRoBot's run ended, so the row and the
  * agent's later words agree.
  */
 export function markSandboxRerun(

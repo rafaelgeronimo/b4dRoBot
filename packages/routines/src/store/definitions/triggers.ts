@@ -7,10 +7,10 @@ import {
   type RoutineTriggerState,
   RoutineTriggerStateSchema,
   RoutineTriggersInputSchema,
-} from "@pibot/protocol";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol";
+import { readPage, transaction } from "@b4drobot/storage";
 
-const identity = (config: import("@pibot/protocol").RoutineTrigger["config"]) =>
+const identity = (config: import("@b4drobot/protocol").RoutineTrigger["config"]) =>
   config.kind === "once" ? `once:${config.at}` : JSON.stringify(config);
 const columns = "id,routine_id AS routineId,config,state,created_at AS createdAt";
 function parse(row: Record<string, unknown>) {

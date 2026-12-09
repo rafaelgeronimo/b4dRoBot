@@ -4,7 +4,7 @@ import {
   BudgetSnapshotSchema,
   type ExecutionLimits,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export class BudgetLimitError extends Error {

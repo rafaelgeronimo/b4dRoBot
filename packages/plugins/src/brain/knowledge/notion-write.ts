@@ -1,11 +1,11 @@
 import { setTimeout } from "node:timers/promises";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   type ConnectorCallInput,
   dispatchReadConnector,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { connectorCallRequest } from "@pibot/policy";
+} from "@b4drobot/brain/kit";
+import { connectorCallRequest } from "@b4drobot/policy";
 import { TASK_TOOL } from "../../store/notion-tools.ts";
 import type { KnowledgeToolContext, KnowledgeToolDeps } from "./common.ts";
 import {

@@ -50,7 +50,7 @@ export function safetyCode(first: Uint8Array, second: Uint8Array) {
   const ordered = [...first].findIndex((byte, i) => byte !== second[i]);
   const swap = ordered >= 0 && (first[ordered] as number) > (second[ordered] as number);
   const digest = sha256(
-    concat(utf8("pibot-safety-v1"), swap ? second : first, swap ? first : second),
+    concat(utf8("b4drobot-safety-v1"), swap ? second : first, swap ? first : second),
   );
   let value = 0n;
   for (const byte of digest) value = (value << 8n) | BigInt(byte);

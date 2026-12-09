@@ -1,11 +1,11 @@
-// ACP `session/request_permission` → Pi Bot's own gate. The agent's request
-// is judged as the Pi Bot tool it resembles, so permission levels, remembered grants, YOLO limits,
-// danger rules, the approval card and the audit all apply unchanged. Pi Bot only answers; the
+// ACP `session/request_permission` → b4dRoBot's own gate. The agent's request
+// is judged as the b4dRoBot tool it resembles, so permission levels, remembered grants, YOLO limits,
+// danger rules, the approval card and the audit all apply unchanged. b4dRoBot only answers; the
 // agent performs the action itself, inside its outer sandbox (none on Windows).
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { RequestPermissionParams, SessionUpdate, ToolKind } from "@pibot/acp-schemas";
-import type { LocalToolCall } from "@pibot/agent";
+import type { RequestPermissionParams, SessionUpdate, ToolKind } from "@b4drobot/acp-schemas";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   askForUnmappedAction,
   auditText,
@@ -16,8 +16,8 @@ import {
   delegatedWriteOutside,
   type LocalService,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { externalAgentPermissionDenial } from "@pibot/policy";
+} from "@b4drobot/brain/kit";
+import { externalAgentPermissionDenial } from "@b4drobot/policy";
 import { BRIDGE_TOOLS } from "../bridge/bridge-tools.ts";
 import { maskAccount } from "../privacy/account-mask.ts";
 
@@ -84,7 +84,7 @@ interface InputFacts {
   namedFromUri?: boolean;
   /**
    * The whole new content of the file a write step creates or replaces (Antigravity
-   * `write_to_file` `CodeContent`; Claude Code and OpenCode `content`), so Pi Bot can write it
+   * `write_to_file` `CodeContent`; Claude Code and OpenCode `content`), so b4dRoBot can write it
    * for a sandboxed agent. Absent for partial edits (replacements, diffs, appends).
    */
   newContent?: string;
@@ -92,7 +92,7 @@ interface InputFacts {
   createOnly?: boolean;
 }
 
-/** Larger contents are not carried: Pi Bot then cannot write that file for the agent. */
+/** Larger contents are not carried: b4dRoBot then cannot write that file for the agent. */
 const MAX_CONTENT_CHARS = 16 * 1024 * 1024;
 /** Argument names of partial edits, whose `content` (if any) is not the whole file. */
 const PARTIAL_EDIT = [
@@ -212,32 +212,32 @@ function inputFacts(
 }
 
 /**
- * Audit reason of an agent's command Pi Bot ran itself because it writes outside the agent's
- * folders or reaches websites its sandbox blocks; the run, its card and its audit are Pi Bot's
+ * Audit reason of an agent's command b4dRoBot ran itself because it writes outside the agent's
+ * folders or reaches websites its sandbox blocks; the run, its card and its audit are b4dRoBot's
  * own, so it is not counted again here.
  */
-export const PIBOT_RAN_FOR_AGENT = "pibot_ran_for_agent";
-/** The same, when the person or policy refused Pi Bot's run: its card already counted it. */
-export const PIBOT_RUN_REFUSED = "pibot_run_refused";
-/** Audit reason of an agent's ask to call a Pi Bot bridge tool, answered without a card. */
-export const PIBOT_BRIDGE_GATED = "pibot_bridge_gated";
+export const B4DROBOT_RAN_FOR_AGENT = "b4drobot_ran_for_agent";
+/** The same, when the person or policy refused b4dRoBot's run: its card already counted it. */
+export const B4DROBOT_RUN_REFUSED = "b4drobot_run_refused";
+/** Audit reason of an agent's ask to call a b4dRoBot bridge tool, answered without a card. */
+export const B4DROBOT_BRIDGE_GATED = "b4drobot_bridge_gated";
 const CHANGES = new Set<ToolKind>(["execute", "edit", "delete", "move"]);
-const PIBOT_TITLE = /^mcp(?:\.|__)pibot(?:\.|__)([a-z_]{1,64})$/;
+const B4DROBOT_TITLE = /^mcp(?:\.|__)b4drobot(?:\.|__)([a-z_]{1,64})$/;
 /**
- * Antigravity names MCP tools `mcp_<server>_<tool>` and titles the ask `Run mcp_pibot_<tool>` or
- * `Run <tool> from MCP server pibot`, also when it reports the kind as a command. Taking such an
+ * Antigravity names MCP tools `mcp_<server>_<tool>` and titles the ask `Run mcp_b4drobot_<tool>` or
+ * `Run <tool> from MCP server b4drobot`, also when it reports the kind as a command. Taking such an
  * ask for a bridge call is safe either way: the title is one bare word (no arguments a command
- * could carry), the name must be a bridge tool, and the call itself still passes Pi Bot's gate.
+ * could carry), the name must be a bridge tool, and the call itself still passes b4dRoBot's gate.
  */
-const PIBOT_RUN_TITLE =
-  /^(?:Run )?(?:mcp_pibot_([a-z_]{1,64})|([a-z_]{1,64}) from MCP server pibot)$/;
+const B4DROBOT_RUN_TITLE =
+  /^(?:Run )?(?:mcp_b4drobot_([a-z_]{1,64})|([a-z_]{1,64}) from MCP server b4drobot)$/;
 
 /**
- * The Pi Bot bridge tool an agent's step is a call of, as agents name their MCP calls
- * (Codex: rawInput `{ server, tool }` and title `mcp.pibot.<tool>`; Cursor: rawInput
- * `{ providerIdentifier, toolName }`; Claude: `mcp__pibot__<tool>`).
+ * The b4dRoBot bridge tool an agent's step is a call of, as agents name their MCP calls
+ * (Codex: rawInput `{ server, tool }` and title `mcp.b4drobot.<tool>`; Cursor: rawInput
+ * `{ providerIdentifier, toolName }`; Claude: `mcp__b4drobot__<tool>`).
  */
-function pibotTool(toolCall: {
+function b4drobotTool(toolCall: {
   rawInput?: unknown;
   title?: string | null | undefined;
   kind?: ToolKind | null | undefined;
@@ -250,23 +250,23 @@ function pibotTool(toolCall: {
   // Codex: `{ server, tool }`; Cursor: `{ providerIdentifier, toolName }`.
   const fromRaw =
     raw && typeof raw === "object"
-      ? raw.server === "pibot" && typeof raw.tool === "string"
+      ? raw.server === "b4drobot" && typeof raw.tool === "string"
         ? raw.tool
-        : raw.providerIdentifier === "pibot" && typeof raw.toolName === "string"
+        : raw.providerIdentifier === "b4drobot" && typeof raw.toolName === "string"
           ? raw.toolName
           : undefined
       : undefined;
   // Codex reports every MCP call as kind "execute"; its adapter marks them in `_meta`, which the
   // model cannot write. Without that marker the title and rawInput are the only clues, so a step
   // that is a command or file change is never taken for a bridge call (it keeps its own card).
-  const run = PIBOT_RUN_TITLE.exec(toolCall.title ?? "");
+  const run = B4DROBOT_RUN_TITLE.exec(toolCall.title ?? "");
   const named = mcpMarked(toolCall._meta, "is_mcp_tool_call")
     ? fromRaw
     : run
       ? (run[1] ?? run[2])
       : toolCall.kind && CHANGES.has(toolCall.kind)
         ? undefined
-        : (fromRaw ?? PIBOT_TITLE.exec(toolCall.title ?? "")?.[1]);
+        : (fromRaw ?? B4DROBOT_TITLE.exec(toolCall.title ?? "")?.[1]);
   return named && BRIDGE_TOOLS.has(named) ? named : undefined;
 }
 
@@ -346,7 +346,7 @@ export class TurnPermissionCalls {
     else if (
       // Cursor names the tool only in a later update; a command or change never becomes one.
       (update.sessionUpdate === "tool_call" || !(kind && CHANGES.has(kind))) &&
-      pibotTool({ ...update, kind: executes ? "execute" : kind })
+      b4drobotTool({ ...update, kind: executes ? "execute" : kind })
     )
       this.bridgeCalls.add(toolCallId);
     const status = update.status ?? previous?.status;
@@ -371,7 +371,7 @@ export class TurnPermissionCalls {
   /**
    * Files the agent reported writing this turn: the structured paths of its edit and move steps
    * (never a title, never a command), absolute against the session folder. Steps that failed or
-   * whose request Pi Bot refused (`skip`) wrote nothing of their own.
+   * whose request b4dRoBot refused (`skip`) wrote nothing of their own.
    */
   written(cwd: string, skip: ReadonlySet<string>) {
     const paths = new Set<string>();
@@ -419,8 +419,8 @@ const CURSOR_WEB_ID = /^web_(fetch|search)_\d{1,6}$/;
 const LOCAL_KINDS = new Set<ToolKind>(["edit", "delete", "move", "read", "search"]);
 
 /**
- * Pi Bot tool calls that stand for this request; empty means "no policy to judge it by" (the card).
- * A web search is judged as Pi Bot's own web search, so it passes or asks as for any Bot.
+ * b4dRoBot tool calls that stand for this request; empty means "no policy to judge it by" (the card).
+ * A web search is judged as b4dRoBot's own web search, so it passes or asks as for any Bot.
  */
 function mappedCalls(
   kind: ToolKind,
@@ -452,7 +452,7 @@ function mappedCalls(
   return [];
 }
 
-/** A command Pi Bot runs for a sandboxed agent, and why its own terminal could not. */
+/** A command b4dRoBot runs for a sandboxed agent, and why its own terminal could not. */
 export interface AgentCommand {
   command: string;
   cwd: string;
@@ -475,18 +475,18 @@ export interface PermissionScope {
   beforeWrite?: (path: string) => Promise<void>;
   /**
    * Sandboxed agents: the network allowlist the agent's sandbox was launched with. A command that
-   * names a website outside it is run by Pi Bot (`runForAgent`), never by widening the list.
+   * names a website outside it is run by b4dRoBot (`runForAgent`), never by widening the list.
    */
   agentNetwork?: readonly string[];
   /**
    * Sandboxed agents: runs a command that writes outside the agent's folders or reaches websites
-   * outside `agentNetwork` as Pi Bot's own command (card, executor, audit), limited to the
+   * outside `agentNetwork` as b4dRoBot's own command (card, executor, audit), limited to the
    * websites its card names, and hands the result to the agent; false when it did not run.
    */
   runForAgent?: (input: AgentCommand) => Promise<boolean>;
   /**
    * Sandboxed agents: writes a whole file the agent asked to create or replace outside its
-   * folders as Pi Bot's own write (card, checked write path, audit) and tells the agent; false
+   * folders as b4dRoBot's own write (card, checked write path, audit) and tells the agent; false
    * when it was not written.
    */
   writeForAgent?: (input: AgentFileWrite) => Promise<boolean>;
@@ -495,7 +495,7 @@ export interface PermissionScope {
   audit(decision: DelegatedDecision, kind: ToolKind, mapped: boolean): void;
 }
 
-/** A whole file Pi Bot writes for a sandboxed agent outside the agent's folders. */
+/** A whole file b4dRoBot writes for a sandboxed agent outside the agent's folders. */
 export interface AgentFileWrite {
   path: string;
   content: string;
@@ -503,10 +503,10 @@ export interface AgentFileWrite {
   createOnly: boolean;
 }
 
-/** Audit reason of a file Pi Bot wrote for an agent; its own card and audit count it. */
-export const PIBOT_WROTE_FOR_AGENT = "pibot_wrote_for_agent";
-/** The same, when Pi Bot's write was refused or did not happen. */
-export const PIBOT_WRITE_REFUSED = "pibot_write_refused";
+/** Audit reason of a file b4dRoBot wrote for an agent; its own card and audit count it. */
+export const B4DROBOT_WROTE_FOR_AGENT = "b4drobot_wrote_for_agent";
+/** The same, when b4dRoBot's write was refused or did not happen. */
+export const B4DROBOT_WRITE_REFUSED = "b4drobot_write_refused";
 /** A partial change outside the agent's folders, refused with a note to the agent. */
 export const AGENT_OUTSIDE_CHANGE_REFUSED = "agent_outside_change_refused";
 
@@ -610,7 +610,7 @@ export async function answerPermission(
       : announcedCwd
         ? resolve(scope.cwd, announcedCwd)
         : scope.cwd;
-  // Agents' own web search, judged as Pi Bot's web search (Cursor's id, OpenCode's search service).
+  // Agents' own web search, judged as b4dRoBot's web search (Cursor's id, OpenCode's search service).
   const webSearch =
     webId === "search" ||
     (kind === "other" && !!own.query && !!own.provider && !outside && !command);
@@ -627,11 +627,11 @@ export async function answerPermission(
       ? `${scope.agentName} 请求：${action || "执行一个操作"}`
       : `${scope.agentName} asks: ${action || "to perform an action"}`;
   };
-  // Pi Bot's bridge tools check their own policy before running.
+  // b4dRoBot's bridge tools check their own policy before running.
   const bridge =
     !command &&
     !announced?.commandReported &&
-    (!!pibotTool(toolCall) ||
+    (!!b4drobotTool(toolCall) ||
       (announcedCalls?.isBridge(requested.toolCallId) === true &&
         // Codex's MCP approval names only the call id; its adapter's marker says it is one.
         (mcpMarked(params._meta, "is_mcp_tool_approval") || !CHANGES.has(kind))));
@@ -660,7 +660,7 @@ export async function answerPermission(
     return chooseOption(params, ["reject_once", "reject_always"]);
   }
   if (bridge) {
-    scope.audit({ allowed: true, reason: PIBOT_BRIDGE_GATED }, kind, true);
+    scope.audit({ allowed: true, reason: B4DROBOT_BRIDGE_GATED }, kind, true);
     return chooseOption(params, ["allow_once"]);
   }
   const conflictingKind =
@@ -676,7 +676,7 @@ export async function answerPermission(
   }
   // A sandboxed agent's terminal is fixed at launch to its folders and its network allowlist, so a
   // card allowing it to write elsewhere or reach another website could only let it fail (owner
-  // 2026-12-02): Pi Bot runs that command itself, after its own card, and the agent's own attempt
+  // 2026-12-02): b4dRoBot runs that command itself, after its own card, and the agent's own attempt
   // is refused so the command never runs twice. The agent's allowlist itself never widens.
   const single = calls.length === 1 ? calls[0] : undefined;
   if (
@@ -709,10 +709,10 @@ export async function answerPermission(
           domains: reach.domains,
         });
       } catch {
-        // Pi Bot's own run recorded its failure; the agent's request is refused either way.
+        // b4dRoBot's own run recorded its failure; the agent's request is refused either way.
       }
       scope.audit(
-        { allowed: false, reason: ran ? PIBOT_RAN_FOR_AGENT : PIBOT_RUN_REFUSED },
+        { allowed: false, reason: ran ? B4DROBOT_RAN_FOR_AGENT : B4DROBOT_RUN_REFUSED },
         kind,
         true,
       );
@@ -720,7 +720,7 @@ export async function answerPermission(
     }
   }
   // The same for files (owner 2026-12-05): a card allowing the agent to change a file outside
-  // its folders could only let its own attempt fail. A whole new file Pi Bot writes itself, after
+  // its folders could only let its own attempt fail. A whole new file b4dRoBot writes itself, after
   // its own card; a partial edit nobody can make for it, so the agent is told to ask for the
   // folder. Either way the agent's own attempt is refused, so the file is never written twice.
   const outsideFiles =
@@ -740,9 +740,9 @@ export async function answerPermission(
       try {
         wrote = await scope.writeForAgent({ path, content, createOnly: facts.createOnly === true });
       } catch {
-        // Pi Bot's own write recorded its failure; the agent's request is refused either way.
+        // b4dRoBot's own write recorded its failure; the agent's request is refused either way.
       }
-      reason = wrote ? PIBOT_WROTE_FOR_AGENT : PIBOT_WRITE_REFUSED;
+      reason = wrote ? B4DROBOT_WROTE_FOR_AGENT : B4DROBOT_WRITE_REFUSED;
     } else scope.cannotChangeForAgent?.(outsideFiles);
     scope.audit({ allowed: false, reason }, kind, true);
     return chooseOption(params, ["reject_once", "reject_always"]);
@@ -816,7 +816,7 @@ export async function answerPermission(
           // Bookkeeping cannot grant or revoke the already decided permission.
           local.deps.logger.warn("External agent before-image unavailable");
         });
-  // An allow reaching here was decided by Pi Bot's gate, which wrote its own approval record
+  // An allow reaching here was decided by b4dRoBot's gate, which wrote its own approval record
   // (automatic or a card); the records page therefore keeps this row behind 「显示内部事件」
   // (protocol-base audit-quiet.ts).
   scope.audit(decision, kind, calls.length > 0);

@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { createTranslator, type Language } from "@pibot/i18n";
-import type { TrayState } from "@pibot/routines/host";
-import { INDEFINITE_PAUSE_UNTIL, isIndefinitePause } from "@pibot/routines-contract";
+import { createTranslator, type Language } from "@b4drobot/i18n";
+import type { TrayState } from "@b4drobot/routines/host";
+import { INDEFINITE_PAUSE_UNTIL, isIndefinitePause } from "@b4drobot/routines-contract";
 import { Menu, Notification, nativeImage, nativeTheme, Tray } from "electron";
 import {
   type BackgroundPresentation,

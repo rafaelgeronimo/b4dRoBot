@@ -1,6 +1,6 @@
-import type { BuiltinPlan, MethodResults } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, GroupAvatar, Icon } from "@pibot/ui";
+import type { BuiltinPlan, MethodResults } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, GroupAvatar, Icon } from "@b4drobot/ui";
 import { type CSSProperties, useEffect, useId, useState } from "react";
 import styles from "./builtin.module.css";
 import {

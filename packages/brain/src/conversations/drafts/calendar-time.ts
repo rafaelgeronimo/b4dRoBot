@@ -1,4 +1,4 @@
-import { CalendarDraftContentSchema } from "@pibot/protocol-base";
+import { CalendarDraftContentSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { ConnectorToolError } from "../../runtime/tools/connectors/connector-tools.ts";
 

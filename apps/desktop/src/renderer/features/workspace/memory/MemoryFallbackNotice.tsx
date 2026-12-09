@@ -1,5 +1,5 @@
-import { isChatGPTPlanProvider, type MemoryModelFallback } from "@pibot/protocol";
-import { SettingsLine, useT } from "@pibot/renderer-kit";
+import { isChatGPTPlanProvider, type MemoryModelFallback } from "@b4drobot/protocol";
+import { SettingsLine, useT } from "@b4drobot/renderer-kit";
 
 export function MemoryFallbackNotice({
   fallback,

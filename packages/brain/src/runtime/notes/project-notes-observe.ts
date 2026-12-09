@@ -1,6 +1,6 @@
 import { posix, win32 } from "node:path";
-import { ProjectNotesRepo, transaction } from "@pibot/storage";
-import type { PreparedToolView } from "@pibot/tools/runtime";
+import { ProjectNotesRepo, transaction } from "@b4drobot/storage";
+import type { PreparedToolView } from "@b4drobot/tools/runtime";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { notesHash } from "./project-notes-edit.ts";

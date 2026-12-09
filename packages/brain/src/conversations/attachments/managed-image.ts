@@ -2,9 +2,14 @@ import { constants } from "node:fs";
 import { lstat, open, realpath } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { sameFile } from "@pibot/execution";
-import { IdSchema, IMAGE_LIMIT, type ImageContent, ImageContentSchema } from "@pibot/protocol-base";
-import { AttachmentsRepo, type StoredAttachment } from "@pibot/storage";
+import { sameFile } from "@b4drobot/execution";
+import {
+  IdSchema,
+  IMAGE_LIMIT,
+  type ImageContent,
+  ImageContentSchema,
+} from "@b4drobot/protocol-base";
+import { AttachmentsRepo, type StoredAttachment } from "@b4drobot/storage";
 import { checkedImage, invalidAttachment, storedAttachmentFile } from "./attachment-files.ts";
 import { imageDimensions } from "./image-dimensions.ts";
 

@@ -1,6 +1,6 @@
 import { lstat, opendir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { IdSchema } from "@pibot/plugins-contract/full";
+import { IdSchema } from "@b4drobot/plugins-contract/full";
 
 const ORPHAN_GRACE_MS = 10 * 60_000;
 const ORPHAN_BATCH_ENTRIES = 200;
@@ -37,7 +37,7 @@ async function nextBatch(signal: AbortSignal): Promise<void> {
 
 /**
  * Materialization precedes the database transaction, so a hard process exit can strand private
- * directories. Only generated UUID/stage names under Pi Bot's managed plugin root are considered;
+ * directories. Only generated UUID/stage names under b4dRoBot's managed plugin root are considered;
  * unknown entries and live database installations are never touched.
  */
 export async function cleanupOrphanPluginDirectories(

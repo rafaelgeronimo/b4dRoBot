@@ -1,9 +1,9 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type AuditEntry,
   endpointCapabilityCatalog,
   type PhoneActionMethod,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { AuditT } from "./facts.ts";
 
 type Tone = "ok" | "warn" | "danger" | "muted";

@@ -1,9 +1,9 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { HostCall } from "@pibot/brain/kit";
-import { normalizeAddress } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
-import type { Redactor } from "@pibot/secrets";
+import type { HostCall } from "@b4drobot/brain/kit";
+import { normalizeAddress } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
+import type { Redactor } from "@b4drobot/secrets";
 import {
   type BrowserHostMethods,
   type BrowserRecordEvent,
@@ -16,8 +16,8 @@ import {
   type SkillDraft,
   SkillDraftSchema,
   TEACH_MAX_MS,
-} from "@pibot/skills-contract/full";
-import { BotsRepo } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { BotsRepo } from "@b4drobot/storage";
 import type { z } from "zod";
 import { RecordingsRepo } from "../../store/index.ts";
 import { teachError } from "./teach-draft.ts";

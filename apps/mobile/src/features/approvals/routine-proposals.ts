@@ -1,5 +1,5 @@
-import type { InboxItem, RoutineProposal } from "@pibot/protocol";
-import { RpcError } from "@pibot/protocol";
+import type { InboxItem, RoutineProposal } from "@b4drobot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 import { useRuntime } from "../../runtime/context.tsx";
 import type { MobileRuntime } from "../../runtime/runtime.ts";
 import { useRemoteValue } from "../chat/controls/use-remote-value.ts";

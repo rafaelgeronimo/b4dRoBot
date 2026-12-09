@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
+import type { LocalToolCall } from "@b4drobot/agent";
 import {
   EDITOR_SESSION_REASON,
   EDITOR_TERMINAL_READONLY_REASON,
   type PolicyResult,
   SETTINGS_SECURITY_CONFIRM,
   WINDOWS_READ_ONLY,
-} from "@pibot/policy";
-import type { Grant } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
+} from "@b4drobot/policy";
+import type { Grant } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
 import type { LocalService } from "../local-service.ts";
 import { auditText, auditToolFields } from "./audit-fields.ts";
 import type { ToolRunContext } from "./local-types.ts";

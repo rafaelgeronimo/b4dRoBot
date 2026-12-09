@@ -1,4 +1,4 @@
-import type { MethodResults } from "@pibot/protocol";
+import type { MethodResults } from "@b4drobot/protocol";
 import {
   hostPlatform,
   SettingsRow,
@@ -7,8 +7,8 @@ import {
   useRpc,
   useSettings,
   useTask,
-} from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import { useCallback, useEffect, useState } from "react";
 import { useStartupDisplay } from "../../app/startup-display.tsx";
 import styles from "./DataStorageSection.module.css";

@@ -2,9 +2,9 @@ import {
   DEFAULT_EXECUTION_LIMITS,
   type ExecutionLimits,
   type ExecutionSettings,
-} from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   budgetRange,

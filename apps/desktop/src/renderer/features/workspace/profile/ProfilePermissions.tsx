@@ -1,8 +1,8 @@
-import { ProfileBrowser } from "@pibot/browser/ui";
-import type { ChatPeer } from "@pibot/client-core";
-import { ProfileComputer } from "@pibot/computer-use/ui";
-import type { Bot } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { ProfileBrowser } from "@b4drobot/browser/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { ProfileComputer } from "@b4drobot/computer-use/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useWorkplaces } from "../../chat/topics/useWorkplaces.ts";
 import { SandboxRemembered } from "../../settings/permissions/sandbox-remembered.tsx";
 import { usePermissions } from "../../settings/permissions/use-permissions.ts";
@@ -25,7 +25,7 @@ export function ProfilePermissions({ bot }: { bot: Bot }) {
       grants={
         <>
           {!image && <ProfileConnections botId={bot.id} />}
-          {!image && peer && window.pibot.platform !== "win32" && (
+          {!image && peer && window.b4drobot.platform !== "win32" && (
             <BotSandboxPermissions
               peer={peer}
               botId={bot.id}

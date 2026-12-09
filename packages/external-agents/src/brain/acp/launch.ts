@@ -1,15 +1,15 @@
 import { join } from "node:path";
-import type { BrainRedactor } from "@pibot/brain/kit";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
 import {
   type AgentBridgeEndpoint,
   type ConnectorServerStream,
   startExternalAgent,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   agentAllowances,
   type CustomAgent,
   type ExternalAgentId,
-} from "@pibot/external-agents-contract";
+} from "@b4drobot/external-agents-contract";
 
 type NetworkProxy = { url: string };
 
@@ -29,12 +29,12 @@ export interface LaunchDeps {
   resourcesDir?: string;
   proxy?: () => NetworkProxy | undefined;
   redactor: BrainRedactor;
-  /** Pi Bot's MCP bridge endpoint, once listening; the sandbox lets the agent reach it. */
+  /** b4dRoBot's MCP bridge endpoint, once listening; the sandbox lets the agent reach it. */
   bridge?: () => AgentBridgeEndpoint | undefined;
 }
 
 /**
- * Names an agent needs to find itself and its login, and nothing that carries a credential: Pi
+ * Names an agent needs to find itself and its login, and nothing that carries a credential: RoBot
  * Bot never hands its own API keys to an agent.
  */
 const POSIX_ENV = ["PATH", "LANG", "LC_ALL", "LC_CTYPE", "USER", "LOGNAME", "SHELL", "TERM"];
@@ -60,7 +60,7 @@ const WINDOWS_ENV = [
 
 const OPENCODE_PERMISSION = JSON.stringify({
   "*": "ask",
-  // OpenCode's own default for reads, kept: secrets files still ask (Pi Bot judges the read).
+  // OpenCode's own default for reads, kept: secrets files still ask (b4dRoBot judges the read).
   read: { "*": "allow", "*.env": "ask", "*.env.*": "ask", "*.env.example": "allow" },
   glob: "allow",
   grep: "allow",
@@ -88,7 +88,7 @@ export function agentEnvironment(
     ...env,
     ...extra,
     // OpenCode 1.19.5 defaults to allowing most actions without an ACP permission request. This
-    // process-local override sends edits, commands, web fetch, web search and MCP calls to Pi
+    // process-local override sends edits, commands, web fetch, web search and MCP calls to RoBot
     // Bot's policy and approvals, leaving its own reads, searches and bookkeeping allowed, without
     // changing the person's config.
     ...(agentId === "opencode" ? { OPENCODE_PERMISSION: OPENCODE_PERMISSION } : {}),
@@ -97,21 +97,21 @@ export function agentEnvironment(
 
 export interface LaunchInput {
   agent: { id: ExternalAgentId; custom: CustomAgent | null };
-  /** `program`: the user's installed agent; `adapter`: a pinned script run by Pi Bot's Node. */
+  /** `program`: the user's installed agent; `adapter`: a pinned script run by b4dRoBot's Node. */
   target:
     | { kind: "program"; path: string; args: readonly string[] }
     | {
         kind: "adapter";
         entry: string;
         folder: string;
-        /** Further read-only folders in Pi Bot's data the adapter needs (Codex's launcher). */
+        /** Further read-only folders in b4dRoBot's data the adapter needs (Codex's launcher). */
         readRoots?: readonly string[];
       };
   cwd: string;
   writeRoots: readonly string[];
-  /** The agent Bot: its own default folder in Pi Bot's data may be a write root. */
+  /** The agent Bot: its own default folder in b4dRoBot's data may be a write root. */
   botId?: string;
-  /** A group plan step: the group's default folder in Pi Bot's data may be a write root. */
+  /** A group plan step: the group's default folder in b4dRoBot's data may be a write root. */
   groupId?: string;
   isolation: "sandbox" | "unisolated";
   /** Detection runs `--version` with no network at all. */
@@ -122,7 +122,7 @@ export interface LaunchInput {
 
 export function launchAgent(deps: LaunchDeps, input: LaunchInput): Promise<ConnectorServerStream> {
   const allowances = agentAllowances(input.agent, deps.platform);
-  // Detection (offline) never talks to Pi Bot; Windows has no sandbox to open it in.
+  // Detection (offline) never talks to b4dRoBot; Windows has no sandbox to open it in.
   const bridge = input.offline ? undefined : deps.bridge?.();
   return startExternalAgent({
     platform: deps.platform,

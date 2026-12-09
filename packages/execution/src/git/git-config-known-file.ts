@@ -106,7 +106,7 @@ async function changedOrdinaryKey(
   if (!program) throw new ExecError("git_unavailable");
   const root = await checkedRoot(input.privateTempRoot);
   if (input.writeRoots.some((path) => within(path, root))) throw new ExecError("outside_workplace");
-  const directory = await mkdtemp(join(root, "pibot-git-known-"));
+  const directory = await mkdtemp(join(root, "b4drobot-git-known-"));
   let result: ReturnType<typeof gitConfigurationIntent> | undefined;
   let failed = false;
   let failure: unknown;

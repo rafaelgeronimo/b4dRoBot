@@ -1,4 +1,4 @@
-import { isRoomPeriodValid } from "@pibot/link/room";
+import { isRoomPeriodValid } from "@b4drobot/link/room";
 export interface Connection {
   role: "desktop" | "phone" | "runner";
   kind?: "phone" | "runner";

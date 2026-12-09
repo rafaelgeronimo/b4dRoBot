@@ -1,7 +1,18 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { GroupConversation, type GroupTarget, groupTimeline, replyCards } from "@pibot/client-core";
-import { BotAvatar, groupColor, KeychainErrorCard, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, GroupAvatar } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import {
+  GroupConversation,
+  type GroupTarget,
+  groupTimeline,
+  replyCards,
+} from "@b4drobot/client-core";
+import {
+  BotAvatar,
+  groupColor,
+  KeychainErrorCard,
+  useNavigation,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Button, GroupAvatar } from "@b4drobot/ui";
 import {
   Fragment,
   type MutableRefObject,
@@ -99,7 +110,7 @@ export function GroupConversationView({
     groupId: target.groupId,
     color: groupColor({ avatarColor: coordinatorColor }),
     topicId: target.conversationId,
-    name: data.group?.name ?? "Pi Bot",
+    name: data.group?.name ?? "b4dRoBot",
     bots: data.bots,
     messages: state.messages,
     ready: state.confirmed && !state.loading,

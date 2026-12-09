@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { groupWorkplace, redactValue, workspaceFiles } from "@pibot/brain/orchestration-kit";
+import { groupWorkplace, redactValue, workspaceFiles } from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupPlan,
   GroupPlanCardSchema,
   type GroupVerification,
   RpcError,
   type Run,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { preparePlanDelivery } from "./group-plan-delivery.ts";
 import { validateGroupPlan } from "./group-plan-validation.ts";
 import type { GroupService } from "./group-service.ts";

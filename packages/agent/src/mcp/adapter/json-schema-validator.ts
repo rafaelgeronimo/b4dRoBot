@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 // Derived from nicobailon/pi-mcp-adapter@5.3.1 (commit efe943e637e503e10af382d0ace1aec834989c69), MIT.
 // Copyright (c) 2026 Nico Bailon. Full license: packages/agent/src/mcp/adapter/LICENSE.
-// Modified by Pi Bot: host temp directories, global caches and environment switches removed; files and redaction go through Pi Bot ports.
+// Modified by b4dRoBot: host temp directories, global caches and environment switches removed; files and redaction go through b4dRoBot ports.
 // Upstream file: json-schema-validator.ts
 
 import type {

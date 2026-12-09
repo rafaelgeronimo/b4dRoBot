@@ -1,4 +1,4 @@
-import { Button, IconTile } from "@pibot/ui";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { useRpc } from "../rpc/context.ts";
 import { useT } from "../settings/context.ts";

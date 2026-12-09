@@ -5,8 +5,8 @@ import {
   type ChannelPerson,
   type ChannelTarget,
   ChannelTargetSchema,
-} from "@pibot/channels-contract";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/channels-contract";
+import { transaction } from "@b4drobot/storage";
 import { pageById, type Row } from "./rows.ts";
 
 /** No 0/O/1/I, so a code read aloud or retyped is not mistaken. */
@@ -155,7 +155,7 @@ export class ChannelPeopleRepo {
     });
   }
   /**
-   * A stranger wrote to Pi privately. Repeats reuse the same code; at most three are pending per
+   * A stranger wrote to RoBot privately. Repeats reuse the same code; at most three are pending per
    * account. The first person on an account without an owner asks to become the owner.
    */
   requestPairing(
@@ -215,7 +215,7 @@ export class ChannelPeopleRepo {
         platformUserId: request.platformUserId,
         displayName: request.displayName,
         role,
-        // Authorized people start with Pi only; the owner widens it in Settings.
+        // Authorized people start with RoBot only; the owner widens it in Settings.
         allowed: role === "owner" ? null : [],
         createdAt: new Date(now).toISOString(),
       };

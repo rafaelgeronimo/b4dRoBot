@@ -4,7 +4,7 @@ import { acquireCheckSlot, inheritedCheckSlot } from "./check-slot-lease.ts";
 
 /** The supervisor owns the lease; nested checks share it until the entire outer command exits. */
 export async function enterCheckSlot(): Promise<void> {
-  if (inheritedCheckSlot(process.env.PIBOT_CHECK_SLOT_LEASE)) return;
+  if (inheritedCheckSlot(process.env.B4DROBOT_CHECK_SLOT_LEASE)) return;
   const lifetime = new AbortController();
   let stop: (() => void) | undefined;
   let exitCode = 1;
@@ -25,7 +25,7 @@ export async function enterCheckSlot(): Promise<void> {
     lease = await acquireCheckSlot(lifetime.signal);
     lifetime.signal.throwIfAborted();
     const child = spawn(process.execPath, [...process.execArgv, ...process.argv.slice(1)], {
-      env: { ...process.env, PIBOT_CHECK_SLOT_LEASE: lease.marker },
+      env: { ...process.env, B4DROBOT_CHECK_SLOT_LEASE: lease.marker },
       stdio: "inherit",
       detached: process.platform !== "win32",
     });

@@ -1,6 +1,6 @@
 // Validates model candidates and keeps extraction writes in the memory service.
-import { AgentErrorCodeSchema } from "@pibot/protocol-base";
-import type { MemoryExtraction } from "@pibot/storage";
+import { AgentErrorCodeSchema } from "@b4drobot/protocol-base";
+import type { MemoryExtraction } from "@b4drobot/storage";
 import { type ExtractionCandidate, parseExtractionDraft } from "./memory-extraction.ts";
 import { isDurableProjectFact } from "./memory-project-filter.ts";
 import type { MemoryService } from "./memory-service.ts";

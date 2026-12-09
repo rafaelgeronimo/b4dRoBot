@@ -1,4 +1,4 @@
-import { ContinuationPendingSchema, type MethodResults, Methods } from "@pibot/protocol";
+import { ContinuationPendingSchema, type MethodResults, Methods } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { MobileRuntime } from "../../runtime/runtime.ts";
 import type { Conversation } from "../conversations/model.ts";

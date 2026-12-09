@@ -1,4 +1,4 @@
-import { ApprovalsRepo, transaction } from "@pibot/storage";
+import { ApprovalsRepo, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { pushScope, roomScope } from "../link/identity.ts";
 import type { RemoteLinkPort } from "../link/port.ts";

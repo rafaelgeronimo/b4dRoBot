@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { readTransaction } from "@pibot/storage/transactions";
+import { readTransaction } from "@b4drobot/storage/transactions";
 import { computeGraph } from "./graph-compute.ts";
 import { GraphStore } from "./graph-store.ts";
 import { SemanticError } from "./model-file.ts";

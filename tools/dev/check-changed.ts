@@ -15,7 +15,7 @@ import { affectedWorkspaceProjects, loadWorkspaceProjects } from "./tsconfig-ref
 await enterCheckSlot();
 
 // Several dev-Bot tasks run this at once; at load 250 their
-// own Pi Bot searches timed out. Lower priority (children inherit it) keeps the app responsive.
+// own b4dRoBot searches timed out. Lower priority (children inherit it) keeps the app responsive.
 // verify stays at normal priority: one at a time, and routines acceptance is timing-sensitive.
 try {
   setPriority(10);
@@ -27,7 +27,7 @@ try {
 // step) keeps a quick check quick without starving the others.
 process.env.GOMAXPROCS ??= "2";
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
-// Always against main, whatever `against` this run compares with: pibot-dev recomputes the same
+// Always against main, whatever `against` this run compares with: b4drobot-dev recomputes the same
 // fingerprint before review, and two different bases would never match. A fingerprint that cannot
 // be written only costs the workflow one extra check run, never a wrong pass.
 function recordPass() {
@@ -147,7 +147,7 @@ if (touches("packages/storage/migrations/"))
 // sync when a tools project is added or removed.
 const toolProjects = [
   { dir: "tools/codex/", config: "tools/codex/tsconfig.json" },
-  { dir: "tools/pibot-dev/", config: "tools/pibot-dev/tsconfig.json" },
+  { dir: "tools/b4drobot-dev/", config: "tools/b4drobot-dev/tsconfig.json" },
   { dir: "tools/eval/", config: "tools/eval/tsconfig.json" },
   { dir: "tools/ui-driver/", config: "tools/ui-driver/release/tsconfig.json" },
   { dir: "tools/fake-llm/", config: "tools/fake-llm/tsconfig.json" },

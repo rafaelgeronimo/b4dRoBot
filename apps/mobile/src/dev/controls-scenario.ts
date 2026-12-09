@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol";
+import { RpcError } from "@b4drobot/protocol";
 import {
   navigate,
   nextFrame,

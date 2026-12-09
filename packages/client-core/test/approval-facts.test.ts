@@ -1,4 +1,4 @@
-import { createTranslator } from "@pibot/i18n";
+import { createTranslator } from "@b4drobot/i18n";
 import { describe, expect, it } from "vitest";
 import { isWindowsDirectRunApproval } from "../src/approvals/facts.ts";
 import { toolDenialReason } from "../src/tools/presentation.ts";

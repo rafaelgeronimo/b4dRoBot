@@ -1,5 +1,5 @@
-import type { Message } from "@pibot/protocol";
-import { IdSchema } from "@pibot/protocol-base";
+import type { Message } from "@b4drobot/protocol";
+import { IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 export const ComputerSchema = z.strictObject({

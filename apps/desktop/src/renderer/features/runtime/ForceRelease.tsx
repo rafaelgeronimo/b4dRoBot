@@ -1,6 +1,6 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { Overlay } from "../workspace/Overlay.tsx";
 import styles from "./force-release.module.css";

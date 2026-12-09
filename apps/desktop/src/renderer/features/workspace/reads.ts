@@ -5,8 +5,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type SidebarEntry,
-} from "@pibot/protocol";
-import { optional, type Peer, type Summary } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { optional, type Peer, type Summary } from "@b4drobot/renderer-kit";
 import { findBots } from "./bot-directory.ts";
 
 async function metadata<T>(request: Promise<T>): Promise<T | undefined> {

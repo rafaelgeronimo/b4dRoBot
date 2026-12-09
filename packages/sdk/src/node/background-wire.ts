@@ -4,7 +4,7 @@ import {
   BackgroundWireSchema,
   FILE_LIMIT,
   MAX_ATTACHMENTS,
-} from "@pibot/protocol/background";
+} from "@b4drobot/protocol/background";
 
 // Five maximum-size base64 files still fit; only one such frame may be buffered per connection.
 export const MAX_FRAME = Math.ceil(FILE_LIMIT / 3) * 4 * MAX_ATTACHMENTS + 1024 * 1024;

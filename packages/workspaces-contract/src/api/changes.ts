@@ -15,7 +15,7 @@ import {
   ReviewFindingSchema,
   ReviewFindingStateSchema,
   SidebarKeySchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const count = z.number().int().nonnegative().safe();
@@ -46,7 +46,7 @@ export const GitSetupStatusSchema = z.strictObject({
   version: z.string().max(100).optional(),
   /** xcode: Apple's Command Line Tools; package: the system installer; manual: no in-app installer. */
   installer: z.enum(["xcode", "package", "manual"]).optional(),
-  /** What Pi Bot runs, e.g. "dnf install -y git". */
+  /** What b4dRoBot runs, e.g. "dnf install -y git". */
   command: shortText.optional(),
   /** What the user can run in a terminal instead, e.g. "sudo dnf install -y git". */
   manualCommand: shortText.optional(),
@@ -251,7 +251,7 @@ export const ChangesMethods = {
     params: scopedTarget({}),
     result: z.strictObject({ runIds: z.array(IdSchema).max(6) }),
   },
-  /** Who can review this chat's code, who reviews now and whom Pi Bot recommends. */
+  /** Who can review this chat's code, who reviews now and whom b4dRoBot recommends. */
   "changes.reviewers": {
     params: scopedTarget({}),
     result: z.strictObject({
@@ -279,8 +279,8 @@ export const ChangesMethods = {
   },
   /**
    * The Bot that should review this target's next review request (used once). `review`
-   *What the request asks for, so an author that cannot call Pi Bot's review tool (an
-   * external agent) has Pi Bot start the same review itself.
+   *What the request asks for, so an author that cannot call b4dRoBot's review tool (an
+   * external agent) has b4dRoBot start the same review itself.
    */
   "changes.reviewerSet": {
     params: scopedTarget({
@@ -298,7 +298,7 @@ export const ChangesMethods = {
     result: ok,
   },
   /**
-   * Whether this computer has Git, and how Pi Bot would install it (maintainers 2026-11-21). Every
+   * Whether this computer has Git, and how b4dRoBot would install it (maintainers 2026-11-21). Every
    * call looks again, so it doubles as 「再检查」. Windows ships Git and answers "unsupported".
    */
   "changes.gitStatus": { params: z.strictObject({}), result: GitSetupStatusSchema },

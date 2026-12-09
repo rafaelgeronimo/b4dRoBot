@@ -32,7 +32,7 @@ A group also has its own working folder, **The group's own folder** by default. 
 - Say what you need and the coordinator decides who does it, or @mention a member to have it answer directly.
 - Groups have **Execute / Plan only** too. Let everyone analyse with Plan only, then click **Switch to execution**.
 - A group moves its own work forward: once a member replies, the coordinator carries on automatically through implement, test and review without stalling. It stops to ask you only for scope, safety, permission or irreversible decisions, and keeps its progress across restarts. When a test or review fails, the program sends the problems back to be fixed and then hands the fix to the same role to check again; the group's summary follows what the test and review concluded.
-- Pi Bot writes one Markdown document for each development handoff note, test report, or review report. It uses the app's interface language by default. A plan can specify a different language.
+- b4dRoBot writes one Markdown document for each development handoff note, test report, or review report. It uses the app's interface language by default. A plan can specify a different language.
 - A development plan can assign the broad change check to one step. Testers run the requirement-specific cases independently and consult the broad check record for the same changes. When a delivery check blocks a step, steps with independent inputs can continue.
 - The top of the group shows "Automatic rounds: N / M": when Bots have replied to each other that many times, they stop and wait for you; a new message from you resets the count. The **Pause automatic conversation** switch next to it is the same as the **Pause** button described below (see [Pause and continue](#pause-and-continue)).
 - Each member's run can be stopped on its own ("Stop this run by …").
@@ -47,8 +47,8 @@ Click **Tasks** at the top of the group to open the tasks panel:
 
 - **Current plan**: a timeline of the steps with who does each one, what it is for, its deliverables and checks; steps that run at the same time are grouped together. The progress below shows whether each step is in progress, waiting, needs you, passed or failed, and how much has been spent.
 - **Main tasks** and **Child tasks**: who is doing what, and whether it's in progress or waiting for you.
-- When a step is waiting for a background command or automatic continuation, open its task details to see the command, elapsed time, and output. Pi Bot picks up the result when the command ends.
-- Written files appear in the deliverables list first. Pi Bot checks the handoff and schedules downstream steps once the current step's background checks and follow-up work finish.
+- When a step is waiting for a background command or automatic continuation, open its task details to see the command, elapsed time, and output. b4dRoBot picks up the result when the command ends.
+- Written files appear in the deliverables list first. b4dRoBot checks the handoff and schedules downstream steps once the current step's background checks and follow-up work finish.
 - The process exit code describes the whole command. For checks run inside a wrapper script or pipeline, verify the check's result in the output.
 - **Finished tasks**.
 - **Usage this time**: tools, model requests, run time and cost across all runs in this round (with a note when some requests have no pricing).
@@ -68,12 +68,12 @@ A plan whose steps all passed can be saved with **Save as a reusable plan** on i
 
 While a group is working, a bar above the input shows the running step and who is on it (for example "Plan running · step 2/4 · Kit: …"), with a **Pause** button on the right.
 
-[![Pause and continue a group (click for the video)](../../assets/pibot-group-pause.gif)](../../assets/pibot-group-pause.mp4)
+[![Pause and continue a group (click for the video)](../../assets/b4drobot-group-pause.gif)](../../assets/b4drobot-group-pause.mp4)
 
 - **Pause**: the running steps stop and progress is kept; the bar changes to "Paused · progress kept; step N "…" stopped here". A command running inside a step is stopped; background services (such as a local preview) keep running.
 - **Continue**: both paused steps and interrupted member assignments pick up where they stopped. The Bot that continues is told which files it had changed and which commands it had run (the one the pause cut off is marked "stopped by the pause"), and which files someone else, such as you, changed during the pause. It reruns the command that was cut off and doesn't redo finished work. The continue message names every step resumed.
 - **Status**: **Paused** means the step can resume with **Continue**. **Stopped** means the plan was stopped or cancelled.
-- **Computer sleep**: During active local group work on AC power, Pi Bot asks the computer to stay awake. Work can continue with the screen locked or off. If closing the lid or putting the computer to sleep interrupts a step, Pi Bot checks the original workspace and records after wake and resumes once if it can. A decision card appears in the group when you need to check the previous outcome.
+- **Computer sleep**: During active local group work on AC power, b4dRoBot asks the computer to stay awake. Work can continue with the screen locked or off. If closing the lid or putting the computer to sleep interrupts a step, b4dRoBot checks the original workspace and records after wake and resumes once if it can. A decision card appears in the group when you need to check the previous outcome.
 - **Say it in the chat**: send "hold on" or "pause" to pause a group. "Go on" or "continue" resumes a paused group or shows where to see the status of a step waiting for a background command or automatic continuation. Only a message that is just that counts; a question or a message with other instructions goes to the coordinator as usual.
 - **Chat while paused**: ask members questions or edit files yourself; Bots answer only when you send a message or mention them. No new plan starts while the group is paused.
 - The **Pause automatic conversation** switch at the top of the chat and **Pause / Continue** on the phone are the same pause (see [11 · Phone app](11-phone-app.md#chats-tasks-and-approvals)).

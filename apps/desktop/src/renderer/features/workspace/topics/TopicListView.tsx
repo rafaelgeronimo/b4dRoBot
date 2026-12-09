@@ -1,7 +1,7 @@
-import { displayTopicTitle } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import { botPanelStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile, SegmentedControl, type Tone } from "@pibot/ui";
+import { displayTopicTitle } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { botPanelStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile, SegmentedControl, type Tone } from "@b4drobot/ui";
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -476,8 +476,8 @@ export function TopicListView<T extends TopicRow>({
       event.preventDefault();
       focusGlobalIndex(targetIndex, edge);
     };
-    node.addEventListener("pibot:focus-virtual-edge", handleVirtualEdge);
-    return () => node.removeEventListener("pibot:focus-virtual-edge", handleVirtualEdge);
+    node.addEventListener("b4drobot:focus-virtual-edge", handleVirtualEdge);
+    return () => node.removeEventListener("b4drobot:focus-virtual-edge", handleVirtualEdge);
   }, [totalCount, findNextTabbableGlobalIndex, focusGlobalIndex]);
 
   const handleListKeyDown = useCallback(

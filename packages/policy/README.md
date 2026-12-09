@@ -1,4 +1,4 @@
-# @pibot/policy
+# @b4drobot/policy
 
 权限裁决和命令事实分析的 Node 包，不依赖 Electron，也不导出 pi 类型。
 本包实现裁决、命令/路径事实、危险清单、grants 和样例脚本；不执行命令、写文件、联网或持久化审批。
@@ -36,7 +36,7 @@ policy.dispose();
 
 ## 样例核对
 
-`pnpm --filter @pibot/policy fixtures` 打印 `src/fixtures.ts` 聚合的383条样例（command-fixtures.ts原128条、review-fixtures.ts前轮39条、whitelist-fixtures.ts157条、boundary-fixtures.ts59条；含always档位、已有grant及注入darwin平台的字符串分析），核对程序/路径/联网/不完整/风险/裁决/记住资格，新样例还核对readonly/unknownOptions/reason/grantScope，支持注入多个工作位置和指定授权根，差异退出码1。使用注入FS，没有Vitest新用例或命令执行/网络；可传 `--resources-dir=<绝对目录>` 在新进程加载外部WASM。
+`pnpm --filter @b4drobot/policy fixtures` 打印 `src/fixtures.ts` 聚合的383条样例（command-fixtures.ts原128条、review-fixtures.ts前轮39条、whitelist-fixtures.ts157条、boundary-fixtures.ts59条；含always档位、已有grant及注入darwin平台的字符串分析），核对程序/路径/联网/不完整/风险/裁决/记住资格，新样例还核对readonly/unknownOptions/reason/grantScope，支持注入多个工作位置和指定授权根，差异退出码1。使用注入FS，没有Vitest新用例或命令执行/网络；可传 `--resources-dir=<绝对目录>` 在新进程加载外部WASM。
 
 Node26已取消TypeScript transform模式，protocol的参数属性不能直接strip执行；`scripts/fixtures.mjs` 用仅开发依赖 esbuild@0.28.2 的同步load hook保留源URL并转TS。该版本已存在于工作区锁文件，新增直接依赖不升级其他包；protocol/zod运行依赖用于共用设置类型和边界校验。
 

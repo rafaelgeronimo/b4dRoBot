@@ -4,16 +4,16 @@ import type {
   ChannelNotifyEvent,
   ChannelNotifySettings,
   ChannelPerson,
-} from "@pibot/channels-contract";
-import { DEFAULT_NOTIFY_EVENTS } from "@pibot/channels-contract";
+} from "@b4drobot/channels-contract";
+import { DEFAULT_NOTIFY_EVENTS } from "@b4drobot/channels-contract";
 import {
   Overlay,
   SettingsLinkRow,
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Switch } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "./channels.module.css";
 import { channelPersonName, channelPlatformApp } from "./names.ts";

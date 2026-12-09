@@ -1,7 +1,7 @@
 import { setTimeout as wait } from "node:timers/promises";
-import { AgentError } from "@pibot/agent";
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { BotsRepo } from "@pibot/storage";
+import { AgentError } from "@b4drobot/agent";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { BotsRepo } from "@b4drobot/storage";
 import { parseExtractionDraft } from "./memory-extraction.ts";
 import { memoryModelRoute } from "./memory-organization-model.ts";
 

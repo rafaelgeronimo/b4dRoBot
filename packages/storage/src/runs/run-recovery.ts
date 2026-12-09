@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type Run, RunSchema, WorkflowBudgetSchema } from "@pibot/protocol-base";
+import { type Run, RunSchema, WorkflowBudgetSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**

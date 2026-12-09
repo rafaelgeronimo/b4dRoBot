@@ -1,5 +1,5 @@
-import { hostPlatform, Overlay, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { hostPlatform, Overlay, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useState } from "react";
 import styles from "../agents/agents.module.css";
 

@@ -43,15 +43,15 @@ export function deriveRoomKey(shared: Uint8Array, rotation: Uint8Array) {
     sha256,
     requireBytes(shared, 32),
     requireBytes(rotation, 32),
-    utf8("pibot-room-key-v1"),
+    utf8("b4drobot-room-key-v1"),
     32,
   );
 }
 export function roomTicket(key: Uint8Array, period = roomPeriod()): RoomTicket {
   if (!Number.isSafeInteger(period) || period < 0) throw new LinkError("invalid_period");
-  const credential = hmac(sha256, requireBytes(key, 32), utf8(`pibot-room-access-v1:${period}`));
+  const credential = hmac(sha256, requireBytes(key, 32), utf8(`b4drobot-room-access-v1:${period}`));
   return {
-    roomId: base64url(sha256(concat(utf8(`pibot-room-v1:${period}:`), credential))),
+    roomId: base64url(sha256(concat(utf8(`b4drobot-room-v1:${period}:`), credential))),
     credential: base64url(credential),
     period,
   };
@@ -73,7 +73,7 @@ export function validateRoomTicket(value: unknown, now = Date.now()): RoomTicket
     !equal(
       unbase64(p.roomId, 32),
       sha256(
-        concat(utf8(`pibot-room-v1:${p.period}:`), requireBytes(unbase64(p.credential, 32), 32)),
+        concat(utf8(`b4drobot-room-v1:${p.period}:`), requireBytes(unbase64(p.credential, 32), 32)),
       ),
     )
   )
@@ -88,5 +88,5 @@ export function credentialMatches(actual: string, expected: string) {
   }
 }
 export function rateKey(ip: string) {
-  return base64url(sha256(utf8(`pibot-ip-v1:${ip}`)));
+  return base64url(sha256(utf8(`b4drobot-ip-v1:${ip}`)));
 }

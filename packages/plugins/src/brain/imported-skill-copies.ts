@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
 import { StringDecoder } from "node:string_decoder";
-import type { CapabilityContext, SkillsPort } from "@pibot/brain/kit";
+import type { CapabilityContext, SkillsPort } from "@b4drobot/brain/kit";
 import {
   ConnectorManifestSchema,
   IdSchema,
   RpcError,
   RpcErrorCodes,
   withProgressDeadline,
-} from "@pibot/plugins-contract/full";
-import { BotsRepo, GroupsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { BotsRepo, GroupsRepo, transaction } from "@b4drobot/storage";
 import {
   ImportedSkillCopiesRepo,
   type SkillCopyKey,

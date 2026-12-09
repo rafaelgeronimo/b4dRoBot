@@ -1,16 +1,16 @@
 // Resolve, create and register the work folder a source project goes to, within the write policy.
 import { mkdir, readdir, realpath, rmdir, stat } from "node:fs/promises";
 import { posix, win32 } from "node:path";
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   canonicalPath,
   directoryIdentity,
   matchesFileIdentity,
   sensitiveReadBoundary,
-} from "@pibot/execution";
-import type { ImportFolderTarget } from "@pibot/import-contract";
-import { nodeFileSystem, type Platform, protectedPaths } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
+} from "@b4drobot/execution";
+import type { ImportFolderTarget } from "@b4drobot/import-contract";
+import { nodeFileSystem, type Platform, protectedPaths } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
 import type { ImportProjects } from "../store/projects.ts";
 
 type Deps = CapabilityContext["local"]["deps"];
@@ -56,7 +56,7 @@ export function sameName(left: string, right: string) {
   return !!left && key(left) === key(right);
 }
 
-/** Refuses folders inside credential, system, AI-config or Pi Bot data trees. */
+/** Refuses folders inside credential, system, AI-config or b4dRoBot data trees. */
 export async function assertFolderAllowed(deps: Deps, path: string, signal: AbortSignal) {
   signal.throwIfAborted();
   const { platform, userHome, env, dataDir } = deps;

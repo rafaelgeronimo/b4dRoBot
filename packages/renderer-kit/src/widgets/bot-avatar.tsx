@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/protocol";
-import { Avatar, type AvatarProps } from "@pibot/ui";
+import type { Bot } from "@b4drobot/protocol";
+import { Avatar, type AvatarProps } from "@b4drobot/ui";
 
 export const avatarShapes = [
   "blob",
@@ -64,7 +64,7 @@ export function BotAvatar({
       {...props}
       image={bot?.avatarImage}
       {...botAvatarLook(bot, unknown)}
-      label={props.label ?? bot?.name ?? "Pi"}
+      label={props.label ?? bot?.name ?? "RoBot"}
     />
   );
 }

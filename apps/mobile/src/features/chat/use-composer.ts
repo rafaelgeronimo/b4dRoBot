@@ -1,5 +1,5 @@
-import { mentionOptions, mentionQuery, pickedMentions } from "@pibot/client-core";
-import { type Bot, type ChatAdditionMode, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { mentionOptions, mentionQuery, pickedMentions } from "@b4drobot/client-core";
+import { type Bot, type ChatAdditionMode, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 import { useMobileSelector, useRuntime } from "../../runtime/context.tsx";
 import { useAction } from "../../runtime/use-action.ts";

@@ -1,6 +1,6 @@
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
-import { createTranslator } from "@pibot/i18n";
-import type { ModelPreference } from "@pibot/protocol";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
+import { createTranslator } from "@b4drobot/i18n";
+import type { ModelPreference } from "@b4drobot/protocol";
 
 export async function readMediaModels(
   ctx: CapabilityContext,

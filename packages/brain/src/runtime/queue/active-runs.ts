@@ -1,4 +1,4 @@
-import type { RunsRepo } from "@pibot/storage";
+import type { RunsRepo } from "@b4drobot/storage";
 
 /** Project committed lifecycle facts, including routine parks and chat approval pauses. */
 export function createActiveRunStatus(

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { ReadMessagesSearchInput } from "@pibot/protocol-base";
+import type { ReadMessagesSearchInput } from "@b4drobot/protocol-base";
 import { readTransaction } from "../database/database.ts";
 import { ChatSearchIndex } from "./chat-search-index.ts";
 import { visibleImportedRows } from "./conversations.ts";

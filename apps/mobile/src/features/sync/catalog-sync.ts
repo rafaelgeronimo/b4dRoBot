@@ -1,4 +1,4 @@
-import { Methods } from "@pibot/protocol";
+import { Methods } from "@b4drobot/protocol";
 import { cachedRead } from "../../storage/cached-read.ts";
 import { writeSettingsCache } from "../../storage/settings-cache.ts";
 import type { MobileStorage } from "../../storage/state.ts";

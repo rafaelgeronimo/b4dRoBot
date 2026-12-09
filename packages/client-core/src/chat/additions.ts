@@ -4,7 +4,7 @@ import {
   chatAddition,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import type { ChatSession } from "./session.ts";
 import type { ChatRequestError } from "./types.ts";
 

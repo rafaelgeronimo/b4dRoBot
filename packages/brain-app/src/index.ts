@@ -1,17 +1,17 @@
-import { type BrainCapability, startBrain as startKernel } from "@pibot/brain";
-import { browserCapability } from "@pibot/browser/brain";
-import { type ChannelKernelPort, channelsCapability } from "@pibot/channels/brain";
-import { computerUseCapability } from "@pibot/computer-use/brain";
-import { credentialsCapability } from "@pibot/credentials/brain";
-import { externalAgentsCapability } from "@pibot/external-agents/brain";
-import { imagesCapability } from "@pibot/images/brain";
-import { importCapability } from "@pibot/import/brain";
-import { memoryCapability } from "@pibot/memory/brain";
-import { providersCapability } from "@pibot/models/brain";
-import { officeCapability } from "@pibot/office/brain";
-import { createOrchestrationFactory } from "@pibot/orchestration";
-import type { Plugin } from "@pibot/plugin-sdk";
-import { pluginsCapability } from "@pibot/plugins/brain";
+import { type BrainCapability, startBrain as startKernel } from "@b4drobot/brain";
+import { browserCapability } from "@b4drobot/browser/brain";
+import { type ChannelKernelPort, channelsCapability } from "@b4drobot/channels/brain";
+import { computerUseCapability } from "@b4drobot/computer-use/brain";
+import { credentialsCapability } from "@b4drobot/credentials/brain";
+import { externalAgentsCapability } from "@b4drobot/external-agents/brain";
+import { imagesCapability } from "@b4drobot/images/brain";
+import { importCapability } from "@b4drobot/import/brain";
+import { memoryCapability } from "@b4drobot/memory/brain";
+import { providersCapability } from "@b4drobot/models/brain";
+import { officeCapability } from "@b4drobot/office/brain";
+import { createOrchestrationFactory } from "@b4drobot/orchestration";
+import type { Plugin } from "@b4drobot/plugin-sdk";
+import { pluginsCapability } from "@b4drobot/plugins/brain";
 import {
   type CapabilityToolRegistry,
   capabilityToolGroups,
@@ -20,26 +20,26 @@ import {
   endpointCapabilityCatalog,
   InboxItemSchema,
   Methods,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   type RemoteKernelPort,
   type RemoteOptions,
   remoteCapability,
   remoteKernelBridge,
-} from "@pibot/remote/brain";
+} from "@b4drobot/remote/brain";
 import {
   type RoutineDevAdapter,
   type RoutineHostAdapter,
   routinesCapability,
-} from "@pibot/routines/brain";
-import { skillsCapability } from "@pibot/skills/brain";
-import { teamsCapability } from "@pibot/teams/brain";
-import { type VideoOptions, videosCapability } from "@pibot/videos/brain";
-import { workspacesCapability } from "@pibot/workspaces/brain";
+} from "@b4drobot/routines/brain";
+import { skillsCapability } from "@b4drobot/skills/brain";
+import { teamsCapability } from "@b4drobot/teams/brain";
+import { type VideoOptions, videosCapability } from "@b4drobot/videos/brain";
+import { workspacesCapability } from "@b4drobot/workspaces/brain";
 import { endpointCapability } from "./endpoints/capability.ts";
 
-export * from "@pibot/brain";
-export type { RoutineHostAdapter } from "@pibot/routines/brain";
+export * from "@b4drobot/brain";
+export type { RoutineHostAdapter } from "@b4drobot/routines/brain";
 
 /** Single product-owned registry shared by startup and development harnesses. */
 export const productCapabilityTools: CapabilityToolRegistry = {

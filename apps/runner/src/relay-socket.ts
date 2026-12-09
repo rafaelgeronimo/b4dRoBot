@@ -1,6 +1,6 @@
 import { isIP, type NetConnectOpts, connect as netConnect, type Socket } from "node:net";
 import { type ConnectionOptions, connect as tlsConnect } from "node:tls";
-import { type ConnectProgress, observeConnectSocket, type SocketConstructor } from "@pibot/link";
+import { type ConnectProgress, observeConnectSocket, type SocketConstructor } from "@b4drobot/link";
 import { WebSocket } from "ws";
 import { directProxy, type RunnerProxy } from "./proxy/route.ts";
 import { openTunnel, ProxyTunnelError } from "./proxy/tunnel.ts";

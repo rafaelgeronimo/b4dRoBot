@@ -1,26 +1,26 @@
 import { existsSync } from "node:fs";
 import { Worker } from "node:worker_threads";
-import type { ExtractedOffice } from "@pibot/brain/kit";
+import type { ExtractedOffice } from "@b4drobot/brain/kit";
 import {
   OfficeChangeItemSchema,
   OfficeRenderCheckSchema,
   OfficeStructurePageSchema,
   type OfficeStructureQuery,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type OfficeContent,
   OfficeContentSchema,
   type OfficeDecoded,
   type OfficeFormat,
   OfficePresentationLayoutsSchema,
-} from "@pibot/protocol-base/office-content";
+} from "@b4drobot/protocol-base/office-content";
 import {
   type OfficeOperation,
   type OfficeValidation,
   OfficeValidationSchema,
   type WordReviewPage,
   WordReviewPageSchema,
-} from "@pibot/protocol-base/office-ooxml";
+} from "@b4drobot/protocol-base/office-ooxml";
 import { z } from "zod";
 import { OfficeError, officeErrorCode } from "./errors.ts";
 
@@ -257,7 +257,7 @@ export class OfficeWorkers {
       bytes?: Uint8Array;
       files?: { name: string; text: string }[];
     };
-    diff?: { items: import("@pibot/protocol-base").OfficeChangeItem[]; omitted: number };
+    diff?: { items: import("@b4drobot/protocol-base").OfficeChangeItem[]; omitted: number };
     restored?: boolean;
     template?: TemplateSummary;
   }> {

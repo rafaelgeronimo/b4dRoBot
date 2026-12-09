@@ -13,10 +13,10 @@ await build({
   format: "esm",
   loader: { ".css": "text" },
   outfile: "node_modules/.cache/probe-background-owner-child.mjs",
-  define: { __PIBOT_DEV_BUILD__: "true" },
+  define: { __B4DROBOT_DEV_BUILD__: "true" },
   alias: {
     electron: "./scripts/probe-background-owner-electron.ts",
-    "@pibot/agent": "../../packages/agent/src/core/env.ts",
+    "@b4drobot/agent": "../../packages/agent/src/core/env.ts",
   },
   external: ["@earendil-works/*", "@anthropic-ai/*"],
   banner: {
@@ -26,7 +26,7 @@ await build({
     {
       name: "private-owner-post-spawn-failure",
       setup(builder) {
-        builder.onResolve({ filter: /^@pibot\/routines\/host\/dev$/ }, (args) => {
+        builder.onResolve({ filter: /^@b4drobot\/routines\/host\/dev$/ }, (args) => {
           if (args.importer.endsWith("/background-owner.ts"))
             return { path: resolve("scripts/probe-background-owner-dev.ts") };
         });

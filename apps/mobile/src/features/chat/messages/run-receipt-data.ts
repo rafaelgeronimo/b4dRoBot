@@ -1,4 +1,4 @@
-import { Methods } from "@pibot/protocol";
+import { Methods } from "@b4drobot/protocol";
 import { useRuntime } from "../../../runtime/context.tsx";
 import { useCachedValue } from "../../../runtime/use-cached-value.ts";
 

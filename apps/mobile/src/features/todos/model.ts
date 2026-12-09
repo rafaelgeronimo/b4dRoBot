@@ -1,5 +1,5 @@
-import { Methods } from "@pibot/protocol";
-import { IdSchema, PersonalTodoSchema } from "@pibot/protocol-base";
+import { Methods } from "@b4drobot/protocol";
+import { IdSchema, PersonalTodoSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**

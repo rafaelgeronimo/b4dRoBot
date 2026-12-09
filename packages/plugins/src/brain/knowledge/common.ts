@@ -3,9 +3,13 @@
  * answer markers, and the small helpers that both the executors and the prepare phase use.
  */
 import type { DatabaseSync } from "node:sqlite";
-import type { LocalService, ToolExecutor, ToolRunContext } from "@pibot/brain/kit";
-import { ConnectorToolError } from "@pibot/brain/kit";
-import { type KnowledgeConfig, type KnowledgeSource, RpcError } from "@pibot/plugins-contract/full";
+import type { LocalService, ToolExecutor, ToolRunContext } from "@b4drobot/brain/kit";
+import { ConnectorToolError } from "@b4drobot/brain/kit";
+import {
+  type KnowledgeConfig,
+  type KnowledgeSource,
+  RpcError,
+} from "@b4drobot/plugins-contract/full";
 import type { ConnectorsRepo, KnowledgeRepo } from "../../store/index.ts";
 import type { ConnectorService } from "../service/connector-service.ts";
 

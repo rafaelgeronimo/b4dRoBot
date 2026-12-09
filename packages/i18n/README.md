@@ -1,9 +1,9 @@
-# @pibot/i18n
+# @b4drobot/i18n
 
 纯 TypeScript 字符串表，无 React、Electron 或浏览器依赖。`zh` 定义扁平键集合；`en` 通过 `satisfies TranslationTable` 同时拒绝缺键和多键。
 
 ```ts
-import { createTranslator, resolveLanguage, t } from "@pibot/i18n";
+import { createTranslator, resolveLanguage, t } from "@b4drobot/i18n";
 
 const language = resolveLanguage("system", "zh-CN");
 const translate = createTranslator(language);

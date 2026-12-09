@@ -1,8 +1,8 @@
-import type { ChangesPort, WorkspaceLocal as LocalService } from "@pibot/brain/kit";
-import { createGitReader, type GitReader } from "@pibot/execution";
-import type { OfficeComparePort } from "@pibot/office-contract";
-import type { ChangesTarget, MethodParams } from "@pibot/workspaces-contract/full";
-import { GeneratedCommitMessageSchema } from "@pibot/workspaces-contract/full";
+import type { ChangesPort, WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
+import { createGitReader, type GitReader } from "@b4drobot/execution";
+import type { OfficeComparePort } from "@b4drobot/office-contract";
+import type { ChangesTarget, MethodParams } from "@b4drobot/workspaces-contract/full";
+import { GeneratedCommitMessageSchema } from "@b4drobot/workspaces-contract/full";
 import { type ChangesScope, changesError, resolveChangesScope } from "./changes-scope.ts";
 import { watchChanges } from "./changes-watch.ts";
 import type { LineStats, StatusEntry } from "./git/changes-git.ts";
@@ -56,11 +56,11 @@ export class ChangesService {
     allows(scope: ChangesScope, signal: AbortSignal): Promise<boolean>;
     write(
       scope: ChangesScope,
-      operations: import("@pibot/execution").GitWriteOperation[],
+      operations: import("@b4drobot/execution").GitWriteOperation[],
       signal: AbortSignal,
     ): Promise<
       Pick<
-        import("@pibot/execution").CommandResult,
+        import("@b4drobot/execution").CommandResult,
         "exitCode" | "durationMs" | "timedOut" | "stopped"
       >
     >;

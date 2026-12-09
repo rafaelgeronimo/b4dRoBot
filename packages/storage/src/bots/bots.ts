@@ -8,7 +8,7 @@ import {
   freeBotName,
   type Page,
   PageSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { type CleanupManifest, deleteConversations } from "../database/cleanup.ts";
 import { transaction } from "../database/database.ts";
 import { readPage } from "../database/paging.ts";
@@ -272,7 +272,7 @@ export class BotsRepo {
       // Persona text belongs to brain; store only supplies the specified persistence defaults.
       return this.insert(
         {
-          name: "Pi",
+          name: "RoBot",
           isMain: true,
           avatarShape: "blob",
           avatarColor: "violet",

@@ -1,5 +1,5 @@
-import type { ScopedGoogleCompat } from "@pibot/browser-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
+import type { ScopedGoogleCompat } from "@b4drobot/browser-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Scope identity is checked on replies and events, so a group never adopts a member's setting. */

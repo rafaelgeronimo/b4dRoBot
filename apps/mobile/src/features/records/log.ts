@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { z } from "zod";
 import type { FileCache } from "../../storage/file-cache.ts";
 import type { Caller } from "../chat/controls/scope.ts";

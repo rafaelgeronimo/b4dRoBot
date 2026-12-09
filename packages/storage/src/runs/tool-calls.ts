@@ -8,7 +8,7 @@ import {
   ToolCallRecordSchema,
   type ToolPerformance,
   ToolPerformanceSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { defined } from "../database/paging.ts";
 import { RunEventsRepo } from "./run-events.ts";

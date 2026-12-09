@@ -1,6 +1,6 @@
-import type { CapabilityContext } from "@pibot/brain/kit";
-import { dispatchModelProblem, dispatchThinkingLevel } from "@pibot/brain/kit";
-import { createTranslator } from "@pibot/i18n";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
+import { dispatchModelProblem, dispatchThinkingLevel } from "@b4drobot/brain/kit";
+import { createTranslator } from "@b4drobot/i18n";
 import type {
   ApprovalFact,
   Bot,
@@ -9,9 +9,9 @@ import type {
   DispatchModelReason,
   DispatchModelRoute,
   ModelOverride,
-} from "@pibot/protocol";
-import { DispatchModelRoutesRepo } from "@pibot/storage";
-import type { piManagerTools } from "@pibot/teams-contract";
+} from "@b4drobot/protocol";
+import { DispatchModelRoutesRepo } from "@b4drobot/storage";
+import type { piManagerTools } from "@b4drobot/teams-contract";
 import { findBot, findGroup, oneLine, say } from "./lookup.ts";
 
 export type DispatchArgs =
@@ -132,7 +132,7 @@ export function recordDispatchModels(
       botId: bot.id,
       runId: piRunId,
       kind: "pi.dispatch_model",
-      summary: "Pi selected a dispatch model / Pi 已选择派发模型",
+      summary: "RoBot selected a dispatch model / RoBot 已选择派发模型",
       detail: {
         actor: "automatic",
         reasonCode: "selected",

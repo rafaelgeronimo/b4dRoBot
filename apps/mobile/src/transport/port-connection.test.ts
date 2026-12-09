@@ -1,5 +1,5 @@
 import { MessageChannel, type MessagePort } from "node:worker_threads";
-import { createPeer, Methods, type Port } from "@pibot/protocol";
+import { createPeer, Methods, type Port } from "@b4drobot/protocol";
 import { expect, it } from "vitest";
 import { z } from "zod";
 import { portConnection } from "./port-connection.ts";

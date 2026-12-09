@@ -116,7 +116,7 @@ export class BrowserWindow extends EventEmitter {
     this.emit("closed");
   }
   async loadFile() {
-    ipcMain.emit("pibot:renderer-ready", {
+    ipcMain.emit("b4drobot:renderer-ready", {
       sender: this.webContents,
       senderFrame: this.webContents.mainFrame,
     });

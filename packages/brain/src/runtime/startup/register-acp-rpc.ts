@@ -5,8 +5,8 @@ import {
   type Peer,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import type { AuditRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { AuditRepo, BotsRepo } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { BrainRedactor } from "../../core/privacy.ts";
 

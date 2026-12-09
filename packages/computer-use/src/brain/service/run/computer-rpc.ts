@@ -1,11 +1,11 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
 import {
   type ComputerPermissions,
   type ComputerStatus,
   RpcError,
   RpcErrorCodes,
   sameAppId,
-} from "@pibot/computer-use-contract/full";
+} from "@b4drobot/computer-use-contract/full";
 import {
   AppBlocklistRepo,
   ApprovalsRepo,
@@ -16,7 +16,7 @@ import {
   GroupComputerAlwaysRepo,
   GroupsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ComputerContext } from "../../context.ts";
 
 const HOST_TIMEOUT_MS = 15_000;

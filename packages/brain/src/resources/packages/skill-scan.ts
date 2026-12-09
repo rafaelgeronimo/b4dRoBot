@@ -1,9 +1,9 @@
 import { constants } from "node:fs";
 import { mkdir, open } from "node:fs/promises";
 import { basename, dirname, extname } from "node:path";
-import { isSafeSecretEnvName } from "@pibot/execution";
-import { scriptLanguage } from "@pibot/policy";
-import { envExampleFilter, SKILL_BODY_MAX_BYTES } from "@pibot/protocol-base";
+import { isSafeSecretEnvName } from "@b4drobot/execution";
+import { scriptLanguage } from "@b4drobot/policy";
+import { envExampleFilter, SKILL_BODY_MAX_BYTES } from "@b4drobot/protocol-base";
 import { PackageError, scriptLike, textOf } from "./skill-package.ts";
 import { detectRuntimeRequirements, RUNTIME_MANIFEST_MAX_BYTES } from "./skill-runtime.ts";
 import {

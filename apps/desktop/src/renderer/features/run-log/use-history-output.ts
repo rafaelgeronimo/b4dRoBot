@@ -1,5 +1,5 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import type { Peer } from "@pibot/renderer-kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import { logRpc } from "./use-log.ts";
 export function useHistoryOutput(

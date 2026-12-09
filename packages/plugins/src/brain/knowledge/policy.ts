@@ -3,8 +3,8 @@
  * connection call it is before the tool runs, and the ids that were judged travel back to the
  * executor (KB-11).
  */
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { connectorCallRequest, type PolicyRequest } from "@pibot/policy";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import { connectorCallRequest, type PolicyRequest } from "@b4drobot/policy";
 import type { KnowledgePrepared } from "./access.ts";
 import { type KnowledgeToolDeps, selectSources } from "./common.ts";
 import { READ_TOOLS, SEARCH_TOOLS } from "./notion.ts";

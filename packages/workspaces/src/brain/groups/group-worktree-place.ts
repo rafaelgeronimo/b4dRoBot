@@ -1,9 +1,9 @@
-import type { ToolRunContext } from "@pibot/brain/kit";
-import { workspaceBoundary } from "@pibot/brain/kit";
-import { isManagedFolderRepository } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import type { ManagedRecord } from "@pibot/storage";
-import { type Group, RpcError } from "@pibot/workspaces-contract/full";
+import type { ToolRunContext } from "@b4drobot/brain/kit";
+import { workspaceBoundary } from "@b4drobot/brain/kit";
+import { isManagedFolderRepository } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import type { ManagedRecord } from "@b4drobot/storage";
+import { type Group, RpcError } from "@b4drobot/workspaces-contract/full";
 import { groupWorkplace } from "../runtime.ts";
 import type { GroupMemberWorktrees } from "./group-member-worktrees.ts";
 import type { WorktreeHost } from "./group-worktree-host.ts";
@@ -83,7 +83,7 @@ export async function resolveMemberWorkplace(
     if (place?.boundary.conflict !== "none") fail("group_workspace_readonly");
     return { ...place, worktree };
   }
-  // A plan step on a non-Git folder branches from Pi Bot's repository inside that folder: the
+  // A plan step on a non-Git folder branches from b4dRoBot's repository inside that folder: the
   // repository is the one read-only source around the tree, so the folder itself (which also
   // contains the tree) is left out. Its files are in the repository copy.
   const managed = isManagedFolderRepository(baseline.boundary.primaryPath, tree.sourcePath);

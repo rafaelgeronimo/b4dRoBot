@@ -1,7 +1,7 @@
 import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { basename, isAbsolute, join } from "node:path";
-import type { KnowledgeDetection, KnowledgeVault } from "@pibot/plugins-contract/full";
+import type { KnowledgeDetection, KnowledgeVault } from "@b4drobot/plugins-contract/full";
 
 /** Obsidian's own list; it holds vault entries, never note content, and stays small. */
 const MAX_CONFIG_BYTES = 1024 * 1024;

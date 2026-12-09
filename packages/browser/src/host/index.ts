@@ -1,7 +1,12 @@
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { browserProfileKey, IdSchema, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import {
+  browserProfileKey,
+  IdSchema,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/browser-contract/full";
 import { BotBrowser, type BrowserPool } from "./bot-browser.ts";
 import type { BrowserPlatform } from "./platform.ts";
 import { SLEEP_FILE } from "./sleep.ts";
@@ -19,7 +24,7 @@ export const MAX_BOTS_WITH_PAGES = 3;
 
 /**
  * Sites treat the Electron/app tokens as an unknown browser; present plain Chromium. The app
- * token is the name without spaces ("PiBotDev/0.0.0" for "Pi Bot Dev" was once left in),
+ * token is the name without spaces ("B4dRoBotDev/0.0.0" for "b4dRoBot Dev" was once left in),
  * so drop whatever sits between the engine and the Chrome token instead of matching the name.
  */
 function chromiumUserAgent(app: BrowserPlatform["app"]) {

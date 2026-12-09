@@ -3,7 +3,7 @@ index 9a16855dff76efea64af8516a38d079c105a2ffb..2e5586f835e04a10bed8b1727e9afa1d
 --- a/dist/sandbox/linux-sandbox-utils.d.ts
 +++ b/dist/sandbox/linux-sandbox-utils.d.ts
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  import type { ChildProcess } from 'node:child_process';
  import { type RipgrepConfig } from '../utils/ripgrep.js';
  import type { FsReadRestrictionConfig, FsWriteRestrictionConfig } from './sandbox-schemas.js';
@@ -29,7 +29,7 @@ index b3acba671fe6356ad5d9e187ca13753f345f931b..f3a0b86c1f07684527fee838cf1c4c23
 --- a/dist/sandbox/linux-sandbox-utils.js
 +++ b/dist/sandbox/linux-sandbox-utils.js
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  import { quote } from '../utils/shell-quote.js';
  import { logForDebugging } from '../utils/debug.js';
  import { realPathOf, wayTo } from '../utils/real-path.js';
@@ -79,7 +79,7 @@ index b3acba671fe6356ad5d9e187ca13753f345f931b..f3a0b86c1f07684527fee838cf1c4c23
              ...iglobArgs,
 -            '-g',
 -            '!**/node_modules/**',
-+            // Pi Bot patch: dependency folders are pruned whole. Upstream's
++            // b4dRoBot patch: dependency folders are pruned whole. Upstream's
 +            // `!**/node_modules/**` loses to the case-insensitive --iglob names for a file
 +            // directly inside the folder (node_modules/.bashrc); excluding the folder's own path
 +            // keeps ripgrep from descending at all.
@@ -141,7 +141,7 @@ index 8af5e03041b27d060b0027278fb0567745b06f2f..c2a19594484cc778c28a5a06c916367b
 --- a/dist/sandbox/macos-sandbox-utils.d.ts
 +++ b/dist/sandbox/macos-sandbox-utils.d.ts
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  import type { FsReadRestrictionConfig, FsWriteRestrictionConfig } from './sandbox-schemas.js';
  import type { IgnoreViolationsConfig } from './sandbox-config.js';
  export interface MacOSSandboxParams {
@@ -149,7 +149,7 @@ index 8af5e03041b27d060b0027278fb0567745b06f2f..c2a19594484cc778c28a5a06c916367b
      /** Path to the JVM proxy agent jar; injected via JAVA_TOOL_OPTIONS. */
      javaAgentJarPath?: string;
      allowUnixSockets?: string[];
-+    /** Pi Bot patch: loopback ports the command may connect to. */
++    /** b4dRoBot patch: loopback ports the command may connect to. */
 +    allowLoopbackPorts?: number[];
      allowAllUnixSockets?: boolean;
      allowLocalBinding?: boolean;
@@ -188,7 +188,7 @@ index 0e598b612d84d24b09ec2ab0d7ccc9b009c9457b..2c3339c288df6729c18be3b97ca24e99
 --- a/dist/sandbox/macos-sandbox-utils.js
 +++ b/dist/sandbox/macos-sandbox-utils.js
 @@ -1,10 +1,11 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  import { quote } from '../utils/shell-quote.js';
  import { spawn } from 'child_process';
  import * as path from 'path';
@@ -210,7 +210,7 @@ index 0e598b612d84d24b09ec2ab0d7ccc9b009c9457b..2c3339c288df6729c18be3b97ca24e99
      const entries = [];
      const literal = (relativePath) => toLiteralPathEntry(path.resolve(cwd, relativePath));
      const beneathCwd = (pattern) => anchoredGlobEntry(cwd, pattern);
-+    // Pi Bot patch: the subtree rules below spare a name that lies inside a dependency
++    // b4dRoBot patch: the subtree rules below spare a name that lies inside a dependency
 +    // folder (the dependency folder comes before the name, never after it).
 +    const dependencies = DEPENDENCY_DIRECTORIES.map(escapeRegexLiteral).join('|');
 +    const beneathCwdOutsideDependencies = (pattern, name, subtree) => ({
@@ -247,7 +247,7 @@ index 0e598b612d84d24b09ec2ab0d7ccc9b009c9457b..2c3339c288df6729c18be3b97ca24e99
          : `(subpath ${escapePath(entry.path)})`;
 +    return carveFilter(filter, [
 +        ...(entry.manifestWriteRoots ?? []).map(root => `(subpath ${escapePath(root)})`),
-+        // Pi Bot patch: only ever narrows a mandatory deny.
++        // b4dRoBot patch: only ever narrows a mandatory deny.
 +        ...(entry.dependencyCarve ? [`(regex ${escapePath(entry.dependencyCarve)})`] : []),
 +    ]);
  }
@@ -302,7 +302,7 @@ index 0e598b612d84d24b09ec2ab0d7ccc9b009c9457b..2c3339c288df6729c18be3b97ca24e99
              profile.push('(allow network-inbound (local ip "*:*"))');
              profile.push('(allow network-outbound (remote ip "localhost:*"))');
          }
-+        // Pi Bot patch: connect to these loopback ports only (adb, Docker, a local
++        // b4dRoBot patch: connect to these loopback ports only (adb, Docker, a local
 +        // database); no bind/inbound, and every other loopback port stays denied.
 +        for (const port of allowLoopbackPorts ?? []) {
 +            if (!Number.isInteger(port) || port < 1 || port > 65535)
@@ -362,7 +362,7 @@ index 6a929a0f27b9a4a079766d1f8744eaf5bd992a9c..c4f85138664ab8cc6e5215ed5b92204b
 --- a/dist/sandbox/sandbox-config.d.ts
 +++ b/dist/sandbox/sandbox-config.d.ts
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  /**
   * Configuration for Sandbox Runtime
   * This is the main configuration interface that consumers pass to SandboxManager.initialize()
@@ -531,7 +531,7 @@ index 76b00b1dc82a2d42a451a9f58068cbbd5e68da75..48c58789df5f0c0ab9eaa80a24debc82
 --- a/dist/sandbox/sandbox-config.js
 +++ b/dist/sandbox/sandbox-config.js
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  /**
   * Configuration for Sandbox Runtime
   * This is the main configuration interface that consumers pass to SandboxManager.initialize()
@@ -542,7 +542,7 @@ index 76b00b1dc82a2d42a451a9f58068cbbd5e68da75..48c58789df5f0c0ab9eaa80a24debc82
 +    allowLoopbackPorts: z
 +        .array(z.number().int().min(1).max(65535))
 +        .optional()
-+        .describe('Pi Bot patch, macOS only: loopback ports (127.0.0.1 / ::1) the command may connect to.'),
++        .describe('b4dRoBot patch, macOS only: loopback ports (127.0.0.1 / ::1) the command may connect to.'),
      allowAllUnixSockets: z
          .boolean()
          .optional()
@@ -563,7 +563,7 @@ index d475e55977bf54a2fe00a0c6aba38313761d55aa..37975a274e42f8f2d419ec42f0f986c1
 --- a/dist/sandbox/sandbox-manager.js
 +++ b/dist/sandbox/sandbox-manager.js
 @@ -1,3 +1,4 @@
-+// Modified for Pi Bot: scoped .gitmodules exceptions; all other sandbox rules retained.
++// Modified for b4dRoBot: scoped .gitmodules exceptions; all other sandbox rules retained.
  import { hasNameReading, literalReadLists, literalWriteLists, reExposedBy, readRulesOf, samePathEntries, spelledOf, withOtherReadings, writeRootsOf, } from './path-entries.js';
  import { createHttpProxyServer } from './http-proxy.js';
  import { assertTlsTerminationSupported } from './emitted-connection.js';
@@ -660,7 +660,7 @@ index 80ae1fd68b53f1dfb216eda78e42dbff085fbc6a..88793e8ac1a70635c310c42d21f281b0
   * Dangerous directories that should be protected from writes.
   * These directories contain sensitive configuration or executable files.
   */
-+/** Pi Bot patch: names beneath which the dangerous names are writable. */
++/** b4dRoBot patch: names beneath which the dangerous names are writable. */
 +export declare const DEPENDENCY_DIRECTORIES: string[];
  export declare const DANGEROUS_DIRECTORIES: readonly [".git", ".vscode", ".idea"];
  /**
@@ -674,7 +674,7 @@ index f2f122821ae19cc7d705f13eba853ed4d47f30dd..da40122e0d68c0d1e2e525ed577a8762
   */
  export const DANGEROUS_DIRECTORIES = ['.git', '.vscode', '.idea'];
 +/**
-+ * Pi Bot patch: dependency folders. Packages ship editor and shell config names
++ * b4dRoBot patch: dependency folders. Packages ship editor and shell config names
 + * (.vscode, .github, .idea, .bashrc) that no editor or shell runs from there, so the dangerous
 + * file and directory names are writable beneath these names below the working directory. Git
 + * hooks and config stay protected on macOS; Linux keeps upstream's whole-folder exclusion.

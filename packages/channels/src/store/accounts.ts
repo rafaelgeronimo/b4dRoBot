@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import { transaction } from "@pibot/storage";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import { transaction } from "@b4drobot/storage";
 import { type Row, text } from "./rows.ts";
 
 export interface ChannelAccountRecord {
@@ -39,7 +39,7 @@ export class ChannelAccountsRepo {
     const row = this.db.prepare("SELECT * FROM channel_accounts WHERE platform = ?").get(platform);
     return row ? record(row as Row) : undefined;
   }
-  /** Reconnecting a platform keeps its people and chat mappings (one Pi per platform). */
+  /** Reconnecting a platform keeps its people and chat mappings (one RoBot per platform). */
   upsert(platform: ChannelPlatform, label: string | null, platformAccountId?: string) {
     return transaction(this.db, () => {
       const existing = this.byPlatform(platform);
@@ -118,7 +118,7 @@ export class ChannelAccountsRepo {
   setCursor(id: string, cursor: string | null) {
     this.db.prepare("UPDATE channel_accounts SET cursor = ? WHERE id = ?").run(cursor, id);
   }
-  /** Cascades to people, pairings and chat mappings; Pi Bot conversations are not touched. */
+  /** Cascades to people, pairings and chat mappings; b4dRoBot conversations are not touched. */
   remove(id: string) {
     this.db.prepare("DELETE FROM channel_accounts WHERE id = ?").run(id);
   }

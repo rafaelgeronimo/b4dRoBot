@@ -1,4 +1,4 @@
-import { IMAGE_LIMIT, type ImageContent } from "@pibot/protocol-base";
+import { IMAGE_LIMIT, type ImageContent } from "@b4drobot/protocol-base";
 import { AgentError } from "../core/errors.ts";
 import type { ImageUrlFetch } from "../core/types.ts";
 import { boundedBody, checkedImage } from "./image-response.ts";

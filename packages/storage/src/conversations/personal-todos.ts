@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { type PersonalTodo, PersonalTodoSchema } from "@pibot/protocol-base";
+import { type PersonalTodo, PersonalTodoSchema } from "@b4drobot/protocol-base";
 import { inboxOrigin } from "./inbox-origin.ts";
 
 const columns =

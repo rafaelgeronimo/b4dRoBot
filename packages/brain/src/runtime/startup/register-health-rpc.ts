@@ -6,8 +6,8 @@ import {
   RpcError,
   RpcErrorCodes,
   type RuntimeHealth,
-} from "@pibot/protocol-base";
-import type { AuditRepo, BotsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { AuditRepo, BotsRepo } from "@b4drobot/storage";
 import type { ChatService } from "../../conversations/chat/chat.ts";
 import { abortable } from "../../core/abort.ts";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
@@ -27,7 +27,7 @@ interface StartupContext {
   peer: ReturnType<typeof createPeer<typeof KernelMethods, typeof KernelEvents>>;
   clientChange: Promise<void>;
   bots: BotsRepo;
-  logger: import("@pibot/observability").Logger;
+  logger: import("@b4drobot/observability").Logger;
   audit: AuditRepo;
 }
 export function registerHealthRpc(ctx: StartupContext) {

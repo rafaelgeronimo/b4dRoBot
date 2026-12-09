@@ -4,19 +4,19 @@ import type { PolicyTrace } from "./explain.ts";
 import { effectiveLevel } from "./levels.ts";
 import type { EvaluationInput, PolicyResult } from "./types.ts";
 
-/** A destructive repair: its card shows whatever Pi's level or the conversation's YOLO say. */
+/** A destructive repair: its card shows whatever RoBot's level or the conversation's YOLO say. */
 export const PI_REPAIR_CONFIRM = "pi_repair_confirm";
-/** Pi's remembered "always" predates the auto-approve choice: one more card offers it. */
+/** RoBot's remembered "always" predates the auto-approve choice: one more card offers it. */
 export const DISPATCH_AUTO_APPROVE_OFFER = "dispatch_auto_approve_offer";
 export const ACP_CREATE_CONFIRM = "acp_create_confirm";
 
 /**
- * The default Pi manages Bots and groups and hands work to them (owner decision 2026-11-24), and
+ * The default RoBot manages Bots and groups and hands work to them (owner decision 2026-11-24), and
  * checks for and repairs stuck Bots and groups (owner decision 2026-11-25).
- * Only a call the kernel marked `mainDirect` (Pi's own direct chat, typed by the person on this
+ * Only a call the kernel marked `mainDirect` (RoBot's own direct chat, typed by the person on this
  * computer) gets past the first step; every other caller is refused whatever its levels say.
- * Pi's own level then decides (never / ask / always). Listing reads names and states only and
- * needs no card. "Remember" on a card sets Pi's level to always, which the brain does; no grant
+ * RoBot's own level then decides (never / ask / always). Listing reads names and states only and
+ * needs no card. "Remember" on a card sets RoBot's level to always, which the brain does; no grant
  * is created. What the receiving Bot then does is judged under its own permissions.
  */
 export function piManagerPolicy(input: EvaluationInput, trace: PolicyTrace): PolicyResult {

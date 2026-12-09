@@ -1,4 +1,4 @@
-import type { AuditEntry, RoutineHistoryView } from "@pibot/protocol";
+import type { AuditEntry, RoutineHistoryView } from "@b4drobot/protocol";
 
 export type ActivityEntry =
   | { type: "audit"; id: string; at: string; botId: string; entry: AuditEntry }

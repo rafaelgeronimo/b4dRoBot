@@ -1,7 +1,7 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { approvalStyles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
-import type { GitSetupStatus } from "@pibot/workspaces-contract";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { approvalStyles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
+import type { GitSetupStatus } from "@b4drobot/workspaces-contract";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./git-install.module.css";
 
@@ -42,9 +42,9 @@ function WithCommand({ text, command }: { text: string; command: string }) {
 }
 
 /**
- * 「Pi Bot 需要安装 Git」 (maintainers 2026-11-21), shown only where a feature just needed Git: a
+ * 「b4dRoBot 需要安装 Git」 (maintainers 2026-11-21), shown only where a feature just needed Git: a
  * group plan whose parallel steps had to take turns ("parallel") and the changes panel or its
- * commit ("changes"). macOS and Linux only; on Windows (Git ships with Pi Bot) the brain answers
+ * commit ("changes"). macOS and Linux only; on Windows (Git ships with b4dRoBot) the brain answers
  * "unsupported" and the changes panel points to the official download. The click on 「安装」 is
  * the confirmation.
  */

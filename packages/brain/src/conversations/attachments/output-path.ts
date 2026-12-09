@@ -84,7 +84,7 @@ export function isOutputDeliverable(path: string, roots: readonly string[]): boo
     if (!part || part === ".." || part.startsWith(`..${sep}`) || isAbsolute(part)) return false;
     const segments = part.split(sep);
     if (segments.includes(".cache")) return false;
-    const folder = segments.indexOf(".pibot");
+    const folder = segments.indexOf(".b4drobot");
     return folder >= 0 && segments[folder + 1] === "out" && segments.length > folder + 2;
   });
 }

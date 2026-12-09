@@ -1,5 +1,5 @@
-import { createTranslator } from "@pibot/i18n";
-import { isPiManagerCategory } from "@pibot/protocol-base";
+import { createTranslator } from "@b4drobot/i18n";
+import { isPiManagerCategory } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** The parts of an approval that decide whether, and what, "always allow" remembers. */

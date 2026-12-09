@@ -4,28 +4,28 @@ import type {
   StepKeep,
   StepWorkspaceFallback,
   ToolRunContext,
-} from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 import {
   createGitReader,
   createManagedFolders,
   createManagedGit,
   isManagedFolderRepository,
-} from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
+} from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
 import {
   actualRootReferences,
   type GroupMemberWorkspace,
   GroupMemberWorkspacesRepo,
   type ManagedRecord,
   ManagedWorktreesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import {
   type Group,
   RpcError,
   type Run,
   type WorkspaceSnapshot,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import { isManagedCleanupFailure } from "../managed/managed-failure.ts";
 import { groupWorkplace } from "../runtime.ts";
 import {
@@ -58,7 +58,7 @@ export class GroupMemberWorktrees {
   readonly git;
   readonly localHost: WorktreeHost;
   readonly reader;
-  /** Pi Bot's own repositories for plan folders that are not usable Git repositories. */
+  /** b4dRoBot's own repositories for plan folders that are not usable Git repositories. */
   readonly folders;
   private readonly stop = new AbortController();
   readonly active = new Map<string, Active>();
@@ -183,7 +183,7 @@ export class GroupMemberWorktrees {
     const primary = group.folders?.find((f) => f.id === group.primaryFolderId);
     if (
       !primary ||
-      // A plan step on a non-Git folder integrates into Pi Bot's repository inside that folder.
+      // A plan step on a non-Git folder integrates into b4dRoBot's repository inside that folder.
       (primary.path !== member.integrationPath &&
         !isManagedFolderRepository(primary.path, member.integrationPath)) ||
       (group.workspaceRevision ?? 0) !== member.workspaceRevision
@@ -427,7 +427,7 @@ export class GroupMemberWorktrees {
         this.pending.delete(id);
         continue;
       }
-      // A plan step's tree sits under its folder's .pibot/wt; the Bot workspace that contains that
+      // A plan step's tree sits under its folder's .b4drobot/wt; the Bot workspace that contains that
       // folder does not hold it, the same rule the step merge applies.
       const planStep = await isPlanStepWorkspace(this.service.deps.local, active.member.taskId);
       if (this.pendingResources(active.member, active.tree, planStep)) continue;
@@ -468,7 +468,7 @@ export class GroupMemberWorktrees {
       tree.path,
       local.deps.platform,
       local.deps.dataDir,
-      // Pi Bot's folder repository is never a workspace itself; the folder holding it is.
+      // b4dRoBot's folder repository is never a workspace itself; the folder holding it is.
       stepWorkspaceRoot(this, member)?.primary ?? tree.sourcePath,
       planStep,
     );

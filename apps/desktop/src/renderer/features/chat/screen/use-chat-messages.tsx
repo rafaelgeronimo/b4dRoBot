@@ -1,4 +1,4 @@
-import { type ChatAdditionMode, chatReplyTo, type Message } from "@pibot/protocol";
+import { type ChatAdditionMode, chatReplyTo, type Message } from "@b4drobot/protocol";
 import { type ReactNode, useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { AdditionStatus } from "../composer/SendOptions.tsx";
 import { useMessageFocus } from "../messages/use-message-focus.ts";

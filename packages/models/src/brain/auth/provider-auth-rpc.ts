@@ -1,5 +1,5 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/models-contract/full";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/models-contract/full";
 import type { ProviderAuth } from "./provider-auth.ts";
 
 export function registerProviderAuthRpc(handle: RegisterRpc, auth: ProviderAuth) {

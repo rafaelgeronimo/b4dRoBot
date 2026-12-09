@@ -1,6 +1,6 @@
-import type { Group } from "@pibot/protocol";
-import { useAction, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { Group } from "@b4drobot/protocol";
+import { useAction, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import archive from "../../sidebar/sidebar.module.css";
 import { DeleteConversationDialog } from "../topics/DeleteConversationDialog.tsx";

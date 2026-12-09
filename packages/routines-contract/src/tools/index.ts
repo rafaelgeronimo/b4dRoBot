@@ -1,4 +1,4 @@
-import type { CapabilityToolGroup, CapabilityToolSpec } from "@pibot/protocol-base";
+import type { CapabilityToolGroup, CapabilityToolSpec } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { RoutineProposeInputSchema } from "../proposals/propose.ts";
 import { RoutineQueryInputSchema } from "../views/query.ts";

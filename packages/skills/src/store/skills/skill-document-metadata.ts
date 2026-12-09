@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type SkillDocument, SkillDocumentSchema } from "@pibot/skills-contract/full";
+import { type SkillDocument, SkillDocumentSchema } from "@b4drobot/skills-contract/full";
 import { type SkillUpdateScope, updateKey } from "./skill-updates.ts";
 
 const MetadataSchema = SkillDocumentSchema.omit({ name: true, description: true, body: true });

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type Memory, MemorySchema } from "@pibot/protocol-base";
+import { type Memory, MemorySchema } from "@b4drobot/protocol-base";
 
 const content = MemorySchema.pick({ text: true, why: true, how: true }).strip();
 const sourceRevision = MemorySchema.pick({

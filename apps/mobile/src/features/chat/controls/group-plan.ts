@@ -1,5 +1,5 @@
-import type { GroupPlanCard, GroupPlanProgress, GroupTask } from "@pibot/protocol";
-import { RpcError, RpcErrorCodes, visibleTaskText } from "@pibot/protocol-base";
+import type { GroupPlanCard, GroupPlanProgress, GroupTask } from "@b4drobot/protocol";
+import { RpcError, RpcErrorCodes, visibleTaskText } from "@b4drobot/protocol-base";
 import type { MobileKey } from "../../../i18n/messages.ts";
 import { reportLinkEvent } from "../../../transport/diagnostics.ts";
 import type { Caller } from "./scope.ts";

@@ -5,7 +5,7 @@ import {
   readRunnerRoute,
   runnerRoute,
   validateRoomTicket,
-} from "@pibot/link/room";
+} from "@b4drobot/link/room";
 import type { RelayEnv } from "../worker/types.ts";
 import {
   type Connection,
@@ -26,7 +26,9 @@ export class Room extends DurableObject<RelayEnv> {
   private readonly pushes = new MinuteLimit();
   constructor(ctx: DurableObjectState, env: RelayEnv) {
     super(ctx, env);
-    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("pibot:ping", "pibot:pong"));
+    ctx.setWebSocketAutoResponse(
+      new WebSocketRequestResponsePair("b4drobot:ping", "b4drobot:pong"),
+    );
   }
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -185,7 +187,7 @@ export class Room extends DurableObject<RelayEnv> {
             ? this.live("runner").some((peer) => connection(peer)?.peer === source.peer)
             : this.live("phone").length > 0
           : this.live("desktop").length > 0;
-      ws.send(online ? "pibot:online" : "pibot:offline");
+      ws.send(online ? "b4drobot:online" : "b4drobot:offline");
     } catch {
       closeSocket(ws, 1011);
     }

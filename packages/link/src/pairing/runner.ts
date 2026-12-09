@@ -12,9 +12,7 @@ export function runnerPairCode(random: RandomBytes, relay?: string) {
   bytes.fill(0);
   const code = value.match(/.{5}/g)?.join("-") ?? "";
   const address = relay ? relayAddress(relay, true) : undefined;
-  return address && address !== "wss://relay.pibot.space"
-    ? `${code}@${address.replace(/^wss:\/\//, "")}`
-    : code;
+  return address ? `${code}@${address.replace(/^wss:\/\//, "")}` : code;
 }
 export function decodeRunnerPairCode(input: string) {
   if (input.length > 1152) throw new LinkError("invalid_pairing");
@@ -31,15 +29,15 @@ export function decodeRunnerPairCode(input: string) {
   return {
     hint,
     relay,
-    psk: sha256(utf8(`pibot-runner-psk-v1:${code.slice(5)}`)),
-    prologue: sha256(utf8(`pibot-runner-pair-v1:${hint}`)),
+    psk: sha256(utf8(`b4drobot-runner-psk-v1:${code.slice(5)}`)),
+    prologue: sha256(utf8(`b4drobot-runner-pair-v1:${hint}`)),
   };
 }
 export function runnerPairRoom(hint: string) {
   if (hint.length !== 5 || [...hint].some((c) => !ALPHABET.includes(c)))
     throw new LinkError("invalid_pairing");
   // This key is intentionally public routing material, unrelated to the secret code suffix.
-  const key = sha256(utf8(`pibot-runner-rendezvous-v1:${hint}`));
+  const key = sha256(utf8(`b4drobot-runner-rendezvous-v1:${hint}`));
   try {
     return roomTicket(key);
   } finally {

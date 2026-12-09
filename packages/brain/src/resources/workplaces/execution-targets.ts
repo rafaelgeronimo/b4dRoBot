@@ -1,5 +1,5 @@
-import type { ExecutionTarget } from "@pibot/execution";
-import { type ExecutionLocationTarget, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import type { ExecutionTarget } from "@b4drobot/execution";
+import { type ExecutionLocationTarget, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 
 export interface RegisteredExecutionTarget {
   target: ExecutionTarget;

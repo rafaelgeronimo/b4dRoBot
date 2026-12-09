@@ -54,11 +54,11 @@ export const remoteEn = {
     "Connecting to the service that links devices. This may take a moment…",
   "remote.error.runnerPairStartFailed":
     "Could not create a code for the other computer. Check that device connections are on, then try again.",
-  "remote.runner.role": "Pi Bot Runner lets your Bots work on the other computer.",
-  "remote.runner.download": "Download, install and open Pi Bot Runner on the other computer.",
+  "remote.runner.role": "b4dRoBot Runner lets your Bots work on the other computer.",
+  "remote.runner.download": "Download, install and open b4dRoBot Runner on the other computer.",
   "remote.runner.openTray":
-    "On Mac or Windows, choose Pair… from the Pi Bot Runner menu in the menu bar or taskbar.",
-  "remote.runner.pasteCode": "Copy the code below and paste it into Pi Bot Runner.",
+    "On Mac or Windows, choose Pair… from the b4dRoBot Runner menu in the menu bar or taskbar.",
+  "remote.runner.pasteCode": "Copy the code below and paste it into b4dRoBot Runner.",
   "remote.runner.commandLine":
     "On Linux, or from a terminal on the other computer, run this command with the full code.",
   "remote.runner.creating": "Creating a pairing code…",
@@ -80,11 +80,11 @@ export const remoteEn = {
   "remote.error.pairUnavailable":
     "Device connections are still getting ready. Wait a moment, then try again.",
   "remote.error.pairFailed":
-    "Pairing did not finish. Keep the other computer’s Pi Bot Runner open and try a fresh code.",
+    "Pairing did not finish. Keep the other computer’s b4dRoBot Runner open and try a fresh code.",
   "remote.error.phonePairFailed":
     "Could not create a phone pairing code. Check that this computer can reach the internet, then try again.",
   "remote.error.pairRelayMismatch":
-    "The other computer is using a different connection service. Generate a code here and paste it into Pi Bot Runner.",
+    "The other computer is using a different connection service. Generate a code here and paste it into b4dRoBot Runner.",
   "remote.error.pairInvalid":
     "Invalid pairing code. Copy the complete code displayed by the runner again.",
   "remote.error.revocationPending":
@@ -111,7 +111,7 @@ export const remoteEn = {
   "remote.runner.useGenerated": "Use a code from this computer",
   "remote.runner.closeCode": "Close",
   "remote.runner.pairNote":
-    "Run pibot runner pair on the other computer and paste its one-use code here. Both devices must use this relay. Expires after 10 minutes.",
+    "Run b4drobot runner pair on the other computer and paste its one-use code here. Both devices must use this relay. Expires after 10 minutes.",
   "remote.runner.kind": "Runner",
   "remote.phone.kind": "Phone",
   "remote.runner.name": "Runner name",
@@ -155,7 +155,7 @@ export const remoteEn = {
     "This phone is blocked locally. Relay credential revocation is incomplete. Retry revoking it or choose Remove anyway.",
   "remote.removeAnyway": "Remove anyway",
   "remote.removeAnywayConfirm.runner":
-    "This computer has already blocked the other device. Removing it stops further attempts to tell it and clears this computer’s pairing details. The other device may still show the old pairing. On that device, choose Unpair in the Pi Bot Runner menu. On Linux, run pibot runner revoke.",
+    "This computer has already blocked the other device. Removing it stops further attempts to tell it and clears this computer’s pairing details. The other device may still show the old pairing. On that device, choose Unpair in the b4dRoBot Runner menu. On Linux, run b4drobot runner revoke.",
   "remote.removeAnywayConfirm.phone":
     "Relay credential revocation is incomplete. This stops revocation retries, retires the local room, and deletes local pairing credentials. Audit records are kept. The phone may still keep this pairing; unpair on the phone to clear it. Desktop trust is already revoked, so it can no longer connect to this computer. Remove anyway?",
   "audit.actor.phone": "Phone",
@@ -165,19 +165,16 @@ export const remoteEn = {
     "Chat, follow tasks and approve on a paired phone; a runner is another computer your Bots work on. This computer must be online.",
   "remote.enabled": "Allow paired devices to connect",
   "remote.disclosure":
-    "When enabled, Pi Bot can link paired devices over the internet. Your devices encrypt what they send so the connection service cannot read the contents.",
+    "When enabled, b4dRoBot can link paired devices over the internet. Your devices encrypt what they send so the connection service cannot read the contents.",
   "remote.consent": "I understand what is sent and who receives it",
   "remote.relay": "Relay service",
-  "remote.officialAddress":
-    "Official relay: {url} (runs on Cloudflare; content is end-to-end encrypted and unreadable by the relay)",
-  "remote.official": "Official relay",
   "remote.custom": "Self-hosted relay",
   "remote.address": "Relay address (wss://)",
   "remote.direct.mode": "Direct connection",
   "remote.direct.lan": "Same network only",
   "remote.direct.stun": "Across networks (automatic)",
   "remote.direct.scope":
-    "Pi Bot tries a direct connection automatically. Choose whether this can also happen when your devices use different networks.",
+    "b4dRoBot tries a direct connection automatically. Choose whether this can also happen when your devices use different networks.",
   "remote.stun.address": "Public address lookup (STUN)",
   "remote.stun.disclosure":
     "Before hole punching, devices ask a public STUN service for their public address. Auto asks both Cloudflare and Bilibili and uses whichever is faster on the current network; choosing one service or a custom address asks only that one. Test speed runs only when you press it, with one lookup per service. Lookup services see only your public address, never chats or files.",
@@ -249,9 +246,9 @@ export const remoteEn = {
   "remote.relayReason.detail.lan_only":
     "Direct connection is set to same network only, so cross-network direct isn't attempted. Allowing hole punching looks up your public address via STUN (without carrying chats or files) and retries direct automatically.",
   "remote.relayReason.detail.local_tun_proxy":
-    "A local VPN or proxy tunnel was detected on this computer and may be blocking direct connections. You can exempt Pi Bot in your proxy or VPN settings; encrypted traffic continues over the relay.",
+    "A local VPN or proxy tunnel was detected on this computer and may be blocking direct connections. You can exempt b4dRoBot in your proxy or VPN settings; encrypted traffic continues over the relay.",
   "remote.relayReason.detail.peer_vpn_active":
-    "A VPN or proxy is active on the phone and may be blocking direct connections. Bypass Pi Bot or local networks in the phone's VPN; encrypted traffic continues over the relay.",
+    "A VPN or proxy is active on the phone and may be blocking direct connections. Bypass b4dRoBot or local networks in the phone's VPN; encrypted traffic continues over the relay.",
   "remote.relayReason.detail.stun_failed":
     "Unable to determine a public address. Your network may be blocking discovery. Devices continue working normally over the relay, and direct connection will keep retrying automatically.",
   "remote.relayReason.detail.different_subnet":
@@ -259,7 +256,7 @@ export const remoteEn = {
   "remote.relayReason.detail.local_mdns_only":
     "A device only exposed hidden local addresses, so a direct LAN connection couldn't be established. Encrypted traffic continues over the relay.",
   "remote.relayReason.detail.path_mtu":
-    "The direct path dropped larger packets (often due to VPN or proxy tunnel limits), so Pi Bot is staying on the encrypted relay for stability.",
+    "The direct path dropped larger packets (often due to VPN or proxy tunnel limits), so b4dRoBot is staying on the encrypted relay for stability.",
   "remote.relayReason.action.allowHolePunching": "Allow hole punching",
   "remote.relayReason.action.openProxySettings": "Proxy settings",
   "remote.phoneData": "The phone shares with this computer: {list}",
@@ -275,7 +272,7 @@ export const remoteEn = {
   "remote.revokeConfirm": "This device will no longer be able to connect. Revoke pairing?",
   "remote.confirmRevoke": "Confirm revocation",
   "remote.cancel": "Cancel",
-  "remote.scan": "Scan with Pi Bot on your phone",
+  "remote.scan": "Scan with b4dRoBot on your phone",
   "remote.expires": "Expires in {seconds} seconds",
   "remote.securityCode": "Safety code: {code}. Compare it with the one on your phone.",
   "remote.pairEnded": "Pairing ended. Add the phone again.",

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { lstat, readdir, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { RoutineLedgerFile } from "@pibot/protocol";
+import type { RoutineLedgerFile } from "@b4drobot/protocol";
 
 // Bounds keep a manifest cheap to build and small to store: a period folder is a report or a few
 // tables, not a data dump. Larger files are listed with size only.
@@ -80,8 +80,8 @@ export async function listFiles(root: string, signal: AbortSignal) {
         throw error;
       }
       for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, "en"))) {
-        // Pi Bot's own atomic-write temp files are never deliverables.
-        if (entry.name.startsWith(".pibot-")) continue;
+        // b4dRoBot's own atomic-write temp files are never deliverables.
+        if (entry.name.startsWith(".b4drobot-")) continue;
         const path = join(dir, entry.name);
         if (entry.isFile()) found.push(path);
         else if (entry.isDirectory()) next.push(path);

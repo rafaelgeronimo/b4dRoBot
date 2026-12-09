@@ -1,4 +1,4 @@
-import type { FolderSelection } from "@pibot/protocol-base";
+import type { FolderSelection } from "@b4drobot/protocol-base";
 import type { UnattendedTrigger, UnattendedWorkplace } from "../../core/capability.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

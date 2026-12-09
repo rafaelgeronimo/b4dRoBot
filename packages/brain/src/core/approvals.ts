@@ -1,5 +1,5 @@
-import type { LocalToolCall } from "@pibot/agent";
-import { rememberableSystemService } from "@pibot/execution";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { rememberableSystemService } from "@b4drobot/execution";
 import {
   ACP_CREATE_CONFIRM,
   applyYolo,
@@ -11,7 +11,7 @@ import {
   SETTINGS_SECURITY_CONFIRM,
   WINDOWS_FILE_READ_CONFIRMATION,
   yoloMustAsk,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import {
   type Approval,
   type ApprovalFact,
@@ -25,7 +25,7 @@ import {
   type RoutinePreauthInput,
   RpcError,
   type ToolTiming,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   ApprovalPausesRepo,
   ApprovalsRepo,
@@ -40,7 +40,7 @@ import {
   SidebarRepo,
   ToolCallsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { abortable } from "./abort.ts";
 import { approvalDisplay } from "./approval-display.ts";
 import type {
@@ -164,7 +164,7 @@ export class ApprovalService {
   }
   /**
    * ACP "allow for this session": command shapes per Bot and ACP topic, in memory only. Each ACP
-   * session gets its own topic and lives in one `pibot acp` process, so the shapes end with it.
+   * session gets its own topic and lives in one `b4drobot acp` process, so the shapes end with it.
    */
   private readonly editorSessions = new Map<string, Set<string>>();
   editorSessionShapes(context: ToolRunContext): ReadonlySet<string> {
@@ -272,7 +272,7 @@ export class ApprovalService {
   }
   /**
    * The same expiry as startup recovery, for one card no live run waits on while the brain keeps
-   * running (the default Pi's repair, on the person's request). Paused, send-draft and parked
+   * running (the default RoBot's repair, on the person's request). Paused, send-draft and parked
    * routine cards are not orphans and are left to their own paths; a card with a live waiter is
    * answered by its run. False when the card is not such an orphan (anymore).
    */
@@ -529,8 +529,8 @@ export class ApprovalService {
                 ? scope.domain
                 : scope.kind === "private_origin"
                   ? zh
-                    ? `仅此 Bot 浏览器访问内网地址 ${scope.origin}（云元数据与 Pi Bot 自身服务始终禁止，可随时在权限里撤销）`
-                    : `This Bot browser accessing private address ${scope.origin} (cloud metadata and Pi Bot's own services stay blocked; revocable anytime in Permissions)`
+                    ? `仅此 Bot 浏览器访问内网地址 ${scope.origin}（云元数据与 b4dRoBot 自身服务始终禁止，可随时在权限里撤销）`
+                    : `This Bot browser accessing private address ${scope.origin} (cloud metadata and b4dRoBot's own services stay blocked; revocable anytime in Permissions)`
                   : scope.kind === "folder"
                     ? scope.path
                     : scope.kind === "apps"
@@ -652,7 +652,7 @@ export class ApprovalService {
         : {}),
       ...(taskWebScope ? { taskWebRead: true as const } : {}),
       ...(editorSessionShape ? { editorSession: true as const } : {}),
-      ...(result.reason === ACP_CREATE_CONFIRM ? { pibotConfirmation: true as const } : {}),
+      ...(result.reason === ACP_CREATE_CONFIRM ? { b4drobotConfirmation: true as const } : {}),
       // Routines run unattended in their own topic, which never takes YOLO.
       ...(!guest && card?.text?.("en").taskAutoApprove && !context.routineRunId
         ? {
@@ -801,7 +801,7 @@ export class ApprovalService {
       const pause = () => {
         if (finished) return;
         // An ACP creation belongs to the live editor turn, not a detached continuation.
-        if (approval.pibotConfirmation) {
+        if (approval.b4drobotConfirmation) {
           automatic("expired");
           return;
         }
@@ -956,7 +956,7 @@ export class ApprovalService {
               detail: { actor: "user", reasonCode: "sandbox_permission_remembered" },
             });
           }
-          // The default Pi's management and dispatch cards remember by changing Pi's own level
+          // The default RoBot's management and dispatch cards remember by changing RoBot's own level
           // to "always" (the same switch as its permissions page); no grant is created.
           const levelRemember = remember && isPiManagerCategory(approval.category);
           if (levelRemember) {
@@ -1163,7 +1163,7 @@ export class ApprovalService {
                 tab: "permissions",
                 ...(context.routineRunId
                   ? {
-                      title: deps.redactor.redact(`Pi · ${context.routineName ?? "Routine"}`),
+                      title: deps.redactor.redact(`RoBot · ${context.routineName ?? "Routine"}`),
                       body: deps.redactor.redact(approval.title).slice(0, 80),
                       routineRunId: context.routineRunId,
                       ...(context.conversationId
@@ -1192,13 +1192,13 @@ export class ApprovalService {
   takeTaskAutoApprove(approvalId: string) {
     return this.taskAutoApproved.delete(approvalId);
   }
-  /** Pi's dispatch level was remembered before the "auto-approve this task" choice existed. */
+  /** RoBot's dispatch level was remembered before the "auto-approve this task" choice existed. */
   offersDispatchAutoApprove() {
     return this.settings.get().piDispatchAutoApprove === undefined;
   }
   /**
-   * A dispatch with no card: whether the person chose "auto-approve this task" when they told Pi
-   * not to ask again. Lowering Pi's dispatch level from "always" withdraws it as well.
+   * A dispatch with no card: whether the person chose "auto-approve this task" when they told RoBot
+   * not to ask again. Lowering RoBot's dispatch level from "always" withdraws it as well.
    */
   remembersDispatchAutoApprove(level: string | undefined) {
     return level === "always" && this.settings.get().piDispatchAutoApprove === true;
@@ -1271,9 +1271,9 @@ export class ApprovalService {
         modelOptionId)
     )
       throw new RpcError(-32602, "Invalid round consent");
-    if (by !== "user" && (waiter?.approval ?? this.repo.get(id))?.pibotConfirmation) {
+    if (by !== "user" && (waiter?.approval ?? this.repo.get(id))?.b4drobotConfirmation) {
       if (by === "yolo") return { ok: true as const };
-      throw new RpcError(-32602, "acp_create_requires_pibot_confirmation");
+      throw new RpcError(-32602, "acp_create_requires_b4drobot_confirmation");
     }
     if (
       rememberDirectRun &&

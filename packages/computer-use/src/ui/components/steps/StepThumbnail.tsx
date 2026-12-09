@@ -1,5 +1,5 @@
-import { useRpc } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import { useRpc } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../computer.module.css";
 import { thumbnailCache } from "./thumbnail-cache.ts";

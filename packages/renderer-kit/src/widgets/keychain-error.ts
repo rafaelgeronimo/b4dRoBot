@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcErrorCodes } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcErrorCodes } from "@b4drobot/protocol";
 import { hostPlatform } from "../host/platform.ts";
 
 const KEYCHAIN_ERROR_MESSAGES = new Set([

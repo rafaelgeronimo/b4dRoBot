@@ -51,7 +51,7 @@ export function assertCdpProcess(identity: CdpIdentity, command: unknown, proces
   )
     throw invalid();
   for (const expected of [
-    `--pibot-test-run=${identity.runId}`,
+    `--b4drobot-test-run=${identity.runId}`,
     `--remote-debugging-port=${identity.port}`,
     `--user-data-dir=${join(identity.dataDir, "gui-instance")}`,
   ]) {
@@ -66,7 +66,7 @@ export function ownedRenderer(url: string, identity: CdpIdentity) {
     const actual = new URL(url);
     actual.search = "";
     actual.hash = "";
-    const bundle = identity.executable.slice(0, -"/Contents/MacOS/Pi Bot".length);
+    const bundle = identity.executable.slice(0, -"/Contents/MacOS/b4dRoBot".length);
     return (
       actual.href ===
       pathToFileURL(

@@ -1,5 +1,5 @@
-import type { GroupPlanProgress } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import type { GroupPlanProgress } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import type { ReactNode } from "react";
 import { RunApprovals } from "../../execution/RunApprovals.tsx";
 import { UserQuestionCard } from "../../execution/UserQuestionCard.tsx";

@@ -3,9 +3,9 @@ import type {
   ChannelCredentials,
   ChannelFailure,
   ChannelPlatform,
-} from "@pibot/channels-contract";
-import { NavigationContext, Overlay, SettingsLine, useSettings } from "@pibot/renderer-kit";
-import { Button, Switch, TextField } from "@pibot/ui";
+} from "@b4drobot/channels-contract";
+import { NavigationContext, Overlay, SettingsLine, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Switch, TextField } from "@b4drobot/ui";
 import { useContext, useState } from "react";
 import styles from "./channels.module.css";
 import { platformVisual } from "./platforms.ts";
@@ -188,15 +188,15 @@ export function ConnectWizard({ platform, busy, onConnect, onClose }: ConnectWiz
             <ul className={styles.stepText}>
               <li>
                 {t("channels.wizard.feishu.menuSwitch")}:{" "}
-                <code className={styles.menuKey}>pibot_switch</code>
+                <code className={styles.menuKey}>b4drobot_switch</code>
               </li>
               <li>
                 {t("channels.wizard.feishu.menuPi")}:{" "}
-                <code className={styles.menuKey}>pibot_pi</code>
+                <code className={styles.menuKey}>b4drobot_pi</code>
               </li>
               <li>
                 {t("channels.wizard.feishu.menuHelp")}:{" "}
-                <code className={styles.menuKey}>pibot_help</code>
+                <code className={styles.menuKey}>b4drobot_help</code>
               </li>
             </ul>
           </>

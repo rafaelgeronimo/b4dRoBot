@@ -1,4 +1,4 @@
-import type { createTranslator } from "@pibot/i18n";
+import type { createTranslator } from "@b4drobot/i18n";
 
 /** Planner shorthand has a reader-facing label; a supplied description always takes precedence. */
 export function groupAcceptanceLabel(

@@ -1,4 +1,4 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
 import type { ChangesService } from "./changes-service.ts";
 import { listRefs, writeRef } from "./git/changes-refs.ts";
 import { listRemotes } from "./git/changes-remotes.ts";

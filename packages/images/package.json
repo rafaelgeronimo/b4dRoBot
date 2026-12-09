@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/images",
+  "name": "@b4drobot/images",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "exports": {
@@ -13,13 +13,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/agent": "workspace:0.0.0",
-    "@pibot/brain": "workspace:0.0.0",
-    "@pibot/execution": "workspace:0.0.0",
-    "@pibot/policy": "workspace:0.0.0",
-    "@pibot/storage": "workspace:0.0.0",
+    "@b4drobot/agent": "workspace:0.0.0",
+    "@b4drobot/brain": "workspace:0.0.0",
+    "@b4drobot/execution": "workspace:0.0.0",
+    "@b4drobot/policy": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:0.0.0",
     "zod": "4.6.5",
-    "@pibot/images-contract": "workspace:0.0.0",
-    "@pibot/observability": "workspace:0.0.0"
+    "@b4drobot/images-contract": "workspace:0.0.0",
+    "@b4drobot/observability": "workspace:0.0.0"
   }
 }

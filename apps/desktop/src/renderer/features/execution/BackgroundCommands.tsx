@@ -1,4 +1,4 @@
-import { useRpc, useT } from "@pibot/renderer-kit";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { BackgroundCommandLine } from "../chat/status/BackgroundLine.tsx";
 import { useBackgroundRows } from "../chat/status/background-commands.ts";
 import { compareBackgroundCommands } from "./background-command-order.ts";

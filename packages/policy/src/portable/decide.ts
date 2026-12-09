@@ -1,4 +1,4 @@
-// The policy entry a phone's offline runtime uses (`@pibot/policy/portable`). It has no
+// The policy entry a phone's offline runtime uses (`@b4drobot/policy/portable`). It has no
 // Node builtins, wasm or filesystem facts: a phone can only run the few categories below, decided
 // from the request alone by the same intrinsic rules as the computer. Every other category is
 // refused, so a tool that is not meant for the phone can never be allowed there by accident.

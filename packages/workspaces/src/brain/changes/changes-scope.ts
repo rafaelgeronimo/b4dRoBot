@@ -1,18 +1,22 @@
 import { basename } from "node:path";
-import type { ChangesRoot, ChangesScope, WorkspaceLocal as LocalService } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
-import { BotsRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
+import type {
+  ChangesRoot,
+  ChangesScope,
+  WorkspaceLocal as LocalService,
+} from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
+import { BotsRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import {
   type ChangesErrorCode,
   type ChangesTarget,
   RpcError,
   RpcErrorCodes,
   type WorkspaceSnapshot,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import { groupWorkplace } from "../runtime.ts";
 import { worktreeViews } from "./review/changes-worktree-views.ts";
 
-export type { ChangesRoot, ChangesScope } from "@pibot/brain/kit";
+export type { ChangesRoot, ChangesScope } from "@b4drobot/brain/kit";
 
 export function changesError(code: ChangesErrorCode): RpcError {
   const rpc =

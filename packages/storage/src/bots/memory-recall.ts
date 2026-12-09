@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { MemoryOwner } from "@pibot/protocol-base";
+import type { MemoryOwner } from "@b4drobot/protocol-base";
 import { normalizeMemory } from "./memory-search.ts";
 
 export const MEMORY_RECALL_LIMIT = 32;

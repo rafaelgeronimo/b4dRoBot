@@ -1,4 +1,4 @@
-import { parsePushRequest, validateRoomTicket } from "@pibot/link/room";
+import { parsePushRequest, validateRoomTicket } from "@b4drobot/link/room";
 import { readBody } from "../push/body.ts";
 import { sendExpo } from "../push/expo.ts";
 import { relayRole } from "../room/attachment.ts";

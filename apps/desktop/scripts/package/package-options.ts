@@ -90,7 +90,7 @@ export const APP_FILES = [
 export function packageFiles(platform: PackagePlatform, arch: PackageArch) {
   return [
     ...APP_FILES,
-    "!node_modules/@pibot/**/.cache{,/**}",
+    "!node_modules/@b4drobot/**/.cache{,/**}",
     ...foreignNativeFiles(platform, arch),
   ];
 }
@@ -104,7 +104,7 @@ export function assertApplicationFiles(files: readonly string[]) {
   const outputs = /^out\/(main|preload|renderer|builtin|migrations)(\/|$)/;
   for (const raw of files) {
     const file = raw.replaceAll("\\", "/").replace(/^\//, "");
-    if (/^node_modules\/@pibot\/[^/]+\/(?:.*\/)?\.cache(?:\/|$)/.test(file))
+    if (/^node_modules\/@b4drobot\/[^/]+\/(?:.*\/)?\.cache(?:\/|$)/.test(file))
       throw new Error("Packaged workspace dependency contains a development cache");
     if (
       file === "out" ||

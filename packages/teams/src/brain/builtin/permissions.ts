@@ -1,5 +1,5 @@
-import type { Category, Level, PermissionLevels } from "@pibot/protocol";
-import { tightenOverrides } from "@pibot/protocol";
+import type { Category, Level, PermissionLevels } from "@b4drobot/protocol";
+import { tightenOverrides } from "@b4drobot/protocol";
 
 /** Only callers holding application-owned built-in content may use this exception. */
 export function builtinPermission(global: PermissionLevels, category: Category, level?: Level) {

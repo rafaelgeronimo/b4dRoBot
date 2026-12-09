@@ -1,7 +1,7 @@
 import {
   type GitConfigurationFacts,
   normalizeSensitiveGitConfigurationKey,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export interface GitConfigurationClassification {
   kind:

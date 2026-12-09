@@ -1,6 +1,6 @@
 // Defines the capability ports consumed by the brain without importing memory.
-import type { MemoryDraftQuote } from "@pibot/agent";
-import type { Bot, Memory, MemoryProposal, MemoryRecallSnapshot } from "@pibot/protocol-base";
+import type { MemoryDraftQuote } from "@b4drobot/agent";
+import type { Bot, Memory, MemoryProposal, MemoryRecallSnapshot } from "@b4drobot/protocol-base";
 
 export interface MemoryPromptRequest {
   /** External contacts see the permitted group's notes, without personal, Bot or project notes. */

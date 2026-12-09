@@ -5,7 +5,7 @@ import {
   ComputerAppSchema,
   GroupComputerAlwaysSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { AppBlocklistRepo } from "../computer/app-blocklist.ts";
 import { transaction } from "../database/database.ts";
 import { GrantsRepo } from "../permissions/grants.ts";

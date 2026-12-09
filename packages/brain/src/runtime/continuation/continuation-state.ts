@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { ContinuationIntentsRepo, ContinuationLedgersRepo, transaction } from "@pibot/storage";
+import { ContinuationIntentsRepo, ContinuationLedgersRepo, transaction } from "@b4drobot/storage";
 
 /**
  * Phase 3: the durable side of automatic continuations. The in-memory services stay the

@@ -66,7 +66,7 @@ export function gitRefName(name: string) {
   if (
     !/^[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}$/.test(name) ||
     name === "HEAD" ||
-    name.startsWith("pibot/") ||
+    name.startsWith("b4drobot/") ||
     name.includes("..") ||
     name.includes("//") ||
     name
@@ -144,7 +144,7 @@ export function gitWriteSteps(
 export function joinGitWriteSteps(operation: GitWriteOperation, commands: string[]) {
   if (operation.kind !== "sync" || operation.action !== "pull") return commands.join(" && ");
   if (commands.length !== 3) throw new ExecError("invalid_input");
-  return `{ ${commands[0]}; pibot_sync_status=$?; if [ "$pibot_sync_status" -eq 0 ]; then ${commands[1]}; pibot_sync_status=$?; fi; ${commands[2]}; pibot_sync_cleanup=$?; if [ "$pibot_sync_status" -ne 0 ]; then exit "$pibot_sync_status"; fi; exit "$pibot_sync_cleanup"; }`;
+  return `{ ${commands[0]}; b4drobot_sync_status=$?; if [ "$b4drobot_sync_status" -eq 0 ]; then ${commands[1]}; b4drobot_sync_status=$?; fi; ${commands[2]}; b4drobot_sync_cleanup=$?; if [ "$b4drobot_sync_status" -ne 0 ]; then exit "$b4drobot_sync_status"; fi; exit "$b4drobot_sync_cleanup"; }`;
 }
 
 /** The POSIX sandbox form: runCommand takes one shell string, so each word is single-quoted. */

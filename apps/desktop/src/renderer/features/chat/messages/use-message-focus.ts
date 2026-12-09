@@ -1,5 +1,5 @@
-import type { Message } from "@pibot/protocol";
-import type { MessageFocus } from "@pibot/renderer-kit";
+import type { Message } from "@b4drobot/protocol";
+import type { MessageFocus } from "@b4drobot/renderer-kit";
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 // Both DM and group viewports provide this small history port; routing remains with each controller.

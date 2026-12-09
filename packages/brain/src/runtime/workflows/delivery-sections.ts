@@ -1,4 +1,4 @@
-import type { Deliverable } from "@pibot/protocol-base";
+import type { Deliverable } from "@b4drobot/protocol-base";
 
 /** Preserve the original four-check engine's format-specific section matching. */
 export function missingDeliverySections(

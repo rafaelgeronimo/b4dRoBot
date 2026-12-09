@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 -- ACP roots belong to the ACP-created topic, but must not become a Bot's user folder.
 DROP VIEW IF EXISTS unattended_definition_folders;
 DROP VIEW IF EXISTS unattended_watched_paths;

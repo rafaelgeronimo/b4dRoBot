@@ -3,7 +3,7 @@ import {
   type BotGoogleCompat,
   BotGoogleCompatSchema,
   IdSchema,
-} from "@pibot/credentials-contract/full";
+} from "@b4drobot/credentials-contract/full";
 
 /**
  * The Google compatibility switch of one Bot's browser (`bots.google_compat_at`). On by

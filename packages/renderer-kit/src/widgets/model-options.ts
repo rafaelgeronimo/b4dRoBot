@@ -1,11 +1,11 @@
-import { createTranslator } from "@pibot/i18n";
+import { createTranslator } from "@b4drobot/i18n";
 import {
   CHATGPT_CODEX_PROVIDER,
   CHATGPT_PLAN_PROVIDER,
   type ModelInfo,
   type Provider,
-} from "@pibot/protocol";
-import type { ComboboxOption } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import type { ComboboxOption } from "@b4drobot/ui";
 import { useMemo } from "react";
 import { useSettings } from "../settings/context.ts";
 

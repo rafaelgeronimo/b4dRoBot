@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import { type ChatReadCache, chatReadCache, disposeChatReads } from "./read-cache.ts";
 import { ChatSession } from "./session.ts";
 import type { ChatPeer, ChatTarget } from "./types.ts";

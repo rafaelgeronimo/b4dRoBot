@@ -1,5 +1,5 @@
-import { messageShownText } from "@pibot/client-core";
-import type { Message } from "@pibot/protocol";
+import { messageShownText } from "@b4drobot/client-core";
+import type { Message } from "@b4drobot/protocol";
 import * as Clipboard from "expo-clipboard";
 import { View } from "react-native";
 import { useSharedText, useText } from "../../../runtime/context.tsx";

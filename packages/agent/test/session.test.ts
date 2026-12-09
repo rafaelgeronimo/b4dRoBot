@@ -91,10 +91,13 @@ describe("session wrapper lifecycle", () => {
   });
   it("returns empty static resource lists without any discovery", async () => {
     // The loader never uses the extension runtime; a type-only fixture avoids importing pi.
-    const loader = staticResourceLoader("Pi Bot", {} as Parameters<typeof staticResourceLoader>[1]);
+    const loader = staticResourceLoader(
+      "b4dRoBot",
+      {} as Parameters<typeof staticResourceLoader>[1],
+    );
     await loader.reload();
     loader.extendResources({});
-    expect(loader.getSystemPrompt()).toBe("Pi Bot");
+    expect(loader.getSystemPrompt()).toBe("b4dRoBot");
     expect(loader.getExtensions().extensions).toEqual([]);
     expect(loader.getSkills().skills).toEqual([]);
     expect(loader.getPrompts().prompts).toEqual([]);

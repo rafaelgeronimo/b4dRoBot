@@ -1,7 +1,7 @@
 import { extname } from "node:path";
-import type { LocalToolCall } from "@pibot/agent";
-import { parsePatch } from "@pibot/execution";
-import type { ToolStatus } from "@pibot/protocol-base";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { parsePatch } from "@b4drobot/execution";
+import type { ToolStatus } from "@b4drobot/protocol-base";
 import { DEFAULT_CODE_EXTENSIONS } from "../checks/auto-check-files.ts";
 export interface WorkQualityFacts {
   completed: number;

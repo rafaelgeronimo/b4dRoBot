@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import type { LocalService } from "../../local-service.ts";
 import type { ManagedResourcesPort } from "./port.ts";
 /** Resolve at call time: capabilities register after the kernel's routes and consumers exist. */

@@ -17,13 +17,13 @@ export function readTransaction<T>(db: DatabaseSync, operation: () => T): T {
 export function transaction<T>(db: DatabaseSync, operation: () => T): T {
   // Repo operations remain atomic when brain groups approval, grant and audit in one transaction.
   const nested = db.isTransaction;
-  db.exec(nested ? "SAVEPOINT pibot_repo" : "BEGIN IMMEDIATE");
+  db.exec(nested ? "SAVEPOINT b4drobot_repo" : "BEGIN IMMEDIATE");
   try {
     const result = operation();
-    db.exec(nested ? "RELEASE pibot_repo" : "COMMIT");
+    db.exec(nested ? "RELEASE b4drobot_repo" : "COMMIT");
     return result;
   } catch (error) {
-    db.exec(nested ? "ROLLBACK TO pibot_repo; RELEASE pibot_repo" : "ROLLBACK");
+    db.exec(nested ? "ROLLBACK TO b4drobot_repo; RELEASE b4drobot_repo" : "ROLLBACK");
     throw error;
   }
 }

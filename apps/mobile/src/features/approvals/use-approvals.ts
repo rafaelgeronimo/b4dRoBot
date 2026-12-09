@@ -1,11 +1,11 @@
-import { approvalDeadline } from "@pibot/client-core";
+import { approvalDeadline } from "@b4drobot/client-core";
 import {
   type Approval,
   isPiManagerCategory,
   type MethodParams,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import { useLinkState, useRuntime, useText } from "../../runtime/context.tsx";
 import { confirmLocally } from "../../runtime/local-auth.ts";

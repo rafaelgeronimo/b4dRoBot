@@ -25,7 +25,7 @@ export const app = Object.assign(new EventEmitter(), {
   getLocale: () => "en",
   getVersion: () => "synthetic-v1",
   getAppPath: () => "synthetic-app",
-  getName: () => "Synthetic Pi Bot",
+  getName: () => "Synthetic b4dRoBot",
   quit: () => {
     let prevented = false;
     app.emit("before-quit", {

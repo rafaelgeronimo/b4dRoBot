@@ -1,6 +1,6 @@
 import { lstat, realpath } from "node:fs/promises";
 import { extname } from "node:path";
-import type { ComputerOpenTarget } from "@pibot/protocol-base";
+import type { ComputerOpenTarget } from "@b4drobot/protocol-base";
 import { resolveAppName } from "../core/app-names.ts";
 import { type Call, isBlocked, type ServiceContext } from "../core/context.ts";
 import { bounded, ComputerError } from "../core/errors.ts";

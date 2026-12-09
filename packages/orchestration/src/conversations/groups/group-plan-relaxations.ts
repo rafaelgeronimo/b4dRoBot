@@ -1,12 +1,12 @@
-import { outputBasename } from "@pibot/brain/orchestration-kit";
+import { outputBasename } from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupPlan,
   GroupPlanSchema,
   type PlanRelaxation,
   PlanRelaxationsSchema,
   RpcError,
-} from "@pibot/protocol-base";
-import type { GroupWorkflowRunRecord } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { GroupWorkflowRunRecord } from "@b4drobot/storage";
 
 type Output = GroupPlan["steps"][number]["deliverables"][number];
 
@@ -154,7 +154,7 @@ export function planRelaxations(
 /** Re-evaluate after asynchronous preflights; a stale acknowledgement cannot authorize new losses. */
 export function assertRelaxationConfirmation(
   record: GroupWorkflowRunRecord | undefined,
-  card: import("@pibot/protocol-base").GroupPlanCard,
+  card: import("@b4drobot/protocol-base").GroupPlanCard,
 ) {
   const changes = record ? planRelaxations(record, card.plan) : [];
   if (JSON.stringify(changes) !== JSON.stringify(card.relaxations ?? []))

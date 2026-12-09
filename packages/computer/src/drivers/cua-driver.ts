@@ -1,5 +1,5 @@
 import { setTimeout } from "node:timers/promises";
-import type { ComputerUiAction } from "@pibot/protocol-base";
+import type { ComputerUiAction } from "@b4drobot/protocol-base";
 import type {
   AppInfo as CuaAppInfo,
   CuaDriverLike,
@@ -157,7 +157,7 @@ export function createCuaComputerDriver(options: CuaDriverOptions) {
             },
           })
         : raw;
-      // Cua draws its own "agent cursor" overlay by default; Pi Bot has its own indicator.
+      // Cua draws its own "agent cursor" overlay by default; b4dRoBot has its own indicator.
       await created.tool("set_agent_cursor_enabled", { enabled: false }).catch(() => {
         // Older/newer builds may not know the switch; the overlay is cosmetic.
       });
@@ -536,7 +536,7 @@ export function createCuaComputerDriver(options: CuaDriverOptions) {
       }
       return result.action?.effect === 0 ? "confirmed" : "unverified";
     },
-    // Cua 0.35.2 has invoke_menu on Windows / Linux too, but Pi Bot has only verified it on
+    // Cua 0.35.2 has invoke_menu on Windows / Linux too, but b4dRoBot has only verified it on
     // macOS (invoke-menu probe); elsewhere the model uses keys for menu commands.
     async invokeMenu() {
       throw new ComputerError("unsupported", "menu_unsupported_on_this_platform");

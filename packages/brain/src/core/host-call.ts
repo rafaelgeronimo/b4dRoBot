@@ -1,4 +1,4 @@
-import type { MethodTable, Params, Result } from "@pibot/protocol-base";
+import type { MethodTable, Params, Result } from "@b4drobot/protocol-base";
 
 /**
  * A typed brain → background-process call port for one host method table. The desktop

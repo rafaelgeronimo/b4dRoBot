@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { win32 } from "node:path";
-import type { IndependentBackgroundState } from "@pibot/protocol";
+import type { IndependentBackgroundState } from "@b4drobot/protocol";
 import { z } from "zod";
 
 type Management = IndependentBackgroundState["management"];
@@ -23,7 +23,7 @@ export function windowsBackgroundTaskScript(options: {
     `$p = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${payload}')) | ConvertFrom-Json`,
     "$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value",
     "if ($sid -eq 'S-1-5-18' -or $sid -eq 'S-1-5-19' -or $sid -eq 'S-1-5-20') { throw 'user_required' }",
-    "$marker = 'Pi Bot current-user background v1'",
+    "$marker = 'b4dRoBot current-user background v1'",
     "function Read-Task {",
     "  try { return Get-ScheduledTask -TaskName $p.label -TaskPath '\\' -ErrorAction Stop }",
     "  catch { if ($_.CategoryInfo.Category -eq 'ObjectNotFound' -and $_.FullyQualifiedErrorId -like 'CmdletizationQuery_NotFound*') { return $null }; throw }",
@@ -32,7 +32,7 @@ export function windowsBackgroundTaskScript(options: {
     "function Assert-Task($task) {",
     "  if (-not $task) { throw 'task_missing' }",
     "  if ((To-Sid $task.Principal.UserId) -ne $sid -or $task.Principal.LogonType -ne 'Interactive' -or $task.Principal.RunLevel -ne 'Limited' -or $task.Description -ne $marker) { throw 'task_identity_unknown' }",
-    "  if (@($task.Actions).Count -ne 1 -or $task.Actions[0].Execute -ine $p.executable -or $task.Actions[0].Arguments -cne '--pibot-background' -or $task.Actions[0].WorkingDirectory) { throw 'task_action_unknown' }",
+    "  if (@($task.Actions).Count -ne 1 -or $task.Actions[0].Execute -ine $p.executable -or $task.Actions[0].Arguments -cne '--b4drobot-background' -or $task.Actions[0].WorkingDirectory) { throw 'task_action_unknown' }",
     "  if (@($task.Triggers).Count -ne 1 -or $task.Triggers[0].CimClass.CimClassName -ne 'MSFT_TaskLogonTrigger' -or (To-Sid $task.Triggers[0].UserId) -ne $sid -or -not $task.Triggers[0].Enabled -or ($task.Triggers[0].Repetition.Interval -and $task.Triggers[0].Repetition.Interval -ne 'PT0S') -or ($task.Triggers[0].Delay -and $task.Triggers[0].Delay -ne 'PT0S')) { throw 'task_trigger_unknown' }",
     "  if ($task.Settings.RestartCount -ne 0 -or $task.Settings.MultipleInstances -ne 'IgnoreNew' -or $task.Settings.ExecutionTimeLimit -ne 'PT0S' -or -not $task.Settings.Hidden) { throw 'task_settings_unknown' }",
     "}",
@@ -44,7 +44,7 @@ export function windowsBackgroundTaskScript(options: {
     "  try {",
     "    if ($task) { Enable-ScheduledTask -TaskName $p.label -TaskPath '\\' | Out-Null }",
     "    else {",
-    "      $action = New-ScheduledTaskAction -Execute $p.executable -Argument '--pibot-background'",
+    "      $action = New-ScheduledTaskAction -Execute $p.executable -Argument '--b4drobot-background'",
     "      $trigger = New-ScheduledTaskTrigger -AtLogOn -User $sid",
     "      $principal = New-ScheduledTaskPrincipal -UserId $sid -LogonType Interactive -RunLevel Limited",
     "      $settings = New-ScheduledTaskSettingsSet -Hidden -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)",

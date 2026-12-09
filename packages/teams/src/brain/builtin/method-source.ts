@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import { type BuiltinMethodsPort, skillFingerprint } from "@pibot/brain/kit";
+import { type BuiltinMethodsPort, skillFingerprint } from "@b4drobot/brain/kit";
 import type { BuiltinMethodTargetsRepo } from "../../store/builtin-methods.ts";
 import type { BuiltinContent } from "./load.ts";
 import { researchMethodKeys } from "./methods.ts";
 
 /** Stable per key; the eval and the role pack refer to a method by it before any row exists. */
 function methodId(key: string) {
-  const bytes = createHash("sha256").update(`pibot.builtin-method:${key}`).digest();
+  const bytes = createHash("sha256").update(`b4drobot.builtin-method:${key}`).digest();
   bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40;
   bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
   const hex = bytes.subarray(0, 16).toString("hex");

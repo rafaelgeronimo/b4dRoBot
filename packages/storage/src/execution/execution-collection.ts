@@ -5,7 +5,7 @@ import {
   type ExecutionCollectionChange,
   type ExecutionScope,
   TodoPlanSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { readPage } from "../database/paging.ts";
 import { ExecutionConflictError, ExecutionRepo } from "./execution.ts";
 import { TaskConflictError, TaskRepo } from "./task-execution.ts";

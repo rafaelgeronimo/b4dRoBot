@@ -1,6 +1,6 @@
 import { execFile, spawn } from "node:child_process";
 import { win32 } from "node:path";
-import type { ComputerOpenTarget } from "@pibot/protocol-base";
+import type { ComputerOpenTarget } from "@b4drobot/protocol-base";
 import { ComputerError } from "../core/errors.ts";
 import type { Platform } from "../core/types.ts";
 import { windowsPackagedAppId } from "../core/windows-app-id.ts";

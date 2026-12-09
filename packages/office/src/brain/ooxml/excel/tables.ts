@@ -1,4 +1,4 @@
-import type { ExcelOperation } from "@pibot/protocol-base/office-ooxml";
+import type { ExcelOperation } from "@b4drobot/protocol-base/office-ooxml";
 import type { OfficePackage } from "../package.ts";
 import { encoder } from "../xml.ts";
 import {

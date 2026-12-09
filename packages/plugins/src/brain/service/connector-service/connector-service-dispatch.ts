@@ -1,4 +1,7 @@
-import type { ConnectorCallContext, ConnectorNetworkApproval } from "@pibot/plugins-contract/full";
+import type {
+  ConnectorCallContext,
+  ConnectorNetworkApproval,
+} from "@b4drobot/plugins-contract/full";
 // Brain-side connector orchestration: the 13 registered RPCs, lifecycle
 // operations, the connection pool and tool catalog publishing live here. The
 // pool borrows connections; dispatch permissions are enforced per call and
@@ -12,7 +15,7 @@ import {
   type PreparedConnector,
   type SecretUse,
   validateConnectorArgs,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   accessAllows,
   ConnectorAuthenticationError,
@@ -22,8 +25,8 @@ import {
   connectorResultCount,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import { connectionConfirmation } from "@pibot/policy";
+} from "@b4drobot/plugins-contract/full";
+import { connectionConfirmation } from "@b4drobot/policy";
 import type { z } from "zod";
 import { isManagedNotionRead } from "../../../store/notion-tools.ts";
 import { connectionAvailability } from "../connection-availability.ts";

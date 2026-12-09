@@ -1,4 +1,4 @@
-import { SafeSecretSchema } from "@pibot/protocol-base";
+import { SafeSecretSchema } from "@b4drobot/protocol-base";
 import { describe, expect, it } from "vitest";
 import { assertSafeSecretValue, createRedactor, keyHint } from "../src/index.ts";
 

@@ -1,4 +1,4 @@
-import type { ConnectorConnectionFactory } from "@pibot/protocol-base";
+import type { ConnectorConnectionFactory } from "@b4drobot/protocol-base";
 import { argumentValidator } from "./arguments.ts";
 
 /** One factory owns its validators/connections; the SDK is unused by first-screen reads. */

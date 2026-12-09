@@ -3,10 +3,10 @@
  * new version offers, the steps that write the group and its members' skills back, and the
  * automatic pass that runs them.
  */
-import { skillFingerprint } from "@pibot/brain/kit";
-import { type Bot, type Group, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { BotsRepo, GroupsRepo, MessagesRepo, transaction } from "@pibot/storage";
-import type { BuiltinChange } from "@pibot/teams-contract";
+import { skillFingerprint } from "@b4drobot/brain/kit";
+import { type Bot, type Group, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { BotsRepo, GroupsRepo, MessagesRepo, transaction } from "@b4drobot/storage";
+import type { BuiltinChange } from "@b4drobot/teams-contract";
 import {
   BuiltinBaselinesRepo,
   BuiltinRecoveriesRepo,

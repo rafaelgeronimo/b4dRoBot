@@ -6,8 +6,8 @@ import {
   isCloudMetadataAddress,
   isCloudMetadataHost,
   isLoopbackOrUnspecifiedAddress,
-  matchesPibotServiceEndpoint,
-} from "@pibot/browser-contract/full";
+  matchesB4drobotServiceEndpoint,
+} from "@b4drobot/browser-contract/full";
 
 export interface BlockedServiceEndpoint {
   host: string;
@@ -67,7 +67,7 @@ export function privateTarget(value: string, tunnel = false) {
 /**
  * Names select a destination class, never confer trust on DNS answers. Every resolved IP for an
  * approved private IP, `.local`, `.ts.net` or internal domain must stay inside approvable private
- * ranges and never reach cloud metadata, link-local, loopback or Pi Bot's own services.
+ * ranges and never reach cloud metadata, link-local, loopback or b4dRoBot's own services.
  */
 export function scopedPrivateAddress(
   host: string,
@@ -86,8 +86,8 @@ export function scopedPrivateAddress(
     return false;
   if (
     port !== undefined &&
-    (matchesPibotServiceEndpoint(host, port, blockedEndpoints) ||
-      matchesPibotServiceEndpoint(address, port, blockedEndpoints))
+    (matchesB4drobotServiceEndpoint(host, port, blockedEndpoints) ||
+      matchesB4drobotServiceEndpoint(address, port, blockedEndpoints))
   )
     return false;
   if (isIP(host)) return address === host && isApprovablePrivateIp(address);
@@ -108,7 +108,7 @@ export async function dialPrivateTarget(
   blockedEndpoints?: readonly BlockedServiceEndpoint[],
 ) {
   signal.throwIfAborted();
-  if (matchesPibotServiceEndpoint(target.host, target.port, blockedEndpoints))
+  if (matchesB4drobotServiceEndpoint(target.host, target.port, blockedEndpoints))
     throw new Error("private_network_denied");
   const family = isIP(target.host);
   const answers = family

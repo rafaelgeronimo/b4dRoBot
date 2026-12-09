@@ -1,5 +1,5 @@
-import { containsPath } from "@pibot/policy";
-import { watchTree } from "@pibot/scheduler";
+import { containsPath } from "@b4drobot/policy";
+import { watchTree } from "@b4drobot/scheduler";
 import type { ChangesService } from "./changes-service.ts";
 import { probeRepo } from "./git/changes-repo.ts";
 

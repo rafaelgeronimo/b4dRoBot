@@ -323,7 +323,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* A pibot:// reference looks like a link, but opens in-app instead of leaving the window. */
+/* A b4drobot:// reference looks like a link, but opens in-app instead of leaving the window. */
 .topicReference {
   padding: 0;
   border: 0;
@@ -600,7 +600,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-/* A message the default Pi sent on the person's request: a quiet label above the bubble. */
+/* A message the default RoBot sent on the person's request: a quiet label above the bubble. */
 .fromPi {
   align-self: flex-end;
   display: flex;

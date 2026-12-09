@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { Methods, RpcErrorCodes } from "@pibot/protocol";
+import { Methods, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   GUI_RPC_CAPACITY,
   GUI_RPC_QUEUE_LIMIT,

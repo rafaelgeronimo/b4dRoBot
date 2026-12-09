@@ -46,7 +46,7 @@ const variants: Variant[] = [
     compat: {
       supportsMidConvoSystemMessages: true,
       supportsAdditionalTools: true,
-      pibotAppendOnlyState: true,
+      b4drobotAppendOnlyState: true,
     },
   },
 ];
@@ -84,7 +84,7 @@ function scenario(): Scenario {
         { toolCalls: [{ name: "list_dir", arguments: { path: "." } }] },
         read("notes-a.md"),
         read("notes-b.md"),
-        // Closes the plan: open steps would make Pi Bot continue the work in later runs, which
+        // Closes the plan: open steps would make b4dRoBot continue the work in later runs, which
         // would consume the replies scripted for them.
         { toolCalls: [plan(1, 3)] },
         { text: "CACHE-PROBE run 1 answer." },
@@ -136,7 +136,7 @@ async function purgeStep(f: Fixture, captured: Captured[], variant: string) {
   const saved = (list: Record<string, unknown>[], type: string) =>
     list.filter((entry) => entry.type === "custom_message" && entry.customType === type);
   const holding = (list: Record<string, unknown>[]) =>
-    saved(list, "pibot_reference").filter((entry) => JSON.stringify(entry).includes(PURGE_MARKER));
+    saved(list, "b4drobot_reference").filter((entry) => JSON.stringify(entry).includes(PURGE_MARKER));
   const before = holding(await entries()).length;
   assert(before > 0, "a saved reference holds the seed message before the purge");
   const topic = (await f.client.call("groups.get", { groupId: f.group.id })).conversationId;
@@ -145,7 +145,7 @@ async function purgeStep(f: Fixture, captured: Captured[], variant: string) {
   await f.client.call("groups.topics.archive", { groupId: f.group.id, topicId: topic });
   const after = await entries();
   assert.equal(holding(after).length, 0, "no saved reference holds the seed text after archiving");
-  const placeholders = saved(after, "pibot_reference_removed").length;
+  const placeholders = saved(after, "b4drobot_reference_removed").length;
   assert(placeholders >= before, "purged entries keep their places as placeholders");
   const audit = await f.client.call("audit.list", { kind: "group.reference.purged" });
   assert(

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type KernelMethodResults, KernelMethods } from "@pibot/protocol-base";
+import { type KernelMethodResults, KernelMethods } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { BotsRepo } from "../bots/bots.ts";
 import { ChatSearchIndex } from "../conversations/chat-search-index.ts";

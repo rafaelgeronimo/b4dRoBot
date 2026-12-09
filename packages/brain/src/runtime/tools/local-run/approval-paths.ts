@@ -6,8 +6,8 @@ import {
   windowsDisplayPath,
   windowsMappedPath,
   windowsPathName,
-} from "@pibot/execution";
-import { commandLiteralPaths } from "@pibot/policy";
+} from "@b4drobot/execution";
+import { commandLiteralPaths } from "@b4drobot/policy";
 import type { PreparedTool } from "../../../core/local-types.ts";
 
 /** Recheck display aliases against the exact canonical fact approved by policy. */

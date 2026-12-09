@@ -624,12 +624,12 @@ export function wecomAdapter(config: WeComAdapterConfig = {}): ChannelAdapter {
         // picker that merely told the person to type a name.
         if (
           eventKey === "who" ||
-          eventKey === "pibot_who" ||
-          eventKey === "pibot_who_open" ||
-          eventKey.startsWith("pibot_who_pick:")
+          eventKey === "b4drobot_who" ||
+          eventKey === "b4drobot_who_open" ||
+          eventKey.startsWith("b4drobot_who_pick:")
         ) {
-          const args = eventKey.startsWith("pibot_who_pick:")
-            ? eventKey.slice("pibot_who_pick:".length).trim()
+          const args = eventKey.startsWith("b4drobot_who_pick:")
+            ? eventKey.slice("b4drobot_who_pick:".length).trim()
             : "";
           await handlers.message({
             chatId,
@@ -662,7 +662,7 @@ export function wecomAdapter(config: WeComAdapterConfig = {}): ChannelAdapter {
                   msgtype: "template_card",
                   template_card: buildWeComTemplateCard(
                     { markdown: text, card: { kind: "notice", title: "提示" } },
-                    `pibot_ack_${randomUUID().slice(0, 12)}`,
+                    `b4drobot_ack_${randomUUID().slice(0, 12)}`,
                   ),
                 },
                 signal,
@@ -948,7 +948,7 @@ export function wecomAdapter(config: WeComAdapterConfig = {}): ChannelAdapter {
         capabilities: WECOM_CAPABILITIES,
         async send(chatId, message, sendSignal) {
           const combinedSignal = AbortSignal.any([signal, sendSignal]);
-          const taskId = `pibot_${randomUUID().slice(0, 16)}`;
+          const taskId = `b4drobot_${randomUUID().slice(0, 16)}`;
           const isProactiveCard =
             message.card?.kind === "approval" || message.card?.kind === "notice";
           const req = !isProactiveCard ? freshRequest(chatId) : undefined;
@@ -993,7 +993,7 @@ export function wecomAdapter(config: WeComAdapterConfig = {}): ChannelAdapter {
           const { type, name } = wecomMedia(file);
           const mediaId = await uploadMedia(type, name, file.data, combinedSignal);
           const media = { msgtype: type, [type]: { media_id: mediaId } };
-          const taskId = `pibot_${randomUUID().slice(0, 16)}`;
+          const taskId = `b4drobot_${randomUUID().slice(0, 16)}`;
           const req = replyRequests.get(chatId);
           const chatType = req?.chatType ?? chatTypes.get(chatId) ?? "single";
           // Proactive push first: replying on a callback's req_id could collide with a newer

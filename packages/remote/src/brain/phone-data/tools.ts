@@ -4,8 +4,8 @@ import {
   imageDimensions,
   type ToolExecutor,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+} from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import {
   PHONE_IMAGE_MAX_BYTES,
   PHONE_IMAGE_MAX_EDGE,
@@ -13,8 +13,8 @@ import {
   type PhoneDataPort,
   type PhoneMediaItem,
   phoneTools,
-} from "@pibot/remote-contract";
-import { AuditRepo } from "@pibot/storage";
+} from "@b4drobot/remote-contract";
+import { AuditRepo } from "@b4drobot/storage";
 import { stripJpegMetadata } from "./jpeg.ts";
 
 type Category = "media" | "media_get" | "sms_code" | "calls" | "notifications";
@@ -31,7 +31,7 @@ const failures: Record<string, { zh: string; en: string; text: string }> = {
   phone_offline: {
     zh: "手机不在线",
     en: "Phone offline",
-    text: "手机不在线：请用户打开 Pi Bot 或开启「保持连接」；没有 Google 服务的安卓手机无法后台推送唤醒 / The phone is offline: open Pi Bot or enable Stay connected; Android without Google services cannot receive background wake pushes",
+    text: "手机不在线：请用户打开 b4dRoBot 或开启「保持连接」；没有 Google 服务的安卓手机无法后台推送唤醒 / The phone is offline: open b4dRoBot or enable Stay connected; Android without Google services cannot receive background wake pushes",
   },
   phone_category_off: {
     zh: "手机未开放此类数据",
@@ -51,7 +51,7 @@ const failures: Record<string, { zh: string; en: string; text: string }> = {
   phone_permission_denied: {
     zh: "手机系统权限未授予",
     en: "Phone permission missing",
-    text: "手机系统没有授予 Pi Bot 相应权限：请用户在手机上授予后重试 / The phone has not granted Pi Bot the system permission: ask the user to grant it, then retry",
+    text: "手机系统没有授予 b4dRoBot 相应权限：请用户在手机上授予后重试 / The phone has not granted b4dRoBot the system permission: ask the user to grant it, then retry",
   },
   phone_media_not_found: {
     zh: "手机上找不到",
@@ -71,7 +71,7 @@ const failures: Record<string, { zh: string; en: string; text: string }> = {
   phone_timeout: {
     zh: "手机没有及时回应",
     en: "Phone did not answer",
-    text: "手机没有及时回应，请用户确认手机上的 Pi Bot 在前台 / The phone did not answer in time; ask the user to keep Pi Bot in the foreground",
+    text: "手机没有及时回应，请用户确认手机上的 b4dRoBot 在前台 / The phone did not answer in time; ask the user to keep b4dRoBot in the foreground",
   },
 };
 const fallback = {

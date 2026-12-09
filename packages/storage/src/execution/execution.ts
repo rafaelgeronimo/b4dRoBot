@@ -10,7 +10,7 @@ import {
   TodoSourceSchema,
   type TodoUpdate,
   TodoUpdateSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 export class ExecutionConflictError extends Error {

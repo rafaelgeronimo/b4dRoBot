@@ -1,0 +1,3 @@
+#!/bin/sh
+# Last check before anything leaves this machine, including commits made with the hooks skipped.
+exec node tools/dev/check-public-hygiene.mjs --pre-push

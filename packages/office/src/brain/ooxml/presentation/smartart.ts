@@ -1,4 +1,4 @@
-import type { PresentationObject } from "@pibot/protocol-base/office-content";
+import type { PresentationObject } from "@b4drobot/protocol-base/office-content";
 import type { ObjectContext } from "./object-context.ts";
 import { shape } from "./objects.ts";
 import { transform } from "./parts.ts";

@@ -1,6 +1,6 @@
 import { lstat, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
-import type { IndependentBackgroundState } from "@pibot/protocol/background";
+import type { IndependentBackgroundState } from "@b4drobot/protocol/background";
 import { autostartFile } from "../window/login-item.ts";
 
 type Management = IndependentBackgroundState["management"];
@@ -76,7 +76,7 @@ export function createLinuxBackgroundAutostart(options: {
     const temporary = `${file}.${process.pid}.tmp`;
     try {
       // "wx": never write through a link or file someone else placed at the temporary name.
-      await writeFile(temporary, autostartFile(options.executable, ["--pibot-background"]), {
+      await writeFile(temporary, autostartFile(options.executable, ["--b4drobot-background"]), {
         mode: 0o600,
         flag: "wx",
       });

@@ -7,8 +7,8 @@ import {
   isWindowsDirectRunApproval,
   isWindowsRunDisclosureFact,
   systemServiceLabel,
-} from "@pibot/client-core";
-import type { Approval } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import type { Approval } from "@b4drobot/protocol";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { type ReactNode, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";

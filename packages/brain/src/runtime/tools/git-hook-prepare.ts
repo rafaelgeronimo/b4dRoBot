@@ -1,11 +1,11 @@
-import { type GitHookPlan, prepareGitHook, selectedGitHook } from "@pibot/execution";
-import { type CommandAnalysis, containsPath } from "@pibot/policy";
+import { type GitHookPlan, prepareGitHook, selectedGitHook } from "@b4drobot/execution";
+import { type CommandAnalysis, containsPath } from "@b4drobot/policy";
 import {
   type GitHookFacts,
   GitHookFactsSchema,
   type ResolvedWorkplace,
-} from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

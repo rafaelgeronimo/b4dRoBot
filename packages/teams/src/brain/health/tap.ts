@@ -1,10 +1,10 @@
-// The person taps one of an item's fixes on the check card: Pi gets a message in plain words
+// The person taps one of an item's fixes on the check card: RoBot gets a message in plain words
 // ("修这一项：轻量开发组 · 评审到上限 — 按剩下的步骤继续") that carries the exact fix for the program.
-// The repair itself is Pi's pi_repair call, judged by policy with its card like any other.
-import type { CapabilityContext, RpcRequestContext } from "@pibot/brain/kit";
-import { RpcError } from "@pibot/protocol";
-import { BotsRepo } from "@pibot/storage";
-import type { PiRepairRequest } from "@pibot/teams-contract";
+// The repair itself is RoBot's pi_repair call, judged by policy with its card like any other.
+import type { CapabilityContext, RpcRequestContext } from "@b4drobot/brain/kit";
+import { RpcError } from "@b4drobot/protocol";
+import { BotsRepo } from "@b4drobot/storage";
+import type { PiRepairRequest } from "@b4drobot/teams-contract";
 import { PiHealthReportsRepo } from "../../store/pi-health.ts";
 import { say } from "../manager/lookup.ts";
 import { actionText } from "./texts.ts";

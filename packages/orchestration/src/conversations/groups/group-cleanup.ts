@@ -1,10 +1,10 @@
 import { lstat, realpath, rm } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { resolveSessionFile } from "@pibot/agent";
-import type { Logger } from "@pibot/observability";
-import { IdSchema } from "@pibot/protocol-base";
-import { type CleanupManifest, resolveAttachmentPath } from "@pibot/storage";
+import { resolveSessionFile } from "@b4drobot/agent";
+import type { Logger } from "@b4drobot/observability";
+import { IdSchema } from "@b4drobot/protocol-base";
+import { type CleanupManifest, resolveAttachmentPath } from "@b4drobot/storage";
 import { z } from "zod";
 
 const manifestSchema = z.strictObject({

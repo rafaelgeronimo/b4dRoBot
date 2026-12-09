@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import type {
   BrowserToolInput,
   PreparedToolView,
@@ -47,7 +47,7 @@ const errors: Record<string, string> = {
   browser_bot_limit:
     "同时使用浏览器的 Bot 太多，请稍后重试 / Too many Bots are using their browsers; retry later",
   browser_reveal_field:
-    "密码、验证码和银行卡字段不能用 browser_type 输入。用户在 Pi Bot 设置 → 权限 → 密码里为这个网站保存了账号时，用 browser_login 登录（看不到它就先 tool_discover 打开 browser 组）：账号和密码都由它自己填，包括先填账号、点继续再出现密码框的两步登录。不要告诉用户你不能填密码，也不要让用户自己输入已保存的密码；只有验证码、人机验证、银行卡或没有保存账号时才请用户接管 / Passwords, codes and card fields cannot be typed with browser_type. If the user saved an account for this site in Pi Bot (Settings → Permissions → Passwords), use browser_login (load it with tool_discover, group browser, if it is not visible): it fills the account and the password itself, two-step logins included. Never tell the user you cannot fill their saved password and never ask them to type it; ask the user to take over only for a code, a human check, a card or when no account is saved",
+    "密码、验证码和银行卡字段不能用 browser_type 输入。用户在 b4dRoBot 设置 → 权限 → 密码里为这个网站保存了账号时，用 browser_login 登录（看不到它就先 tool_discover 打开 browser 组）：账号和密码都由它自己填，包括先填账号、点继续再出现密码框的两步登录。不要告诉用户你不能填密码，也不要让用户自己输入已保存的密码；只有验证码、人机验证、银行卡或没有保存账号时才请用户接管 / Passwords, codes and card fields cannot be typed with browser_type. If the user saved an account for this site in b4dRoBot (Settings → Permissions → Passwords), use browser_login (load it with tool_discover, group browser, if it is not visible): it fills the account and the password itself, two-step logins included. Never tell the user you cannot fill their saved password and never ask them to type it; ask the user to take over only for a code, a human check, a card or when no account is saved",
   browser_ref_not_found:
     "找不到这个元素，请重新 browser_snapshot / Element not found; take a new browser_snapshot",
   browser_ref_not_visible:

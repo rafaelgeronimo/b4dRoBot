@@ -1,1 +1,1 @@
-export { framedSocket, MAX_FRAME } from "@pibot/sdk/node";
+export { framedSocket, MAX_FRAME } from "@b4drobot/sdk/node";

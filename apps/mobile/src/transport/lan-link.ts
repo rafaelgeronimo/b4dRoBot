@@ -13,15 +13,15 @@ import {
   type SocketConstructor,
   type SocketEvent,
   unbase64,
-} from "@pibot/link";
+} from "@b4drobot/link";
 import {
   isLanAddress,
   LAN_PROLOGUE,
   lanPathSession,
   lanToken,
   signalingWire,
-} from "@pibot/link/lan";
-import { lanSocket } from "@pibot/link/lan-socket";
+} from "@b4drobot/link/lan";
+import { lanSocket } from "@b4drobot/link/lan-socket";
 import { z } from "zod";
 import { type Credential, sanitizeLanAddresses } from "./credential.ts";
 import { reportDirectDiagnostic, reportPathEvent } from "./diagnostics.ts";
@@ -123,7 +123,7 @@ async function connectAddress(
         ? {}
         : {
             async direct(
-              port: import("@pibot/protocol-base").Port,
+              port: import("@b4drobot/protocol-base").Port,
               active: AbortSignal,
             ): Promise<LinkWire> {
               const hint = await mobileNetworkHint(active);

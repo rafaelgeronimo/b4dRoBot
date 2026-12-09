@@ -1,4 +1,4 @@
-import type { HostParams, HostResults } from "@pibot/protocol";
+import type { HostParams, HostResults } from "@b4drobot/protocol";
 
 type Input = HostParams["host.office.render"] & { edge: number; pixels: number; pageBytes: number };
 type Page = HostResults["host.office.render"][number];

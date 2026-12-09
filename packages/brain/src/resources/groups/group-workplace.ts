@@ -1,5 +1,5 @@
-import { type Group, type ResolvedWorkplace, RpcError } from "@pibot/protocol-base";
-import { ManagedWorktreesRepo } from "@pibot/storage";
+import { type Group, type ResolvedWorkplace, RpcError } from "@b4drobot/protocol-base";
+import { ManagedWorktreesRepo } from "@b4drobot/storage";
 import type { LocalService } from "../../local-service.ts";
 import { runnerWorkplace } from "../workplaces/runner-workplace.ts";
 import { workspaceBoundary } from "../workplaces/workspace-boundary.ts";

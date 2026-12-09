@@ -1,5 +1,5 @@
-import type { Run } from "@pibot/protocol-base";
-import { MessagesRepo, ToolCallsRepo } from "@pibot/storage";
+import type { Run } from "@b4drobot/protocol-base";
+import { MessagesRepo, ToolCallsRepo } from "@b4drobot/storage";
 import type { GroupService } from "./group-service.ts";
 
 /**

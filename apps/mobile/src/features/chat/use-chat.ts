@@ -1,5 +1,5 @@
-import { appendReplyDelta, type LiveRunActivity, preserveLiveReply } from "@pibot/client-core";
-import type { ChatDependencyNotice, EventPayloads, Message } from "@pibot/protocol";
+import { appendReplyDelta, type LiveRunActivity, preserveLiveReply } from "@b4drobot/client-core";
+import type { ChatDependencyNotice, EventPayloads, Message } from "@b4drobot/protocol";
 import { useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { useLinkState, useMobileSelector, useRuntime } from "../../runtime/context.tsx";

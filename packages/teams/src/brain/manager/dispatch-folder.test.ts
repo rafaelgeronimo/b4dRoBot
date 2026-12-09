@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import type { CapabilityContext, ToolRunContext } from "@pibot/brain/kit";
+import type { CapabilityContext, ToolRunContext } from "@b4drobot/brain/kit";
 import { expect, it } from "vitest";
 import { personSuppliedFolder } from "./dispatch-folder.ts";
 

@@ -1,6 +1,6 @@
-import type { Bot, MethodParams } from "@pibot/protocol";
-import { useSettings, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { Bot, MethodParams } from "@b4drobot/protocol";
+import { useSettings, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./builtin.module.css";
 import { useBuiltinCatalog } from "./shared.tsx";

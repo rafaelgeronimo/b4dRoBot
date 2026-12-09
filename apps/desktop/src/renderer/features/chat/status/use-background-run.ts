@@ -1,4 +1,4 @@
-import { useRpc } from "@pibot/renderer-kit";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useBackgroundRows } from "./background-commands.ts";
 
 /** Presentation only; the durable run outcome and its original reason remain untouched. */

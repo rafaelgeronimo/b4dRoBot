@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
-import type { Logger } from "@pibot/observability";
-import { ChatSearchIndex, configureChatSearchRedactor } from "@pibot/storage";
+import type { Logger } from "@b4drobot/observability";
+import { ChatSearchIndex, configureChatSearchRedactor } from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 
 const FIRST_RETRY_MS = 2 * 60_000;

@@ -1,5 +1,5 @@
-import { type GroupVerification, RpcError } from "@pibot/protocol-base";
-import type { GroupWorkflowStepRecord } from "@pibot/storage";
+import { type GroupVerification, RpcError } from "@b4drobot/protocol-base";
+import type { GroupWorkflowStepRecord } from "@b4drobot/storage";
 import { stepMerged, stepTaskId } from "./group-plan-step-workspaces.ts";
 import type { GroupService } from "./group-service.ts";
 import { verificationFacts } from "./group-verification-facts.ts";

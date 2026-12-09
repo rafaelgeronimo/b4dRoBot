@@ -1,14 +1,14 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import type { QueueInput, ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import type { QueueInput, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   collaborationAuditFields,
   GroupToolError,
   parseTool,
   type ToolInput,
   validateImageInputs,
-} from "@pibot/brain/orchestration-kit";
-import { type Group, HANDOFF_LIMIT, RpcError } from "@pibot/protocol-base";
-import { AttachmentsRepo, BotsRepo, MessagesRepo } from "@pibot/storage";
+} from "@b4drobot/brain/orchestration-kit";
+import { type Group, HANDOFF_LIMIT, RpcError } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, BotsRepo, MessagesRepo } from "@b4drobot/storage";
 import { pauseGroupNow, resumeGroupNow } from "./group-chat-control.ts";
 import type { GroupService } from "./group-service.ts";
 import { reminderTarget, taskTarget } from "./group-task-targets.ts";

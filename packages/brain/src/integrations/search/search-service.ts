@@ -7,11 +7,11 @@ import {
   isProxyFailure,
   type NetworkProxy,
   searchJson,
-} from "@pibot/execution";
-import type { PolicyRequest } from "@pibot/policy";
-import { type KernelMethodParams, RpcError, type SearchConfig } from "@pibot/protocol-base";
-import type { Redactor, SecretCipher } from "@pibot/secrets";
-import { SearchSettingsRepo, SecretStore, transaction } from "@pibot/storage";
+} from "@b4drobot/execution";
+import type { PolicyRequest } from "@b4drobot/policy";
+import { type KernelMethodParams, RpcError, type SearchConfig } from "@b4drobot/protocol-base";
+import type { Redactor, SecretCipher } from "@b4drobot/secrets";
+import { SearchSettingsRepo, SecretStore, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { abortable } from "../../core/abort.ts";
 import { endpoint } from "../../core/endpoint.ts";
@@ -20,7 +20,7 @@ import { SearchCircuit } from "./search-circuit.ts";
 const KEENABLE_SEARCH_URL = "https://api.keenable.ai/v1/search";
 const YOUCOM_KEYLESS_URL = "https://api.you.com/v1/agents/search";
 const YOUCOM_KEYED_URL = "https://ydc-index.io/v1/search";
-const YOUCOM_USER_AGENT = "youdotcom-integration/w01fb0ss-pibot";
+const YOUCOM_USER_AGENT = "b4dRoBot";
 // Providers that take an API key (stored like the Brave and Tavily keys).
 const keyedProviders = ["brave", "tavily", "keenable"] as const;
 // You.com can also store an optional key, but it stays configured without one.
@@ -119,7 +119,7 @@ export class SearchService {
   async confirmation<T>(
     parent: AbortSignal,
     action: (signal: AbortSignal) => Promise<T>,
-    timing?: import("@pibot/protocol-base").ToolTiming,
+    timing?: import("@b4drobot/protocol-base").ToolTiming,
   ): Promise<T> {
     const signal = AbortSignal.any([parent, this.shutdown.signal]);
     const previous = this.consentTail;
@@ -360,7 +360,7 @@ export class SearchService {
       headers["X-API-Key"] = key ?? "";
       headers["Content-Type"] = "application/json";
       // Only this app name goes out; no user or device information.
-      headers["X-Keenable-Title"] = "Pi Bot";
+      headers["X-Keenable-Title"] = "b4dRoBot";
       body = JSON.stringify({ query, max_results: Math.min(count, 50), snippet_max_length: 1000 });
     } else if (config.provider === "you") {
       headers["User-Agent"] = YOUCOM_USER_AGENT;

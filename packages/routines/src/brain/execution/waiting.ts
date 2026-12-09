@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
 import { basename, join } from "node:path";
-import { readSessionOperation, resolveSessionFile } from "@pibot/agent";
-import type { LocalService, PreparedTool, ToolRunContext } from "@pibot/brain/kit";
+import { readSessionOperation, resolveSessionFile } from "@b4drobot/agent";
+import type { LocalService, PreparedTool, ToolRunContext } from "@b4drobot/brain/kit";
 import {
   predictRoutineCommandConsent,
   prepareTool,
   resolveRunWorkplace,
   routineOperationMatches,
   routineWorkplace,
-} from "@pibot/brain/kit";
-import { RoutineResumeVerificationSchema, RpcError } from "@pibot/protocol";
+} from "@b4drobot/brain/kit";
+import { RoutineResumeVerificationSchema, RpcError } from "@b4drobot/protocol";
 import {
   ApprovalsRepo,
   ConversationsRepo,
@@ -17,7 +17,7 @@ import {
   RunEventsRepo,
   RunsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { RoutineRunsRepo, RoutinesRepo } from "../../store/index.ts";
 import type { RoutineLedger } from "../ledger/ledger.ts";
 import type { RoutineAuthorization } from "../preauth/authorization.ts";

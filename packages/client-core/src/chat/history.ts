@@ -1,5 +1,5 @@
 // Keep history windows contiguous so the chat can render complete reply segments.
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { readCurrentTopic } from "./current-topic.ts";
 import { completeLeadingReplies, HISTORY_PAGE_SIZE, historyPage } from "./history-page.ts";
 import { sameMessage } from "./selectors.ts";

@@ -1,7 +1,7 @@
 // Sidebar badges read cached account evidence; listing Bots never launches an agent.
 
-import { useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Chip } from "@pibot/ui";
+import { useRpc, useRpcEvent, useT } from "@b4drobot/renderer-kit";
+import { Chip } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 
 export function AgentAccountBadge({ botId }: { botId: string }) {

@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { lstat, mkdir, mkdtemp, open, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { readScannedFile, zipEntries } from "@pibot/brain/kit";
-import { SKILL_PYTHON_MIRROR, withPublicDownload } from "@pibot/execution";
+import { readScannedFile, zipEntries } from "@b4drobot/brain/kit";
+import { SKILL_PYTHON_MIRROR, withPublicDownload } from "@b4drobot/execution";
 
 // Astral uv 0.13.7: https://github.com/astral-sh/uv/releases/tag/0.13.7
 // Digests are copied from each adjacent official release asset's .sha256 file.

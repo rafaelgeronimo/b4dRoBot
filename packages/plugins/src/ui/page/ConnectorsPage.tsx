@@ -4,7 +4,7 @@ import type {
   Connector,
   PluginInstallation,
   PluginSummary,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   hostPlatform,
   type Peer,
@@ -13,8 +13,8 @@ import {
   useRpcEvent,
   useSettings,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button, Chip, Icon, PageHeading, pageTone, Tabs } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon, PageHeading, pageTone, Tabs } from "@b4drobot/ui";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppSetup } from "../setup/AppSetup.tsx";
 import { ImportPlugin } from "../setup/ImportPlugin.tsx";
@@ -64,7 +64,7 @@ type Tab = "apps" | ListKind | "knowledge";
 // find and manage a service made by 小匠 without knowing that it is backed by MCP.
 // Knowledge sources are connections too, but they are read-only mounts, hence their own tab.
 const TABS: readonly Tab[] = ["apps", "mcp", "skills", "knowledge"];
-const TAB_KEY = "pibot.connections.tab";
+const TAB_KEY = "b4drobot.connections.tab";
 
 function rememberedTab(): Tab {
   try {

@@ -1,5 +1,5 @@
-import type { SecretUse, UserSecretsPort } from "@pibot/brain/kit";
-import type { ConnectorServer } from "@pibot/plugins-contract/full";
+import type { SecretUse, UserSecretsPort } from "@b4drobot/brain/kit";
+import type { ConnectorServer } from "@b4drobot/plugins-contract/full";
 import { ConnectorOpenError } from "./connector-runtime.ts";
 
 /** Installation-generated credentials never become global user assignments. */

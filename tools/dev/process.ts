@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 
 export const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 // Optional sandbox-local runtime directory; normal development still uses .codex/.
-export const runtimeDirectory = resolve(process.env.PIBOT_TOOLS_DIR ?? join(projectRoot, ".codex"));
+export const runtimeDirectory = resolve(
+  process.env.B4DROBOT_TOOLS_DIR ?? join(projectRoot, ".codex"),
+);
 
 export function capture(command: string, args: string[], cwd = projectRoot): string {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });

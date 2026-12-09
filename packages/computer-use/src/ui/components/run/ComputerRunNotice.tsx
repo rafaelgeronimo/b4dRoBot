@@ -1,6 +1,6 @@
-import { bringAskKey } from "@pibot/computer-use-contract/full";
-import { hostPlatform, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile, StatusDot } from "@pibot/ui";
+import { bringAskKey } from "@b4drobot/computer-use-contract/full";
+import { hostPlatform, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile, StatusDot } from "@b4drobot/ui";
 import { useRef, useState } from "react";
 import styles from "../computer.module.css";
 import { computerErrorKey } from "../presentation.ts";

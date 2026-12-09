@@ -1,8 +1,8 @@
 {
-  "name": "@pibot/relay",
+  "name": "@b4drobot/relay",
   "version": "0.0.0",
   "private": true,
-  "pibot": {
+  "b4drobot": {
     "layer": "L5"
   },
   "type": "module",
@@ -10,10 +10,10 @@
     "typecheck": "tsc --noEmit",
     "dev": "node tools/wrangler.ts dev --ip 127.0.0.1",
     "deploy": "node tools/wrangler.ts deploy",
-    "image": "docker build -t pibot-relay:${npm_package_version} -f docker/Dockerfile ../.."
+    "image": "docker build -t b4drobot-relay:${npm_package_version} -f docker/Dockerfile ../.."
   },
   "dependencies": {
-    "@pibot/link": "workspace:*"
+    "@b4drobot/link": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261019.1",

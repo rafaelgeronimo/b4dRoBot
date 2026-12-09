@@ -1,4 +1,4 @@
-import type { Approval } from "@pibot/protocol";
+import type { Approval } from "@b4drobot/protocol";
 import type { ChatPeer } from "./types.ts";
 
 type Route = Pick<Approval, "runId"> & { conversationId?: string };

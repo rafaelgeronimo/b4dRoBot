@@ -1,5 +1,5 @@
-import type { MethodParams, MethodResults } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type EndpointRow = MethodResults["endpoints.list"]["items"][number];

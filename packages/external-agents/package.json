@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/external-agents",
+  "name": "@b4drobot/external-agents",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "exports": {
@@ -15,18 +15,18 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ui.json"
   },
   "dependencies": {
-    "@pibot/acp-schemas": "workspace:0.0.0",
-    "@pibot/agent": "workspace:0.0.0",
-    "@pibot/brain": "workspace:0.0.0",
-    "@pibot/execution": "workspace:0.0.0",
-    "@pibot/external-agents-contract": "workspace:0.0.0",
-    "@pibot/i18n": "workspace:0.0.0",
-    "@pibot/observability": "workspace:0.0.0",
-    "@pibot/plugin-sdk": "workspace:0.0.0",
-    "@pibot/policy": "workspace:0.0.0",
-    "@pibot/renderer-kit": "workspace:0.0.0",
-    "@pibot/storage": "workspace:0.0.0",
-    "@pibot/ui": "workspace:0.0.0",
+    "@b4drobot/acp-schemas": "workspace:0.0.0",
+    "@b4drobot/agent": "workspace:0.0.0",
+    "@b4drobot/brain": "workspace:0.0.0",
+    "@b4drobot/execution": "workspace:0.0.0",
+    "@b4drobot/external-agents-contract": "workspace:0.0.0",
+    "@b4drobot/i18n": "workspace:0.0.0",
+    "@b4drobot/observability": "workspace:0.0.0",
+    "@b4drobot/plugin-sdk": "workspace:0.0.0",
+    "@b4drobot/policy": "workspace:0.0.0",
+    "@b4drobot/renderer-kit": "workspace:0.0.0",
+    "@b4drobot/storage": "workspace:0.0.0",
+    "@b4drobot/ui": "workspace:0.0.0",
     "react": "19.3.0",
     "zod": "4.6.5"
   },

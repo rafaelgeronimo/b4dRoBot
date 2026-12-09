@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type Group, type GroupTopic, RpcError } from "@pibot/protocol";
-import { actionError, useAction, useNavigation, useT, useWorkspace } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type Group, type GroupTopic, RpcError } from "@b4drobot/protocol";
+import { actionError, useAction, useNavigation, useT, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTimelineDay } from "../../chat/messages/MessageTime.tsx";
 import { topicArchiveError } from "../../chat/topics/use-topic-archive.ts";

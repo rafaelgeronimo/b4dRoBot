@@ -1,7 +1,7 @@
-import type { CapabilityContext, RegisterRpc } from "@pibot/brain/kit";
-import { redactValue } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
-import { AuditRepo, ConversationsRepo, ReadMessagesRepo } from "@pibot/storage";
+import type { CapabilityContext, RegisterRpc } from "@b4drobot/brain/kit";
+import { redactValue } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
+import { AuditRepo, ConversationsRepo, ReadMessagesRepo } from "@b4drobot/storage";
 
 /** User reads are scoped to the pane's conversation; they never change a run's browser rules. */
 export function registerBrowserDebugRpc(handle: RegisterRpc, ctx: CapabilityContext) {

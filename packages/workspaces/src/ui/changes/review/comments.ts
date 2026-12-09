@@ -1,5 +1,5 @@
-import type { TranslationKey, TranslationVars } from "@pibot/i18n";
-import type { ReviewFinding } from "@pibot/workspaces-contract/full";
+import type { TranslationKey, TranslationVars } from "@b4drobot/i18n";
+import type { ReviewFinding } from "@b4drobot/workspaces-contract/full";
 import type { ListFile } from "../model.ts";
 
 type T = (key: TranslationKey, vars?: TranslationVars) => string;

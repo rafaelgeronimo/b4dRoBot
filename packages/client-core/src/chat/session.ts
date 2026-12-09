@@ -1,4 +1,4 @@
-import type { Bot, FolderSelection } from "@pibot/protocol";
+import type { Bot, FolderSelection } from "@b4drobot/protocol";
 import { append, confirmAppend } from "./additions.ts";
 import { checkContextHint, dismissContextHint } from "./context-hint.ts";
 import { applyEvent, receive } from "./events.ts";

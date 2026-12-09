@@ -1,4 +1,4 @@
-import type { WorkspaceLocal } from "@pibot/brain/kit";
+import type { WorkspaceLocal } from "@b4drobot/brain/kit";
 export const resolveRunWorkplace = (
   local: WorkspaceLocal,
   ...args: Parameters<WorkspaceLocal["runtime"]["workplace"]>

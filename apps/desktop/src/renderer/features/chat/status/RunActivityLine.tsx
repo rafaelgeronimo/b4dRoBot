@@ -1,5 +1,5 @@
-import { type LiveRunActivity, runActivityText } from "@pibot/client-core";
-import { useT } from "@pibot/renderer-kit";
+import { type LiveRunActivity, runActivityText } from "@b4drobot/client-core";
+import { useT } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import styles from "../chat.module.css";
 

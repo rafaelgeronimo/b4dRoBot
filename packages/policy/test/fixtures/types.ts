@@ -1,4 +1,4 @@
-import type { GrantScope, Level, Workplaces } from "@pibot/protocol-base";
+import type { GrantScope, Level, Workplaces } from "@b4drobot/protocol-base";
 import type { Decision, Platform, PolicyRequest } from "../../src/core/types.ts";
 export interface Expected {
   programs: string[];

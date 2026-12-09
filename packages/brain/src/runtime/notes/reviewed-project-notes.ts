@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { basename, join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import {
   currentAuditOrigin,
   MessagesRepo,
   RunsRepo,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { resolvePersonaLanguage } from "../../core/personas/language.ts";
 import type { LocalService } from "../../local-service.ts";

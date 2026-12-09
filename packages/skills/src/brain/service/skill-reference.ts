@@ -1,5 +1,5 @@
-import { skillReferenceText } from "@pibot/brain/kit";
-import { RpcError, RpcErrorCodes } from "@pibot/skills-contract/full";
+import { skillReferenceText } from "@b4drobot/brain/kit";
+import { RpcError, RpcErrorCodes } from "@b4drobot/skills-contract/full";
 import type { SkillService } from "./skill-service.ts";
 
 /** Selection is re-read at invocation, so disabling a skill removes access immediately. */

@@ -1,5 +1,5 @@
 // Subpath, like availability/storage-errors.ts: the root evaluates every schema.
-import { SafeSecretSchema } from "@pibot/protocol-base/values";
+import { SafeSecretSchema } from "@b4drobot/protocol-base/values";
 import { keyPattern } from "./redaction/redaction-patterns.ts";
 
 /** Desktop hosts inject safeStorage through host RPC; this package stays pure Node. */

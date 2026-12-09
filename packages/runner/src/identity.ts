@@ -2,19 +2,25 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes, scrypt } fro
 import { constants } from "node:fs";
 import { chmod, lstat, mkdir, open, realpath, rename, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
-// Narrow subpath: the desktop brain bundles @pibot/execution's root entry and must not pull in the
+// Narrow subpath: the desktop brain bundles @b4drobot/execution's root entry and must not pull in the
 // native OS credential bridge, which only the headless runner ships.
 import {
   createSystemCredentialStore,
   SystemCredentialError,
   type SystemCredentialStore,
-} from "@pibot/execution/credentials";
-import { base64url, destroyEndpoint, type EndpointKeys, endpointKeys, unbase64 } from "@pibot/link";
-import { RunnerIdSchema } from "@pibot/protocol-base";
+} from "@b4drobot/execution/credentials";
+import {
+  base64url,
+  destroyEndpoint,
+  type EndpointKeys,
+  endpointKeys,
+  unbase64,
+} from "@b4drobot/link";
+import { RunnerIdSchema } from "@b4drobot/protocol-base";
 
-const SERVICE = "com.pibot.runner";
+const SERVICE = "com.b4drobot.runner";
 const LEGACY_ACCOUNT = "device-seed-v1";
-const AAD = Buffer.from("pibot-runner-identity-v1", "utf8");
+const AAD = Buffer.from("b4drobot-runner-identity-v1", "utf8");
 const SCRYPT_N = 16_384;
 const SCRYPT_R = 8;
 const SCRYPT_P = 1;
@@ -285,7 +291,7 @@ export interface RunnerIdentityOptions {
   directory: string;
   passphrase(creating: boolean): Promise<string>;
   /**
-   * A headless start that supplied PIBOT_RUNNER_PASSPHRASE chose the encrypted file for a NEW
+   * A headless start that supplied B4DROBOT_RUNNER_PASSPHRASE chose the encrypted file for a NEW
    * identity. Without this a server whose Secret Service exists but cannot be used unattended
    * (locked collection) never started (round-1 Linux, 2026-11-12). The backend is then recorded,
    * so an existing identity never moves.

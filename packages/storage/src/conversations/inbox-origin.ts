@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { InboxOriginSchema } from "@pibot/protocol-base";
+import { InboxOriginSchema } from "@b4drobot/protocol-base";
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)

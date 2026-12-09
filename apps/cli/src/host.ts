@@ -1,4 +1,4 @@
-import type { BrainHost } from "@pibot/brain-app";
+import type { BrainHost } from "@b4drobot/brain-app";
 
 /**
  * Host ports for the headless CLI. There is no Electron, no keychain and no user to answer a file

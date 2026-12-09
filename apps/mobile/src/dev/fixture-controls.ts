@@ -7,7 +7,7 @@ import {
   type Port,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { registerBrowser } from "./fixture-browser.ts";
 
 /** Explicit, memory-only development fixture for the chat controls. */

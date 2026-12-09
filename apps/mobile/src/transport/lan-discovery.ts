@@ -1,4 +1,4 @@
-import { LAN_SERVICE } from "@pibot/link/lan";
+import { LAN_SERVICE } from "@b4drobot/link/lan";
 import type { LanDiscover } from "./lan-link.ts";
 
 /** Loaded only for a saved pairing; Expo Go and Node probes never import the native module. */

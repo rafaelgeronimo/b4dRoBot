@@ -1,9 +1,9 @@
 import { setImmediate } from "node:timers/promises";
-import { routineSelectionFor, workplaceUnavailableReason } from "@pibot/brain/kit";
-import type { MethodParams, MethodResults, Routine } from "@pibot/protocol";
-import { isIndefinitePause, RpcError } from "@pibot/protocol";
-import { nextCron } from "@pibot/scheduler";
-import { BotsRepo } from "@pibot/storage";
+import { routineSelectionFor, workplaceUnavailableReason } from "@b4drobot/brain/kit";
+import type { MethodParams, MethodResults, Routine } from "@b4drobot/protocol";
+import { isIndefinitePause, RpcError } from "@b4drobot/protocol";
+import { nextCron } from "@b4drobot/scheduler";
+import { BotsRepo } from "@b4drobot/storage";
 import { RoutineDisplayRepo } from "../../store/index.ts";
 import { safeErrorDetails } from "../safe-error.ts";
 import { dateWindow } from "../schedule/date.ts";

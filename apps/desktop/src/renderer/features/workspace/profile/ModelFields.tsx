@@ -4,9 +4,9 @@ import {
   type Provider,
   resolveThinkingLevel,
   thinkingLevelsForModel,
-} from "@pibot/protocol";
-import { useComboboxText, useModelOptions, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Combobox, SegmentedControl } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useComboboxText, useModelOptions, useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button, Combobox, SegmentedControl } from "@b4drobot/ui";
 import styles from "../workspace.module.css";
 
 export { normalizedThinking } from "./profile-patch.ts";

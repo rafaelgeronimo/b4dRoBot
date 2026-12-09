@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import type { KernelRegisterRpc } from "@pibot/brain/orchestration-kit";
+import type { KernelRegisterRpc } from "@b4drobot/brain/orchestration-kit";
 import {
   HANDOFF_LIMIT,
   type KernelMethodParams,
   type KernelMethodResults,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   AuditRepo,
   BotsRepo,
@@ -16,7 +16,7 @@ import {
   openDatabase,
   RunsRepo,
   runMigrations,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { describe, expect, it, vi } from "vitest";
 import { continueGroupRounds } from "./group-rounds.ts";
 import { registerGroupRpc } from "./group-rpc.ts";

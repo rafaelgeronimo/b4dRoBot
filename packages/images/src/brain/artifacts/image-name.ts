@@ -1,6 +1,6 @@
-import type { AgentRuntime } from "@pibot/agent";
-import { abortable, fallbackPersona } from "@pibot/brain/kit";
-import type { Logger } from "@pibot/observability";
+import type { AgentRuntime } from "@b4drobot/agent";
+import { abortable, fallbackPersona } from "@b4drobot/brain/kit";
+import type { Logger } from "@b4drobot/observability";
 
 export async function imageBotName(input: {
   agent: AgentRuntime;

@@ -9,7 +9,7 @@ import {
   KernelMethods,
   type Page,
   PageSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { ConversationsRepo } from "../conversations/conversations.ts";
 import { type CleanupManifest, deleteConversations } from "../database/cleanup.ts";
 import { transaction } from "../database/database.ts";

@@ -1,5 +1,5 @@
-import { type createTranslator, type TranslationKey, zh } from "@pibot/i18n";
-import type { ReceiptOrigin, Run, RunReceipt } from "@pibot/protocol";
+import { type createTranslator, type TranslationKey, zh } from "@b4drobot/i18n";
+import type { ReceiptOrigin, Run, RunReceipt } from "@b4drobot/protocol";
 import { safeAuditText } from "../audit/facts.ts";
 
 type T = ReturnType<typeof createTranslator>;

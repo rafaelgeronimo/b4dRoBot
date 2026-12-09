@@ -1,5 +1,5 @@
-import type { Message } from "@pibot/protocol";
-import { RevealFileButton, useT } from "@pibot/renderer-kit";
+import type { Message } from "@b4drobot/protocol";
+import { RevealFileButton, useT } from "@b4drobot/renderer-kit";
 import styles from "../chat.module.css";
 
 /** The brain's record of files a reply left out at the per-reply limit (maintainers 2026-11-20). */

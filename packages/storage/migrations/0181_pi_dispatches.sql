@@ -3,7 +3,7 @@
 -- file names only; never the full task, replies or file contents.
 CREATE TABLE pi_dispatches (
   id TEXT PRIMARY KEY,
-  pi_bot_id TEXT NOT NULL,
+  b4drobot_id TEXT NOT NULL,
   pi_run_id TEXT NOT NULL,
   pi_message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
   tool_call_id TEXT NOT NULL,

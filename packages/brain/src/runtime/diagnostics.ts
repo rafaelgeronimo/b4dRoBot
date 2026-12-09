@@ -2,8 +2,8 @@ import {
   DiagnosticsSnapshotSchema,
   REMOTE_DIAGNOSTICS_PORT,
   type RemoteDiagnosticsPort,
-} from "@pibot/protocol-base";
-import { DiagnosticsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { DiagnosticsRepo } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../core/business-rpc.ts";
 import type { CapabilityPorts } from "../core/capability.ts";
 import type { LocalService } from "../local-service.ts";
@@ -16,7 +16,7 @@ export function registerDiagnosticsRpc(
   handle("diagnostics.snapshot", async (_, { signal }) => {
     signal.throwIfAborted();
     const snapshot = new DiagnosticsRepo(local.deps.db).snapshot();
-    // Read only Pi Bot's own permission view; do not enumerate apps, contacts or calendars.
+    // Read only b4dRoBot's own permission view; do not enumerate apps, contacts or calendars.
     if (local.deps.host.computer) {
       try {
         const status = await local.deps.host.computer.call(

@@ -4,7 +4,7 @@ import {
   type MemoryMaintenanceStatus,
   MemoryModelFallbackSchema,
   memoryFailureReason,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { SettingsRepo } from "../workspace/repositories.ts";
 import { memoryMaintenanceUsage } from "./memory-maintenance.ts";
 

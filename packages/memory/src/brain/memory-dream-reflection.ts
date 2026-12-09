@@ -4,7 +4,7 @@ import {
   type Memory,
   type MemoryEvidenceRef,
   SkillProposeInputSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import type { OrganizationDeps } from "./memory-organization-queue.ts";
 

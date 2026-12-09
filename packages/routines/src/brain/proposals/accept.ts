@@ -1,8 +1,8 @@
-import type { ChatService } from "@pibot/brain/kit";
-import type { Routine, RoutineDraft, RoutineProposal, RunOriginRecord } from "@pibot/protocol";
-import { RpcError } from "@pibot/protocol";
-import { nextCron } from "@pibot/scheduler";
-import { ConversationsRepo, MessagesRepo } from "@pibot/storage";
+import type { ChatService } from "@b4drobot/brain/kit";
+import type { Routine, RoutineDraft, RoutineProposal, RunOriginRecord } from "@b4drobot/protocol";
+import { RpcError } from "@b4drobot/protocol";
+import { nextCron } from "@b4drobot/scheduler";
+import { ConversationsRepo, MessagesRepo } from "@b4drobot/storage";
 import { type RoutineProposalsRepo, routinePreauthKey } from "../../store/index.ts";
 import { validateNewOnce } from "../schedule/once.ts";
 import { commitAssociations, prepareAssociations } from "../triggers/associations.ts";

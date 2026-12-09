@@ -1,4 +1,4 @@
-import { serveStdio } from "@pibot/plugin-sdk";
+import { serveStdio } from "@b4drobot/plugin-sdk";
 import { calendarAccessPromptMs, calendarScripts, calendarTools } from "./calendar.ts";
 
 await serveStdio({

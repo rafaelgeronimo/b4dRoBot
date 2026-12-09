@@ -1,12 +1,12 @@
 import { lstat } from "node:fs/promises";
-import { AgentError, type AgentErrorCode } from "@pibot/agent";
-import { directoryIdentity, ExecError } from "@pibot/execution";
+import { AgentError, type AgentErrorCode } from "@b4drobot/agent";
+import { directoryIdentity, ExecError } from "@b4drobot/execution";
 import {
   type ResolvedWorkplace,
   RpcError,
   type TopicWorkplaceSnapshot,
-} from "@pibot/protocol-base";
-import { ConversationsRepo, GroupsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import { auditText } from "../../core/audit-fields.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
@@ -261,7 +261,7 @@ export async function withWorkplaceErrors<T>(action: () => Promise<T>): Promise<
 
 /**
  * The first time a folder on this computer is used after the upgrade, its pre-A55 outputs
- * move to `.pibot/out` (maintainers 2026-11-12). Never fails the run: a folder that cannot be migrated
+ * move to `.b4drobot/out` (maintainers 2026-11-12). Never fails the run: a folder that cannot be migrated
  * keeps its old outputs where they are.
  */
 async function migrateOutputsOnce(
@@ -277,7 +277,7 @@ async function migrateOutputsOnce(
   try {
     const result = await migrateLegacyOutputs(primary, signal);
     if (!result) return;
-    // A name already taken in `.pibot/out` stays in the old folder; it would only repeat each start.
+    // A name already taken in `.b4drobot/out` stays in the old folder; it would only repeat each start.
     if (!result.moved) {
       local.deps.logger.info(
         JSON.stringify({ module: "outputs", event: "migration_skipped", skipped: result.skipped }),
@@ -288,7 +288,7 @@ async function migrateOutputsOnce(
       botId: context.botId,
       runId: context.runId,
       kind: "outputs.migrated",
-      summary: "Outputs moved to .pibot/out / 产出移到 .pibot/out",
+      summary: "Outputs moved to .b4drobot/out / 产出移到 .b4drobot/out",
       detail: {
         actor: "automatic",
         path: auditText(primary, local.deps.redactor, 4096),

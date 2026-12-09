@@ -1,6 +1,6 @@
 // Keep the conversation switch in sync with the brain and other windows.
-import type { ChatPeer } from "@pibot/client-core";
-import type { ConversationYolo } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { ConversationYolo } from "@b4drobot/protocol";
 import { useCallback, useEffect, useState } from "react";
 
 /**

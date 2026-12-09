@@ -5,9 +5,9 @@ import {
   GitOutputSourceError,
   gitOutputIntent,
   prepareGitOutput,
-} from "@pibot/execution";
-import type { AuditDetail } from "@pibot/protocol-base";
-import type { RunCommandArgs } from "@pibot/tools/command";
+} from "@b4drobot/execution";
+import type { AuditDetail } from "@b4drobot/protocol-base";
+import type { RunCommandArgs } from "@b4drobot/tools/command";
 import type { PreparedTool } from "../../core/local-types.ts";
 import type { LocalRun } from "./local-run.ts";
 

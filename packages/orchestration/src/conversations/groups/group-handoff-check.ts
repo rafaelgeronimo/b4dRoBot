@@ -1,8 +1,8 @@
 import pathApi from "node:path";
-import type { DeliverySources, OfficePort } from "@pibot/brain/orchestration-kit";
-import { checkDelivery, deliveryFile } from "@pibot/brain/orchestration-kit";
-import type { DeliveryItem, HandoffResult } from "@pibot/protocol-base";
-import type { HandoffRecord } from "@pibot/storage";
+import type { DeliverySources, OfficePort } from "@b4drobot/brain/orchestration-kit";
+import { checkDelivery, deliveryFile } from "@b4drobot/brain/orchestration-kit";
+import type { DeliveryItem, HandoffResult } from "@b4drobot/protocol-base";
+import type { HandoffRecord } from "@b4drobot/storage";
 import { diagnoseDeliveryLocations } from "./group-delivery-location.ts";
 import { screenshotEvidenceCriterion } from "./group-verdict-evidence.ts";
 
@@ -76,7 +76,7 @@ export async function checkHandoff(
 
 /**
  * Where an expected file may be: relative to the hand-off's folder (`data.md`), or written from the
- * primary folder down to that same folder (`.pibot/out/周期简报/2026-10-23/data.md`), which models
+ * primary folder down to that same folder (`.b4drobot/out/周期简报/2026-10-23/data.md`), which models
  * do. A leading part only counts when it repeats the folder's own
  * trailing segments, so the result always stays inside the folder.
  */

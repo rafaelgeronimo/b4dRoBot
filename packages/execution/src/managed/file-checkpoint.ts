@@ -23,8 +23,8 @@ const unsafe = new Set([
   ".gnupg",
   ".kube",
   ".pi",
-  ".pibot",
-  ".pibot-file-recovery",
+  ".b4drobot",
+  ".b4drobot-file-recovery",
   ".env",
   ".netrc",
   ".npmrc",
@@ -46,11 +46,11 @@ export async function checkpointParents(
       (part, index) =>
         !part ||
         part === ".." ||
-        // Deliverables under `.pibot/out` are user files; the rest of `.pibot` is Pi Bot's. The
-        // exception folds case like the unsafe names do: Windows and macOS spell `.PiBot/Out` too.
+        // Deliverables under `.b4drobot/out` are user files; the rest of `.b4drobot` is b4dRoBot's. The
+        // exception folds case like the unsafe names do: Windows and macOS spell `.B4dRoBot/Out` too.
         (unsafe.has(part.toLowerCase()) &&
           !(
-            part.toLowerCase() === ".pibot" &&
+            part.toLowerCase() === ".b4drobot" &&
             parts[index + 1]?.toLowerCase() === "out" &&
             index + 2 < parts.length
           )) ||
@@ -230,7 +230,7 @@ export async function restoreCheckpointFile(options: ExecOptions, input: Checkpo
   const privateRecovery = join(journalParent.path, "files", itemId);
   const legacyRecovery = join(
     input.root.path,
-    ".pibot-file-recovery",
+    ".b4drobot-file-recovery",
     journalParts[2] as string,
     itemId,
   );

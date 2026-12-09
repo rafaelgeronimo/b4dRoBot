@@ -6,9 +6,9 @@
  * re-checks both, and audit rows before and after. The answer keeps display text only.
  */
 import type { DatabaseSync } from "node:sqlite";
-import { ConnectorToolError, type LocalService } from "@pibot/brain/kit";
-import type { KnowledgeAccount, KnowledgeTargets } from "@pibot/plugins-contract/full";
-import { connectorCallRequest } from "@pibot/policy";
+import { ConnectorToolError, type LocalService } from "@b4drobot/brain/kit";
+import type { KnowledgeAccount, KnowledgeTargets } from "@b4drobot/plugins-contract/full";
+import { connectorCallRequest } from "@b4drobot/policy";
 import { ACCOUNT_TOOL, notionAccountOf } from "./notion.ts";
 
 const CALL_TIMEOUT_MS = 30_000;

@@ -1,5 +1,5 @@
 import { posix } from "node:path";
-import type { ExcelOperation } from "@pibot/protocol-base/office-ooxml";
+import type { ExcelOperation } from "@b4drobot/protocol-base/office-ooxml";
 import { DOC_REL, type OfficePackage, STRICT_REL } from "../package.ts";
 import { type Element, encoder, escapeXml, leafText, type XmlPart } from "../xml.ts";
 import {

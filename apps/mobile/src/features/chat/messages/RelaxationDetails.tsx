@@ -1,5 +1,5 @@
-import { relaxationText, visibleRelaxations } from "@pibot/client-core";
-import type { PlanRelaxation } from "@pibot/protocol";
+import { relaxationText, visibleRelaxations } from "@b4drobot/client-core";
+import type { PlanRelaxation } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSharedText } from "../../../runtime/context.tsx";

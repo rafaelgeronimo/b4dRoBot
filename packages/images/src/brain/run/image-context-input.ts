@@ -1,12 +1,12 @@
-import { AgentError } from "@pibot/agent";
-import type { LocalService, ToolRunContext } from "@pibot/brain/kit";
-import { activeGroup, readManagedImage, visibleGroupMessage } from "@pibot/brain/kit";
+import { AgentError } from "@b4drobot/agent";
+import type { LocalService, ToolRunContext } from "@b4drobot/brain/kit";
+import { activeGroup, readManagedImage, visibleGroupMessage } from "@b4drobot/brain/kit";
 import {
   type ImageContent,
   type Message,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/images-contract/full";
+} from "@b4drobot/images-contract/full";
 import {
   AttachmentsRepo,
   BotsRepo,
@@ -15,7 +15,7 @@ import {
   ImageContextRepo,
   MessagesRepo,
   RunsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** Only the nearest visible image message in this topic becomes an implicit edit reference. */
 export async function imageContextInputs(

@@ -1,6 +1,6 @@
 // Let downloadable templates enter the same preview flow as shipped groups.
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { GroupAvatar } from "@pibot/ui";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { GroupAvatar } from "@b4drobot/ui";
 import { useLayoutEffect, useRef } from "react";
 import styles from "./builtin.module.css";
 import { CatalogCard, CatalogNotice, CatalogRefresh } from "./CloudCatalog.tsx";

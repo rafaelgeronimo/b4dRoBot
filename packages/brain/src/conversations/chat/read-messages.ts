@@ -1,11 +1,11 @@
-import { ExecError } from "@pibot/execution";
+import { ExecError } from "@b4drobot/execution";
 import {
   type Attachment,
   CHAT_SEARCH_TARGET,
   type ReadMessagesInput,
   ReadMessagesResultSchema,
-} from "@pibot/protocol-base";
-import { ReadMessagesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ReadMessagesRepo } from "@b4drobot/storage";
 import { externalRequest } from "../../core/external-request.ts";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

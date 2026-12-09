@@ -4,7 +4,7 @@ import {
   RoutineActiveViewSchema,
   RoutineOnceOutcomeSchema,
   RoutineResultViewSchema,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { requireRoutineRun } from "../runs/record.ts";
 
 export class RoutineDisplayRepo {

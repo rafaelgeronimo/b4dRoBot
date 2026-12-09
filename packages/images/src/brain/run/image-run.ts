@@ -1,14 +1,19 @@
 import { join } from "node:path";
-import { AgentError, mapAgentError } from "@pibot/agent";
-import type { ChatRun, ImageDispatchModel, ImageRunHost, ToolRunContext } from "@pibot/brain/kit";
+import { AgentError, mapAgentError } from "@b4drobot/agent";
+import type {
+  ChatRun,
+  ImageDispatchModel,
+  ImageRunHost,
+  ToolRunContext,
+} from "@b4drobot/brain/kit";
 import {
   auditText,
   ChatReplies,
   type PreparedAttachments,
   resolveRunWorkplace,
   topicWorkplaceSnapshot,
-} from "@pibot/brain/kit";
-import { imageExportFileName } from "@pibot/execution";
+} from "@b4drobot/brain/kit";
+import { imageExportFileName } from "@b4drobot/execution";
 import {
   type AgentErrorCode,
   type Bot,
@@ -19,8 +24,8 @@ import {
   type ImageMode,
   type Message,
   MessageSchema,
-} from "@pibot/images-contract/full";
-import { AttachmentsRepo, MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/images-contract/full";
+import { AttachmentsRepo, MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import type { ImageArtifactService } from "../artifacts/image-artifact-service.ts";
 import { ImageApprovalDeclined, ImageAuthorization } from "../artifacts/image-service.ts";
 import { writeImageStepFiles } from "../workspace/image-step-files.ts";

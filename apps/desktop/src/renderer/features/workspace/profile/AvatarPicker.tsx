@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import {
   avatarColors,
   avatarEyes,
@@ -7,7 +7,7 @@ import {
   botAvatarLook,
   botPanelStyles as styles,
   useT,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import type { CSSProperties } from "react";
 import { AvatarUpload } from "../../app-menu/AvatarUpload.tsx";
 

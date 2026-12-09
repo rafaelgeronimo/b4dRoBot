@@ -1,7 +1,7 @@
 // Own picker requests so late installs cannot navigate a different connection or language.
-import type { TranslationKey } from "@pibot/i18n";
-import type { BuiltinCatalog, RoleCatalogEntry, RoleCatalogState } from "@pibot/protocol";
-import { useRpc, useSettings } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { BuiltinCatalog, RoleCatalogEntry, RoleCatalogState } from "@b4drobot/protocol";
+import { useRpc, useSettings } from "@b4drobot/renderer-kit";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { catalogFailure } from "./catalog-model.ts";
 

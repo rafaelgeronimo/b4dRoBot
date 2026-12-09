@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import type { WorkspaceLocal as LocalService } from "@pibot/brain/kit";
+import type { WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
 import {
   type createGitReader,
   type ManagedGit,
@@ -11,20 +11,20 @@ import {
   managedIdentity,
   prepareManagedProject,
   type RemoteManagedGit,
-} from "@pibot/execution";
-import { RpcError, type WorkspaceSnapshot } from "@pibot/workspaces-contract/full";
+} from "@b4drobot/execution";
+import { RpcError, type WorkspaceSnapshot } from "@b4drobot/workspaces-contract/full";
 import { commitGroupWorktree, sensitiveOutputPath } from "./group-worktree-commit.ts";
 
 const COMMIT = {
-  name: "Pi Bot",
-  email: "pibot@localhost",
+  name: "b4dRoBot",
+  email: "b4drobot@localhost",
   message: "chore: integrate group member task outputs\n",
 };
 
 /**
  * Where a group's managed worktrees live: this desktop, or the runner its primary folder is
  * on. The flow is the same; only what needs the machine's own disk differs, and on a runner that
- * part is done by the runner itself (it prepares `.pibot/wt` and re-checks identities).
+ * part is done by the runner itself (it prepares `.b4drobot/wt` and re-checks identities).
  */
 export interface WorktreeHost {
   readonly remote: boolean;
@@ -34,7 +34,7 @@ export interface WorktreeHost {
   ancestor(cwd: string, a: string, b: string, signal: AbortSignal): Promise<boolean>;
   /** false: not a Git repository (the group falls back to serial work). */
   isRepository(cwd: string, signal: AbortSignal): Promise<boolean>;
-  /** Local: prepares `.pibot/wt` now. Runner: undefined, the runner prepares it on create. */
+  /** Local: prepares `.b4drobot/wt` now. Runner: undefined, the runner prepares it on create. */
   project(
     source: ManagedGitRepository,
     signal: AbortSignal,

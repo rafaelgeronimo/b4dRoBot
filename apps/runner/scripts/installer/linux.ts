@@ -19,8 +19,8 @@ import { dirname, join } from "node:path";
 const FPM_TIMEOUT_MS = 600_000;
 // 执行端加内置 Node 有几十 MB，比这小得多的东西一定不是安装包。
 const MIN_INSTALLER_BYTES = 1_000_000;
-const PACKAGE_NAME = "pibot-runner";
-const INSTALL_ROOT = "/opt/pibot-runner";
+const PACKAGE_NAME = "b4drobot-runner";
+const INSTALL_ROOT = "/opt/b4drobot-runner";
 
 type LinuxPackageType = "deb" | "rpm";
 
@@ -108,15 +108,15 @@ async function verifyRunnerDirectory(directory: string, arch: LinuxTarget["arch"
     throw new Error(
       `Installers need a linux-${arch} runner package; ${directory} is ${String(manifest.platform)}-${String(manifest.arch)}`,
     );
-  for (const file of ["pibot", "resources/package.json"]) await access(join(directory, file));
-  await access(join(directory, "pibot"), constants.X_OK);
+  for (const file of ["b4drobot", "resources/package.json"]) await access(join(directory, file));
+  await access(join(directory, "b4drobot"), constants.X_OK);
 
   for (const script of ["postinst.sh", "prerm.sh", "postrm.sh"])
     await access(join(repo, "apps", "runner", "installer", "linux", script));
 }
 
 /**
- * 把执行端目录摆成安装后的样子：/opt/pibot-runner、/usr/bin/pibot 软链接、
+ * 把执行端目录摆成安装后的样子：/opt/b4drobot-runner、/usr/bin/b4drobot 软链接、
  * /usr/lib/systemd/user 的用户单元。fpm 的 -s dir 直接按这棵树打包。
  */
 async function stageTree(options: LinuxInstallerBuild, staging: string) {
@@ -127,15 +127,22 @@ async function stageTree(options: LinuxInstallerBuild, staging: string) {
   await normalizeModes(root);
   const unitDir = join(staging, "usr", "lib", "systemd", "user");
   await mkdir(unitDir, { recursive: true });
-  const unit = join(options.repo, "apps", "runner", "installer", "linux", "pibot-runner.service");
-  await cp(unit, join(unitDir, "pibot-runner.service"));
-  await chmod(join(unitDir, "pibot-runner.service"), 0o644);
+  const unit = join(
+    options.repo,
+    "apps",
+    "runner",
+    "installer",
+    "linux",
+    "b4drobot-runner.service",
+  );
+  await cp(unit, join(unitDir, "b4drobot-runner.service"));
+  await chmod(join(unitDir, "b4drobot-runner.service"), 0o644);
   await chmod(unitDir, 0o755);
   // 保留系统入口；单文件主程序从自身所在目录加载 resources。
   const binDir = join(staging, "usr", "bin");
   await mkdir(binDir, { recursive: true });
   await chmod(binDir, 0o755);
-  await symlink(join(INSTALL_ROOT, "pibot"), join(binDir, "pibot"), "file");
+  await symlink(join(INSTALL_ROOT, "b4drobot"), join(binDir, "b4drobot"), "file");
 }
 
 async function normalizeModes(directory: string) {
@@ -172,15 +179,15 @@ function fpmArgs(
     "--architecture",
     linuxArch(options.target.arch, type),
     "--maintainer",
-    "Pi Bot <noreply@pibot.space>",
+    "b4dRoBot <noreply@users.noreply.github.com>",
     "--vendor",
-    "Pi Bot",
+    "b4dRoBot",
     "--url",
-    "https://pibot.space",
+    "https://github.com/rafaelgeronimo/b4dRoBot",
     "--license",
     "UNLICENSED",
     "--description",
-    "Pi Bot runner: runs commands and file tools for a paired desktop",
+    "b4dRoBot runner: runs commands and file tools for a paired desktop",
     // 沙箱要 bubblewrap，Linux 上的隔离探测要用 socat。
     "--depends",
     "bubblewrap",
@@ -203,7 +210,7 @@ function fpmArgs(
       "--rpm-group",
       "root",
       "--rpm-summary",
-      "Pi Bot runner",
+      "b4dRoBot runner",
       "--category",
       "Applications/System",
     );

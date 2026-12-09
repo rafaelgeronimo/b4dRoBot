@@ -3,7 +3,7 @@ import {
   CAPABILITIES,
   type CapabilityId,
   type ConnectorTool,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 interface CapabilityConnectorTool {
   raw: readonly string[];

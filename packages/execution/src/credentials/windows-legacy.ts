@@ -12,10 +12,10 @@ import { legacyWindowsTarget } from "./legacy-format.ts";
  */
 const SCRIPT = [
   "$ErrorActionPreference = 'Stop'",
-  'Add-Type -TypeDefinition \'using System; using System.Runtime.InteropServices; public static class PiBotLegacyCredential { [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] public struct C { public uint Flags; public uint Type; public IntPtr TargetName; public IntPtr Comment; public System.Runtime.InteropServices.ComTypes.FILETIME LastWritten; public uint CredentialBlobSize; public IntPtr CredentialBlob; public uint Persist; public uint AttributeCount; public IntPtr Attributes; public IntPtr TargetAlias; public IntPtr UserName; } [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool CredReadW(string target, uint type, uint flags, out IntPtr cred); [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool CredDeleteW(string target, uint type, uint flags); [DllImport("advapi32.dll")] public static extern void CredFree(IntPtr p); public static string Read(string t) { IntPtr p; if (!CredReadW(t, 1, 0, out p)) { int e = Marshal.GetLastWin32Error(); if (e == 1168) return "missing"; throw new Exception("read " + e); } try { C c = (C)Marshal.PtrToStructure(p, typeof(C)); if (c.CredentialBlobSize > 2560) throw new Exception("size"); byte[] b = new byte[c.CredentialBlobSize]; if (b.Length != 0) Marshal.Copy(c.CredentialBlob, b, 0, b.Length); string s = Convert.ToBase64String(b); Array.Clear(b, 0, b.Length); return "value:" + s; } finally { CredFree(p); } } public static string Delete(string t) { if (CredDeleteW(t, 1, 0)) return "deleted"; int e = Marshal.GetLastWin32Error(); if (e == 1168) return "missing"; throw new Exception("delete " + e); } }\'',
-  "$t = $env:PIBOT_LEGACY_TARGET",
+  'Add-Type -TypeDefinition \'using System; using System.Runtime.InteropServices; public static class B4dRoBotLegacyCredential { [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] public struct C { public uint Flags; public uint Type; public IntPtr TargetName; public IntPtr Comment; public System.Runtime.InteropServices.ComTypes.FILETIME LastWritten; public uint CredentialBlobSize; public IntPtr CredentialBlob; public uint Persist; public uint AttributeCount; public IntPtr Attributes; public IntPtr TargetAlias; public IntPtr UserName; } [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool CredReadW(string target, uint type, uint flags, out IntPtr cred); [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool CredDeleteW(string target, uint type, uint flags); [DllImport("advapi32.dll")] public static extern void CredFree(IntPtr p); public static string Read(string t) { IntPtr p; if (!CredReadW(t, 1, 0, out p)) { int e = Marshal.GetLastWin32Error(); if (e == 1168) return "missing"; throw new Exception("read " + e); } try { C c = (C)Marshal.PtrToStructure(p, typeof(C)); if (c.CredentialBlobSize > 2560) throw new Exception("size"); byte[] b = new byte[c.CredentialBlobSize]; if (b.Length != 0) Marshal.Copy(c.CredentialBlob, b, 0, b.Length); string s = Convert.ToBase64String(b); Array.Clear(b, 0, b.Length); return "value:" + s; } finally { CredFree(p); } } public static string Delete(string t) { if (CredDeleteW(t, 1, 0)) return "deleted"; int e = Marshal.GetLastWin32Error(); if (e == 1168) return "missing"; throw new Exception("delete " + e); } }\'',
+  "$t = $env:B4DROBOT_LEGACY_TARGET",
   "if ($t -notmatch '^secrets:[0-9a-f]{8,1100}$') { exit 3 }",
-  "if ($env:PIBOT_LEGACY_OPERATION -eq 'delete') { [Console]::Out.Write([PiBotLegacyCredential]::Delete($t)) } else { [Console]::Out.Write([PiBotLegacyCredential]::Read($t)) }",
+  "if ($env:B4DROBOT_LEGACY_OPERATION -eq 'delete') { [Console]::Out.Write([B4dRoBotLegacyCredential]::Delete($t)) } else { [Console]::Out.Write([B4dRoBotLegacyCredential]::Read($t)) }",
 ].join("\n");
 
 function powershell(
@@ -38,8 +38,8 @@ function powershell(
         stdio: ["ignore", "pipe", "pipe"],
         env: {
           SystemRoot: root,
-          PIBOT_LEGACY_TARGET: legacyWindowsTarget(service, name),
-          PIBOT_LEGACY_OPERATION: operation,
+          B4DROBOT_LEGACY_TARGET: legacyWindowsTarget(service, name),
+          B4DROBOT_LEGACY_OPERATION: operation,
         },
       },
     );

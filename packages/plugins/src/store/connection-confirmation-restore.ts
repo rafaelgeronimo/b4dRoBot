@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate } from "node:timers/promises";
-import { connectorAuditEvents, newConnectionDefaults } from "@pibot/plugins-contract/full";
-import { type AuditRepo, transaction } from "@pibot/storage";
+import { connectorAuditEvents, newConnectionDefaults } from "@b4drobot/plugins-contract/full";
+import { type AuditRepo, transaction } from "@b4drobot/storage";
 
 /**
  * The connection-permissions migration mapped "ask on first use, then remember" to

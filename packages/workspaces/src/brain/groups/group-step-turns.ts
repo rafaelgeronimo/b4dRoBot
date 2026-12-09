@@ -1,4 +1,4 @@
-import { abortable } from "@pibot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 
 interface Hold {
   taskId: string;

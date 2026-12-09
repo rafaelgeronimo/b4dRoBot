@@ -1,4 +1,4 @@
-import type { Attachment, MethodParams, PreviewSource } from "@pibot/protocol";
+import type { Attachment, MethodParams, PreviewSource } from "@b4drobot/protocol";
 /** Attachments, run changes, and immutable Office render snapshots. */
 export interface PreviewTarget {
   name: string;

@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /** A bounded sample, owned by one brain; never retain parameters or user identifiers. */
 export function firstRpcDiagnostics(logger: Pick<Logger, "info">) {

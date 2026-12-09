@@ -1,4 +1,4 @@
-import type { Methods } from "@pibot/protocol";
+import type { Methods } from "@b4drobot/protocol";
 
 /**
  * Maintainers 2026-11-20 (v0.0.3): the phone's To-dos tab. These are the user's own to-dos and the

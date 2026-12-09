@@ -1,4 +1,4 @@
-import type { Port } from "@pibot/protocol-base";
+import type { Port } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { type RandomBytes, unbase64 } from "../core/bytes.ts";
 import type { EndpointKeys } from "../keys/endpoint.ts";

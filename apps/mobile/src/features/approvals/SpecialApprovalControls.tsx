@@ -7,7 +7,7 @@ import {
   RpcError,
   RpcErrorCodes,
   sameAppId,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { useLinkState, useRuntime, useSharedText, useText } from "../../runtime/context.tsx";

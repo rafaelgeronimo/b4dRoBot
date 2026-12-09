@@ -6,7 +6,7 @@ import {
   MemoryExtractionsRepo,
   memoryMaintenanceUsage,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { correctionSource } from "./memory-correction.ts";
 import { recordCorrectionReceipt } from "./memory-correction-receipt.ts";
 import {

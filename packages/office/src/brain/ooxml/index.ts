@@ -4,7 +4,7 @@ import type {
   OfficeOperation,
   OfficeTextOperation,
   PptOperation,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { applyExcel } from "./excel/index.ts";
 import { locate, one } from "./locate.ts";
 import { OfficePackage } from "./package.ts";
@@ -134,7 +134,7 @@ export async function editOoxml(
   format: OfficeFormat,
   operations: OfficeOperation[],
   acceptValidationErrors: boolean,
-  author = "Pi Bot",
+  author = "b4dRoBot",
   date = new Date().toISOString(),
   images: Record<string, Uint8Array> = {},
 ) {

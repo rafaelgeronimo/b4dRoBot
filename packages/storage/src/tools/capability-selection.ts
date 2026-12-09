@@ -6,7 +6,7 @@ import {
   CapabilityImplSchema,
   type CapabilityScope,
   CapabilityScopeSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export interface CapabilitySelection {
   scope: CapabilityScope;

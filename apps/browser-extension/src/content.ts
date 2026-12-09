@@ -64,7 +64,7 @@ function snapshot() {
     const role = roleOf(element);
     if (!role || !REF_ROLES.has(role)) continue;
     const ref = `e${next++}`;
-    (element as HTMLElement).dataset.pibotRef = ref;
+    (element as HTMLElement).dataset.b4drobotRef = ref;
     const states = STATES.filter((state) => element.getAttribute(`aria-${state}`) === "true").join(
       " ",
     );
@@ -79,7 +79,7 @@ function snapshot() {
   };
 }
 function byRef(ref: string): HTMLElement {
-  const element = document.querySelector<HTMLElement>(`[data-pibot-ref="${CSS.escape(ref)}"]`);
+  const element = document.querySelector<HTMLElement>(`[data-b4drobot-ref="${CSS.escape(ref)}"]`);
   if (!element)
     throw Object.assign(new Error("Element was not found"), { code: "browser_ref_not_found" });
   return element;
@@ -200,7 +200,7 @@ async function action(method: string, params: Record<string, unknown>) {
         return { ...current, matched: true };
       if (
         params.for === "ref" &&
-        document.querySelector(`[data-pibot-ref="${CSS.escape(String(params.value))}"]`)
+        document.querySelector(`[data-b4drobot-ref="${CSS.escape(String(params.value))}"]`)
       )
         return { ...current, matched: true };
       await new Promise((resolve) => setTimeout(resolve, 100));

@@ -2,13 +2,13 @@
 import { createHash, randomUUID } from "node:crypto";
 import { lstatSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { isSensitiveMemoryText } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
+import { isSensitiveMemoryText } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
 import { normalizeProjectPath } from "./memory-project-filter.ts";
 
-const OPEN = "<!-- pibot:notes -->";
-const CLOSE = "<!-- /pibot:notes -->";
-const TITLE = "## Pi Bot 记下的项目背景";
+const OPEN = "<!-- b4drobot:notes -->";
+const CLOSE = "<!-- /b4drobot:notes -->";
+const TITLE = "## b4dRoBot 记下的项目背景";
 const MAX_BYTES = 256 * 1024;
 const MAX_READBACK_NOTES = 100;
 const MAX_NOTE_CHARS = 300;
@@ -29,7 +29,7 @@ function readAgents(path: string) {
   }
 }
 
-/** The marked section Pi Bot owns, or none; a damaged pair of markers is never guessed at. */
+/** The marked section b4dRoBot owns, or none; a damaged pair of markers is never guessed at. */
 function section(content: string) {
   const start = content.indexOf(OPEN);
   const end = content.indexOf(CLOSE);
@@ -51,7 +51,7 @@ function section(content: string) {
 }
 
 /**
- * Reads bullet items the user wrote or edited inside the Pi Bot section of AGENTS.md so they
+ * Reads bullet items the user wrote or edited inside the b4dRoBot section of AGENTS.md so they
  * can be synced back into SQLite as explicit project notes. Returns undefined if the file does
  * not exist, is a symlink, exceeds the size cap, or has damaged markers.
  */

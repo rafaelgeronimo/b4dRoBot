@@ -4,7 +4,7 @@ import {
   type ConnectionTarget,
   type Connector,
   type ConnectorAccess,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   isKeychainErrorKey,
   KeychainErrorCard,
@@ -14,8 +14,8 @@ import {
   useRpc,
   useRpcEvent,
   useSettings,
-} from "@pibot/renderer-kit";
-import { IconTile, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { IconTile, Switch } from "@b4drobot/ui";
 import { useCallback, useState } from "react";
 import { connectorError, useConnectorPage } from "../shell/remote.ts";
 import { ConnectorFeedback, ConnectorPagination } from "./ConnectorFeedback.tsx";

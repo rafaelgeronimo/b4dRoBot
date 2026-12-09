@@ -17,14 +17,14 @@ import { findGit, type GitProcessOptions, spawnGit } from "../git/git-process.ts
 import { gitHardening } from "../git/git-program.ts";
 
 /**
- * Group plans on a folder that is not a usable Git repository (maintainers 2026-11-14): Pi Bot keeps
- * its own repository under `<folder>/.pibot/managed-git/<id>` so plan steps can branch managed
+ * Group plans on a folder that is not a usable Git repository (maintainers 2026-11-14): b4dRoBot keeps
+ * its own repository under `<folder>/.b4drobot/managed-git/<id>` so plan steps can branch managed
  * worktrees from it. Git only lists source files when the folder is already a Git working tree.
  * Files move between the folder and this repository by bounded copies checked against a manifest of
  * what each side last agreed on, so a file someone else changed is a conflict, never overwritten.
  */
-const CONTAINER = [".pibot", "managed-git"] as const;
-const MANIFEST = "pibot-folder.json";
+const CONTAINER = [".b4drobot", "managed-git"] as const;
+const MANIFEST = "b4drobot-folder.json";
 const MAX_FILES = 5_000;
 const MAX_GIT_FILES = 15_000;
 const MAX_BYTES = 200 * 1024 * 1024;
@@ -32,9 +32,9 @@ const MAX_BYTES = 200 * 1024 * 1024;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const GIT_CONTENT_FLAGS = ["--cached", "--others", "--exclude-standard"];
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-/** Never copied: Pi Bot's own metadata, other repositories, dependency trees and secrets. */
+/** Never copied: b4dRoBot's own metadata, other repositories, dependency trees and secrets. */
 const SKIP_DIRS = new Set([
-  ".pibot",
+  ".b4drobot",
   ".git",
   ".git-internal",
   "node_modules",
@@ -216,9 +216,9 @@ export function createManagedFolders(
         "-c",
         "init.defaultBranch=main",
         "-c",
-        "user.name=Pi Bot",
+        "user.name=b4dRoBot",
         "-c",
-        "user.email=pibot@localhost",
+        "user.email=b4drobot@localhost",
         ...(options.platform === "win32" ? ["-c", `safe.directory=${repository}`] : []),
         ...args,
       ],
@@ -272,7 +272,7 @@ export function createManagedFolders(
     await git(repository, ["add", "-A", "--", "."], signal);
     if (force.length) {
       // A tracked input can also match .gitignore. Admit just those exact paths.
-      const pathspec = join(repository, ".git", `pibot-paths-${randomUUID()}`);
+      const pathspec = join(repository, ".git", `b4drobot-paths-${randomUUID()}`);
       await writeFile(pathspec, `${force.join("\0")}\0`, { flag: "wx", mode: 0o600 });
       try {
         await git(
@@ -334,8 +334,8 @@ export function createManagedFolders(
       const fresh = (await fileHash(join(repository, ".git", "HEAD"))) === undefined;
       if (fresh) {
         await git(repository, ["init", "-q"], signal);
-        // Worktrees later live in `.pibot/wt` beside the checkout; they are never content.
-        await writeFile(join(repository, ".git", "info", "exclude"), ".pibot\n");
+        // Worktrees later live in `.b4drobot/wt` beside the checkout; they are never content.
+        await writeFile(join(repository, ".git", "info", "exclude"), ".b4drobot\n");
       }
       const known = await manifest(repository);
       if (input.gitSource) known.gitSource = true;

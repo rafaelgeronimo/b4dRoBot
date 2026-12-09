@@ -1,5 +1,5 @@
-import { useNavigation, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useNavigation, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "./teach.module.css";
 import { pendingTrialRun } from "./use-teach.ts";
 

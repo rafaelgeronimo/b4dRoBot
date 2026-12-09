@@ -1,4 +1,4 @@
-import { AbsolutePathSchema, CanonicalTimeSchema, IdSchema } from "@pibot/protocol-base";
+import { AbsolutePathSchema, CanonicalTimeSchema, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**

@@ -1,6 +1,6 @@
 // Hosts the desktop settings navigation and selected settings page.
-import { ComputerUseSettings } from "@pibot/computer-use/ui";
-import { ModelsSettings } from "@pibot/models/ui";
+import { ComputerUseSettings } from "@b4drobot/computer-use/ui";
+import { ModelsSettings } from "@b4drobot/models/ui";
 import {
   SETTINGS_SECTIONS,
   type SettingsSectionId,
@@ -9,8 +9,8 @@ import {
   useNavigation,
   useSettingsDialog,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, CloseButton, type IconName, IconTile, type Tone } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, CloseButton, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type CSSProperties, useId, useState } from "react";
 import { BrowserSettings } from "./browser.tsx";
 import dialogStyles from "./dialog.module.css";

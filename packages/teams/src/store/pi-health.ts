@@ -1,9 +1,9 @@
-// The default Pi's health check: its saved reports (the list card, the repair's stale check) and
+// The default RoBot's health check: its saved reports (the list card, the repair's stale check) and
 // the read-only scans it runs over the app's own records. Nothing here changes app state; every
 // repair goes through the owning service.
 import type { DatabaseSync } from "node:sqlite";
-import { pendingPlanActionRows, pendingPlanRows } from "@pibot/storage";
-import { type PiHealthReport, PiHealthReportSchema } from "@pibot/teams-contract";
+import { pendingPlanActionRows, pendingPlanRows } from "@b4drobot/storage";
+import { type PiHealthReport, PiHealthReportSchema } from "@b4drobot/teams-contract";
 
 /** Each scan reads at most this many rows; the check caps what it lists on top of that. */
 const SCAN = 200;
@@ -27,7 +27,7 @@ export class PiHealthReportsRepo {
 
   create(input: {
     id: string;
-    piBotId: string;
+    b4dRoBotId: string;
     piRunId: string;
     scopeTargetId?: string;
     report: Omit<PiHealthReport, "id" | "resolutions" | "createdAt">;
@@ -39,12 +39,12 @@ export class PiHealthReportsRepo {
       createdAt: new Date().toISOString(),
     });
     this.db
-      .prepare(`INSERT INTO pi_health_reports(id,pi_bot_id,pi_run_id,pi_message_id,tool_call_id,
+      .prepare(`INSERT INTO pi_health_reports(id,b4drobot_id,pi_run_id,pi_message_id,tool_call_id,
         scope_json,items_json,more,created_at) VALUES (?,?,?,?,?,?,?,?,?)
         ON CONFLICT(pi_run_id,tool_call_id) DO NOTHING`)
       .run(
         value.id,
-        input.piBotId,
+        input.b4dRoBotId,
         input.piRunId,
         value.messageId,
         value.toolCallId,
@@ -64,7 +64,7 @@ export class PiHealthReportsRepo {
     return row ? parse(row) : undefined;
   }
 
-  /** Reports written during one Pi run, newest first, so a re-check supersedes an earlier tap. */
+  /** Reports written during one RoBot run, newest first, so a re-check supersedes an earlier tap. */
   forRun(piRunId: string): PiHealthReport[] {
     return this.db
       .prepare(
@@ -74,10 +74,10 @@ export class PiHealthReportsRepo {
       .map(parse);
   }
 
-  /** The check's own Pi conversation: a repair only accepts a report Pi wrote in this chat. */
+  /** The check's own RoBot conversation: a repair only accepts a report RoBot wrote in this chat. */
   owner(id: string): { botId: string; conversationId: string } | undefined {
     const row = this.db
-      .prepare(`SELECT r.pi_bot_id AS botId,m.conversation_id AS conversationId
+      .prepare(`SELECT r.b4drobot_id AS botId,m.conversation_id AS conversationId
         FROM pi_health_reports r JOIN messages m ON m.id=r.pi_message_id WHERE r.id=?`)
       .get(id);
     return row
@@ -94,7 +94,7 @@ export class PiHealthReportsRepo {
       .map(parse);
   }
 
-  /** A cursor comes from a page Pi already returned in this chat and scope. */
+  /** A cursor comes from a page RoBot already returned in this chat and scope. */
   hasPageItem(
     botId: string,
     messageId: string,
@@ -106,7 +106,7 @@ export class PiHealthReportsRepo {
     return !!this.db
       .prepare(`SELECT 1 FROM messages m JOIN pi_health_reports r ON r.pi_message_id=m.id
         WHERE m.conversation_id=(SELECT conversation_id FROM messages WHERE id=?)
-        AND r.pi_bot_id=? AND json_extract(r.scope_json,'$.kind')=?
+        AND r.b4drobot_id=? AND json_extract(r.scope_json,'$.kind')=?
         AND (json_extract(r.scope_json,'$.targetId')=? OR
           (json_extract(r.scope_json,'$.targetId') IS NULL AND json_extract(r.scope_json,'$.name') IS ?))
         AND EXISTS(SELECT 1 FROM json_each(r.items_json) item WHERE json_extract(item.value,'$.id')=?)

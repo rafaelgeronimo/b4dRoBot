@@ -1,4 +1,4 @@
-import type { Settings } from "@pibot/protocol-base";
+import type { Settings } from "@b4drobot/protocol-base";
 
 export function resolvePersonaLanguage(
   language: Settings["language"],

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { decodeRunnerPairCode } from "@pibot/link";
+import { decodeRunnerPairCode } from "@b4drobot/link";
 import { prepareRunnerDataDir } from "../data-dir.ts";
 import { RUNNER_FATAL_EXIT } from "../fatal.ts";
 import { isRunnerMessageCode, type RunnerMessageCode, runnerMessages } from "../messages.ts";
@@ -87,7 +87,7 @@ export async function runRunnerTray(options: RunnerTrayOptions): Promise<void> {
     /* UI loss never terminates the runner. */
   });
   // The runner this tray started is restarted after a crash with the rule the owner set for
-  // pibot-start.vbs (2026-11-11): only the fatal-crash exit 70, 5 s doubling to 60 s, and five
+  // b4drobot-start.vbs (2026-11-11): only the fatal-crash exit 70, 5 s doubling to 60 s, and five
   // crashes within ten minutes stop it. Without this a crash left it offline until next sign-in.
   const crashes: number[] = [];
   let restart: ReturnType<typeof setTimeout> | undefined;
@@ -122,8 +122,8 @@ export async function runRunnerTray(options: RunnerTrayOptions): Promise<void> {
         windowsHide: true,
         env: {
           ...process.env,
-          PIBOT_DATA_DIR: options.dataDir,
-          ...(command === "pair" ? { PIBOT_RUNNER_TRAY_PAIR: "1" } : {}),
+          B4DROBOT_DATA_DIR: options.dataDir,
+          ...(command === "pair" ? { B4DROBOT_RUNNER_TRAY_PAIR: "1" } : {}),
         },
         stdio: command === "pair" ? ["ignore", "ignore", "ignore", "ipc"] : "ignore",
       },
@@ -169,7 +169,7 @@ export async function runRunnerTray(options: RunnerTrayOptions): Promise<void> {
           const child = spawn(options.executable, [...options.argsPrefix, "runner", "revoke"], {
             windowsHide: true,
             stdio: "ignore",
-            env: { ...process.env, PIBOT_DATA_DIR: options.dataDir },
+            env: { ...process.env, B4DROBOT_DATA_DIR: options.dataDir },
             signal: AbortSignal.timeout(20_000),
           });
           child.once("error", reject);

@@ -30,7 +30,7 @@ const MAX_CACHE = 500;
 
 /** GUILDS (1) | GUILD_MESSAGES (512) | DIRECT_MESSAGES (4096) | MESSAGE_CONTENT (32768). */
 const GATEWAY_INTENTS = (1 << 0) | (1 << 9) | (1 << 12) | (1 << 15);
-const USER_AGENT = "DiscordBot (https://pibot.local, 0.1)";
+const USER_AGENT = "DiscordBot (https://b4drobot.local, 0.1)";
 
 const OP_DISPATCH = 0;
 const OP_HEARTBEAT = 1;
@@ -417,7 +417,7 @@ export function discordAdapter(config: DiscordAdapterConfig = {}): ChannelAdapte
         // Discord native commands are shared globally (or by guild), never personal to one
         // conversation/sender. Don't publish one person's Bot-specific commands to other users.
         const reserved = commands
-          .filter((c) => ["switch", "pi", "help"].includes(c.name))
+          .filter((c) => ["switch", "robot", "help"].includes(c.name))
           .map((c) => ({
             name: c.name,
             description: (c.description || c.name).slice(0, 100),
@@ -466,7 +466,9 @@ export function discordAdapter(config: DiscordAdapterConfig = {}): ChannelAdapte
             const own = list.data.find(
               (wh) =>
                 wh.token &&
-                (wh.user?.id === botUserId || wh.application_id === appId || wh.name === "Pi Bot"),
+                (wh.user?.id === botUserId ||
+                  wh.application_id === appId ||
+                  wh.name === "b4dRoBot"),
             );
             if (own?.token) {
               const found = { id: own.id, token: own.token };
@@ -478,7 +480,7 @@ export function discordAdapter(config: DiscordAdapterConfig = {}): ChannelAdapte
             await restCall(
               "POST",
               `/api/v10/channels/${channelId}/webhooks`,
-              { name: "Pi Bot" },
+              { name: "b4dRoBot" },
               reqSignal,
             ),
           );
@@ -840,8 +842,8 @@ export function discordAdapter(config: DiscordAdapterConfig = {}): ChannelAdapte
                       intents: GATEWAY_INTENTS,
                       properties: {
                         os: process.platform,
-                        browser: "pibot",
-                        device: "pibot",
+                        browser: "b4drobot",
+                        device: "b4drobot",
                       },
                     },
                   }),

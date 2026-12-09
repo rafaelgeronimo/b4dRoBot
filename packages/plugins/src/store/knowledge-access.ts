@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
-import { connectorAuditEvents } from "@pibot/plugins-contract/full";
-import { type AuditRepo, transaction } from "@pibot/storage";
+import { connectorAuditEvents } from "@b4drobot/plugins-contract/full";
+import { type AuditRepo, transaction } from "@b4drobot/storage";
 
-const NOTION_PLUGIN_ID = "pibot.notion";
+const NOTION_PLUGIN_ID = "b4drobot.notion";
 
 type Row = Record<string, unknown>;
 

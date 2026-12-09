@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Memory, MemoryOwner } from "@pibot/protocol-base";
+import type { Memory, MemoryOwner } from "@b4drobot/protocol-base";
 
 export const normalizeMemory = (text: string) =>
   text.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();

@@ -1,4 +1,4 @@
-import type { RunsRepo } from "@pibot/storage";
+import type { RunsRepo } from "@b4drobot/storage";
 
 /** Persisted origins and ancestry keep restarts, approval continuations and child runs scoped. */
 export function restrictRunMemory(runs: RunsRepo, runId: string, resumedFrom?: string): boolean {

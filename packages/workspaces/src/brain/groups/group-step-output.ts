@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { lstat, mkdir, opendir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { WorkspaceLocal as LocalService } from "@pibot/brain/kit";
-import { RpcError, type WorkspaceSnapshot } from "@pibot/workspaces-contract/full";
+import type { WorkspaceLocal as LocalService } from "@b4drobot/brain/kit";
+import { RpcError, type WorkspaceSnapshot } from "@b4drobot/workspaces-contract/full";
 import { z } from "zod";
 
 /**
- * A plan's output folder (`<primary>/.pibot/out/...`) is outside Git: `.pibot` is excluded in
+ * A plan's output folder (`<primary>/.b4drobot/out/...`) is outside Git: `.b4drobot` is excluded in
  * every managed repository, and a member's commit may never carry it. A step's workspace
  * therefore receives the folder's current files when it is created, and on merge the files the
  * step added or changed are written back. The seed digest makes a file someone else changed in

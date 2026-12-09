@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { SkillsPort } from "@pibot/brain/kit";
+import type { SkillsPort } from "@b4drobot/brain/kit";
 import {
   type BringOverPreview,
   type BringOverReason,
@@ -12,9 +12,9 @@ import {
   RpcError,
   RpcErrorCodes,
   requiresPluginSetup,
-} from "@pibot/plugins-contract/full";
-import { SkillImportDetailsSchema } from "@pibot/skills-contract";
-import type { AuditRepo } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import { SkillImportDetailsSchema } from "@b4drobot/skills-contract";
+import type { AuditRepo } from "@b4drobot/storage";
 import {
   DiscoveryConsentRepo,
   DiscoveryUnimportableRepo,
@@ -56,7 +56,7 @@ export interface DiscoveryDeps {
         "bringOver" | "previewBringOver" | "cancelPreview" | "knownSkills" | "freeSkillName"
       >
     | undefined;
-  /** Whether Pi Bot's keychain already holds a user key of this name (never its value). */
+  /** Whether b4dRoBot's keychain already holds a user key of this name (never its value). */
   secretExists(name: string): boolean;
   importHost?: ConnectorImportHost;
   shutdown: AbortSignal;
@@ -115,7 +115,7 @@ function raced<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
 
 /**
  * Looks at other AI tools' user-level skills, MCP servers and plugins, only
- * after the person agreed, read-only, and brings chosen items over through the import paths Pi
+ * after the person agreed, read-only, and brings chosen items over through the import paths RoBot
  * Bot already has. The latest scan's file locations stay here; the renderer gets opaque keys.
  */
 export class DiscoveryService {

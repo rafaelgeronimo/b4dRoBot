@@ -1,5 +1,5 @@
 // Context-aware conflict ranking, coexistence checks and importance-based retention rules.
-import type { Memory, MemorySource } from "@pibot/protocol-base";
+import type { Memory, MemorySource } from "@b4drobot/protocol-base";
 
 /** Unconfirmed inferred/execution candidates retire after this many days without confirmation. */
 export const LOW_CONFIDENCE_RETIRE_DAYS = 14;

@@ -1,6 +1,11 @@
-import { type Category, type Level, PI_MANAGER_CATEGORIES } from "@pibot/protocol";
-import { PermissionRow, botPanelStyles as styles, useNavigation, useT } from "@pibot/renderer-kit";
-import { Button, Icon, IconTile } from "@pibot/ui";
+import { type Category, type Level, PI_MANAGER_CATEGORIES } from "@b4drobot/protocol";
+import {
+  PermissionRow,
+  botPanelStyles as styles,
+  useNavigation,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Button, Icon, IconTile } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import { CATEGORY_LOOK } from "../../settings/permissions/permission-operations.tsx";
 import type { usePermissions } from "../../settings/permissions/use-permissions.ts";
@@ -59,7 +64,7 @@ export function PermissionsContent({
   state: PermissionState;
   description: ReactNode;
   imageOnly?: boolean;
-  /** The default Pi's own page: its management and dispatch levels lead the list. */
+  /** The default RoBot's own page: its management and dispatch levels lead the list. */
   piManager?: boolean;
   computer?: ReactNode;
   grants?: ReactNode;

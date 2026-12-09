@@ -3,9 +3,9 @@ import {
   chatAddition,
   type ExecutionMode,
   type Message,
-} from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { createContext, useContext, useEffect, useState } from "react";
 import { PopupMenu } from "../../execution/PopupMenu.tsx";
 import styles from "../chat.module.css";

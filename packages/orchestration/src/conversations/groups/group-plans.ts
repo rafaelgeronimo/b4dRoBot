@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
 import {
   abortable,
   GroupToolError,
@@ -9,7 +9,7 @@ import {
   skillContract,
   type ToolRunContext,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupPlan,
   type GroupPlanCard,
@@ -22,7 +22,7 @@ import {
   RpcErrorCodes,
   type Run,
   type SkillContract,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   BotsRepo,
   GroupExecutionLimitsRepo,
@@ -30,7 +30,7 @@ import {
   GroupVerificationRulesRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { planConfirmationRequired } from "./group-plan-confirmation.ts";
 import { needsDelegation } from "./group-plan-delegation.ts";
 import { preparePlanDelivery } from "./group-plan-delivery.ts";

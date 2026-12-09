@@ -1,4 +1,4 @@
-import type { ComputerFailureCode } from "@pibot/protocol-base";
+import type { ComputerFailureCode } from "@b4drobot/protocol-base";
 import { ComputerError, scrubDriverText } from "../core/errors.ts";
 
 /** Tool error codes from Cua that mean "the element token is from an older snapshot". */
@@ -26,7 +26,7 @@ const AX_ERRORS: Record<string, [ComputerFailureCode, string]> = {
   "-25202": ["stale_element", "element_gone_read_ui_tree_again"],
   // kAXErrorCannotComplete: the app did not answer (busy, beachballing, or quitting).
   "-25204": ["timeout", "app_not_responding_ax_cannot_complete"],
-  // kAXErrorAPIDisabled: Accessibility is off for Pi Bot.
+  // kAXErrorAPIDisabled: Accessibility is off for b4dRoBot.
   "-25211": ["permission_missing", "accessibility"],
 };
 
@@ -81,7 +81,7 @@ function menuError(code: string, text: string, diagnostic?: string): ComputerErr
 }
 
 /**
- * Cua's refusal → Pi Bot's code. Only Cua's code (never its text, which can quote window
+ * Cua's refusal → b4dRoBot's code. Only Cua's code (never its text, which can quote window
  * contents) goes to the model; `diagnostic` (scrubbed) is for the host log.
  */
 export function toComputerError(

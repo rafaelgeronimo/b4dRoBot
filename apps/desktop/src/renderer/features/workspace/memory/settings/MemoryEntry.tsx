@@ -1,6 +1,6 @@
-import type { Memory, MemoryOwner, MethodParams, MethodResults } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, Chip, IconTile } from "@pibot/ui";
+import type { Memory, MemoryOwner, MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile } from "@b4drobot/ui";
 import { useState } from "react";
 import { MemoryDetails } from "./MemoryDetails.tsx";
 import { MemoryEditor } from "./MemoryEditor.tsx";

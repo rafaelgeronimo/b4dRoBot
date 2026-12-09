@@ -1,4 +1,4 @@
--- pibot:step scoped-memory
+-- b4drobot:step scoped-memory
 CREATE TABLE scoped_memories (
  id TEXT PRIMARY KEY, scope TEXT NOT NULL CHECK(scope IN ('user','bot','group')),
  owner_id TEXT NOT NULL, bot_id TEXT NOT NULL,

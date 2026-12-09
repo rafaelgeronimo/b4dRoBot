@@ -1,13 +1,13 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTopic, Workplaces } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTopic, Workplaces } from "@b4drobot/protocol";
 import {
   BotAvatar,
   groupColor,
   botPanelStyles as panelStyles,
   useNavigation,
   useT,
-} from "@pibot/renderer-kit";
-import { GroupAvatar } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { GroupAvatar } from "@b4drobot/ui";
 import { UsedFolders } from "../folders/UsedFolders.tsx";
 import { PanelFrame } from "../workspace/profile/BotPanelFrame.tsx";
 import { PanelMenu } from "../workspace/profile/PanelMenu.tsx";

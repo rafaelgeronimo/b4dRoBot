@@ -1,5 +1,5 @@
+import { assertSafeSecretValue } from "@b4drobot/secrets";
 import type { Credential, CredentialStore } from "@earendil-works/pi-ai";
-import { assertSafeSecretValue } from "@pibot/secrets";
 import { assertSupportedCredential } from "./claude-subscription.ts";
 
 export function literalCredentials(): CredentialStore {

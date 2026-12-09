@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /**
  * Wall time of every awaited startup phase, logged once when the brain is ready, so a

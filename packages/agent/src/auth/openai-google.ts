@@ -13,7 +13,7 @@ import { AgentError, agentHttpStatus, mapAgentError } from "../core/errors.ts";
 
 const count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 // Distinguish Google replay data from pi's legacy encrypted-reasoning tool signatures.
-const SIGNATURE_PREFIX = "pibot-google-thought:";
+const SIGNATURE_PREFIX = "b4drobot-google-thought:";
 const signatureSchema = z
   .string()
   .min(1)
@@ -163,7 +163,7 @@ class GoogleCompletionsState {
   }
 }
 
-/** Pi's OpenAI converter drops Google tool signatures and assumes inclusive output usage.
+/** RoBot's OpenAI converter drops Google tool signatures and assumes inclusive output usage.
  * Keep the adaptation at the provider boundary, before the run's accounting sees the result.
  */
 export function openaiGoogle(provider: Provider): Provider {

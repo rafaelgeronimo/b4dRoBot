@@ -1,12 +1,12 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import { useT } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { useT } from "@b4drobot/renderer-kit";
 import type {
   ChangeCommit,
   DiffHunk,
   GitIdentity,
   ReviewFinding,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FileListActions } from "./diff/FileList.tsx";
 import { buildRows } from "./diff/file-rows.ts";

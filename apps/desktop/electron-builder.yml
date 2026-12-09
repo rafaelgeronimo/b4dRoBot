@@ -1,8 +1,8 @@
-appId: app.pibot.desktop
-productName: Pi Bot
-artifactName: PiBot-${version}-${os}-${arch}-test.${ext}
+appId: app.b4drobot.desktop
+productName: b4dRoBot
+artifactName: B4dRoBot-${version}-${os}-${arch}-test.${ext}
 extraMetadata:
-  pibotBuildMode: test
+  b4drobotBuildMode: test
 directories:
   buildResources: build
   output: dist
@@ -17,7 +17,7 @@ files:
   - resources/tray*.png
   - package.json
   # Workspace dependencies are linked to their sources during packaging.
-  - "!node_modules/@pibot/**/.cache{,/**}"
+  - "!node_modules/@b4drobot/**/.cache{,/**}"
   # Direct builder runs also exclude the other CPU's esbuild and Windows SRT binaries.
   # package.ts adds the full target OS/CPU exclusions from package-options.ts.
   - "!node_modules/@esbuild/*-!(${arch})/**/*"
@@ -47,19 +47,15 @@ extraResources:
     to: licenses
 # SQLite is built into Electron's Node; there is no application addon to rebuild.
 npmRebuild: false
-# In-app updates (electron-updater, generic provider): builder writes latest*.yml next to the
-# installers and app-update.yml into the app. Packaging passes --publish never; the release script
-# (tools/release/publish.mjs) uploads installers to R2 and points the yml files' URLs at
-# https://pibot.space/downloads/<version>/ before writing them into the website's updates/ folder.
-publish:
-  provider: generic
-  url: https://pibot.space/updates/
-# The sign-in page's "back to Pi Bot" link (Info.plist on macOS, desktop file on Linux;
+# No update source: builder writes neither app-update.yml nor latest*.yml. Left unset, it would
+# guess one from the Git remote.
+publish: null
+# The sign-in page's "back to b4dRoBot" link (Info.plist on macOS, desktop file on Linux;
 # Windows registers at runtime, see src/main/window/app-url.ts).
 protocols:
-  - name: Pi Bot
+  - name: b4dRoBot
     schemes:
-      - pibot
+      - b4drobot
 mac:
   extraResources:
     - from: out/native-resources/mac-${arch}/cua-driver
@@ -80,7 +76,7 @@ mac:
   category: public.app-category.productivity
   extendInfo:
     CFBundleIconName: icon
-    PiBotBuildMode: test
+    B4dRoBotBuildMode: test
     LSUIElement: true
     # Electron's app.getLocale() (and Chromium's navigator.language) on macOS only return languages
     # the bundle declares; without these a Chinese system gets en-US and "follow system" shows English.
@@ -90,9 +86,9 @@ mac:
       - zh_CN
       - zh_TW
     CFBundleAllowMixedLocalizations: true
-    NSCalendarsUsageDescription: Pi Bot accesses calendars only when you connect the calendar app and approve the operation.
-    NSCalendarsFullAccessUsageDescription: Pi Bot reads and edits selected calendar events after you enable the connection and approve the operation.
-    NSContactsUsageDescription: Pi Bot reads and edits contacts after you enable the connection and approve the operation.
+    NSCalendarsUsageDescription: b4dRoBot accesses calendars only when you connect the calendar app and approve the operation.
+    NSCalendarsFullAccessUsageDescription: b4dRoBot reads and edits selected calendar events after you enable the connection and approve the operation.
+    NSContactsUsageDescription: b4dRoBot reads and edits contacts after you enable the connection and approve the operation.
   # SMAppService rejects login item changes for an unsigned application.
   identity: "-"
   notarize: false
@@ -110,7 +106,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Pi Bot
+  shortcutName: b4dRoBot
   runAfterFinish: true
   # User data stays on uninstall; removing chats and keys is the user's own call.
   deleteAppDataOnUninstall: false
@@ -119,9 +115,9 @@ nsis:
     - zh_CN
     - en_US
 linux:
-  executableName: pi-bot
+  executableName: b4drobot
   # Keep the installed .desktop filename and StartupWMClass aligned with package.json's
-  # desktopName ("pi-bot.desktop") so Wayland app_id and X11 WM_CLASS match the Dock icon.
+  # desktopName ("b4drobot.desktop") so Wayland app_id and X11 WM_CLASS match the Dock icon.
   syncDesktopName: true
   target:
     - AppImage
@@ -132,12 +128,12 @@ linux:
   icon: build/icons/linux
   category: Utility
 deb:
-  packageName: pibot
+  packageName: b4drobot
   synopsis: A team of Bots that works on your own computer
   # Also the desktop entry's Comment, so it stays one sentence.
   description: Chats, group chats, routines, computer use and connected apps, run by Bots on your own computer.
-  maintainer: Pi Bot <noreply@pibot.space>
-  vendor: Pi Bot
+  maintainer: b4dRoBot <noreply@users.noreply.github.com>
+  vendor: b4dRoBot
   priority: optional
   packageCategory: utils
   # Replaces builder's defaults, which miss Electron's ALSA/GBM libraries and the command sandbox.

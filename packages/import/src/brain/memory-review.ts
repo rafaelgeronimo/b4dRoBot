@@ -1,9 +1,9 @@
 // Hold a bounded, redacted review of optional export notes until the user confirms.
 import { randomUUID } from "node:crypto";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
-import type { BrainRedactor } from "@pibot/brain/kit";
-import type { ImportMemoryReview, ImportPreview } from "@pibot/import-contract";
-import { MAX_IMPORT_MEMORIES } from "@pibot/import-contract";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import type { ImportMemoryReview, ImportPreview } from "@b4drobot/import-contract";
+import { MAX_IMPORT_MEMORIES } from "@b4drobot/import-contract";
 import {
   classifyMemoryLayer,
   type MemoryLayer,
@@ -11,7 +11,7 @@ import {
   type MemoryTier,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type ImportMemories,
   type ImportMemoryScope,

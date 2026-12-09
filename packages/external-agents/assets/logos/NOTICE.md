@@ -1,7 +1,7 @@
 # External agent logos
 
 Default avatars of external-agent Bots. Each file is 192×192 PNG, rendered from the vendor's
-own mark without redrawing or recolouring; Pi Bot uses them only to identify the integrated
+own mark without redrawing or recolouring; b4dRoBot uses them only to identify the integrated
 product (the user's own installed agent). Trademarks belong to their owners. Users can replace the
 avatar like any Bot's.
 

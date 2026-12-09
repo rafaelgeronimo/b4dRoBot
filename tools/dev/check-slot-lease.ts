@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 
-export const checkSlotDirectory = join(tmpdir(), "pibot-dev-check-slots");
+export const checkSlotDirectory = join(tmpdir(), "b4drobot-dev-check-slots");
 
 interface Owner {
   pid: number;
@@ -131,9 +131,9 @@ function waitersAhead(owner: Owner): number {
 }
 
 export async function acquireCheckSlot(signal: AbortSignal) {
-  const raw = process.env.PIBOT_CHECK_SLOTS ?? "2";
+  const raw = process.env.B4DROBOT_CHECK_SLOTS ?? "2";
   if (!/^[1-9]\d*$/.test(raw) || Number(raw) > 256)
-    throw new Error("PIBOT_CHECK_SLOTS must be an integer between 1 and 256");
+    throw new Error("B4DROBOT_CHECK_SLOTS must be an integer between 1 and 256");
   const limit = Number(raw);
   mkdirSync(checkSlotDirectory, { recursive: true, mode: 0o700 });
   const owner: Owner = { pid: process.pid, started: Date.now(), token: randomUUID() };

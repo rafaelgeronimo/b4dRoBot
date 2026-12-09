@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import { RpcError, RpcErrorCodes } from "@b4drobot/browser-contract/full";
 import { maskXml } from "./network-xml.ts";
 
 const uriCase = (text: string) => text.replace(/%[0-9a-f]{2}/gi, (part) => part.toUpperCase());

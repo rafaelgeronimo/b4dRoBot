@@ -1,4 +1,4 @@
-import { channelsEn, channelsZh } from "@pibot/channels-contract/i18n";
+import { channelsEn, channelsZh } from "@b4drobot/channels-contract/i18n";
 import type { ChannelReplyRoutesRepo, ReplySource } from "../store/index.ts";
 import { splitText } from "./adapters/markdown.ts";
 import { type ChannelConnection, ChannelError, type OutboundFile } from "./adapters/types.ts";
@@ -115,7 +115,7 @@ export class ReplyDelivery {
     }
     if (event.method === "chat.error" && payload.code !== "aborted") {
       const t = this.language() === "zh" ? channelsZh : channelsEn;
-      const name = delivery.route.botName ?? "Pi";
+      const name = delivery.route.botName ?? "RoBot";
       bubble.text += `${bubble.text ? "\n\n" : ""}${t["channels.im.notice.run_failed"].replace("{bot}", name)}`;
     }
     clearTimeout(bubble.timer);
@@ -230,7 +230,7 @@ export class ReplyDelivery {
             bubble.drafting = false;
             this.repos.conversations.recordMessage(delivery.route.channelConversationId, id, {
               direction: "out",
-              pibotConversationId: delivery.route.pibotConversationId ?? null,
+              b4drobotConversationId: delivery.route.b4drobotConversationId ?? null,
               runId: null,
               // Quoting any reply of a Bot or group goes back to that target.
               target: delivery.route.target,
@@ -246,7 +246,7 @@ export class ReplyDelivery {
         }
       })
       .catch((error: unknown) => {
-        // The reply stays in Pi Bot; a failed IM copy is logged with its fixed code only.
+        // The reply stays in b4dRoBot; a failed IM copy is logged with its fixed code only.
         this.log.warn({
           module: "channels.delivery",
           code: error instanceof ChannelError ? error.failure : "internal",
@@ -257,7 +257,7 @@ export class ReplyDelivery {
   /**
    * After the reply text: the reply's own images and files, one upload each. A file the platform
    * cannot take (no upload support, over its size limit, refused) becomes one short line saying it
-   * stays in Pi Bot, so the person is never left guessing.
+   * stays in b4dRoBot, so the person is never left guessing.
    */
   private sendFiles(delivery: Delivery, botId: string, bubble: Bubble) {
     const load = this.replyFiles;
@@ -307,7 +307,7 @@ export class ReplyDelivery {
             );
             this.repos.conversations.recordMessage(delivery.route.channelConversationId, id, {
               direction: "out",
-              pibotConversationId: delivery.route.pibotConversationId ?? null,
+              b4drobotConversationId: delivery.route.b4drobotConversationId ?? null,
               runId: null,
               target: delivery.route.target,
             });
@@ -347,7 +347,7 @@ export class ReplyDelivery {
         );
       })
       .catch((error: unknown) => {
-        // The files stay in Pi Bot; a failed IM copy is logged with its fixed code only.
+        // The files stay in b4dRoBot; a failed IM copy is logged with its fixed code only.
         this.log.warn({
           module: "channels.delivery",
           code: error instanceof ChannelError ? error.failure : "internal",

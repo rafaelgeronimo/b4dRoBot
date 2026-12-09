@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@pibot/protocol";
+import type { AuditEntry } from "@b4drobot/protocol";
 import { type ActivityEntry, auditActivity, compareActivity, runActivity } from "./activity.ts";
 import type { RoutineHistoryPager } from "./history-pager.ts";
 import type { AuditPager } from "./pager.ts";

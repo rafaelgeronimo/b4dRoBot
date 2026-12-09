@@ -1,6 +1,6 @@
-import type { RegisterRpc } from "@pibot/brain/kit";
-import { resolvePersonaLanguage } from "@pibot/brain/kit";
-import { SettingsRepo } from "@pibot/storage";
+import type { RegisterRpc } from "@b4drobot/brain/kit";
+import { resolvePersonaLanguage } from "@b4drobot/brain/kit";
+import { SettingsRepo } from "@b4drobot/storage";
 import { createSkillDrafter } from "./teach-draft.ts";
 import { TeachService } from "./teach-service.ts";
 
@@ -20,7 +20,7 @@ export function registerTeachRpc(handle: RegisterRpc, teach: TeachService) {
 
 /** The capability injects the existing browser overlay as a narrow takeover function. */
 export function createTeach(deps: {
-  ctx: import("@pibot/brain/kit").CapabilityContext;
+  ctx: import("@b4drobot/brain/kit").CapabilityContext;
   skills: import("./teach-skill.ts").TeachSkills;
   shutdown: AbortSignal;
 }) {

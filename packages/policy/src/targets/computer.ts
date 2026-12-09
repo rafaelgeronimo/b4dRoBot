@@ -1,4 +1,4 @@
-import { type ApprovalFact, sameAppId } from "@pibot/protocol-base";
+import { type ApprovalFact, sameAppId } from "@b4drobot/protocol-base";
 import { createPolicyTrace, type PolicyTrace } from "../core/explain.ts";
 import type { EvaluationInput, PolicyResult, PolicyStep } from "../core/types.ts";
 

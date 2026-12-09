@@ -1,14 +1,14 @@
-import type { McpCapability, Plugin } from "@pibot/plugin-sdk";
+import type { McpCapability, Plugin } from "@b4drobot/plugin-sdk";
 import type {
   BuiltinApp,
   BuiltinAppConnect,
   Connector,
   ConnectorManifest,
   PluginInstallation,
-} from "@pibot/plugins-contract/full";
-import { BuiltinAppSchema, ConnectorManifestSchema } from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
+import { BuiltinAppSchema, ConnectorManifestSchema } from "@b4drobot/plugins-contract/full";
 
-const pluginPrefix = "pibot.";
+const pluginPrefix = "b4drobot.";
 const appIdPattern = /^[a-z][a-z0-9.-]{1,63}$/;
 
 export interface McpToolPolicy {
@@ -76,8 +76,8 @@ export class PluginRegistry {
   /** Pre-release T4 rows used `builtin`; derive the immutable T5 stdio preset without trusting row input. */
   effectiveServer(
     plugin: PluginInstallation | undefined,
-    server: import("@pibot/plugins-contract/full").ConnectorServer,
-  ): import("@pibot/plugins-contract/full").ConnectorServer {
+    server: import("@b4drobot/plugins-contract/full").ConnectorServer,
+  ): import("@b4drobot/plugins-contract/full").ConnectorServer {
     const registered = this.fromInstallation(plugin);
     const mcp = registered?.mcp;
     if (!registered || !mcp) return server;

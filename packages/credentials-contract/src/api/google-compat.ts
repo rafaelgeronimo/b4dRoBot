@@ -1,4 +1,8 @@
-import { GoogleCompatScopeSchema, IdSchema, ScopedGoogleCompatSchema } from "@pibot/protocol-base";
+import {
+  GoogleCompatScopeSchema,
+  IdSchema,
+  ScopedGoogleCompatSchema,
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 export const GoogleCompatMethods = {
   "browser.googleCompat.get": { params: GoogleCompatScopeSchema, result: ScopedGoogleCompatSchema },

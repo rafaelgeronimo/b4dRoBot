@@ -1,6 +1,6 @@
-import type { Message, MethodResults } from "@pibot/protocol";
-import { useNavigation, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, CloseButton, IconTile } from "@pibot/ui";
+import type { Message, MethodResults } from "@b4drobot/protocol";
+import { useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, CloseButton, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./message-actions.module.css";
 

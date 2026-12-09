@@ -1,4 +1,4 @@
-import type { PptOperation } from "@pibot/protocol-base/office-ooxml";
+import type { PptOperation } from "@b4drobot/protocol-base/office-ooxml";
 import { DOC_REL, OfficePackage, relationshipPart, TYPES } from "../package.ts";
 import { attribute } from "../xml.ts";
 import { deck, slidePart } from "./edit-base.ts";

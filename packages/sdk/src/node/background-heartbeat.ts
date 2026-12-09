@@ -1,4 +1,4 @@
-import type { BackgroundWire } from "@pibot/protocol/background";
+import type { BackgroundWire } from "@b4drobot/protocol/background";
 
 const HEARTBEAT_IDLE_MS = 15_000;
 const HEARTBEAT_TIMEOUT_MS = 90_000;

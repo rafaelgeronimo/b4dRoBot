@@ -7,7 +7,7 @@ import {
   TopicWorkplaceSnapshotSchema,
   WorkplacesSchema,
   WorkspaceSnapshotSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /** Private persisted authority. Never serialized as a TaskSummary or sent to a renderer. */

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type KernelMethodResults, previewKind, RpcError } from "@pibot/protocol-base";
+import { type KernelMethodResults, previewKind, RpcError } from "@b4drobot/protocol-base";
 import { checkedImage, imageMime } from "../../conversations/attachments/attachment-files.ts";
 import type { WorkspaceFileAccess } from "../workplaces/workspace-files.ts";
 

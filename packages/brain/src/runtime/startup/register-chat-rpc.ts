@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes, slashHelpRequest } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes, slashHelpRequest } from "@b4drobot/protocol-base";
 import { revealAttachment } from "../../conversations/attachments/attachment-reveal.ts";
 import { revealOverflow } from "../../conversations/attachments/overflow-reveal.ts";
 import type { ChatService } from "../../conversations/chat/chat.ts";

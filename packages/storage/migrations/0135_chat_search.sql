@@ -54,7 +54,7 @@ CREATE VIEW chat_search_source AS
 
 CREATE TRIGGER chat_search_message_insert AFTER INSERT ON messages BEGIN
   INSERT INTO chat_search_documents(message_id,scope,body,created_at)
-    SELECT id,scope,pibot_chat_search_redact(content),created_at FROM chat_search_source WHERE id=NEW.id;
+    SELECT id,scope,b4drobot_chat_search_redact(content),created_at FROM chat_search_source WHERE id=NEW.id;
 END;
 CREATE TRIGGER chat_search_message_update
 AFTER UPDATE OF content,status,role,bot_id,conversation_id,usage,routine_trigger,created_at ON messages
@@ -67,5 +67,5 @@ WHEN OLD.content IS NOT NEW.content OR OLD.status IS NOT NEW.status
 BEGIN
   DELETE FROM chat_search_documents WHERE message_id=OLD.id;
   INSERT INTO chat_search_documents(message_id,scope,body,created_at)
-    SELECT id,scope,pibot_chat_search_redact(content),created_at FROM chat_search_source WHERE id=NEW.id;
+    SELECT id,scope,b4drobot_chat_search_redact(content),created_at FROM chat_search_source WHERE id=NEW.id;
 END;

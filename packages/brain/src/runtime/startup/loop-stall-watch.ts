@@ -1,5 +1,5 @@
 import { PerformanceObserver } from "node:perf_hooks";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 const RECENT_MARKS = 12;
 

@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Routine permissions simplification: per-routine auto-approve toggle, first-run trial tracking,
 -- blocked unanswered approval steps, and single-step rerun linkage.
 -- Every added column is nullable with a NULL default so older builds can open and use the database safely.

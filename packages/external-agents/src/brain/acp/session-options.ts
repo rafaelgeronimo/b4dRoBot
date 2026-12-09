@@ -1,5 +1,5 @@
-import type { configOption, NewSessionResult, SessionUpdate } from "@pibot/acp-schemas";
-import type { AgentSessionOptions } from "@pibot/external-agents-contract";
+import type { configOption, NewSessionResult, SessionUpdate } from "@b4drobot/acp-schemas";
+import type { AgentSessionOptions } from "@b4drobot/external-agents-contract";
 import type { z } from "zod";
 
 type ConfigOption = z.infer<typeof configOption>;

@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
-import type { Redactor } from "@pibot/secrets";
+import type { Redactor } from "@b4drobot/secrets";
 
 export interface Logger {
   info(message: string): void;
@@ -81,7 +81,7 @@ export function createLogger({ dir, redactor, dev }: LoggerOptions): Logger {
     if (failureReported) return;
     failureReported = true;
     const code = error instanceof Error && "code" in error ? String(error.code) : "unknown";
-    process.stderr.write(`pibot log write failed (${code}); further failures are suppressed\n`);
+    process.stderr.write(`b4drobot log write failed (${code}); further failures are suppressed\n`);
   }
 
   return {

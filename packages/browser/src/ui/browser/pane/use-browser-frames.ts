@@ -3,8 +3,8 @@ import {
   BrowserFrameMessageSchema,
   type BrowserTab,
   type BrowserViewDisplay,
-} from "@pibot/browser-contract/full";
-import type { Peer } from "@pibot/renderer-kit";
+} from "@b4drobot/browser-contract/full";
+import type { Peer } from "@b4drobot/renderer-kit";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { useBrowserUiPorts } from "../../shell/ports.tsx";
 import { paintFrame } from "./frame-fit.ts";

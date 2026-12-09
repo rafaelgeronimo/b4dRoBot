@@ -1,4 +1,4 @@
-import type { ComputerRunContext } from "@pibot/brain/kit";
+import type { ComputerRunContext } from "@b4drobot/brain/kit";
 
 /** Identical failures in a row after which the run stops calling the host for that call. */
 export const COMPUTER_RETRY_LIMIT = 3;

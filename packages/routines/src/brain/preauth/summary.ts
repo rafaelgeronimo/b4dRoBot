@@ -1,5 +1,5 @@
-import type { BrainRedactor } from "@pibot/brain/kit";
-import { pinnedScriptFile, scriptPinnedScope } from "@pibot/policy";
+import type { BrainRedactor } from "@b4drobot/brain/kit";
+import { pinnedScriptFile, scriptPinnedScope } from "@b4drobot/policy";
 import {
   type Approval,
   credentialSiteLabel,
@@ -7,7 +7,7 @@ import {
   type RoutineHardLimitItem,
   type RoutineNonRememberableReason,
   type RoutinePreauthInput,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 const clip = (value: string, redactor: BrainRedactor, max = 180) =>
   redactor
@@ -128,9 +128,9 @@ export const ROUTINE_HARD_LIMITS: readonly RoutineHardLimitItem[] = Object.freez
     en: "Dangerous commands and high-risk operations always require confirmation and are never remembered or auto-approved.",
   },
   {
-    code: "pibot_self_data",
-    zh: "读写或修改 Pi Bot 自身数据、密钥或其他 Bot 始终受保护，不会被自动批准。",
-    en: "Accessing or modifying Pi Bot's own data, secrets, or other Bots stays protected and is never auto-approved.",
+    code: "b4drobot_self_data",
+    zh: "读写或修改 b4dRoBot 自身数据、密钥或其他 Bot 始终受保护，不会被自动批准。",
+    en: "Accessing or modifying b4dRoBot's own data, secrets, or other Bots stays protected and is never auto-approved.",
   },
   {
     code: "strict_sandbox",
@@ -207,8 +207,8 @@ export function buildAutoApproveConfirmation(
       hardLimits: [...ROUTINE_HARD_LIMITS],
       windowsWarning: requiresWindowsWarning
         ? {
-            zh: "Windows 特别警告：Windows 上目前没有命令沙箱隔离。开启自动批准后，这个任务的常规命令会直接在系统上运行而不再询问；提权命令、危险操作、工作文件夹外写入及 Pi Bot 自身数据保护仍会严格拦截。",
-            en: "Windows warning: Windows does not have command sandboxing. While auto-approve is enabled, ordinary commands in this routine run directly on this computer without prompting; privilege escalation, dangerous operations, writes outside the workspace, and Pi Bot self-data protections stay strictly enforced.",
+            zh: "Windows 特别警告：Windows 上目前没有命令沙箱隔离。开启自动批准后，这个任务的常规命令会直接在系统上运行而不再询问；提权命令、危险操作、工作文件夹外写入及 b4dRoBot 自身数据保护仍会严格拦截。",
+            en: "Windows warning: Windows does not have command sandboxing. While auto-approve is enabled, ordinary commands in this routine run directly on this computer without prompting; privilege escalation, dangerous operations, writes outside the workspace, and b4dRoBot self-data protections stay strictly enforced.",
           }
         : null,
     },

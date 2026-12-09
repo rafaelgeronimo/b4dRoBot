@@ -1,4 +1,4 @@
-import type { ManagedIdentity } from "@pibot/storage";
+import type { ManagedIdentity } from "@b4drobot/storage";
 export interface ChangesRoot {
   id: string;
   name: string;

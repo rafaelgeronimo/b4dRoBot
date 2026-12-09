@@ -1,4 +1,4 @@
-import type { ContinuationLedgersRepo } from "@pibot/storage";
+import type { ContinuationLedgersRepo } from "@b4drobot/storage";
 import {
   CONTINUATION_ROOT_CAPACITY,
   NO_PROGRESS_LIMIT,

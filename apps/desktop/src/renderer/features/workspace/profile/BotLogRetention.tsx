@@ -1,5 +1,5 @@
-import { botPanelStyles as styles, useSettings } from "@pibot/renderer-kit";
-import { IconTile } from "@pibot/ui";
+import { botPanelStyles as styles, useSettings } from "@b4drobot/renderer-kit";
+import { IconTile } from "@b4drobot/ui";
 import { useRef, useState } from "react";
 import { InlineBotField } from "../new-chat/InlineBotField.tsx";
 

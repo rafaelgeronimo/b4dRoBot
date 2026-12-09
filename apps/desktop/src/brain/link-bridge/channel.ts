@@ -1,4 +1,4 @@
-import type { DataChannelEvent, DataChannelLike } from "@pibot/link";
+import type { DataChannelEvent, DataChannelLike } from "@b4drobot/link";
 import {
   BRIDGE_BUFFER,
   BRIDGE_FRAGMENT,

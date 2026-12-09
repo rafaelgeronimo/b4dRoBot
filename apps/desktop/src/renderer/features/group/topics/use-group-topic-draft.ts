@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { FolderSelection, Group } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { FolderSelection, Group } from "@b4drobot/protocol";
 import {
   type FolderEntry,
   type FolderModel,
@@ -9,7 +9,7 @@ import {
   without,
   withPrimary,
   withReadonly,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 export function useGroupTopicDraft(
   peer: ChatPeer,

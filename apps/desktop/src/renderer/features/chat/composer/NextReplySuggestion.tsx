@@ -1,6 +1,6 @@
-import { nextReply } from "@pibot/client-core";
-import type { ChatNotice, Message } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
+import { nextReply } from "@b4drobot/client-core";
+import type { ChatNotice, Message } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
 import {
   type KeyboardEvent,
   type ReactNode,

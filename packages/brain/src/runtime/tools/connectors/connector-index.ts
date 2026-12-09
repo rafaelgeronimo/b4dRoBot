@@ -1,6 +1,6 @@
-import type { LocalToolDefinition, ToolSetSnapshot } from "@pibot/agent";
-import { connectionConfirmation, effectiveConfirmationMode } from "@pibot/policy";
-import type { ConnectorTool } from "@pibot/protocol-base";
+import type { LocalToolDefinition, ToolSetSnapshot } from "@b4drobot/agent";
+import { connectionConfirmation, effectiveConfirmationMode } from "@b4drobot/policy";
+import type { ConnectorTool } from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../../core/local-types.ts";
 import { redactValue } from "../../../core/privacy.ts";
 import type { LocalService } from "../../../local-service.ts";

@@ -1,6 +1,6 @@
-import type { ExecutionMode } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { SegmentedControl } from "@pibot/ui";
+import type { ExecutionMode } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { SegmentedControl } from "@b4drobot/ui";
 import { useExecution } from "../../execution/workspace.tsx";
 import styles from "../chat.module.css";
 

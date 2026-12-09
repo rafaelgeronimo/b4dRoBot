@@ -13,9 +13,9 @@ import {
   runnerRoomKey,
   unbase64,
   waitRunnerRetry,
-} from "@pibot/link";
-import { firstConnection, lanToken } from "@pibot/link/lan";
-import type { createRunnerRuntime, RunnerIdentity } from "@pibot/runner";
+} from "@b4drobot/link";
+import { firstConnection, lanToken } from "@b4drobot/link/lan";
+import type { createRunnerRuntime, RunnerIdentity } from "@b4drobot/runner";
 import type { RunnerLogger } from "./logger.ts";
 import { readPairedDesktop } from "./paired-desktop.ts";
 import type { openPhoneAuthorizations } from "./phone-authorizations.ts";
@@ -81,7 +81,7 @@ export function phoneRunnerNetwork(options: {
           let cleanupFailure: unknown;
           let selected:
             | {
-                port: import("@pibot/protocol-base").Port;
+                port: import("@b4drobot/protocol-base").Port;
                 signal: AbortSignal;
                 close(): Promise<void>;
               }

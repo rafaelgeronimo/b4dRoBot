@@ -1,5 +1,5 @@
 // Subpath: secrets loads in the owner before the brain fork; the root evaluates every schema.
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base/peer";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base/peer";
 
 const reasons = [
   "secure_storage_session_pending",

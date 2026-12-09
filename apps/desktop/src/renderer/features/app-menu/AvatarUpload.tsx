@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./app-menu.module.css";
 import { normalizeAvatar } from "./avatar-image.ts";

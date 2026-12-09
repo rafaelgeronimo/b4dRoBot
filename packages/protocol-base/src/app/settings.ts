@@ -60,7 +60,7 @@ export const SettingsSchema = z.strictObject({
   liveIsland: z.boolean().optional(),
   liveIslandContent: LiveIslandContentSchema.optional(),
   /**
-   * Ignored: the island now shows only while Pi Bot is not in front. Kept so a row written by a
+   * Ignored: the island now shows only while b4dRoBot is not in front. Kept so a row written by a
    * development build that still offered "always" parses.
    */
   liveIslandWhen: z.enum(["always", "background"]).optional(),
@@ -88,7 +88,7 @@ export const SettingsSchema = z.strictObject({
   /**
    * Set only from a dispatch card that was allowed with both "don't ask again" and "auto-approve
    * this task": later dispatches, which no longer show a card, auto-approve their task too. It
-   * counts only while the default Pi's dispatch level stays "always".
+   * counts only while the default RoBot's dispatch level stays "always".
    */
   piDispatchAutoApprove: z.boolean().optional(),
   /**

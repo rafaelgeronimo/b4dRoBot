@@ -1,5 +1,5 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { type Group, MAX_GROUP_AUTO_ROUNDS, type MethodParams } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type Group, MAX_GROUP_AUTO_ROUNDS, type MethodParams } from "@b4drobot/protocol";
 import {
   AppSelect,
   botPanelStyles as panelStyles,
@@ -8,9 +8,9 @@ import {
   useT,
   useWorkspace,
   waitRpc,
-} from "@pibot/renderer-kit";
-import { BuiltinUpdate } from "@pibot/teams/ui";
-import { Icon, IconTile, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { BuiltinUpdate } from "@b4drobot/teams/ui";
+import { Icon, IconTile, Switch } from "@b4drobot/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { DeleteConversationDialog } from "../workspace/topics/DeleteConversationDialog.tsx";
 import type { GroupSnapshot } from "./data.ts";

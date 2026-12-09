@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import type { ConnectorCommandConfirmation } from "@pibot/plugins-contract/full";
+import type { ConnectorCommandConfirmation } from "@b4drobot/plugins-contract/full";
 
 /**
  * One readable line, the way the person would type it (maintainers 2026-11-15: the pretty-printed JSON

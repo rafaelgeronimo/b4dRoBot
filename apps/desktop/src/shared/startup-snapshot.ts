@@ -84,4 +84,4 @@ export const StartupSnapshotSchema = z.strictObject({
 });
 export type StartupSnapshot = z.infer<typeof StartupSnapshotSchema>;
 export type StartupAvatarLook = z.infer<typeof look>;
-export const STARTUP_SNAPSHOT_CHANNEL = "pibot:startup-snapshot";
+export const STARTUP_SNAPSHOT_CHANNEL = "b4drobot:startup-snapshot";

@@ -1,5 +1,5 @@
-// TODO: move this catalog into @pibot/i18n / remote-contract once shared ownership lands.
-// Approval facts, tool names and next-step suggestions use the shared @pibot/i18n translator.
+// TODO: move this catalog into @b4drobot/i18n / remote-contract once shared ownership lands.
+// Approval facts, tool names and next-step suggestions use the shared @b4drobot/i18n translator.
 import { approvalsEn, approvalsZh } from "./sections/approvals.ts";
 import { baseEn, baseZh } from "./sections/base.ts";
 import { browserEn, browserZh } from "./sections/browser.ts";

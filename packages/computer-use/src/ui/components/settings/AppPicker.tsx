@@ -1,6 +1,6 @@
-import type { ComputerApp } from "@pibot/computer-use-contract/full";
-import { useT } from "@pibot/renderer-kit";
-import { Icon } from "@pibot/ui";
+import type { ComputerApp } from "@b4drobot/computer-use-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import { Icon } from "@b4drobot/ui";
 import { useDeferredValue, useMemo, useState } from "react";
 import styles from "../computer.module.css";
 

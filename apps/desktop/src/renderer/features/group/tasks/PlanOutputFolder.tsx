@@ -1,6 +1,6 @@
-import { type GroupPlanProgress, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { type GroupPlanProgress, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./group-plan.module.css";
 

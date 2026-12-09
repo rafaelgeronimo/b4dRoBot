@@ -1,5 +1,5 @@
-import type { MemoryOwner } from "@pibot/protocol";
-import { useNavigation } from "@pibot/renderer-kit";
+import type { MemoryOwner } from "@b4drobot/protocol";
+import { useNavigation } from "@b4drobot/renderer-kit";
 import { projectMemoryDialog } from "./project/project-memory-dialog.ts";
 
 export const ABOUT_YOU_DIALOG = "about-you";

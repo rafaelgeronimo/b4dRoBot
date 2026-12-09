@@ -1,4 +1,4 @@
-import type { Approval } from "@pibot/protocol";
+import type { Approval } from "@b4drobot/protocol";
 import { useConversations } from "../conversations/conversations-context.tsx";
 import { botLook } from "../conversations/model.ts";
 

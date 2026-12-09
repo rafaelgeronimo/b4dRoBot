@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { AgentRuntime } from "@pibot/agent";
+import type { AgentRuntime } from "@b4drobot/agent";
 import {
   type Bot,
   type ModelOverride,
@@ -7,8 +7,8 @@ import {
   RpcError,
   RpcErrorCodes,
   resolveThinkingLevel,
-} from "@pibot/protocol-base";
-import { type Conversation, ConversationsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { type Conversation, ConversationsRepo } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import { requireImageModel } from "../media/image-preflight.ts";
 import type { ImagesPort } from "../media/images-port.ts";

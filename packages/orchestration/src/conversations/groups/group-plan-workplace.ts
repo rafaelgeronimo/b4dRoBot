@@ -1,5 +1,5 @@
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
-import { GroupSchema, RpcError } from "@pibot/protocol-base";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
+import { GroupSchema, RpcError } from "@b4drobot/protocol-base";
 import type { GroupService } from "./group-service.ts";
 
 export const PlanWorkplaceSchema = GroupSchema.pick({

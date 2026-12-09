@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError, RpcErrorCodes } from "@pibot/protocol-base";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
 import {
   defaultRemoteDirect,
   type RemoteSettings,
   RemoteSettingsSchema,
-} from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
 
 /**
  * The STUN choice 「自动」: compare the services in AUTO_STUN_URLS and use the faster one. The
@@ -23,7 +23,7 @@ export class RemoteSettingsRepo {
           enabled: false,
           relay: "official",
           relayUrl: null,
-          desktopName: "Pi Bot",
+          desktopName: "b4dRoBot",
           keepAwake: false,
           direct: defaultRemoteDirect(),
           lanDiscovery: true,

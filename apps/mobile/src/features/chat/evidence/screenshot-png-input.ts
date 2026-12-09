@@ -2,7 +2,7 @@ import {
   EVIDENCE_SCREENSHOT_MAX_EDGE,
   EVIDENCE_SCREENSHOT_MAX_PIXELS,
   IMAGE_LIMIT,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { hasPngSignature } from "fast-png";
 import { Unzlib } from "fflate";
 

@@ -1,4 +1,4 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 
 /**
  * Wall time of each awaited step of a desktop process's startup, logged once as

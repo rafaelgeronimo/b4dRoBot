@@ -1,6 +1,6 @@
-import type { Bot, Provider } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { Bot, Provider } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import styles from "../chat.module.css";
 
 /** Upgrade metadata never changes model selection or authorizes a request. */

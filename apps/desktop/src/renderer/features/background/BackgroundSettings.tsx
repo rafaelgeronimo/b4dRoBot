@@ -1,5 +1,5 @@
-import { SettingsLine, SettingsRow, SettingsSection, useSettings } from "@pibot/renderer-kit";
-import { SegmentedControl } from "@pibot/ui";
+import { SettingsLine, SettingsRow, SettingsSection, useSettings } from "@b4drobot/renderer-kit";
+import { SegmentedControl } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { backgroundPreferencesEditable } from "../../../shared/background-presentation.ts";
 import { BackgroundSettingsState, initialBackgroundSnapshot } from "./background-settings-state.ts";
@@ -14,7 +14,7 @@ export function BackgroundSettings() {
   const { t } = useSettings();
   const [snapshot, setSnapshot] = useState(initialBackgroundSnapshot);
   const controller = useRef<BackgroundSettingsState | undefined>(undefined);
-  const bridge = window.pibot?.background;
+  const bridge = window.b4drobot?.background;
   const available =
     !!bridge &&
     typeof bridge.serviceState === "function" &&
@@ -43,7 +43,7 @@ export function BackgroundSettings() {
     saving ||
     stopping ||
     stopRequested;
-  const supported = window.pibot.platform === "darwin" || window.pibot.platform === "win32";
+  const supported = window.b4drobot.platform === "darwin" || window.b4drobot.platform === "win32";
   const exit = state?.preferences.exitBehavior ?? "stop";
   return (
     <SettingsSection title={t("background.title")}>

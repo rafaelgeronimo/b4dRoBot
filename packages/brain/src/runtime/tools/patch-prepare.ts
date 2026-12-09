@@ -1,6 +1,6 @@
-import type { LocalToolCall } from "@pibot/agent";
-import { parsePatch } from "@pibot/execution";
-import { explainPolicyResult, secretWriteOutDenied } from "@pibot/policy";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { parsePatch } from "@b4drobot/execution";
+import { explainPolicyResult, secretWriteOutDenied } from "@b4drobot/policy";
 import type { PreparedTool } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

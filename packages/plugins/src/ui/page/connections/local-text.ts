@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@pibot/plugins-contract/full";
-import { connectorsZh } from "@pibot/plugins-contract/i18n";
+import type { ConnectorTool } from "@b4drobot/plugins-contract/full";
+import { connectorsZh } from "@b4drobot/plugins-contract/i18n";
 
 type Language = "zh" | "en";
 type Translate = (key: keyof typeof connectorsZh) => string;
@@ -60,7 +60,7 @@ export function toolTitle(
   for (const product of products) {
     const prefix = product
       ?.toLowerCase()
-      .replace(/^pibot-/, "")
+      .replace(/^b4drobot-/, "")
       .split(/[\s_.-]+/)
       .filter(Boolean);
     if (!prefix?.length) continue;

@@ -3,18 +3,18 @@ import {
   groupWorkplace,
   type PreparedAttachments,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   FILE_LIMIT,
   GroupRelativePathSchema,
   MAX_REPLY_ATTACHMENTS,
   type Message,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import type { StoredWorkflow } from "./group-workflow-snapshot.ts";

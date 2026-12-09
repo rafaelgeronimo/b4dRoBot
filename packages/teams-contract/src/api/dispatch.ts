@@ -1,15 +1,19 @@
-import { DispatchModelSwitchSchema, IdSchema, OpenTopicActionSchema } from "@pibot/protocol-base";
+import {
+  DispatchModelSwitchSchema,
+  IdSchema,
+  OpenTopicActionSchema,
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**
- * One piece of work the default Pi handed to a Bot or a group, as the receipt card in Pi's chat
+ * One piece of work the default RoBot handed to a Bot or a group, as the receipt card in RoBot's chat
  * shows it. Built from the app's own records: the receiver's run status, a short redacted excerpt
  * of its last reply and the names of files it produced; never full replies or file contents.
  */
 export const PiDispatchStatusSchema = z.enum(["working", "done", "failed", "stopped", "waiting"]);
 export const PiDispatchSchema = z.strictObject({
   id: IdSchema,
-  /** Pi's tool call, so the card sits under the step that sent the work. */
+  /** RoBot's tool call, so the card sits under the step that sent the work. */
   toolCallId: z.string().min(1).max(200),
   messageId: IdSchema,
   targetKind: z.enum(["bot", "group"]),

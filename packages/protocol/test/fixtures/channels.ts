@@ -12,7 +12,7 @@ type Fixture<K extends keyof MethodParams> = {
 const account = {
   id,
   platform: "telegram" as const,
-  label: "@pi_bot",
+  label: "@b4drobot",
   enabled: true,
   status: "connected" as const,
   failure: null,

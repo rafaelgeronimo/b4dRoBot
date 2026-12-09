@@ -1,4 +1,4 @@
-import { type BrowserFrameMessage, BrowserFrameMessageSchema } from "@pibot/protocol";
+import { type BrowserFrameMessage, BrowserFrameMessageSchema } from "@b4drobot/protocol";
 
 /** macOS relay: the owner's frames arrive as JSON over the socket with base64 image bytes. */
 export function encodeFrameWire(message: BrowserFrameMessage): unknown {

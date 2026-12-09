@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type ManagedWorktree, ManagedWorktreeSchema } from "@pibot/protocol-base";
+import { type ManagedWorktree, ManagedWorktreeSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { transaction } from "../database/database.ts";
 
@@ -202,7 +202,7 @@ export class ManagedWorktreesRepo {
         }
       : undefined;
   }
-  /** A runner reports the `.pibot/wt` identity only after it prepared the folder on create. */
+  /** A runner reports the `.b4drobot/wt` identity only after it prepared the folder on create. */
   setAllocationIdentity(id: string, identity: ManagedIdentity) {
     this.db
       .prepare("UPDATE worktree_allocations SET identity_json=? WHERE id=?")

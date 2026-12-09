@@ -1,6 +1,12 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { Overlay, botPanelStyles as styles, useRpc, useRpcEvent, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import {
+  Overlay,
+  botPanelStyles as styles,
+  useRpc,
+  useRpcEvent,
+  useT,
+} from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import folderStyles from "./used-folders.module.css";
 

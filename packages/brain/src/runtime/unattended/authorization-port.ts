@@ -1,7 +1,11 @@
-import type { LocalToolCall } from "@pibot/agent";
-import type { PolicyResult } from "@pibot/policy";
-import type { Approval, RoutineBlockedStep, RoutineNonRememberableOp } from "@pibot/protocol-base";
-import { RpcError } from "@pibot/protocol-base";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { PolicyResult } from "@b4drobot/policy";
+import type {
+  Approval,
+  RoutineBlockedStep,
+  RoutineNonRememberableOp,
+} from "@b4drobot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import type { UnattendedAuthorization } from "../../core/capability.ts";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";

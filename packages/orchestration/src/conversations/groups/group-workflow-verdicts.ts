@@ -3,10 +3,10 @@ import type {
   GroupPlanCard,
   GroupVerification,
   ReportVerdict,
-} from "@pibot/protocol-base";
-import { RpcError } from "@pibot/protocol-base";
-import type { GroupWorkflowStepRecord } from "@pibot/storage";
-import { groupPlanText } from "@pibot/teams-contract/i18n";
+} from "@b4drobot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
+import type { GroupWorkflowStepRecord } from "@b4drobot/storage";
+import { groupPlanText } from "@b4drobot/teams-contract/i18n";
 import type { WorkflowProgress } from "./group-workflow-progress.ts";
 
 type Step = GroupPlan["steps"][number];
@@ -97,8 +97,8 @@ export function verdictRepairReady(
 export function verdictDependencyReady(
   progress: WorkflowProgress,
   dependency: string,
-  candidate: Step | import("@pibot/protocol-base").WorkflowStep,
-  steps: readonly (Step | import("@pibot/protocol-base").WorkflowStep)[],
+  candidate: Step | import("@b4drobot/protocol-base").WorkflowStep,
+  steps: readonly (Step | import("@b4drobot/protocol-base").WorkflowStep)[],
 ) {
   let id = dependency;
   const seen = new Set<string>();

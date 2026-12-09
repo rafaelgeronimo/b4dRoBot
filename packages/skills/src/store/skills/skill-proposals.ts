@@ -9,8 +9,8 @@ import {
   SkillProposalSchema,
   type SkillProposalStatus,
   SkillProposalStatusSchema,
-} from "@pibot/skills-contract/full";
-import { readPage, transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { readPage, transaction } from "@b4drobot/storage";
 
 const columns = `id,bot_id AS botId,message_id AS messageId,payload,status,
   resolved_skill_id AS resolvedSkillId,created_at AS createdAt,resolved_at AS resolvedAt`;

@@ -3,13 +3,13 @@ import {
   nextGroupRoundLimit,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol-base";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { transaction } from "@b4drobot/storage";
 import { assertPlanWorkplace } from "./group-plan-workplace.ts";
 import type { GroupService } from "./group-service.ts";
 import { progressOf } from "./group-workflow-progress.ts";
 
-/** Both the group's button and Pi's confirmed repair lift exactly one recorded admission hold. */
+/** Both the group's button and RoBot's confirmed repair lift exactly one recorded admission hold. */
 export function continueGroupRounds(
   service: GroupService,
   params: KernelMethodParams["groups.rounds.continue"],

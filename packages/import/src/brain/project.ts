@@ -2,11 +2,11 @@
 import { createHash, randomUUID } from "node:crypto";
 import { lstat, unlink } from "node:fs/promises";
 import { join, posix, win32 } from "node:path";
-import { type CapabilityContext, writeReviewedProjectNotes } from "@pibot/brain/kit";
-import { createFileTools, directoryIdentity, sensitiveReadBoundary } from "@pibot/execution";
-import type { ImportFolderTarget, ImportPreview } from "@pibot/import-contract";
-import { nodeFileSystem, type ProjectNotesFingerprint, protectedPaths } from "@pibot/policy";
-import { RpcError } from "@pibot/protocol-base";
+import { type CapabilityContext, writeReviewedProjectNotes } from "@b4drobot/brain/kit";
+import { createFileTools, directoryIdentity, sensitiveReadBoundary } from "@b4drobot/execution";
+import type { ImportFolderTarget, ImportPreview } from "@b4drobot/import-contract";
+import { nodeFileSystem, type ProjectNotesFingerprint, protectedPaths } from "@b4drobot/policy";
+import { RpcError } from "@b4drobot/protocol-base";
 import type { ImportProjects, ProjectReceipt, StoredReceipt } from "../store/projects.ts";
 import type { ImportInput } from "./adapter.ts";
 import { exportItems } from "./exports/index.ts";

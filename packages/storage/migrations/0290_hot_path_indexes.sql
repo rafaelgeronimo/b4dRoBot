@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Partial indexes for reads that walked whole tables to find a handful of rows. Measured on a
 -- copy of a 527 MB database (3,193 runs, 53k tool records, 90k budget events) on an Intel Mac
 -- under memory pressure, where the file cache is often cold and a full scan blocks the brain's

@@ -3,21 +3,21 @@
 // pool borrows connections; dispatch permissions are enforced per call and
 // never inherited from a plugin manifest.
 
-import type { PluginSkillsHost, RegisterRpc, UserSecretsPort } from "@pibot/brain/kit";
-import type { Plugin } from "@pibot/plugin-sdk";
+import type { PluginSkillsHost, RegisterRpc, UserSecretsPort } from "@b4drobot/brain/kit";
+import type { Plugin } from "@b4drobot/plugin-sdk";
 import type {
   ConnectorCommandConfirmation,
   ConnectorConnectionFactory,
   ConnectorImportHost,
   EventPayloads,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import {
   ConnectorInputLanguageSchema,
   ConnectorToolSchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/plugins-contract/full";
-import type { AuditRepo, DraftsRepo, SecretStore } from "@pibot/storage";
+} from "@b4drobot/plugins-contract/full";
+import type { AuditRepo, DraftsRepo, SecretStore } from "@b4drobot/storage";
 import { z } from "zod";
 import type {
   ConnectorCatalogRepo,

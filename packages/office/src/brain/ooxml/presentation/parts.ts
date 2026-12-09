@@ -41,9 +41,9 @@ export class PresentationParts {
   get root() {
     if (!this.outputRoot) {
       let index = 0;
-      let root = this.standard ? "ppt" : "ppt/pibot";
+      let root = this.standard ? "ppt" : "ppt/b4drobot";
       while ([...this.entries.keys()].some((name) => name.startsWith(`${root}/`)))
-        root = `ppt/pibot${++index}`;
+        root = `ppt/b4drobot${++index}`;
       this.outputRoot = root;
     }
     return this.outputRoot;

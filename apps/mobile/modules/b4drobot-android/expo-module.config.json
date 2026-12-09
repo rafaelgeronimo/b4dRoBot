@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["app.b4drobot.android.B4drobotAndroidModule"]
+  }
+}

@@ -68,7 +68,7 @@ export function gitNetworkSteps(
     branch = gitNetworkBranch(operation.branch);
   if (
     !/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(operation.head) ||
-    !/^refs\/pibot-sync\/[0-9a-f-]{36}$/.test(operation.temporaryRef) ||
+    !/^refs\/b4drobot-sync\/[0-9a-f-]{36}$/.test(operation.temporaryRef) ||
     operation.filters.length > 128 ||
     operation.filters.some((name) => !/^[A-Za-z0-9_.-]{1,200}$/.test(name))
   )
@@ -137,4 +137,4 @@ export function gitNetworkSteps(
         git("update-ref", "-d", operation.temporaryRef),
       ];
 }
-export const gitTemporaryRef = () => `refs/pibot-sync/${randomUUID()}`;
+export const gitTemporaryRef = () => `refs/b4drobot-sync/${randomUUID()}`;

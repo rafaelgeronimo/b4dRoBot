@@ -1,8 +1,8 @@
 // A self-created GUI main role with synthetic native surfaces and real MessagePorts/socket/PID.
 
 import type { MessagePort } from "node:worker_threads";
-import type { Logger } from "@pibot/observability";
-import { createPeer, Methods, type Port, RpcError } from "@pibot/protocol";
+import type { Logger } from "@b4drobot/observability";
+import { createPeer, Methods, type Port, RpcError } from "@b4drobot/protocol";
 import { connectBackground } from "../../src/main/background/background-connection.ts";
 import { startGuiClient } from "../../src/main/gui/gui-client.ts";
 import { app, BrowserWindow, ipcMain } from "./probe-background-electron.ts";
@@ -62,7 +62,7 @@ if (process.argv[3] === "detach-only") {
       if (value.command === "quit") app.quit();
       else if (value.command === "reload") {
         window.webContents.emit("did-start-navigation", {}, "", false, true);
-        ipcMain.emit("pibot:renderer-ready", {
+        ipcMain.emit("b4drobot:renderer-ready", {
           sender: window.webContents,
           senderFrame: window.webContents.mainFrame,
         });

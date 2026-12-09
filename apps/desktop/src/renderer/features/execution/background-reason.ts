@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { BackgroundCommand } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { BackgroundCommand } from "@b4drobot/protocol";
 
 /**
  * An automatically stopped command keeps its reason (exposed listener, restart, time

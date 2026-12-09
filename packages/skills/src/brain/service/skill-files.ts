@@ -9,7 +9,7 @@ import {
   type SkillSourceFile,
   scriptLike,
   textOf,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   envExampleFilter,
   SKILL_BODY_MAX_BYTES,
@@ -18,7 +18,7 @@ import {
   SKILL_TEXT_FILE_MAX_BYTES,
   SkillDirSchema,
   type SkillPackageFile,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 import { sharedPackagePath } from "./shared-packages.ts";
 

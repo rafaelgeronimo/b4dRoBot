@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { LocalToolCall } from "@pibot/agent";
-import { RpcError } from "@pibot/protocol-base";
-import { BotHooksRepo, transaction } from "@pibot/storage";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { RpcError } from "@b4drobot/protocol-base";
+import { BotHooksRepo, transaction } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { LocalService } from "../../local-service.ts";
 import type { DrainedRun } from "../queue/run-queue.ts";
@@ -114,7 +114,7 @@ export async function notifyCompletedRun(
       const zh = context.language === "zh";
       const result = await local.deps.host.notify(
         {
-          title: "Pi Bot",
+          title: "b4dRoBot",
           body: zh ? "任务已完成。" : "Task completed.",
           botId: record.botId,
           conversationId: record.conversationId,

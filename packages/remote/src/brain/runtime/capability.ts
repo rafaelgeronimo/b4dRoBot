@@ -1,7 +1,7 @@
-import type { BrainCapability } from "@pibot/brain/kit";
-import { type DirectDiagnostic, DirectDiagnosticSchema } from "@pibot/link";
-import { REMOTE_DIAGNOSTICS_PORT, type RemoteDiagnosticsPort } from "@pibot/protocol-base";
-import { OFFICIAL_RELAY_URL, PHONE_DATA_PORT, type PhoneDataPort } from "@pibot/remote-contract";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { type DirectDiagnostic, DirectDiagnosticSchema } from "@b4drobot/link";
+import { REMOTE_DIAGNOSTICS_PORT, type RemoteDiagnosticsPort } from "@b4drobot/protocol-base";
+import { PHONE_DATA_PORT, type PhoneDataPort } from "@b4drobot/remote-contract";
 import { endpointDevices } from "../devices/endpoints.ts";
 import { createLanRemoteLink } from "../lan/link.ts";
 import { createRemoteLink } from "../link/adapter.ts";
@@ -24,7 +24,6 @@ export function remoteCapability(options: RemoteOptions = {}): BrainCapability {
         options.link ??
         createRemoteLink({
           proxy: ctx.local.deps.proxy,
-          officialRelayUrl: OFFICIAL_RELAY_URL,
           createRtcPeer: options.createRtcPeer,
           onDirectDiagnostic,
         });
@@ -42,7 +41,7 @@ export function remoteCapability(options: RemoteOptions = {}): BrainCapability {
               ),
           })
         : undefined;
-      if (lanLink) ctx.local.registerPibotServiceSource(() => lanLink.activeEndpoints());
+      if (lanLink) ctx.local.registerB4drobotServiceSource(() => lanLink.activeEndpoints());
       const service = new RemoteService(remoteResources(ctx), {
         ...options,
         link: lanLink ?? relay,
@@ -52,9 +51,9 @@ export function remoteCapability(options: RemoteOptions = {}): BrainCapability {
         snapshot: () => service.diagnosticLinks(),
       });
       ctx.ports
-        .get<import("@pibot/protocol-base").EndpointRegistrySource>("endpoints.registry")
+        .get<import("@b4drobot/protocol-base").EndpointRegistrySource>("endpoints.registry")
         ?.source(() => {
-          const devices: import("@pibot/protocol-base").EndpointPresence[] = [];
+          const devices: import("@b4drobot/protocol-base").EndpointPresence[] = [];
           let after: string | undefined;
           do {
             const page = service.list({ after, limit: 100 });
@@ -64,7 +63,7 @@ export function remoteCapability(options: RemoteOptions = {}): BrainCapability {
           return devices;
         });
       ctx.ports
-        .get<import("@pibot/protocol-base").EndpointRegistrySource>("endpoints.registry")
+        .get<import("@b4drobot/protocol-base").EndpointRegistrySource>("endpoints.registry")
         ?.refresh();
       ctx.rpc.handle("remote.settings.get", async () => service.r.settings.get());
       ctx.rpc.handle("remote.settings.set", ({ expectedVersion, patch, disclosureAccepted }) =>
@@ -111,7 +110,7 @@ export function remoteCapability(options: RemoteOptions = {}): BrainCapability {
       );
       // Bots reach the paired phone through this port and the phone tools built on it.
       ctx.ports
-        .get<import("@pibot/protocol-base").EndpointRegistrySource>("endpoints.registry")
+        .get<import("@b4drobot/protocol-base").EndpointRegistrySource>("endpoints.registry")
         ?.wake?.((id, signal) => service.wakePhone(id, signal));
       const phoneData = phoneDataPort(service.connections);
       ctx.ports.provide<PhoneDataPort>(PHONE_DATA_PORT, phoneData);

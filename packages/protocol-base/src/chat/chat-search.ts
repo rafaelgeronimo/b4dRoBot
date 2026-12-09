@@ -66,5 +66,5 @@ export function chatSearchTopicLink({
   conversationId: string;
   messageId: string;
 }) {
-  return `pibot://topic/${conversationId}?message=${messageId}`;
+  return `b4drobot://topic/${conversationId}?message=${messageId}`;
 }

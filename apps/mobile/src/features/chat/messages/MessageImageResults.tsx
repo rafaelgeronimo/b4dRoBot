@@ -1,9 +1,9 @@
-import { imageRunErrorText } from "@pibot/i18n";
+import { imageRunErrorText } from "@b4drobot/i18n";
 import {
   type ImageGenerationResults,
   imageGenerationResultCounts,
   type Message,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { useSharedText, useText } from "../../../runtime/context.tsx";

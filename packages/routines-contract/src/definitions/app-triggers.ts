@@ -1,4 +1,4 @@
-import { CanonicalTimeSchema, ConnectionCheckIdSchema, IdSchema } from "@pibot/protocol-base";
+import { CanonicalTimeSchema, ConnectionCheckIdSchema, IdSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**

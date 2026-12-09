@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guide for anyone changing this repository — human contributors and AI coding agents (Codex,
-Claude Code, Pi Bot's own dev Bot) alike.
+Claude Code, b4dRoBot's own dev Bot) alike.
 
 > Maintainers also check out a private development repository into this same working tree. When
 > `AGENTS.internal.md` exists at the repository root, read it first: its rules add to and take
@@ -9,7 +9,7 @@ Claude Code, Pi Bot's own dev Bot) alike.
 
 ## The project
 
-Pi Bot is a desktop app in which a team of named Bots works on the user's own computer: direct
+b4dRoBot is a desktop app in which a team of named Bots works on the user's own computer: direct
 chats, group chats, routines, operating the computer, connected apps. The agent kernel is
 [pi](https://github.com/earendil-works/pi), and the "brain" runs on the user's machine as well.
 An optional Android app, a relay and a headless runner extend it to other devices.
@@ -27,7 +27,7 @@ Use the Node version from `.nvmrc` (`nvm use`) and pnpm 12.
 | `pnpm lint` | Biome lint/format check plus the repository's structural checks |
 | `pnpm format` | Format with Biome |
 | `pnpm test` | Run the Vitest suites |
-| `pnpm dev` | Start the desktop app in development (set `PIBOT_DATA_DIR` for a separate data folder) |
+| `pnpm dev` | Start the desktop app in development (set `B4DROBOT_DATA_DIR` for a separate data folder) |
 | `pnpm build` | electron-vite build (no installer) |
 | `pnpm check` | Frozen install, typecheck, lint, policy matrix and tests |
 | `pnpm check:changed [base]` | The same checks limited to what changed, for quick iteration |
@@ -45,7 +45,7 @@ These do not bend without a maintainer's explicit agreement.
    Expo + TypeScript; the relay (`apps/relay`) is a Cloudflare Worker in TypeScript.
 2. **pi is a pinned npm dependency, imported only in `packages/agent`.** Use the
    `@earendil-works/*` packages at exact versions. Never call a `pi` CLI installed on the
-   machine, and never read or write pi's data directory (`~/.pi`): Pi Bot keeps credentials,
+   machine, and never read or write pi's data directory (`~/.pi`): b4dRoBot keeps credentials,
    models, settings and sessions in its own data directory or in memory.
 3. **The brain does not depend on Electron.** `packages/*` (except `packages/ui`) must not import
    `electron` and must run under plain Node, because the same code runs headless. Electron
@@ -87,9 +87,9 @@ These do not bend without a maintainer's explicit agreement.
   → L3 (agent harness) → L4 (orchestration & services) → L5 (product & interfaces); dependencies
   only point downward, and cross-cutting packages (contracts, policy & approval, audit &
   observability) depend only on contracts and L1. Every package declares its layer in
-  `package.json` (`"pibot": { "layer": … }`) and `tools/dev/domain-boundaries.ts` enforces it in
-  `pnpm lint`. A capability is split into `@pibot/<capability>-contract` (zod interfaces and
-  shared strings) and `@pibot/<capability>` (implementation, with `/store`, `/brain`, `/host`,
+  `package.json` (`"b4drobot": { "layer": … }`) and `tools/dev/domain-boundaries.ts` enforces it in
+  `pnpm lint`. A capability is split into `@b4drobot/<capability>-contract` (zod interfaces and
+  shared strings) and `@b4drobot/<capability>` (implementation, with `/store`, `/brain`, `/host`,
   `/ui` entries); capabilities depend only on each other's contracts.
 - **Ports and adapters, dependency injection.** Business code depends on interfaces; concrete
   implementations (Electron, safeStorage, the pi SDK) are injected at the edge. No module-level
@@ -118,3 +118,8 @@ These do not bend without a maintainer's explicit agreement.
 
 Run `pnpm verify`. Commit messages say what changed and why; never commit secrets, `.env` files
 or local paths.
+
+Turn on the leak checks once per clone with `git config core.hooksPath .githooks`: they scan
+staged files before a commit, and files and commit messages before a push. List your own host
+names, domains, addresses and user folders in `.git/info/private-terms` (one per line, never
+tracked). Never skip a hook to get a change through.

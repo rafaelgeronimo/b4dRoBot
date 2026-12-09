@@ -1,4 +1,4 @@
-import { isIpLiteral, privateNetworkHost } from "@pibot/protocol-base";
+import { isIpLiteral, privateNetworkHost } from "@b4drobot/protocol-base";
 import type { CommandAnalysis } from "../core/types.ts";
 
 export {
@@ -11,10 +11,10 @@ export {
   isLoopbackOrUnspecifiedAddress,
   isProxyFakeIp,
   isPublicIpAddress,
-  matchesPibotServiceEndpoint,
+  matchesB4drobotServiceEndpoint,
   privateNetworkHost,
   privateNetworkOrigin,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 /** Programs whose bare operands are hosts (`ping router.local`, `nc 10.0.0.2 80`). */
 const NETWORK_PROGRAMS = new Set([

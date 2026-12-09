@@ -1,4 +1,4 @@
-import { type Peer, useRpc, useSettings, waitRpc } from "@pibot/renderer-kit";
+import { type Peer, useRpc, useSettings, waitRpc } from "@b4drobot/renderer-kit";
 import {
   createContext,
   type ReactNode,

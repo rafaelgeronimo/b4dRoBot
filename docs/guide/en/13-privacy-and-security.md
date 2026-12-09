@@ -1,6 +1,6 @@
 # 13 · Privacy and security
 
-Pi Bot's brain runs on your own computer: chat history, settings, memory and audit records stay on this machine. This page explains what stays local, what leaves and where it goes, and how Pi Bot limits what Bots can do.
+b4dRoBot's brain runs on your own computer: chat history, settings, memory and audit records stay on this machine. This page explains what stays local, what leaves and where it goes, and how b4dRoBot limits what Bots can do.
 
 On this page:
 
@@ -35,8 +35,6 @@ Data leaves this computer only in the cases you choose:
 | Connected services (such as Notion, MCP servers) | What a call to that service needs | After you connect them and give them to Bots; writes and outgoing sends are confirmed each time |
 | The relay | End-to-end encrypted data (the relay can't read it), IP address, connection times, frame sizes, presence | After you turn on **Allow paired devices to connect**, when phones and runners connect |
 | A STUN service (Auto: the faster of Cloudflare and Bilibili; or one of them, or your own) | Only a query for your public IP address; no data | When paired devices try to connect directly across networks, and when you press Test speed; can be set to Same network only |
-| roles.pibot.space | Requests for the role library and the packs you install; no identifier | When you check or install from the role library |
-| pibot.space | Only reads the latest version information; the request carries just the app version and platform, no identifier or usage data; the first automatic check each day adds one fixed marker used to count installs in use per day | When checking for updates (shortly after start, then every few hours) |
 
 With a ChatGPT plan, conversations go straight to OpenAI with no other server involved.
 
@@ -44,7 +42,7 @@ The complete list, including skills, plugins, external agents and phone notifica
 
 ## No telemetry
 
-Pi Bot collects no usage data and doesn't report crashes automatically. There are two ways to report a problem, both done by you: open a prefilled GitHub issue in your browser (you decide whether to post it), or export redacted logs and send them yourself. Neither contains chats, file contents or keys.
+b4dRoBot collects no usage data and doesn't report crashes automatically. There are two ways to report a problem, both done by you: open a prefilled GitHub issue in your browser (you decide whether to post it), or export redacted logs and send them yourself. Neither contains chats, file contents or keys.
 
 ## Keys
 

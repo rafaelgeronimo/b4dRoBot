@@ -1,5 +1,5 @@
-import type { ImportDialogs } from "@pibot/plugins/host";
-import { type GuiHostMethods, type Peer, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { ImportDialogs } from "@b4drobot/plugins/host";
+import { type GuiHostMethods, type Peer, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { BrowserWindow, dialog } from "electron";
 
 // The renderer waits 650 s for this picker and the brain asks its host without a short

@@ -1,4 +1,4 @@
-import type { EventPayloads, Message } from "@pibot/protocol";
+import type { EventPayloads, Message } from "@b4drobot/protocol";
 
 /** Both chat controllers consume the same native reply boundary, including buffered deltas. */
 export function appendReplyDelta(message: Message, delta: EventPayloads["chat.delta"]): Message {

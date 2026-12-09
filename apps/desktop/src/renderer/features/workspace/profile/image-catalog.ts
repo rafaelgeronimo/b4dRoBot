@@ -1,5 +1,5 @@
-import { canonicalImageModelId, type ImageMode, type ImageModelInfo } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import { canonicalImageModelId, type ImageMode, type ImageModelInfo } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useImageCatalog(

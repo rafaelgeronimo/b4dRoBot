@@ -9,7 +9,7 @@ import {
   ConnectorNativeFailureSchema,
   type ConnectorRemoteTool,
   connectorNativeDiagnostics,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 interface NativeConfig {

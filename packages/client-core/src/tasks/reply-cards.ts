@@ -1,4 +1,4 @@
-import type { Message, TaskSummary, TodoPlan } from "@pibot/protocol";
+import type { Message, TaskSummary, TodoPlan } from "@b4drobot/protocol";
 import type { ExecutionTopic } from "./types.ts";
 
 export interface ReplyCards {

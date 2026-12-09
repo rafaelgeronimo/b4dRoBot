@@ -1,4 +1,4 @@
-import type { Params, Result } from "@pibot/protocol-base";
+import type { Params, Result } from "@b4drobot/protocol-base";
 import type { OfficeMethods } from "./api/methods.ts";
 
 export type {
@@ -16,7 +16,7 @@ export type {
   PresentationObject,
   PresentationTemplate,
   PresentationThemeId,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export {
   OfficeLocatorSchema,
   OfficePresentationLayoutSchema,
@@ -30,7 +30,7 @@ export {
   OfficeStructureQuerySchema,
   OfficeTextOperationsSchema,
   OfficeValidationSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export * from "./api/compare.ts";
 export * from "./api/methods.ts";
 export * from "./tools/descriptions.ts";
@@ -41,11 +41,11 @@ export type OfficeMethodResults = {
   [K in keyof typeof OfficeMethods]: Result<typeof OfficeMethods, K>;
 };
 
-export type { ExcelOperation, ExcelStyle, OfficeOperation } from "@pibot/protocol-base";
+export type { ExcelOperation, ExcelStyle, OfficeOperation } from "@b4drobot/protocol-base";
 export {
   ExcelOperationSchema,
   ExcelStyleSchema,
   OfficeOperationsSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 
 export * from "./endpoints/catalog.ts";

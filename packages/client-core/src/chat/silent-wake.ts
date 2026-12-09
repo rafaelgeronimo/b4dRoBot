@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 
 /** A server fact, with display-side checks so content never disappears behind a stale marker. */
 export function silentWake(message: Message): boolean {

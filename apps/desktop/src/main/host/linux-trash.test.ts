@@ -16,7 +16,7 @@ vi.mock("node:fs/promises", async (load) => {
 it.skipIf(!process.getuid).each(["", "files", "info"])(
   "preserves the source when the private Trash directory %j is visible to other users",
   async (subdirectory) => {
-    const home = await mkdtemp(join(tmpdir(), "pibot-trash-"));
+    const home = await mkdtemp(join(tmpdir(), "b4drobot-trash-"));
     try {
       const data = join(home, "data");
       const trash = join(data, "Trash");

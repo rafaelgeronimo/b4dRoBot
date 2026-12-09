@@ -4,7 +4,7 @@
  * bookkeeping; the connection itself (sessions, modes, lifetime) stays in `server.ts`.
  */
 import { RequestError, type SessionUpdate } from "@agentclientprotocol/sdk";
-import { bridgeApproval, pibotConfirmationUpdate } from "./approval.ts";
+import { b4drobotConfirmationUpdate, bridgeApproval } from "./approval.ts";
 import { createApprovalRequests } from "./approval-requests.ts";
 import { runGroupPromptTurn } from "./group-prompt-turn.ts";
 import { stopReason } from "./messages.ts";
@@ -30,8 +30,8 @@ export interface PromptTurnContext {
 export interface PromptTurnResult {
   stopReason: "end_turn" | "max_tokens" | "refusal" | "cancelled";
   _meta?: {
-    "pibot/group"?: AcpGroupSnapshot;
-    "pibot/usage"?: {
+    "b4drobot/group"?: AcpGroupSnapshot;
+    "b4drobot/usage"?: {
       requests: number;
       input?: number;
       output?: number;
@@ -154,10 +154,10 @@ export async function runPromptTurn(context: PromptTurnContext): Promise<PromptT
           turnSignal,
         );
     } else if (event.method === "approval.requested") {
-      if (event.payload.pibotConfirmation) {
+      if (event.payload.b4drobotConfirmation) {
         await notify(
           state.id,
-          pibotConfirmationUpdate(event.payload.toolCallId, locale()),
+          b4drobotConfirmationUpdate(event.payload.toolCallId, locale()),
           turnSignal,
         );
         return;
@@ -283,10 +283,10 @@ export async function runPromptTurn(context: PromptTurnContext): Promise<PromptT
     // app —
     // the message may quote provider text.
     if (runFailure)
-      throw new RequestError(-32603, `Pi Bot run failed: ${runFailure}`, { code: runFailure });
+      throw new RequestError(-32603, `b4dRoBot run failed: ${runFailure}`, { code: runFailure });
     return {
       stopReason: reason,
-      ...(usageTotals ? { _meta: { "pibot/usage": usageTotals } } : {}),
+      ...(usageTotals ? { _meta: { "b4drobot/usage": usageTotals } } : {}),
     };
   } catch (error) {
     const cancelled = turnSignal.aborted;

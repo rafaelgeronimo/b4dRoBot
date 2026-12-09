@@ -1,9 +1,9 @@
-import type { ExecutionTarget } from "@pibot/execution";
-import { createPolicy } from "@pibot/policy";
-import { PermissionsSettingsSchema } from "@pibot/protocol-base";
-import { DEFAULT_PERMISSIONS } from "@pibot/storage";
-import { executeRunCommand } from "@pibot/tools/command";
-import type { ToolRuntime } from "@pibot/tools/runtime";
+import type { ExecutionTarget } from "@b4drobot/execution";
+import { createPolicy } from "@b4drobot/policy";
+import { PermissionsSettingsSchema } from "@b4drobot/protocol-base";
+import { DEFAULT_PERMISSIONS } from "@b4drobot/storage";
+import { executeRunCommand } from "@b4drobot/tools/command";
+import type { ToolRuntime } from "@b4drobot/tools/runtime";
 import { expect, it, vi } from "vitest";
 import type { PreparedTool } from "../../core/local-types.ts";
 import { outsideSandboxFacts, outsideSandboxPermit } from "./outside-sandbox.ts";
@@ -13,7 +13,7 @@ it.each([
   ["python", "example.py"],
 ])("dispatches a settings-listed %s skill after confirmation", async (program, script) => {
   const cwd = "/work";
-  const dataDir = "/pibot";
+  const dataDir = "/b4drobot";
   const botId = "00000000-0000-4000-8000-000000000001";
   const platform = "darwin";
   const args = { command: `${program} ./skills/${script}` };

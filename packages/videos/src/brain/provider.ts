@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
-import type { VideoApi } from "@pibot/protocol-base";
-import { AgnesVideoSizeSchema, type GenerateVideo, type VideoJob } from "@pibot/videos-contract";
+import type { VideoApi } from "@b4drobot/protocol-base";
+import { AgnesVideoSizeSchema, type GenerateVideo, type VideoJob } from "@b4drobot/videos-contract";
 import { z } from "zod";
 import type { FittedVideo } from "./fit.ts";
 
@@ -252,8 +252,8 @@ export function providerHeaders(api: VideoApi, key: string): Record<string, stri
   if (api === "openrouter-videos")
     return {
       Authorization: `Bearer ${key}`,
-      "HTTP-Referer": "https://pibot.space",
-      "X-Title": "Pi Bot",
+      "HTTP-Referer": "https://github.com/rafaelgeronimo/b4dRoBot",
+      "X-Title": "b4dRoBot",
     };
   if (api !== "kling") return { Authorization: `Bearer ${key}` };
   const [ak, sk, extra] = key.split(":");

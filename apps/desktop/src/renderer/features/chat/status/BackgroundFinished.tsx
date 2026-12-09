@@ -1,5 +1,5 @@
-import type { BackgroundCommand, Message } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
+import type { BackgroundCommand, Message } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useState } from "react";
 import { BackgroundCommandLine } from "./BackgroundLine.tsx";
 import { loadBackgroundResults } from "./background-finished-results.ts";

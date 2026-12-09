@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { optionalPageOffset } from "@pibot/protocol-base";
+import { optionalPageOffset } from "@b4drobot/protocol-base";
 import type { PreparedTool } from "../../../core/local-types.ts";
 
 /** The 2nd identical read is still useful; from the 3rd the answer only repeats what was read. */

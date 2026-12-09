@@ -9,11 +9,11 @@ import {
   collapseRepeats,
   isSystemAudit,
   safeAuditText,
-} from "@pibot/client-core";
-import { ComputerStepsLog } from "@pibot/computer-use/ui";
-import type { AuditEntry } from "@pibot/protocol";
-import { AppSelect, useNavigation, useSettings, useWorkspace } from "@pibot/renderer-kit";
-import { Button, IconTile, PageHeading, pageTone, Switch } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import { ComputerStepsLog } from "@b4drobot/computer-use/ui";
+import type { AuditEntry } from "@b4drobot/protocol";
+import { AppSelect, useNavigation, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
+import { Button, IconTile, PageHeading, pageTone, Switch } from "@b4drobot/ui";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ActivityRow } from "./ActivityRow.tsx";
 import type { ActivityEntry } from "./activity.ts";

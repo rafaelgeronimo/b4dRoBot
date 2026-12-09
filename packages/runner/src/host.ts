@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { BackgroundJob, ExecutionTarget, GitEntryPlan } from "@pibot/execution";
-import { ExecError, gitEntryPlanCurrent } from "@pibot/execution";
-import { MAX_PLAINTEXT } from "@pibot/link";
-import type { PhoneControlGrant } from "@pibot/protocol-base";
+import type { BackgroundJob, ExecutionTarget, GitEntryPlan } from "@b4drobot/execution";
+import { ExecError, gitEntryPlanCurrent } from "@b4drobot/execution";
+import { MAX_PLAINTEXT } from "@b4drobot/link";
+import type { PhoneControlGrant } from "@b4drobot/protocol-base";
 import {
   createPeer,
   HostComputerMethods,
@@ -31,7 +31,7 @@ import {
   runnerEvents,
   runnerFileResultSchemas,
   runnerMethods,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { RunnerJobCapacityError, type RunnerJobRegistry } from "./jobs.ts";
 import type { ExecutionJournal } from "./journal.ts";
 import { type PolicyFactSource, phonePolicyFacts } from "./phone-policy.ts";

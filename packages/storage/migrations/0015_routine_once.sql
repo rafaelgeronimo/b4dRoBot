@@ -1,4 +1,4 @@
--- pibot:rebuild-referenced-tables
+-- b4drobot:rebuild-referenced-tables
 -- The migration runner disables connection-local FKs before BEGIN and verifies all references before COMMIT.
 CREATE TABLE routine_triggers_once (
   id TEXT PRIMARY KEY, routine_id TEXT NOT NULL REFERENCES routines(id) ON DELETE CASCADE,

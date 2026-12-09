@@ -2,20 +2,20 @@ import { spawn } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { appArmorExecutable } from "@pibot/execution/isolation-remedy";
+import { appArmorExecutable } from "@b4drobot/execution/isolation-remedy";
 import {
   linuxUserNamespaceRestriction,
   linuxUserNamespaceSettings,
-} from "@pibot/execution/linux-userns";
-import { type TranslationKey, t } from "@pibot/i18n";
+} from "@b4drobot/execution/linux-userns";
+import { type TranslationKey, t } from "@b4drobot/i18n";
 import { installedFromDeb } from "./package-type.ts";
 
 /**
- * This check runs on the bundled helper Node (Pi Bot's executable has RunAsNode off);
- * the launcher names Pi Bot's own binary for the Chromium probe.
+ * This check runs on the bundled helper Node (b4dRoBot's executable has RunAsNode off);
+ * the launcher names b4dRoBot's own binary for the Chromium probe.
  */
 function appBinary() {
-  const binary = process.env.PIBOT_APP_BINARY;
+  const binary = process.env.B4DROBOT_APP_BINARY;
   if (!binary?.startsWith("/")) throw new Error("linux_sandbox_check_binary");
   return binary;
 }
@@ -76,7 +76,7 @@ function command(
 }
 
 async function chromiumWorks(signal: AbortSignal): Promise<boolean> {
-  const directory = await mkdtemp(join(tmpdir(), "pibot-chromium-probe-"));
+  const directory = await mkdtemp(join(tmpdir(), "b4drobot-chromium-probe-"));
   try {
     const env = { ...process.env };
     delete env.ELECTRON_RUN_AS_NODE;
@@ -84,12 +84,12 @@ async function chromiumWorks(signal: AbortSignal): Promise<boolean> {
     delete env.NODE_PATH;
     const result = await command(
       appBinary(),
-      ["--disable-setuid-sandbox", "--pibot-sandbox-probe", `--user-data-dir=${directory}`],
+      ["--disable-setuid-sandbox", "--b4drobot-sandbox-probe", `--user-data-dir=${directory}`],
       env,
       signal,
       15_000,
     );
-    return result.ok && result.output.includes("pibot_chromium_sandbox_ready\n");
+    return result.ok && result.output.includes("b4drobot_chromium_sandbox_ready\n");
   } finally {
     await rm(directory, { force: true, recursive: true });
   }
@@ -144,7 +144,7 @@ async function explain(key: TranslationKey, signal: AbortSignal) {
     detailKey &&
     t(
       detailKey,
-      { appImagePath: appArmorExecutable(process.env.APPIMAGE ?? process.env.PIBOT_APP_BINARY) },
+      { appImagePath: appArmorExecutable(process.env.APPIMAGE ?? process.env.B4DROBOT_APP_BINARY) },
       language,
     );
   const fullMessage = details ? `${message}\n\n${advanced}\n${details}` : message;

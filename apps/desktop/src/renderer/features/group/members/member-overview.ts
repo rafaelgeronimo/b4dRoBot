@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask } from "@pibot/protocol";
-import { waitRpc } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask } from "@b4drobot/protocol";
+import { waitRpc } from "@b4drobot/renderer-kit";
 
 /** Count every page without retaining task instructions or mistaking the loaded list for a total. */
 export async function memberTaskCounts(

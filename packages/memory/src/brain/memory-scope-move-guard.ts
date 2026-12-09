@@ -1,10 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import {
   scopeMoveCanUndo,
   scopeMoveDestinationUnchanged,
   scopeMoveHasLiveCopy,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 
 /** Both checks run inside MemoryService's resolve transaction. */
 export function assertScopeMoveRemoval(db: DatabaseSync, proposalId: string) {

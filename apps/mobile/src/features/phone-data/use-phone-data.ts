@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Platform } from "react-native";
-import { pibotAndroid } from "../../../modules/pibot-android/index.ts";
+import { b4drobotAndroid } from "../../../modules/b4drobot-android/index.ts";
 import type { MobileKey } from "../../i18n/messages.ts";
 import { useMobileSelector, useRuntime } from "../../runtime/context.tsx";
 import { nativeMedia, requestMediaRead } from "./media-native.ts";
@@ -20,7 +20,7 @@ type SmsCaps = Awaited<ReturnType<NonNullable<typeof nativeSms>["capabilities"]>
 type ReadPageAccess = Record<"calls" | "notifications", "granted" | "denied" | "unsupported">;
 const NO_READ_PAGES: ReadPageAccess = { calls: "unsupported", notifications: "unsupported" };
 const readPageAccess = async (): Promise<ReadPageAccess> => {
-  const native = pibotAndroid;
+  const native = b4drobotAndroid;
   if (!native || !nativeReadPages) return NO_READ_PAGES;
   const [calls, notifications] = await Promise.all(
     (["calls", "notifications"] as const).map((kind) =>
@@ -101,7 +101,7 @@ export function usePhoneData() {
         { [kind]: on },
         on
           ? async () => {
-              const native = pibotAndroid;
+              const native = b4drobotAndroid;
               if (!native || readPages[kind] === "unsupported") return false;
               if (kind === "calls") return (await native.requestCallHistory()).granted;
               // Notification access is a Settings page with no result; reads re-check the real state.

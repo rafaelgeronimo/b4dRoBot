@@ -6,7 +6,7 @@ import {
   DeliveryEvidenceInputSchema,
   ReviewReadSchema,
   ReviewStartSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 export const agentReviewSchemas = {
   code_navigate: CodeNavigateSchema,
   code_outline: CodeOutlineSchema,

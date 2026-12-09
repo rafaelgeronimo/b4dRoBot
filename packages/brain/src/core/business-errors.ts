@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 
 export function businessResult<T>(action: () => T): T {
   try {

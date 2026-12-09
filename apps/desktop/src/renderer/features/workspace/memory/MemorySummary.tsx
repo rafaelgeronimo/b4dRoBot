@@ -1,4 +1,4 @@
-import type { MemoryOwner } from "@pibot/protocol";
+import type { MemoryOwner } from "@b4drobot/protocol";
 import { MemoryScopeView } from "./settings/MemoryScopeView.tsx";
 
 export function MemorySummary({ owner }: { owner: MemoryOwner }) {

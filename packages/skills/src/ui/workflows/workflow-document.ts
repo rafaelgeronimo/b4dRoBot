@@ -2,7 +2,7 @@ import {
   type SkillContract,
   type WorkflowDocument,
   WorkflowDocumentSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 
 export function contractFromDocument(document: { contract?: string }): SkillContract | undefined {
   if (!document.contract) return undefined;

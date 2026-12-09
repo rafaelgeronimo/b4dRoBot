@@ -1,6 +1,6 @@
 import pathApi from "node:path";
-import type { Bot, SkillContract } from "@pibot/protocol-base";
-import { MessagesRepo, RunFileChangesRepo, RunsRepo } from "@pibot/storage";
+import type { Bot, SkillContract } from "@b4drobot/protocol-base";
+import { MessagesRepo, RunFileChangesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { resolveRunWorkplace } from "../../resources/workplaces/run-workplace.ts";

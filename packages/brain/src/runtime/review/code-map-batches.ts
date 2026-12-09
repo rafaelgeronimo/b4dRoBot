@@ -1,5 +1,5 @@
-import type { CodeMapResult } from "@pibot/execution/codemap";
-import type { CodeMapFileState } from "@pibot/storage";
+import type { CodeMapResult } from "@b4drobot/execution/codemap";
+import type { CodeMapFileState } from "@b4drobot/storage";
 
 const MAX_FILES = 128;
 const MAX_BYTES = 4 * 1024 * 1024;

@@ -1,5 +1,5 @@
-import type { MemoryOwner, MethodParams, MethodResults } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { MemoryOwner, MethodParams, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { type Dispatch, type SetStateAction, useEffect, useRef, useState } from "react";
 import { useMemoryCursor } from "./MemoryPagination.tsx";
 import { memoryErrorKey } from "./memory-error.ts";

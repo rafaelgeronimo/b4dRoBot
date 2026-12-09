@@ -1,4 +1,4 @@
-import type { ConnectorRemoteTool } from "@pibot/plugin-sdk";
+import type { ConnectorRemoteTool } from "@b4drobot/plugin-sdk";
 
 const count = {
   type: "integer",
@@ -20,9 +20,9 @@ const read = { readOnlyHint: true, idempotentHint: true, destructiveHint: false 
  * direct-message command, so no outward write tool exists today.
  *
  * Semi-auto publish reservation for future CLI releases:
- * - New outward write tools stay OFF by default (`disabledTools` in pibot.json).
+ * - New outward write tools stay OFF by default (`disabledTools` in b4drobot.json).
  * - A prepare step previews with `--dry-run` (no `--yes`).
- * - Execution goes through Pi Bot's `send_out` / `user_send_confirmation` card (human click only;
+ * - Execution goes through b4dRoBot's `send_out` / `user_send_confirmation` card (human click only;
  *   YOLO and routine auto-approve never bypass).
  * - Only after confirmation does a single-use execution pass `--yes`; timeouts or
  *   `WRITE_OUTCOME_UNKNOWN` are never auto-retried.
@@ -88,7 +88,7 @@ export const douyinTools: readonly ConnectorRemoteTool[] = [
     name: "douyin_disconnect",
     title: "断开抖音 / Disconnect Douyin",
     description:
-      "Only when the person asks: sign out of Douyin and delete the program Pi Bot downloaded. They can sign in again later; the program is downloaded and verified again on next use.",
+      "Only when the person asks: sign out of Douyin and delete the program b4dRoBot downloaded. They can sign in again later; the program is downloaded and verified again on next use.",
     readOnlyHint: false,
     idempotentHint: true,
     destructiveHint: true,

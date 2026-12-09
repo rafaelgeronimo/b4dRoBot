@@ -4,9 +4,9 @@ import {
   ImageApiSchema,
   imageApiRequiresKey,
   type Provider,
-} from "@pibot/models-contract/full";
-import { AppSelect, setupStyles as styles, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Switch, TextField } from "@pibot/ui";
+} from "@b4drobot/models-contract/full";
+import { AppSelect, setupStyles as styles, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Switch, TextField } from "@b4drobot/ui";
 import { type FocusEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import modelStyles from "../models.module.css";
 import { CustomImageModels } from "../selection/custom-image-models.tsx";

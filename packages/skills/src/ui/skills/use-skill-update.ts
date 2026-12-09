@@ -1,5 +1,5 @@
-import { type useAction, useRpc } from "@pibot/renderer-kit";
-import type { SkillDocument, SkillFileChange } from "@pibot/skills-contract/full";
+import { type useAction, useRpc } from "@b4drobot/renderer-kit";
+import type { SkillDocument, SkillFileChange } from "@b4drobot/skills-contract/full";
 import { useRef } from "react";
 import { skillError } from "./presentation.ts";
 

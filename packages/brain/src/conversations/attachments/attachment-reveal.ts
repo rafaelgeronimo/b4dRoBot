@@ -1,8 +1,8 @@
 import { lstat, realpath } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { imageExportFileName, matchesFileIdentity } from "@pibot/execution";
-import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol-base";
-import { AttachmentsRepo, ImageArtifactsRepo, MessagesRepo } from "@pibot/storage";
+import { imageExportFileName, matchesFileIdentity } from "@b4drobot/execution";
+import { type KernelMethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol-base";
+import { AttachmentsRepo, ImageArtifactsRepo, MessagesRepo } from "@b4drobot/storage";
 import { abortable } from "../../core/abort.ts";
 import type { LocalDependencies } from "../../core/local-types.ts";
 import { attachmentFile, invalidAttachment } from "./attachment-files.ts";

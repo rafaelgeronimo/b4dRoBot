@@ -2,10 +2,10 @@ import {
   DEFAULT_CODE_EXTENSIONS,
   groupWorkplace,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
-import type { Bot, Group, GroupPlanCard, GroupVerification, Run } from "@pibot/protocol-base";
-import { BotsRepo } from "@pibot/storage";
-import { isImplementationRole } from "@pibot/teams-contract";
+} from "@b4drobot/brain/orchestration-kit";
+import type { Bot, Group, GroupPlanCard, GroupVerification, Run } from "@b4drobot/protocol-base";
+import { BotsRepo } from "@b4drobot/storage";
+import { isImplementationRole } from "@b4drobot/teams-contract";
 import type { GroupService } from "./group-service.ts";
 
 const CODE = new Set(DEFAULT_CODE_EXTENSIONS);
@@ -38,7 +38,7 @@ export function verificationTeam(
   return qa && reviewer ? { qa, reviewer } : undefined;
 }
 
-type ChangeRows = readonly import("@pibot/storage").RunFileSummary[];
+type ChangeRows = readonly import("@b4drobot/storage").RunFileSummary[];
 type Paths = typeof import("node:path").posix;
 type Isolated = { root: string; primary: string };
 
@@ -55,13 +55,13 @@ export function changedFiles(rows: ChangeRows, paths: Paths, root: string, isola
     const relative = paths.relative(row.root, row.path).split(paths.sep).join("/");
     if (!relative || paths.isAbsolute(relative)) return [];
     const parts = relative.split("/").map((part) => part.toLowerCase());
-    // Plan outputs live in <workplace>/.pibot/out, so that folder counts as work to verify;
-    // the rest of .pibot (state, managed git) and any .cache never do.
-    const output = parts[0] === ".pibot" && parts[1] === "out";
+    // Plan outputs live in <workplace>/.b4drobot/out, so that folder counts as work to verify;
+    // the rest of .b4drobot (state, managed git) and any .cache never do.
+    const output = parts[0] === ".b4drobot" && parts[1] === "out";
     if (
       parts.includes("..") ||
       parts.includes(".cache") ||
-      parts.some((part, index) => part === ".pibot" && !(output && index === 0))
+      parts.some((part, index) => part === ".b4drobot" && !(output && index === 0))
     )
       return [];
     return [relative];

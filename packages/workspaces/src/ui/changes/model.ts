@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { ChangeFile, ChangesTurn, DiffHunk } from "@pibot/workspaces-contract/full";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { ChangeFile, ChangesTurn, DiffHunk } from "@b4drobot/workspaces-contract/full";
 
 type TurnFile = ChangesTurn["files"][number];
 

@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import type { LocalToolCall } from "@pibot/agent";
-import { connectorCallRequest, type PolicyRequest } from "@pibot/policy";
-import type { ConnectorCallInput, PreparedConnector } from "@pibot/protocol-base";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { connectorCallRequest, type PolicyRequest } from "@b4drobot/policy";
+import type { ConnectorCallInput, PreparedConnector } from "@b4drobot/protocol-base";
 import {
   ConnectorCallError,
   ConnectorNetworkBlockedError,
@@ -10,9 +10,9 @@ import {
   connectionNeedsUser,
   connectorResultCount,
   IdSchema,
-} from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
-import { ChatNoticesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import { z } from "zod";
 import { auditToolFields } from "../../../core/audit-fields.ts";
 import type { PreparedTool, ToolRunContext } from "../../../core/local-types.ts";
@@ -62,7 +62,7 @@ export const connectorDescriptions = {
     "Call a discovered MCP tool using its exact connectorId, catalogVersion, tool and args. Read-only calls require explicit user classification; other tools create a send draft and never execute directly. readOnlyHint is not authorization. Real target/schema/visibility and connector permissions are checked before approval and again at dispatch. User-identity drafts require user confirmation or a still-valid tool permission explicitly remembered by the user. Plan permits user-classified read-only tools; writes are refused. Child and routine calls retain their originating permissions; resolved draft receipts never replay a write. Never include secrets in args.",
 };
 export type ConnectorDiscoverInput = z.output<typeof connectorSchemas.connector_discover>;
-export type { ConnectorCallInput, PreparedConnector } from "@pibot/protocol-base";
+export type { ConnectorCallInput, PreparedConnector } from "@b4drobot/protocol-base";
 export const connectorDigest = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
 export class ConnectorToolError extends Error {
@@ -364,7 +364,7 @@ export async function dispatchReadConnector(
   input: ConnectorCallInput,
   approvedConnector: PreparedConnector,
   signal: AbortSignal,
-  capabilityId?: import("@pibot/protocol-base").CapabilityId,
+  capabilityId?: import("@b4drobot/protocol-base").CapabilityId,
   capabilityImpl: "builtin" | "connector" = "connector",
 ) {
   const service = run.local.connectors;

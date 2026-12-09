@@ -1,4 +1,4 @@
-import type { InboxItem, RoutineProposal } from "@pibot/protocol";
+import type { InboxItem, RoutineProposal } from "@b4drobot/protocol";
 import {
   locateConversation,
   useAction,
@@ -6,8 +6,8 @@ import {
   useRpc,
   useT,
   useWorkspace,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useCallback } from "react";
 import { RoutineProposalCard } from "./RoutineProposalCard.tsx";
 

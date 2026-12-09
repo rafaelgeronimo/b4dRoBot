@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
-import { connectRunnerSocket, type EndpointKeys, type SocketLike } from "@pibot/link";
-import { isLanAddress, LAN_SERVICE } from "@pibot/link/lan";
+import { connectRunnerSocket, type EndpointKeys, type SocketLike } from "@b4drobot/link";
+import { isLanAddress, LAN_SERVICE } from "@b4drobot/link/lan";
 import multicastDns from "multicast-dns";
 import { type WebSocket, WebSocketServer } from "ws";
 

@@ -1,8 +1,8 @@
-import type { CapabilityToolGroup, CapabilityToolSpec } from "@pibot/protocol-base";
+import type { CapabilityToolGroup, CapabilityToolSpec } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 /**
- * A Pi Bot Bot hands one piece of work to an external agent Bot. Loaded
+ * A b4dRoBot Bot hands one piece of work to an external agent Bot. Loaded
  * on demand through tool_discover, so the always-on catalog and its prompt cache do not change.
  */
 export const agentDelegationToolGroup = {

@@ -1,6 +1,6 @@
-import { RpcError } from "@pibot/protocol";
-import { actionError, useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import { RpcError } from "@b4drobot/protocol";
+import { actionError, useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { Overlay } from "../Overlay.tsx";
 import styles from "../workspace.module.css";
 

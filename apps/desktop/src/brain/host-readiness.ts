@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { Logger } from "@pibot/observability";
-import { type HostMethods, type Peer, RpcError, RpcErrorCodes } from "@pibot/protocol";
+import type { Logger } from "@b4drobot/observability";
+import { type HostMethods, type Peer, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 /** Only the read-only transport probe is replayable; host actions retain their own semantics. */
 export async function waitForHost(

@@ -1,10 +1,10 @@
-import type { LocalToolCall, LocalToolDefinition } from "@pibot/agent";
+import type { LocalToolCall, LocalToolDefinition } from "@b4drobot/agent";
 import type {
   CapabilityId,
   CapabilityImpl,
   ConnectorCommand,
   ConnectorTool,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type { LocalService } from "../../../local-service.ts";
 import { adaptedCapabilityTool } from "./capability-tools.ts";
 import { ConnectorSchemaError, validateConnectorArgs } from "./connector-schema.ts";

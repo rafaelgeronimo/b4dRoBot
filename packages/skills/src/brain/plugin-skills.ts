@@ -1,6 +1,6 @@
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import type { PluginSkillsHost } from "@pibot/brain/kit";
+import type { PluginSkillsHost } from "@b4drobot/brain/kit";
 
 /**
  * Replaced shared plugin skills with per-Bot / per-group copies, so nothing registers

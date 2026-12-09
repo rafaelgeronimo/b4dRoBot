@@ -1,6 +1,6 @@
-import type { MethodResults } from "@pibot/protocol";
-import { SettingsSection, useSettings } from "@pibot/renderer-kit";
-import { Button, Chip } from "@pibot/ui";
+import type { MethodResults } from "@b4drobot/protocol";
+import { SettingsSection, useSettings } from "@b4drobot/renderer-kit";
+import { Button, Chip } from "@b4drobot/ui";
 import { MemoryPagination, type useMemoryCursor } from "./MemoryPagination.tsx";
 import styles from "./memory-settings.module.css";
 

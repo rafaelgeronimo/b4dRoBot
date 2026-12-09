@@ -1,4 +1,4 @@
-import { isolationReasonText, yoloScopeUnavailable } from "@pibot/client-core";
+import { isolationReasonText, yoloScopeUnavailable } from "@b4drobot/client-core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";

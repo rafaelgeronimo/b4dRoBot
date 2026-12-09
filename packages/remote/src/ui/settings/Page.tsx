@@ -1,10 +1,9 @@
 import {
   DEFAULT_STUN_URL,
-  OFFICIAL_RELAY_URL,
   RelayUrlSchema,
   type RemoteSettings,
   StunUrlSchema,
-} from "@pibot/remote-contract";
+} from "@b4drobot/remote-contract";
 import {
   KeychainErrorCard,
   layoutStyles,
@@ -18,8 +17,8 @@ import {
   SettingsRow,
   SettingsSection,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, Chip, IconTile, SegmentedControl, Switch, TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, Chip, IconTile, SegmentedControl, Switch, TextField } from "@b4drobot/ui";
 import { useContext, useEffect, useState } from "react";
 import { DeviceRow } from "../devices/DeviceRow.tsx";
 import { EndpointCapabilities } from "../devices/EndpointCapabilities.tsx";
@@ -33,8 +32,8 @@ import { StunPrivacy } from "./StunPrivacy.tsx";
 import { useRemoteSettings } from "./use-remote.ts";
 
 const RUNNER_DOWNLOAD = {
-  zh: "https://pibot.space/cn/download/",
-  en: "https://pibot.space/en/download/",
+  zh: "https://github.com/rafaelgeronimo/b4dRoBot",
+  en: "https://github.com/rafaelgeronimo/b4dRoBot",
 } as const;
 
 export function RemoteSettingsPage() {
@@ -135,7 +134,7 @@ export function RemoteSettingsPage() {
       </SettingsPage>
     );
   const validRelay = RelayUrlSchema.safeParse(draft.relayUrl).success;
-  const relayError = draft.relay === "custom" && relayEdited && !validRelay;
+  const relayError = relayEdited && !validRelay;
   const pairingAvailable = remote.status?.pairingAvailable;
   const selected = remote.devices.find((device) => device.id === selectedId);
   const devicePath = (device: (typeof remote.devices)[number]) => {
@@ -479,7 +478,7 @@ export function RemoteSettingsPage() {
                 <details className={styles.runnerNote}>
                   <summary>{t("remote.advanced")}</summary>
                   <p>{t("remote.runner.commandLine")}</p>
-                  <code>pibot runner pair &quot;{t("remote.runner.code")}&quot;</code>
+                  <code>b4drobot runner pair &quot;{t("remote.runner.code")}&quot;</code>
                 </details>
               </div>
             )}
@@ -546,74 +545,33 @@ export function RemoteSettingsPage() {
         title={t("remote.advanced")}
         summary={t("remote.advancedSummary")}
       >
-        <SettingsRow
-          icon="server"
-          tone="teal"
-          label={t("remote.relay")}
-          note={
-            // Maintainers 2026-11-12: name the official relay so users see where data goes.
-            draft.relay === "official"
-              ? t("remote.officialAddress", { url: OFFICIAL_RELAY_URL })
-              : undefined
-          }
-        >
-          <SegmentedControl
-            label={t("remote.relay")}
-            value={draft.relay}
+        <SettingsRow icon="server" tone="teal" label={t("remote.address")} stacked>
+          <TextField
+            label={t("remote.address")}
+            hideLabel
+            value={draft.relayUrl ?? ""}
+            maxLength={2048}
             disabled={remote.busy}
-            options={[
-              { value: "official", label: t("remote.official") },
-              { value: "custom", label: t("remote.custom") },
-            ]}
-            onValueChange={(relay) => {
-              setRelayEdited(false);
-              if (relay === "custom" && !validRelay) edit({ relay });
-              else commit({ relay });
+            aria-invalid={relayError}
+            onChange={(e) => {
+              setRelayEdited(true);
+              edit({ relayUrl: e.target.value || null });
+            }}
+            onBlur={() => {
+              setRelayEdited(true);
+              if (
+                validRelay &&
+                (remote.settings?.relay !== "custom" || draft.relayUrl !== remote.settings.relayUrl)
+              )
+                commit({ relay: "custom", relayUrl: draft.relayUrl });
             }}
           />
+          {relayError && (
+            <SettingsLine role="alert" tone="danger">
+              {t("remote.error.relayInvalid")}
+            </SettingsLine>
+          )}
         </SettingsRow>
-        {draft.relay === "custom" && (
-          <SettingsRow icon="server" tone="teal" label={t("remote.address")} stacked>
-            <TextField
-              label={t("remote.address")}
-              hideLabel
-              value={draft.relayUrl ?? ""}
-              maxLength={2048}
-              disabled={remote.busy}
-              aria-invalid={relayError}
-              onChange={(e) => {
-                setRelayEdited(true);
-                edit({ relayUrl: e.target.value || null });
-              }}
-              onBlur={() => {
-                setRelayEdited(true);
-                if (
-                  validRelay &&
-                  (remote.settings?.relay !== "custom" ||
-                    draft.relayUrl !== remote.settings.relayUrl)
-                )
-                  commit({ relay: "custom", relayUrl: draft.relayUrl });
-              }}
-            />
-            {relayError && (
-              <SettingsLine
-                role="alert"
-                tone="danger"
-                action={
-                  <Button
-                    variant="secondary"
-                    disabled={remote.busy}
-                    onClick={() => commit({ relay: "official" })}
-                  >
-                    {t("remote.official")}
-                  </Button>
-                }
-              >
-                {t("remote.error.relayInvalid")}
-              </SettingsLine>
-            )}
-          </SettingsRow>
-        )}
         <SettingsRow icon="edit" tone="blue" label={t("remote.desktopName")} stacked>
           <TextField
             label={t("remote.desktopName")}

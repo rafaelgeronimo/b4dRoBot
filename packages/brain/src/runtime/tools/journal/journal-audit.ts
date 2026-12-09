@@ -1,6 +1,6 @@
-import type { LocalToolCall } from "@pibot/agent";
-import type { AuditKind } from "@pibot/protocol-base";
-import { type ToolJournalEntry, type ToolJournalRepo, transaction } from "@pibot/storage";
+import type { LocalToolCall } from "@b4drobot/agent";
+import type { AuditKind } from "@b4drobot/protocol-base";
+import { type ToolJournalEntry, type ToolJournalRepo, transaction } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 

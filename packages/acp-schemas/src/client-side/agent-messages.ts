@@ -1,13 +1,13 @@
 /*
- * What Pi Bot accepts from an external agent while Pi Bot is the ACP client. Agents are
+ * What b4dRoBot accepts from an external agent while b4dRoBot is the ACP client. Agents are
  * third-party programs, so every frame is untrusted: objects stay loose (agents add their own
- * fields, which are ignored), strings and arrays are capped, and only the fields Pi Bot uses are
+ * fields, which are ignored), strings and arrays are capped, and only the fields b4dRoBot uses are
  * declared. Unknown `sessionUpdate` kinds parse as `ignored` instead of failing the whole turn.
  */
 import { z } from "zod";
 import { absolutePath } from "../common/path.ts";
 
-/** ACP major version both sides speak (Pi Bot pins v1 on the agent side too). */
+/** ACP major version both sides speak (b4dRoBot pins v1 on the agent side too). */
 export const ACP_CLIENT_PROTOCOL_VERSION = 1;
 
 const id = z.string().min(1).max(200);

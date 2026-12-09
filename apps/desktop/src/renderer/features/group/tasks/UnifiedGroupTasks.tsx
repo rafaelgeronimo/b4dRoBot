@@ -1,7 +1,7 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { GroupTask } from "@pibot/protocol";
-import { BotAvatar, botAvatarLook, useT } from "@pibot/renderer-kit";
-import { Button, Icon } from "@pibot/ui";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { GroupTask } from "@b4drobot/protocol";
+import { BotAvatar, botAvatarLook, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon } from "@b4drobot/ui";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { CollectionActions } from "../../execution/CollectionActions.tsx";
 import { RunApprovals } from "../../execution/RunApprovals.tsx";

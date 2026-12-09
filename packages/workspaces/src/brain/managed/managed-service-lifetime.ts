@@ -1,5 +1,5 @@
-import { ExecError, ManagedExecError } from "@pibot/execution";
-import { RpcError, RpcErrorCodes } from "@pibot/workspaces-contract/full";
+import { ExecError, ManagedExecError } from "@b4drobot/execution";
+import { RpcError, RpcErrorCodes } from "@b4drobot/workspaces-contract/full";
 
 function publicError(error: unknown): never {
   if (error instanceof ExecError && error.reason !== "cleanup_failed") {

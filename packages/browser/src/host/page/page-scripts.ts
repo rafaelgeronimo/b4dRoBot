@@ -2,10 +2,10 @@
 // scripts can neither see nor tamper with them. Kept as plain strings: bundler helpers inserted
 // into a function would not exist inside the page.
 
-export const GUARD_WORLD = "pibot-guard";
-export const GUARD_BINDING = "__pibotGuardReport";
-export const RECORD_WORLD = "pibot-recorder";
-export const RECORD_BINDING = "__pibotRecord";
+export const GUARD_WORLD = "b4drobot-guard";
+export const GUARD_BINDING = "__b4drobotGuardReport";
+export const RECORD_WORLD = "b4drobot-recorder";
+export const RECORD_BINDING = "__b4drobotRecord";
 
 /** Native <select> menus are not in the screencast and ignore keys. */
 export const BASE_SELECT_CSS = "select, ::picker(select) { appearance: base-select; }";
@@ -13,9 +13,9 @@ export const BASE_SELECT_CSS = "select, ::picker(select) { appearance: base-sele
 // Fresh documents block form submission until the host marks the world "allow" right before a
 // Bot action on an approved site, or during user takeover.
 export const GUARD_SCRIPT = `(() => {
-  if (globalThis.__pibotGuard) return;
+  if (globalThis.__b4drobotGuard) return;
   const state = { mode: "block" };
-  globalThis.__pibotGuard = state;
+  globalThis.__b4drobotGuard = state;
   addEventListener("submit", (event) => {
     if (state.mode === "allow") return;
     event.preventDefault();
@@ -33,8 +33,8 @@ export const GUARD_SCRIPT = `(() => {
 // Adapted from tools/probes/bot-browser/feasibility/recorder-page.js (11/11 steps, no secret leak). Secret fields
 // report only that typing happened, never the value or its length.
 export const RECORD_SCRIPT = `(() => {
-  if (globalThis.__pibotRecorderInstalled) return;
-  globalThis.__pibotRecorderInstalled = true;
+  if (globalThis.__b4drobotRecorderInstalled) return;
+  globalThis.__b4drobotRecorderInstalled = true;
   const send = (payload) => {
     try { globalThis.${RECORD_BINDING}(JSON.stringify(payload)); } catch { /* page-side: the binding is gone while the page is torn down */ }
   };

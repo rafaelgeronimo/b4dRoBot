@@ -1,5 +1,5 @@
-import { SettingsRow, SettingsSection, useT } from "@pibot/renderer-kit";
-import { Button, Icon, Switch } from "@pibot/ui";
+import { SettingsRow, SettingsSection, useT } from "@b4drobot/renderer-kit";
+import { Button, Icon, Switch } from "@b4drobot/ui";
 import styles from "./conversation-import.module.css";
 import { DestinationChip, FolderChip } from "./DestinationMenus.tsx";
 import { type Plan, type Preview, type ProjectChoice, sameFolder } from "./import-state.ts";

@@ -1,4 +1,4 @@
-import type { GroupWorkflowDecision } from "@pibot/protocol-base";
+import type { GroupWorkflowDecision } from "@b4drobot/protocol-base";
 
 /** Plain-text fallback for clients without the structured card, in one language only. */
 export function decisionText(decision: GroupWorkflowDecision, language: "zh" | "en") {

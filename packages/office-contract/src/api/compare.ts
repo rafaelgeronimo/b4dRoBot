@@ -1,4 +1,4 @@
-import type { OfficeChangeItem } from "@pibot/protocol-base";
+import type { OfficeChangeItem } from "@b4drobot/protocol-base";
 
 /**
  * The name workspaces asks for. Office provides it from its brain capability, so the

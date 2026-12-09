@@ -7,8 +7,8 @@ import {
   messageForward,
   messageQuote,
   RpcError,
-} from "@pibot/protocol-base";
-import { BotsRepo, ConversationsRepo, GroupsRepo, MessagesRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, ConversationsRepo, GroupsRepo, MessagesRepo } from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 
 const MAX_FORWARD_ATTACHMENTS = 5;

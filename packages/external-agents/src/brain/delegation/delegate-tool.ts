@@ -1,14 +1,14 @@
-// `delegate_to_agent`. A Pi Bot Bot hands one piece of work to an
+// `delegate_to_agent`. A b4dRoBot Bot hands one piece of work to an
 // external agent Bot: the work runs as that agent, in a new topic of its own and the delegating
 // topic's working folder, under the agent's own sandbox and permissions. The delegating tool call
 // waits for the agent's turn and returns its reply. Policy already decided the hand-off itself
 // (the Bot's "hand work to external agents" level); everything the agent then does is judged
 // under the agent Bot's own permissions, with its cards shown in the delegating topic.
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { type CapabilityContext, mainDirectTopic, type ToolRunContext } from "@pibot/brain/kit";
-import { agentDelegationTools } from "@pibot/external-agents-contract";
-import { type Bot, type FolderSelection, RpcError } from "@pibot/external-agents-contract/full";
-import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@pibot/storage";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import { type CapabilityContext, mainDirectTopic, type ToolRunContext } from "@b4drobot/brain/kit";
+import { agentDelegationTools } from "@b4drobot/external-agents-contract";
+import { type Bot, type FolderSelection, RpcError } from "@b4drobot/external-agents-contract/full";
+import { BotsRepo, ConversationsRepo, MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ExternalAgentsService } from "../service.ts";
 import type { DelegationOutcome } from "./delegations.ts";
 
@@ -31,8 +31,8 @@ export function delegationTools(ctx: CapabilityContext, service: ExternalAgentsS
       refusal: "pi_use_send_to_bot",
       refusalText: say(
         context.language,
-        "在 Pi 私聊中，请用 send_to_bot 派活，bot 填 team_directory 里的接手 Bot ID。",
-        "Use send_to_bot in Pi's direct chat with the recipient Bot ID from team_directory.",
+        "在 RoBot 私聊中，请用 send_to_bot 派活，bot 填 team_directory 里的接手 Bot ID。",
+        "Use send_to_bot in RoBot's direct chat with the recipient Bot ID from team_directory.",
       ),
     };
   });
@@ -160,8 +160,8 @@ function handOver(ctx: CapabilityContext, context: ToolRunContext, handoff: Hand
   const { from, agent } = handoff;
   const lead = say(
     context.language,
-    `这是 Pi Bot 里的「${from.name}」交给你的一项工作：${args.title}。在当前文件夹里完成它；做完后用一段话说明结果和改了哪些文件，这段话会交回给「${from.name}」。`,
-    `"${from.name}" in Pi Bot handed you this piece of work: ${args.title}. Do it in the current folder; when you are done, reply with the result and the files you changed. That reply goes back to "${from.name}".`,
+    `这是 b4dRoBot 里的「${from.name}」交给你的一项工作：${args.title}。在当前文件夹里完成它；做完后用一段话说明结果和改了哪些文件，这段话会交回给「${from.name}」。`,
+    `"${from.name}" in b4dRoBot handed you this piece of work: ${args.title}. Do it in the current folder; when you are done, reply with the result and the files you changed. That reply goes back to "${from.name}".`,
   );
   const shown = ctx.redactor.redact(args.prompt);
   // The title goes first: the agent's new topic is named from its first line.

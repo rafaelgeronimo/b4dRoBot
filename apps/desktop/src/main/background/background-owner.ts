@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { resolveLanguage } from "@pibot/i18n";
-import type { Logger } from "@pibot/observability";
+import { resolveLanguage } from "@b4drobot/i18n";
+import type { Logger } from "@b4drobot/observability";
 import {
   type BackgroundControlSchema,
   BackgroundPreferencesSchema,
@@ -14,9 +14,9 @@ import {
   RpcErrorCodes,
   type Settings,
   type UiNavigation,
-} from "@pibot/protocol";
-import { createRoutineHost, routineOutbox, type TrayState } from "@pibot/routines/host";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol";
+import { createRoutineHost, routineOutbox, type TrayState } from "@b4drobot/routines/host";
+import type { Redactor } from "@b4drobot/secrets";
 import { app, nativeTheme, powerMonitor, powerSaveBlocker, safeStorage } from "electron";
 import type { z } from "zod";
 import { shouldShowOwnerTray } from "../../shared/background-presentation.ts";
@@ -115,7 +115,7 @@ export async function startBackgroundOwner(options: {
   let foreground = false;
   let island: ReturnType<typeof createLiveIsland> | undefined;
   // The window whose focus hides the live island. Another client (a second window, the CLI)
-  // leaving must not bring the island over a Pi Bot window that is still in front.
+  // leaving must not bring the island over a b4dRoBot window that is still in front.
   let focusedClient: string | undefined;
   const setForeground = (client: string, focused: boolean) => {
     if (focused) focusedClient = client;
@@ -151,7 +151,7 @@ export async function startBackgroundOwner(options: {
     | "startup_failed"
     | undefined;
   let recoveryRestart: number | undefined;
-  const recoveryFlag = "--pibot-keyring-recovery=";
+  const recoveryFlag = "--b4drobot-keyring-recovery=";
   const priorAttempt = process.argv.filter((arg) => arg.startsWith(recoveryFlag));
   const parsedAttempt = Number(priorAttempt[0]?.slice(recoveryFlag.length) ?? "0");
   // Launchd / XDG autostart / Task Scheduler start the owner without the GUI's marker. A recovery
@@ -359,8 +359,8 @@ export async function startBackgroundOwner(options: {
     );
     // Keep an isolated Windows GUI attached to the same owner across a cold launch, even if its
     // launcher reconstructs the environment. The entry point accepts this same root from CLI.
-    if (process.platform === "win32" && env.PIBOT_DATA_DIR)
-      args.push(`--user-data-dir=${env.PIBOT_DATA_DIR}`);
+    if (process.platform === "win32" && env.B4DROBOT_DATA_DIR)
+      args.push(`--user-data-dir=${env.B4DROBOT_DATA_DIR}`);
     const child = spawn(process.execPath, args, {
       detached: true,
       stdio: "ignore",
@@ -571,7 +571,7 @@ export async function startBackgroundOwner(options: {
     /* Only isolated file converters may have windows here. */
   };
   app.on("window-all-closed", windowsClosed);
-  // With no window open, macOS may hand a pibot:// link to this process instead of the GUI.
+  // With no window open, macOS may hand a b4drobot:// link to this process instead of the GUI.
   const openUrl = (event: Electron.Event, url: string) => {
     event.preventDefault();
     if (!isAppUrl(url)) return;
@@ -588,7 +588,7 @@ export async function startBackgroundOwner(options: {
   // A sign-in item that starts while this owner runs (or a registration that loads it) is a
   // second background launch, not a request for the window.
   const secondInstance = (_event: Electron.Event, argv: string[]) => {
-    if (argv.includes("--pibot-background")) return;
+    if (argv.includes("--b4drobot-background")) return;
     const target = argv.map(parseAppUrl).find((value) => value !== undefined);
     if (target) navigate(target);
     open();
@@ -840,11 +840,11 @@ export async function startBackgroundOwner(options: {
     options.timing?.mark("management_query");
     lifetime.active();
     let testDirectory: string | undefined;
-    let devModule: typeof import("@pibot/routines/host/dev") | undefined;
-    if (__PIBOT_DEV_BUILD__ && options.dev && options.originalEnv.PIBOT_ROUTINE_TEST_DIR) {
-      devModule = await import("@pibot/routines/host/dev");
+    let devModule: typeof import("@b4drobot/routines/host/dev") | undefined;
+    if (__B4DROBOT_DEV_BUILD__ && options.dev && options.originalEnv.B4DROBOT_ROUTINE_TEST_DIR) {
+      devModule = await import("@b4drobot/routines/host/dev");
       lifetime.active();
-      const { resolveDataDir } = await import("@pibot/storage");
+      const { resolveDataDir } = await import("@b4drobot/storage");
       lifetime.active();
       const normal = resolveDataDir({
         platform: process.platform,
@@ -852,10 +852,11 @@ export async function startBackgroundOwner(options: {
         homedir: homedir(),
         dev: true,
       });
-      if (!options.originalEnv.PIBOT_DATA_DIR) throw new Error("routine_test_isolation_required");
+      if (!options.originalEnv.B4DROBOT_DATA_DIR)
+        throw new Error("routine_test_isolation_required");
       testDirectory = await devModule.routineTestDirectory(
         options.dataDir,
-        options.originalEnv.PIBOT_ROUTINE_TEST_DIR,
+        options.originalEnv.B4DROBOT_ROUTINE_TEST_DIR,
         normal,
       );
     }

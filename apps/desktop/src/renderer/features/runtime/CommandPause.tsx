@@ -1,10 +1,10 @@
-import type { CommandPause } from "@pibot/protocol";
-import { useAction, useRpc, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import type { CommandPause } from "@b4drobot/protocol";
+import { useAction, useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useCommandPause } from "../../app/command-pause.ts";
 
 /**
- * Commands are paused because Pi Bot could not confirm a previous command stopped. The brain
+ * Commands are paused because b4dRoBot could not confirm a previous command stopped. The brain
  * releases the pause only with proof, so "Check again" asks for one more check and never forces it.
  */
 export function CommandPauseBanner({ className }: { className?: string }) {

@@ -12,8 +12,8 @@ export function desktopRegistrationSkipReason({
   env,
 }: LoginItemScope): DesktopRegistrationSkipReason | undefined {
   if (dev) return "development";
-  if (env.PIBOT_DATA_DIR !== undefined) return "separate_data_dir";
-  if (env.PIBOT_TEST_PACKAGE === "1") return "test_package";
+  if (env.B4DROBOT_DATA_DIR !== undefined) return "separate_data_dir";
+  if (env.B4DROBOT_TEST_PACKAGE === "1") return "test_package";
   return undefined;
 }
 
@@ -40,9 +40,9 @@ export function desktopLaunchEnvironment(
   // Explicit/test roots still travel canonically so GUI and owner retain the same writer root.
   return {
     ...scope.env,
-    ...(loginItemSyncEnabled(scope) ? {} : { PIBOT_DATA_DIR: dataDir }),
+    ...(loginItemSyncEnabled(scope) ? {} : { B4DROBOT_DATA_DIR: dataDir }),
     ...(dataDirDisplayPath && dataDirDisplayPath !== dataDir
-      ? { PIBOT_DATA_DIR_DISPLAY_PATH: dataDirDisplayPath }
+      ? { B4DROBOT_DATA_DIR_DISPLAY_PATH: dataDirDisplayPath }
       : {}),
   };
 }

@@ -1,13 +1,13 @@
 // Share bounded image reads across the visible conversation without retaining full previews.
-import type { ChatPeer } from "@pibot/client-core";
-import { type ChatReadCache, chatReadCache } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { type ChatReadCache, chatReadCache } from "@b4drobot/client-core";
 import {
   type Attachment,
   type EventPayloads,
   type MethodResults,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 const ownerKey = Symbol("visible image previews");
 export const imageKey = (attachment: Attachment) => JSON.stringify(attachment);

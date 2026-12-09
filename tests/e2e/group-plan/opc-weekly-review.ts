@@ -45,7 +45,7 @@ for await (const line of createInterface({ input: process.stdin })) {
   const request = JSON.parse(line);
   if (request.id === undefined) continue;
   let response = {};
-  if (request.method === "initialize") response = { protocolVersion: request.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: "pibot-fake-mail", version: "1" } };
+  if (request.method === "initialize") response = { protocolVersion: request.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: "b4drobot-fake-mail", version: "1" } };
   else if (request.method === "tools/list") response = { tools };
   else if (request.method === "tools/call") {
     await appendFile(process.env.CALLS_FILE, "call:" + JSON.stringify(request.params) + "\n");
@@ -115,7 +115,7 @@ function requestText(body: Record<string, unknown>) {
 }
 
 function read<T>(f: Fixture, query: (db: DatabaseSync) => T) {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
   try {
     return query(db);
   } finally {
@@ -128,7 +128,7 @@ function read<T>(f: Fixture, query: (db: DatabaseSync) => T) {
  * a Bot-identity connection can hold a remembered send consent, which is what the mark overrides.
  */
 function setup(f: Fixture, sql: string, ...args: string[]) {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"));
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"));
   try {
     db.exec("PRAGMA busy_timeout = 5000");
     db.prepare(sql).run(...args);

@@ -7,7 +7,7 @@ import {
   CustomAgentSchema,
   type ExternalAgentId,
   ExternalAgentIdSchema,
-} from "@pibot/external-agents-contract";
+} from "@b4drobot/external-agents-contract";
 import { z } from "zod";
 
 export interface AgentBotRecord {

@@ -1,6 +1,6 @@
 /*
- * The default Pi's health-check list card: one compact row per stuck item with its suggested
- * fix, in the same card frame as Pi's other cards. Rows wrap (no fixed widths) so the card
+ * The default RoBot's health-check list card: one compact row per stuck item with its suggested
+ * fix, in the same card frame as RoBot's other cards. Rows wrap (no fixed widths) so the card
  * holds at 960 px and in a narrow chat column.
  */
 .card header {

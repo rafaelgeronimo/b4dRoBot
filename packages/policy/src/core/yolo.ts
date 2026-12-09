@@ -41,7 +41,7 @@ export function applyYolo(
     // remembered paid_image grant or a routine pre-approval skips the paid card.
     result.reason === "paid_generation_confirmation" ||
     // Owner decision 2026-11-25: stopping a live run, ending a plan or closing a task is never
-    // implied by "stop asking" either; Pi's repair card stays.
+    // implied by "stop asking" either; RoBot's repair card stays.
     result.reason === PI_REPAIR_CONFIRM;
   const last = result.explanation?.findLast((step) => step.effect !== "info");
   const notCovered =

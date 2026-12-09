@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { MAX_GENERATED_IMAGES } from "@pibot/protocol-base";
+import { MAX_GENERATED_IMAGES } from "@b4drobot/protocol-base";
 import { BotsRepo } from "../bots/bots.ts";
 import { AttachmentsRepo } from "../conversations/attachments.ts";
 import { ConversationsRepo } from "../conversations/conversations.ts";

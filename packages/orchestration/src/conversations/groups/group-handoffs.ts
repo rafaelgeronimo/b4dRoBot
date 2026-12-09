@@ -1,4 +1,4 @@
-import type { ToolInput, ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { ToolInput, ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   GroupToolError,
   pipelineWorkflow,
@@ -10,7 +10,7 @@ import {
   type WorkflowRun,
   type WorkspaceFileAccess,
   workspaceFiles,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type Bot,
   type Group,
@@ -21,14 +21,14 @@ import {
   RpcError,
   RpcErrorCodes,
   SkillContractSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   GroupAcceptanceEvidenceRepo,
   GroupHandoffsRepo,
   type HandoffRecord,
   SettingsRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { groupDeliveryRun } from "./group-delivery-run.ts";
 import { exportEvidenceManifest } from "./group-evidence-manifest.ts";
 import { GroupHandoffCheckCache } from "./group-handoff-cache.ts";

@@ -1,5 +1,5 @@
-import { type Bot, type MethodParams, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import { type Bot, type MethodParams, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { updateBot } from "../../settings/operations.ts";
 import { checkedProfile } from "./profile.ts";

@@ -1,5 +1,5 @@
-import { AGENT_LOGOS } from "@pibot/external-agents-contract/logos";
-import type { TranslationKey } from "@pibot/i18n";
+import { AGENT_LOGOS } from "@b4drobot/external-agents-contract/logos";
+import type { TranslationKey } from "@b4drobot/i18n";
 import {
   type ImportLayerSpace,
   type LayerCandidate,
@@ -13,7 +13,7 @@ import {
   RESIDENT_MEMORY_ENTRIES,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 
 export const consumerSources = ["chatgpt", "claude", "gemini"] as const;
 export type ConsumerSource = (typeof consumerSources)[number];

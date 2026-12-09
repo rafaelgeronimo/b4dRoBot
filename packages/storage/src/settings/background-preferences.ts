@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type BackgroundPreferences, BackgroundPreferencesSchema } from "@pibot/protocol-base";
+import { type BackgroundPreferences, BackgroundPreferencesSchema } from "@b4drobot/protocol-base";
 
 // The shared settings table already supports independent namespaces; no schema migration.
 export class BackgroundPreferencesRepo {

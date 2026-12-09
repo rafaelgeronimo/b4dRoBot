@@ -1,4 +1,4 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Reference notes: stored and recalled like other notes, never resident and not counted by the
 -- 100-note / 8,000-character resident cap. NULL keeps every existing row (and every row an older
 -- build writes) resident. The previous release ignores the column and reads reference notes as

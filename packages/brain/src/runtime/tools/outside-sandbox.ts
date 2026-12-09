@@ -4,14 +4,14 @@ import {
   rememberableSystemService,
   type SandboxBlock,
   type SandboxBlockItem,
-} from "@pibot/execution";
+} from "@b4drobot/execution";
 import {
   LISTED_OUTSIDE_SANDBOX_REASON,
   listedOutsideFilters,
   OUTSIDE_SANDBOX_REASON,
   type OutsideSandboxFacts,
   type Platform,
-} from "@pibot/policy";
+} from "@b4drobot/policy";
 import type { PreparedTool } from "../../core/local-types.ts";
 
 /**
@@ -80,7 +80,7 @@ export class SandboxBlockRegistry {
 
   /** True when the block can be offered a run outside the sandbox. */
   record(call: { command: string; cwd?: string }, resolvedCwd: string, block: SandboxBlock) {
-    // Pi Bot's data, browser profiles and other protected locations stay closed even outside.
+    // b4dRoBot's data, browser profiles and other protected locations stay closed even outside.
     if (
       block.kinds.includes("protected_path") ||
       block.kinds.includes("protected_read") ||

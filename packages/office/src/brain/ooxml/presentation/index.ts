@@ -1,4 +1,4 @@
-import type { OfficeContent } from "@pibot/protocol-base/office-content";
+import type { OfficeContent } from "@b4drobot/protocol-base/office-content";
 import { OfficePackage } from "../package.ts";
 import { validatePackage } from "../validate.ts";
 import { addBuiltinMaster, addNotesMaster } from "./masters.ts";

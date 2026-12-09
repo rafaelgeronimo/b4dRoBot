@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { blockedPage } from "@pibot/execution";
-import { type BrowserHostMethods, type Result, RpcError } from "@pibot/protocol-base";
-import type { PreparedToolView } from "@pibot/tools/runtime";
+import { blockedPage } from "@b4drobot/execution";
+import { type BrowserHostMethods, type Result, RpcError } from "@b4drobot/protocol-base";
+import type { PreparedToolView } from "@b4drobot/tools/runtime";
 import { approveDerived } from "../derived-approval.ts";
 import { ToolAuthorizationError } from "../local-run/local-run-shared.ts";
 import type { LocalRun } from "../local-run.ts";

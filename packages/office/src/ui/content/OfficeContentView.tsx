@@ -1,6 +1,6 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: read-only cells are identified by fixed row and column coordinates
-import type { OfficeCell, OfficeContent } from "@pibot/office-contract/full";
-import { useT } from "@pibot/renderer-kit";
+import type { OfficeCell, OfficeContent } from "@b4drobot/office-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
 import styles from "./office.module.css";
 
 function Cell({ value }: { value: OfficeCell }) {

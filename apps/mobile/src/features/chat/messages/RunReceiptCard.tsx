@@ -4,8 +4,8 @@ import {
   receiptChips,
   receiptSections,
   runOriginLine,
-} from "@pibot/client-core";
-import { GroupExecutionReceiptSchema, type Message } from "@pibot/protocol";
+} from "@b4drobot/client-core";
+import { GroupExecutionReceiptSchema, type Message } from "@b4drobot/protocol";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";

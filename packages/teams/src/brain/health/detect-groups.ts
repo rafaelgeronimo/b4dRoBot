@@ -1,14 +1,14 @@
 // Group plans and steps waiting on the person, plans that say running with nobody working, long
 // idle open tasks, and failed connections. Plans are read through the same projection as the
 // inbox's 「等你处理」 and the plan's own progress, so a listed item is exactly what the card shows.
-import type { CapabilityContext } from "@pibot/brain/kit";
+import type { CapabilityContext } from "@b4drobot/brain/kit";
 import {
   CONNECTION_HEALTH_PORT,
   type ConnectionHealthPort,
   type GroupPlanProgress,
   GroupWorkflowDecisionSchema,
   nextGroupRoundLimit,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   BotsRepo,
   ConversationsRepo,
@@ -16,12 +16,12 @@ import {
   GroupPlansRepo,
   GroupsRepo,
   MessagesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import {
   PI_HEALTH_GRACE_MS,
   PI_HEALTH_IDLE_TASK_MS,
   type PiRepairAction,
-} from "@pibot/teams-contract";
+} from "@b4drobot/teams-contract";
 import { PiHealthScansRepo, type PlanRow } from "../../store/pi-health.ts";
 import { type DraftItem, fingerprint, type LiveState, olderThan } from "./live.ts";
 

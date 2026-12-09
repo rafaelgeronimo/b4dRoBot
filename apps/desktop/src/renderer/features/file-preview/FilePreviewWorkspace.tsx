@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button, Combobox, Icon, IconTile, type Tone } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, Combobox, Icon, IconTile, type Tone } from "@b4drobot/ui";
 import { useEffect, useRef } from "react";
 import { FilePreviewPane } from "./FilePreviewPane.tsx";
 import styles from "./preview.module.css";

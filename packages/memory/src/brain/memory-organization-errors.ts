@@ -1,5 +1,5 @@
 // Classifies organization failures without exposing diagnostic text.
-import { AgentErrorCodeSchema } from "@pibot/protocol-base";
+import { AgentErrorCodeSchema } from "@b4drobot/protocol-base";
 
 /** SQLite diagnostics may contain identifiers or content; only fixed classifications leave here. */
 export function organizationErrorDetails(error: unknown) {

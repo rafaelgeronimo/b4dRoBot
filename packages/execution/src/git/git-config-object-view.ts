@@ -88,7 +88,7 @@ export async function validateGitUpstreamObjects(
   )
     throw new ExecError("invalid_input");
   const root = await checkedRoot(input.privateTempRoot);
-  const directory = await mkdtemp(join(root, "pibot-git-object-view-"));
+  const directory = await mkdtemp(join(root, "b4drobot-git-object-view-"));
   const cleanup = async () => {
     try {
       await rm(directory, { recursive: true, force: true });

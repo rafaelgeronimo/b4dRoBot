@@ -1,5 +1,5 @@
--- pibot:step message-history-order
--- pibot:compatible
+-- b4drobot:step message-history-order
+-- b4drobot:compatible
 -- Keep conversation history in execution-turn order when queued runs wait behind an active turn
 -- (e.g. a user follow-up sent while an approval card is pending, or multiple @mentions in a group).
 -- Columns are nullable with NULL defaults so older builds can still read and write messages safely,

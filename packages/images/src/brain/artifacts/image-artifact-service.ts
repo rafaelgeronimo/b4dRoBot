@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
-import type { LocalService, RunQueue, ToolRunContext } from "@pibot/brain/kit";
-import { activeGroup, authorizationSnapshot, readManagedImage } from "@pibot/brain/kit";
-import { ExecError } from "@pibot/execution";
+import type { LocalService, RunQueue, ToolRunContext } from "@b4drobot/brain/kit";
+import { activeGroup, authorizationSnapshot, readManagedImage } from "@b4drobot/brain/kit";
+import { ExecError } from "@b4drobot/execution";
 import {
   ImageDeliverySchema,
   type ImageOperation,
   type MethodParams,
   RpcError,
-} from "@pibot/images-contract/full";
+} from "@b4drobot/images-contract/full";
 import {
   BotsRepo,
   ConversationsRepo,
   ImageArtifactsRepo,
   MessagesRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { imageDeliveryText } from "../run/image-delivery-text.ts";
 import { ImageWorkspaceExporter } from "../workspace/image-workspace-exporter.ts";
 

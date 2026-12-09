@@ -18,7 +18,7 @@ try {
   )
     throw new Error("Only a single read-only SELECT/WITH/EXPLAIN SELECT query is allowed.");
   const dir = await testDataDirectory(values.data);
-  const db = new DatabaseSync(join(dir, "pibot.db"), { readOnly: true, allowExtension: false });
+  const db = new DatabaseSync(join(dir, "b4drobot.db"), { readOnly: true, allowExtension: false });
   try {
     db.exec("PRAGMA query_only=ON; PRAGMA trusted_schema=OFF;");
     const statement = db.prepare(sql);

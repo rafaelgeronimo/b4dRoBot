@@ -9,7 +9,7 @@ import { unzipInto } from "./bundled-git-unzip.ts";
  * Windows builds ship MinGit as one verified zip (resources/bin/mingit), not as an unpacked tree:
  * the ~190 executables and DLLs of the tree made the installer write and Defender scan each one,
  * which took a Windows install from 47 s to 108–143 s. The zip is unpacked once, on first need,
- * into Pi Bot's own per-user cache: %LOCALAPPDATA%\Pi Bot\runtimes\mingit\<version>-<digest>.
+ * into b4dRoBot's own per-user cache: %LOCALAPPDATA%\b4dRoBot\runtimes\mingit\<version>-<digest>.
  * Local, not the roaming data folder, so ~100 MB of binaries never travel with a roaming profile;
  * and keyed by digest, so every installed version and data folder shares one copy.
  */
@@ -25,7 +25,7 @@ const MANIFEST = z.strictObject({
     .max(200 * 1024 * 1024),
 });
 type Manifest = z.infer<typeof MANIFEST>;
-const MARKER = ".pibot-mingit.json";
+const MARKER = ".b4drobot-mingit.json";
 // Long enough for a loaded VM with Defender scanning every write; a lock older than this is dead.
 const EXTRACT_DEADLINE_MS = 5 * 60_000;
 const STALE_LOCK_MS = 10 * 60_000;
@@ -64,7 +64,7 @@ export function bundledGit(
   }
   const home = win32.join(
     local,
-    "Pi Bot",
+    "b4dRoBot",
     "runtimes",
     "mingit",
     `${manifest.version}-${manifest.sha256.slice(0, 12)}`,

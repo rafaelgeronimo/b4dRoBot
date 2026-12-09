@@ -1,4 +1,4 @@
--- pibot:step memory-search
+-- b4drobot:step memory-search
 -- Keep the external-content column identical to the normalized query representation.
 DROP TRIGGER memory_fts_insert;
 DROP TRIGGER memory_fts_delete;

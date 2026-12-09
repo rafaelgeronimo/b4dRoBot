@@ -6,21 +6,21 @@
 #   bash tools/dev/eval-ab.sh --reinstall  # 改动前那份代码重新 pnpm install
 #   bash tools/dev/eval-ab.sh --skip-after # 只跑改动前
 #
-# 需要环境变量 PIBOT_EVAL_API_KEY。密钥不进命令行、不进日志。
+# 需要环境变量 B4DROBOT_EVAL_API_KEY。密钥不进命令行、不进日志。
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-BEFORE_DIR=${PIBOT_EVAL_BEFORE_DIR:-/private/tmp/pibot-before}
-RESULTS=${PIBOT_EVAL_RESULTS:-/private/tmp/eval-results}
-AFTER_DATA=${PIBOT_EVAL_AFTER_DATA:-/private/tmp/eval-after}
-BEFORE_DATA=${PIBOT_EVAL_BEFORE_DATA:-/private/tmp/eval-before}
-SUITE=${PIBOT_EVAL_SUITE:-tools/dev/eval-suite.json}
-MODEL=${PIBOT_EVAL_MODEL:-deepseek/deepseek-v4.1-flash-1017}
-BASE_URL=${PIBOT_EVAL_BASE_URL:-https://openrouter.ai/api/v1}
-API_TYPE=${PIBOT_EVAL_API:-openai-completions}
-TIMEOUT=${PIBOT_EVAL_TIMEOUT:-180}
+BEFORE_DIR=${B4DROBOT_EVAL_BEFORE_DIR:-/private/tmp/b4drobot-before}
+RESULTS=${B4DROBOT_EVAL_RESULTS:-/private/tmp/eval-results}
+AFTER_DATA=${B4DROBOT_EVAL_AFTER_DATA:-/private/tmp/eval-after}
+BEFORE_DATA=${B4DROBOT_EVAL_BEFORE_DATA:-/private/tmp/eval-before}
+SUITE=${B4DROBOT_EVAL_SUITE:-tools/dev/eval-suite.json}
+MODEL=${B4DROBOT_EVAL_MODEL:-deepseek/deepseek-v4.1-flash-1017}
+BASE_URL=${B4DROBOT_EVAL_BASE_URL:-https://openrouter.ai/api/v1}
+API_TYPE=${B4DROBOT_EVAL_API:-openai-completions}
+TIMEOUT=${B4DROBOT_EVAL_TIMEOUT:-180}
 # Commit used as "before" (default HEAD, i.e. working tree vs last commit).
-BEFORE_REF=${PIBOT_EVAL_BEFORE_REF:-HEAD}
+BEFORE_REF=${B4DROBOT_EVAL_BEFORE_REF:-HEAD}
 
 SKIP_AFTER=0
 SKIP_BEFORE=0
@@ -43,12 +43,12 @@ for arg in "$@"; do
   esac
 done
 
-KEY=${PIBOT_EVAL_API_KEY:-}
+KEY=${B4DROBOT_EVAL_API_KEY:-}
 if [ -z "$KEY" ]; then
-  echo "缺少密钥：先 export PIBOT_EVAL_API_KEY=..." >&2
+  echo "缺少密钥：先 export B4DROBOT_EVAL_API_KEY=..." >&2
   exit 1
 fi
-export PIBOT_EVAL_API_KEY="$KEY"
+export B4DROBOT_EVAL_API_KEY="$KEY"
 
 # 删除前统一校验：下面每个目录都能被环境变量覆盖，写错一次就找不回来了。
 assert_safe_to_delete() {
@@ -162,7 +162,7 @@ if [ "$SKIP_BEFORE" = 0 ]; then
     if [ "$REINSTALL" = 1 ] || [ ! -d "$BEFORE_DIR/node_modules" ] ||
       [ ! -d "$BEFORE_DIR/apps/desktop/node_modules" ]; then
       echo "== 在改动前那份代码里装依赖（不带密钥：依赖的安装脚本会读到环境变量）"
-      ( cd "$BEFORE_DIR" && env -u PIBOT_EVAL_API_KEY -u OPENROUTER_API_KEY -u PIBOT_API_KEY pnpm install )
+      ( cd "$BEFORE_DIR" && env -u B4DROBOT_EVAL_API_KEY -u OPENROUTER_API_KEY -u B4DROBOT_API_KEY pnpm install )
     fi
     run_group "$BEFORE_DIR" before "$BEFORE_DATA"
     BEFORE_CODE=$GROUP_CODE

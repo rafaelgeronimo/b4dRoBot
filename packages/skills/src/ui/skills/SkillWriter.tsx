@@ -1,5 +1,5 @@
-import { useAction, useRpc, useT, useWorkspace } from "@pibot/renderer-kit";
-import type { SkillDocument, SkillFileChange } from "@pibot/skills-contract/full";
+import { useAction, useRpc, useT, useWorkspace } from "@b4drobot/renderer-kit";
+import type { SkillDocument, SkillFileChange } from "@b4drobot/skills-contract/full";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { skillError } from "./presentation.ts";
 import { SkillEditor } from "./SkillEditor.tsx";
@@ -31,7 +31,7 @@ export function SkillWriter({
   const attempt = useRef<{ key: string; requestId: string } | undefined>(undefined);
   const [copyFailed, setCopyFailed] = useState<{ saved: string; bot: string }>();
   useEffect(() => busy(task.busy), [busy, task.busy]);
-  const botName = (id: string | undefined) => bots.find((bot) => bot.id === id)?.name ?? "Pi";
+  const botName = (id: string | undefined) => bots.find((bot) => bot.id === id)?.name ?? "RoBot";
   const active = bots.filter((bot) => !bot.archivedAt);
   const keeper = (active.find((bot) => bot.isMain) ?? active[0])?.id;
   const save = async (document: SkillDocument, files?: SkillFileChange[]) => {

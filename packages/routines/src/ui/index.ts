@@ -1,7 +1,7 @@
 /**
  * Routines, UI entry: the routines page, the task editor, proposal cards, the run
  * timeline and the pieces other pages embed (Bot profile list, topic label, inbox and settings
- * sections). It uses the app shell only through `@pibot/renderer-kit`; what it borrows from other
+ * sections). It uses the app shell only through `@b4drobot/renderer-kit`; what it borrows from other
  * parts of the app comes in through `RoutinesUiProvider` (see `shell/ports.tsx`).
  */
 export { BotRoutines, RoutineTopicLabel, RoutineTopicLabelProvider } from "./bot/BotRoutines.tsx";

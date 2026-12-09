@@ -9,7 +9,7 @@ import type {
   ConnectorNetworkApproval,
   ConnectorTool,
   PluginInstallation,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import type {
   ConnectorCallInput,
   ConnectorDiscoverInput,

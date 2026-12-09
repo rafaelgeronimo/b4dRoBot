@@ -8,7 +8,7 @@ export interface IdentityProof {
   signature: string;
 }
 const challenge = (binding: Uint8Array, name: string) =>
-  concat(utf8("pibot-pair-identity-v1:"), binding, utf8(name));
+  concat(utf8("b4drobot-pair-identity-v1:"), binding, utf8(name));
 export function identityProof(
   keys: EndpointKeys,
   channel: NoiseChannel,

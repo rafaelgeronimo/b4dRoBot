@@ -1,6 +1,6 @@
 import { isAbsolute } from "node:path";
-import type { LocalToolCall } from "@pibot/agent";
-import { isSharedTempItem, type SandboxBlock } from "@pibot/execution";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { isSharedTempItem, type SandboxBlock } from "@b4drobot/execution";
 import {
   applyWindowsCommandConsent,
   applyYolo,
@@ -9,9 +9,9 @@ import {
   WINDOWS_READ_ONLY,
   WINDOWS_REQUIRES_APPROVAL,
   YOLO_NOT_COVERED,
-} from "@pibot/policy";
-import type { ApprovalFact } from "@pibot/protocol-base";
-import { SettingsRepo } from "@pibot/storage";
+} from "@b4drobot/policy";
+import type { ApprovalFact } from "@b4drobot/protocol-base";
+import { SettingsRepo } from "@b4drobot/storage";
 import { auditAutoAllow } from "../../core/auto-allow.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runYolo } from "../../core/yolo.ts";
@@ -44,10 +44,10 @@ function requestedFacts(call: LocalToolCall, result: PolicyResult): ApprovalFact
 
 /**
  * An external agent runs its own tools, but whenever it asks first
- * (`session/request_permission`) the answer goes through Pi Bot's ordinary gate. The action is
- * judged as the Pi Bot tool it resembles (a command as `run_command`, an edit as `write_file`,
+ * (`session/request_permission`) the answer goes through b4dRoBot's ordinary gate. The action is
+ * judged as the b4dRoBot tool it resembles (a command as `run_command`, an edit as `write_file`,
  * …), so the Bot's permission levels, remembered grants, YOLO limits, danger rules, the card and
- * the audit are exactly those of a Pi Bot Bot doing the same thing. Pi Bot only answers: the
+ * the audit are exactly those of a b4dRoBot Bot doing the same thing. b4dRoBot only answers: the
  * agent performs the action itself, inside the agent's outer sandbox (none on Windows).
  */
 export async function authorizeDelegatedAction(
@@ -189,10 +189,10 @@ function agentAllows(host: string, allowlist: readonly string[]) {
 }
 
 /**
- * What a command reaches that a sandboxed agent's own terminal cannot, as Pi Bot's own command
+ * What a command reaches that a sandboxed agent's own terminal cannot, as b4dRoBot's own command
  * policy sees it: files outside the agent's folders, and websites outside the network allowlist
  * its sandbox was launched with. That sandbox is fixed at launch, so allowing the agent's request
- * would only let it fail; Pi Bot runs such a command itself instead (owner 2026-12-02). Both are
+ * would only let it fail; b4dRoBot runs such a command itself instead (owner 2026-12-02). Both are
  * empty when the command stays inside or policy refuses it outright. A command whose websites
  * are unknown is not counted: there is nothing to name on a card or to limit the run to.
  */
@@ -230,16 +230,16 @@ export async function delegatedWriteOutside(
   return result.decision !== "deny" && !!result.path && !result.path.root;
 }
 
-/** How Pi Bot reruns an agent's command its sandbox refused: outside it, or with these writes. */
+/** How b4dRoBot reruns an agent's command its sandbox refused: outside it, or with these writes. */
 export type DelegatedRerun = { outsideSandbox: true } | { writePaths: string[] };
 
 /**
  * A sandboxed agent's own command that its sandbox refused while it ran. That sandbox is fixed at
- * launch and never widens, so (owner 2026-12-05) Pi Bot shows the block in the chat as it does
+ * launch and never widens, so (owner 2026-12-05) b4dRoBot shows the block in the chat as it does
  * after a blocked command of its own Bots, and records it for exactly this command and folder in
- * this run, so that Pi Bot's own rerun of the command (`rerun`) can offer the card a person
+ * this run, so that b4dRoBot's own rerun of the command (`rerun`) can offer the card a person
  * confirms for that one run. No rerun when policy refuses the command, the block touches what
- * stays closed even outside the sandbox (Pi Bot's data, other Bots, protected stores), the strict
+ * stays closed even outside the sandbox (b4dRoBot's data, other Bots, protected stores), the strict
  * sandbox setting is on, or this platform has no run outside the sandbox (Windows runs agents
  * unisolated). `noticed`: the chat already shows the block.
  */
@@ -252,7 +252,7 @@ export async function recordDelegatedSandboxBlock(
 ): Promise<{
   noticed: boolean;
   rerun?: DelegatedRerun;
-  /** How Pi Bot's run ended, shown on the agent's step beside its block. */
+  /** How b4dRoBot's run ended, shown on the agent's step beside its block. */
   finish?: (outcome: "done" | "failed" | "refused") => void;
 }> {
   const command = call.input.command;
@@ -272,7 +272,7 @@ export async function recordDelegatedSandboxBlock(
   const finish = (outcome: "done" | "failed" | "refused") =>
     markSandboxRerun(local, context, { command, cwd }, prepared.cwd, outcome);
   // A temp file the command's tool dropped into a temp folder shared with other runs (Apple's
-  // diff in /tmp, a sibling of Pi Bot's own temp folders) cannot be opened on its own. Beside
+  // diff in /tmp, a sibling of b4dRoBot's own temp folders) cannot be opened on its own. Beside
   // writes the person can allow it must not turn the rerun into a run outside the sandbox; alone
   // it stays a plain refusal, offered that way.
   const routed = block.items.filter((item) => !isSharedTempItem(item));
@@ -283,7 +283,7 @@ export async function recordDelegatedSandboxBlock(
     return { noticed, rerun: { outsideSandbox: true }, finish };
   if (block.kinds.includes("protected_path") || block.kinds.includes("protected_read"))
     return { noticed };
-  // Only writes outside the agent's folders: Pi Bot's own outside-write card names each path.
+  // Only writes outside the agent's folders: b4dRoBot's own outside-write card names each path.
   // Device and process paths are never a place to open (policy cannot even resolve /dev/fd/N).
   const writes = block.items
     .filter(
@@ -299,7 +299,7 @@ export async function recordDelegatedSandboxBlock(
 }
 
 /**
- * An agent request Pi Bot cannot map to one of its tools (mode switches, the agent's own MCP
+ * An agent request b4dRoBot cannot map to one of its tools (mode switches, the agent's own MCP
  * tools, unknown kinds) always asks a person: there is no policy to judge it by, so neither a
  * remembered grant nor YOLO answers it.
  */
@@ -358,8 +358,8 @@ export async function askForUnmappedAction(
 
 /**
  * A run shows one pending card at a time (the approvals table allows one per run and topic), and
- * Pi Bot's own steps wait for theirs in this run's approval queue. An agent's request waits in the
- * same queue: asked while another card of the run was open (Pi Bot's offer to rerun the agent's
+ * b4dRoBot's own steps wait for theirs in this run's approval queue. An agent's request waits in the
+ * same queue: asked while another card of the run was open (b4dRoBot's offer to rerun the agent's
  * blocked command), creating its card failed and the request was refused without one.
  */
 function queuedCard<T>(local: LocalService, scope: ToolRunContext, card: () => Promise<T>) {

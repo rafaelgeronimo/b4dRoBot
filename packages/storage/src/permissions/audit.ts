@@ -10,8 +10,8 @@ import {
   IdSchema,
   type RunOriginRecord,
   RunOriginSchema,
-} from "@pibot/protocol-base";
-import type { Redactor } from "@pibot/secrets";
+} from "@b4drobot/protocol-base";
+import type { Redactor } from "@b4drobot/secrets";
 import { readPage } from "../database/paging.ts";
 import { auditCounts, auditGroupSql, auditKindSql } from "./audit-counts.ts";
 

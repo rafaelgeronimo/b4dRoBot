@@ -1,7 +1,7 @@
-import { interruptedMessage } from "@pibot/client-core";
-import { type Message, RpcError, RpcErrorCodes } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { interruptedMessage } from "@b4drobot/client-core";
+import { type Message, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { requirePeer } from "../../settings/operations.ts";
 import styles from "../chat.module.css";

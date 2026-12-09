@@ -1,4 +1,4 @@
-import type { OfficeStructureItem } from "@pibot/protocol-base/office-content";
+import type { OfficeStructureItem } from "@b4drobot/protocol-base/office-content";
 import {
   DOC_REL,
   OfficePackage,

@@ -1,13 +1,13 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { SessionEvent } from "@pibot/agent";
+import type { SessionEvent } from "@b4drobot/agent";
 import type {
   AgentErrorCode,
   KernelEvents,
   KernelMethods,
   Message,
   Peer,
-} from "@pibot/protocol-base";
-import { ChatAdditionsRepo, MessagesRepo, RunsRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ChatAdditionsRepo, MessagesRepo, RunsRepo, transaction } from "@b4drobot/storage";
 import type { BrainRedactor } from "../../core/privacy.ts";
 import type { ChatRun } from "../../runtime/queue/chat-run.ts";
 
@@ -311,12 +311,12 @@ export class ChatReplies {
     reason: string;
     summary: string;
     groupPlanId?: string;
-    stall?: import("@pibot/protocol-base").ExecutionStall;
+    stall?: import("@b4drobot/protocol-base").ExecutionStall;
     observation?: "promised_without_tools" | "compaction_no_progress";
     /** What the run was reading when it stopped; already redacted and capped by the caller. */
     reads?: string;
-    question?: import("@pibot/protocol-base").UserQuestion;
-    groupDecision?: import("@pibot/protocol-base").GroupDecisionCategory;
+    question?: import("@b4drobot/protocol-base").UserQuestion;
+    groupDecision?: import("@b4drobot/protocol-base").GroupDecisionCategory;
   }) {
     const message = this.messages.get(this.current);
     if (!message) return;

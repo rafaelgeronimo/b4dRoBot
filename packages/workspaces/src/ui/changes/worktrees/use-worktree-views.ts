@@ -1,4 +1,4 @@
-import type { ChangesTarget, WorktreeView } from "@pibot/workspaces-contract/full";
+import type { ChangesTarget, WorktreeView } from "@b4drobot/workspaces-contract/full";
 import { useEffect, useRef, useState } from "react";
 import type { ManagedResourcesApi } from "./managed-resource-api.ts";
 import { managedResourceErrorKey } from "./managed-resource-errors.ts";

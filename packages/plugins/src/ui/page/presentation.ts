@@ -1,4 +1,4 @@
-import type { BuiltinApp, Connector, PluginInstallation } from "@pibot/plugins-contract/full";
+import type { BuiltinApp, Connector, PluginInstallation } from "@b4drobot/plugins-contract/full";
 import { type OperationRow, operationPending } from "../shell/operations.ts";
 
 /** Only the service's trusted app ID selects a catalog translation. Custom names remain intact. */

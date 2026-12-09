@@ -1,18 +1,18 @@
-import { toolEffectClass } from "@pibot/agent";
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
+import { toolEffectClass } from "@b4drobot/agent";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   auditText,
   collaborationAuditFields,
   GroupToolError,
-} from "@pibot/brain/orchestration-kit";
+} from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupTask,
   IdSchema,
   type KernelMethodParams,
   RpcError,
   type Run,
-} from "@pibot/protocol-base";
-import { BotsRepo, ExecutionRepo, MessagesRepo, transaction } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { BotsRepo, ExecutionRepo, MessagesRepo, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 import { annotateResearchResult } from "./group-reply-citations.ts";
 import type { GroupService } from "./group-service.ts";

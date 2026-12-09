@@ -1,5 +1,5 @@
-import type { ChannelAccount, ChannelPairing, ChannelPerson } from "@pibot/channels-contract";
-import type { createTranslator } from "@pibot/i18n";
+import type { ChannelAccount, ChannelPairing, ChannelPerson } from "@b4drobot/channels-contract";
+import type { createTranslator } from "@b4drobot/i18n";
 
 type Translator = ReturnType<typeof createTranslator>;
 type NameRecord = Pick<ChannelPerson | ChannelPairing, "displayName" | "nameUnresolved">;

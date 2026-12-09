@@ -1,4 +1,4 @@
-import type { ChangesDiff } from "@pibot/protocol";
+import type { ChangesDiff } from "@b4drobot/protocol";
 
 export type DiffRow =
   | { type: "gap"; key: string; from: number; count: number }

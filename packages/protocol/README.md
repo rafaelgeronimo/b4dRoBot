@@ -1,4 +1,4 @@
-# @pibot/protocol
+# @b4drobot/protocol
 
 纯 TypeScript / Node 包，不依赖 Electron。zod 精确版本为 `4.6.5`。
 
@@ -8,7 +8,7 @@
 `HostMethods` 包含 10 个 brain → main 方法（含附件的 image/pdf/open）；只用在独立 host Port，不能给 renderer 注册这套表。
 
 ```ts
-import { createPeer, EventBuffer, Events, Methods } from "@pibot/protocol";
+import { createPeer, EventBuffer, Events, Methods } from "@b4drobot/protocol";
 
 // 保留在 brain 生命周期里，换 Port 时仍传入同一个 buffer。
 const eventBuffer = new EventBuffer(Events);

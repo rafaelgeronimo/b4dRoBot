@@ -1,6 +1,6 @@
-import { useT } from "@pibot/renderer-kit";
-import type { SkillContract } from "@pibot/skills-contract/full";
-import { Switch } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import type { SkillContract } from "@b4drobot/skills-contract/full";
+import { Switch } from "@b4drobot/ui";
 import { EditorRow, EditorSection, type InvalidField } from "./WorkflowEditorParts.tsx";
 import styles from "./workflow.module.css";
 

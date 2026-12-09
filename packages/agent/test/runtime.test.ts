@@ -6,10 +6,10 @@ import { syncBuiltinESMExports } from "node:module";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createRedactor } from "@b4drobot/secrets";
 import type { Api, AssistantMessage, Model } from "@earendil-works/pi-ai";
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import type { AgentSession, ModelRuntime } from "@earendil-works/pi-coding-agent";
-import { createRedactor } from "@pibot/secrets";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentRuntime,
@@ -19,7 +19,7 @@ import type {
 } from "../src/core/types.ts";
 import { AgentError, createAgentRuntime, mapAgentError } from "../src/index.ts";
 
-const root = fs.mkdtempSync(join(tmpdir(), "pibot-t7-"));
+const root = fs.mkdtempSync(join(tmpdir(), "b4drobot-t7-"));
 const home = join(root, "home");
 const dataDir = join(root, "data");
 const foreignPi = join(home, ".pi");
@@ -125,7 +125,7 @@ function options(model = { provider: "ollama", id: "fake-model" }): OpenSessionO
     sessionDir: join(dataDir, "bots", "test", "sessions"),
     model,
     thinkingLevel: "off",
-    systemPrompt: "Pi Bot test prompt",
+    systemPrompt: "b4dRoBot test prompt",
   };
 }
 async function open(opts = options()) {
@@ -351,7 +351,7 @@ describe("real pi SDK isolation", () => {
     expect(actual?.agent.state.tools).toEqual([]);
     expect(actual?.agent.state.systemPrompt).toBe(
       // pi writes the cwd section with forward slashes on Windows (system-prompt.js).
-      `Pi Bot test prompt\n\n<cwd>\n${options().homeDir.replaceAll("\\", "/")}\n</cwd>`,
+      `b4dRoBot test prompt\n\n<cwd>\n${options().homeDir.replaceAll("\\", "/")}\n</cwd>`,
     );
     expect(actual?.settingsManager.getEnableAnalytics()).toBe(false);
     const file = session.sessionFile;

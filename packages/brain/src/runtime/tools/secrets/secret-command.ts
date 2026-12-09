@@ -1,5 +1,5 @@
-import type { PolicyResult, SecretUsePolicyInput } from "@pibot/policy";
-import { secretUsePolicy } from "@pibot/policy";
+import type { PolicyResult, SecretUsePolicyInput } from "@b4drobot/policy";
+import { secretUsePolicy } from "@b4drobot/policy";
 import type { ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 import type { SecretUse } from "../../credentials/port.ts";

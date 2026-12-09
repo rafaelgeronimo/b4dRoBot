@@ -1,4 +1,4 @@
-import { UserQuestionPauseSchema } from "@pibot/protocol-base";
+import { UserQuestionPauseSchema } from "@b4drobot/protocol-base";
 import { MessagesRepo } from "../workspace/repositories.ts";
 import type { InboxSource } from "./inbox.ts";
 import { routineQuestionOriginSql } from "./question-origin.ts";

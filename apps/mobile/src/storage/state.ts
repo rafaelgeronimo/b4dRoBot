@@ -1,4 +1,4 @@
-import { type GroupEvidenceExport, GroupEvidenceExportSchema } from "@pibot/protocol";
+import { type GroupEvidenceExport, GroupEvidenceExportSchema } from "@b4drobot/protocol";
 import { z } from "zod";
 import {
   MESSAGE_FILE_BYTES,

@@ -2,7 +2,7 @@ import type {
   ComputerFailure,
   HostComputerParams,
   HostComputerResults,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { screenshot } from "../actions/capture.ts";
 import { createFrameRegistry } from "../actions/frames.ts";
 import type { ImageCodec } from "../actions/image.ts";

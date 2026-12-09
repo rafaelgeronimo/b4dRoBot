@@ -10,7 +10,7 @@
 下面保留对锁定版本声明和行为的核实结论。正式封装与接入说明见文末。
 
 ```sh
-pnpm --filter @pibot/agent probe
+pnpm --filter @b4drobot/agent probe
 ```
 
 probe 用 Node 的 TypeScript 类型擦除执行，无额外执行器依赖。脚本单独纳入本包
@@ -60,8 +60,8 @@ probe 的 `textDelta()` 通过实际 `AgentSessionEvent` 类型检查。`prompt(
 |---|---|
 | P1：只用 SDK | 动态导入 npm 公共入口，调用 createAgentSession；不启动 pi CLI。probe 拦截全部 Node 子进程入口，调用尝试为 0 |
 | P2：不碰用户 `.pi` | 显式 cwd / agentDir，内存 credentials、`modelsPath: null`、内存 settings、显式 sessionManager、静态 ResourceLoader；在导入前覆盖 HOME / USERPROFILE。`PI_CODING_AGENT_DIR` 也显式指向独立 agentDir，防止内部辅助路径回退。不要继承用户的 `PI_CODING_AGENT_DIR` / `PI_CODING_AGENT_SESSION_DIR` |
-| P3：凭据归 Pi Bot | 公开 `CreateModelRuntimeOptions.credentials` 是 CredentialStore（read/list/modify/delete）。封装可使用 Pi Bot 自己的字面值内存实现；probe 已验证，不读文件、不做配置表达式解析。也可使用 pi-ai 公共 `InMemoryCredentialStore`，届时应在 agent 包显式增加精确依赖，不能依赖 pnpm 隐式提升 |
-| P4：模型归 Pi Bot | ModelRuntime 内存配置 + 可选 ModelRegistry facade。注册 config **不带 apiKey**，由 `setRuntimeApiKey` 注入已校验字面 Key；这是旧 `authStorage.set` 的等效替代。probe 验证自定义模型可列出、只返回配置的厂商；取消 Key 后不可用 |
+| P3：凭据归 b4dRoBot | 公开 `CreateModelRuntimeOptions.credentials` 是 CredentialStore（read/list/modify/delete）。封装可使用 b4dRoBot 自己的字面值内存实现；probe 已验证，不读文件、不做配置表达式解析。也可使用 pi-ai 公共 `InMemoryCredentialStore`，届时应在 agent 包显式增加精确依赖，不能依赖 pnpm 隐式提升 |
+| P4：模型归 b4dRoBot | ModelRuntime 内存配置 + 可选 ModelRegistry facade。注册 config **不带 apiKey**，由 `setRuntimeApiKey` 注入已校验字面 Key；这是旧 `authStorage.set` 的等效替代。probe 验证自定义模型可列出、只返回配置的厂商；取消 Key 后不可用 |
 | P5：拒绝 `!` | 输入和存储仍须拒绝首字符 `!`。内部 AuthStorage.read、注册厂商 apiKey、厂商/模型 headers 均可能进入配置解析器，不能绕过校验。`!` 的执行路径只读源码确认，probe 没有执行任何命令。请求头还要将字面 `$` 编码成 `$$` 再交给 pi，避免模板替换；probe 验证了这个往返 |
 | P6：设置不落盘、关遥测 | SettingsManager.inMemory + `enableAnalytics: false`（1.7.0 已删除安装遥测），再设 `PI_OFFLINE=1`；`PI_TELEMETRY=0` 留作对旧版本的防护，agentDir 保持空目录。无需要自动上报的功能；不注入外部 telemetryContext |
 | P7：会话目录 | create(botHome, sessionDir)、open(file, 同一 sessionDir)；不要使用默认目录。probe 的 JSONL header、创建和重开路径都只在独立 bots/probe/sessions；聊天检查采用 inMemory，不写会话 |
@@ -81,7 +81,7 @@ probe 的 `textDelta()` 通过实际 `AgentSessionEvent` 类型检查。`prompt(
 1. 请求 `getAuth(..., { apiKey })` 覆盖。
 2. `setRuntimeApiKey` 的字面内存覆盖。
 3. 注入 CredentialStore 的已存凭据；OAuth 凭据走对应 handler / 必要时刷新。
-4. 注册 config / models.json 的配置 Key（Pi Bot 不使用这个存 Key）。
+4. 注册 config / models.json 的配置 Key（b4dRoBot 不使用这个存 Key）。
 5. 厂商的环境变量或云认证来源；普通 Key 厂商采用第一个非空环境值。
 
 probe 验证 OpenAI 的 request → runtime → stored → environment。源码另行确认：存储凭据类型不匹配或 OAuth 刷新失败时不会悄悄回退环境。
@@ -197,7 +197,7 @@ probe 分两阶段，**导入 pi 前**将 HOME、USERPROFILE 和应用配置路�
 
 ## 正式封装
 
-公共入口 `@pibot/agent` 导出 `createAgentRuntime`、`listProviderCatalog`、
+公共入口 `@b4drobot/agent` 导出 `createAgentRuntime`、`listProviderCatalog`、
 `sanitizeBrainEnv`、`BRAIN_AUTH_ENV_NAMES`、`mapAgentError`、`AgentError` 和接口类型。
 不依赖 store 或 Electron，不暴露 pi 会话、工具或运行时修改入口。
 
@@ -220,7 +220,7 @@ try {
   `getApiKey` 只在测试连接、打开聊天会话和每次 prompt 前读取当前厂商，不在模型列表中调用。
   每次列模型、建会话、测试厂商都会新建隔离运行时；已有会话每次 prompt 也刷新所选厂商 Key。
 - brain 应在其他初始化之前调用 **`sanitizeBrainEnv(process.env, dataDir)`**。
-  第二个参数可省略，但此时必须已有 `PIBOT_DATA_DIR`；不从 store 计算目录，不回退用户的 pi 路径。
+  第二个参数可省略，但此时必须已有 `B4DROBOT_DATA_DIR`；不从 store 计算目录，不回退用户的 pi 路径。
   agent 自身也在动态导入 coding-agent 前清理环境。这个包必须只在 brain 进程使用，
   不能在要保留原始环境用于导入检测的 main 进程创建 runtime。
 - `CustomProviderConfig` 无 `apiKey`，id 必填；通过注入函数取配置和 Key。
@@ -236,7 +236,7 @@ try {
   再用公开 native registration 保留该 provider 的模型/流函数，替换为字面值认证，
   native auth 直接接收已校验的原始 header，不经过表达式解析。
   因 1.1.0 的 HTTP 客户端要求非空 Key，无 Key 的本机服务使用内存占位值
-  `pibot-keyless`；OpenAI/Anthropic 的认证头用 null 抑制，用户显式请求头优先。
+  `b4drobot-keyless`；OpenAI/Anthropic 的认证头用 null 抑制，用户显式请求头优先。
   真实 OpenAI 兼容客户端的假 SSE 测试确认无 Key 时不会发送 Authorization，
   注入 `$literal-api-key` 时按字面发送，header `$OPENAI_API_KEY` 不被展开。
 - session 路径必须为传入 dataDir 下的 `bots/<botId>/home`、`bots/<botId>/sessions`；
@@ -261,7 +261,7 @@ HTTP 请求与 SSE 客户端均用测试替身或 fetch stub。probe 继续作�
 
 OpenSessionOptions.localTools 注入自有 LocalToolPorts，六工具/审批/执行状态由 brain 提供；有端口时 noTools:builtin，无端口保留首版的 all。extensions/load.ts 在 sanitize 后动态导入，按既定决定只调用 DefaultResourceLoader 的私有 loadExtensionFactories，核 errors/三扩展身份/policy handler 后交 static ResourceLoader，显式 bindExtensions({})，不 reload/扫描。
 
-pibot-tools 以 sequential 注册并消费绑定 ID/工具/参数的单次许可；pibot-policy 为唯一 tool_call 闸门；pibot-activity 处理执行事件与结果脱敏。1.1.0 的未知工具/参数错误/阻止会跳过 tool_result，额外 message_end 钩子在 JSONL 保存前净化 toolResult 错误，避免完整参数正文回显。此节覆盖上表首版的生产接入方式，P10 仍是历史探路结论。十分钟等待/取消已实测；安装包、Electron/系统隔离未在本任务验收。
+b4drobot-tools 以 sequential 注册并消费绑定 ID/工具/参数的单次许可；b4drobot-policy 为唯一 tool_call 闸门；b4drobot-activity 处理执行事件与结果脱敏。1.1.0 的未知工具/参数错误/阻止会跳过 tool_result，额外 message_end 钩子在 JSONL 保存前净化 toolResult 错误，避免完整参数正文回显。此节覆盖上表首版的生产接入方式，P10 仍是历史探路结论。十分钟等待/取消已实测；安装包、Electron/系统隔离未在本任务验收。
 
 ## 第二轮摸底（2026-10-10）
 
@@ -283,7 +283,7 @@ pibot-tools 以 sequential 注册并消费绑定 ID/工具/参数的单次许可
   私有 AuthStorage 或 `dist/auth/oauth/*` 导入。登录通过 `runtime.login` 或
   `runtime.getProvider(id)!.auth.oauth!.login`，后者由调用方负责保存凭据和刷新目录快照。
 - 唯一私有桥仍是 `DefaultResourceLoader.loadExtensionFactories(runtime)`；
-  钩子探针仅沿用此桥及三个 `pibot-*` 内存工厂身份，没有 `reload()` 或磁盘发现。
+  钩子探针仅沿用此桥及三个 `b4drobot-*` 内存工厂身份，没有 `reload()` 或磁盘发现。
   后续接入将钩子和新工具装进现有受控工厂，继续检查身份、错误和 policy handler。
 
 ### 订阅 OAuth：入口、交互和令牌
@@ -291,7 +291,7 @@ pibot-tools 以 sequential 注册并消费绑定 ID/工具/参数的单次许可
 公开调用：
 
 ```ts
-await runtime.login(providerId, "oauth", interaction, { agentName: "Pi Bot" });
+await runtime.login(providerId, "oauth", interaction, { agentName: "b4dRoBot" });
 await runtime.logout(providerId, { signal });
 await runtime.getAuth(providerId, { signal, minOAuthValidityMs: 5 * 60_000 });
 ```
@@ -319,7 +319,7 @@ Copilot 设备期限由响应 `expires_in` 决定，SDK 首次轮询先等待；
 
 Anthropic state 为 PKCE verifier；Codex 为独立随机 16 字节十六进制串。
 SDK listener 严格校验 state、路由和 GET；成功回调用单次 claim 防重放。
-**手工输入只有在带 state 时才校验**，裸 code 也被 SDK 接受；Pi Bot 应从 auth_url 捕获
+**手工输入只有在带 state 时才校验**，裸 code 也被 SDK 接受；b4dRoBot 应从 auth_url 捕获
 本轮 state，要求完整 redirect URL 或 `code#state`，自己拒绝缺失/错误 state 后再交 SDK。
 不要记录授权 URL、code、verifier、device code、access/refresh、JWT/accountId 或原始错误 body。
 
@@ -336,7 +336,7 @@ Copilot 登录会读取模型目录，对 `unconfigured` 模型还可能 POST `/
 自动启用模型；探针的合成目录全部为 enabled，**未触发此写入**。
 接入时须说明外部账户影响并纳入审计，不能把登录当作纯只读请求。
 Copilot token 派生的 baseUrl、Enterprise domain、verification URI 都是边界输入，
-需要 schema、协议/host 约束；SDK 只保证验证码 URI 为 http(s)，不自动满足 Pi Bot 的接收方边界。
+需要 schema、协议/host 约束；SDK 只保证验证码 URI 为 http(s)，不自动满足 b4dRoBot 的接收方边界。
 
 ### 自有 CredentialStore、加密与刷新锁
 
@@ -423,7 +423,7 @@ OAuth 保留对应 oauth handler，不能像首版统一替换为禁用的 apiKe
 ```ts
 pi.on("context", (event, ctx) => ({ messages: assemble(event.messages) }));
 pi.on("before_agent_start", (event, ctx) => {
-  event.systemPromptOptions.sections.pibot_memory = redactedMemory;
+  event.systemPromptOptions.sections.b4drobot_memory = redactedMemory;
 });
 ```
 
@@ -443,7 +443,7 @@ pi.on("before_agent_start", (event, ctx) => {
   使用 brain 注入的本轮 signal，工具 execute 另有自己的 signal。SDK 会捕获 hook 错误并继续，
   必需身份/权限上下文的准备失败要由外层阻止 prompt，不能仅 throw hook 假定整轮终止。
 - `pi.on(...)` 返回取消函数；session.subscribe 同样退订。协作/记忆工具用 registerTool，
-  不开内置 bash/read/MCP、不绕 `pibot-policy`；ask 记忆是无期限业务提案，不复用工具审批等待。
+  不开内置 bash/read/MCP、不绕 `b4drobot-policy`；ask 记忆是无期限业务提案，不复用工具审批等待。
 
 `SessionManager.create(cwd,sessionDir)` / `open(file,sessionDir,cwdOverride)` / `inMemory(cwd,options?,entries?)`
 均公开。每 `(botId,conversationId)` 独立 JSONL / SessionManager；运行前才打开，结束 dispose，
@@ -505,4 +505,4 @@ pi.on("before_agent_start", (event, ctx) => {
 
 ## 本地补丁
 
-`patches/@earendil-works__pi-ai@1.8.0.patch` 保留 Pi Bot OAuth 回调页（`dist/utils/oauth-page.js`）的双语、深浅色和清理授权 URL 行为，以及旧 Codex 回调的 GET/state 校验。升级时核对工作区解析到带 `patch_hash` 的对应包，步骤见 [pi 补丁升级手册](../../tools/dev/pi-patch-upgrade.md)。
+`patches/@earendil-works__pi-ai@1.8.0.patch` 保留 b4dRoBot OAuth 回调页（`dist/utils/oauth-page.js`）的双语、深浅色和清理授权 URL 行为，以及旧 Codex 回调的 GET/state 校验。升级时核对工作区解析到带 `patch_hash` 的对应包，步骤见 [pi 补丁升级手册](../../tools/dev/pi-patch-upgrade.md)。

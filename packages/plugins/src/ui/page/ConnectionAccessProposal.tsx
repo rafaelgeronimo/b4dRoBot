@@ -1,6 +1,6 @@
-import type { ConnectionTarget, ConnectorAccess } from "@pibot/plugins-contract/full";
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import type { ConnectionTarget, ConnectorAccess } from "@b4drobot/plugins-contract/full";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { ConnectorAccessEditor } from "./ConnectorAccessEditor.tsx";
 import styles from "./connectors.module.css";

@@ -3,12 +3,12 @@ import { IdSchema } from "../core/ids.ts";
 import { DispatchModelNeedsSchema } from "../providers/dispatch-model.ts";
 
 /**
- * A user message the default Pi sent into another Bot's or group's new topic on the person's
- * request. Display only: the chat labels the bubble "from Pi". Set by the brain when it creates the
+ * A user message the default RoBot sent into another Bot's or group's new topic on the person's
+ * request. Display only: the chat labels the bubble "from RoBot". Set by the brain when it creates the
  * message, never accepted from an RPC, and it grants nothing.
  */
 export const MessageDispatchSchema = z.strictObject({
-  /** The sending Pi's display name at the time (already redacted). */
+  /** The sending RoBot's display name at the time (already redacted). */
   from: z.string().min(1).max(200),
   dispatchId: IdSchema,
   modelNeeds: DispatchModelNeedsSchema.optional(),

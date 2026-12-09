@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
-import { DomainSchema } from "@pibot/protocol-base";
-import { ChatNoticesRepo } from "@pibot/storage";
+import { DomainSchema } from "@b4drobot/protocol-base";
+import { ChatNoticesRepo } from "@b4drobot/storage";
 import type { PreparedTool, ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionScope } from "../../core/run-permissions.ts";
 import type { LocalService } from "../../local-service.ts";

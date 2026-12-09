@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/plugins-contract/full";
-import { useSettings } from "@pibot/renderer-kit";
+import type { Bot } from "@b4drobot/plugins-contract/full";
+import { useSettings } from "@b4drobot/renderer-kit";
 import { type ReactNode, useState } from "react";
 import { ConnectorPanel } from "../ConnectorPanel.tsx";
 import styles from "./connections.module.css";

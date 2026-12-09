@@ -11,7 +11,7 @@ import { ExecError } from "../core/types.ts";
  * One parent per user: every sandbox hides it, each agent gets back only its own child.
  */
 export async function agentTempParent() {
-  const parent = join(await realpath("/tmp"), `pibot-a${process.getuid?.() ?? "u"}`);
+  const parent = join(await realpath("/tmp"), `b4drobot-a${process.getuid?.() ?? "u"}`);
   await mkdir(parent, { recursive: true, mode: 0o700 });
   const info = await lstat(parent);
   if (!info.isDirectory() || (info.mode & 0o077) !== 0 || info.uid !== process.getuid?.())
@@ -49,7 +49,7 @@ export async function commandTempBoundary(
     for (const parent of parents)
       if (
         within(parent, root) &&
-        /^(?:pibot-(?:run|job)-|office-convert-[A-Za-z0-9]{6}$)/.test(
+        /^(?:b4drobot-(?:run|job)-|office-convert-[A-Za-z0-9]{6}$)/.test(
           relative(parent, root).split(/[\\/]/)[0] ?? "",
         ) &&
         !(own && within(own, root))
@@ -66,6 +66,6 @@ export async function commandTempBoundary(
       ...runtimeRoots,
     ].map((path) => ({ path, literal: true as const })),
     // The fallback socket root is outside temp on long data-directory paths.
-    denyWrite: platform === "win32" ? [] : [join(await realpath("/tmp"), "pibot-srt-*")],
+    denyWrite: platform === "win32" ? [] : [join(await realpath("/tmp"), "b4drobot-srt-*")],
   };
 }

@@ -1,7 +1,7 @@
-import { AppListEditor, useInstalledApps } from "@pibot/computer-use/ui";
-import { useCredentialList } from "@pibot/credentials/ui";
-import { ConnectorFeedback, ConnectorPagination, useConnectorPage } from "@pibot/plugins/ui";
-import { type RoutinesUiPorts, RoutinesUiProvider } from "@pibot/routines/ui";
+import { AppListEditor, useInstalledApps } from "@b4drobot/computer-use/ui";
+import { useCredentialList } from "@b4drobot/credentials/ui";
+import { ConnectorFeedback, ConnectorPagination, useConnectorPage } from "@b4drobot/plugins/ui";
+import { type RoutinesUiPorts, RoutinesUiProvider } from "@b4drobot/routines/ui";
 import type { ReactNode } from "react";
 import { useBackgroundExitBehavior } from "../features/background/use-background-exit-behavior.ts";
 import { RunReceipt } from "../features/receipt/RunReceipt.tsx";
@@ -12,7 +12,7 @@ function useSavedLoginSites(botId: string | undefined) {
 
 // Built once: the hooks and components are module-level, so the context value never changes.
 const ports: RoutinesUiPorts = {
-  platform: window.pibot.platform,
+  platform: window.b4drobot.platform,
   useExitBehavior: useBackgroundExitBehavior,
   useSavedLoginSites,
   useInstalledApps,

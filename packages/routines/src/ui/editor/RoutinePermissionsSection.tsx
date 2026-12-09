@@ -5,9 +5,9 @@ import {
   type RoutinePreauth,
   type RoutinePreauthInput,
   sameAppId,
-} from "@pibot/protocol";
-import { type Peer, useRpc, useRpcEvent, useSettings } from "@pibot/renderer-kit";
-import { Button, IconTile, Switch } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { type Peer, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
+import { Button, IconTile, Switch } from "@b4drobot/ui";
 import { useCallback, useMemo, useState } from "react";
 import { computerPreauthOp, computerPreauthSupported } from "../preauth/ComputerPreauth.tsx";
 import { operationKey } from "../preauth/PreauthEditor.tsx";

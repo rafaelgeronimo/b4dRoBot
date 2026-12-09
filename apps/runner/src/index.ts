@@ -9,13 +9,13 @@ import { installFatalHandlers, type RunnerLifecycle } from "./fatal.ts";
 import { isolationFields } from "./isolation.ts";
 import { createRunnerLogger, type RunnerLogger } from "./logger.ts";
 import { runnerText } from "./messages.ts";
-import { OFFICIAL_RUNNER_RELAY, validateRunnerRelay } from "./network.ts";
+import { validateRunnerRelay } from "./network.ts";
 import { forgetPairedDesktop } from "./paired-desktop.ts";
 import { takeEnvironmentPassphrase } from "./passphrase.ts";
 import { createRunnerRedactor } from "./redactor.ts";
 import { acquireRunnerLock, processAlive, readRunnerState, requestRunner } from "./state.ts";
 
-declare const __PIBOT_RUNNER_VERSION__: string;
+declare const __B4DROBOT_RUNNER_VERSION__: string;
 
 // Entry-file state: the fatal handlers and the last-resort failure line need the log file.
 let logger: RunnerLogger | undefined;
@@ -47,7 +47,7 @@ async function main(): Promise<number> {
     return 0;
   }
   if (args.kind === "version") {
-    process.stdout.write(`${__PIBOT_RUNNER_VERSION__}\n`);
+    process.stdout.write(`${__B4DROBOT_RUNNER_VERSION__}\n`);
     return 0;
   }
   const dataDir = args.dataDir ? resolve(args.dataDir) : runnerDataDir();
@@ -143,7 +143,7 @@ async function main(): Promise<number> {
       redactor,
       logger,
     });
-    const { decodeRunnerPairCode } = await import("@pibot/link");
+    const { decodeRunnerPairCode } = await import("@b4drobot/link");
     if (args.code) {
       redactor.add(args.code);
       redactor.add(args.code.split("@")[0] ?? args.code);
@@ -153,6 +153,7 @@ async function main(): Promise<number> {
     decoded?.prologue.fill(0);
     if (decoded?.relay && args.relay && validateRunnerRelay(args.relay) !== decoded.relay)
       throw new Error("pairing_relay_mismatch");
+    const relay = decoded?.relay ?? args.relay ?? process.env.B4DROBOT_RUNNER_RELAY;
     await runRunner({
       lifecycle,
       dataDir,
@@ -164,12 +165,10 @@ async function main(): Promise<number> {
       deviceName: args.name,
       listen: args.listen,
       proxy,
-      relay: validateRunnerRelay(
-        decoded?.relay ?? args.relay ?? process.env.PIBOT_RUNNER_RELAY ?? OFFICIAL_RUNNER_RELAY,
-      ),
+      relay: relay ? validateRunnerRelay(relay) : undefined,
       pairingOutput: (code) => {
         // Tray pairing reads the authenticated control port; losing its UI cannot break stdout.
-        if (process.env.PIBOT_RUNNER_TRAY_PAIR !== "1")
+        if (process.env.B4DROBOT_RUNNER_TRAY_PAIR !== "1")
           process.stdout.write(
             `${process.stdout.isTTY ? runnerText("配对码（10 分钟内有效，只能用一次）", "Pairing code (10 minutes, one use)") : "Pairing code (10 minutes, one use)"}: ${code}\n`,
           );
@@ -257,7 +256,7 @@ main()
       ? runnerText(failure.messageZh, failure.messageEn)
       : JSON.stringify({ level: "error", event: "runner.failed", ...failure });
     const report = () => process.stderr.write(`${line}\n`, () => finish(runnerExitCode(error)));
-    if (process.env.PIBOT_RUNNER_TRAY_PAIR === "1" && process.connected && process.send)
+    if (process.env.B4DROBOT_RUNNER_TRAY_PAIR === "1" && process.connected && process.send)
       process.send({ code: failure.code }, report);
     else report();
   });

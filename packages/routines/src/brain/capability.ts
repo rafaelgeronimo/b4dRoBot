@@ -1,5 +1,5 @@
-import type { BrainCapability } from "@pibot/brain/kit";
-import { routineTools } from "@pibot/routines-contract";
+import type { BrainCapability } from "@b4drobot/brain/kit";
+import { routineTools } from "@b4drobot/routines-contract";
 import { RoutinePreauthRepo, RoutineRunsRepo, RoutineWakeRepo } from "../store/index.ts";
 import type { RoutineDevAdapter } from "./dev/dev.ts";
 import { routineWaitingAdapter } from "./execution/waiting.ts";

@@ -1,12 +1,12 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 import {
   type Bot,
   type Permissions,
   RpcError,
   RpcErrorCodes,
   type Workplaces,
-} from "@pibot/protocol";
-import { modelDisplayName, waitRpc } from "@pibot/renderer-kit";
+} from "@b4drobot/protocol";
+import { modelDisplayName, waitRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import { checkedProfile } from "../../workspace/profile/profile.ts";
 import { memberTaskCounts } from "./member-overview.ts";

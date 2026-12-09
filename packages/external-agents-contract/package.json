@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/external-agents-contract",
+  "name": "@b4drobot/external-agents-contract",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "cross"
   },
   "exports": {
@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/protocol-base": "workspace:0.0.0",
+    "@b4drobot/protocol-base": "workspace:0.0.0",
     "zod": "4.6.5"
   }
 }

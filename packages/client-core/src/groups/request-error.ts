@@ -1,4 +1,4 @@
-import { RpcError, RpcErrorCodes } from "@pibot/protocol";
+import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import type { RequestError } from "../chat/types.ts";
 
 const known = new Map<number, RequestError>([

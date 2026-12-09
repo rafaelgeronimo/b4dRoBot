@@ -1,7 +1,7 @@
-import type { LocalToolCall } from "@pibot/agent";
-import { connectorNetworkPolicy } from "@pibot/policy";
-import type { ConnectorNetworkApproval } from "@pibot/protocol-base";
-import { MessagesRepo, RunsRepo } from "@pibot/storage";
+import type { LocalToolCall } from "@b4drobot/agent";
+import { connectorNetworkPolicy } from "@b4drobot/policy";
+import type { ConnectorNetworkApproval } from "@b4drobot/protocol-base";
+import { MessagesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ToolRunContext } from "../../../core/local-types.ts";
 import type { LocalService } from "../../../local-service.ts";
 

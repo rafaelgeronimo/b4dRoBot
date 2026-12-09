@@ -1,6 +1,6 @@
 // Notices models a saved custom provider now offers but its saved list does not include.
-import { MAGPIE_PROVIDER, type Provider } from "@pibot/models-contract/full";
-import { useRpc } from "@pibot/renderer-kit";
+import { MAGPIE_PROVIDER, type Provider } from "@b4drobot/models-contract/full";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useRef, useState } from "react";
 
 const CONCURRENCY = 2;

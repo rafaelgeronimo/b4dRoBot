@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { readSource, type SourceAccess } from "@pibot/execution/semantic";
+import { readSource, type SourceAccess } from "@b4drobot/execution/semantic";
 
 /** Internal-only version receipt: symbols never enter a model-visible JSON tool result. */
 export const diagnosticVersions = Symbol("diagnosticVersions");

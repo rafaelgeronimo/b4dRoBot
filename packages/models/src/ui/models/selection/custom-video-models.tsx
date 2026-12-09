@@ -1,6 +1,6 @@
-import type { CustomVideoModel } from "@pibot/models-contract/full";
-import { AppSelect, setupStyles as styles, useT } from "@pibot/renderer-kit";
-import { Button, IconTile, TextField } from "@pibot/ui";
+import type { CustomVideoModel } from "@b4drobot/models-contract/full";
+import { AppSelect, setupStyles as styles, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile, TextField } from "@b4drobot/ui";
 import type { ReactNode } from "react";
 import detailStyles from "../providers/provider-detail.module.css";
 

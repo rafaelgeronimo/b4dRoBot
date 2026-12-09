@@ -1,4 +1,4 @@
-import { resolveThinkingLevel, thinkingLevelsForModel } from "@pibot/protocol-base/thinking";
+import { resolveThinkingLevel, thinkingLevelsForModel } from "@b4drobot/protocol-base/thinking";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { usedOfflineModels } from "../../../offline/engine.ts";

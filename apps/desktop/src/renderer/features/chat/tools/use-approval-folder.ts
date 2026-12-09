@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import type { TranslationKey } from "@pibot/i18n";
-import { folderError } from "@pibot/renderer-kit";
+import type { ChatPeer } from "@b4drobot/client-core";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { folderError } from "@b4drobot/renderer-kit";
 import { type RefObject, useEffect, useRef, useState } from "react";
 
 export function useApprovalFolder(

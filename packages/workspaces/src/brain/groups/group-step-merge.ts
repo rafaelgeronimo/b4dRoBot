@@ -1,7 +1,7 @@
-import { resolvePersonaLanguage, type StepMerge, type ToolRunContext } from "@pibot/brain/kit";
-import { isManagedFolderRepository } from "@pibot/execution";
-import { SettingsRepo } from "@pibot/storage";
-import { RpcError } from "@pibot/workspaces-contract/full";
+import { resolvePersonaLanguage, type StepMerge, type ToolRunContext } from "@b4drobot/brain/kit";
+import { isManagedFolderRepository } from "@b4drobot/execution";
+import { SettingsRepo } from "@b4drobot/storage";
+import { RpcError } from "@b4drobot/workspaces-contract/full";
 import { groupWorkplace } from "../runtime.ts";
 import type { GroupMemberWorktrees } from "./group-member-worktrees.ts";
 import {
@@ -137,7 +137,7 @@ export async function mergeStep(
           },
           beforeMerge: managed
             ? async (inner) => {
-                // The user's own edits since the last step enter Pi Bot's repository first, so a
+                // The user's own edits since the last step enter b4dRoBot's repository first, so a
                 // clash with them is a Git conflict and nothing reaches the folder half applied.
                 await owner.folders.sync({
                   folder: primary,

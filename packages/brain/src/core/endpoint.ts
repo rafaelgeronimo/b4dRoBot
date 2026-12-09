@@ -1,4 +1,4 @@
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 
 /** A configured service base URL: http(s) only, no credentials, query or fragment, no trailing slash. */
 export function endpoint(value: string): string {

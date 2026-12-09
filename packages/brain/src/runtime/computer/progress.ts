@@ -1,4 +1,4 @@
-import { AgentError } from "@pibot/agent";
+import { AgentError } from "@b4drobot/agent";
 import type { ComputerRunContext } from "./port.ts";
 
 /** A tool refusal alone cannot stop an SDK tool loop; close the next request at its boundary. */

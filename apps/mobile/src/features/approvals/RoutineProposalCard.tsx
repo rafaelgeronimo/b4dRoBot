@@ -1,5 +1,5 @@
-import { routinePreauthScopeText, routineScheduleText } from "@pibot/client-core";
-import type { RoutineProposal } from "@pibot/protocol";
+import { routinePreauthScopeText, routineScheduleText } from "@b4drobot/client-core";
+import type { RoutineProposal } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import {

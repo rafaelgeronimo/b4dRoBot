@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/protocol";
+import type { Bot } from "@b4drobot/protocol";
 import {
   botPanelStyles as styles,
   useAction,
@@ -6,13 +6,13 @@ import {
   useRpc,
   useT,
   useWorkspace,
-} from "@pibot/renderer-kit";
+} from "@b4drobot/renderer-kit";
 import { useState } from "react";
 import { DeleteConversationDialog } from "../topics/DeleteConversationDialog.tsx";
 import { PanelMenu, type PanelMenuItem } from "./PanelMenu.tsx";
 
 /**
- * The Bot panel's "⋯" menu (复制一个 · 导出 .pibot 文件 · 删除), which replaces the buttons
+ * The Bot panel's "⋯" menu (复制一个 · 导出 .b4drobot 文件 · 删除), which replaces the buttons
  * at the bottom of the old details tab. `notice` is the failure line shown at the top of the tab.
  */
 export function useBotPanelMenu(bot: Bot | undefined, busy: boolean) {

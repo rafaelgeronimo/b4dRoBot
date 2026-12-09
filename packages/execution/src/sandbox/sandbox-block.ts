@@ -98,8 +98,8 @@ function classifyPath(
       target: path,
     };
   if (!allowWrite.some((root) => within(root, path))) {
-    // Pi Bot's own temp folders sit in the system temp folder (pibot-a<uid> holds every external
-    // agent's private TMPDIR, pibot-run-/pibot-job- every command's). This command's own folder is
+    // b4dRoBot's own temp folders sit in the system temp folder (b4drobot-a<uid> holds every external
+    // agent's private TMPDIR, b4drobot-run-/b4drobot-job- every command's). This command's own folder is
     // in allowWrite above; anything else there belongs to other runs, so opening it on a card would
     // hand them over. Never a path to allow, only one plain rule.
     if (
@@ -107,7 +107,7 @@ function classifyPath(
         (root) =>
           within(root, path) &&
           path !== root &&
-          (relative(root, path).split(sep)[0] ?? "").startsWith("pibot-"),
+          (relative(root, path).split(sep)[0] ?? "").startsWith("b4drobot-"),
       )
     )
       return { kind: "other", rule: "shared_temp", target: "sandbox" };
@@ -238,7 +238,7 @@ export function classifySandboxBlock(input: {
 }
 
 /**
- * A write into a temp folder shared with other runs (the system temp folder or Pi Bot's own temp
+ * A write into a temp folder shared with other runs (the system temp folder or b4dRoBot's own temp
  * namespaces). It is never turned into a path a card opens: the only root to open would be the
  * shared folder itself.
  */

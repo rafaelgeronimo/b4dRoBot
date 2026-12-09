@@ -1,5 +1,5 @@
-import { diagnosticCode } from "@pibot/protocol-base";
-import { DiagnosticsRepo } from "@pibot/storage";
+import { diagnosticCode } from "@b4drobot/protocol-base";
+import { DiagnosticsRepo } from "@b4drobot/storage";
 import type { State } from "./local-run/local-run-shared.ts";
 import type { LocalRunOperations } from "./local-run.ts";
 

@@ -1,9 +1,9 @@
-import type { ActivityState, ActivityTool, ChatPeer, LiveRunActivity } from "@pibot/client-core";
-import { toolTarget } from "@pibot/client-core";
-import type { Approval, EventPayloads } from "@pibot/protocol";
+import type { ActivityState, ActivityTool, ChatPeer, LiveRunActivity } from "@b4drobot/client-core";
+import { toolTarget } from "@b4drobot/client-core";
+import type { Approval, EventPayloads } from "@b4drobot/protocol";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 
-export type { ActivityState, ActivityTool } from "@pibot/client-core";
+export type { ActivityState, ActivityTool } from "@b4drobot/client-core";
 
 const key = (messageId: string, toolCallId: string) => JSON.stringify([messageId, toolCallId]);
 const tail = (text: string) => text.slice(-40_000).split("\n").slice(-200).join("\n");

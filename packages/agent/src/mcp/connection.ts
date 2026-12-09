@@ -1,9 +1,8 @@
-// Pi Bot glue between the derived host-managed adapter and the protocol
+// b4dRoBot glue between the derived host-managed adapter and the protocol
 // ConnectorConnection contract. One factory instance per brain pool; each
 // connect() owns exactly one SDK Client so two runtimes never share a wire.
 // Brain resolves credentials and approvals; this module never reads secrets.
 import { randomUUID } from "node:crypto";
-import type { JSONRPCMessage, Transport } from "@modelcontextprotocol/client";
 import type {
   ConnectorConnection,
   ConnectorConnectionFactory,
@@ -11,7 +10,7 @@ import type {
   ConnectorRemoteTool,
   ConnectorStream,
   ConnectorToolPage,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   boundedConnectorServiceMessage,
   CONNECTOR_AUTH_REQUIRED_META,
@@ -28,7 +27,8 @@ import {
   ConnectorNativeFailureSchema,
   connectorNativeDiagnostics,
   IDEMPOTENCY_KEY_META,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import type { JSONRPCMessage, Transport } from "@modelcontextprotocol/client";
 import { z } from "zod";
 import {
   type CatalogTool,

@@ -3,7 +3,7 @@ import {
   type CalendarTrigger,
   type CalendarTriggerEvent,
   type CalendarTriggerState,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { z } from "zod";
 import { itemKey } from "./connection-checks.ts";
 

@@ -3,7 +3,7 @@ import {
   type ConversationYoloState,
   ConversationYoloStateSchema,
   IdSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { type Conversation, ConversationsRepo } from "./conversations.ts";
 
 /**

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, open, readdir, realpath, stat } from "node:fs/promises";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { PortablePiBotApplicationSchema } from "@pibot/plugin-sdk";
+import { PortableB4dRoBotApplicationSchema } from "@b4drobot/plugin-sdk";
 import {
   type DiscoveredItemKind,
   type DiscoverySourceId,
@@ -11,7 +11,7 @@ import {
   normalizePluginConfigField,
   PLUGIN_CONFIG_MAX_BYTES,
   requiresPluginSetup,
-} from "@pibot/plugins-contract/full";
+} from "@b4drobot/plugins-contract/full";
 import { importWorkingDirectory } from "../import-working-directory.ts";
 import { packageManagerDomains } from "../service/connector-import.ts";
 import { codexMcpServers, parseJsonc, skillFrontMatter } from "./formats.ts";
@@ -176,7 +176,7 @@ export interface McpFileEntry {
   disabled?: boolean;
 }
 
-/** Every server one config file declares, in file order; an entry Pi Bot cannot read is undefined. */
+/** Every server one config file declares, in file order; an entry b4dRoBot cannot read is undefined. */
 export async function readMcpFile(
   source: DiscoverySourceId,
   path: string,
@@ -394,8 +394,8 @@ async function pluginShape(
     }
     return undefined;
   };
-  const application = PortablePiBotApplicationSchema.safeParse(
-    await readConfig(join(realFolder, "pibot.json")),
+  const application = PortableB4dRoBotApplicationSchema.safeParse(
+    await readConfig(join(realFolder, "b4drobot.json")),
   );
   if (application.success) {
     merge({ [application.data.id]: { env: application.data.server.env } });

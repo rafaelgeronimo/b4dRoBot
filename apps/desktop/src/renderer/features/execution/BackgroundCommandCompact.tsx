@@ -1,6 +1,6 @@
-import type { BackgroundCommand } from "@pibot/protocol";
-import { useT } from "@pibot/renderer-kit";
-import { Button, StatusDot } from "@pibot/ui";
+import type { BackgroundCommand } from "@b4drobot/protocol";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button, StatusDot } from "@b4drobot/ui";
 import { BackgroundPortButtons } from "./BackgroundPortButtons.tsx";
 import { stoppedReasonKey } from "./background-reason.ts";
 import styles from "./execution.module.css";

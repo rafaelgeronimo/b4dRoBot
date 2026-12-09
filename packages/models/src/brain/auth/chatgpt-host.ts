@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { CHATGPT_PLAN_PROVIDER } from "@pibot/models-contract/full";
+import { CHATGPT_PLAN_PROVIDER } from "@b4drobot/models-contract/full";
 import { z } from "zod";
 import type { ProvidersRepo } from "../../store/index.ts";
 

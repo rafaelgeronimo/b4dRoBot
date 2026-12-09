@@ -1,5 +1,5 @@
 import { isAbsolute, relative, sep } from "node:path";
-import { windowsDisplayPath } from "@pibot/brain/orchestration-kit";
+import { windowsDisplayPath } from "@b4drobot/brain/orchestration-kit";
 import {
   type Group,
   type GroupTaskBrief,
@@ -7,13 +7,13 @@ import {
   type GroupTaskBriefStep,
   type KernelMethodParams,
   type WorkflowStep,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
   MessagesRepo,
   RunFileChangesRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { stepWorkspaces } from "./group-plan-progress.ts";
 import { workspaceSteps } from "./group-plan-step-workspaces.ts";
 import type { GroupService } from "./group-service.ts";

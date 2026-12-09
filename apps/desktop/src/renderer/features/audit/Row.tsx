@@ -5,10 +5,10 @@ import {
   channelAuditOperator,
   isSystemAudit,
   isUserAudit,
-} from "@pibot/client-core";
-import type { AuditEntry, Bot } from "@pibot/protocol";
-import { BotAvatar, useSettings } from "@pibot/renderer-kit";
-import { Icon, IconTile } from "@pibot/ui";
+} from "@b4drobot/client-core";
+import type { AuditEntry, Bot } from "@b4drobot/protocol";
+import { BotAvatar, useSettings } from "@b4drobot/renderer-kit";
+import { Icon, IconTile } from "@b4drobot/ui";
 import { useId } from "react";
 import styles from "./audit.module.css";
 import { AuditDetails } from "./Details.tsx";

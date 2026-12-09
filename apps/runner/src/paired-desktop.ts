@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { open, rename, unlink } from "node:fs/promises";
 import { join } from "node:path";
-import { unbase64 } from "@pibot/link";
+import { unbase64 } from "@b4drobot/link";
 
 export interface PairedDesktop {
   version: 1;

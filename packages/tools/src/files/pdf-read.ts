@@ -1,4 +1,4 @@
-import type { AuditDetail } from "@pibot/protocol-base";
+import type { AuditDetail } from "@b4drobot/protocol-base";
 import type { PreparedToolView, ToolRuntime } from "../runtime/tool-runtime.ts";
 
 /** The run owns the admission set, so parallel calls cannot over-admit a batch. */

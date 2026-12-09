@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@pibot/i18n";
+import type { TranslationKey } from "@b4drobot/i18n";
 
 /**
  * A scheduled task's topic is titled after the task (maintainers 2026-10-21: one topic per task, named

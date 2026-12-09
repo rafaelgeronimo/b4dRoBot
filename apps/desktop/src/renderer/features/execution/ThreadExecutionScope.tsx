@@ -1,5 +1,5 @@
-import { useT } from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+import { useT } from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { type ReactNode, useState } from "react";
 import { OfficePreviewContext, useOfficePreview } from "../office/preview-context.tsx";
 import { SidePane } from "../side-pane/SidePane.tsx";

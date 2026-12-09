@@ -506,7 +506,7 @@ export const RunnerManagedGitExecuteParamsSchema = z.strictObject({
 export const RunnerManagedGitExecuteResultSchema = z.strictObject({
   operation: ManagedOperationSchema,
   repository: ManagedRepositorySchema.nullable(),
-  /** create: the `.pibot/wt` folder the runner prepared; the control side keeps it for remove. */
+  /** create: the `.b4drobot/wt` folder the runner prepared; the control side keeps it for remove. */
   parent: ManagedIdentitySchema.optional(),
   integrated: z.boolean(),
   cleaned: z.boolean(),

@@ -1,5 +1,5 @@
-import type { AgentErrorCode } from "@pibot/protocol-base";
-import { RunsRepo, transaction } from "@pibot/storage";
+import type { AgentErrorCode } from "@b4drobot/protocol-base";
+import { RunsRepo, transaction } from "@b4drobot/storage";
 import { ChatReplies } from "../../conversations/chat/chat-replies.ts";
 import type { ChatRun } from "../queue/chat-run.ts";
 import type { ExternalAgentRunHost } from "./port.ts";

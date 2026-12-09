@@ -1,6 +1,6 @@
-import type { Routine, RoutineDraft } from "@pibot/protocol";
-import { RpcError } from "@pibot/protocol";
-import { transaction } from "@pibot/storage";
+import type { Routine, RoutineDraft } from "@b4drobot/protocol";
+import { RpcError } from "@b4drobot/protocol";
+import { transaction } from "@b4drobot/storage";
 import { RoutineSchedulerStateRepo } from "../../store/index.ts";
 import type { RoutineService } from "../service.ts";
 

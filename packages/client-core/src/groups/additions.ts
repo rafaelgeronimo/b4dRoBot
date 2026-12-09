@@ -4,7 +4,7 @@ import {
   chatAddition,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { groupRequestError } from "./request-error.ts";
 import type { GroupSession } from "./session.ts";
 

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type ChatAddition, chatAddition, type Message } from "@pibot/protocol-base";
+import { type ChatAddition, chatAddition, type Message } from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 import { MessagesRepo } from "../workspace/repositories.ts";
 

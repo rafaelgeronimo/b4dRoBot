@@ -1,4 +1,4 @@
-import type { Message } from "@pibot/protocol";
+import type { Message } from "@b4drobot/protocol";
 import { preserveLiveReply } from "../chat/reply-delta.ts";
 
 export async function readGroupWindow(

@@ -1,7 +1,7 @@
 import { crc32, deflateRawSync } from "node:zlib";
 
 /**
- * Minimal zip writer for `.pibot` version 3, the counterpart of `skill-zip.ts readZip`:
+ * Minimal zip writer for `.b4drobot` version 3, the counterpart of `skill-zip.ts readZip`:
  * deflate entries, UTF-8 names, no ZIP64 (callers cap the archive far below 4 GB and 65 535
  * entries), a fixed timestamp so the same group exports to the same bytes. No new dependency.
  */

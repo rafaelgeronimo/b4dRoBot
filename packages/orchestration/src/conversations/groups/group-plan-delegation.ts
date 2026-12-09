@@ -1,6 +1,6 @@
 // One bounded redistribution request prevents the coordinator from routinely doing every role's work.
-import type { Bot, GroupPlan } from "@pibot/protocol-base";
-import { canVerifyKind, isImplementationRole, verificationKind } from "@pibot/teams-contract";
+import type { Bot, GroupPlan } from "@b4drobot/protocol-base";
+import { canVerifyKind, isImplementationRole, verificationKind } from "@b4drobot/teams-contract";
 
 export function needsDelegation(plan: GroupPlan, members: readonly Bot[], coordinator: string) {
   const work = plan.steps.filter(

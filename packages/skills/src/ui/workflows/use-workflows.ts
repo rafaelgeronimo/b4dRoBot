@@ -1,5 +1,5 @@
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
-import type { WorkflowSummary } from "@pibot/skills-contract/full";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
+import type { WorkflowSummary } from "@b4drobot/skills-contract/full";
 import { useCallback, useEffect, useState } from "react";
 
 export function useWorkflows(botId: string | undefined, groupId?: string) {

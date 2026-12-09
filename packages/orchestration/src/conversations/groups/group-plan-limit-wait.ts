@@ -1,6 +1,6 @@
 // Card choices wait for the source's real terminal state and queue cleanup before admitting more work.
 import { setTimeout as delay } from "node:timers/promises";
-import { RpcError } from "@pibot/protocol-base";
+import { RpcError } from "@b4drobot/protocol-base";
 import type { GroupService } from "./group-service.ts";
 
 export async function waitPlanLimitSource(

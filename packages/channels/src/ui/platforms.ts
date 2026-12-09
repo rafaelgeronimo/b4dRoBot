@@ -1,5 +1,5 @@
-import type { ChannelPlatform } from "@pibot/channels-contract";
-import type { Tone } from "@pibot/ui";
+import type { ChannelPlatform } from "@b4drobot/channels-contract";
+import type { Tone } from "@b4drobot/ui";
 
 export interface PlatformVisual {
   platform: ChannelPlatform;

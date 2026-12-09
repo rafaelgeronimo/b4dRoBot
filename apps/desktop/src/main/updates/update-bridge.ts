@@ -1,14 +1,15 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   DESKTOP_UPDATES_CHANNEL,
   DESKTOP_UPDATES_STATE_CHANNEL,
   DesktopUpdateActionSchema,
   type DesktopUpdateState,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { app, type BrowserWindow, ipcMain, autoUpdater as nativeUpdater } from "electron";
 import { type AppUpdater, createAppUpdater, type UpdateChannel } from "./app-updater.ts";
 import { dailyCheck } from "./daily-check.ts";
 import { createUpdateProxy } from "./update-proxy.ts";
+import { UPDATE_FEEDS } from "./update-source.ts";
 import { updateBlocker } from "./update-support.ts";
 
 /**
@@ -22,7 +23,7 @@ export function startAppUpdates(options: {
   dataDir: string;
   /** The AppImage runtime's APPIMAGE variable, read by the entry point. */
   appImage: string | undefined;
-  /** Optional update channel override (PIBOT_UPDATE_CHANNEL=rc for release-candidate tests). */
+  /** Optional update channel override (B4DROBOT_UPDATE_CHANNEL=rc for release-candidate tests). */
   channel?: UpdateChannel;
   shutdown(): Promise<boolean>;
 }) {
@@ -34,13 +35,16 @@ export function startAppUpdates(options: {
   const push = (state: DesktopUpdateState) => {
     if (!window.isDestroyed()) window.webContents.send(DESKTOP_UPDATES_STATE_CHANNEL, state);
   };
-  const ready = updateBlocker({
-    packaged: app.isPackaged,
-    platform: process.platform,
-    execPath: process.execPath,
-    appImage: options.appImage,
-  }).then((blocker) => {
-    if (blocker) logger.info(`In-app update unavailable (${blocker}); download page offered`);
+  const blocked = UPDATE_FEEDS
+    ? updateBlocker({
+        packaged: app.isPackaged,
+        platform: process.platform,
+        execPath: process.execPath,
+        appImage: options.appImage,
+      })
+    : Promise.resolve("off" as const);
+  const ready = blocked.then((blocker) => {
+    if (blocker) logger.info(`In-app update unavailable (${blocker})`);
     const created = createAppUpdater({
       logger,
       prepare: (instance) => {
@@ -51,6 +55,7 @@ export function startAppUpdates(options: {
       platform: process.platform,
       currentVersion: app.getVersion(),
       channel: options.channel,
+      feeds: UPDATE_FEEDS,
       blocker,
       daily: dailyCheck(options.dataDir),
       load: () => import("electron-updater").then(commonJs),

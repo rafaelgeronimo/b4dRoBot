@@ -1,6 +1,6 @@
--- pibot:compatible
+-- b4drobot:compatible
 -- Older cards did not record which buttons were offered; a new card is required for IM approval.
-ALTER TABLE channel_approval_cards ADD COLUMN pibot_conversation_id TEXT DEFAULT NULL;
+ALTER TABLE channel_approval_cards ADD COLUMN b4drobot_conversation_id TEXT DEFAULT NULL;
 ALTER TABLE channel_approval_cards ADD COLUMN allow_run INTEGER NOT NULL DEFAULT 0
   CHECK(allow_run IN (0,1));
 ALTER TABLE channel_approval_cards ADD COLUMN can_answer INTEGER NOT NULL DEFAULT 0

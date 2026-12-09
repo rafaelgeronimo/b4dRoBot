@@ -8,8 +8,8 @@ import { createRunnerRedactor } from "./redactor.ts";
 import { runRunner } from "./runtime.ts";
 
 async function main() {
-  if (process.env.PIBOT_RUNNER_FIXTURE !== "1") throw new Error("fixture_disabled");
-  delete process.env.PIBOT_RUNNER_FIXTURE;
+  if (process.env.B4DROBOT_RUNNER_FIXTURE !== "1") throw new Error("fixture_disabled");
+  delete process.env.B4DROBOT_RUNNER_FIXTURE;
   const dataDir = runnerDataDir();
   await prepareRunnerDataDir(dataDir);
   const redactor = createRunnerRedactor();

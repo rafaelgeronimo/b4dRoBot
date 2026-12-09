@@ -1,4 +1,4 @@
-import type { ChannelTarget } from "@pibot/channels-contract";
+import type { ChannelTarget } from "@b4drobot/channels-contract";
 import { z } from "zod";
 import type { ChannelKernelPort } from "./context.ts";
 
@@ -62,7 +62,7 @@ export async function listBotCommands(
     const bot = bots.get(id);
     if (!bot || bot.archivedAt || bot.category === "image") continue;
     // The group composer excludes external agents from its skills/connection menu. In a direct
-    // chat the agent's own commands come first, so a same-name Pi Bot entry yields to them.
+    // chat the agent's own commands come first, so a same-name b4dRoBot entry yields to them.
     if (bot.kind === "agent") {
       if (groupId) continue;
       const options = AgentOptions.parse(
@@ -109,7 +109,7 @@ export async function listBotCommands(
       cursor = result.nextCursor;
     }
   }
-  const seen = new Set<string>(["switch", "pi", "help", "start", "帮助"]);
+  const seen = new Set<string>(["switch", "robot", "help", "start", "帮助"]);
   return commands.filter(({ name }) => {
     const key = name.toLowerCase();
     if (!name || /[\s/\p{Cc}\p{Cf}]/u.test(name) || seen.has(key)) return false;

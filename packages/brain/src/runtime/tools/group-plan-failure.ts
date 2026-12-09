@@ -1,5 +1,9 @@
-import type { LocalToolCall, LocalToolResult } from "@pibot/agent";
-import { GroupPlanInputError, GroupPlanStartFailureSchema, RpcError } from "@pibot/protocol-base";
+import type { LocalToolCall, LocalToolResult } from "@b4drobot/agent";
+import {
+  GroupPlanInputError,
+  GroupPlanStartFailureSchema,
+  RpcError,
+} from "@b4drobot/protocol-base";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 

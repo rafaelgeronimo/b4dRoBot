@@ -1,5 +1,5 @@
-import type { ConnectorOperation } from "@pibot/plugins-contract/full";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { ConnectorOperation } from "@b4drobot/plugins-contract/full";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface OperationRow {

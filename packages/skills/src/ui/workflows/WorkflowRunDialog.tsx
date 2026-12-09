@@ -1,12 +1,12 @@
-import { useRpc, useSettings, useT } from "@pibot/renderer-kit";
+import { useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
 import type {
   WorkflowBinding,
   WorkflowEstimate,
   WorkflowPrecheckFailure,
   WorkflowSummary,
-} from "@pibot/skills-contract/full";
-import { RpcError } from "@pibot/skills-contract/full";
-import { Button, IconTile } from "@pibot/ui";
+} from "@b4drobot/skills-contract/full";
+import { RpcError } from "@b4drobot/skills-contract/full";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { workflowDefaults } from "./state.ts";
 import { WorkflowFields } from "./WorkflowFields.tsx";

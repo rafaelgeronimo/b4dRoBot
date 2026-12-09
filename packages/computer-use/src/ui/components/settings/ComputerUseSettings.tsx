@@ -1,4 +1,4 @@
-import type { Bot } from "@pibot/computer-use-contract/full";
+import type { Bot } from "@b4drobot/computer-use-contract/full";
 import {
   hostPlatform,
   SettingsHero,
@@ -8,8 +8,8 @@ import {
   SettingsSection,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button } from "@b4drobot/ui";
 import { useEffect, useState } from "react";
 import styles from "../computer.module.css";
 import { activeComputerState, computerErrorKey, computerStateText } from "../presentation.ts";

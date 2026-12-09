@@ -1,5 +1,5 @@
-import type { Bot } from "@pibot/protocol-base";
-import { isVerdictRole } from "@pibot/teams-contract";
+import type { Bot } from "@b4drobot/protocol-base";
+import { isVerdictRole } from "@b4drobot/teams-contract";
 
 type Raw = Record<string, unknown>;
 const object = (value: unknown): value is Raw =>

@@ -83,7 +83,7 @@ const catalog = {
 };
 for (const kind of ["roles", "groups"] as const)
   for (const name of (await readdir(join(builtin, kind)))
-    .filter((item) => item.endsWith(".pibot"))
+    .filter((item) => item.endsWith(".b4drobot"))
     .sort())
     catalog[kind].push(await buildItem(kind, join(builtin, kind, name), writeZip));
 await writeFile(join(output, "catalog.v2.json"), `${JSON.stringify(catalog, null, 2)}\n`);

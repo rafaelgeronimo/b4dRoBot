@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type SkillsPort, textFingerprint } from "@pibot/brain/kit";
-import type { Level, TeamTemplate } from "@pibot/protocol";
-import { BotsRepo, GroupsRepo } from "@pibot/storage";
+import { type SkillsPort, textFingerprint } from "@b4drobot/brain/kit";
+import type { Level, TeamTemplate } from "@b4drobot/protocol";
+import { BotsRepo, GroupsRepo } from "@b4drobot/storage";
 import { BuiltinBaselinesRepo } from "../../store/index.ts";
 import type { TeamSkillPackage } from "../teams/team-archive.ts";
 

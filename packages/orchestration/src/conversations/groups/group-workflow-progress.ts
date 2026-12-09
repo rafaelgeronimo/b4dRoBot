@@ -1,12 +1,12 @@
 // Stores workflow progress and owns the transition when a plan stops.
 import { createHash } from "node:crypto";
-import type { ToolRunContext } from "@pibot/brain/orchestration-kit";
+import type { ToolRunContext } from "@b4drobot/brain/orchestration-kit";
 import {
   type GroupPlanCard,
   GroupVerificationSchema,
   ReportVerdictSchema,
   type RunStopCause,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import {
   type GroupWorkflowRunRecord,
   type GroupWorkflowStepRecord,
@@ -14,7 +14,7 @@ import {
   MessagesRepo,
   RunReceiptRepo,
   transaction,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { z } from "zod";
 import type { GroupService } from "./group-service.ts";
 import { handoffReportVerdict } from "./group-verdict-results.ts";
@@ -235,7 +235,7 @@ export class GroupWorkflowProgress {
 
   reading(
     context: ToolRunContext,
-    pdf: NonNullable<import("@pibot/protocol-base").AuditDetail["pdfProgress"]>,
+    pdf: NonNullable<import("@b4drobot/protocol-base").AuditDetail["pdfProgress"]>,
     path: string,
     readable: boolean,
   ) {
@@ -495,7 +495,7 @@ export class GroupWorkflowProgress {
     const source = new MessagesRepo(this.service.deps.db).get(record.sourceMessageId);
     if (source) this.service.deps.local.memoryExtraction?.boundary(source.conversationId);
     settlePlanWebConsent(this.service, record);
-    // Maintainers 2026-11-14: unmerged step workspaces and Pi Bot's folder repository go with the plan.
+    // Maintainers 2026-11-14: unmerged step workspaces and b4dRoBot's folder repository go with the plan.
     this.service.workflows.merges.ended(record);
     const replan = progressOf(this.repo.get(record.id) ?? record).replanRunId;
     if (replan) runs.push(replan);

@@ -1,4 +1,4 @@
-import { type Bot, type Message, messageVisibleText } from "@pibot/protocol";
+import { type Bot, type Message, messageVisibleText } from "@b4drobot/protocol";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import type { StartupSnapshot } from "../../shared/startup-snapshot.ts";
 import { snapshotLook, snapshotMembers } from "./startup-avatar.tsx";
@@ -47,8 +47,8 @@ export function StartupDisplayProvider({
           setCleared(true);
           setSnapshot(null);
           setConversation(undefined);
-          if (!window.pibotStartup) throw new Error("startup_cache_unavailable");
-          await window.pibotStartup.clear();
+          if (!window.b4drobotStartup) throw new Error("startup_cache_unavailable");
+          await window.b4drobotStartup.clear();
         },
       }}
     >

@@ -1,13 +1,13 @@
-import type { RegisterRpc, SecretUse } from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
+import type { RegisterRpc, SecretUse } from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
 import {
   type MethodParams,
   RpcError,
   RpcErrorCodes,
   type UserSecretMeta,
-} from "@pibot/credentials-contract/full";
-import { isUserSecretName, referencedSecretNames } from "@pibot/secrets";
-import { BotsRepo, SecretStore, transaction } from "@pibot/storage";
+} from "@b4drobot/credentials-contract/full";
+import { isUserSecretName, referencedSecretNames } from "@b4drobot/secrets";
+import { BotsRepo, SecretStore, transaction } from "@b4drobot/storage";
 import { SecretMetaRepo } from "../../store/index.ts";
 import type { CredentialContext } from "../context.ts";
 

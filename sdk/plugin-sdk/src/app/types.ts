@@ -4,8 +4,8 @@ import type {
   ConnectorServer,
   DraftBinding,
   PluginSignInDeclaration,
-} from "@pibot/protocol-base";
-import { BuiltinAppSchema, CapabilityIdSchema, DraftBindingSchema } from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
+import { BuiltinAppSchema, CapabilityIdSchema, DraftBindingSchema } from "@b4drobot/protocol-base";
 import { z } from "zod";
 
 const id = z.string().regex(/^[a-z][a-z0-9.-]{0,63}$/);
@@ -31,7 +31,7 @@ const commonPreset = {
   networkDomains: z.array(z.string().min(1).max(253)).max(64).default([]),
 };
 
-export const PiBotServerPresetSchema = z.discriminatedUnion("transport", [
+export const B4dRoBotServerPresetSchema = z.discriminatedUnion("transport", [
   z.strictObject({
     ...commonPreset,
     transport: z.literal("http"),
@@ -65,7 +65,7 @@ const draftRule = z.strictObject({
     .optional(),
 });
 
-export const PiBotPluginManifestSchema = z.strictObject({
+export const B4dRoBotPluginManifestSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id,
   order: z.number().int().min(0).max(10_000),
@@ -87,7 +87,7 @@ export const PiBotPluginManifestSchema = z.strictObject({
   mcp: z
     .strictObject({
       presets: z
-        .record(id, PiBotServerPresetSchema)
+        .record(id, B4dRoBotServerPresetSchema)
         .refine((value) => Object.keys(value).length <= 16),
       requiresToken: z.array(id).max(16).default([]),
       authorizeOnEnable: z.boolean().default(false),
@@ -134,7 +134,7 @@ export const PiBotPluginManifestSchema = z.strictObject({
 
 /**
  * User-facing text in plugin.json `userConfig` (title, description, option labels): a plain string,
- * "中文 / English", or `{ "zh": …, "en": … }`. Pi Bot shows the reader's language either way.
+ * "中文 / English", or `{ "zh": …, "en": … }`. b4dRoBot shows the reader's language either way.
  */
 export const PluginTextSchema = z.union([
   z.string().max(4096),
@@ -162,7 +162,7 @@ export const ClaudePluginUserConfigFieldSchema = z
 
 /**
  * One stored string for either form. A localized object becomes "中文 / English", the form older
- * Pi Bot versions and existing packages already use, so stored settings keep one shape.
+ * b4dRoBot versions and existing packages already use, so stored settings keep one shape.
  */
 export function pluginText(value: unknown): string | undefined {
   if (typeof value === "string") return value;
@@ -241,8 +241,8 @@ export interface Plugin {
   skills?: readonly PluginSkill[];
 }
 
-export type PiBotPluginManifest = z.output<typeof PiBotPluginManifestSchema>;
-export type PiBotServerPreset = z.output<typeof PiBotServerPresetSchema>;
+export type B4dRoBotPluginManifest = z.output<typeof B4dRoBotPluginManifestSchema>;
+export type B4dRoBotServerPreset = z.output<typeof B4dRoBotServerPresetSchema>;
 export type ClaudePluginManifest = z.output<typeof ClaudePluginManifestSchema>;
 export const PluginSkillIdSchema = skillId;
 

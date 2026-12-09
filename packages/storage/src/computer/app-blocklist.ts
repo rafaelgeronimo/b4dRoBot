@@ -9,7 +9,7 @@ import {
   type ComputerSettings,
   ComputerSettingsSchema,
   sameAppId,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 const columns = "app_id AS appId,name,source,removable";

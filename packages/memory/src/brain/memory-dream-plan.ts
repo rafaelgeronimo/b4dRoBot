@@ -1,11 +1,11 @@
-import { AgentError, MemoryDraftBudgetError, type MemoryDraftUsage } from "@pibot/agent";
-import { type Memory, type MemoryModelFallback, RpcError } from "@pibot/protocol-base";
+import { AgentError, MemoryDraftBudgetError, type MemoryDraftUsage } from "@b4drobot/agent";
+import { type Memory, type MemoryModelFallback, RpcError } from "@b4drobot/protocol-base";
 import {
   type DreamRun,
   type MemoryDreamRepo,
   memoryMaintenanceUsage,
   SettingsRepo,
-} from "@pibot/storage";
+} from "@b4drobot/storage";
 import { z } from "zod";
 import { haveDifferentConditions, isProtectedFromAutoRetire } from "./memory-conflict.ts";
 import {

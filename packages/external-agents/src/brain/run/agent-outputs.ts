@@ -7,8 +7,8 @@ import {
   type LocalService,
   sendFiles,
   type ToolRunContext,
-} from "@pibot/brain/kit";
-import { AttachmentsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { AttachmentsRepo } from "@b4drobot/storage";
 
 /** Kinds a person opens or previews, not source edits: a code change stays in the changes pane. */
 const DELIVERABLE = new Set([

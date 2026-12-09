@@ -3,7 +3,7 @@ import {
   BrowserElementSummarySchema,
   RpcError,
   RpcErrorCodes,
-} from "@pibot/browser-contract/full";
+} from "@b4drobot/browser-contract/full";
 import { z } from "zod";
 import type { BotTab } from "../tab.ts";
 import { debugText } from "./debug-diagnostics.ts";

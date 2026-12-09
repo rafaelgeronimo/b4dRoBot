@@ -1,5 +1,5 @@
-import type { Attachment, Message } from "@pibot/protocol";
-import type { useRpc } from "@pibot/renderer-kit";
+import type { Attachment, Message } from "@b4drobot/protocol";
+import type { useRpc } from "@b4drobot/renderer-kit";
 import { imagePreviewCache } from "./image-preview-cache.ts";
 
 type Peer = NonNullable<ReturnType<typeof useRpc>["peer"]>;

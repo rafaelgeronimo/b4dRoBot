@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type MessageTransferReceipt, MessageTransferReceiptSchema } from "@pibot/protocol-base";
+import { type MessageTransferReceipt, MessageTransferReceiptSchema } from "@b4drobot/protocol-base";
 
 /** Receipts contain IDs and state only; quoted text never becomes an operation log. */
 export class MessageTransfersRepo {

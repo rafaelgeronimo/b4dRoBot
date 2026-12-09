@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { ComputerApp, EventPayloads, MethodResults } from "@pibot/protocol";
-import { type Peer, useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { ComputerApp, EventPayloads, MethodResults } from "@b4drobot/protocol";
+import { type Peer, useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { type ComponentType, createContext, type ReactNode, useContext, useState } from "react";
 
 export interface ConnectorPage<T> {

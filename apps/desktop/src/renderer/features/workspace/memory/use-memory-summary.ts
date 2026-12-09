@@ -1,5 +1,5 @@
-import type { MemoryOwner, MethodResults } from "@pibot/protocol";
-import { useRpc, useRpcEvent } from "@pibot/renderer-kit";
+import type { MemoryOwner, MethodResults } from "@b4drobot/protocol";
+import { useRpc, useRpcEvent } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 
 /** Keep statistics bound to their connection and owner, including while a new read is pending. */

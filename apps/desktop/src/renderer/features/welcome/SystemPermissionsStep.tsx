@@ -1,6 +1,6 @@
-import { SystemPermissionRows } from "@pibot/computer-use/ui";
-import { hostPlatform, useT } from "@pibot/renderer-kit";
-import { Button, IconTile } from "@pibot/ui";
+import { SystemPermissionRows } from "@b4drobot/computer-use/ui";
+import { hostPlatform, useT } from "@b4drobot/renderer-kit";
+import { Button, IconTile } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./welcome.module.css";
 
@@ -29,7 +29,7 @@ export function SystemPermissionsStep({ onReady }: { onReady(ready: boolean): vo
               if (restarting) return;
               setRestarting(true);
               setFailed(false);
-              void window.pibot
+              void window.b4drobot
                 .restartApp()
                 .catch(() => {
                   if (active.current) setFailed(true);

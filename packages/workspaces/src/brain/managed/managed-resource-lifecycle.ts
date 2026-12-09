@@ -6,11 +6,11 @@ import type {
   WorkspaceGroups as GroupService,
   WorkspaceLocal as LocalService,
   ManagedConfigOwnerProof,
-} from "@pibot/brain/kit";
-import { abortable } from "@pibot/brain/kit";
-import { matchesFileIdentity } from "@pibot/execution";
-import { containsPath } from "@pibot/policy";
-import { actualRootReferences, ManagedWorktreesRepo, RunsRepo } from "@pibot/storage";
+} from "@b4drobot/brain/kit";
+import { abortable } from "@b4drobot/brain/kit";
+import { matchesFileIdentity } from "@b4drobot/execution";
+import { containsPath } from "@b4drobot/policy";
+import { actualRootReferences, ManagedWorktreesRepo, RunsRepo } from "@b4drobot/storage";
 import type { ChangesScope } from "../changes/changes-scope.ts";
 import { resolveRunWorkplace } from "../runtime.ts";
 import {

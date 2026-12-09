@@ -10,7 +10,7 @@ import {
   WorkingFolderSchema,
   type Workplaces,
   WorkplacesSchema,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { transaction } from "../database/database.ts";
 
 // Session bookkeeping must not consume the user/monitor registry; both pools count hidden rows
@@ -34,7 +34,7 @@ function folder(row: Record<string, unknown>): FolderRow {
   } = row;
   const remote = typeof location === "string" && location !== "local";
   if (remote) {
-    const prefix = `pibot-${location}:`;
+    const prefix = `b4drobot-${location}:`;
     if (typeof rest.path !== "string" || !rest.path.startsWith(prefix))
       throw new TypeError("Invalid runner folder");
     rest.path = Buffer.from(rest.path.slice(prefix.length), "base64url").toString("utf8");
@@ -185,7 +185,9 @@ export class WorkplacesRepo {
     AbsolutePathSchema.parse(path);
     if (displayPath != null) AbsolutePathSchema.parse(displayPath);
     const storagePath =
-      location === "local" ? path : `pibot-${location}:${Buffer.from(path).toString("base64url")}`;
+      location === "local"
+        ? path
+        : `b4drobot-${location}:${Buffer.from(path).toString("base64url")}`;
     return transaction(this.db, () => {
       if (!this.db.prepare("SELECT id FROM bots WHERE id = ?").get(botId))
         throw new TypeError("Unknown Bot");

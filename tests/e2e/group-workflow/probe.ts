@@ -16,13 +16,13 @@ function write(path: string, content: string) {
 }
 
 function output(name: string, file: string) {
-  return `.pibot/out/${name}/${today()}/${file}`;
+  return `.b4drobot/out/${name}/${today()}/${file}`;
 }
 
 const requestCount = (f: Fixture) => Object.values(f.counts()).reduce((sum, count) => sum + count, 0);
 
 function readDb<T>(f: Fixture, read: (db: DatabaseSync) => T): T {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"), { readOnly: true });
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"), { readOnly: true });
   try {
     return read(db);
   } finally {
@@ -31,7 +31,7 @@ function readDb<T>(f: Fixture, read: (db: DatabaseSync) => T): T {
 }
 
 function writeDb<T>(f: Fixture, write: (db: DatabaseSync) => T): T {
-  const db = new DatabaseSync(join(f.root, "data", "pibot.db"));
+  const db = new DatabaseSync(join(f.root, "data", "b4drobot.db"));
   try {
     return write(db);
   } finally {

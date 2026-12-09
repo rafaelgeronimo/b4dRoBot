@@ -1,5 +1,5 @@
-import { type createTranslator, type Language, type TranslationKey, zh } from "@pibot/i18n";
-import type { Approval, ToolCallRecord } from "@pibot/protocol";
+import { type createTranslator, type Language, type TranslationKey, zh } from "@b4drobot/i18n";
+import type { Approval, ToolCallRecord } from "@b4drobot/protocol";
 import { policyCodeText, policyStepText } from "../approvals/explanation.ts";
 import type { LiveRunActivity } from "./activity-types.ts";
 import { computerToolKey } from "./computer-names.ts";
@@ -114,7 +114,7 @@ const summaryLabels = new Set([
   "workplace_use_runner",
   // The finished row names the agent and how its work ended.
   "delegate_to_agent",
-  // The default Pi's management steps name what changed.
+  // The default RoBot's management steps name what changed.
   "bot_manage",
   "group_manage",
   // The check names how many items it found; a repair names what it fixed.

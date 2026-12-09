@@ -1,12 +1,12 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 import {
   DomainSchema,
   type KernelEvents,
   type KernelMethods,
   type Peer,
-} from "@pibot/protocol-base";
-import { ChatNoticesRepo, ConversationsRepo, GroupsRepo } from "@pibot/storage";
+} from "@b4drobot/protocol-base";
+import { ChatNoticesRepo, ConversationsRepo, GroupsRepo } from "@b4drobot/storage";
 import type { KernelRegisterRpc } from "../../core/business-rpc.ts";
 import type { BrowserHandBackRecorder } from "../../runtime/browser/port.ts";
 

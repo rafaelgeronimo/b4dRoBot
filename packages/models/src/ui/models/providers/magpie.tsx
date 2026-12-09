@@ -4,7 +4,7 @@ import {
   type MethodResults,
   magpiePort,
   type Provider,
-} from "@pibot/models-contract/full";
+} from "@b4drobot/models-contract/full";
 import {
   layoutStyles,
   requirePeer,
@@ -13,8 +13,8 @@ import {
   setupStyles as styles,
   useRpc,
   useT,
-} from "@pibot/renderer-kit";
-import { Button, TextField } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, TextField } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import { useMagpieDetection } from "./magpie-detection.ts";
 import type { ConnectionState, Task } from "./provider-form.tsx";

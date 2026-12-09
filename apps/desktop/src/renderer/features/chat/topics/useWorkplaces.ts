@@ -1,6 +1,6 @@
-import type { ChatPeer } from "@pibot/client-core";
-import { chatReadCache } from "@pibot/client-core";
-import type { Workplaces } from "@pibot/protocol";
+import type { ChatPeer } from "@b4drobot/client-core";
+import { chatReadCache } from "@b4drobot/client-core";
+import type { Workplaces } from "@b4drobot/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useWorkplaces(peer: ChatPeer, botId?: string) {

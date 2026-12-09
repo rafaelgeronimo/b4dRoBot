@@ -1,5 +1,5 @@
-import type { TranslationKey } from "@pibot/i18n";
-import type { AuditEntry } from "@pibot/protocol";
+import type { TranslationKey } from "@b4drobot/i18n";
+import type { AuditEntry } from "@b4drobot/protocol";
 import type { AuditT } from "./facts.ts";
 import { safeAuditText } from "./text.ts";
 

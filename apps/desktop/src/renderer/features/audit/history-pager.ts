@@ -1,4 +1,4 @@
-import type { MethodParams, RoutineHistoryView } from "@pibot/protocol";
+import type { MethodParams, RoutineHistoryView } from "@b4drobot/protocol";
 import { compareActivity } from "./activity.ts";
 import { auditRead } from "./rpc.ts";
 

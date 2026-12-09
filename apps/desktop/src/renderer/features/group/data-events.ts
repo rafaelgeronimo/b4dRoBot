@@ -1,4 +1,4 @@
-import type { ChatPeer } from "@pibot/client-core";
+import type { ChatPeer } from "@b4drobot/client-core";
 import type { GroupRunState } from "./conversation/run-state.ts";
 import type { GroupSnapshot, ReadKind } from "./data.ts";
 

@@ -2,15 +2,15 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, mkdir, open, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { imageDimensions } from "@pibot/brain/kit";
-import { containsPath } from "@pibot/policy";
+import { imageDimensions } from "@b4drobot/brain/kit";
+import { containsPath } from "@b4drobot/policy";
 import {
   type ChangesImageSide,
   type MethodParams,
   RpcError,
   RpcErrorCodes,
   THUMBNAIL_BYTES,
-} from "@pibot/workspaces-contract/full";
+} from "@b4drobot/workspaces-contract/full";
 import type { ChangesScope } from "../changes-scope.ts";
 import { changesError } from "../changes-scope.ts";
 import type { ChangesService } from "../changes-service.ts";

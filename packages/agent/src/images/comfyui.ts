@@ -5,7 +5,7 @@ import {
   type ImageContent,
   MAX_ATTACHMENTS,
   parseComfyWorkflow,
-} from "@pibot/protocol-base";
+} from "@b4drobot/protocol-base";
 import { z } from "zod";
 import { AgentError } from "../core/errors.ts";
 import { checkedImage } from "./image-response.ts";
@@ -70,7 +70,7 @@ async function uploadReference(transport: ImageTransport, image: ImageContent) {
   form.set(
     "image",
     new Blob([Uint8Array.from(Buffer.from(input.data, "base64"))], { type: input.mimeType }),
-    `pibot-${randomUUID()}.${extension}`,
+    `b4drobot-${randomUUID()}.${extension}`,
   );
   const file = responseValue(
     upload,

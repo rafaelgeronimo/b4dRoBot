@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { type BotPage, type Grant, GrantPageSchema, GrantSchema } from "@pibot/protocol-base";
+import { type BotPage, type Grant, GrantPageSchema, GrantSchema } from "@b4drobot/protocol-base";
 import { readPage } from "../database/paging.ts";
 
 const columns = `id, bot_id AS botId, group_id AS groupId, category, scope, created_at AS createdAt, revoked_at AS revokedAt`;

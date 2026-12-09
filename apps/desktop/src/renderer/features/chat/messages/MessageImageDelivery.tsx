@@ -3,9 +3,9 @@ import {
   ImageDeliverySchema,
   imageGenerationResults,
   type Message,
-} from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Card } from "@pibot/ui";
+} from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Card } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "../chat.module.css";
 

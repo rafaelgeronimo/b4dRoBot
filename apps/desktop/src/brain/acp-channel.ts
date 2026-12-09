@@ -6,7 +6,7 @@ import {
   createAcpFolderStaging,
   createAcpNdJsonStream,
   createAcpSessionMemory,
-} from "@pibot/acp";
+} from "@b4drobot/acp";
 import {
   ACP_MAX_CONNECTIONS,
   ACP_MAX_FRAME,
@@ -20,7 +20,7 @@ import {
   type Methods,
   type Port,
   RpcError,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import { createDesktopAcpRuntime, releaseAcpResponseReservations } from "./acp-runtime.ts";
 
 /** Ids and folder paths only; owner-only, replaced atomically so a crash never leaves half a file. */

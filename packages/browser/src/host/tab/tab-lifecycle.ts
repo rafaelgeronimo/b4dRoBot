@@ -165,19 +165,19 @@ export async function attachStep(this: BotTabOperations): Promise<void> {
   });
   await guarded;
   cdp.on("Runtime.bindingCalled", (params) => {
-    if (params.name === "pibotDebugViewChanged") this.invalidateView();
+    if (params.name === "b4drobotDebugViewChanged") this.invalidateView();
   });
   try {
     await cdp.send("Runtime.addBinding", {
-      name: "pibotDebugViewChanged",
-      executionContextName: "pibot-debug-observer",
+      name: "b4drobotDebugViewChanged",
+      executionContextName: "b4drobot-debug-observer",
     });
     // Geometry changes invalidate coordinate selection. Ordinary DOM updates do not:
     // a clock or animation must not make every published frame immediately stale.
     await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-      worldName: "pibot-debug-observer",
+      worldName: "b4drobot-debug-observer",
       runImmediately: true,
-      source: `(() => { let pending = false; const changed = () => { if (pending) return; pending = true; queueMicrotask(() => { pending = false; globalThis.pibotDebugViewChanged("changed"); }); }; addEventListener("scroll",changed,true); addEventListener("resize",changed); })()`,
+      source: `(() => { let pending = false; const changed = () => { if (pending) return; pending = true; queueMicrotask(() => { pending = false; globalThis.b4drobotDebugViewChanged("changed"); }); }; addEventListener("scroll",changed,true); addEventListener("resize",changed); })()`,
     });
     await cdp.send("DOM.enable");
     await cdp.send("CSS.enable");

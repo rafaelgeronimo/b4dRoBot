@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@pibot/i18n";
-import { RpcError } from "@pibot/protocol";
-import { useAction, useNavigation, useRpc, useT } from "@pibot/renderer-kit";
+import type { TranslationKey } from "@b4drobot/i18n";
+import { RpcError } from "@b4drobot/protocol";
+import { useAction, useNavigation, useRpc, useT } from "@b4drobot/renderer-kit";
 import { useState } from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -21,14 +21,14 @@ export function externalUrl(value: string | undefined) {
 }
 
 /**
- * Replies can point at a topic with `pibot://topic/<conversationId>?message=<id>`.
+ * Replies can point at a topic with `b4drobot://topic/<conversationId>?message=<id>`.
  * Only that exact shape becomes in-app navigation; anything else stays untrusted text.
  */
 export function topicReference(href: string | undefined) {
-  if (!href?.startsWith("pibot://topic/")) return undefined;
+  if (!href?.startsWith("b4drobot://topic/")) return undefined;
   try {
     const url = new URL(href);
-    if (url.protocol !== "pibot:" || url.hostname !== "topic") return undefined;
+    if (url.protocol !== "b4drobot:" || url.hostname !== "topic") return undefined;
     const conversationId = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
     if (!conversationId) return undefined;
     const messageId = url.searchParams.get("message");

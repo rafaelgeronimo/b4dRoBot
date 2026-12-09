@@ -1,5 +1,5 @@
 import { posix } from "node:path";
-import type { WordOperation as WordEditOperation } from "@pibot/protocol-base/office-ooxml";
+import type { WordOperation as WordEditOperation } from "@b4drobot/protocol-base/office-ooxml";
 import { locate, one } from "../locate.ts";
 import { DOC_REL, type OfficePackage, REL_NS, relationshipPart, STRICT_REL } from "../package.ts";
 import {
@@ -194,8 +194,8 @@ export class WordDocument {
   relationship(target: string, suffix: string, external = false, typeOverride?: string) {
     const rels = this.pkg.relationships(this.main);
     let n = 1;
-    while (rels.some((r) => r.id === `rIdPiBot${n}`)) n++;
-    const id = `rIdPiBot${n}`,
+    while (rels.some((r) => r.id === `rIdB4dRoBot${n}`)) n++;
+    const id = `rIdB4dRoBot${n}`,
       type = typeOverride ?? `${this.uri === W ? DOC_REL : STRICT_REL}/${suffix}`;
     if (!external)
       this.pkg.addRelationship(

@@ -16,7 +16,7 @@ On this page:
 
 ## Install
 
-Download the Android app package (APK) from the [official download page](https://pibot.space/en/download/). After installation, open Pi Bot and pair it from the first-launch screen.
+Build the Android app package (APK) from the source in `apps/mobile`. After installation, open b4dRoBot and pair it from the first-launch screen.
 
 ### iOS: submitted for Apple review (or build it yourself)
 
@@ -29,18 +29,18 @@ Until TestFlight opens, if you have a Mac with Xcode you can build it and instal
 3. Open the `.xcworkspace` in `apps/mobile/ios/` in Xcode. Under Signing & Capabilities, pick your own Apple ID (Personal Team). If Xcode says the bundle identifier is taken, change it to your own in the local project.
 4. Connect the iPhone, turn on Settings › Privacy & Security › Developer Mode, then choose the iPhone in Xcode and run. If the app won't open the first time, trust your developer app under Settings › General › VPN & Device Management.
 
-Limits of a free Apple ID: the signature expires after 7 days (run it from Xcode again; your data stays), there are no background push notifications (alerts while the app is open or just backgrounded still work), Share to Pi Bot isn't available, and iOS never lets apps read SMS verification codes, so a Bot asks you to type one instead. Pairing, chat, approvals and reconnecting have been tested on the simulator; pairing, direct connection and reconnecting after switching away have been tested on a real iPhone.
+Limits of a free Apple ID: the signature expires after 7 days (run it from Xcode again; your data stays), there are no background push notifications (alerts while the app is open or just backgrounded still work), Share to b4dRoBot isn't available, and iOS never lets apps read SMS verification codes, so a Bot asks you to type one instead. Pairing, chat, approvals and reconnecting have been tested on the simulator; pairing, direct connection and reconnecting after switching away have been tested on a real iPhone.
 
 The full build guide, with the simulator, Release builds, a paid developer account and fixes for common problems, is in [apps/mobile/docs/ios-build.md](../../../apps/mobile/docs/ios-build.md).
 
 ## Update the Android app
 
-If you have 0.0.3, [download the 0.1.0 APK](https://pibot.space/en/download/) and install it over your existing app. Starting with 0.1.0, the app checks for updates at startup, with at least 24 hours between automatic checks, and skips the check while your phone is offline. You can also tap **Check for updates** on the **Devices** page to check manually.
+This copy does not check for updates: to update the phone app, build and install a newer APK.
 
-1. Open **Devices** in Pi Bot on your phone. When you see “New version,” tap **Download and install**.
-2. After the download, Pi Bot checks the package size and checksum automatically. If verification fails, Pi Bot deletes the downloaded package. Tap **Retry** to download it again.
-3. If you see “Allow installation,” tap **Open settings**, allow Pi Bot to install apps in Android settings, then return to Pi Bot. If the update card is still waiting, follow its prompt to continue.
-4. Confirm the update in the Android system installer. An official update signed with the same key keeps your chats and pairings when installed over your existing copy. Leave Pi Bot installed while updating.
+1. Open **Devices** in b4dRoBot on your phone. When you see “New version,” tap **Download and install**.
+2. After the download, b4dRoBot checks the package size and checksum automatically. If verification fails, b4dRoBot deletes the downloaded package. Tap **Retry** to download it again.
+3. If you see “Allow installation,” tap **Open settings**, allow b4dRoBot to install apps in Android settings, then return to b4dRoBot. If the update card is still waiting, follow its prompt to continue.
+4. Confirm the update in the Android system installer. An official update signed with the same key keeps your chats and pairings when installed over your existing copy. Leave b4dRoBot installed while updating.
 
 If your version has no in-app update option, you can download the new APK from the official download page above, open it on your phone, and follow Android’s prompts to update your existing installation.
 
@@ -51,9 +51,9 @@ If your version has no in-app update option, you can download the new APK from t
 
 ![Devices](../images/en/devices.png)
 
-The text below the switch explains what the relay sees: IP addresses, connection times, frame sizes and presence. It only forwards end-to-end encrypted data and stores no chats; the official relay only counts connections per day, without room IDs or IP addresses. Push notifications pass through the relay to Expo and contain no chat or approval content.
+The text below the switch explains what the relay sees: IP addresses, connection times, frame sizes and presence. It only forwards end-to-end encrypted data and stores no chats. Push notifications pass through the relay to Expo and contain no chat or approval content.
 
-**Advanced** lets you switch to a self-hosted relay, set the computer name, choose the direct connection mode (Same network only / Across networks (automatic)), keep the computer awake while remote access is on, and turn local network discovery on or off:
+First enter your own relay's address under **Advanced** (there is no default relay). There you can also set the computer name, choose the direct connection mode (Same network only / Across networks (automatic)), keep the computer awake while remote access is on, and turn local network discovery on or off:
 
 ![Devices · Advanced](../images/en/devices-advanced.png)
 
@@ -71,7 +71,7 @@ The text below the switch explains what the relay sees: IP addresses, connection
 
    ![Scan with the phone](../images/en/devices-qr.png)
 
-2. On the phone, open Pi Bot to **Connect your computer**. Tap **Allow camera to scan**, grant access, and point the camera at the QR code on the computer. You can also copy the code on the computer and tap **Paste pairing code** on the phone.
+2. On the phone, open b4dRoBot to **Connect your computer**. Tap **Allow camera to scan**, grant access, and point the camera at the QR code on the computer. You can also copy the code on the computer and tap **Paste pairing code** on the phone.
 
    ![Android pairing screen with camera and paste options](../images/en/android-pair-guide.png)
 
@@ -85,7 +85,7 @@ The phone app has five tabs at the bottom:
 
 - **Chats**: chats with Bots and groups, the same history as on the computer. While the computer is offline you can keep writing; messages are queued and sent in order once it's back (Bots with offline replies turned on answer from the phone, see below).
 
-   ![Chats lists Pi and shows when the test computer was last online.](../images/en/android-chats-guide.png)
+   ![Chats lists RoBot and shows when the test computer was last online.](../images/en/android-chats-guide.png)
 
 - **To-dos**: your personal to-dos on a month calendar (the same list as **Personal to-dos** in the computer's Inbox). Tap a day to see its to-dos, tap the circle to mark one done, tap a to-do to change its title, date, time, end date, colour and sticker, or delete it; **+** adds one on the selected day. It works with the computer offline too: changes stay on the phone marked **Not synced yet** and sync in order once the computer is back; if the same to-do was changed on the computer later, the newer change wins.
 - **Tasks**: running tasks, group tasks and routine runs; you can stop or resume them.
@@ -133,7 +133,7 @@ If the phone is authorized for a runner (**Runners it can direct** for this phon
 
 ![Wake and connection options on the desktop](../images/en/devices-advanced.png)
 
-- The phone gets a notification when a Bot needs your approval or a task finishes. The title is only the Bot's or group's name ("Pi Bot" for notifications that arrive as a push), and the text is a fixed short sentence, never chat or approval content; tapping one opens the app and reloads.
+- The phone gets a notification when a Bot needs your approval or a task finishes. The title is only the Bot's or group's name ("b4dRoBot" for notifications that arrive as a push), and the text is a fixed short sentence, never chat or approval content; tapping one opens the app and reloads.
 - When the computer needs one of the phone's capabilities, it can wake the phone app with a high-priority push.
 - After the computer wakes from sleep or changes networks, phone and runner connections come back by themselves, with no new pairing; sessions also survive the relay switching rooms.
 - On Android you can turn on **Stay connected** to keep the connection with a foreground service (off by default; uses more battery).
@@ -146,7 +146,7 @@ On the phone, open **Devices** and switch to the computer if you have more than 
 
 ## Example: approve a desktop task from your phone
 
-1. After pairing, test on the same local network. Confirm the computer shows as online in Devices, then send Pi a short message.
+1. After pairing, test on the same local network. Confirm the computer shows as online in Devices, then send RoBot a short message.
 2. Start a task in a test folder. If approval is required, open Approvals and check the Bot, action, and folder before allowing or denying it (dangerous actions require Face ID / fingerprint confirmation).
 3. Follow progress under Tasks and open the result when done. Verify the same task appears in the desktop conversation.
-4. If the computer stays offline, check that Pi Bot is running and paired connections are enabled. Pair again if you switched relays. Ordinary messages queue while the computer is temporarily offline.
+4. If the computer stays offline, check that b4dRoBot is running and paired connections are enabled. Pair again if you switched relays. Ordinary messages queue while the computer is temporarily offline.

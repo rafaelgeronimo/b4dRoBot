@@ -1,4 +1,4 @@
-import { CAPABILITIES, type EndpointCapabilityDefinition } from "@pibot/protocol-base";
+import { CAPABILITIES, type EndpointCapabilityDefinition } from "@b4drobot/protocol-base";
 export const desktopBrowserEndpoint: EndpointCapabilityDefinition = {
   id: "desktop.browser",
   version: 1,

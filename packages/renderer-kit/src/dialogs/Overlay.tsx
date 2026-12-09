@@ -1,4 +1,4 @@
-import { CloseButton, type IconName, IconTile, type Tone } from "@pibot/ui";
+import { CloseButton, type IconName, IconTile, type Tone } from "@b4drobot/ui";
 import { type CSSProperties, type ReactNode, useId } from "react";
 import { useT } from "../settings/context.ts";
 import styles from "./overlay.module.css";

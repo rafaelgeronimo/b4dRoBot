@@ -10,7 +10,7 @@ export class Data {
   }
   rows(sql: string, ...params: SQLInputValue[]): Record<string, SQLInputValue>[] {
     assert(/^SELECT\s/i.test(sql) && !sql.includes(";"), "e2e_read_query_required");
-    const db = new DatabaseSync(join(this.directory, "pibot.db"), { readOnly: true });
+    const db = new DatabaseSync(join(this.directory, "b4drobot.db"), { readOnly: true });
     try {
       db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=1000");
       return db.prepare(sql).all(...params);

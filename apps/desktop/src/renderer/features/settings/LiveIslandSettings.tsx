@@ -6,15 +6,15 @@ import {
   MAX_LIVE_ISLAND_OPACITY,
   MIN_LIVE_ISLAND_OPACITY,
   type Settings,
-} from "@pibot/protocol";
+} from "@b4drobot/protocol";
 import {
   SettingsLine,
   SettingsRow,
   SettingsSection,
   setupStyles,
   useSettings,
-} from "@pibot/renderer-kit";
-import { Button, SegmentedControl, Switch } from "@pibot/ui";
+} from "@b4drobot/renderer-kit";
+import { Button, SegmentedControl, Switch } from "@b4drobot/ui";
 import { useEffect, useRef, useState } from "react";
 
 const OPACITY_COMMIT_MS = 80;
@@ -33,7 +33,7 @@ export function LiveIslandSettings({
   const { t, settings } = useSettings();
   // No window while rendering statically (tests); the desktop preload always sets it.
   const support =
-    (typeof window === "undefined" ? undefined : window.pibot?.liveIsland) ?? "supported";
+    (typeof window === "undefined" ? undefined : window.b4drobot?.liveIsland) ?? "supported";
   const unsupported = support !== "supported";
   const on = !unsupported && (settings?.liveIsland ?? true);
   const off = disabled || !on;
@@ -78,7 +78,7 @@ export function LiveIslandSettings({
 
   const resetPosition = () => {
     const action =
-      typeof window === "undefined" ? undefined : window.pibot?.resetLiveIslandPosition;
+      typeof window === "undefined" ? undefined : window.b4drobot?.resetLiveIslandPosition;
     if (!action || resetting) return;
     setResetting(true);
     void action()

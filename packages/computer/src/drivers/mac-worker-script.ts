@@ -501,11 +501,11 @@ function stampedClick(m) {
 // Foreground input: a private source at the session tap, tagged so a future event tap could
 // tell our events apart. These move the real cursor and reset the HID idle clock.
 var privateSource = $.CGEventSourceCreate($.kCGEventSourceStatePrivate);
-var PIBOT_TAG = 0x50694274;
+var B4DROBOT_TAG = 0x50694274;
 function post(type, x, y, clickState, button) {
   var ev = $.CGEventCreateMouseEvent(privateSource, type, { x: x, y: y }, button || $.kCGMouseButtonLeft);
   if (clickState) $.CGEventSetIntegerValueField(ev, $.kCGMouseEventClickState, clickState);
-  $.CGEventSetIntegerValueField(ev, $.kCGEventSourceUserData, PIBOT_TAG);
+  $.CGEventSetIntegerValueField(ev, $.kCGEventSourceUserData, B4DROBOT_TAG);
   $.CGEventPost($.kCGSessionEventTap, ev);
 }
 

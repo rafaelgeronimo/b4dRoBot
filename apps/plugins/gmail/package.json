@@ -1,9 +1,9 @@
 {
-  "name": "@pibot/plugin-gmail",
+  "name": "@b4drobot/plugin-gmail",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "pibot": {
+  "b4drobot": {
     "layer": "L2"
   },
   "scripts": {
@@ -11,10 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pibot/plugin-sdk": "workspace:0.0.0",
+    "@b4drobot/plugin-sdk": "workspace:0.0.0",
     "imapflow": "2.12.1",
     "nodemailer": "10.6.0",
-    "socks": "2.8.10",
-    "undici": "8.10.2"
+    "socks": "2.8.10"
   }
 }

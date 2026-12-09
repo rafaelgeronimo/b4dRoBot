@@ -6,9 +6,9 @@ import {
   matchesRoutinePreauth,
   type PolicyResult,
   recordPolicyStep,
-} from "@pibot/policy";
-import type { DraftMetadata } from "@pibot/protocol-base";
-import type { DraftPayload } from "@pibot/storage";
+} from "@b4drobot/policy";
+import type { DraftMetadata } from "@b4drobot/protocol-base";
+import type { DraftPayload } from "@b4drobot/storage";
 import { externalRequest } from "../../core/external-request.ts";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import { runPermissionSources, runPermissions } from "../../core/run-permissions.ts";
@@ -30,7 +30,7 @@ function routineGrant(
   local: LocalService,
   context: ToolRunContext,
   category: "send_out",
-  scope: import("@pibot/protocol-base").GrantScope,
+  scope: import("@b4drobot/protocol-base").GrantScope,
 ) {
   const owner = local.unattended;
   if (!context.routineRunId || !owner) return false;

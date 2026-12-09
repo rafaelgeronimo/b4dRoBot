@@ -1,8 +1,12 @@
-import { runErrorText } from "@pibot/i18n";
-import { type InboxItem, memoryFailureNeedsSettings, memoryFailureReason } from "@pibot/protocol";
-import { useNavigation, useRpc, useSettings } from "@pibot/renderer-kit";
-import { useRoutineNavigation } from "@pibot/routines/ui";
-import { Button } from "@pibot/ui";
+import { runErrorText } from "@b4drobot/i18n";
+import {
+  type InboxItem,
+  memoryFailureNeedsSettings,
+  memoryFailureReason,
+} from "@b4drobot/protocol";
+import { useNavigation, useRpc, useSettings } from "@b4drobot/renderer-kit";
+import { useRoutineNavigation } from "@b4drobot/routines/ui";
+import { Button } from "@b4drobot/ui";
 import { useState } from "react";
 import { useOpenMemory } from "../memory/use-open-memory.ts";
 import styles from "./inbox.module.css";

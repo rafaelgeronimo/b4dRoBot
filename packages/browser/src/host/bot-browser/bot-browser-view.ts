@@ -1,4 +1,8 @@
-import { type HostBrowserInputEvent, RpcError, RpcErrorCodes } from "@pibot/browser-contract/full";
+import {
+  type HostBrowserInputEvent,
+  RpcError,
+  RpcErrorCodes,
+} from "@b4drobot/browser-contract/full";
 import type { BotBrowserOperations } from "../bot-browser.ts";
 import type { BrowserFrame } from "../types.ts";
 import { busy, domainOf, fitDisplay } from "./bot-browser-shared.ts";

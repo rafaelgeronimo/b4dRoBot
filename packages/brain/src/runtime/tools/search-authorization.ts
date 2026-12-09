@@ -1,4 +1,4 @@
-import { ExecError } from "@pibot/execution";
+import { ExecError } from "@b4drobot/execution";
 import type { ToolRunContext } from "../../core/local-types.ts";
 import type { LocalService } from "../../local-service.ts";
 import { authorizationSnapshot } from "./local-prepare.ts";

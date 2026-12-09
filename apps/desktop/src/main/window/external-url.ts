@@ -1,6 +1,6 @@
-import type { Logger } from "@pibot/observability";
+import type { Logger } from "@b4drobot/observability";
 // Subpath: the early window imports this before the protocol schemas are evaluated.
-import { RpcError } from "@pibot/protocol/background";
+import { RpcError } from "@b4drobot/protocol/background";
 
 export function externalUrl(value: string): string {
   const url = new URL(value);

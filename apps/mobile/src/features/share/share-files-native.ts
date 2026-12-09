@@ -5,7 +5,7 @@ import type { ShareFiles } from "./upload.ts";
 // Documents, not caches: a message waiting in the outbox must not lose its file to the OS
 // purging caches. Removed after the send, on unpair, when the share or draft is dropped, and as
 // stale leftovers at startup (`MobileStorage.sweepShare`).
-const ROOT = "pibot-share";
+const ROOT = "b4drobot-share";
 const file = (blob: string) => new File(Paths.document, ROOT, blob);
 
 export const nativeShareFiles: ShareFiles & {

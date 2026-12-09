@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { copyScannedSkillPackage, scanSkillPackage } from "@pibot/brain/kit";
+import { copyScannedSkillPackage, scanSkillPackage } from "@b4drobot/brain/kit";
 import {
   RpcError,
   SKILL_IMPORT_MAX_BYTES,
@@ -10,8 +10,8 @@ import {
   type SkillDocumentPatch,
   type SkillFileChange,
   withProgressDeadline,
-} from "@pibot/skills-contract/full";
-import { transaction } from "@pibot/storage";
+} from "@b4drobot/skills-contract/full";
+import { transaction } from "@b4drobot/storage";
 import { type SkillRecord, type SkillRepository, toSkill } from "../../store/index.ts";
 import { type PackageWrite, writeSkillPackage } from "./skill-files.ts";
 import type { SkillService } from "./skill-service.ts";

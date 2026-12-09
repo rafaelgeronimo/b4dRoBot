@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, open } from "node:fs/promises";
 import { basename } from "node:path";
-import type { BrainHost } from "@pibot/brain/kit";
+import type { BrainHost } from "@b4drobot/brain/kit";
 import {
   abortable,
   PackageError,
@@ -11,7 +11,7 @@ import {
   readFolder,
   scriptLike,
   textOf,
-} from "@pibot/brain/kit";
+} from "@b4drobot/brain/kit";
 import {
   envExampleFilter,
   type MethodResults,
@@ -24,7 +24,7 @@ import {
   SKILL_IMPORT_MAX_FILES,
   type SkillFileChange,
   SkillPackageWritePathSchema,
-} from "@pibot/skills-contract/full";
+} from "@b4drobot/skills-contract/full";
 import { importError } from "./skill-import.ts";
 
 const invalid = (message: string) => new RpcError(RpcErrorCodes.invalidParams, message);
@@ -89,7 +89,7 @@ async function readUpload(path: string, from: "file" | "folder", signal: AbortSi
     if (error instanceof RpcError) throw error;
     if (error instanceof PackageError) importError(error);
     signal.throwIfAborted();
-    // A vanished, linked or unreadable pick is the user's file problem, not a Pi Bot bug.
+    // A vanished, linked or unreadable pick is the user's file problem, not a b4dRoBot bug.
     throw invalid("skill_import_unreadable");
   }
 }

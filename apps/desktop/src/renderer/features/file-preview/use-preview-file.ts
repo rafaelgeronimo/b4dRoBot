@@ -1,5 +1,5 @@
-import { type PreviewFile, RpcError } from "@pibot/protocol";
-import { useRpc } from "@pibot/renderer-kit";
+import { type PreviewFile, RpcError } from "@b4drobot/protocol";
+import { useRpc } from "@b4drobot/renderer-kit";
 import { useEffect, useState } from "react";
 import type { OpenFile, ReadingState } from "./state.ts";
 export function usePreviewFile(

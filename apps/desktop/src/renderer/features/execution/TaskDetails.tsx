@@ -1,6 +1,6 @@
-import type { Message, MethodResults, TaskSummary } from "@pibot/protocol";
-import { useRpc, useT } from "@pibot/renderer-kit";
-import { Button, Chip, Icon, StatusDot, Switch } from "@pibot/ui";
+import type { Message, MethodResults, TaskSummary } from "@b4drobot/protocol";
+import { useRpc, useT } from "@b4drobot/renderer-kit";
+import { Button, Chip, Icon, StatusDot, Switch } from "@b4drobot/ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Markdown } from "../chat/messages/Markdown.tsx";
 import { RunReceipt } from "../receipt/RunReceipt.tsx";

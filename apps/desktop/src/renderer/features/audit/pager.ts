@@ -1,5 +1,5 @@
-import { type AuditFilter, auditKinds, auditMatches } from "@pibot/client-core";
-import type { AuditEntry, AuditKind, AuditQuery } from "@pibot/protocol";
+import { type AuditFilter, auditKinds, auditMatches } from "@b4drobot/client-core";
+import type { AuditEntry, AuditKind, AuditQuery } from "@b4drobot/protocol";
 import { auditRead } from "./rpc.ts";
 
 type Stream = {

@@ -34,8 +34,8 @@ export function options(argv: string[]) {
     ].includes(api)
   )
     throw new Error("invalid_api");
-  const key = v.real ? process.env.PIBOT_EVAL_API_KEY : undefined;
-  delete process.env.PIBOT_EVAL_API_KEY;
+  const key = v.real ? process.env.B4DROBOT_EVAL_API_KEY : undefined;
+  delete process.env.B4DROBOT_EVAL_API_KEY;
   const url = URL.parse(v["base-url"] ?? "");
   if (
     v.real &&

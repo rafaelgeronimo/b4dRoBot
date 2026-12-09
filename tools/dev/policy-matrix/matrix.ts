@@ -93,7 +93,7 @@ function inputs(platform: Platform) {
     phone_data: { category: "phone_data", operation: "media" },
     background: { category: "background", operation: "list" },
     browser_tabs: { category: "browser_tabs" },
-    // The default Pi in its own direct chat (the kernel sets mainDirect); other callers below.
+    // The default RoBot in its own direct chat (the kernel sets mainDirect); other callers below.
     bot_management: { category: "bot_management", operation: "change", mainDirect: true },
     work_dispatch: { category: "work_dispatch", mainDirect: true },
     // A repair the capability judged not destructive; destructive and check rows below.
@@ -158,7 +158,7 @@ function inputs(platform: Platform) {
 }
 
 async function windowsGitScopeCases() {
-  const root = await mkdtemp(join(await realpath(tmpdir()), "pibot-policy-matrix-"));
+  const root = await mkdtemp(join(await realpath(tmpdir()), "b4drobot-policy-matrix-"));
   try {
     const repo = join(root, "repo");
     const git = join(repo, ".git");
@@ -329,7 +329,7 @@ async function windowsApprovalCases(
     [String.raw`python build.py "\\.\pipe\example"`, "windows_requires_approval", "ask"],
     ["python build.py //server/share", "windows_requires_approval", "ask"],
     ["python build.py file://server/share", "windows_requires_approval", "ask"],
-    ['& "$env:PIBOT_FIXTURE_COMMAND"', "windows_requires_approval", "ask"],
+    ['& "$env:B4DROBOT_FIXTURE_COMMAND"', "windows_requires_approval", "ask"],
     ["iex 'Get-Date'", "windows_requires_approval", "ask"],
     ["powershell -enc fixture", "windows_requires_approval", "ask"],
     ["pwsh -EncodedCommand fixture", "windows_requires_approval", "ask"],
@@ -521,7 +521,7 @@ for (const platform of platforms) {
     if (platform === "win32") {
       await windowsGitScopeCases();
       await windowsApprovalCases(evaluate, remoteBoundary);
-      await windowsRuntimeCases(String.raw`C:\Users\QA User\AppData\Local\PiBot`);
+      await windowsRuntimeCases(String.raw`C:\Users\QA User\AppData\Local\B4dRoBot`);
       await windowsRuntimeCases(String.raw`Q:\data`);
     }
     for (const [name, request] of Object.entries(cases)) {
@@ -586,7 +586,7 @@ for (const platform of platforms) {
         { grants: sendGrant, yolo: true, confirmEverySend: true },
       ],
       "send_out/user_confirm_every": [cases.send_out, { yolo: true, confirmEverySend: true }],
-      // Pi's repairs: YOLO answers an ordinary repair card, never a destructive one.
+      // RoBot's repairs: YOLO answers an ordinary repair card, never a destructive one.
       "pi_repair/yolo": [cases.pi_repair, { yolo: true }],
       "pi_repair/destructive_yolo": [
         { category: "pi_repair", operation: "repair", mainDirect: true, mustAsk: true },

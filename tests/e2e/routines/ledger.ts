@@ -40,7 +40,7 @@ export async function ledgerAcceptance(exercise: Exercise) {
     earlier.setUTCHours(8, 30, 0, 0);
     const firstKey = earlier.toISOString().slice(0, 10);
     const secondKey = new Date().toISOString().slice(0, 10);
-    const root = join(f.primary, ".pibot/out", name);
+    const root = join(f.primary, ".b4drobot/out", name);
     const firstFile = join(root, firstKey, "简报.md");
     const secondFile = join(root, secondKey, "简报.md");
     await f.replies([

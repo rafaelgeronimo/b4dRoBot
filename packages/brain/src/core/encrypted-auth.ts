@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import type { OAuthCredential } from "@pibot/agent";
-import { RpcError, SafeSecretSchema } from "@pibot/protocol-base";
-import type { Redactor, SecretCipher } from "@pibot/secrets";
-import { SecretStore, transaction } from "@pibot/storage";
+import type { OAuthCredential } from "@b4drobot/agent";
+import { RpcError, SafeSecretSchema } from "@b4drobot/protocol-base";
+import type { Redactor, SecretCipher } from "@b4drobot/secrets";
+import { SecretStore, transaction } from "@b4drobot/storage";
 import { z } from "zod";
 
 const oauth = z
