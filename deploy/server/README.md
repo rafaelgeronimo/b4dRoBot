@@ -64,6 +64,10 @@ Setting `B4DROBOT_SERVER_RELAY` is your consent for the brain to use that relay 
 asks the same question in a dialog). STUN is off, so phones always use the relay path. The unit
 runs as `b4drobot` with a read-only system, a private `/tmp`, and a 1.5 GB memory cap.
 
+Only one process can use the data at a time, so `b4drobot-ask` reports `data_dir_busy` while the
+service runs. After a power loss or a crash the service removes the claim the dead process left in
+the data directory and starts by itself.
+
 ## Not covered yet
 
 - Command isolation (bubblewrap) needs unprivileged user namespaces; Ubuntu 24.04 restricts them

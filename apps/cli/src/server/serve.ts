@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHeadless } from "../headless.ts";
 import type { cliHost } from "../host.ts";
 import { configureModel, targetBot } from "../run.ts";
+import { removeStaleClaim } from "./stale-claim.ts";
 
 export interface ServeConfig {
   /** The brain's data directory (inside the unit's state directory). */
@@ -29,6 +30,7 @@ const send = (socket: Socket, message: object) => socket.write(`${JSON.stringify
  * because the brain allows exactly one process in its data directory.
  */
 export async function serve(config: ServeConfig): Promise<number> {
+  if (await removeStaleClaim(config.dataDir)) config.log("removed_stale_claim");
   const owner = createHeadless(config.dataDir, { secrets: config.secrets });
   const { client } = owner;
   let pairing = false;
