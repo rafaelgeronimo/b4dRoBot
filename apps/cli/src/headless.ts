@@ -64,6 +64,8 @@ export function createHeadless(
     /** Set only by the dedicated stdio ACP entry; callers cannot set this via RPC. */
     requestSource?: "acp";
     pickFolder?: ReturnType<typeof cliHost>["pickFolder"];
+    /** A real cipher; without it the host stores credentials unencrypted (development only). */
+    secrets?: ReturnType<typeof cliHost>["secrets"];
     modelRequest?: Parameters<typeof startBrain>[0]["modelRequest"];
     executionTarget?: ExecutionTarget;
     executionLocation?: {
@@ -88,7 +90,7 @@ export function createHeadless(
       port: brainPort,
       requestSource: options?.requestSource ? () => options.requestSource : undefined,
       modelRequest: options?.modelRequest,
-      host: cliHost({ pickFolder: options?.pickFolder }),
+      host: cliHost({ pickFolder: options?.pickFolder, secrets: options?.secrets }),
       executionTarget: options?.executionTarget,
       executionLocation: options?.executionLocation,
       // pi returns canonical session filenames; a symlink spelling here would fail its stored

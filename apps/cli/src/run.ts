@@ -50,6 +50,7 @@ export async function runOnce(options: RunOptions, out: Emit): Promise<number> {
   // Receipts may arrive before chat.send returns its run id.
   const requests: Record<string, unknown>[] = [];
   const owner = createHeadless(options.dataDir, {
+    secrets: options.secrets,
     ...(options.json && {
       modelRequest: (runId, metrics) => requests.push({ type: "model_request", runId, ...metrics }),
     }),

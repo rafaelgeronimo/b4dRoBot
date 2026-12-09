@@ -1,4 +1,7 @@
 import { parseArgs } from "node:util";
+import type { cliHost } from "./host.ts";
+
+type BrainSecrets = ReturnType<typeof cliHost>["secrets"];
 
 const APIS = [
   "openai-completions",
@@ -21,11 +24,13 @@ export interface RunOptions {
    * `apiKey` comes from `B4DROBOT_API_KEY` only (filled in by `main.ts`), never from argv.
    */
   provider?: { baseUrl: string; model: string; apiKey?: string; api: Api; contextWindow: number };
+  /** Set by the server entry, never parsed from argv: a real cipher for stored credentials. */
+  secrets?: BrainSecrets;
 }
 
 /** Same bounds as the eval tools; below the floor a single tool result could exceed the window. */
 const CONTEXT_WINDOW = { min: 4_096, max: 4_000_000, default: 128_000 } as const;
-export type McpOptions = Pick<RunOptions, "dataDir" | "timeoutMs" | "provider">;
+export type McpOptions = Pick<RunOptions, "dataDir" | "timeoutMs" | "provider" | "secrets">;
 export type AcpOptions = McpOptions;
 
 export type ParsedCommand =

@@ -28,7 +28,7 @@ export async function runMcp(options: McpOptions): Promise<number> {
     process.stderr.write(`b4drobot mcp: ${refused}\n`);
     return 1;
   }
-  const owner = createHeadless(options.dataDir);
+  const owner = createHeadless(options.dataDir, { secrets: options.secrets });
   const lifetime = new AbortController();
   const { server, transport } = createStdioServer("b4drobot");
   const pending = new Set<Promise<unknown>>();
@@ -160,9 +160,10 @@ export async function runMcp(options: McpOptions): Promise<number> {
     return close(1);
   });
   try {
-    process.stderr.write(
-      "b4drobot mcp: headless development data only; credentials are unencrypted\n",
-    );
+    if (!options.secrets)
+      process.stderr.write(
+        "b4drobot mcp: headless development data only; credentials are unencrypted\n",
+      );
     await server.connect(transport);
     return await ended;
   } catch {
