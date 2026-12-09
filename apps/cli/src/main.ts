@@ -1,8 +1,11 @@
-import { parseCommand, USAGE } from "./args.ts";
+import { parseCommand, type RunOptions, USAGE } from "./args.ts";
 import { type Emit, runOnce } from "./run.ts";
 
 /** Kept out of `run.ts` so the single-turn flow stays testable with any `Emit`. */
-export async function main(argv: string[]): Promise<number> {
+export async function main(
+  argv: string[],
+  host?: { secrets: NonNullable<RunOptions["secrets"]> },
+): Promise<number> {
   const command = parseCommand(argv);
   if (command.kind === "help") {
     process.stdout.write(`${USAGE}\n`);
@@ -21,10 +24,11 @@ export async function main(argv: string[]): Promise<number> {
   const ambientKey = process.env.B4DROBOT_API_KEY;
   // Anything this run starts (the brain, and through it a Bot's commands) inherits this environment.
   delete process.env.B4DROBOT_API_KEY;
-  const keyed =
+  const withKey =
     provider && !provider.apiKey && ambientKey
       ? { ...command.options, provider: { ...provider, apiKey: ambientKey } }
       : command.options;
+  const keyed = host ? { ...withKey, secrets: host.secrets } : withKey;
   if (command.kind === "mcp") {
     const { runMcp } = await import("./mcp.ts");
     return runMcp(keyed);
@@ -36,6 +40,7 @@ export async function main(argv: string[]): Promise<number> {
   const runOptions = {
     ...command.options,
     ...(keyed.provider ? { provider: keyed.provider } : {}),
+    ...(keyed.secrets ? { secrets: keyed.secrets } : {}),
   };
   const json = runOptions.json;
   let streamed = false;
@@ -53,9 +58,10 @@ export async function main(argv: string[]): Promise<number> {
       process.stderr.write(`${line}\n`);
     },
   };
-  process.stderr.write(
-    "note: this entry point is for development and testing; credentials in --data are not encrypted\n",
-  );
+  if (!host)
+    process.stderr.write(
+      "note: this entry point is for development and testing; credentials in --data are not encrypted\n",
+    );
   const code = await runOnce(runOptions, emit);
   // Output is already written; a handle the brain left behind must not keep the command hanging.
   setTimeout(() => process.exit(code), 5000).unref();

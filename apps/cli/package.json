@@ -7,7 +7,8 @@
     "layer": "L5"
   },
   "bin": {
-    "b4drobot": "./bin/b4drobot.mjs"
+    "b4drobot": "./bin/b4drobot.mjs",
+    "b4drobot-server": "./bin/b4drobot-server.mjs"
   },
   "exports": {
     "./headless": "./src/headless.ts"
