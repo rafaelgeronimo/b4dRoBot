@@ -24,7 +24,8 @@ describe("server secrets cipher", () => {
       CipherError,
     );
     const changed = Buffer.from(sealed);
-    changed[changed.length - 20] ^= 1;
+    const at = changed.length - 20;
+    changed[at] = (changed[at] ?? 0) ^ 1;
     await expect(createServerSecrets(master).decrypt(changed)).rejects.toThrow("bad_ciphertext");
     await expect(createServerSecrets(master).decrypt(new Uint8Array(5))).rejects.toThrow(
       "bad_ciphertext",
