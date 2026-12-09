@@ -78,7 +78,7 @@ describe("You.com search provider", () => {
       }),
     ]);
     const call = http.mock.calls[0]?.[0];
-    expect(call?.url).toBe("https://api.you.com/v1/agents/search?query=pi+bot&count=50");
+    expect(call?.url).toBe("https://api.you.com/v1/agents/search?query=b4drobot&count=50");
     expect(call?.method).toBe("GET");
     expect(call?.body).toBeUndefined();
     expect(call?.headers).toEqual({
