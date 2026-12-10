@@ -8,6 +8,7 @@ import {
   botPanelStyles as styles,
   useT,
 } from "@b4drobot/renderer-kit";
+import { ROBOT_AVATARS } from "@b4drobot/teams-contract";
 import type { CSSProperties } from "react";
 import { AvatarUpload } from "../../app-menu/AvatarUpload.tsx";
 
@@ -44,6 +45,28 @@ export function AvatarPicker({
         disabled={disabled}
         change={(avatarImage) => change({ ...bot, avatarImage })}
       />
+      <div className={styles.avatarGroup}>
+        <span className={styles.avatarGroupTitle}>{t("workspace.robots")}</span>
+        <div className={styles.avatarChoices}>
+          {Object.entries(ROBOT_AVATARS).map(([id, image], index) => (
+            <button
+              key={id}
+              type="button"
+              className={styles.avatarChoice}
+              aria-label={`${t("workspace.robots")} ${index + 1}`}
+              aria-pressed={bot.avatarImage === image}
+              disabled={disabled}
+              onClick={() => void change({ ...bot, avatarImage: image })}
+            >
+              <BotAvatar
+                bot={{ ...bot, avatarImage: image }}
+                size={34}
+                label={`${t("workspace.robots")} ${index + 1}`}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
       {groups.map((group) => (
         <div key={group.field} className={styles.avatarGroup}>
           <span className={styles.avatarGroupTitle}>{t(group.title)}</span>

@@ -3,6 +3,7 @@ export * from "./api/dispatch.ts";
 export * from "./api/health.ts";
 export * from "./api/role-catalog.ts";
 export * from "./api/teams.ts";
+export * from "./roles/robot-avatars.ts";
 export * from "./roles/verdict-roles.ts";
 export * from "./roles/verification.ts";
 export * from "./tools/pi-health.ts";

@@ -15,6 +15,7 @@ import {
   useSettings,
   type useT,
 } from "@b4drobot/renderer-kit";
+import { ROBOT_AVATARS } from "@b4drobot/teams-contract";
 import { Avatar, Icon, type IconName } from "@b4drobot/ui";
 import { type CSSProperties, useCallback, useEffect, useState } from "react";
 import styles from "./builtin.module.css";
@@ -58,6 +59,7 @@ export function RoleAvatar({ role, size }: { role?: BuiltinRoleView; size: numbe
   return (
     <Avatar
       size={size}
+      image={role ? ROBOT_AVATARS[role.id] : undefined}
       label={role?.defaultBotName ?? ""}
       shape={avatarShapes.find((v) => v === role?.avatar.shape) ?? "blob"}
       color={avatarColors.find((v) => v === role?.avatar.color) ?? "gray"}

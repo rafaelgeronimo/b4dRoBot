@@ -9,6 +9,7 @@ import {
   MessagesRepo,
   SidebarRepo,
 } from "@b4drobot/storage";
+import { ROBOT_AVATARS } from "@b4drobot/teams-contract";
 import type { TeamSkillPackage } from "./team-archive.ts";
 
 /**
@@ -92,6 +93,8 @@ export function createTeam(context: CreateTeamContext, input: CreateTeamInput) {
       reused.push(existing);
       continue;
     }
+    // A role brings its robot head unless the file carries a picture of its own.
+    const avatarImage = b.avatarImage ?? (b.role ? ROBOT_AVATARS[b.role.id] : undefined);
     const bot = bots.create(
       {
         name: r(b.name),
@@ -101,7 +104,7 @@ export function createTeam(context: CreateTeamContext, input: CreateTeamInput) {
         description: r(b.description),
         systemPrompt: r(b.systemPrompt),
         ...taken.avatar(b.avatarShape, b.avatarColor, b.avatarEyes),
-        ...(b.avatarImage ? { avatarImage: b.avatarImage } : {}),
+        ...(avatarImage ? { avatarImage } : {}),
         modelProvider: b.model?.provider ?? null,
         modelId: b.model?.id ?? null,
         thinkingLevel: b.category === "image" ? "off" : b.thinkingLevel,
