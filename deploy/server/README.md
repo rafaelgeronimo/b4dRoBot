@@ -5,8 +5,8 @@ A headless brain with **sealed credentials**: everything the brain stores that i
 systemd encrypted credential (`/etc/b4drobot/*.cred`, root-only, bound to this machine). Nothing
 secret is written to the repository, the data directory or the shell history.
 
-This is the first slice: one-shot questions and MCP over stdio, run through systemd. A long-running
-service that phones and the desktop app connect to comes later.
+It runs one-shot questions and MCP over stdio through systemd, and an always-on service that your
+phones reach through your own relay. The desktop app cannot use this server's brain yet.
 
 ## Requirements
 
@@ -45,11 +45,14 @@ machine (or with its `/var/lib/systemd/credential.secret`).
 
 ```sh
 # 1. the relay, on this machine only (127.0.0.1:8443)
-cd /path/to/repo && pnpm --filter @b4drobot/relay image
+cd /path/to/repo && docker build -f apps/relay/docker/Dockerfile -t b4drobot-relay:latest .
 RELAY_DOMAIN=relay.example.com docker compose -f deploy/server/relay/docker-compose.yml up -d
+#    8443 taken? Add RELAY_LOCAL_PORT=<free port> before every compose command and use it below.
 
 # 2. Cloudflare: Zero Trust > Networks > Tunnels > your tunnel > Public hostname
-#    relay.example.com -> HTTPS, localhost:8443, with "No TLS Verify" on.
+#    relay.example.com -> HTTPS, localhost:8443. Under TLS, set "Origin Server Name" to
+#    relay.example.com (the relay refuses "localhost") and turn on "Disable TLS certificate
+#    verification" ("No TLS Verify"): its certificate is its own.
 #    Do NOT put Cloudflare Access in front: the phone app cannot pass it.
 
 # 3. the service (B4DROBOT_SERVER_RELAY in /etc/b4drobot/server.env must match the hostname)
@@ -72,4 +75,6 @@ the data directory and starts by itself.
 
 - Command isolation (bubblewrap) needs unprivileged user namespaces; Ubuntu 24.04 restricts them
   through AppArmor and may need a profile for the service user.
-- The Android app has to be built for your own relay and installed on the phone.
+- The Android app is not published anywhere: run the "Android APK" workflow of your repository
+  (Actions tab), download the artifact and install it on the phone. It learns the relay address
+  from the pairing code.

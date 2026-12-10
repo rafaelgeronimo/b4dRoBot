@@ -1,0 +1,53 @@
+# Builds the phone app as an installable APK, for people who run their own server and relay.
+# The APK carries no server or relay address: the phone learns it from the pairing QR code.
+# It is signed with the Android template's shared debug key, so a newer build installs over an
+# older one but the signature does not prove who built it: install only APKs from your own runs.
+# Push notifications need your own Firebase config (docs/push-setup.md) and are off here.
+name: Android APK
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/android.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the Android project
+        working-directory: apps/mobile
+        run: node scripts/expo.mjs prebuild --platform android --clean --no-install
+      - name: Build the release APK (64-bit ARM phones)
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b4drobot-android
+          path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
