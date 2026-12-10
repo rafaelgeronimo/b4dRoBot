@@ -58,7 +58,8 @@ export async function runOnce(options: RunOptions, out: Emit): Promise<number> {
   const client = owner.client;
   const abort = new AbortController();
   const onSignal = () => abort.abort();
-  process.once("SIGINT", onSignal);
+  // `on`, not `once`: see server/stop-signals.ts. Removed again in the `finally` below.
+  process.on("SIGINT", onSignal);
   const deadline = Date.now() + options.timeoutMs;
   // Every await shares one budget: a hung startup, send or history poll must not outlive --timeout.
   const bounded = <T>(work: Promise<T>, what: string) => withDeadline(work, what, deadline);

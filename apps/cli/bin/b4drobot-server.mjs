@@ -6,4 +6,7 @@ const desktop = createRequire(new URL("../../desktop/package.json", import.meta.
 const { createJiti } = createRequire(desktop.resolve("vite/package.json"))("jiti");
 const jiti = createJiti(import.meta.url, { fsCache: false, moduleCache: false });
 const { serverMain } = await jiti.import("../src/server/main.ts");
-process.exitCode = await serverMain(process.argv.slice(2), process.env);
+const code = await serverMain(process.argv.slice(2), process.env);
+process.exitCode = code;
+// A handle the brain left behind must not keep the process alive until systemd kills it.
+setTimeout(() => process.exit(code), 5000).unref();
