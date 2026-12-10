@@ -94,7 +94,7 @@ export function CreateBotScreen() {
         />
         <Button
           title={t(action.busy ? "creatingBot" : "createGroup")}
-          variant="primary"
+          variant="prim"
           size="lg"
           disabled={!ready}
           onPress={() => void createOwn()}
