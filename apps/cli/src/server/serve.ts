@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHeadless } from "../headless.ts";
 import type { cliHost } from "../host.ts";
 import { configureModel, targetBot } from "../run.ts";
+import { listenForDesktop } from "./desktop.ts";
 import { deviceRequest } from "./devices.ts";
 import { removeStaleClaim } from "./stale-claim.ts";
 
@@ -16,6 +17,8 @@ export interface ServeConfig {
   relayUrl: string;
   deviceName: string;
   socketPath: string;
+  /** Loopback port for the desktop app; absent keeps that way in closed. */
+  desktopPort?: number;
   signal: AbortSignal;
   log(line: string): void;
 }
@@ -35,10 +38,16 @@ export async function serve(config: ServeConfig): Promise<number> {
   const owner = createHeadless(config.dataDir, { secrets: config.secrets });
   const { client } = owner;
   let pairing = false;
+  let desktop: Awaited<ReturnType<typeof listenForDesktop>> | undefined;
   const listener = createServer((socket) => {
     socket.on("error", () => socket.destroy());
     socket.once("data", async (chunk) => {
       const line = chunk.toString("utf8").split("\n")[0] ?? "";
+      if (line === "desktop") {
+        send(socket, desktop?.offer ?? { type: "error", code: "desktop_disabled" });
+        socket.end();
+        return;
+      }
       if (line !== "pair" && line !== "pair runner") {
         send(socket, await deviceRequest(client, line));
         socket.end();
@@ -86,6 +95,7 @@ export async function serve(config: ServeConfig): Promise<number> {
 
   const stop = async (code: number) => {
     listener.close();
+    await desktop?.close();
     await rm(config.socketPath, { force: true });
     const timer = setTimeout(() => {
       config.log("shutdown_timeout");
@@ -128,6 +138,12 @@ export async function serve(config: ServeConfig): Promise<number> {
           keepAwake: false,
         },
         disclosureAccepted: true,
+      });
+    if (config.desktopPort !== undefined)
+      desktop = await listenForDesktop({
+        brain: owner.port,
+        port: config.desktopPort,
+        log: config.log,
       });
     await rm(config.socketPath, { force: true });
     await new Promise<void>((resolve, reject) => {

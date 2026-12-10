@@ -26,7 +26,7 @@ install -d -m 755 /etc/b4drobot
 touch /etc/b4drobot/server.env
 chmod 644 /etc/b4drobot/server.env
 # Add the settings a fresh install needs; never overwrite what is already there.
-for pair in "B4DROBOT_MODEL=" "B4DROBOT_SERVER_RELAY=" "B4DROBOT_SERVER_NAME=Server"; do
+for pair in "B4DROBOT_MODEL=" "B4DROBOT_SERVER_RELAY=" "B4DROBOT_SERVER_NAME=Server" "B4DROBOT_SERVER_DESKTOP_PORT="; do
   grep -q "^${pair%%=*}=" /etc/b4drobot/server.env || echo "$pair" >> /etc/b4drobot/server.env
 done
 
@@ -53,6 +53,7 @@ fi
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-ask" /usr/local/bin/b4drobot-ask
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-pair" /usr/local/bin/b4drobot-pair
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-devices" /usr/local/bin/b4drobot-devices
+install -m 755 "$REPO_DIR/deploy/server/b4drobot-desktop" /usr/local/bin/b4drobot-desktop
 install -m 644 "$REPO_DIR/deploy/server/b4drobot.service" /etc/systemd/system/b4drobot.service
 systemctl daemon-reload
 echo "done. Try: b4drobot-ask run --message 'hello'"

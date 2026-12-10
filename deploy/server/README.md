@@ -6,7 +6,7 @@ systemd encrypted credential (`/etc/b4drobot/*.cred`, root-only, bound to this m
 secret is written to the repository, the data directory or the shell history.
 
 It runs one-shot questions and MCP over stdio through systemd, and an always-on service that your
-phones reach through your own relay. The desktop app cannot use this server's brain yet.
+phones reach through your own relay. The desktop app can use the same brain over SSH.
 
 ## Requirements
 
@@ -79,6 +79,37 @@ runs as `b4drobot` with a read-only system, a private `/tmp`, and a 1.5 GB memor
 Only one process can use the data at a time, so `b4drobot-ask` reports `data_dir_busy` while the
 service runs. After a power loss or a crash the service removes the claim the dead process left in
 the data directory and starts by itself.
+
+## The desktop app (server mode)
+
+The desktop app can show this server's brain instead of starting one on the computer. The way in
+is your own SSH: the server only listens on its loopback address, and the app opens an SSH tunnel.
+
+On the server, set a port in `/etc/b4drobot/server.env` and restart the service:
+
+```bash
+echo "B4DROBOT_SERVER_DESKTOP_PORT=47811" | sudo tee -a /etc/b4drobot/server.env
+sudo systemctl restart b4drobot
+b4drobot-desktop     # prints a line with a one-run token: do not share it
+```
+
+The computer needs `ssh` to reach the server without asking for anything (a key without a
+passphrase or one held by an agent, and the host already trusted), and that account needs
+`sudo` without a password for `b4drobot-desktop`. Check from the computer with
+`ssh -o BatchMode=yes <host> b4drobot-desktop`.
+
+Then create `server-link.json` in the app's data directory (Windows: `%APPDATA%\b4dRoBot`,
+Linux: `~/.local/share/b4drobot`, macOS: `~/Library/Application Support/b4dRoBot`):
+
+```json
+{ "ssh": "my-server" }
+```
+
+Delete the file to go back to a brain on this computer. On Windows, the "Windows app" workflow of
+your repository builds the installer (it is not code signed).
+
+Known limits: texts that say "this computer" mean the server; attaching and choosing folders from
+the computer is untested; keep the app and the server on the same commit.
 
 ## Not covered yet
 

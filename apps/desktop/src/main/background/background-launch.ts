@@ -15,6 +15,7 @@ import {
 } from "./background-directory.ts";
 import { processAlive, waitBackgroundExit } from "./background-exit.ts";
 import { drainBackgroundForUpgrade } from "./background-upgrade.ts";
+import { connectServer, readServerHost } from "./server-link.ts";
 import { createStartupWake } from "./startup-wake.ts";
 import {
   createWindowsBackgroundSecurity,
@@ -93,6 +94,13 @@ export async function launchBackground(options: {
   /** The process's security checker, so one GUI process keeps a single warm PowerShell. */
   windows?: WindowsBackgroundSecurity;
 }) {
+  // Server mode starts no local owner, and none of the local ownership rules below apply to it.
+  const host = await readServerHost(options.dataDir, options.env);
+  if (host) {
+    const connection = await connectServer({ ...options, host });
+    options.progress?.("owner_connected");
+    return connection;
+  }
   const windows =
     options.windows ??
     (process.platform === "win32"

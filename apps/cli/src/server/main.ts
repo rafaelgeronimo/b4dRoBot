@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { main as runCli } from "../main.ts";
 import { createServerSecrets } from "./cipher.ts";
+import { desktopClient } from "./desktop.ts";
 import { devicesClient } from "./devices.ts";
 import { pairClient } from "./pair.ts";
 import { controlSocket, serve } from "./serve.ts";
@@ -34,18 +35,20 @@ function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
  *
  * Commands: `serve` (long-running, phones connect through the relay), `pair [runner]` (asks the
  * running server for a pairing code for a phone, or for a computer's runner),
- * `devices [remove <id>]` (lists or removes what is paired), and the one-shot `run` / `mcp`.
+ * `devices [remove <id>]` (lists or removes what is paired), `desktop` (how the desktop app
+ * attaches, for the app to run over SSH), and the one-shot `run` / `mcp`.
  *
  * Configuration (environment, set by the unit): `STATE_DIRECTORY` holds the data,
  * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint,
  * `B4DROBOT_SERVER_RELAY` is the relay's `wss://` address and `B4DROBOT_SERVER_NAME` the device
- * name phones see. Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint key).
+ * name phones see; `B4DROBOT_SERVER_DESKTOP_PORT` opens the loopback port for the desktop app. Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint key).
  */
 export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promise<number> {
   try {
-    if (argv[0] === "pair" || argv[0] === "devices") {
+    if (argv[0] === "pair" || argv[0] === "devices" || argv[0] === "desktop") {
       const runtime = env.RUNTIME_DIRECTORY?.split(":")[0] ?? DEFAULT_RUNTIME_DIRECTORY;
       const out = (text: string) => process.stdout.write(text);
+      if (argv[0] === "desktop") return await desktopClient(controlSocket(runtime), out);
       if (argv[0] === "pair") {
         if (argv[1] && argv[1] !== "runner") throw new ConfigError("usage: pair [runner]");
         const kind = argv[1] === "runner" ? "runner" : "phone";
@@ -68,6 +71,13 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
 
     if (argv[0] === "serve") {
       const runtime = required(env, "RUNTIME_DIRECTORY", "RuntimeDirectory= in the unit");
+      const desktop = env.B4DROBOT_SERVER_DESKTOP_PORT;
+      const desktopPort = desktop ? Number(desktop) : undefined;
+      if (
+        desktopPort !== undefined &&
+        !(Number.isInteger(desktopPort) && desktopPort >= 1024 && desktopPort <= 65_535)
+      )
+        throw new ConfigError("B4DROBOT_SERVER_DESKTOP_PORT must be a port from 1024 to 65535");
       const stop = stopSignal();
       return await serve({
         dataDir: join(state, "brain"),
@@ -76,6 +86,7 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
         relayUrl: required(env, "B4DROBOT_SERVER_RELAY", "the wss:// address of your relay"),
         deviceName: env.B4DROBOT_SERVER_NAME ?? "Server",
         socketPath: controlSocket(runtime.split(":")[0] as string),
+        desktopPort,
         signal: stop,
         log: (line) => process.stderr.write(`b4drobot-server: ${line}\n`),
       });
