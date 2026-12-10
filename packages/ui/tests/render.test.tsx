@@ -111,53 +111,32 @@ describe("Avatar", () => {
 });
 
 describe("Logo", () => {
-  it.each(["mark", "app-mac", "app-win", "app-linux", "tray"] as const)(
-    "renders %s geometry and marks eyes",
+  const brows = 'd="M23 41 L46 50 M77 41 L54 50"';
+  it.each(["mark", "app-mac", "app-win", "app-linux"] as const)(
+    "renders the %s robot on its tile",
     (variant: LogoVariant) => {
       const html = renderToStaticMarkup(<Logo variant={variant} />);
       expect(html).toContain(`data-variant="${variant}"`);
-      expect(html).toContain('d="M38 41 L40 57"');
-      expect(html).toContain('d="M62 41 L60 57"');
-      if (variant === "tray") {
-        expect(html.match(/<path/g)).toHaveLength(3);
-        expect(html).toContain('fill="var(--tray-ink)"');
-        expect(html).toContain('mask="url(#');
-        expect(html).toContain('stroke="var(--logo-mask-cutout)"');
-      } else {
-        expect(html.match(/<path/g)).toHaveLength(3);
-        expect(html).toContain(
-          variant === "app-mac"
-            ? "M0 0 H100 V100 H0 Z"
-            : variant === "app-linux"
-              ? "M50 3 A47 47"
-              : variant === "app-win"
-                ? "M50 6 C80 6"
-                : "M22 0 H78",
-        );
-      }
-    },
-  );
-
-  it.each(["violet", "ink", "paper", "night"] as const)(
-    "supports the %s tone",
-    (tone: LogoTone) => {
-      expect(renderToStaticMarkup(<Logo tone={tone} />)).toContain(
-        `stroke="var(--logo-${tone}-ink)"`,
-      );
-      expect(renderToStaticMarkup(<Logo tone={tone} variant="tray" />)).toContain(
-        `fill="var(--tray-${tone === "paper" ? "paper" : "ink"})"`,
+      expect(html).toContain(brows);
+      expect(html).toContain('fill="var(--robot-body)"');
+      expect(html).toContain(
+        variant === "app-mac"
+          ? "M0 0 H100 V100 H0 Z"
+          : variant === "app-linux"
+            ? "M50 3 A47 47"
+            : variant === "app-win"
+              ? "M50 6 C80 6"
+              : "M22 0 H78",
       );
     },
   );
 
-  it("adjusts strokes for small icons", () => {
-    expect(renderToStaticMarkup(<Logo variant="tray" size={16} />)).toContain(
-      'stroke-width="10.5"',
-    );
-    expect(renderToStaticMarkup(<Logo size={16} />)).toContain('stroke-width="10.5"');
-    expect(renderToStaticMarkup(<Logo variant="app-mac" size={16} />)).toContain(
-      'stroke-width="10.5"',
-    );
+  it.each(["ink", "paper"] as const)("draws the tray silhouette in %s", (tone: LogoTone) => {
+    const html = renderToStaticMarkup(<Logo tone={tone} variant="tray" />);
+    expect(html).toContain(`fill="var(--tray-${tone})"`);
+    expect(html).toContain('mask="url(#');
+    expect(html).toContain('fill="var(--logo-mask-cutout)"');
+    expect(html).not.toContain("--robot-");
   });
 });
 

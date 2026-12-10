@@ -11,51 +11,74 @@
 <div style="display: inline-block; width: {{size}}px; height: {{size}}px; line-height: 0; flex: none">
 <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="b4dRoBot">
 <defs>
-<g id="{{faceId}}" fill="none" stroke-width="{{faceW}}" stroke-linecap="round">
-<path d="M38 41 L40 57"></path>
-<path d="M62 41 L60 57"></path>
-</g>
 <mask id="{{maskId}}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
 <rect width="100" height="100" fill="#FFFFFF"></rect>
-<use href="#{{faceId}}" stroke="#000000"></use>
+<!-- cutout:start -->
+<circle cx="35" cy="55" r="10" fill="#000000"></circle>
+<circle cx="65" cy="55" r="10" fill="#000000"></circle>
+<path d="M23 41 L46 50 M77 41 L54 50" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"></path>
+<rect x="36" y="70" width="28" height="9" rx="4" fill="#000000"></rect>
+<!-- cutout:end -->
 </mask>
 </defs>
-<path d="{{shapeD}}" fill="{{shapeFill}}" stroke="{{shapeFill}}" stroke-width="{{shapeW}}" stroke-linejoin="round" mask="{{shapeMask}}"></path>
-<use href="#{{faceId}}" stroke="{{faceInk}}" opacity="{{faceOpacity}}"></use>
+<path d="{{shapeD}}" fill="#101B2B" stroke="#101B2B" stroke-width="{{shapeW}}" stroke-linejoin="round" opacity="{{tileOpacity}}"></path>
+<g transform="{{robotTransform}}">
+<g opacity="{{fullOpacity}}">
+<!-- robot:start -->
+<path d="M50 26 L50 13" stroke="#A9AFB8" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="50" cy="12" r="6" fill="#FFC93C"></circle>
+<rect x="8" y="49" width="11" height="22" rx="4" fill="#8A919C"></rect>
+<rect x="81" y="49" width="11" height="22" rx="4" fill="#8A919C"></rect>
+<path d="M16 78 V54 C16 35 31 24 50 24 C69 24 84 35 84 54 V78 Q84 85 77 85 H23 Q16 85 16 78 Z" fill="#C93434" stroke="#4A0F12" stroke-width="2.5"></path>
+<path d="M23 52 C24 39 35 31 47 30" fill="none" stroke="#E4655C" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="35" cy="54" r="11" fill="#A9AFB8"></circle>
+<circle cx="65" cy="54" r="11" fill="#A9AFB8"></circle>
+<circle cx="35" cy="55" r="8" fill="#FFC93C"></circle>
+<circle cx="65" cy="55" r="8" fill="#FFC93C"></circle>
+<circle cx="35" cy="55" r="3.5" fill="#FFF1B0"></circle>
+<circle cx="65" cy="55" r="3.5" fill="#FFF1B0"></circle>
+<path d="M23 41 L46 50 M77 41 L54 50" stroke="#4A0F12" stroke-width="7" stroke-linecap="round"></path>
+<rect x="36" y="70" width="28" height="9" rx="4" fill="#4A0F12"></rect>
+<path d="M43 71 V78 M50 71 V78 M57 71 V78" stroke="#A9AFB8" stroke-width="2.5"></path>
+<circle cx="23" cy="78" r="2" fill="#F09088"></circle>
+<circle cx="77" cy="78" r="2" fill="#F09088"></circle>
+<!-- robot:end -->
+</g>
+<g opacity="{{monoOpacity}}" fill="{{monoInk}}" stroke="{{monoInk}}" mask="url(#{{maskId}})">
+<!-- solid:start -->
+<path d="M50 26 L50 13" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="50" cy="12" r="6"></circle>
+<rect x="8" y="49" width="11" height="22" rx="4"></rect>
+<rect x="81" y="49" width="11" height="22" rx="4"></rect>
+<path d="M16 78 V54 C16 35 31 24 50 24 C69 24 84 35 84 54 V78 Q84 85 77 85 H23 Q16 85 16 78 Z" stroke-width="2.5"></path>
+<!-- solid:end -->
+</g>
+</g>
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["mark","app-mac","app-win","app-linux","tray"],"default":"mark"},"tone":{"editor":"enum","options":["violet","ink","paper","night"],"default":"violet"},"size":{"editor":"int","min":12,"max":512,"default":96},"$preview":{"width":96,"height":96}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["mark","app-mac","app-win","app-linux","tray"],"default":"mark"},"tone":{"editor":"enum","options":["ink","paper"],"default":"ink"},"size":{"editor":"int","min":12,"max":512,"default":96},"$preview":{"width":96,"height":96}}'>
 class Component extends DCLogic {
   renderVals() {
     var v = this.props.variant ?? 'mark';
-    var tone = this.props.tone ?? 'violet';
+    var tone = this.props.tone ?? 'ink';
     var size = this.props.size ?? 96;
     var BLOB = 'M50 6 C80 6 94 20 94 50 C94 80 80 94 50 94 C20 94 6 80 6 50 C6 20 20 6 50 6 Z';
     var SQUARE = 'M0 0 H100 V100 H0 Z';
     var ROUNDED_SQUARE = 'M22 0 H78 Q100 0 100 22 V78 Q100 100 78 100 H22 Q0 100 0 78 V22 Q0 0 22 0 Z';
     var CIRCLE = 'M50 3 A47 47 0 1 1 49.9 3 Z';
     var BODY_W = 6;
-    var FACE_W = 9.5;
-    var SMALL_FACE_W = 10.5;
-    var SMALL_SIZE = 22;
-    var TONES = {
-      violet: { fill: '#9159FE', ink: '#FFFFFF' },
-      ink: { fill: '#141414', ink: '#FCFCFC' },
-      paper: { fill: '#F0F0F0', ink: '#141414' },
-      night: { fill: '#1F1F1F', ink: '#9159FE' }
-    };
-    var t = TONES[tone] || TONES.violet;
+    var NIGHT = '#101B2B';
     var tray = v === 'tray';
-    var shape = v === 'app-mac' ? SQUARE : v === 'app-linux' ? CIRCLE : (v === 'app-win' || tray) ? BLOB : ROUNDED_SQUARE;
+    var shape = v === 'app-mac' ? SQUARE : v === 'app-linux' ? CIRCLE : v === 'app-win' ? BLOB : ROUNDED_SQUARE;
+    var scale = tray ? 1.14 : v === 'app-linux' || v === 'app-mac' ? 0.86 : 0.9;
     // IDs belong to each instance so multiple marks do not share masks.
-    this.faceId = this.faceId || ('pi-face-' + Math.random().toString(36).slice(2));
+    this.maskId = this.maskId || ('robot-mask-' + Math.random().toString(36).slice(2));
     return {
-      size: size, shapeD: shape, shapeFill: tray ? (tone === 'paper' ? '#FFFFFF' : '#000000') : t.fill,
-      shapeW: v === 'app-win' || tray ? BODY_W : 0,
-      faceInk: t.ink, faceW: size <= SMALL_SIZE ? SMALL_FACE_W : FACE_W,
-      faceId: this.faceId, maskId: this.faceId + '-mask',
-      shapeMask: tray ? 'url(#' + this.faceId + '-mask)' : 'none', faceOpacity: tray ? 0 : 1
+      size: size, shapeD: shape, shapeW: v === 'app-win' ? BODY_W : 0,
+      tileOpacity: tray ? 0 : 1, fullOpacity: tray ? 0 : 1, monoOpacity: tray ? 1 : 0,
+      monoInk: tone === 'paper' ? '#FFFFFF' : '#000000', maskId: this.maskId,
+      robotTransform: 'translate(50 50) scale(' + scale + ') translate(-50 -46)'
     };
   }
 }

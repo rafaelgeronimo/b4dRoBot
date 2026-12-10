@@ -12,6 +12,15 @@
   --avatar-gray: #d9d9d9;
   --avatar-eye: #ffffff;
   --avatar-eye-gray: #141414;
+  --robot-night: #101b2b;
+  --robot-body: #c93434;
+  --robot-outline: #4a0f12;
+  --robot-shine: #e4655c;
+  --robot-rivet: #f09088;
+  --robot-metal: #a9afb8;
+  --robot-steel: #8a919c;
+  --robot-eye: #ffc93c;
+  --robot-eye-core: #fff1b0;
   --logo-violet: var(--brand);
   --logo-violet-ink: #ffffff;
   --logo-ink: #141414;
