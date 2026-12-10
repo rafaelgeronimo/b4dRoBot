@@ -1,14 +1,14 @@
 // Maintainers 2026-11-19: macOS 26 puts an icon that draws its own rounded shape inside a grey tile,
 // and macOS 15 shows a full-bleed square as a square. An Icon Composer icon serves both: macOS 26
 // renders its layers (shape, rim, depth) itself and earlier versions get the rounded images
-// actool pre-renders from it. The layers are the brand fill and the face, nothing drawn on top.
+// actool pre-renders from it. The layers are the night fill and the robot, nothing drawn on top.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { faceSvg, readLogoSource } from "./logo-source.ts";
+import { placed, readLogoSource } from "./logo-source.ts";
 
 const logo = readLogoSource();
 const output = fileURLToPath(new URL("../../build/icon.icon/", import.meta.url));
@@ -22,7 +22,7 @@ const srgb = (hex: string) =>
 
 // The face on the full transparent canvas, as in the full-bleed square the app shipped with
 // before. A PNG, because Icon Composer crops an SVG layer's stroke ends to the path bounds.
-const face = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">${faceSvg(logo.paths, logo.ink, logo.faceWidth)}</svg>`;
+const face = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">${placed(logo.robot, 0.86)}</svg>`;
 writeFileSync(
   join(output, "Assets", "face.png"),
   new Resvg(face, { font: { loadSystemFonts: false } }).render().asPng(),
@@ -31,10 +31,10 @@ writeFileSync(
   join(output, "icon.json"),
   `${JSON.stringify(
     {
-      fill: { solid: srgb(logo.fill) },
+      fill: { solid: srgb(logo.night) },
       groups: [
         {
-          // Solid white eyes, as on the old icon: no glass or translucency on the face.
+          // Flat colours: no glass or translucency on the robot.
           layers: [{ "image-name": "face.png", name: "face", glass: false }],
           shadow: { kind: "none", opacity: 0 },
           specular: false,

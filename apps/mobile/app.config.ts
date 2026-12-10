@@ -193,7 +193,7 @@ export default {
     predictiveBackGestureEnabled: true,
     package: "app.b4drobot.mobile",
     allowBackup: false,
-    adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#9159FE" },
+    adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#101B2B" },
     ...(googleServicesFile ? { googleServicesFile } : {}),
   },
   updates: { enabled: false },

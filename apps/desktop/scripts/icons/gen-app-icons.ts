@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { faceSvg, readLogoSource } from "./logo-source.ts";
+import { placed, readLogoSource } from "./logo-source.ts";
 
 const logo = readLogoSource();
 
@@ -48,18 +48,18 @@ function shade(hex: string, amount: number) {
  * Maintainers 2026-11-19: macOS 15 and earlier draw the file as is, so the look macOS 26 gives an icon
  * (rounded body, light rim brighter at the top, gentle gradient, soft shadow) is drawn in here.
  */
-function macSvg(size: number, faceWidth: number, viewBox = "0 0 1024 1024") {
+function macSvg(size: number, viewBox = "0 0 1024 1024") {
   const outline = macOutline();
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${size}" height="${size}">
 <defs>
-<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(logo.fill, 0.12)}"/><stop offset="1" stop-color="${shade(logo.fill, -0.06)}"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(logo.night, 0.12)}"/><stop offset="1" stop-color="${shade(logo.night, -0.06)}"/></linearGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.4"/></linearGradient>
 <clipPath id="inside"><path d="${outline}"/></clipPath>
 <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.28"/></filter>
 </defs>
 <path d="${outline}" fill="url(#body)" filter="url(#shadow)"/>
 <path d="${outline}" fill="none" stroke="url(#rim)" stroke-width="12" clip-path="url(#inside)"/>
-<g transform="translate(100 100) scale(8.24)">${faceSvg(logo.paths, logo.ink, faceWidth)}</g>
+<g transform="translate(100 100) scale(8.24)">${placed(logo.robot, 0.86)}</g>
 </svg>`;
 }
 
@@ -73,10 +73,10 @@ for (const [platform, shape] of [
   const directory = join(build, "icons", platform);
   mkdirSync(directory, { recursive: true });
   for (const size of sizes) {
-    const faceWidth = size <= logo.smallSize ? logo.smallFaceWidth : logo.faceWidth;
     const bodyWidth = platform === "win" ? logo.bodyWidth : 0;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><path d="${shape}" fill="${logo.fill}" stroke="${logo.fill}" stroke-width="${bodyWidth}" stroke-linejoin="round"/>${faceSvg(logo.paths, logo.ink, faceWidth)}</svg>`;
-    const png = new Resvg(platform === "mac" ? macSvg(size, faceWidth) : svg, {
+    const scale = platform === "win" ? 0.9 : 0.86;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><path d="${shape}" fill="${logo.night}" stroke="${logo.night}" stroke-width="${bodyWidth}" stroke-linejoin="round"/>${placed(logo.robot, scale)}</svg>`;
+    const png = new Resvg(platform === "mac" ? macSvg(size) : svg, {
       font: { loadSystemFonts: false },
     })
       .render()
@@ -89,8 +89,7 @@ for (const [platform, shape] of [
 const extension = fileURLToPath(new URL("../../../browser-extension/icons/", import.meta.url));
 mkdirSync(extension, { recursive: true });
 for (const size of [16, 32, 48, 128]) {
-  const faceWidth = size <= logo.smallSize ? logo.smallFaceWidth : logo.faceWidth;
-  const png = new Resvg(macSvg(size, faceWidth, "70 70 884 884"), {
+  const png = new Resvg(macSvg(size, "70 70 884 884"), {
     font: { loadSystemFonts: false },
   })
     .render()
