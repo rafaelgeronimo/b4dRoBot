@@ -45,6 +45,9 @@
       "path": "../../packages/protocol-base"
     },
     {
+      "path": "../../packages/teams-contract"
+    },
+    {
       "path": "../../packages/ui"
     }
   ],

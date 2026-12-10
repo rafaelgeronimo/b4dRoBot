@@ -36,6 +36,8 @@ type Projections = { [K in keyof MethodResults]?: (value: MethodResults[K]) => v
 const results: Projections = {
   "bots.list": (rows) => rows.forEach(bot),
   "bots.profile": (value) => bot(value.bot),
+  "bots.create": bot,
+  "builtin.createBot": (value) => bot(value.bot),
   "bots.update": bot,
   "topics.list": (rows) => rows.forEach(topic),
   "topics.create": topic,

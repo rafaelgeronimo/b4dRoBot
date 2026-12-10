@@ -589,6 +589,9 @@ importers:
       '@b4drobot/protocol-base':
         specifier: workspace:*
         version: link:../../packages/protocol-base
+      '@b4drobot/teams-contract':
+        specifier: workspace:0.0.0
+        version: link:../../packages/teams-contract
       '@b4drobot/ui':
         specifier: workspace:*
         version: link:../../packages/ui

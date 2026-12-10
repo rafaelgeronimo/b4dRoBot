@@ -78,12 +78,20 @@ export function ContactsScreen() {
         title={t("contacts")}
         onBack={() => router.back()}
         right={
-          <HeaderPill
-            icon="plus"
-            title={t("newGroup")}
-            disabled={!online}
-            onPress={() => router.push("/settings/new-group")}
-          />
+          <>
+            <HeaderPill
+              icon="plus"
+              title={t("newBot")}
+              disabled={!online}
+              onPress={() => router.push("/settings/new-bot")}
+            />
+            <HeaderPill
+              icon="plus"
+              title={t("newGroup")}
+              disabled={!online}
+              onPress={() => router.push("/settings/new-group")}
+            />
+          </>
         }
       />
       <ScrollView contentContainerStyle={{ paddingBottom: 24 + insets.bottom }}>

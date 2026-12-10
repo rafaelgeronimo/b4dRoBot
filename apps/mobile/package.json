@@ -22,6 +22,7 @@
     "@b4drobot/policy": "workspace:*",
     "@b4drobot/protocol": "workspace:*",
     "@b4drobot/protocol-base": "workspace:*",
+    "@b4drobot/teams-contract": "workspace:0.0.0",
     "@b4drobot/ui": "workspace:*",
     "expo": "58.0.16",
     "expo-blur": "58.0.5",
