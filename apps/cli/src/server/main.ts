@@ -32,9 +32,9 @@ function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
  * master key from a systemd credential and the model endpoint (the local OmniRoute) comes from
  * the unit's configuration instead of the command line.
  *
- * Commands: `serve` (long-running, phones connect through the relay), `pair` (asks the running
- * server for a pairing code), `devices [remove <id>]` (lists or removes paired phones), and the
- * one-shot `run` / `mcp`.
+ * Commands: `serve` (long-running, phones connect through the relay), `pair [runner]` (asks the
+ * running server for a pairing code for a phone, or for a computer's runner),
+ * `devices [remove <id>]` (lists or removes what is paired), and the one-shot `run` / `mcp`.
  *
  * Configuration (environment, set by the unit): `STATE_DIRECTORY` holds the data,
  * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint,
@@ -46,7 +46,11 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
     if (argv[0] === "pair" || argv[0] === "devices") {
       const runtime = env.RUNTIME_DIRECTORY?.split(":")[0] ?? DEFAULT_RUNTIME_DIRECTORY;
       const out = (text: string) => process.stdout.write(text);
-      if (argv[0] === "pair") return await pairClient(controlSocket(runtime), out);
+      if (argv[0] === "pair") {
+        if (argv[1] && argv[1] !== "runner") throw new ConfigError("usage: pair [runner]");
+        const kind = argv[1] === "runner" ? "runner" : "phone";
+        return await pairClient(controlSocket(runtime), out, kind);
+      }
       const line = argv[1] === "remove" && argv[2] ? `remove ${argv[2]}` : "devices";
       if (argv[1] && line === "devices") throw new ConfigError("usage: devices [remove <id>]");
       return await devicesClient(controlSocket(runtime), line, out);

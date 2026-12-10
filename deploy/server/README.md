@@ -62,7 +62,12 @@ journalctl -u b4drobot -n 20 --no-pager     # expect: ready remote=ready
 # 4. pair a phone: shows a QR code and a code, then the security code to compare
 b4drobot-pair
 
-# 5. see the paired phones, and cut off a lost one
+# 5. let the bot work on files and commands of another computer (a "runner", see
+#    docs/guide/en/10-runners.md). The Windows installer comes from the "Windows runner"
+#    workflow in your repository's Actions tab. Then choose a folder on it from the phone.
+b4drobot-pair runner
+
+# 6. see what is paired, and cut off a lost one
 b4drobot-devices
 b4drobot-devices remove <id>
 ```

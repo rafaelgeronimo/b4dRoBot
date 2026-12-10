@@ -39,7 +39,7 @@ export async function serve(config: ServeConfig): Promise<number> {
     socket.on("error", () => socket.destroy());
     socket.once("data", async (chunk) => {
       const line = chunk.toString("utf8").split("\n")[0] ?? "";
-      if (line !== "pair") {
+      if (line !== "pair" && line !== "pair runner") {
         send(socket, await deviceRequest(client, line));
         socket.end();
         return;
@@ -53,7 +53,10 @@ export async function serve(config: ServeConfig): Promise<number> {
       const dropped = new AbortController();
       socket.once("close", () => dropped.abort());
       try {
-        const started = await client.call("devices.pairStart", undefined);
+        const started = await client.call(
+          "devices.pairStart",
+          line === "pair runner" ? { kind: "runner" } : undefined,
+        );
         send(socket, { type: "code", payload: started.payload, expiresAt: started.expiresAt });
         for (;;) {
           if (dropped.signal.aborted) {
