@@ -1,0 +1,17 @@
+# The relay for your own phones. It listens on this machine only; Cloudflare Tunnel is the way in.
+services:
+  relay:
+    image: b4drobot-relay:latest
+    restart: unless-stopped
+    environment:
+      TLS_MODE: internal
+      DOMAIN: ${RELAY_DOMAIN:?set RELAY_DOMAIN to your relay hostname}
+      HTTPS_PORT: 8443
+      # STUN is UDP and cannot pass through a tunnel; phones use the relay path only.
+      ENABLE_STUN: "0"
+    ports:
+      - "127.0.0.1:8443:8443/tcp"
+    volumes:
+      - b4drobot-relay-data:/data
+volumes:
+  b4drobot-relay-data:

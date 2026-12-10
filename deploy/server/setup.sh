@@ -23,11 +23,12 @@ chown -R root:root /opt/b4drobot
 
 # Only the credential files are secret (root, 0600); the directory stays listable for server.env.
 install -d -m 755 /etc/b4drobot
-if [ ! -f /etc/b4drobot/server.env ]; then
-  printf 'B4DROBOT_MODEL=\n' > /etc/b4drobot/server.env
-  chmod 644 /etc/b4drobot/server.env
-  echo "Set the model id in /etc/b4drobot/server.env (B4DROBOT_MODEL=...)."
-fi
+touch /etc/b4drobot/server.env
+chmod 644 /etc/b4drobot/server.env
+# Add the settings a fresh install needs; never overwrite what is already there.
+for pair in "B4DROBOT_MODEL=" "B4DROBOT_SERVER_RELAY=" "B4DROBOT_SERVER_NAME=Server"; do
+  grep -q "^${pair%%=*}=" /etc/b4drobot/server.env || echo "$pair" >> /etc/b4drobot/server.env
+done
 
 # The master key seals everything the brain stores. Replacing it would orphan stored secrets, so
 # an existing one is never overwritten.
@@ -50,4 +51,8 @@ else
   unset KEY
 fi
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-ask" /usr/local/bin/b4drobot-ask
+install -m 755 "$REPO_DIR/deploy/server/b4drobot-pair" /usr/local/bin/b4drobot-pair
+install -m 644 "$REPO_DIR/deploy/server/b4drobot.service" /etc/systemd/system/b4drobot.service
+systemctl daemon-reload
 echo "done. Try: b4drobot-ask run --message 'hello'"
+echo "Start the service with: sudo systemctl enable --now b4drobot"
