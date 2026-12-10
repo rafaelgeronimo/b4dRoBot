@@ -5,7 +5,7 @@ import type { startBrain } from "@b4drobot/brain-app";
 import type { ExecutionTarget } from "@b4drobot/execution";
 import { sameFile } from "@b4drobot/execution/file-identity";
 import type { ExecutionLocationTarget } from "@b4drobot/protocol";
-import { createPeer, Events, Methods, type Peer } from "@b4drobot/protocol";
+import { createPeer, Events, Methods, type Peer, type Port } from "@b4drobot/protocol";
 import { appDataDirReason } from "./data-dir-guard.ts";
 import { cliHost } from "./host.ts";
 import { portPair } from "./port-pair.ts";
@@ -52,6 +52,11 @@ async function claimDirectory(dataDir: string) {
 /** The client Peer's method table is too large for TypeScript to serialize as an inferred type. */
 export interface Headless {
   client: Peer<typeof Methods, typeof Events>;
+  /**
+   * The raw channel `client` talks over, for forwarding another front end to the same brain.
+   * Whoever posts here must use request ids the client cannot produce.
+   */
+  port: Port;
   ready: Promise<void>;
   readonly closed: boolean;
   stop(): Promise<void>;
@@ -104,6 +109,7 @@ export function createHeadless(
   void ready.catch(() => undefined);
   return {
     client,
+    port: clientPort,
     ready,
     get closed() {
       return closing;

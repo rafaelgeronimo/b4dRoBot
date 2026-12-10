@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Prints how the desktop app attaches to this server. The app runs it over SSH; `-n` makes a
+# missing sudo permission fail at once instead of waiting for a password nobody can type.
+exec sudo -n -u b4drobot /opt/b4drobot/node/bin/node /opt/b4drobot/app/apps/cli/bin/b4drobot-server.mjs desktop
