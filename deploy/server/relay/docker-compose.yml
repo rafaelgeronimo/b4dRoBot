@@ -10,7 +10,8 @@ services:
       # STUN is UDP and cannot pass through a tunnel; phones use the relay path only.
       ENABLE_STUN: "0"
     ports:
-      - "127.0.0.1:8443:8443/tcp"
+      # Set RELAY_LOCAL_PORT when something else on the machine already uses 8443.
+      - "127.0.0.1:${RELAY_LOCAL_PORT:-8443}:8443/tcp"
     volumes:
       - b4drobot-relay-data:/data
 volumes:
