@@ -10,6 +10,7 @@ const fake = (call: (method: string, params: unknown) => unknown) =>
 const phone = {
   id: "abc",
   name: "Phone",
+  kind: "phone" as const,
   online: false,
   lastSeenAt: "2026-01-02T03:04:05.000Z",
 };
@@ -19,7 +20,9 @@ describe("deviceRequest", () => {
     const client = fake(() => ({ items: [{ ...phone, securityCode: "123456" }] }));
     const reply = await deviceRequest(client, "devices");
     expect(reply).toEqual({ type: "devices", items: [{ ...phone, revocationPending: false }] });
-    expect(describeReply(reply).text).toBe("abc  Phone  (last seen 2026-01-02T03:04:05.000Z)\n");
+    expect(describeReply(reply).text).toBe(
+      "abc  Phone  [phone] (last seen 2026-01-02T03:04:05.000Z)\n",
+    );
   });
 
   it("removes the device it was given", async () => {
@@ -46,6 +49,6 @@ describe("deviceRequest", () => {
 describe("describeReply", () => {
   it("neutralises control characters in a device name", () => {
     const items = [{ ...phone, name: "a\u001b[2Jb", online: true, revocationPending: false }];
-    expect(describeReply({ type: "devices", items }).text).toBe("abc  a?[2Jb  (online)\n");
+    expect(describeReply({ type: "devices", items }).text).toBe("abc  a?[2Jb  [phone] (online)\n");
   });
 });

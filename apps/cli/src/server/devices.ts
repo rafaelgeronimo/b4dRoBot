@@ -9,6 +9,7 @@ const Reply = z.discriminatedUnion("type", [
       z.object({
         id: z.string(),
         name: z.string(),
+        kind: z.enum(["phone", "runner"]),
         online: z.boolean(),
         lastSeenAt: z.string().nullable(),
         revocationPending: z.boolean(),
@@ -37,6 +38,7 @@ export async function deviceRequest(
         items: page.items.map((device) => ({
           id: device.id,
           name: device.name,
+          kind: device.kind,
           online: device.online,
           lastSeenAt: device.lastSeenAt,
           revocationPending: !!device.revocationPending,
@@ -68,7 +70,8 @@ export function describeReply(reply: DevicesReply): { text: string; code: number
       : device.online
         ? "online"
         : `last seen ${device.lastSeenAt ?? "never"}`;
-    return `${printable(device.id)}  ${printable(device.name)}  (${state})`;
+    const kind = device.kind === "runner" ? "computer" : "phone";
+    return `${printable(device.id)}  ${printable(device.name)}  [${kind}] (${state})`;
   });
   return { text: `${lines.join("\n")}\n`, code: 0 };
 }

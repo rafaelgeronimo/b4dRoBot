@@ -7,10 +7,15 @@ const Line = (value: unknown): value is { type: string; [key: string]: unknown }
   typeof (value as { type?: unknown }).type === "string";
 
 /**
- * Asks the running server for a pairing code, shows it as a QR code and text, then waits for the
- * phone. The security code printed at the end must match the one the phone shows.
+ * Asks the running server for a pairing code, then waits for the other end. A phone gets a QR
+ * code and the text; a computer gets the command its runner takes. The security code printed at
+ * the end must match the one the other end shows.
  */
-export function pairClient(socketPath: string, out: (text: string) => void): Promise<number> {
+export function pairClient(
+  socketPath: string,
+  out: (text: string) => void,
+  kind: "phone" | "runner" = "phone",
+): Promise<number> {
   return new Promise((resolve) => {
     const socket = createConnection(socketPath);
     let buffered = "";
@@ -25,7 +30,7 @@ export function pairClient(socketPath: string, out: (text: string) => void): Pro
       out("b4drobot-server: the server is not running (no control socket)\n");
       finish(1);
     });
-    socket.on("connect", () => socket.write("pair\n"));
+    socket.on("connect", () => socket.write(kind === "runner" ? "pair runner\n" : "pair\n"));
     socket.on("close", () => finish(finished ? 0 : 1));
     socket.on("data", async (chunk) => {
       buffered += chunk.toString("utf8");
@@ -41,7 +46,11 @@ export function pairClient(socketPath: string, out: (text: string) => void): Pro
           continue;
         }
         if (!Line(message)) continue;
-        if (message.type === "code") {
+        if (message.type === "code" && kind === "runner") {
+          out(`Pairing code (valid until ${String(message.expiresAt)}).\n`);
+          out("On the computer, paste it in the runner's Pair... menu, or run:\n\n");
+          out(`b4drobot runner pair "${String(message.payload)}"\n\nWaiting...\n`);
+        } else if (message.type === "code") {
           out(await QRCode.toString(String(message.payload), { type: "terminal", small: true }));
           out(
             `\nPairing code (valid until ${String(message.expiresAt)}):\n${String(message.payload)}\n`,
@@ -50,7 +59,7 @@ export function pairClient(socketPath: string, out: (text: string) => void): Pro
         } else if (message.type === "result") {
           if (message.status === "paired")
             out(
-              `Paired. Security code: ${String(message.securityCode ?? "")} (must match the phone)\n`,
+              `Paired. Security code: ${String(message.securityCode ?? "")} (must match the other end)\n`,
             );
           else out(`Pairing ${String(message.status)}.\n`);
           finish(message.status === "paired" ? 0 : 1);
