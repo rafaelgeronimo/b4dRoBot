@@ -61,6 +61,10 @@ journalctl -u b4drobot -n 20 --no-pager     # expect: ready remote=ready
 
 # 4. pair a phone: shows a QR code and a code, then the security code to compare
 b4drobot-pair
+
+# 5. see the paired phones, and cut off a lost one
+b4drobot-devices
+b4drobot-devices remove <id>
 ```
 
 Setting `B4DROBOT_SERVER_RELAY` is your consent for the brain to use that relay (the desktop app

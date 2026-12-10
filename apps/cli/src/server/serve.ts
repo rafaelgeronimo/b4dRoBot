@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHeadless } from "../headless.ts";
 import type { cliHost } from "../host.ts";
 import { configureModel, targetBot } from "../run.ts";
+import { deviceRequest } from "./devices.ts";
 import { removeStaleClaim } from "./stale-claim.ts";
 
 export interface ServeConfig {
@@ -36,7 +37,13 @@ export async function serve(config: ServeConfig): Promise<number> {
   let pairing = false;
   const listener = createServer((socket) => {
     socket.on("error", () => socket.destroy());
-    socket.once("data", async () => {
+    socket.once("data", async (chunk) => {
+      const line = chunk.toString("utf8").split("\n")[0] ?? "";
+      if (line !== "pair") {
+        send(socket, await deviceRequest(client, line));
+        socket.end();
+        return;
+      }
       if (pairing) {
         send(socket, { type: "error", code: "pairing_busy" });
         socket.end();

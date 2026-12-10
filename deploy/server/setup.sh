@@ -52,6 +52,7 @@ else
 fi
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-ask" /usr/local/bin/b4drobot-ask
 install -m 755 "$REPO_DIR/deploy/server/b4drobot-pair" /usr/local/bin/b4drobot-pair
+install -m 755 "$REPO_DIR/deploy/server/b4drobot-devices" /usr/local/bin/b4drobot-devices
 install -m 644 "$REPO_DIR/deploy/server/b4drobot.service" /etc/systemd/system/b4drobot.service
 systemctl daemon-reload
 echo "done. Try: b4drobot-ask run --message 'hello'"
