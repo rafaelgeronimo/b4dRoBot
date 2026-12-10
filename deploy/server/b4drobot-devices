@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Lists paired phones; `b4drobot-devices remove <id>` cuts one off. The server must be running.
+exec sudo -u b4drobot /opt/b4drobot/node/bin/node /opt/b4drobot/app/apps/cli/bin/b4drobot-server.mjs devices "$@"

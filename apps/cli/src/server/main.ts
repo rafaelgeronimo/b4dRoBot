@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { main as runCli } from "../main.ts";
 import { createServerSecrets } from "./cipher.ts";
+import { devicesClient } from "./devices.ts";
 import { pairClient } from "./pair.ts";
 import { controlSocket, serve } from "./serve.ts";
 
@@ -31,7 +32,8 @@ function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
  * the unit's configuration instead of the command line.
  *
  * Commands: `serve` (long-running, phones connect through the relay), `pair` (asks the running
- * server for a pairing code), and the one-shot `run` / `mcp`.
+ * server for a pairing code), `devices [remove <id>]` (lists or removes paired phones), and the
+ * one-shot `run` / `mcp`.
  *
  * Configuration (environment, set by the unit): `STATE_DIRECTORY` holds the data,
  * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint,
@@ -40,9 +42,13 @@ function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
  */
 export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promise<number> {
   try {
-    if (argv[0] === "pair") {
+    if (argv[0] === "pair" || argv[0] === "devices") {
       const runtime = env.RUNTIME_DIRECTORY?.split(":")[0] ?? DEFAULT_RUNTIME_DIRECTORY;
-      return await pairClient(controlSocket(runtime), (text) => process.stdout.write(text));
+      const out = (text: string) => process.stdout.write(text);
+      if (argv[0] === "pair") return await pairClient(controlSocket(runtime), out);
+      const line = argv[1] === "remove" && argv[2] ? `remove ${argv[2]}` : "devices";
+      if (argv[1] && line === "devices") throw new ConfigError("usage: devices [remove <id>]");
+      return await devicesClient(controlSocket(runtime), line, out);
     }
     const credentials = required(env, "CREDENTIALS_DIRECTORY", "run under systemd");
     const state = required(env, "STATE_DIRECTORY", "run under systemd").split(":")[0] as string;
