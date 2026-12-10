@@ -5,6 +5,7 @@ import { createServerSecrets } from "./cipher.ts";
 import { devicesClient } from "./devices.ts";
 import { pairClient } from "./pair.ts";
 import { controlSocket, serve } from "./serve.ts";
+import { stopSignal } from "./stop-signals.ts";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:20128/v1";
 const DEFAULT_RUNTIME_DIRECTORY = "/run/b4drobot";
@@ -63,9 +64,7 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
 
     if (argv[0] === "serve") {
       const runtime = required(env, "RUNTIME_DIRECTORY", "RuntimeDirectory= in the unit");
-      const stop = new AbortController();
-      process.once("SIGTERM", () => stop.abort());
-      process.once("SIGINT", () => stop.abort());
+      const stop = stopSignal();
       return await serve({
         dataDir: join(state, "brain"),
         secrets,
@@ -73,7 +72,7 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
         relayUrl: required(env, "B4DROBOT_SERVER_RELAY", "the wss:// address of your relay"),
         deviceName: env.B4DROBOT_SERVER_NAME ?? "Server",
         socketPath: controlSocket(runtime.split(":")[0] as string),
-        signal: stop.signal,
+        signal: stop,
         log: (line) => process.stderr.write(`b4drobot-server: ${line}\n`),
       });
     }
