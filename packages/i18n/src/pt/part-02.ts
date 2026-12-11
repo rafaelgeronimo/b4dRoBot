@@ -1,6 +1,203 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "connectors.dataCategory.requests": "Pedidos que o Bot preenche (buscas, ids, intervalos)",
+  "connectors.dataCategory.written_content": "Conteúdo de escritas confirmadas",
+  "connectors.dataCategory.credential": "Credencial da conta (só para entrar neste serviço)",
+  "connectors.lastUsed": "Último: {time}",
+  "connectors.neverUsed": "Ainda não usado",
+  "connectors.noDestinations": "Nenhum destino para listar.",
+  "connectors.reason.not_connected": "{name} não está conectado",
+  "connectors.reason.needs_auth": "{name} precisa de nova autorização",
+  "connectors.reason.needs_sign_in": "{name} não fez login",
+  "connectors.reason.error": "A conexão {name} falhou",
+  "connectors.reason.platform_unsupported": "{name} não é suportado nesta plataforma",
+  "connectors.reason.disabled": "{name} está desativado",
+  "connectors.reason.no_access": "Este Bot ou grupo não tem acesso a {name}",
+  "connectors.reason.no_access_bot": "Este Bot não tem acesso a {name}",
+  "connectors.reason.no_access_group": "Este grupo não tem acesso a {name}",
+  "connectors.reason.tool_disabled": "Esta ferramenta de {name} está desativada",
+  "connectors.reason.unknown_tool": "{name} não tem ferramenta com esse nome",
+  "connectors.reason.read_only_mode": "{name} permite só leituras no momento",
+  "connectors.reason.available": "{name} está disponível",
+  "connectors.needed.do.not_connected": "Conecte {name} na página Conexões para o Bot usar.",
+  "connectors.needed.do.needs_auth":
+    "A autorização de {name} expirou. Autorize de novo na página Conexões.",
+  "connectors.needed.do.needs_sign_in": "Abra {name} em Conexões e escaneie o QR code para entrar.",
+  "connectors.needed.do.error": "Veja o que deu errado com {name} na página Conexões e reconecte.",
+  "connectors.needed.do.disabled": "Ligue {name} de novo na página Conexões.",
+  "connectors.needed.do.no_access_bot":
+    "Na página Conexões, adicione este Bot a quem pode usar {name}.",
+  "connectors.needed.do.no_access_group":
+    "Na página Conexões, adicione este grupo a quem pode usar {name}.",
+  "connectors.needed.do.tool_disabled": "Ligue esta ferramenta em {name} na página Conexões.",
+  "connectors.needed.do.read_only_mode":
+    "Mude a confirmação de {name} na página Conexões para o Bot poder alterar dados.",
+  "connectors.action.allow": "Permitir",
+  "connectors.action.reauthorize": "Autorizar de novo",
+  "connectors.action.signIn": "Entrar em Conexões",
+  "connectors.action.settings": "Ajustes",
+  "connectors.action.connect": "Conectar",
+  "connectors.allowTargetNote":
+    "O Bot ou grupo desta execução está selecionado. Confirme para permitir a conexão.",
+  "connectors.allowTarget": "Confirmar acesso",
+  "connectors.available": "Conexões disponíveis",
+  "connectors.fromCatalog": "Conectar do catálogo",
+  "connectors.manage": "Gerenciar",
+  "connectors.advanced": "Avançado",
+  "connectors.confirmationNote":
+    "Perguntar antes de cada operação: rotinas também param para confirmação. Os ajustes por ferramenta em Avançado continuam valendo.",
+  "connectors.confirmation": "Confirmação",
+  "connectors.confirmation.read_write": "Ler direto, perguntar antes de escrever (padrão)",
+  "connectors.confirmation.always_ask": "Perguntar antes de cada operação",
+  "connectors.confirmation.read_only": "Somente leitura (desativa todas as escritas)",
+  "connectors.audit.intent": "Mudança de conexão preparada",
+  "connectors.audit.catalog": "Lista de ferramentas da conexão atualizada",
+  "connectors.audit.drained": "Conexão anterior fechada",
+  "connectors.audit.recovered": "Desinstalação não terminada recuperada",
+  "connectors.audit.failed": "A operação da conexão falhou",
+  "connectors.audit.access": "Acesso ou ferramentas da conexão mudaram",
+  "connectors.audit.confirmationRestored":
+    "Confirmação da conexão voltou ao padrão após atualização",
+  "connectors.audit.windows": "Conexão local sem isolamento confirmada",
+  "connectors.audit.plugin": "Plugin importado",
+  "connectors.audit.pluginLifecycle": "Plugin ativado ou desativado",
+  "connectors.audit.secretBackfill": "Referências de segredo preenchidas na atualização",
+  "connectors.audit.secretBackfillFailed":
+    "Referências de segredo antigas do plugin precisam de nova configuração",
+  "connectors.audit.broughtOver": "Trazido de outra ferramenta de IA",
+  "connectors.audit.settings": "Ajustes do plugin mudaram",
+  "connectors.chooseDirectory": "Escolher pasta do plugin",
+  "connectors.windowsWarning":
+    "Roda sem isolamento: este comando local acessa o computador e a rede inteiros. A primeira ativação e o reinício manual exigem confirmação separada.",
+  "profile.sendTargets": "Destinos de envio",
+  "connectors.reauthTab": "Autorização necessária",
+  "connectors.reauthNote":
+    "A autorização expirou. Os Bots que usam esta conexão não continuam até ela ser renovada.",
+  "connectors.viewConnection": "Ver conexão",
+  "connectors.chooseJson": "Escolher pacote ou arquivo de configuração MCP",
+  "connectors.customName": "Nome",
+  "connectors.customUrl": "URL do MCP remoto",
+  "connectors.customCommand": "Comando (sem shell)",
+  "connectors.customAuth": "Autenticação",
+  "connectors.customSecret": "Token de acesso a usar",
+  "connectors.customSecretOther": "Digitar outro nome…",
+  "connectors.customSecretNone":
+    "Nenhum token de acesso ainda. Crie um em Tokens de acesso no topo direito de Conexões e escolha aqui; ou digite um nome.",
+  "connectors.customArgs": "Argumentos (lista JSON)",
+  "connectors.customEnv": "Ambiente (objeto JSON)",
+  "connectors.customNetworkHint":
+    "Separe domínios com vírgulas ou espaços. Vazio significa sem rede. npx pode precisar de registry.npmjs.org; uvx, de pypi.org.",
+  "connectors.customPreviewHint":
+    "Pré-visualize antes, depois escolha só importar ou importar e ativar. O valor do token nunca é escrito na configuração; é referenciado pelo nome.",
+  "profile.connections": "Conexões",
+  "profile.manageSecrets": "Gerenciar atribuição de segredos",
+  "connectors.appUnsupported": "Não suportado neste computador",
+  "connectors.unsupportedReason.eds_driver_unavailable": "Ainda não suportado no Linux",
+  "connectors.unsupportedReason.douyin_linux_pending":
+    "Ainda não disponível no Linux; use macOS ou Windows",
+  "connectors.unsupportedReason.douyin_device_sdk_unsupported":
+    "Não suportado neste computador (a versão Linux ARM não faz login)",
+  "connectors.unsupportedReason.douyin_platform_unsupported":
+    "Ainda não suportado nesta plataforma",
+  "connectors.connectionMode": "Método de conexão",
+  "connectors.appToken": "Token (só escrita)",
+  "connectors.gmailEmail": "Endereço Gmail",
+  "connectors.gmailAppPassword": "Senha de app (16 caracteres)",
+  "connectors.oauthNote":
+    "Conclua a autorização no navegador depois de conectar. Dá para cancelar quando quiser.",
+  "connectors.connect": "Conectar",
+  "connectors.authorize": "Autorizar no navegador",
+  "connectors.authorizing": "Esperando a autorização no navegador…",
+  "connectors.cancelAuth": "Cancelar autorização",
+  "connectors.reauthorize": "Autorizar de novo",
+  "connectors.title": "Conexões",
+  "connectors.subtitle":
+    "A autorização acontece neste computador; os tokens são criptografados no banco do b4dRoBot.",
+  "connectors.apps": "Conexões",
+  "connectors.connected": "Conectado",
+  "connectors.disabled": "Desativada",
+  "connectors.installations": "Meus importados",
+  "connectors.add": "Adicionar",
+  "connectors.import": "Importar pacote de plugin / MCP",
+  "connectors.pluginFallback": "Extensão",
+  "connectors.empty":
+    "Nenhuma conexão ainda. Importe um JSON MCP, pré-visualize e escolha se ativa.",
+  "connectors.noInstallations": "Nenhuma conexão importada ainda.",
+  "connectors.more": "Próxima página",
+  "connectors.previous": "Página anterior",
+  "connectors.search": "Buscar conexões",
+  "connectors.category.all": "Todos",
+  "connectors.category.dev": "Desenvolvimento",
+  "connectors.category.docs": "Documentos e design",
+  "connectors.category.local": "Local",
+  "connectors.category.custom": "Personalizado",
+  "connectors.preset.github": "GitHub",
+  "connectors.preset.notion": "Notion",
+  "connectors.preset.figma": "Figma",
+  "connectors.preset.calendar": "Agenda local",
+  "connectors.preset.contacts": "Contatos locais",
+  "connectors.preset.custom": "MCP personalizado",
+  "connectors.unwired": "Conexão nativa não ligada; indisponível",
+  "connectors.customNote": "Cole a configuração MCP / mcpServers / plugin.json",
+  "connectors.sharedCredentialNote":
+    "Esta conexão usa um token compartilhado. Substituir o valor em Tokens de acesso atualiza todas as conexões que o usam.",
+  "connectors.privateCredentialsNote":
+    "Abra Ajustes avançados para trocar os tokens desta conexão um a um.",
+  "connectors.secretSettingsRequired":
+    "Esta conexão usa um token compartilhado. Abra Tokens de acesso para trocar; o novo valor atualiza todas as conexões que o usam.",
+  "connectors.openAccessTokens": "Abrir Tokens de acesso",
+  "connectors.openAccessTokenNamed": "Atualize {name} em Tokens de acesso",
+  "connectors.scopeNote":
+    "Ferramentas ativas funcionam em conversas, subtarefas e rotinas com as permissões de origem. No modo Plano só ferramentas de leitura. Escritas usam rascunhos de envio; sua identidade sempre exige confirmação.",
+  "connectors.json": "Colar configuração MCP",
+  "connectors.jsonNote":
+    "Escolha uma pasta de pacote, um ZIP ou um arquivo de configuração MCP, ou cole uma configuração de até 1 MB. Você revisa cada parte antes de instalar.",
+  "connectors.preview": "Pré-visualizar",
+  "connectors.reading": "Lendo…",
+  "connectors.importOnly": "Só importar",
+  "connectors.importEnable": "Importar e ativar",
+  "connectors.importProgress": "Copiando arquivos {files}/{total}",
+  "connectors.importNote":
+    "Só importar não inicia, conecta nem autoriza. Importar e ativar começa a conectar; depois, ative as ferramentas explicitamente e confirme nos detalhes quais são somente leitura.",
+  "connectors.nothingToImport":
+    "Este pacote não tem habilidades, servidores MCP nem comandos para importar.",
+  "connectors.expired": "A prévia expirou. Cole a configuração de novo para criar outra.",
+  "connectors.expires": "A prévia expira às {time}",
+  "connectors.newPreview": "Digitar novo JSON",
+  "connectors.source.json": "JSON",
+  "connectors.source.builtin": "Nativo",
+  "connectors.source.directory": "Pasta do plugin",
+  "connectors.source": "Origem: {source} · Versão: {version}",
+  "connectors.previewSource": "Prévia da importação · {count} servidores",
+  "connectors.previewConnections": "Adicionar {count} conexões",
+  "connectors.previewToolsUnknown": "A contagem de ferramentas aparece depois de conectar.",
+  "connectors.previewSkills": "Adicionar {count} habilidades a:",
+  "connectors.skillTargets": "Escolher Bots ou grupos",
+  "connectors.skillTargetRequired":
+    "Escolha quem fica com as habilidades. Sem escolha, só as conexões são importadas.",
+  "connectors.skillOnlyTargetRequired":
+    "Escolha antes um Bot ou grupo acima para estas habilidades.",
+  "connectors.skillsPartial":
+    "A importação foi salva, mas algumas habilidades não puderam ser copiadas. As cópias feitas são mantidas. Tente de novo para copiar o resto.",
+  "connectors.pendingSkillImports":
+    "{count} extensões importadas têm habilidades esperando atribuição",
+  "connectors.unassignedSkills": "{count} habilidades ainda sem atribuição",
+  "connectors.skillCount": "{count} habilidades",
+  "connectors.skillUpdates":
+    "{count} habilidades têm atualização: o Bot ou grupo já tem uma cópia de importação anterior, que foi mantida como estava; nenhuma segunda cópia foi feita.",
+  "connectors.assignSkills": "Atribuir",
+  "connectors.connectionToolCount": "{tools} ferramentas",
+  "connectors.previewComponents":
+    "Componentes do plugin · {count} itens ({skills} habilidades/comandos)",
+  "connectors.componentImport": "Será importado",
+  "connectors.componentUnsupported": "Sem suporte",
+  "connectors.generatedSecret":
+    "Salvo no cofre criptografado do b4dRoBot na instalação; nunca é mostrado.",
+  "connectors.generatedSetting": "Salvo como ajuste comum do b4dRoBot na instalação.",
+  "connectors.unsupported.policy-bypass": "Contornaria a política e as aprovações do b4dRoBot",
+  "connectors.unsupported.executable": "Pontos de entrada executáveis nunca são importados",
+  "connectors.unsupported.not-supported": "Sem suporte nesta versão",
   "connectors.unsupported.secret":
     "Parece conter uma credencial, então esta habilidade foi pulada; as outras são importadas",
   "connectors.skippedCustomSkills":
@@ -795,211 +992,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.testNote": "Reconecta uma vez e lê a lista de ferramentas de novo",
   "connections.drawer.enable": "Ligar",
   "connections.drawer.addKey": "Adicionar chave",
-  "connections.drawer.tab.access": "Quem pode usar",
-  "connections.drawer.tab.tools": "Ferramentas",
-  "connections.drawer.tab.confirm": "Confirmação",
-  "connections.drawer.tab.activity": "Atividade",
-  "connections.drawer.tab.advanced": "Avançado",
-  "connections.drawer.whoNote": "Toque em um avatar para alternar; os cinzas não podem usar.",
-  "connections.drawer.allBots": "Todos os Bots",
-  "connections.drawer.allBotsNote": "Bots que você adicionar depois também podem usar",
-  "connections.drawer.firstUse": "Pergunta no primeiro uso",
-  "connections.drawer.more": "mais {count}…",
-  "connections.drawer.less": "Mostrar menos",
-  "connections.drawer.noTools":
-    "Nenhuma ferramenta lida ainda; aparecem aqui quando estiver ligado.",
-  "connections.drawer.toolSwitch": "Deixar os Bots usarem “{name}”",
-  "connections.drawer.confirm.read_write": "Ler livremente, perguntar antes de alterar",
-  "connections.drawer.confirm.read_writeNote": "Padrão",
-  "connections.drawer.confirm.always_ask": "Perguntar toda vez",
-  "connections.drawer.confirm.always_askNote": "Rotinas também param e esperam você",
-  "connections.drawer.confirm.read_only": "Somente leitura",
-  "connections.drawer.confirm.read_onlyNote": "Todas as ferramentas de alteração estão desligadas",
-  "connections.drawer.confirmNote":
-    "Os controles por ferramenta e os tipos em Ferramentas e Avançado continuam valendo.",
-  "connections.drawer.direct": "Permitido sem perguntar",
-  "connections.drawer.recent": "Uso recente",
-  "connections.drawer.destinations": "Para onde vão os dados",
-  "connections.drawer.use": "Usar esta conexão",
-  "connections.drawer.useNote":
-    "Desligada, os Bots não podem usar por enquanto; os ajustes são mantidos",
-  "connections.drawer.settings": "Ajustes",
-  "connections.drawer.settingsNote":
-    "Outros ajustes ficam no plugin; mude lá e depois Atualize da origem.",
-  "connections.drawer.settingsEditNote":
-    "Mudar um ajuste reinicia esta conexão (como Testar conexão). Chaves nunca aparecem aqui; use Substituir para mudar.",
-  "connections.drawer.settingsUndo": "Desfazer",
-  "connections.drawer.settingsSaved": "Salvo. Reiniciando a conexão.",
-  "connections.drawer.settingsRequired": "Preencha os ajustes obrigatórios antes.",
-  "connections.drawer.replace": "Substituir",
-  "connections.drawer.fillKey": "Adicionar",
-  "connections.drawer.save": "Salvar",
-  "connections.drawer.sitesEdit": "Editar sites que pode acessar",
-  "connections.drawer.sitesConfirm":
-    "Depois de salvar, os sites abaixo e os declarados pela conexão serão permitidos. Continuar?",
-  "connections.drawer.toolKinds": "Ajustar tipos de ferramenta",
-  "connections.drawer.toolKindsNote":
-    "Marque a ferramenta como leitura (feita direto) ou alteração (pergunta antes), ou desligue",
-  "connections.drawer.remove": "Apagar esta conexão",
-  "connections.drawer.removeNote": "As habilidades dela são apagadas junto",
-  "connections.drawer.restartNote": "Iniciar esta conexão de novo",
-  "connections.drawer.chooseFolder": "Escolher pasta",
-  "connections.drawer.chooseFile": "Escolher arquivo",
-  "connections.drawer.changeFolder": "Trocar pasta",
-  "connections.drawer.changeFile": "Trocar arquivo",
-  "connections.drawer.noFolderChosen": "Nenhuma pasta escolhida",
-  "connections.drawer.noFileChosen": "Nenhum arquivo escolhido",
-  "connections.drawer.clearPath": "Limpar",
-  "connections.drawer.pickerUnavailable":
-    "O seletor do sistema não está disponível aqui; digite o caminho.",
-  "browserDebug.title": "Diagnóstico",
-  "browserDebug.loading": "Lendo…",
-  "execution.defaultsPending": "Valores padrão preenchidos. Salve para aplicar.",
-  "execution.pause.stalledStep":
-    "A execução não continuou: bloqueada na etapa {step}, “{title}”. O acompanhamento automático parou; o trabalho incompleto foi preservado.",
-  "execution.pause.noToolExecution":
-    "A execução não continuou: nenhuma ferramenta foi chamada nesta execução.",
-  "execution.groupSettingsShared":
-    "Este grupo usa modo de execução e limites compartilhados. Mude-os nos ajustes do grupo.",
-  "execution.completedChildren": "Subtarefas concluídas",
-  "execution.groupPermissions": "Permissões do grupo",
-  "execution.groupPermissionsNote":
-    "Compartilhadas por todos os membros e tópicos de tarefa deste grupo. Itens não definidos seguem os padrões globais; os ajustes das conversas privadas dos membros são independentes. A aprovação automática do grupo vale só aqui; ações negadas e limites de segurança continuam valendo.",
-  "execution.questionTitle": "Sua decisão é necessária",
-  "execution.questionChoose": "Escolha uma opção ou escreva sua resposta",
-  "execution.questionRecommended": "Recomendado",
-  "execution.questionCustom": "Tenho outra ideia",
-  "execution.questionPermissionNote":
-    "Sua escolha responde a esta pergunta; não muda permissões nem substitui uma aprovação.",
-  "execution.questionContinue": "Confirmar e continuar",
-  "execution.questionError":
-    "Um erro no serviço impediu a confirmação. O que você escreveu foi mantido. Verifique a conexão e as últimas mensagens antes de tentar de novo.",
-  "execution.questionChanged":
-    "A pergunta mudou ou chegou uma mensagem mais nova. Veja as últimas mensagens e continue na conversa.",
-  "execution.questionAlreadyAnswered":
-    "Esta pergunta já foi respondida. Veja as últimas mensagens.",
-  "execution.questionUnavailable":
-    "O tópico, membro ou execução de origem está indisponível. Continue na conversa atual.",
-  "execution.questionBusy":
-    "A conversa está tratando outro pedido. O que você escreveu foi mantido; tente de novo em instantes.",
-  "execution.questionTimeout":
-    "A confirmação expirou; não se sabe se funcionou. Veja as últimas mensagens antes de decidir tentar de novo.",
-  "execution.questionDisconnected":
-    "O serviço de conversa está indisponível. O que você escreveu foi mantido. Reconecte e veja as últimas mensagens antes de tentar de novo.",
-  "execution.questionNoModel":
-    "Nenhum modelo disponível. Verifique os ajustes de modelo deste Bot e tente de novo.",
-  "execution.questionSecrets":
-    "O cofre de segredos do sistema está indisponível. O que você escreveu foi mantido; tente depois que ele voltar.",
-  "execution.questionAnswered": "Respondido: {answer}",
-  "execution.questionSubmitting": "Enviando a escolha…",
-  "execution.taskCurrentStep": "Etapa atual",
-  "execution.checkpointDetails": "Registro de recuperação",
-  "execution.checkpoint.idle": "Aguardando",
-  "execution.checkpoint.dispatch": "Em andamento",
-  "execution.checkpoint.settled": "Devolvido",
-  "execution.checkpoint.interrupted": "Precisa de verificação",
-  "execution.pause.blocked":
-    "Execução pausada por um impedimento; as etapas incompletas foram mantidas.",
-  "execution.pause.needs_user": "Execução pausada: precisa da sua resposta ou ação.",
-  "execution.pause.approval":
-    "Esperando sua decisão. Este tópico está pausado; os outros estão disponíveis.",
-  "execution.pause.approvalResumed":
-    "Decisão recebida; retomado depois de {seconds} segundos de pausa.",
-  "execution.pause.review": "Pausado no repasse para revisão; as etapas restantes foram mantidas.",
-  "execution.pause.checkpoint":
-    "Chegou ao ponto de parada pedido; as etapas restantes foram mantidas.",
-  "execution.pause.no_progress":
-    "Duas tentativas de continuar não avançaram. O acompanhamento automático pausou; veja o impedimento.",
-  "execution.pause.round_limit":
-    "Esta execução atingiu o limite de continuações. As etapas incompletas foram mantidas e podem ser retomadas.",
-  "execution.pause.waiting_tasks":
-    "Esperando subtarefas. Os resultados serão conferidos e o plano continua quando permitido.",
-  "execution.pause.check_blocked":
-    "A verificação automática não passou. A execução do plano pausou; resolva o resultado da verificação primeiro.",
-  "execution.pause.review_summary":
-    "Revisão independente resumida; esta revisão não alterou arquivos.",
-  "execution.manageEntry": "Gerenciar esta entrada",
-  "execution.manage": "Gerenciar",
-  "execution.skip": "Pular",
-  "execution.archiveEntry": "Arquivar",
-  "execution.restoreEntry": "Restaurar",
-  "execution.deleteEntry": "Apagar",
-  "execution.noPlanOrTasks": "Nenhum plano ou subtarefa ainda",
-  "execution.openArchive": "Ver planos e subtarefas arquivados",
-  "execution.closeArchive": "Ocultar planos e subtarefas arquivados",
-  "execution.backToArchive": "Voltar aos arquivados",
-  "execution.noArchivedPlans": "Nenhum plano arquivado ainda.",
-  "execution.noArchivedTasks": "Nenhuma subtarefa arquivada ainda.",
-  "execution.deleteTaskHint":
-    "Apagar esta tarefa e as filhas dela? Serão ocultadas e não podem ser restauradas. Registros de execução e auditoria são mantidos.",
-  "execution.deletePlanHint":
-    "Apagar este plano? Será ocultado e não pode ser restaurado. A conversa e os registros de auditoria são mantidos.",
-  "execution.restorePlanHint": "Arquive ou apague o plano atual antes de restaurar este.",
-  "execution.collectionBusy":
-    "Este tópico ainda tem uma execução, aprovação ou limpeza em andamento. Pare e espere terminar primeiro.",
-  "execution.collectionConflict":
-    "A entrada mudou, ou já existe um plano atual. Reabra Tarefas antes de tentar de novo.",
-  "execution.collectionError":
-    "Conclusão não confirmada. Reabra Tarefas para conferir antes de tentar de novo.",
-  "execution.moreToolRecords": "Carregar mais registros de ferramentas",
-  "execution.timelineMoreTools": "Mais {count} chamadas de ferramenta",
-  "execution.timelineExpand": "Mostrar mais",
-  "execution.timelineCollapse": "Mostrar menos",
-  "execution.tasksAndBudget": "Tarefas e orçamento",
-  "execution.usage": "Uso desta vez",
-  "execution.loadError": "Detalhes da tarefa indisponíveis. Atualize e tente de novo.",
-  "execution.noUsage": "Nenhum uso registrado neste tópico ainda.",
-  "execution.usageCounts":
-    "Ferramentas {tools} · Pedidos {requests} · Filhas {children} · Ativo {seconds}s · {tokens} tokens observados",
-  "execution.usageCost":
-    "Custo conhecido USD {cost} · Pedidos sem preço {unknownCost} · Pedidos sem dados de uso {unknownUsage}",
-  "execution.nextBudget": "Limites da próxima execução",
-  "execution.budgetHint":
-    "Os novos limites valem para as execuções seguintes. As árvores de tarefas atuais mantêm os limites e o uso registrado.",
-  "execution.limitsTitle": "Limites de execução (inclui o teto de custo)",
-  "execution.topicLimitsHint":
-    "Vale para este tópico a partir da próxima execução; a que está rodando não é afetada.",
-  "execution.noCostCap": "Não definido",
-  "execution.priceUnknownHint":
-    "Com teto de custo, pedidos sem preço conhecido param antes de sair. Custo desconhecido nunca é tratado como grátis.",
-  "execution.invalidBudget": "Um valor de orçamento está fora do intervalo aceito.",
-  "execution.children": "Subtarefas",
-  "execution.refresh": "Atualizar status",
-  "execution.noTasks": "Nenhuma subtarefa ainda. Peça ao Bot para delegar trabalho independente.",
-  "execution.noTasksShort": "Nenhuma subtarefa ainda",
-  "execution.verifyRequired": "Verificação necessária",
-  "execution.older": "Carregar registros mais antigos",
-  "execution.listBound": "Até 100 registros são exibidos.",
-  "execution.taskInput": "Enviar uma atualização",
-  "execution.retryInput": "Reenviar a entrada original",
-  "execution.inputUncertain":
-    "Aceite da entrada não confirmado. Reenviar usa o mesmo ID, que é mantido ao trocar de tópico nesta janela.",
-  "execution.inputDeferred":
-    "A entrada foi salva, mas o executor não a aceitou. Reenvie a mesma ou copie depois que a tarefa terminar.",
-  "execution.append": "Enviar atualização",
-  "execution.stopTask": "Parar",
-  "execution.stoppingHint": "Parando; esperando o comando atual terminar…",
-  "execution.verifySideEffects": "Conferi; pode continuar",
-  "execution.resumeTask": "Continuar",
-  "execution.taskHistory": "Histórico interno de execução",
-  "execution.noHistory": "Nenhum histórico de conversa ainda.",
-  "execution.taskRequest": "Entrada da tarefa",
-  "execution.taskReply": "Resposta da execução",
-  "execution.resultTruncated": "Resumo cortado. Leia a conversa de execução.",
-  "execution.limit.activeSeconds": "Segundos ativos",
-  "execution.limit.toolCalls": "Chamadas de ferramenta",
-  "execution.limit.modelRequests": "Pedidos ao modelo",
-  "execution.limit.childTasks": "Total de subtarefas",
-  "execution.limit.childConcurrency": "Subtarefas simultâneas",
-  "execution.limit.childDepth": "Profundidade das subtarefas",
-  "execution.limit.tokens": "Limite de tokens",
-  "execution.limit.costUsd": "Teto de custo (USD)",
-  "execution.task.queued": "Na fila",
-  "execution.task.running": "Executando",
-  "execution.task.stopping": "Parando",
-  "execution.task.done": "Concluído",
-  "execution.task.error": "Falhou",
-  "execution.task.aborted": "Parado",
-  "execution.task.interrupted": "Interrompido",
-  "execution.mode": "Modo de trabalho",
 };
