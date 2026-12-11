@@ -248,7 +248,13 @@ export const part01: Partial<Record<TranslationKey, string>> = {
     "Confirme antes a adição ou reescrita do Bot e depois apague a cópia de Sobre você. Confira a cópia do Bot se foi mudada ou arquivada.",
   "memorySettings.moveRestoreRequired":
     "Desfaça antes a exclusão de Sobre você para restaurar a cópia compartilhada, depois desfaça a do Bot.",
+  "projectMemory.open": "Memória de projeto desta pasta",
+  "projectMemory.title": "Memória de projeto · {name}",
   "projectMemory.titleGeneric": "Memória do projeto",
+  "projectMemory.lead":
+    "Compartilhada por todos os Bots e grupos que trabalham nesta pasta. Fica só neste computador, nunca escrita nos arquivos do projeto.",
+  "projectMemory.empty":
+    "Nenhuma memória de projeto ainda. Convenções, comandos de build e estrutura que os Bots anotarem aparecem aqui.",
   "memorySettings.panelLead": "Estas memórias são deste Bot ou grupo. Edite quando quiser.",
   "memorySettings.add": "+ Adicionar",
   "memorySettings.addOne": "Adicionar memória",
@@ -597,15 +603,174 @@ export const part01: Partial<Record<TranslationKey, string>> = {
     "Você precisa confirmar o acesso a um site novo para esta conexão",
   "policy.reason.connector_confirmation_required":
     "Esta conexão exige confirmação toda vez; aprovação automática desativada",
+  "policy.reason.connector_read_only_mode":
+    "Esta conexão é somente leitura; escritas não são executadas",
+  "policy.reason.connector_access": "Acesso à conexão autorizado",
+  "policy.reason.connector_ask_before_use": "Esta conexão exige aprovação antes de cada uso",
+  "policy.reason.connector_read": "Operação somente leitura numa conexão autorizada",
+  "policy.reason.connector_write_draft":
+    "Isto só cria um rascunho; enviar exige autorização separada",
+  "policy.reason.user_send_confirmation": "Enviar como você exige confirmação explícita",
+  "policy.reason.bot_send_confirmation":
+    "Este Bot pergunta antes de todo envio, e a resposta nunca é lembrada",
+  "policy.reason.search_disclosure_required":
+    "Enviar consultas ao serviço de busca exige consentimento",
+  "policy.reason.search_provider_disclosure_required":
+    "O envio de consultas a este provedor de busca não foi aprovado",
+  "policy.reason.search_disclosed": "O envio de consultas a este serviço de busca foi aprovado",
+  "policy.reason.browser_no_page": "Não há página ativa para operar",
+  "policy.reason.browser_local_file_unavailable":
+    "Só HTML, imagens e PDF dentro do espaço de trabalho podem ser abertos",
+  "policy.reason.browser_login_no_account": "Nenhuma conta salva para este site",
+  "policy.reason.browser_login_first": "O primeiro login automático neste site exige aprovação",
+  "policy.reason.browser_login_choose": "Há várias contas; você precisa escolher uma",
+  "policy.reason.browser_login_run_approved": "O login neste site foi aprovado nesta execução",
+  "policy.reason.browser_site_approved": "O acesso a este site foi aprovado nesta execução",
+  "policy.reason.browser_submit": "Enviar este formulário exige aprovação separada",
+  "policy.reason.computer_coordinates_need_grant":
+    "Entrada por coordenadas exige permissão específica da execução",
+  "policy.reason.computer_always_list": "Os apps de destino estão na lista Sempre permitir",
+  "policy.reason.computer_app_not_in_always_list":
+    "Nem todos os apps de destino têm permissão permanente",
+  "policy.reason.app_blocked": "Um app de destino está bloqueado",
+  "policy.reason.computer_run_grant": "A permissão de computador desta execução continua válida",
+  "policy.reason.computer_grant_required":
+    "Usar o computador exige escolher apps e o escopo da execução",
+  "policy.reason.computer_permission_missing":
+    "O uso do computador ainda não é permitido: abra Ajustes › Uso do computador e ative Acessibilidade e Gravação de Tela nos Ajustes do Sistema",
+  "policy.reason.routine_preauth": "Esta operação corresponde à pré-autorização da rotina",
+  "policy.reason.routine_preauth_eligible": "Esta operação pode ter pré-autorização por escopo",
+  "policy.reason.routine_preauth_valid":
+    "As permissões e pastas da pré-autorização continuam válidas",
+  "policy.reason.routine_preauth_matched": "O escopo pré-autorizado corresponde",
+  "policy.reason.routine_preauth_not_matched":
+    "A pré-autorização não corresponde; ainda precisa de aprovação",
+  "policy.reason.routine_domain_approval":
+    "Esta rotina precisa de aprovação para acessar este site público (pode ser lembrado só para esta rotina)",
+  "policy.reason.routine_auto_approve":
+    "A aprovação automática está ligada nesta rotina e a operação está dentro dos limites",
+  "policy.reason.routine_auto_approve_not_covered":
+    "Fora do alcance da aprovação automática da rotina; limites rígidos ainda pedem confirmação",
+  "policy.reason.routine_blocked_step_rerun": "Você permitiu refazer esta etapa bloqueada",
+  "policy.reason.routine_resumed_allowed": "A tarefa retomada usou esta aprovação",
+  "policy.reason.routine_resumed_denied": "A tarefa retomada não tem aprovação válida",
+  "policy.reason.group_permission_scope": "Usar o escopo de permissões próprio deste grupo",
+  "policy.reason.task_frozen_permissions":
+    "Uma subtarefa usa a interseção entre permissões congeladas e atuais",
+  "policy.reason.plan_readonly": "O modo Plano somente leitura não permite esta operação",
+  "policy.reason.task_conversation_scope":
+    "Uma subtarefa só lê referências de conversa dadas pela tarefa pai",
+  "policy.reason.changed": "O alvo, as permissões ou a execução mudaram",
+  "policy.reason.workspace_folder_added":
+    "O usuário adicionou uma pasta gravável; o pedido original é inválido. Repita com uma nova chamada",
+  "policy.reason.batch_file_consent":
+    "Cada anexo é verificado; esta permissão em lote não pode ser lembrada",
+  "policy.reason.search_read_list_consent":
+    "A busca exige permissões de leitura e listagem de pastas",
+  "policy.reason.patch_batch_consent": "Todo alvo de patch é verificado sem ampliar a permissão",
+  "policy.reason.managed_image_consent": "A permissão cobre só esta operação de imagem gerenciada",
+  "policy.reason.image_single_file_consent":
+    "A permissão cobre salvar esta imagem sem lembrar acesso à pasta",
+  "policy.reason.draft_automatic_authorized":
+    "A permissão de envio automático deste rascunho continua válida",
+  "policy.reason.draft_confirmation_required": "Enviar este rascunho exige aprovação separada",
+  "policy.reason.derived_consent_required": "A operação derivada exige consentimento separado",
+  "policy.reason.approval_user_allowed": "Você aprovou esta operação",
+  "policy.reason.approval_task_web_allowed":
+    "Leituras públicas da web já estão permitidas nesta tarefa",
+  "policy.reason.approval_user_denied": "Você negou esta operação",
+  "policy.reason.pi_dispatch_model_unavailable":
+    "O modelo escolhido está indisponível ou não roda esta tarefa",
+  "policy.reason.approval_expired": "A aprovação expirou; a operação não foi autorizada",
+  "policy.reason.approval_cancelled": "A aprovação foi cancelada; a operação não foi autorizada",
+  "policy.reason.remember_secret_checked":
+    "Versões e escopo dos segredos foram reconferidos antes de lembrar",
+  "policy.reason.remember_grant_checked": "O escopo da permissão foi reconferido antes de lembrar",
+  "policy.reason.docker_access": "Acesso privilegiado ao Docker local exige consentimento separado",
+  "policy.reason.docker_permission_required": "O acesso ao Docker local está desativado",
+  "policy.reason.docker_explicit_required":
+    "O comando precisa pedir acesso ao Docker explicitamente",
+  "policy.reason.docker_unsupported": "Acesso ao Docker sem suporte nesta execução",
+  "policy.reason.docker_network_unsupported":
+    "A lista de permitidos atual não consegue restringir a rede do Docker",
+  "policy.reason.docker_command_invalid": "Argumentos do Docker inválidos para o canal dedicado",
+  "policy.reason.docker_endpoint_unavailable": "O endpoint do Docker escolhido está indisponível",
+  "policy.reason.docker_secret_unsupported": "Este canal do Docker não suporta injeção de segredos",
+  "policy.reason.background_routine":
+    "Este processo em segundo plano não está disponível para execuções sem supervisão",
+  "policy.reason.background_limit":
+    "Este tópico atingiu o limite de processos em segundo plano (3 por tópico)",
+  "policy.reason.background_bot_limit":
+    "Este Bot atingiu o limite de processos em segundo plano (8 por Bot)",
+  "policy.reason.message_scope_unavailable": "O escopo de leitura de mensagens está indisponível",
+  "policy.reason.scoped_tool_metadata":
+    "Retornar só metadados de ferramentas disponíveis no escopo atual",
+  "policy.reason.plugin_install":
+    "Instalar um plugin com verificações de segurança de arquivos e configuração",
+  "policy.reason.bot_owned_memory": "Operar a memória dentro do escopo permitido",
+  "policy.reason.memory_after_untrusted":
+    "Esta execução leu uma página, arquivo ou outro conteúdo não confiável. Confirme antes de salvar na memória.",
+  "policy.reason.memory_sensitive":
+    "Esta memória pode ter credenciais, documento de identidade ou dados de saúde. Precisa da sua confirmação.",
+  "policy.reason.memory_inferred_sensitive": "Conteúdo sensível inferido nunca é salvo na memória.",
+  "policy.reason.memory_cross_scope_move": "Mover uma memória entre escopos exige sua confirmação.",
+  "policy.reason.memory_project_file":
+    "Escrever memória de projeto no AGENTS.md da pasta exige sua confirmação.",
+  "policy.reason.memory_permanent_delete": "Apagar uma memória para sempre exige sua confirmação.",
+  "policy.reason.own_background_commands": "Gerenciar só os comandos em segundo plano deste Bot",
+  "policy.reason.readonly_command":
+    "Comando somente leitura numa pasta de trabalho: sem rede, sem mudar arquivos",
+  "policy.reason.editor_terminal_readonly":
+    "Comando somente leitura no terminal do editor, só nas pastas desta sessão; roda sob a permissão de rodar comandos",
+  "policy.reason.editor_session_allowed":
+    "Você já permitiu este programa e argumentos nesta sessão ACP",
+  "policy.reason.editor_session_command": "Você permitiu este tipo de comando nesta sessão",
+  "policy.reason.public_web_read": "Este Bot sempre pode ler páginas públicas",
+  "policy.reason.run_grant_matched": "Você já permitiu esta pasta nesta resposta",
+  "policy.reason.paid_grant_matched":
+    "Você permitiu que este Bot gere imagens pagas com este modelo sem perguntar",
+  "policy.reason.routine_paid_preapproved":
+    "Esta rotina está pré-aprovada para gerar imagens pagas com este modelo",
+  "policy.reason.own_browser_tabs": "Só lista ou fecha abas do próprio navegador do Bot",
+  "policy.reason.validated_group_collaboration":
+    "Identidade e escopo de colaboração em grupo verificados",
+  "policy.reason.user_confirmation_required": "Esta operação exige sua confirmação",
+  "policy.reason.permission_narrowed":
+    "As permissões atuais são mais restritas que a autorização original",
+  "policy.reason.invalid_tool_input": "Argumentos inválidos impedem a execução",
+  "policy.reason.tool_authorization_refused": "A ferramenta não tem autorização válida",
+  "policy.reason.stopped": "A execução foi parada",
   "policy.whyAsk": "Por que precisa de aprovação: {reason}",
+  "policy.whyDenied": "Por que foi recusado: {reason}",
+  "policy.whyAllowed": "Por que foi permitido: {reason}",
   "policy.details": "Mostrar etapas da decisão",
+  "policy.step": "{reason} · {effect}",
+  "policy.level": "{source} · {level}",
+  "policy.source.default": "Padrão global",
   "policy.source.bot": "Ajustes do Bot",
   "policy.source.group": "Ajustes do grupo",
+  "policy.source.routine": "Ajustes da rotina",
   "policy.level.always": "Sempre permitir",
   "policy.level.ask": "Perguntar",
   "policy.level.never": "Nunca",
+  "policy.effect.info": "Verificado",
+  "policy.effect.narrow": "Escopo reduzido",
   "policy.effect.allow": "Permitido",
+  "policy.effect.ask": "Precisa de aprovação",
   "policy.effect.deny": "Recusado",
+  "policy.axis.category": "Verificar a categoria da operação",
+  "policy.axis.boundary": "Verificar limites de segurança",
+  "policy.reason.external_agent_request":
+    "O agente externo precisa da sua aprovação antes desta ação.",
+  "policy.reason.external_agent_explicit_always_required":
+    "Este agente externo só oferece permissão permanente para esta ação. Para continuar, escolha “Sempre permitir” nele.",
+  "policy.axis.grant": "Verificar o escopo da permissão",
+  "policy.axis.level": "Verificar os ajustes de permissão",
+  "policy.axis.danger": "Verificar o risco da operação",
+  "policy.axis.connector": "Verificar a permissão da conexão",
+  "policy.axis.secret": "Verificar a permissão de segredo",
+  "policy.axis.yolo": "Verificar a aprovação automática da conversa",
+  "policy.axis.intrinsic": "Verificar recursos próprios",
   "models.magpie.name": "Magpie (gateway local)",
   "models.magpie.discoveryTitle": "Magpie detectado",
   "models.magpie.discoveryNote":
@@ -900,151 +1065,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "models.custom.inferred": "Detectado automaticamente de {source}",
   "models.custom.manual": "Ajustes manuais",
   "models.custom.provider": "Salvo a partir do retorno do provedor",
-  "models.custom.family": "Deduzido da família de modelos {family}; você pode editar.",
-  "models.custom.unrecognized": "Não reconhecido; usando padrões. Você pode editar manualmente.",
-  "models.custom.resetCapabilities": "Voltar à detecção automática",
-  "models.custom.resolveError":
-    "A detecção das capacidades do modelo falhou. Tente de novo ou defina manualmente.",
-  "models.custom.compat": "Opções de compatibilidade",
-  "models.custom.systemRole": "Usar o papel system em vez de developer",
-  "models.custom.noThinking": "Não enviar o parâmetro de esforço de raciocínio",
-  "models.custom.invalid": "Confira o nome, a URL, os cabeçalhos e a configuração do modelo.",
-  "models.defaultModel": "Modelo padrão",
-  "models.auxiliaryModel": "Modelo auxiliar",
-  "models.auxiliaryFollow": "Seguir o modelo principal",
-  "models.auxiliaryNote":
-    "Usado para compactar contexto, repasses, tradução, personalidades, rascunhos e extração de páginas web. O padrão é o modelo principal do Bot, também usado se o escolhido estiver indisponível; a extração de páginas só usa um modelo auxiliar escolhido, e sem ele as páginas vão em texto completo ao modelo principal. Essas operações enviam o conteúdo relevante ao provedor do modelo escolhido.",
-  "models.auxiliaryUnavailable":
-    "O modelo auxiliar escolhido está indisponível. As operações auxiliares usarão o modelo principal de cada Bot.",
-  "models.auxiliarySaved": "Modelo auxiliar atualizado",
-  "models.defaultNote":
-    "Bots novos e importados usam este padrão; cada Bot pode ser mudado no próprio perfil.",
-  "models.groups": "Grupos de provedores",
-  "models.backToProviders": "Voltar aos provedores",
-  "models.selectModel": "Escolha um modelo configurado",
-  "models.contextWindow": "Janela de contexto: {count} tokens",
-  "models.images": "Aceita imagens",
-  "models.reasoning": "Suporta raciocínio",
-  "models.unknownPrice": "Desconhecido",
-  "models.thinking": "Esforço de raciocínio",
-  "models.thinking.off": "Desligado",
-  "models.thinking.low": "Baixo",
-  "models.thinking.medium": "Médio",
-  "models.thinking.high": "Alto",
-  "models.thinking.xhigh": "Muito alto",
-  "models.thinking.max": "Máximo",
-  "remote.runnerControl.title":
-    "Permitir que este celular controle executores com o computador offline",
-  "remote.runnerControl.note":
-    "Autorizações duram 24 horas e renovam enquanto conectado. Revogações valem quando o executor as recebe, ou ao expirar.",
-  "remote.runnerControl.expires": "Expira {time}",
-  "remote.runnerControl.loading": "Carregando autorizações…",
-  "remote.runnerControl.ready": "Autorização entregue",
-  "remote.runnerControl.pending": "Esperando o executor confirmar",
-  "remote.runnerControl.unsupported": "Atualize o executor para suportar controle pelo celular",
-  "remote.runnerControl.revoke_pending": "Revogação pendente",
-  "remote.runnerControl.off": "Desligado",
-  "remote.runnerControl.empty": "Nenhuma autorização de dispositivo nesta página.",
-  "remote.runnerControl.first": "Primeira página",
-  "remote.runnerControl.next": "Próxima página",
-  "remote.cap.title": "Capacidades do dispositivo",
-  "remote.cap.refresh": "Atualizar capacidades",
-  "remote.cap.disconnected": "Conecte ao cérebro para gerenciar as capacidades.",
-  "remote.cap.loadFailed": "Não foi possível carregar os dados. Tente de novo.",
-  "remote.cap.saveFailed": "O salvamento não foi confirmado. Confira os ajustes atualizados.",
-  "remote.cap.empty": "Nenhuma capacidade de dispositivo registrada ainda.",
-  "remote.cap.device.desktop": "Este computador",
-  "remote.cap.device.phone": "Celular",
-  "remote.cap.device.runner": "Executor",
-  "remote.cap.availability.available": "Disponível no dispositivo",
-  "remote.cap.availability.local_switch_off": "Desligada no aparelho",
-  "remote.cap.availability.unsupported": "Sem suporte no dispositivo",
-  "remote.cap.permissionMissing": "Falta permissão do sistema",
-  "remote.cap.state.auto_on": "Ativada automaticamente",
-  "remote.cap.state.user_on": "Ativada pelo usuário",
-  "remote.cap.state.off": "Chave de gerenciamento desligada",
-  "remote.cap.toggle": "Ativar capacidade: {name}",
-  "remote.cap.lastCalled": "Última chamada: {time}",
-  "remote.cap.neverCalled": "Nenhuma chamada registrada",
-  "remote.cap.scope.bots": "Bots permitidos",
-  "remote.cap.scope.groups": "Grupos permitidos",
-  "remote.cap.scope.all": "Todos",
-  "remote.cap.scope.none": "Nenhum",
-  "remote.cap.scope.count": "{count} selecionados",
-  "remote.cap.scope.summary": "Bots: {bots} · Grupos: {groups}",
-  "remote.cap.scope.edit": "Editar acesso",
-  "remote.cap.scope.note":
-    "Limpe Todos para escolher um a um. Seleção vazia não dá acesso. Em grupo, o Bot e o grupo precisam estar permitidos.",
-  "remote.cap.scope.empty": "Nenhuma opção nesta página.",
-  "remote.cap.scope.elsewhere": "{count} seleções estão fora desta página.",
-  "remote.cap.scope.clearElsewhere": "Limpar seleções fora desta página",
-  "remote.cap.scope.stale": "Estes ajustes mudaram. Feche este aviso e edite de novo.",
-  "remote.cap.previous": "Página anterior",
-  "remote.cap.dismiss": "Dispensar",
-  "remote.cap.unregistered": "Este dispositivo ainda não registrou capacidades.",
-  "remote.error.relayInvalid":
-    "Informe um endereço seguro como wss://example.com. Sem dados de login nem nada que comece com ? ou #.",
-  "remote.waitingForConnection":
-    "Conectando ao serviço que liga os dispositivos. Pode levar um momento…",
-  "remote.error.runnerPairStartFailed":
-    "Não foi possível criar um código para o outro computador. Veja se as conexões de dispositivos estão ligadas e tente de novo.",
-  "remote.runner.role": "O b4dRoBot Runner deixa seus Bots trabalharem no outro computador.",
-  "remote.runner.download": "Baixe, instale e abra o b4dRoBot Runner no outro computador.",
-  "remote.runner.openTray":
-    "No Mac ou Windows, escolha Parear… no menu do b4dRoBot Runner, na barra de menus ou de tarefas.",
-  "remote.runner.pasteCode": "Copie o código abaixo e cole no b4dRoBot Runner.",
-  "remote.runner.commandLine":
-    "No Linux, ou num terminal do outro computador, rode este comando com o código completo.",
-  "remote.runner.creating": "Criando um código de pareamento…",
-  "remote.privacyDetails": "Detalhes de privacidade",
-  "remote.disclosureDetails":
-    "O serviço de conexão (relay) vê endereços IP, horários, tamanhos de mensagem e status online. Ele encaminha dados criptografados e não guarda conversas. O serviço oficial roda no Cloudflare e conta conexões por dia e tipo de dispositivo sem guardar IDs de sala ou IPs nessas contagens. Com notificações no celular ligadas, o Expo e a entrega do Google entregam avisos curtos e referências criptografadas, sem conteúdo de conversas ou aprovações. Para conexões diretas entre redes, os dispositivos conferem o endereço público num serviço de consulta (STUN). Escolha em Avançado · Consulta de endereço público: Automático (consulta Cloudflare e Bilibili e usa o mais rápido; padrão em instalações novas), só Cloudflare (padrão antigo), só Bilibili ou endereço próprio. Celulares e executores usam o escolhido por este computador. Testar velocidade envia uma consulta a cada um. Esses serviços veem só o endereço público e não carregam conversas nem arquivos. Só na mesma rede não conecta a nenhum STUN.",
-  "remote.direct.fallback":
-    "Não houve conexão direta. Seus dispositivos estão conectados e você pode usá-los normalmente.",
-  "remote.verifyCode": "Comparar código de segurança",
-  "remote.shareCodeWarning": "Vale 10 minutos. Use uma vez só e mantenha em segredo.",
-  "remote.copyPairCode": "Copiar código de pareamento",
-  "remote.copied": "Copiado",
-  "remote.copyFailed": "Não foi possível copiar. Tente de novo.",
-  "remote.tryAgain": "Tentar de novo",
-  "remote.enableBeforePair":
-    "Ligue as conexões de dispositivos antes de adicionar um celular ou outro computador.",
-  "remote.runner.reconnecting": "O Runner está reconectando",
-  "remote.runner.drainFailed":
-    "A limpeza da conexão do Runner não está confirmada; tentando de novo",
-  "remote.error.pairUnavailable":
-    "As conexões de dispositivos ainda estão ficando prontas. Espere um momento e tente de novo.",
-  "remote.error.pairFailed":
-    "O pareamento não terminou. Mantenha o b4dRoBot Runner do outro computador aberto e tente um código novo.",
-  "remote.error.phonePairFailed":
-    "Não foi possível criar um código de pareamento de celular. Veja se este computador tem internet e tente de novo.",
-  "remote.error.pairRelayMismatch":
-    "O outro computador usa um serviço de conexão diferente. Gere um código aqui e cole no b4dRoBot Runner.",
-  "remote.error.pairInvalid":
-    "Código de pareamento inválido. Copie de novo o código completo mostrado pelo executor.",
-  "remote.error.revocationPending":
-    "Este dispositivo está bloqueado localmente; a revogação no relay está pendente. Tente revogar de novo.",
-  "remote.error.revocationPending.runner":
-    "Este executor está bloqueado localmente; a entrega da revogação ou a limpeza da sala está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
-  "remote.error.revocationPending.phone":
-    "Este celular está bloqueado localmente; a revogação da credencial no relay está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
-  "remote.error.busy": "Outra operação está em andamento. Espere terminar e tente de novo.",
-  "remote.runner.add": "Parear computador",
-  "remote.runner.code": "Código de pareamento",
-  "remote.newPairCode": "Novo código",
-  "remote.runner.addTitle": "Adicionar outro computador ou servidor",
-  "remote.runner.addedNamed": "✓ “{name}” adicionado",
-  "remote.runner.expired": "O código expirou. Escolha Novo código para gerar outro",
-  "remote.runner.waiting": "Esperando o executor…",
-  "remote.runner.relayUnreachable":
-    "Este computador não alcança o serviço que liga os dispositivos. Verifique a internet.",
-  "remote.runner.relayTls":
-    "Este computador não fez uma conexão segura com o serviço que liga os dispositivos. Confira os ajustes de conexão segura do serviço.",
-  "remote.runner.relayCertificate":
-    "Este computador não verificou o certificado do serviço de conexão. Confira o certificado e o relógio do computador.",
-  "remote.runner.useLegacy": "O executor já tem um código? Digite",
-  "remote.runner.useGenerated": "Usar um código deste computador",
-  "remote.runner.closeCode": "Fechar",
-  "remote.runner.pairNote":
-    "Rode b4drobot runner pair no outro computador e cole aqui o código de uso único. Os dois precisam usar este relay. Expira em 10 minutos.",
 };

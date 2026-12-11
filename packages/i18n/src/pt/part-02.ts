@@ -1,6 +1,153 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "models.custom.family": "Deduzido da família de modelos {family}; você pode editar.",
+  "models.custom.unrecognized": "Não reconhecido; usando padrões. Você pode editar manualmente.",
+  "models.custom.resetCapabilities": "Voltar à detecção automática",
+  "models.custom.resolveError":
+    "A detecção das capacidades do modelo falhou. Tente de novo ou defina manualmente.",
+  "models.custom.compat": "Opções de compatibilidade",
+  "models.custom.systemRole": "Usar o papel system em vez de developer",
+  "models.custom.noThinking": "Não enviar o parâmetro de esforço de raciocínio",
+  "models.custom.invalid": "Confira o nome, a URL, os cabeçalhos e a configuração do modelo.",
+  "models.defaultModel": "Modelo padrão",
+  "models.auxiliaryModel": "Modelo auxiliar",
+  "models.auxiliaryFollow": "Seguir o modelo principal",
+  "models.auxiliaryNote":
+    "Usado para compactar contexto, repasses, tradução, personalidades, rascunhos e extração de páginas web. O padrão é o modelo principal do Bot, também usado se o escolhido estiver indisponível; a extração de páginas só usa um modelo auxiliar escolhido, e sem ele as páginas vão em texto completo ao modelo principal. Essas operações enviam o conteúdo relevante ao provedor do modelo escolhido.",
+  "models.auxiliaryUnavailable":
+    "O modelo auxiliar escolhido está indisponível. As operações auxiliares usarão o modelo principal de cada Bot.",
+  "models.auxiliarySaved": "Modelo auxiliar atualizado",
+  "models.defaultNote":
+    "Bots novos e importados usam este padrão; cada Bot pode ser mudado no próprio perfil.",
+  "models.groups": "Grupos de provedores",
+  "models.backToProviders": "Voltar aos provedores",
+  "models.selectModel": "Escolha um modelo configurado",
+  "models.contextWindow": "Janela de contexto: {count} tokens",
+  "models.images": "Aceita imagens",
+  "models.reasoning": "Suporta raciocínio",
+  "models.unknownPrice": "Desconhecido",
+  "models.thinking": "Esforço de raciocínio",
+  "models.thinking.off": "Desligado",
+  "models.thinking.low": "Baixo",
+  "models.thinking.medium": "Médio",
+  "models.thinking.high": "Alto",
+  "models.thinking.xhigh": "Muito alto",
+  "models.thinking.max": "Máximo",
+  "remote.runnerControl.title":
+    "Permitir que este celular controle executores com o computador offline",
+  "remote.runnerControl.note":
+    "Autorizações duram 24 horas e renovam enquanto conectado. Revogações valem quando o executor as recebe, ou ao expirar.",
+  "remote.runnerControl.expires": "Expira {time}",
+  "remote.runnerControl.loading": "Carregando autorizações…",
+  "remote.runnerControl.ready": "Autorização entregue",
+  "remote.runnerControl.pending": "Esperando o executor confirmar",
+  "remote.runnerControl.unsupported": "Atualize o executor para suportar controle pelo celular",
+  "remote.runnerControl.revoke_pending": "Revogação pendente",
+  "remote.runnerControl.off": "Desligado",
+  "remote.runnerControl.empty": "Nenhuma autorização de dispositivo nesta página.",
+  "remote.runnerControl.first": "Primeira página",
+  "remote.runnerControl.next": "Próxima página",
+  "remote.cap.title": "Capacidades do dispositivo",
+  "remote.cap.refresh": "Atualizar capacidades",
+  "remote.cap.disconnected": "Conecte ao cérebro para gerenciar as capacidades.",
+  "remote.cap.loadFailed": "Não foi possível carregar os dados. Tente de novo.",
+  "remote.cap.saveFailed": "O salvamento não foi confirmado. Confira os ajustes atualizados.",
+  "remote.cap.empty": "Nenhuma capacidade de dispositivo registrada ainda.",
+  "remote.cap.device.desktop": "Este computador",
+  "remote.cap.device.phone": "Celular",
+  "remote.cap.device.runner": "Executor",
+  "remote.cap.availability.available": "Disponível no dispositivo",
+  "remote.cap.availability.local_switch_off": "Desligada no aparelho",
+  "remote.cap.availability.unsupported": "Sem suporte no dispositivo",
+  "remote.cap.permissionMissing": "Falta permissão do sistema",
+  "remote.cap.state.auto_on": "Ativada automaticamente",
+  "remote.cap.state.user_on": "Ativada pelo usuário",
+  "remote.cap.state.off": "Chave de gerenciamento desligada",
+  "remote.cap.toggle": "Ativar capacidade: {name}",
+  "remote.cap.lastCalled": "Última chamada: {time}",
+  "remote.cap.neverCalled": "Nenhuma chamada registrada",
+  "remote.cap.scope.bots": "Bots permitidos",
+  "remote.cap.scope.groups": "Grupos permitidos",
+  "remote.cap.scope.all": "Todos",
+  "remote.cap.scope.none": "Nenhum",
+  "remote.cap.scope.count": "{count} selecionados",
+  "remote.cap.scope.summary": "Bots: {bots} · Grupos: {groups}",
+  "remote.cap.scope.edit": "Editar acesso",
+  "remote.cap.scope.note":
+    "Limpe Todos para escolher um a um. Seleção vazia não dá acesso. Em grupo, o Bot e o grupo precisam estar permitidos.",
+  "remote.cap.scope.empty": "Nenhuma opção nesta página.",
+  "remote.cap.scope.elsewhere": "{count} seleções estão fora desta página.",
+  "remote.cap.scope.clearElsewhere": "Limpar seleções fora desta página",
+  "remote.cap.scope.stale": "Estes ajustes mudaram. Feche este aviso e edite de novo.",
+  "remote.cap.previous": "Página anterior",
+  "remote.cap.dismiss": "Dispensar",
+  "remote.cap.unregistered": "Este dispositivo ainda não registrou capacidades.",
+  "remote.error.relayInvalid":
+    "Informe um endereço seguro como wss://example.com. Sem dados de login nem nada que comece com ? ou #.",
+  "remote.waitingForConnection":
+    "Conectando ao serviço que liga os dispositivos. Pode levar um momento…",
+  "remote.error.runnerPairStartFailed":
+    "Não foi possível criar um código para o outro computador. Veja se as conexões de dispositivos estão ligadas e tente de novo.",
+  "remote.runner.role": "O b4dRoBot Runner deixa seus Bots trabalharem no outro computador.",
+  "remote.runner.download": "Baixe, instale e abra o b4dRoBot Runner no outro computador.",
+  "remote.runner.openTray":
+    "No Mac ou Windows, escolha Parear… no menu do b4dRoBot Runner, na barra de menus ou de tarefas.",
+  "remote.runner.pasteCode": "Copie o código abaixo e cole no b4dRoBot Runner.",
+  "remote.runner.commandLine":
+    "No Linux, ou num terminal do outro computador, rode este comando com o código completo.",
+  "remote.runner.creating": "Criando um código de pareamento…",
+  "remote.privacyDetails": "Detalhes de privacidade",
+  "remote.disclosureDetails":
+    "O serviço de conexão (relay) vê endereços IP, horários, tamanhos de mensagem e status online. Ele encaminha dados criptografados e não guarda conversas. O serviço oficial roda no Cloudflare e conta conexões por dia e tipo de dispositivo sem guardar IDs de sala ou IPs nessas contagens. Com notificações no celular ligadas, o Expo e a entrega do Google entregam avisos curtos e referências criptografadas, sem conteúdo de conversas ou aprovações. Para conexões diretas entre redes, os dispositivos conferem o endereço público num serviço de consulta (STUN). Escolha em Avançado · Consulta de endereço público: Automático (consulta Cloudflare e Bilibili e usa o mais rápido; padrão em instalações novas), só Cloudflare (padrão antigo), só Bilibili ou endereço próprio. Celulares e executores usam o escolhido por este computador. Testar velocidade envia uma consulta a cada um. Esses serviços veem só o endereço público e não carregam conversas nem arquivos. Só na mesma rede não conecta a nenhum STUN.",
+  "remote.direct.fallback":
+    "Não houve conexão direta. Seus dispositivos estão conectados e você pode usá-los normalmente.",
+  "remote.verifyCode": "Comparar código de segurança",
+  "remote.shareCodeWarning": "Vale 10 minutos. Use uma vez só e mantenha em segredo.",
+  "remote.copyPairCode": "Copiar código de pareamento",
+  "remote.copied": "Copiado",
+  "remote.copyFailed": "Não foi possível copiar. Tente de novo.",
+  "remote.tryAgain": "Tentar de novo",
+  "remote.enableBeforePair":
+    "Ligue as conexões de dispositivos antes de adicionar um celular ou outro computador.",
+  "remote.runner.reconnecting": "O Runner está reconectando",
+  "remote.runner.drainFailed":
+    "A limpeza da conexão do Runner não está confirmada; tentando de novo",
+  "remote.error.pairUnavailable":
+    "As conexões de dispositivos ainda estão ficando prontas. Espere um momento e tente de novo.",
+  "remote.error.pairFailed":
+    "O pareamento não terminou. Mantenha o b4dRoBot Runner do outro computador aberto e tente um código novo.",
+  "remote.error.phonePairFailed":
+    "Não foi possível criar um código de pareamento de celular. Veja se este computador tem internet e tente de novo.",
+  "remote.error.pairRelayMismatch":
+    "O outro computador usa um serviço de conexão diferente. Gere um código aqui e cole no b4dRoBot Runner.",
+  "remote.error.pairInvalid":
+    "Código de pareamento inválido. Copie de novo o código completo mostrado pelo executor.",
+  "remote.error.revocationPending":
+    "Este dispositivo está bloqueado localmente; a revogação no relay está pendente. Tente revogar de novo.",
+  "remote.error.revocationPending.runner":
+    "Este executor está bloqueado localmente; a entrega da revogação ou a limpeza da sala está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
+  "remote.error.revocationPending.phone":
+    "Este celular está bloqueado localmente; a revogação da credencial no relay está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
+  "remote.error.busy": "Outra operação está em andamento. Espere terminar e tente de novo.",
+  "remote.runner.add": "Parear computador",
+  "remote.runner.code": "Código de pareamento",
+  "remote.newPairCode": "Novo código",
+  "remote.runner.addTitle": "Adicionar outro computador ou servidor",
+  "remote.runner.addedNamed": "✓ “{name}” adicionado",
+  "remote.runner.expired": "O código expirou. Escolha Novo código para gerar outro",
+  "remote.runner.waiting": "Esperando o executor…",
+  "remote.runner.relayUnreachable":
+    "Este computador não alcança o serviço que liga os dispositivos. Verifique a internet.",
+  "remote.runner.relayTls":
+    "Este computador não fez uma conexão segura com o serviço que liga os dispositivos. Confira os ajustes de conexão segura do serviço.",
+  "remote.runner.relayCertificate":
+    "Este computador não verificou o certificado do serviço de conexão. Confira o certificado e o relógio do computador.",
+  "remote.runner.useLegacy": "O executor já tem um código? Digite",
+  "remote.runner.useGenerated": "Usar um código deste computador",
+  "remote.runner.closeCode": "Fechar",
+  "remote.runner.pairNote":
+    "Rode b4drobot runner pair no outro computador e cole aqui o código de uso único. Os dois precisam usar este relay. Expira em 10 minutos.",
   "remote.runner.kind": "Executor",
   "remote.phone.kind": "Celular",
   "remote.runner.name": "Nome do executor",
@@ -388,9 +535,25 @@ export const part02: Partial<Record<TranslationKey, string>> = {
     "Este documento tem conteúdo sem suporte ou que não pode ser renderizado com segurança.",
   "office.revision": "Revisão {revision} do arquivo",
   "preview.title": "Pré-visualizar",
+  "preview.files": "Arquivos abertos",
+  "preview.closeFile": "Fechar {name}",
   "preview.zoom": "Zoom",
   "preview.zoomIn": "Aproximar",
   "preview.zoomOut": "Afastar",
+  "preview.fit": "Ajustar à largura",
+  "preview.failed": "Não foi possível pré-visualizar este arquivo. Tente de novo ou abra num app.",
+  "preview.changed": "O arquivo mudou. Atualize para ver a versão nova.",
+  "preview.missing": "Este arquivo foi movido ou apagado.",
+  "preview.limit": "Arquivo grande demais para pré-visualizar. Abra num app.",
+  "preview.encoding": "Não é texto UTF-8 válido. Abra num app.",
+  "preview.unsupported": "Prévia não suportada para este formato.",
+  "preview.page": "Página {page} / {total}",
+  "preview.localNotice":
+    "Prévia local somente leitura. Use um app de escritório para layouts complexos e fórmulas.",
+  "preview.openSystem": "Abrir no app padrão",
+  "preview.empty": "Este arquivo não tem conteúdo visível.",
+  "preview.allFiles": "Todos os arquivos",
+  "preview.capacity": "Até 12 arquivos ficam abertos. Abrir outro fecha a aba mais antiga.",
   "messages.retry": "Refazer a partir daqui",
   "messages.retryHint":
     "Cria um novo tópico e mantém o original intacto. O texto e os anexos selecionados viram um rascunho não enviado. A aprovação automática e as aprovações únicas não são herdadas.",
@@ -800,172 +963,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connectors.generatedSecret":
     "Salvo no cofre criptografado do b4dRoBot na instalação; nunca é mostrado.",
   "connectors.generatedSetting": "Salvo como ajuste comum do b4dRoBot na instalação.",
-  "connectors.unsupported.policy-bypass": "Contornaria a política e as aprovações do b4dRoBot",
-  "connectors.unsupported.executable": "Pontos de entrada executáveis nunca são importados",
-  "connectors.unsupported.not-supported": "Sem suporte nesta versão",
-  "connectors.unsupported.secret":
-    "Parece conter uma credencial, então esta habilidade foi pulada; as outras são importadas",
-  "connectors.skippedCustomSkills":
-    "Algumas habilidades ou comandos personalizados deste pacote ainda não são suportados e foram pulados; o resto é importado.",
-  "connectors.skippedOtherNotice":
-    "{count} itens deste pacote não são suportados e foram pulados (veja os detalhes técnicos abaixo).",
-  "connectors.transport.http": "Endereço remoto",
-  "connectors.transport.stdio": "Comando local",
-  "connectors.transport.builtin": "Driver nativo",
-  "connectors.network": "Domínios de rede permitidos",
-  "connectors.bundledNode": "Roda com o Node incluído no b4dRoBot",
-  "connectors.noNetwork": "Nenhum domínio de rede declarado",
-  "connectors.remove": "Remover",
-  "connectors.removeNetworkDomain": "Remover o domínio {domain}",
-  "connectors.packageNetworkHint":
-    "Estes domínios foram adicionados para downloads de pacotes npx / uvx. Você pode removê-los, mas o serviço pode não iniciar.",
-  "connectors.configurationReviewNote":
-    "Os ajustes podem mudar destinos do serviço ou o acesso à rede. Atualize a prévia com os ajustes atuais antes de importar.",
-  "connectors.reviewConfiguration": "Atualizar prévia com os ajustes",
-  "connectors.requiredSecrets": "Segredos necessários (só os nomes)",
-  "connectors.noSecrets": "Nenhum segredo declarado",
-  "connectors.auth.none": "Sem autenticação",
-  "connectors.auth.bearer": "Referência a segredo Bearer",
-  "connectors.auth.oauth": "Precisa de autorização no navegador",
-  "connectors.auth.system": "Precisa de permissão do sistema",
-  "connectors.importDefaults":
-    "Quem pode usar: {access} · Confirmação: {confirmation}. Mude nos detalhes depois de importar.",
-  "connectors.importVersion": "Versão: {version}",
-  "connectors.previewSanitized":
-    "Só o resumo higienizado do backend aparece abaixo, sem valores de cabeçalho ou ambiente.",
-  "connectors.tooLarge": "A configuração passa de 1 MB. Encurte e tente de novo.",
-  "connectors.importUncertain":
-    "Nenhum resultado de importação recebido; o backend pode ter aceitado. Veja os plugins instalados antes de importar de novo.",
-  "connectors.checkList": "Ver plugins instalados",
-  "connectors.enabled": "Ativada",
-  "connectors.enable": "Ativar",
-  "connectors.disable": "Desativar",
-  "connectors.restart": "Reiniciar",
-  "connectors.updateSource": "Atualizar da origem",
-  "connectors.updateSourceDiff":
-    "Mudanças na origem: comandos {commands}, argumentos {arguments}, nomes de variáveis {envNames}, sites {websites}, arquivos {files}",
-  "connectors.updateSourceConfirm":
-    "A atualização usa os sites que você já permitiu. Se a origem mudar de site, você pode permitir o novo em Avançado. Um comando alterado exige confirmação antes de rodar como você.",
-  "connectors.updateSourceNotFound": "O arquivo ou pasta de origem não foi encontrado.",
-  "connectors.updateSourceDone": "Atualizado da origem; reconectando.",
-  "connectors.disconnect": "Desconectar",
-  "connectors.disconnectConfirm":
-    "Desconectar remove as credenciais e concessões lembradas desta conexão, mas mantém a extensão instalada. Continuar?",
-  "connectors.uninstall": "Remover",
-  "connectors.uninstallConfirm":
-    "Remover {name}? As conexões são desconectadas, e os tokens e concessões guardados pelo b4dRoBot são apagados. Histórico e registros são mantidos.",
-  "connectors.uninstallConnections": "Conexões removidas junto:",
-  "connectors.uninstallSkillsKept":
-    "Habilidades já copiadas para Bots ou grupos são mantidas; gerencie nas habilidades de cada um depois de remover.",
-  "connectors.removing": "Removendo; esperando as conexões esvaziarem…",
-  "connectors.uninstallRetry": "Tentar remover de novo",
-  "connectors.uninstallFailed": "A remoção falhou. Você pode tentar de novo.",
-  "connectors.uninstallCancelled": "Remoção cancelada. Você pode tentar de novo.",
-  "connectors.uninstallUnknown":
-    "O resultado da remoção não está confirmado. Veja o estado ou tente a recuperação de novo.",
-  "connectors.cleanupIncomplete":
-    "A limpeza está incompleta. Os dados privados não foram marcados como removidos; tente limpar de novo.",
-  "connectors.cleanupRetry": "Tentar limpeza de novo",
-  "connectors.removed": "Removido",
-  "connectors.removedNamed": "{name} removido",
-  "connectors.status.disabled": "Importado · Desativado",
-  "connectors.status.starting": "Iniciando",
-  "connectors.status.ready": "Conectado",
-  "connectors.status.idle": "Conectado",
-  "connectors.status.needs_setup": "Precisa configurar",
-  "connectors.status.needs_auth": "Autorização necessária",
-  "connectors.status.error": "Erro de conexão",
-  "connectors.status.stopping": "Parando",
-  "connectors.setupNote":
-    "Esta conexão ainda não pode ser usada. Configuração de segredo e OAuth não está disponível aqui; confira a configuração, desative e importe de novo.",
-  "connectors.userIdentity": "Sua conta",
-  "connectors.botIdentity": "Identidade do Bot",
-  "connectors.tools": "Capacidades",
-  "connectors.noTools":
-    "Nenhuma ferramenta ainda. Ative a conexão e espere a descoberta, depois configure as ferramentas aqui.",
-  "connectors.toolEnable": "Ativar a ferramenta {name}",
-  "connectors.toolReadOnly": "Marcar {name} como somente leitura",
-  "connectors.toolEnabled": "Ativar ferramenta",
-  "connectors.toolReadOnlyLabel": "Confirmo que esta ferramenta é somente leitura",
-  "connectors.toolMode": "Permissão da ferramenta",
-  "connectors.toolModeFor": "Definir permissão de {name}",
-  "connectors.toolMode.readOnly": "Somente leitura (roda direto)",
-  "connectors.toolMode.confirmWrite": "Escrita · exige confirmação",
-  "connectors.toolMode.disabled": "Desativada",
-  "connectors.toolMode.readOnlyLocked":
-    "O b4dRoBot sabe que esta ferramenta pode escrever dados, então não pode ser marcada como somente leitura. Exija confirmação ou desative.",
-  "connectors.suggested": "O servidor marca esta ferramenta como somente leitura",
-  "connectors.toolsNote":
-    "Escolha o que esta conexão pode fazer. Ferramentas desativadas nunca são usadas. As de leitura só veem informações; alterações seguem a opção de confirmação.",
-  "connectors.access": "Quem pode usar",
-  "connectors.access.ask_first": "Perguntar no primeiro uso",
-  "connectors.access.all": "Todos os Bots",
-  "connectors.access.selected": "Bots e grupos selecionados",
-  "connectors.noBots": "Nenhum Bot disponível.",
-  "connectors.selectedGroups": "Grupos",
-  "connectors.noGroups": "Nenhum grupo disponível.",
-  "connectors.unknownGroup": "Grupo não carregado ou apagado: {id}",
-  "connectors.contains": "Inclui: {tools} ferramentas · {skills} habilidades",
-  "connectors.target.title": "Conexões que pode usar",
-  "connectors.target.allowBot": "Permitir este Bot",
-  "connectors.target.allowGroup": "Permitir este grupo",
-  "connectors.target.narrow": "Limite a Bots e grupos escolhidos nos detalhes da conexão",
-  "connectors.target.empty":
-    "Nenhuma conexão ainda. Conecte um app ou importe uma extensão na página Conexões.",
-  "connectors.noSelected":
-    "Bots não selecionados não veem estas ferramentas; sem nenhum, ficam ocultas de todos.",
-  "connectors.unknownBot": "Bot não carregado ou arquivado: {id}",
-  "connectors.saveAccess": "Salvar acesso",
-  "connectors.operation.pending": "Pendente",
-  "connectors.operation.running": "Em andamento",
-  "connectors.operation.stopping": "Esvaziando",
-  "connectors.operation.done": "Operação concluída",
-  "connectors.operation.error": "A operação falhou",
-  "connectors.operation.cancelled": "Operação cancelada",
-  "connectors.phase.queued": "Na fila",
-  "connectors.phase.setup": "Preparando a configuração",
-  "connectors.phase.connecting": "Conectando",
-  "connectors.phase.discovering": "Descobrindo ferramentas",
-  "connectors.phase.draining": "Esperando os recursos esvaziarem",
-  "connectors.phase.finished": "Terminado",
-  "connectors.operationUnknown":
-    "Não foi possível verificar a operação. Ela não é considerada concluída nem parada; verifique de novo.",
-  "connectors.checkOperation": "Verificar estado da operação",
-  "connectors.offline":
-    "Desconectado do backend. O estado atual será lido automaticamente ao reconectar.",
-  "connectors.failed": "A operação falhou. Tente de novo.",
-  "connectors.internal": "Erro interno; foi registrado no log.",
-  "connectors.listFailed": "Esta lista não carregou; as outras não são afetadas.",
-  "connectors.stale":
-    "A versão mudou. O estado atual foi recarregado; revise antes de tentar de novo.",
-  "connectors.invalid":
-    "Configuração inválida, prévia expirada ou resumo alterado. Pré-visualize de novo.",
-  "connectors.skillCopyFailed":
-    "Não foi possível dar esta habilidade ao Bot: os arquivos no pacote não podem ser lidos, ou parecem ter uma chave. Apague o pacote, importe de novo e tente.",
-  "connectors.urlCredentialUnsupported":
-    "URLs não podem ter usuário, senha ou outras credenciais. Mova a credencial para um cabeçalho ou campo userConfig sensível.",
-  "connectors.pluginSecretReferenceUnsupported":
-    "Plugins não podem referenciar segredos existentes direto. Use um campo de configuração sensível.",
-  "connectors.settingPathOutsideRoot":
-    "Este ajuste é passado como caminho num comando local. Por segurança, argumentos de plugin não podem apontar para fora da pasta dele; escolha um caminho dentro ou passe por variável de ambiente no plugin.",
-  "connectors.commandSubstitutionUnsupported":
-    "Comandos MCP não podem usar substituição de variável ou segredo. Use um comando fixo; a pasta do plugin só pode ser referenciada com ${CLAUDE_PLUGIN_ROOT}.",
-  "connectors.committed":
-    "Esta configuração já foi importada e está desativada. Importar de novo não reativa, para preservar a desativação manual; ative na lista de conectores, ou pré-visualize de novo e escolha só importar.",
-  "connectors.unavailable": "Conexão indisponível. Veja o estado atual.",
-  "connectors.busy": "O backend está processando este recurso. Tente em instantes.",
-  "connectors.timeout":
-    "Não foi possível confirmar o resultado a tempo. Veja o estado atual antes de repetir.",
-  "connectors.failure.invalid_source": "Origem de importação inválida",
-  "connectors.failure.website_approval_required": "Permita este site de novo e tente a conexão.",
-  "connectors.failure.source_changed": "A origem mudou; pré-visualize de novo",
-  "connectors.failure.preview_expired": "A prévia expirou",
-  "connectors.failure.unsupported_format": "Formato de configuração sem suporte",
-  "connectors.failure.unsafe_path": "A configuração tem um caminho inseguro",
-  "connectors.failure.secret_required": "Falta um segredo obrigatório",
-  "connectors.keychainUnavailable":
-    "Não foi possível acessar o cofre do sistema (pode precisar aprovar de novo após atualizar o app). Tente de novo e aprove o aviso, ou feche o b4dRoBot por completo e abra.",
-  "connectors.failure.secret_reconfiguration_required":
-    "As referências de segredo do plugin antigo não puderam ser atualizadas com segurança. Importe e configure de novo.",
-  "connectors.failure.auth_required": "Entre e autorize esta conexão para usar.",
 };

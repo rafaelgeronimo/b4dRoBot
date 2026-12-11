@@ -1,6 +1,190 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part05: Partial<Record<TranslationKey, string>> = {
+  "conversationImport.error.limitChatgpt":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
+  "conversationImport.error.limitClaude":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json.",
+  "conversationImport.error.limitGemini":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione o JSON de atividade do Gemini, ou exporte só ele em JSON pelo Takeout.",
+  "conversationImport.error.interrupted": "A importação foi interrompida.",
+  "conversationImport.error.internal": "Não foi possível concluir. Tente de novo.",
+  "conversationImport.error.memory_conflict":
+    "As memórias mudaram. Revise de novo antes de importar.",
+  "conversationImport.error.memory_quota":
+    "Essas memórias não foram salvas porque a memória sempre ativa estava cheia. Importe de novo: o que não couber agora vira referência.",
+  "conversationImport.error.distillation":
+    "A destilação local não terminou. Desligue-a e tente de novo.",
+  "conversationImport.error.project":
+    "Não foi possível atualizar ou restaurar o arquivo do projeto. Confira a pasta, as mudanças e aprovações pendentes.",
+  "conversationImport.error.project_review_changed":
+    "O arquivo ou pasta de destino mudou. Revise e confirme de novo as notas de projeto.",
+  "conversationImport.error.unsupported":
+    "Este dispositivo ou arquivo não é suportado para a origem escolhida.",
+  "conversationImport.error.topicBusy":
+    "Dá para desfazer depois que as execuções ativas dos tópicos terminarem.",
+  "conversationImport.error.busy":
+    "Outra importação ou revisão está em andamento. Tente em instantes.",
+  "conversationImport.error.expired":
+    "A prévia ou revisão expirou. Volte e selecione o arquivo de novo.",
+  "conversationImport.error.selection":
+    "Não foi possível aplicar esta seleção. Revise suas escolhas.",
+  "panel.more": "Mais",
+  "panel.export": "Exportar arquivo .b4drobot",
+  "panel.editAvatar": "Clique para trocar o avatar",
+  "panel.avatarCollapse": "Clique no avatar para fechar",
+  "panel.editName": "Clique para renomear",
+  "panel.editDescription": "Clique para editar a descrição",
+  "panel.addDescription": "Adicionar uma descrição",
+  "panel.persona": "Personalidade e normas de trabalho",
+  "panel.personaSummary": "Editadas separadamente; cada uma salva quando você sai da caixa",
+  "panel.noRoutines": "Nenhuma rotina ainda",
+  "panel.once": "Uma vez",
+  "panel.next": "Próxima: {time}",
+  "panel.today": "Hoje {time}",
+  "panel.tomorrow": "Amanhã {time}",
+  "panel.import": "Importar",
+  "panel.importFile": "Importar arquivo",
+  "panel.importFolder": "Importar pasta",
+  "panel.memoryEmpty": "Nenhuma memória ainda",
+  "panel.memoryCount": "{count} entradas",
+  "panel.permissionsNote":
+    "Segue as permissões globais dos Ajustes, a menos que mude aqui; as mudanças ficam marcadas.",
+  "panel.imageOnly":
+    "{name} é um Bot de imagens: só cria imagens. Não roda comandos, não lê nem grava arquivos e não usa navegador.",
+  "panel.chatHistory": "Histórico de conversas",
+  "panel.overridden": "Definido para este Bot",
+  "panel.restore": "Redefinir",
+  "panel.restoreNamed": "Redefinir {name} para o ajuste global",
+  "panel.grants": "Aprovações lembradas",
+  "profile.otherGrants": "Arquivos, sites e mais",
+  "panel.browser": "Navegador",
+  "panel.googleCompatNote":
+    "Aparece como Firefox em sites do Google para que o Google permita o login",
+  "panel.browserData": "Dados de navegação",
+  "panel.browserDataNote": "Logins, cookies e cache",
+  "panel.activity": "Ver registro de atividade",
+  "panel.autoCheckNote": "{name} roda os comandos de verificação depois de mudar código",
+  "panel.review.title": "Revisão de código",
+  "panel.review.reviewer": "Revisor padrão",
+  "panel.review.recommend": "Recomendar um",
+  "panel.review.self": "O próprio {name}",
+  "panel.review.reviewerNote":
+    "As revisões que você pede no painel de alterações e as revisões independentes que {name} inicia vão para este Bot. A recomendação prefere um Bot com função de revisor de código, depois um Bot com outro modelo.",
+  "panel.review.auto.title": "Pedir revisão depois de mudar código",
+  "panel.review.auto.note":
+    "Só depois de turnos que alteraram arquivos; revisões são somente leitura.",
+  "panel.review.created":
+    "Criado {name} (revisor de código nativo) e definido como revisor padrão. Você pode escolher outro Bot quando quiser.",
+  "panel.review.failed": "Não foi possível salvar os ajustes de revisão de código. Tente de novo.",
+  "panel.exportGroup": "Exportar este grupo",
+  "panel.coordinatorNote":
+    "Bots que você @ respondem direto; o coordenador fica com as outras mensagens. Bots de imagem não podem coordenar.",
+  "panel.announcementNote": "Salvo quando você sai da caixa.",
+  "panel.roundLimitNote":
+    "Quantas rodadas os Bots podem responder entre si antes de parar para você.",
+  "panel.rounds": "{count}",
+  "panel.saved": "Salvo",
+  "panel.fileCount": "{count} itens",
+  "panel.noGroupFolder": "Nenhuma pasta de grupo ainda",
+  "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
+  "panel.chooseFolder": "Escolher pasta",
+  "yolo.menu": "Mais",
+  "yolo.menuItem": "Modo de aprovação automática",
+  "yolo.menuOn": "Ligado · clique para desligar",
+  "yolo.menuOff": "Parar de pedir permissão nesta conversa",
+  "yolo.badge": "Aprovação automática · sem perguntar",
+  "yolo.badgeHint":
+    "A aprovação automática está ligada nesta conversa. Operações elegíveis rodam sem perguntar; confirmações obrigatórias e recusas continuam valendo.",
+  "yolo.turnOff": "Desligar aprovação automática",
+  "yolo.confirmTitle": "Ligar o modo de aprovação automática nesta conversa?",
+  "yolo.confirmIntro":
+    "Operações elegíveis rodam sem perguntar nesta conversa. Cada conversa tem sua própria chave. Tópicos e conversas novos começam com ela desligada.",
+  "yolo.confirmGroup":
+    "Em um grupo, todos os Bots seguem as mesmas regras de aprovação automática nesta conversa, inclusive nos tópicos de tarefa.",
+  "yolo.privacy":
+    "Comandos elegíveis podem usar tokens de acesso atribuídos ao Bot sem perguntar de novo. Quando um Bot opera o computador, capturas de tela podem ser enviadas ao provedor do modelo escolhido.",
+  "yolo.skips": "Permitido sem perguntar",
+  "yolo.skipsList":
+    "Visitar sites, enviar formulários e aprovar o primeiro uso da busca\nOperar o computador (inclusive cliques por captura de tela e ações em primeiro plano)\nMensagens externas elegíveis do Bot (Bots configurados para confirmar todo envio continuam perguntando)\nEntrar com a única conta salva, ou quando o Bot indica uma conta que corresponde a exatamente uma salva",
+  "yolo.keeps": "Ainda pergunta ou bloqueia",
+  "yolo.keepsList":
+    "Ações perigosas e envios como você ainda perguntam toda vez\nFerramentas de arquivo e comandos com isolamento continuam limitando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web e comandos com isolamento continuam limitando acesso a endereços da rede local não autorizados\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nElevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.savedDirectRuns":
+    "Comandos que correspondem a uma permissão salva de execução direta podem rodar sem perguntar. Eles podem usar o acesso do usuário do computador para ler e gravar arquivos, inclusive fora das pastas de trabalho, e usar a rede.",
+  "yolo.detailsSummary": "Ver regras detalhadas",
+  "yolo.details":
+    "Comandos de Docker local continuam perguntando toda vez. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome. O b4dRoBot ainda bloqueia comandos de elevação como sudo e verifica locais protegidos conhecidos antes de iniciar. Comandos com isolamento também têm limites de acesso a arquivos. O controle do computador continua bloqueando o b4dRoBot, o chaveiro, gerenciadores de senhas e terminais. O app avisa sobre permissões do sistema faltando e plataformas sem suporte.",
+  "yolo.keepsSafety":
+    "Ao operar o computador, o indicador no topo, a pausa ao mover o mouse e o atalho global de parar continuam ativos.",
+  "yolo.nothingRemembered":
+    "A aprovação automática não salva permissões novas. Desligá-la restaura as regras normais de aprovação. Toda ação liberada automaticamente é registrada.",
+  "yolo.unisolated":
+    "O isolamento de comandos está indisponível. Comandos que exigem isolamento são bloqueados.",
+  "yolo.scopeUnavailable":
+    "Não foi possível verificar quais comandos podem ser aprovados automaticamente. Confira se o computador que roda os comandos desta conversa está conectado e tente de novo.",
+  "yolo.scopeChanged":
+    "O que pode ser aprovado automaticamente mudou. Revise os detalhes atualizados e confirme de novo.",
+  "yolo.filesOnly": "Ler e gravar arquivos nas pastas de trabalho",
+  "yolo.filesAndCommands":
+    "Ler e gravar arquivos nas pastas de trabalho, e comandos elegíveis, incluindo instalação de programas, comandos em segundo plano e comandos que usam a rede",
+  "yolo.filesAndCommands.windows":
+    "Ler e gravar arquivos nas pastas de trabalho, e comandos comuns cobertos pelo consentimento de execução direta",
+  "yolo.pending":
+    "Ao ligar, as aprovações pendentes são verificadas de novo e as elegíveis são liberadas.",
+  "yolo.keepsList.windows":
+    "Comandos perigosos e comandos que não podem ser analisados com segurança continuam perguntando toda vez\nAs ferramentas de arquivo do b4dRoBot continuam perguntando ou bloqueando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web continuam limitando endereços locais não autorizados. Enviar como você continua perguntando\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nComandos de elevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.details.windows":
+    "Comandos de Docker local continuam perguntando toda vez. O b4dRoBot verifica locais protegidos conhecidos, como .git, dados do b4dRoBot e pastas de credenciais, antes de iniciar. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Comandos de elevação como runas são sempre recusados. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome.",
+  "yolo.readOnly.windows":
+    "Ações de leitura suportadas (como listar ou ler arquivos) funcionam sem ligar a aprovação automática quando as permissões deixam.",
+  "yolo.windowsDisclosureTitle": "O Windows não consegue isolar comandos.",
+  "yolo.windowsDisclosure":
+    "Com seu consentimento, comandos comuns elegíveis do Windows podem rodar direto com as permissões do usuário no dispositivo. Podem ler e gravar os arquivos que esse usuário acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsAcknowledge":
+    "Concordo que comandos comuns elegíveis do Windows rodem direto com as permissões do usuário no dispositivo. Este consentimento vale para todas as conversas com aprovação automática ligada agora ou depois. Posso retirá-lo em Ajustes › Permissões.",
+  "yolo.windowsReminder":
+    "Você permitiu execução direta em todas as conversas com aprovação automática ligada. Comandos comuns elegíveis do Windows podem ler e gravar os arquivos que o usuário do dispositivo acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsWithoutConsent":
+    "O Windows não consegue isolar comandos. Este computador não concordou em executar comandos comuns direto, então com a aprovação automática ligada eles continuam perguntando toda vez até você concordar no computador, ou verificar e concordar em um cartão de aprovação no celular. Comandos de leitura suportados podem rodar direto quando as permissões deixam.",
+  "yolo.windowsConsentUnknown":
+    "Não foi possível confirmar se a execução direta automática é permitida neste Windows. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Confira o consentimento em Permissões no computador.",
+  "yolo.windowsConsentSettings": "Retirar em Permissões",
+  "yolo.nothingRemembered.windows":
+    "Desligar volta a pedir permissão normalmente nesta conversa. Você pode retirar à parte o consentimento de execução direta do Windows em Permissões. Toda ação liberada automaticamente é registrada.",
+  "yolo.audit.unisolatedOn": "Ligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.audit.unisolatedOff": "Desligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.confirm": "Ligar aprovação automática",
+  "yolo.confirmWithoutConsent": "Ligar (comandos continuam perguntando)",
+  "yolo.failed": "Não foi possível trocar a aprovação automática. Tente de novo.",
+  "yolo.stepAllowed": "Aprovado automaticamente",
+  "yolo.stepAllowedDanger": "Aprovado automaticamente · perigoso",
+  "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
+  "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
+  "yolo.audit.allowed": "Aprovado automaticamente",
+  "autoCheck.notice.environment": "Verificação bloqueada pelo ambiente · {command}",
+  "autoCheck.notice.environmentHint":
+    "A verificação não pôde começar normalmente. Resolva antes versões de ferramentas, dependências ou acesso a pastas; o Bot não vai ficar mudando código por causa desta falha.",
+  "autoCheck.title": "Verificação automática",
+  "autoCheck.onNote":
+    "Depois que {name} muda código, roda os comandos de verificação desta pasta (testes, checagem de tipos…); se falharem, a saída volta para {name} corrigir, até {rounds} rodadas. Os comandos passam pela aprovação normal de execução.",
+  "autoCheck.offNote": "Desligada, {name} não verifica o código depois de mudar.",
+  "autoCheck.rounds": "Rodadas de correção após falha",
+  "autoCheck.rounds0": "Nenhum",
+  "autoCheck.roundsN": "{count}",
+  "autoCheck.folderTitle": "Comandos de verificação da pasta desta conversa",
+  "autoCheck.menuTitle": "Comandos de verificação automática",
+  "autoCheck.folderHome": "Pasta própria de {name}",
+  "autoCheck.folderUnknown":
+    "Nenhum ainda. Na primeira vez que {name} mudar código aqui, ele propõe alguns a partir dos arquivos do projeto para você confirmar.",
+  "autoCheck.folderSkipped": "Esta pasta não é verificada automaticamente.",
+  "autoCheck.folderUnavailable": "Não é possível ler a pasta desta conversa agora.",
+  "autoCheck.noConversation":
+    "Abra uma conversa com {name} para definir os comandos desta pasta aqui.",
+  "autoCheck.shared": "Os comandos são da pasta: conversas e Bots que trabalham nela compartilham.",
+  "autoCheck.edit": "Editar",
+  "autoCheck.set": "Definir comandos",
+  "autoCheck.clear": "Limpar",
   "autoCheck.skip": "Não verificar esta pasta",
   "autoCheck.save": "Salvar",
   "autoCheck.cancel": "Cancelar",
@@ -415,12 +599,18 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "video.recommended": "Sugerido",
   "video.model": "Modelo de vídeo",
   "audit.provider.video_model_changed": "A disponibilidade do modelo de vídeo mudou",
+  "policy.reason.video_enable_needed":
+    "Use o cartão Ativar modelo de vídeo nesta conversa e depois continue a troca de modelo.",
   "facts.videoModel": "Modelo de vídeo",
+  "policy.reason.video_model_unavailable": "O modelo de vídeo citado está indisponível",
+  "policy.reason.video_default_unavailable": "O modelo de vídeo padrão do Bot está indisponível",
+  "policy.reason.video_no_models": "Nenhum modelo de vídeo configurado",
   "errors.video_approval_changed":
     "Esta cotação ou modelo não está mais disponível. Escolha outro modelo ou recuse.",
   "video.automatic": "Automático",
   "attachments.playMedia": "Carregar player de {name}",
   "attachments.mediaFailed": "Reprodução aqui indisponível. Abra o arquivo para tocar.",
+  "policy.reason.video_generation_confirmation": "Confirme esta geração de vídeo paga",
   "externalAgents.memory.share": "Enviar memórias sobre você a este agente",
   "externalAgents.memory.note":
     "Envia notas de memória sobre você, exceto as privadas de Bot, grupo e projeto, ao programa deste agente e depois ao provedor de modelo dele. Desligado por padrão.",
@@ -828,174 +1018,4 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "channels.pairing.reject": "Recusar",
   "channels.people.title": "Pessoas que acessam o RoBot",
   "channels.people.section": "Pessoas que acessam o RoBot · {count}",
-  "channels.people.empty":
-    "Depois de conectar um app, mande uma mensagem privada ao RoBot para parear — você aparece aqui.",
-  "channels.people.owner": "Dono",
-  "channels.people.authorized": "Autorizado",
-  "channels.people.ownerNote": "Dono · {platform} · todos os Bots e grupos, pode aprovar",
-  "channels.people.authorizedNote": "Autorizado · {platform} · {scope}",
-  "channels.people.platformApp": "{platform} “{app}”",
-  "channels.people.unknownFeishu": "Usuário Feishu …{suffix}",
-  "channels.people.unknownSlack": "Usuário Slack …{suffix}",
-  "channels.people.unknownWecom": "Conta WeCom {id}",
-  "channels.people.nameHintFeishu":
-    "Para mostrar nomes, conceda “Get basic user information” no console do Feishu / Lark.",
-  "channels.people.nameHintSlack":
-    "Para mostrar nomes, conceda users:read nos ajustes do app do Slack e reinstale.",
-  "channels.people.allowed": "Acessa: {list}",
-  "channels.people.allowedPi": "Só o RoBot",
-  "channels.people.allowedAll": "Todos os Bots e grupos",
-  "channels.people.editTitle": "Editar acesso de {name}",
-  "channels.people.editHint":
-    "O RoBot é sempre acessível. Escolha outros Bots ou grupos que a pessoa pode usar; ações sensíveis ainda precisam da aprovação do dono.",
-  "channels.people.remove": "Remover pessoa",
-  "channels.groups.title": "Grupos de mensagem mapeados",
-  "channels.groups.section": "Grupos de mensagem mapeados · {count}",
-  "channels.groups.pending": "Esperando configuração",
-  "channels.groups.active": "Ativo",
-  "channels.groups.blocked": "Bloqueado",
-  "channels.groups.unmapped": "Ainda sem grupo do b4dRoBot",
-  "channels.groups.mappedTo": "Vinculado a: {name}",
-  "channels.groups.configure": "Configurar",
-  "channels.groups.editTitle": 'Configurar o grupo "{title}"',
-  "channels.groups.targetLabel": "Grupo ou Bot do b4dRoBot vinculado",
-  "channels.groups.statusLabel": "Estado do grupo",
-  "channels.groups.emptyGroups": "Nenhum grupo do b4dRoBot ainda",
-  "channels.notify.title": "Aprovações e notificações",
-  "channels.notify.approvals": "Aprovar na conversa privada",
-  "channels.notify.approvalsNote":
-    "Cartões aparecem aqui, no computador e no celular ao mesmo tempo; vale qualquer um. Só o dono pode responder. Passos que precisam de chaves, desbloqueio ou navegador só são avisados.",
-  "channels.notify.sendTo": "Enviar para",
-  "channels.notify.sendToNote": "A conversa privada usada mais recentemente pelo dono",
-  "channels.notify.sendToAuto": "Automático (a mais recente)",
-  "channels.notify.sendToNone": "Disponível depois que o dono parear",
-  "channels.notify.sendToTitle": "Onde enviar aprovações e avisos",
-  "channels.notify.sendToHint":
-    "Deixe tudo desmarcado para enviar à conversa privada mais recente do dono.",
-  "channels.notify.summaries": "Incluir um resumo curto",
-  "channels.notify.summariesHint":
-    'Desligado, os avisos dizem só coisas como "Mia: resposta pronta". Ligado, o resumo passa pelos servidores da plataforma.',
-  "channels.notify.quiet": "Horário de silêncio",
-  "channels.notify.quietNote": "Só aprovações chegam; os outros avisos são juntados depois",
-  "channels.notify.quietOff": "Desligado",
-  "channels.notify.quietTitle": "Horário de silêncio",
-  "channels.notify.quietEnable": "Ativar horário de silêncio",
-  "channels.notify.quietFrom": "De",
-  "channels.notify.quietTo": "Até",
-  "channels.notify.event.approval": "Precisa de aprovação",
-  "channels.notify.event.question": "Um Bot pergunta algo",
-  "channels.notify.event.reply_done": "Resposta pronta",
-  "channels.notify.event.run_failed": "A execução falhou",
-  "channels.notify.event.routine_done": "Rotina concluída",
-  "channels.notify.event.group_plan": "Um plano de grupo precisa de você ou terminou",
-  "channels.notify.event.background_done": "Tarefa em segundo plano concluída",
-  "channels.privacy.title": "Detalhes de privacidade",
-  "channels.privacy.body":
-    "Conexões com apps de mensagem vêm desligadas. Ligadas, este computador conecta direto aos servidores oficiais de cada plataforma — nunca pelo relay do b4dRoBot nem por terceiros. Mensagens, respostas e notificações passam pelos servidores da plataforma conforme a política de privacidade dela. Imagens e arquivos enviados a um Bot são baixados para a pasta de dados deste computador. Tokens e segredos ficam no chaveiro do sistema, e o texto das mensagens nunca é salvo no banco do canal nem no log de auditoria.",
-  "channels.profile.title": "Onde me encontrar",
-  "channels.profile.empty":
-    "Nenhum app de mensagem conectado ainda. Conecte um em Ajustes › Acesso remoto › Apps de mensagem para trocar para este Bot ou chamá-lo pelo nome.",
-  "channels.profile.connected":
-    "Disponível em {platforms}: envie /switch {name} ou escreva {name}, um espaço e a mensagem",
-  "channels.profile.alias": "Apelido no app de mensagem",
-  "channels.profile.aliasHint":
-    "Letras minúsculas, números e sublinhados (ex.: mia), usado pelo /switch e em mensagens avulsas.",
-  "channels.profile.aliasPlaceholder": "ex.: mia",
-  "channels.profile.aliasInvalid":
-    "Comece com letra minúscula, 2 a 32 caracteres usando só a-z, 0-9 e _.",
-  "channels.profile.aliasTaken": "Esse apelido já é de outro Bot ou grupo.",
-  "channels.profile.aliasClear": "Limpar",
-  "channels.profile.openSettings": "Gerenciar apps de mensagem",
-  "channels.source": "Do {platform}",
-  "channels.sourceNamed": "Do {platform} · {name}",
-  "channels.im.pairing":
-    "Oi, sou o RoBot. Seu código de pareamento é {code}. Peça ao dono deste b4dRoBot para confirmar no computador (vale 1 hora).",
-  "channels.im.pairingOwner":
-    "Oi, sou o RoBot. Confirme o código {code} no b4dRoBot do seu computador para virar o dono (vale 1 hora).",
-  "channels.im.needsOwner": "É preciso autorização do dono antes de usar o RoBot.",
-  "channels.im.groupPending":
-    "Esperando a confirmação do dono (enviei um cartão de configuração a ele no privado).",
-  "channels.im.groupSetup":
-    'Fui adicionado ao grupo "{title}". Qual grupo do b4dRoBot usar, quais Bots participam e quem pode dar ordens?',
-  "channels.im.groupSetup.createNew": 'Criar o grupo "{title}" no b4dRoBot',
-  "channels.im.groupSetup.bindExisting": 'Vincular a "{name}"',
-  "channels.im.groupSetup.block": "Bloquear este grupo",
-  "channels.im.groupSetup.bound": 'Grupo "{title}" vinculado a "{target}". Quem pode dar ordens?',
-  "channels.im.groupSetup.directorsOwner": "Só o dono",
-  "channels.im.groupSetup.directorsAuthorized": "Dono e pessoas autorizadas",
-  "channels.im.groupSetup.confirmed":
-    'O grupo "{title}" está ativo: vinculado a "{target}" ({who}).',
-  "channels.im.groupSetup.blocked": 'Grupo "{title}" bloqueado.',
-  "channels.im.groupSetup.expired": "Este cartão de configuração expirou.",
-  "channels.im.stranger.dm":
-    "É preciso autorização do dono. Seu código de pareamento é {code} — avisei o dono.",
-  "channels.im.stranger.cardTitle": "Novo pedido de acesso",
-  "channels.im.stranger.cardBody":
-    "{name} mandou mensagem ao RoBot no {platform} pedindo acesso (código: {code}).",
-  "channels.im.stranger.approved": "{name} agora acessa o RoBot (só o RoBot por padrão).",
-  "channels.im.stranger.declined": "Pedido de acesso de {name} recusado.",
-  "channels.im.stranger.expired": "Este pedido de acesso expirou ou já foi tratado.",
-  "channels.im.picker.fuzzy": 'Nada exato para "{name}". Quis dizer um destes?',
-  "channels.im.picker.selected": 'Enviado para "{name}".',
-  "channels.im.picker.cancelled": "Cancelado.",
-  "channels.im.picker.expired": "Este seletor expirou. Envie a mensagem de novo.",
-  "channels.im.picker.senderOnly": "Só quem enviou a mensagem pode escolher.",
-  "channels.im.picker.cancel": "Cancelar",
-  "channels.im.question.title": "{bot} tem uma pergunta",
-  "channels.im.question.replyHint": "Toque em uma opção, ou responda a esta mensagem.",
-  "channels.im.question.answered": "Respondido: {answer}",
-  "channels.im.question.answeredElsewhere": "Respondida em outro lugar.",
-  "channels.im.question.expired": "Esta pergunta já foi respondida ou expirou.",
-  "channels.im.question.batchMore":
-    "Mais decisões esperando em Precisam de você no b4dRoBot: {count}, ordenadas por quantas etapas cada uma bloqueia.",
-  "channels.im.notAllowed":
-    "Você ainda não pode falar com {name}. Peça ao dono para permitir no b4dRoBot.",
-  "channels.im.multiBotNoGroup":
-    "Estes Bots ainda não têm um grupo em comum. Peça ao dono para criar no b4dRoBot e fale com eles aqui.",
-  "channels.im.whoTitle": "Quem você quer?",
-  "channels.im.whoNumbered": "Responda com um número:",
-  "channels.im.ambiguous": 'Há mais de um "{name}". Qual?',
-  "channels.im.notFound": 'Não encontrei "{name}".',
-  "channels.im.openInB4dRoBot": "Abrir no b4dRoBot",
-  "channels.im.offline": "O b4dRoBot não está rodando no computador. Tente quando estiver aberto.",
-  "channels.im.hello":
-    "Oi, sou o RoBot. Diga o que precisa; envie /switch para trocar de Bot, ou escreva um nome, um espaço e a mensagem para falar com um por uma vez.",
-  "channels.im.hello.text":
-    "Oi, sou o RoBot. Diga o que precisa. Envie “switch” para trocar de Bot, ou um nome, um espaço e a mensagem para uma mensagem avulsa.",
-  "channels.im.hello.feishuMenu": "Você também pode tocar no menu abaixo.",
-  "channels.im.hello.slashMenu": "Você também pode usar o menu /.",
-  "channels.im.slackHint":
-    "O Slack pode bloquear comandos não registrados. Escreva um nome, um espaço e a mensagem, ou digite o comando depois de /robot e envie.",
-  "channels.im.switch.heading": "Escolha o Bot ou grupo para onde trocar.",
-  "channels.im.selectionGone":
-    "O Bot ou grupo escolhido não está mais disponível. Envie “switch” para escolher outro ou “back to RoBot” para voltar.",
-  "channels.im.switch.title": "Trocado para {name}",
-  "channels.im.switch.body":
-    "Agora você fala com {name}. As próximas mensagens vão para lá; toque abaixo ou envie “back to RoBot” (/robot) para voltar.",
-  "channels.im.switch.again": "Trocar de novo",
-  "channels.im.switch.pi": "Voltar ao RoBot",
-  "channels.im.switch.menu": "Trocar de Bot",
-  "channels.im.switch.help": "Comandos e ajuda",
-  "channels.im.help.switch":
-    "Envie /switch (switch) para escolher um Bot, ou /switch nome (switch nome) para ir direto. As próximas mensagens vão para lá.",
-  "channels.im.help.once":
-    "Para uma mensagem só: escreva um nome, um espaço e a mensagem. Não troca de Bot. Em grupo, @ o robô da plataforma antes.",
-  "channels.im.help.pi":
-    "Envie /robot (back to RoBot) para voltar ao RoBot, ou ao destino padrão do grupo.",
-  "channels.im.help.list": "Comandos do Bot atual:",
-  "channels.im.help.empty": "O Bot atual não tem outros comandos.",
-  "channels.im.help.more": "Envie /help (commands) para os principais.",
-  "channels.im.help.rest":
-    "…e mais {count}. Envie /nome para usar; digite / na caixa deste Bot no b4dRoBot para a lista completa.",
-  "channels.im.command.unknown": "O Bot atual não tem o comando /{name}.",
-  "channels.im.failed": "Não foi possível passar para {name}. Tente em instantes.",
-  "channels.im.approval.title": "{bot} precisa do seu OK",
-  "channels.im.approval.once": "Permitir uma vez",
-  "channels.im.approval.round": "Permitir nesta rodada",
-  "channels.im.approval.deny": "Negar",
-  "channels.im.approval.localOnly": "Trate este passo no b4dRoBot (no computador ou no celular).",
-  "channels.im.approval.ownerOnly": "Só o dono pode aprovar.",
-  "channels.im.approval.resolved": "Tratado no {place}: {decision}",
-  "channels.im.approval.expired": "Esta aprovação expirou.",
-  "channels.im.approval.done": "Tratado: {decision}",
 };

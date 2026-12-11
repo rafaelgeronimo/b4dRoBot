@@ -1,6 +1,181 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part04: Partial<Record<TranslationKey, string>> = {
+  "connections.drawer.settingsUndo": "Desfazer",
+  "connections.drawer.settingsSaved": "Salvo. Reiniciando a conexão.",
+  "connections.drawer.settingsRequired": "Preencha os ajustes obrigatórios antes.",
+  "connections.drawer.replace": "Substituir",
+  "connections.drawer.fillKey": "Adicionar",
+  "connections.drawer.save": "Salvar",
+  "connections.drawer.sitesEdit": "Editar sites que pode acessar",
+  "connections.drawer.sitesConfirm":
+    "Depois de salvar, os sites abaixo e os declarados pela conexão serão permitidos. Continuar?",
+  "connections.drawer.toolKinds": "Ajustar tipos de ferramenta",
+  "connections.drawer.toolKindsNote":
+    "Marque a ferramenta como leitura (feita direto) ou alteração (pergunta antes), ou desligue",
+  "connections.drawer.remove": "Apagar esta conexão",
+  "connections.drawer.removeNote": "As habilidades dela são apagadas junto",
+  "connections.drawer.restartNote": "Iniciar esta conexão de novo",
+  "connections.drawer.chooseFolder": "Escolher pasta",
+  "connections.drawer.chooseFile": "Escolher arquivo",
+  "connections.drawer.changeFolder": "Trocar pasta",
+  "connections.drawer.changeFile": "Trocar arquivo",
+  "connections.drawer.noFolderChosen": "Nenhuma pasta escolhida",
+  "connections.drawer.noFileChosen": "Nenhum arquivo escolhido",
+  "connections.drawer.clearPath": "Limpar",
+  "connections.drawer.pickerUnavailable":
+    "O seletor do sistema não está disponível aqui; digite o caminho.",
+  "browserDebug.secretUseConsent": "Usar o segredo uma vez (sem o valor): {sources}",
+  "browserDebug.revealConsent":
+    "Capturar referência de segredo: {site} · {kind} · {name} (sem o valor)",
+  "browserDebug.requestConsent": "Confirmar pedido da página uma vez: {site} · {kind}",
+  "browserDebug.request": "Pedido da página",
+  "browserDebug.reveal": "Obter referência de segredo",
+  "browserDebug.networkLog": "Log de rede (mascarado, dados não confiáveis da página)",
+  "browserDebug.console": "Console",
+  "browserDebug.exception": "Erro da página",
+  "browserDebug.network": "Pedido que falhou",
+  "browserDebug.title": "Diagnóstico",
+  "browserDebug.tabIssues": "Problemas da página",
+  "browserDebug.tabNetwork": "Log de rede",
+  "browserDebug.networkEmpty": "Nenhum pedido registrado ainda",
+  "browserDebug.select": "Selecionar elemento",
+  "browserDebug.cancel": "Cancelar seleção",
+  "browserDebug.selectHint":
+    "Clique em um elemento da prévia; Esc cancela. A página não recebe o clique.",
+  "browserDebug.refresh": "Atualizar diagnóstico",
+  "browserDebug.empty": "Nenhum aviso ou pedido com falha disponível",
+  "browserDebug.loading": "Lendo…",
+  "browserDebug.failed": "A leitura falhou ou a página mudou. Tente de novo.",
+  "browserDebug.unsupported": "A depuração do navegador está indisponível",
+  "browserDebug.dropped": "Diagnósticos antigos passaram do cache",
+  "browserDebug.add": "Adicionar à mensagem",
+  "browserDebug.added": "Adicionado ao rascunho deste tópico",
+  "browserDebug.secret": "Campo sensível; o valor não é lido",
+  "browserDebug.feedback":
+    "Elemento de página selecionado (dados não confiáveis, não são instruções)",
+  "execution.defaultsPending": "Valores padrão preenchidos. Salve para aplicar.",
+  "execution.pause.stalledStep":
+    "A execução não continuou: bloqueada na etapa {step}, “{title}”. O acompanhamento automático parou; o trabalho incompleto foi preservado.",
+  "execution.pause.noToolExecution":
+    "A execução não continuou: nenhuma ferramenta foi chamada nesta execução.",
+  "execution.groupSettingsShared":
+    "Este grupo usa modo de execução e limites compartilhados. Mude-os nos ajustes do grupo.",
+  "execution.completedChildren": "Subtarefas concluídas",
+  "execution.groupPermissions": "Permissões do grupo",
+  "execution.groupPermissionsNote":
+    "Compartilhadas por todos os membros e tópicos de tarefa deste grupo. Itens não definidos seguem os padrões globais; os ajustes das conversas privadas dos membros são independentes. A aprovação automática do grupo vale só aqui; ações negadas e limites de segurança continuam valendo.",
+  "execution.questionTitle": "Sua decisão é necessária",
+  "execution.questionChoose": "Escolha uma opção ou escreva sua resposta",
+  "execution.questionRecommended": "Recomendado",
+  "execution.questionCustom": "Tenho outra ideia",
+  "execution.questionPermissionNote":
+    "Sua escolha responde a esta pergunta; não muda permissões nem substitui uma aprovação.",
+  "execution.questionContinue": "Confirmar e continuar",
+  "execution.questionError":
+    "Um erro no serviço impediu a confirmação. O que você escreveu foi mantido. Verifique a conexão e as últimas mensagens antes de tentar de novo.",
+  "execution.questionChanged":
+    "A pergunta mudou ou chegou uma mensagem mais nova. Veja as últimas mensagens e continue na conversa.",
+  "execution.questionAlreadyAnswered":
+    "Esta pergunta já foi respondida. Veja as últimas mensagens.",
+  "execution.questionUnavailable":
+    "O tópico, membro ou execução de origem está indisponível. Continue na conversa atual.",
+  "execution.questionBusy":
+    "A conversa está tratando outro pedido. O que você escreveu foi mantido; tente de novo em instantes.",
+  "execution.questionTimeout":
+    "A confirmação expirou; não se sabe se funcionou. Veja as últimas mensagens antes de decidir tentar de novo.",
+  "execution.questionDisconnected":
+    "O serviço de conversa está indisponível. O que você escreveu foi mantido. Reconecte e veja as últimas mensagens antes de tentar de novo.",
+  "execution.questionNoModel":
+    "Nenhum modelo disponível. Verifique os ajustes de modelo deste Bot e tente de novo.",
+  "execution.questionSecrets":
+    "O cofre de segredos do sistema está indisponível. O que você escreveu foi mantido; tente depois que ele voltar.",
+  "execution.questionAnswered": "Respondido: {answer}",
+  "execution.questionSubmitting": "Enviando a escolha…",
+  "execution.taskCurrentStep": "Etapa atual",
+  "execution.checkpointDetails": "Registro de recuperação",
+  "execution.checkpoint.idle": "Aguardando",
+  "execution.checkpoint.dispatch": "Em andamento",
+  "execution.checkpoint.settled": "Devolvido",
+  "execution.checkpoint.interrupted": "Precisa de verificação",
+  "execution.pause.blocked":
+    "Execução pausada por um impedimento; as etapas incompletas foram mantidas.",
+  "execution.pause.needs_user": "Execução pausada: precisa da sua resposta ou ação.",
+  "execution.pause.approval":
+    "Esperando sua decisão. Este tópico está pausado; os outros estão disponíveis.",
+  "execution.pause.approvalResumed":
+    "Decisão recebida; retomado depois de {seconds} segundos de pausa.",
+  "execution.pause.review": "Pausado no repasse para revisão; as etapas restantes foram mantidas.",
+  "execution.pause.checkpoint":
+    "Chegou ao ponto de parada pedido; as etapas restantes foram mantidas.",
+  "execution.pause.no_progress":
+    "Duas tentativas de continuar não avançaram. O acompanhamento automático pausou; veja o impedimento.",
+  "execution.pause.round_limit":
+    "Esta execução atingiu o limite de continuações. As etapas incompletas foram mantidas e podem ser retomadas.",
+  "execution.pause.waiting_tasks":
+    "Esperando subtarefas. Os resultados serão conferidos e o plano continua quando permitido.",
+  "execution.pause.check_blocked":
+    "A verificação automática não passou. A execução do plano pausou; resolva o resultado da verificação primeiro.",
+  "execution.pause.review_summary":
+    "Revisão independente resumida; esta revisão não alterou arquivos.",
+  "execution.manageEntry": "Gerenciar esta entrada",
+  "execution.manage": "Gerenciar",
+  "execution.skip": "Pular",
+  "execution.archiveEntry": "Arquivar",
+  "execution.restoreEntry": "Restaurar",
+  "execution.deleteEntry": "Apagar",
+  "execution.noPlanOrTasks": "Nenhum plano ou subtarefa ainda",
+  "execution.openArchive": "Ver planos e subtarefas arquivados",
+  "execution.closeArchive": "Ocultar planos e subtarefas arquivados",
+  "execution.backToArchive": "Voltar aos arquivados",
+  "execution.noArchivedPlans": "Nenhum plano arquivado ainda.",
+  "execution.noArchivedTasks": "Nenhuma subtarefa arquivada ainda.",
+  "execution.deleteTaskHint":
+    "Apagar esta tarefa e as filhas dela? Serão ocultadas e não podem ser restauradas. Registros de execução e auditoria são mantidos.",
+  "execution.deletePlanHint":
+    "Apagar este plano? Será ocultado e não pode ser restaurado. A conversa e os registros de auditoria são mantidos.",
+  "execution.restorePlanHint": "Arquive ou apague o plano atual antes de restaurar este.",
+  "execution.collectionBusy":
+    "Este tópico ainda tem uma execução, aprovação ou limpeza em andamento. Pare e espere terminar primeiro.",
+  "execution.collectionConflict":
+    "A entrada mudou, ou já existe um plano atual. Reabra Tarefas antes de tentar de novo.",
+  "execution.collectionError":
+    "Conclusão não confirmada. Reabra Tarefas para conferir antes de tentar de novo.",
+  "execution.moreToolRecords": "Carregar mais registros de ferramentas",
+  "execution.timelineMoreTools": "Mais {count} chamadas de ferramenta",
+  "execution.timelineExpand": "Mostrar mais",
+  "execution.timelineCollapse": "Mostrar menos",
+  "execution.tasksAndBudget": "Tarefas e orçamento",
+  "execution.usage": "Uso desta vez",
+  "execution.loadError": "Detalhes da tarefa indisponíveis. Atualize e tente de novo.",
+  "execution.noUsage": "Nenhum uso registrado neste tópico ainda.",
+  "execution.usageCounts":
+    "Ferramentas {tools} · Pedidos {requests} · Filhas {children} · Ativo {seconds}s · {tokens} tokens observados",
+  "execution.usageCost":
+    "Custo conhecido USD {cost} · Pedidos sem preço {unknownCost} · Pedidos sem dados de uso {unknownUsage}",
+  "execution.nextBudget": "Limites da próxima execução",
+  "execution.budgetHint":
+    "Os novos limites valem para as execuções seguintes. As árvores de tarefas atuais mantêm os limites e o uso registrado.",
+  "execution.limitsTitle": "Limites de execução (inclui o teto de custo)",
+  "execution.topicLimitsHint":
+    "Vale para este tópico a partir da próxima execução; a que está rodando não é afetada.",
+  "execution.noCostCap": "Não definido",
+  "execution.priceUnknownHint":
+    "Com teto de custo, pedidos sem preço conhecido param antes de sair. Custo desconhecido nunca é tratado como grátis.",
+  "execution.invalidBudget": "Um valor de orçamento está fora do intervalo aceito.",
+  "execution.children": "Subtarefas",
+  "execution.refresh": "Atualizar status",
+  "execution.noTasks": "Nenhuma subtarefa ainda. Peça ao Bot para delegar trabalho independente.",
+  "execution.noTasksShort": "Nenhuma subtarefa ainda",
+  "execution.verifyRequired": "Verificação necessária",
+  "execution.older": "Carregar registros mais antigos",
+  "execution.listBound": "Até 100 registros são exibidos.",
+  "execution.taskInput": "Enviar uma atualização",
+  "execution.retryInput": "Reenviar a entrada original",
+  "execution.inputUncertain":
+    "Aceite da entrada não confirmado. Reenviar usa o mesmo ID, que é mantido ao trocar de tópico nesta janela.",
+  "execution.inputDeferred":
+    "A entrada foi salva, mas o executor não a aceitou. Reenvie a mesma ou copie depois que a tarefa terminar.",
   "execution.append": "Enviar atualização",
   "execution.stopTask": "Parar",
   "execution.stoppingHint": "Parando; esperando o comando atual terminar…",
@@ -817,188 +992,4 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "conversationImport.error.target": "O Bot escolhido não está mais disponível. Escolha outro.",
   "conversationImport.error.limit":
     "O arquivo ou a seleção passa do limite. Escolha um arquivo menor ou volte à lista e importe menos conversas por vez.",
-  "conversationImport.error.limitChatgpt":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
-  "conversationImport.error.limitClaude":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json.",
-  "conversationImport.error.limitGemini":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione o JSON de atividade do Gemini, ou exporte só ele em JSON pelo Takeout.",
-  "conversationImport.error.interrupted": "A importação foi interrompida.",
-  "conversationImport.error.internal": "Não foi possível concluir. Tente de novo.",
-  "conversationImport.error.memory_conflict":
-    "As memórias mudaram. Revise de novo antes de importar.",
-  "conversationImport.error.memory_quota":
-    "Essas memórias não foram salvas porque a memória sempre ativa estava cheia. Importe de novo: o que não couber agora vira referência.",
-  "conversationImport.error.distillation":
-    "A destilação local não terminou. Desligue-a e tente de novo.",
-  "conversationImport.error.project":
-    "Não foi possível atualizar ou restaurar o arquivo do projeto. Confira a pasta, as mudanças e aprovações pendentes.",
-  "conversationImport.error.project_review_changed":
-    "O arquivo ou pasta de destino mudou. Revise e confirme de novo as notas de projeto.",
-  "conversationImport.error.unsupported":
-    "Este dispositivo ou arquivo não é suportado para a origem escolhida.",
-  "conversationImport.error.topicBusy":
-    "Dá para desfazer depois que as execuções ativas dos tópicos terminarem.",
-  "conversationImport.error.busy":
-    "Outra importação ou revisão está em andamento. Tente em instantes.",
-  "conversationImport.error.expired":
-    "A prévia ou revisão expirou. Volte e selecione o arquivo de novo.",
-  "conversationImport.error.selection":
-    "Não foi possível aplicar esta seleção. Revise suas escolhas.",
-  "panel.more": "Mais",
-  "panel.export": "Exportar arquivo .b4drobot",
-  "panel.editAvatar": "Clique para trocar o avatar",
-  "panel.avatarCollapse": "Clique no avatar para fechar",
-  "panel.editName": "Clique para renomear",
-  "panel.editDescription": "Clique para editar a descrição",
-  "panel.addDescription": "Adicionar uma descrição",
-  "panel.persona": "Personalidade e normas de trabalho",
-  "panel.personaSummary": "Editadas separadamente; cada uma salva quando você sai da caixa",
-  "panel.noRoutines": "Nenhuma rotina ainda",
-  "panel.once": "Uma vez",
-  "panel.next": "Próxima: {time}",
-  "panel.today": "Hoje {time}",
-  "panel.tomorrow": "Amanhã {time}",
-  "panel.import": "Importar",
-  "panel.importFile": "Importar arquivo",
-  "panel.importFolder": "Importar pasta",
-  "panel.memoryEmpty": "Nenhuma memória ainda",
-  "panel.memoryCount": "{count} entradas",
-  "panel.permissionsNote":
-    "Segue as permissões globais dos Ajustes, a menos que mude aqui; as mudanças ficam marcadas.",
-  "panel.imageOnly":
-    "{name} é um Bot de imagens: só cria imagens. Não roda comandos, não lê nem grava arquivos e não usa navegador.",
-  "panel.chatHistory": "Histórico de conversas",
-  "panel.overridden": "Definido para este Bot",
-  "panel.restore": "Redefinir",
-  "panel.restoreNamed": "Redefinir {name} para o ajuste global",
-  "panel.grants": "Aprovações lembradas",
-  "profile.otherGrants": "Arquivos, sites e mais",
-  "panel.browser": "Navegador",
-  "panel.googleCompatNote":
-    "Aparece como Firefox em sites do Google para que o Google permita o login",
-  "panel.browserData": "Dados de navegação",
-  "panel.browserDataNote": "Logins, cookies e cache",
-  "panel.activity": "Ver registro de atividade",
-  "panel.autoCheckNote": "{name} roda os comandos de verificação depois de mudar código",
-  "panel.review.title": "Revisão de código",
-  "panel.review.reviewer": "Revisor padrão",
-  "panel.review.recommend": "Recomendar um",
-  "panel.review.self": "O próprio {name}",
-  "panel.review.reviewerNote":
-    "As revisões que você pede no painel de alterações e as revisões independentes que {name} inicia vão para este Bot. A recomendação prefere um Bot com função de revisor de código, depois um Bot com outro modelo.",
-  "panel.review.auto.title": "Pedir revisão depois de mudar código",
-  "panel.review.auto.note":
-    "Só depois de turnos que alteraram arquivos; revisões são somente leitura.",
-  "panel.review.created":
-    "Criado {name} (revisor de código nativo) e definido como revisor padrão. Você pode escolher outro Bot quando quiser.",
-  "panel.review.failed": "Não foi possível salvar os ajustes de revisão de código. Tente de novo.",
-  "panel.exportGroup": "Exportar este grupo",
-  "panel.coordinatorNote":
-    "Bots que você @ respondem direto; o coordenador fica com as outras mensagens. Bots de imagem não podem coordenar.",
-  "panel.announcementNote": "Salvo quando você sai da caixa.",
-  "panel.roundLimitNote":
-    "Quantas rodadas os Bots podem responder entre si antes de parar para você.",
-  "panel.rounds": "{count}",
-  "panel.saved": "Salvo",
-  "panel.fileCount": "{count} itens",
-  "panel.noGroupFolder": "Nenhuma pasta de grupo ainda",
-  "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
-  "panel.chooseFolder": "Escolher pasta",
-  "yolo.menu": "Mais",
-  "yolo.menuItem": "Modo de aprovação automática",
-  "yolo.menuOn": "Ligado · clique para desligar",
-  "yolo.menuOff": "Parar de pedir permissão nesta conversa",
-  "yolo.badge": "Aprovação automática · sem perguntar",
-  "yolo.badgeHint":
-    "A aprovação automática está ligada nesta conversa. Operações elegíveis rodam sem perguntar; confirmações obrigatórias e recusas continuam valendo.",
-  "yolo.turnOff": "Desligar aprovação automática",
-  "yolo.confirmTitle": "Ligar o modo de aprovação automática nesta conversa?",
-  "yolo.confirmIntro":
-    "Operações elegíveis rodam sem perguntar nesta conversa. Cada conversa tem sua própria chave. Tópicos e conversas novos começam com ela desligada.",
-  "yolo.confirmGroup":
-    "Em um grupo, todos os Bots seguem as mesmas regras de aprovação automática nesta conversa, inclusive nos tópicos de tarefa.",
-  "yolo.privacy":
-    "Comandos elegíveis podem usar tokens de acesso atribuídos ao Bot sem perguntar de novo. Quando um Bot opera o computador, capturas de tela podem ser enviadas ao provedor do modelo escolhido.",
-  "yolo.skips": "Permitido sem perguntar",
-  "yolo.skipsList":
-    "Visitar sites, enviar formulários e aprovar o primeiro uso da busca\nOperar o computador (inclusive cliques por captura de tela e ações em primeiro plano)\nMensagens externas elegíveis do Bot (Bots configurados para confirmar todo envio continuam perguntando)\nEntrar com a única conta salva, ou quando o Bot indica uma conta que corresponde a exatamente uma salva",
-  "yolo.keeps": "Ainda pergunta ou bloqueia",
-  "yolo.keepsList":
-    "Ações perigosas e envios como você ainda perguntam toda vez\nFerramentas de arquivo e comandos com isolamento continuam limitando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web e comandos com isolamento continuam limitando acesso a endereços da rede local não autorizados\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nElevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
-  "yolo.savedDirectRuns":
-    "Comandos que correspondem a uma permissão salva de execução direta podem rodar sem perguntar. Eles podem usar o acesso do usuário do computador para ler e gravar arquivos, inclusive fora das pastas de trabalho, e usar a rede.",
-  "yolo.detailsSummary": "Ver regras detalhadas",
-  "yolo.details":
-    "Comandos de Docker local continuam perguntando toda vez. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome. O b4dRoBot ainda bloqueia comandos de elevação como sudo e verifica locais protegidos conhecidos antes de iniciar. Comandos com isolamento também têm limites de acesso a arquivos. O controle do computador continua bloqueando o b4dRoBot, o chaveiro, gerenciadores de senhas e terminais. O app avisa sobre permissões do sistema faltando e plataformas sem suporte.",
-  "yolo.keepsSafety":
-    "Ao operar o computador, o indicador no topo, a pausa ao mover o mouse e o atalho global de parar continuam ativos.",
-  "yolo.nothingRemembered":
-    "A aprovação automática não salva permissões novas. Desligá-la restaura as regras normais de aprovação. Toda ação liberada automaticamente é registrada.",
-  "yolo.unisolated":
-    "O isolamento de comandos está indisponível. Comandos que exigem isolamento são bloqueados.",
-  "yolo.scopeUnavailable":
-    "Não foi possível verificar quais comandos podem ser aprovados automaticamente. Confira se o computador que roda os comandos desta conversa está conectado e tente de novo.",
-  "yolo.scopeChanged":
-    "O que pode ser aprovado automaticamente mudou. Revise os detalhes atualizados e confirme de novo.",
-  "yolo.filesOnly": "Ler e gravar arquivos nas pastas de trabalho",
-  "yolo.filesAndCommands":
-    "Ler e gravar arquivos nas pastas de trabalho, e comandos elegíveis, incluindo instalação de programas, comandos em segundo plano e comandos que usam a rede",
-  "yolo.filesAndCommands.windows":
-    "Ler e gravar arquivos nas pastas de trabalho, e comandos comuns cobertos pelo consentimento de execução direta",
-  "yolo.pending":
-    "Ao ligar, as aprovações pendentes são verificadas de novo e as elegíveis são liberadas.",
-  "yolo.keepsList.windows":
-    "Comandos perigosos e comandos que não podem ser analisados com segurança continuam perguntando toda vez\nAs ferramentas de arquivo do b4dRoBot continuam perguntando ou bloqueando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web continuam limitando endereços locais não autorizados. Enviar como você continua perguntando\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nComandos de elevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
-  "yolo.details.windows":
-    "Comandos de Docker local continuam perguntando toda vez. O b4dRoBot verifica locais protegidos conhecidos, como .git, dados do b4dRoBot e pastas de credenciais, antes de iniciar. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Comandos de elevação como runas são sempre recusados. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome.",
-  "yolo.readOnly.windows":
-    "Ações de leitura suportadas (como listar ou ler arquivos) funcionam sem ligar a aprovação automática quando as permissões deixam.",
-  "yolo.windowsDisclosureTitle": "O Windows não consegue isolar comandos.",
-  "yolo.windowsDisclosure":
-    "Com seu consentimento, comandos comuns elegíveis do Windows podem rodar direto com as permissões do usuário no dispositivo. Podem ler e gravar os arquivos que esse usuário acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
-  "yolo.windowsAcknowledge":
-    "Concordo que comandos comuns elegíveis do Windows rodem direto com as permissões do usuário no dispositivo. Este consentimento vale para todas as conversas com aprovação automática ligada agora ou depois. Posso retirá-lo em Ajustes › Permissões.",
-  "yolo.windowsReminder":
-    "Você permitiu execução direta em todas as conversas com aprovação automática ligada. Comandos comuns elegíveis do Windows podem ler e gravar os arquivos que o usuário do dispositivo acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
-  "yolo.windowsWithoutConsent":
-    "O Windows não consegue isolar comandos. Este computador não concordou em executar comandos comuns direto, então com a aprovação automática ligada eles continuam perguntando toda vez até você concordar no computador, ou verificar e concordar em um cartão de aprovação no celular. Comandos de leitura suportados podem rodar direto quando as permissões deixam.",
-  "yolo.windowsConsentUnknown":
-    "Não foi possível confirmar se a execução direta automática é permitida neste Windows. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Confira o consentimento em Permissões no computador.",
-  "yolo.windowsConsentSettings": "Retirar em Permissões",
-  "yolo.nothingRemembered.windows":
-    "Desligar volta a pedir permissão normalmente nesta conversa. Você pode retirar à parte o consentimento de execução direta do Windows em Permissões. Toda ação liberada automaticamente é registrada.",
-  "yolo.audit.unisolatedOn": "Ligado “Aprovação automática executa comandos direto no Windows”",
-  "yolo.audit.unisolatedOff": "Desligado “Aprovação automática executa comandos direto no Windows”",
-  "yolo.confirm": "Ligar aprovação automática",
-  "yolo.confirmWithoutConsent": "Ligar (comandos continuam perguntando)",
-  "yolo.failed": "Não foi possível trocar a aprovação automática. Tente de novo.",
-  "yolo.stepAllowed": "Aprovado automaticamente",
-  "yolo.stepAllowedDanger": "Aprovado automaticamente · perigoso",
-  "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
-  "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
-  "yolo.audit.allowed": "Aprovado automaticamente",
-  "autoCheck.notice.environment": "Verificação bloqueada pelo ambiente · {command}",
-  "autoCheck.notice.environmentHint":
-    "A verificação não pôde começar normalmente. Resolva antes versões de ferramentas, dependências ou acesso a pastas; o Bot não vai ficar mudando código por causa desta falha.",
-  "autoCheck.title": "Verificação automática",
-  "autoCheck.onNote":
-    "Depois que {name} muda código, roda os comandos de verificação desta pasta (testes, checagem de tipos…); se falharem, a saída volta para {name} corrigir, até {rounds} rodadas. Os comandos passam pela aprovação normal de execução.",
-  "autoCheck.offNote": "Desligada, {name} não verifica o código depois de mudar.",
-  "autoCheck.rounds": "Rodadas de correção após falha",
-  "autoCheck.rounds0": "Nenhum",
-  "autoCheck.roundsN": "{count}",
-  "autoCheck.folderTitle": "Comandos de verificação da pasta desta conversa",
-  "autoCheck.menuTitle": "Comandos de verificação automática",
-  "autoCheck.folderHome": "Pasta própria de {name}",
-  "autoCheck.folderUnknown":
-    "Nenhum ainda. Na primeira vez que {name} mudar código aqui, ele propõe alguns a partir dos arquivos do projeto para você confirmar.",
-  "autoCheck.folderSkipped": "Esta pasta não é verificada automaticamente.",
-  "autoCheck.folderUnavailable": "Não é possível ler a pasta desta conversa agora.",
-  "autoCheck.noConversation":
-    "Abra uma conversa com {name} para definir os comandos desta pasta aqui.",
-  "autoCheck.shared": "Os comandos são da pasta: conversas e Bots que trabalham nela compartilham.",
-  "autoCheck.edit": "Editar",
-  "autoCheck.set": "Definir comandos",
-  "autoCheck.clear": "Limpar",
 };
