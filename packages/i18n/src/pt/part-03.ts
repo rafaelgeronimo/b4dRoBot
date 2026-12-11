@@ -1,6 +1,355 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connectors.failure.connector_auth_not_configured":
+    "A autorização não está configurada nesta conexão. Escolha um método nos ajustes dela.",
+  "connectors.paste.label": "Colar dados da conexão",
+  "connectors.paste.placeholder":
+    "Cole uma URL de serviço, um comando local ou uma configuração MCP",
+  "connectors.paste.argument": "Opção de comando {index}",
+  "connectors.paste.variable": "Nome do ajuste",
+  "connectors.paste.value": "Valor do ajuste",
+  "connectors.paste.addArgument": "Adicionar opção de comando",
+  "connectors.paste.launchOptions": "Opções de inicialização de {command}",
+  "connectors.paste.addVariable": "Adicionar ajuste de ambiente",
+  "connectors.paste.cwd": "Pasta de trabalho",
+  "connectors.paste.pickFolder": "Escolher pasta",
+  "connectors.paste.timeout": "Espera na inicialização (segundos)",
+  "connectors.paste.registrySites": "Downloads usam {sites}",
+  "connectors.paste.manual": "Avançado: digitar manualmente",
+  "connectors.paste.mode": "Método de conexão",
+  "connectors.paste.manualUrl": "Endereço do serviço",
+  "connectors.paste.manualCommand": "Comando de inicialização",
+  "connectors.paste.recipients": "Destinos e credenciais",
+  "connectors.paste.error.duplicateNames":
+    "Dois serviços têm nomes parecidos demais. Dê nomes distintos e tente de novo.",
+  "connectors.paste.error.bringOverSourceChanged":
+    "A origem mudou ou não pôde ser lida. Analise de novo antes de repetir.",
+  "connectors.recovery.oauthRenewal":
+    "Se você entrou antes de atualizar, pode precisar entrar de novo para o b4dRoBot verificar que a concessão é deste endereço.",
+  "connectors.recovery.saveRemoteKey": "Salvar chave e conectar",
+  "connectors.recovery.packageLogin":
+    "Siga as instruções de login do serviço e selecione Tentar de novo.",
+  "connectors.recovery.loginGuide": "Abrir documentação do serviço",
+  "connectors.paste.fillKeys": "Informe as chaves do serviço",
+  "connectors.paste.pickKeyFile": "Selecione o arquivo de configuração de novo e pré-visualize",
+  "connectors.paste.fillKey": "Informe uma chave para {service} ({label})",
+  "connectors.paste.error.knowledgeManaged":
+    "Mude quem pode usar esta conexão na Base de conhecimento.",
+  "connectors.paste.error.keyRequired": "Informe a chave real do seu serviço.",
+  "connectors.paste.key": "Colar chave de acesso",
+  "connectors.paste.keyNote": "O b4dRoBot criptografa as chaves novas quando você confirmar.",
+  "connectors.paste.protectedFields": "{names}. Criptografadas ao conectar por padrão.",
+  "connectors.paste.savedKeys":
+    "Ao conectar, o b4dRoBot envia as chaves salvas {names} a este site.",
+  "connectors.paste.savedKeysForProgram":
+    "Ao iniciar, o b4dRoBot passa as chaves salvas {names} para {program}.",
+  "connectors.paste.configurationFields": "Os ajustes usados incluem {names}.",
+  "connectors.paste.useSavedKeys":
+    "Permita que cada serviço acima use as chaves salvas listadas para ele.",
+  "connectors.paste.error.savedKeysConsent":
+    "Confirme que os serviços acima podem usar as chaves salvas listadas.",
+  "connectors.paste.error.savedKeysChanged":
+    "A origem mudou uma chave salva ou o destinatário. Adicione a conexão de novo para revisar e confirmar.",
+  "connectors.paste.plainField": "{label} (ajuste simples)",
+  "connectors.paste.plainFields": "Marcar valores como ajustes simples",
+  "connectors.paste.plainFieldsNote":
+    "Selecione só valores sem chaves ou informação privada. Os selecionados são salvos em texto puro.",
+  "connectors.paste.savedKey": "Usar o nome de uma chave salva",
+  "connectors.paste.moveKey": "Mover a chave para o cofre seguro",
+  "connectors.paste.keyEnvironment": "Variável de ambiente indicada pelo provedor",
+  "connectors.paste.keyEnvironmentHint":
+    "Se o provedor aceitar ler a chave de uma variável de ambiente, informe o nome que ele indica. Ao confirmar, o b4dRoBot criptografa a chave e a tira do comando.",
+  "connectors.paste.error.moveCommandKey":
+    "O comando contém uma chave de acesso. Você pode movê-la para o cofre seguro.",
+  "connectors.paste.error.keyConflict":
+    "O comando tem várias chaves, ou o nome do ajuste já está em uso. Atualize a configuração original e tente de novo.",
+  "connectors.paste.siteExample": "Por exemplo, api.example.com.",
+  "connectors.paste.ignoredMetadata":
+    "Status, aprovações automáticas e ajustes externos de outros apps ficaram de fora. O b4dRoBot aplica as próprias permissões.",
+  "connectors.paste.asksToUse": "O b4dRoBot pergunta antes de cada leitura.",
+  "connectors.paste.error.command": "Cole um único comando completo.",
+  "connectors.paste.error.url":
+    "Informe um endereço http:// ou https:// válido. Chaves de acesso vão nos ajustes de autorização.",
+  "connectors.paste.error.variables":
+    "Cada nome de ajuste começa com letra ou sublinhado. Use letras, números e sublinhados. Não repita nomes.",
+  "connectors.paste.error.timeout": "Informe um número inteiro de 1 a 180 segundos.",
+  "connectors.paste.error.sites": "Informe até 64 nomes de site válidos, como api.example.com.",
+  "connectors.paste.error.key": "Cole a chave de acesso completa, sem espaços sobrando.",
+  "connectors.paste.error.folder":
+    "O seletor de pasta não abriu. Você pode digitar a pasta de trabalho.",
+  "connectors.paste.error.json":
+    "A configuração está incompleta ou com erro de formato. Copie e cole tudo de novo.",
+  "connectors.paste.error.shape":
+    "O b4dRoBot não achou ajustes MCP para importar. Confira se copiou a configuração completa.",
+  "connectors.paste.error.unknownField":
+    "A configuração tem um ajuste que o b4dRoBot não reconhece. Veja as instruções do provedor.",
+  "connectors.paste.error.target": "Cada conexão precisa de um endereço de serviço ou um comando.",
+  "connectors.paste.error.transport":
+    "O b4dRoBot não reconheceu como o serviço conecta. Use o endereço web ou o comando local.",
+  "connectors.paste.error.arguments":
+    "O comando tem opções inválidas. Confira o comando ou a configuração copiada.",
+  "connectors.paste.error.workingDirectory":
+    "Informe o caminho completo da pasta, ou use ~/ para uma pasta dentro da sua pasta pessoal.",
+  "connectors.paste.error.headers":
+    "Os ajustes de acesso da conexão são inválidos. Confira os cabeçalhos e o nome da chave.",
+  "connectors.paste.error.commandCredential":
+    "O comando contém uma chave de acesso. Salve-a pelo ajuste de ambiente documentado pelo provedor e remova a opção do comando.",
+  "connectors.recovery.authorize": "Continuar para autorização",
+  "connectors.recovery.extend": "Esperar mais e tentar de novo",
+  "connectors.recovery.runAsMe": "Rodar como eu (exige confirmação)",
+  "connectors.recovery.reconfirm": "Confirmar de novo",
+  "connectors.recovery.login": "Mostrar instruções de login",
+  "connectors.recovery.copyLogin": "Copiar comando de login do Terminal",
+  "connectors.recovery.loginCopied":
+    "Comando copiado. Cole e rode no Terminal, depois selecione Tentar de novo.",
+  "connectors.recovery.loginRun":
+    "Copie o comando abaixo e rode no Terminal, depois selecione Tentar de novo.",
+  "connectors.recovery.loginInstructions":
+    "Abra o guia do provedor e siga os passos de login no Terminal deste programa. Depois selecione Tentar de novo.",
+  "connectors.recovery.importPaths": "Importar pastas de comandos e tentar de novo",
+  "connectors.recovery.windowsPaths":
+    "O b4dRoBot vai ler as pastas de comandos configuradas no Windows para este computador e sua conta. Você pode revisar antes de salvar.",
+  "connectors.recovery.pathsConfirm":
+    "O b4dRoBot vai adicionar estas pastas ao ambiente de comandos e tentar a conexão de novo.",
+  "connectors.recovery.savePaths": "Confirmar importação e tentar de novo",
+  "connectors.recovery.pathsUnavailable":
+    "Não havia pastas de comandos para adicionar, ou eram demais para importar.",
+  "connectors.recovery.downloading":
+    "A primeira inicialização pode precisar baixar componentes. Isso pode levar 1 a 2 minutos…",
+  "connectors.recovery.startupCurrent":
+    "Hoje espera {seconds} segundos. Deixe o campo vazio para usar o automático. Vale na próxima inicialização.",
+  "connectors.recovery.automatic": "Automático",
+  "connectors.failure.unsupported_platform": "Plataforma ainda sem suporte",
+  "connectors.failure.isolation_unavailable":
+    "O isolamento de comandos está indisponível; não é possível iniciar",
+  "connectors.failure.dependency_missing": "Falta uma dependência local",
+  "connectors.failure.outlook_missing":
+    "Instale o Outlook clássico (o novo Outlook não é suportado), ou use macOS",
+  "connectors.failure.outlook_access_denied":
+    "O Outlook negou o acesso. Permita o acesso programático à agenda no Outlook clássico e tente de novo",
+  "connectors.failure.native_app_failed":
+    "Não foi possível acessar o app local. Veja se está disponível e permitido nas permissões do sistema e tente de novo.",
+  "connectors.failure.techCode": "Código técnico do erro",
+  "connectors.failure.connection_failed": "A conexão falhou",
+  "connectors.failure.cleanup_incomplete": "Limpeza incompleta; tente manualmente",
+  "connectors.failure.timeout": "A conexão expirou",
+  "connectors.failure.cancelled": "Operação cancelada",
+  "connectors.failure.revision_changed": "A versão da conexão mudou",
+  "connectors.failure.catalog_changed": "O catálogo de ferramentas mudou",
+  "connectors.failure.disabled": "A conexão está desativada",
+  "connectors.failure.not_found": "A conexão ou ferramenta não existe mais",
+  "connectors.failure.tool_denied": "Ferramenta não permitida",
+  "connectors.failure.invalid_arguments": "Argumentos de ferramenta inválidos",
+  "connectors.failure.internal": "Erro interno",
+  "connectors.nativeConfirmationTimedOut":
+    "A confirmação do sistema expirou e foi cancelada. Tente de novo e confirme em até 5 minutos.",
+  "connectors.nativeConfirmationWaiting":
+    "Confirme na janela do sistema. Se já houver uma aberta, responda a ela primeiro.",
+  "connectors.startFailure.reason.command_not_found_windows":
+    "O b4dRoBot não encontrou o programa de que esta conexão precisa.",
+  "connectors.importReason.manifest_not_found":
+    "Nenhum manifesto de plugin, configuração MCP ou habilidade importável encontrado. Selecione a pasta raiz do plugin.",
+  "connectors.importReason.mcp_duplicate":
+    "O plugin declara o mesmo MCP mais de uma vez. Remova a duplicata na origem e tente de novo.",
+  "connectors.importReason.path_outside_plugin":
+    "Um arquivo referenciado está fora da pasta do plugin. Corrija o caminho relativo na origem.",
+  "connectors.importReason.file_too_large":
+    "Um arquivo do plugin passa do limite de tamanho. Reduza e tente de novo.",
+  "connectors.importReason.layout_unsupported":
+    "O formato ou as pastas do plugin não são suportados, ou a origem mudou durante a leitura. Confira o manifesto e selecione de novo.",
+  "connectors.sourceDetails.before": "Antes",
+  "connectors.sourceDetails.after": "Depois",
+  "connectors.sourceDetails.command": "Comando",
+  "connectors.sourceDetails.arguments": "Argumentos (expanda para ver)",
+  "connectors.sourceDetails.envNames": "Nomes de variáveis de ambiente (valores ocultos)",
+  "connectors.sourceDetails.websites": "Sites permitidos",
+  "connectors.sourceDetails.files": "Arquivos do plugin",
+  "connectors.sourceDetails.added": "Adicionado",
+  "connectors.sourceDetails.removed": "Removido",
+  "connectors.sourceDetails.truncated":
+    "Esta lista mostra até 300 arquivos adicionados e 300 removidos.",
+  "connectors.audit.network": "Os sites permitidos da conexão mudaram",
+  "connectors.startup.cwd": "Diretório de trabalho: {cwd}",
+  "connectors.startup.timeout": "Tempo limite de inicialização: {seconds} segundos",
+  "connectors.network.advanced": "Avançado: editar sites permitidos manualmente",
+  "connectors.network.requestTitle": "{name} quer acessar um site novo",
+  "connectors.network.requestNote": "Roda no isolamento e só acessa os sites que você permitir.",
+  "connectors.network.allowRemember": "Permitir e não perguntar de novo",
+  "connectors.network.connection": "Esta conexão",
+  "connectors.network.declared": "Declarados pela conexão",
+  "connectors.network.blocked": "Site bloqueado: {host}",
+  "connectors.network.allow": "Permitir",
+  "connectors.network.reset": "Desfazer a negativa",
+  "connectors.network.unisolated":
+    "Esta conexão roda fora do isolamento. A lista de sites permitidos não se aplica.",
+  "connectors.network.remote": "Esta conexão usa o endereço de servidor remoto configurado.",
+  "connectors.network.revokeRemote": "Parar o acesso a {host}",
+  "connectors.network.revokeRemoteNote":
+    "Esta conexão não acessa o site nem faz login até você permitir de novo.",
+  "connectors.network.revoke": "Revogar acesso ao site",
+  "connectors.network.confirmRevoke": "Confirmar revogação",
+  "connectors.network.confirmAllow": "Confirmar e permitir",
+  "connectors.network.remoteConsent":
+    "Ao tentar de novo, o b4dRoBot pode enviar pedidos e as chaves salvas desta conexão a este site.",
+  "connectors.network.error": "A conexão foi impedida de acessar {host}.",
+  "connectors.network.errorAction":
+    "Escolha Permitir ao lado do site bloqueado nos ajustes da conexão.",
+  "connectors.network.reason.private":
+    "Endereços locais, de rede privada e de metadados de nuvem são bloqueados.",
+  "connectors.network.reason.ip": "Só nomes de site são permitidos.",
+  "connectors.network.reason.dns":
+    "Não foi possível verificar que o nome é acessível publicamente.",
+  "connectors.network.reason.scheme": "Só endereços HTTP e HTTPS são suportados.",
+  "connectors.network.reason.denied": "Você negou este pedido.",
+  "connectors.network.reason.unattended": "Não havia ninguém para aprovar.",
+  "connectors.network.reason.timeout": "A janela de aprovação terminou.",
+  "connectors.network.reason.limit": "A lista de sites permitidos está cheia.",
+  "connectors.network.reason.rate_limit": "Pedidos de aprovação de site demais. Tente mais tarde.",
+  "connectors.network.title": "Sites permitidos",
+  "connectors.network.note":
+    "Um site por linha, até 64, sem esquema nem caminho. Inclua portas diferentes de 80 e 443. Salvar reinicia a conexão.",
+  "connectors.network.invalid":
+    "Informe até 64 sites válidos. Inclua a porta quando não for 80 ou 443.",
+  "connectors.network.save": "Salvar ajustes de sites",
+  "connectors.audit.startupTimeout": "Atualizou a espera de inicialização da conexão",
+  "connectors.audit.outsideSandboxOn":
+    "MCP local definido para rodar fora do isolamento (como você)",
+  "connectors.audit.outsideSandboxOff": "MCP local voltou ao isolamento",
+  "connectors.audit.outsideSandboxDenied": "Recusou rodar o MCP local fora do isolamento",
+  "connectors.audit.windowsDenied": "Recusou rodar a conexão local sem isolamento",
+  "connectors.audit.runtimeInstalled": "Runtime do plugin instalado",
+  "connectors.audit.runtimeInstallFailed": "A instalação do runtime do plugin falhou",
+  "connectors.audit.runtimeTampered": "O checksum do runtime do plugin não bate; recusado",
+  "connectors.audit.runtimeDisconnected": "Saiu da conta e removeu o runtime do plugin",
+  "connectors.outsideSandbox.badge": "Roda fora do isolamento",
+  "connectors.outsideSandbox.alwaysTitle": "Roda fora do isolamento",
+  "connectors.outsideSandbox.alwaysFallback":
+    "O programa oficial de {name} não consegue fazer login dentro do isolamento, então roda fora, como você: acessa os arquivos e a rede que sua conta acessa. O b4dRoBot fixa a versão, verifica antes de cada execução e registra todas.",
+  "connectors.outsideSandbox.endpoints": "Pedidos enviados a: {domains}",
+  "connectors.signIn.title": "Login por conta",
+  "connectors.signIn.status.signed_in": "Conectado",
+  "connectors.signIn.status.signed_out": "Não conectado",
+  "connectors.signIn.status.reauth_required": "Entrar de novo",
+  "connectors.signIn.notInstalled":
+    "O programa oficial ainda não foi baixado. Clique abaixo para baixar, verificar e entrar por QR code.",
+  "connectors.signIn.signedOut": "O programa está pronto, mas nenhuma conta entrou ainda.",
+  "connectors.signIn.reauthRequired":
+    "Seu login expirou. Escaneie um novo QR code para entrar de novo.",
+  "connectors.signIn.signedIn": "Conectado",
+  "connectors.signIn.signedInAs": "Conectado: {account}",
+  "connectors.signIn.scanWithApp": "Escaneie com o app {name}",
+  "connectors.signIn.waitingScan": "Esperando a leitura",
+  "connectors.signIn.scanned": "Lido — confirme no celular",
+  "connectors.signIn.expired": "QR code expirado",
+  "connectors.signIn.expiresAt": "Válido até {time}",
+  "connectors.signIn.usageNotes": "Ler notas oficiais de uso",
+  "connectors.signIn.installing.downloading": "Baixando o programa oficial…",
+  "connectors.signIn.installing.verifying": "Verificando o programa oficial…",
+  "connectors.signIn.installing.extracting": "Preparando o programa oficial…",
+  "connectors.signIn.installing.percent": "{percent}%",
+  "connectors.signIn.action.start": "Entrar com QR code",
+  "connectors.signIn.action.downloadAndSignIn": "Baixar e entrar",
+  "connectors.signIn.action.refreshQr": "Atualizar QR code",
+  "connectors.signIn.action.retry": "Tentar de novo",
+  "connectors.signIn.action.signOut": "Sair da conta",
+  "connectors.signIn.action.removeRuntime": "Apagar programa",
+  "connectors.signIn.error.douyin_download_failed":
+    "Não foi possível baixar o programa oficial. Verifique a rede e tente de novo.",
+  "connectors.signIn.error.douyin_checksum_mismatch":
+    "O programa baixado não bateu com o checksum, então foi apagado e nada rodou. Tente mais tarde.",
+  "connectors.signIn.error.douyin_archive_invalid":
+    "O pacote baixado tinha conteúdo inesperado e foi recusado.",
+  "connectors.signIn.error.douyin_install_changed":
+    "O programa no disco mudou depois da instalação, então não foi executado. Clique em Apagar programa e baixe de novo.",
+  "connectors.signIn.error.AUTH_DENIED": "O login foi recusado no celular.",
+  "connectors.signIn.error.AUTH_PENDING_CONFLICT":
+    "Outro login por QR code já está esperando confirmação. Tente em instantes.",
+  "connectors.signIn.error.REQUEST_TIMEOUT":
+    "O serviço oficial não respondeu a tempo. Tente de novo.",
+  "connectors.signIn.error.REQUEST_FAILED":
+    "Não foi possível acessar o serviço oficial. Verifique a rede e tente de novo.",
+  "connectors.signIn.error.unknown": "O login não terminou. Tente de novo.",
+  "connectors.outsideSandbox.title": "Isolamento",
+  "connectors.outsideSandbox.switch": "Rodar fora do isolamento (como você)",
+  "connectors.outsideSandbox.note":
+    "No macOS e no Linux, o b4dRoBot bloqueia por padrão a leitura de certos locais sensíveis, como a pasta de chaves SSH e algumas pastas de perfil de navegador. Também bloqueia leituras da própria pasta de dados, exceto pastas concedidas ao plugin. A conexão ainda pode ler outros arquivos que sua conta lê, inclusive documentos. O b4dRoBot também limita onde ela escreve e quais sites acessa. Ligar esta chave abre uma janela do sistema. Se confirmar, o b4dRoBot remove esses limites e a conexão roda com as permissões da sua conta. As chamadas dos Bots continuam seguindo a confirmação acima e são registradas.",
+  "connectors.outsideSandbox.cancelled": "Cancelado; continua rodando no isolamento.",
+  "connectors.outsideSandbox.on":
+    "Rodando como você, sem isolamento. Desligue para voltar ao isolamento.",
+  "connectors.outsideSandbox.reconfirm":
+    "A configuração deste MCP mudou, então a confirmação anterior não vale mais. Confirme de novo para continuar.",
+  "connectors.outsideSandbox.suggest.ai_config_path":
+    "O comando está na pasta de ajustes de outra ferramenta de IA (como ~/.codex ou ~/.claude), que o isolamento não vê, então provavelmente não vai iniciar nele. Se você confiar, pode rodar fora do isolamento.",
+  "connectors.outsideSandbox.suggest.sandbox_start_failed":
+    "Não iniciou no isolamento. Se precisar do chaveiro, de um login ou de ferramentas locais, e você confiar, pode rodar fora do isolamento.",
+  "connectors.startFailure.launcher.node":
+    "Não foi possível iniciar o Node.js (node). Esta conexão o usa para rodar JavaScript. Instale e tente de novo.",
+  "connectors.startFailure.launcher.npx":
+    "Não foi possível iniciar o npx, que abre o programa JavaScript desta conexão. Instale o Node.js com npm e tente de novo.",
+  "connectors.startFailure.launcher.uvx":
+    "Não foi possível iniciar o uvx, que abre o programa Python desta conexão. Instale o uv, que inclui o uvx, e tente de novo.",
+  "connectors.startFailure.launcherIssue.windows_wrapper":
+    "O b4dRoBot não consegue abrir o script de {program} direto no Windows. Peça ao provedor um executável para Windows ou uma URL hospedada, atualize a conexão e tente de novo.",
+  "connectors.startFailure.launcherIssue.configured_path":
+    "O b4dRoBot não conseguiu abrir {program} no local salvo nesta conexão. Se está instalado, atualize o local ou peça ao provedor uma configuração atualizada e tente de novo.",
+  "connectors.startFailure.installNode": "Baixar Node.js LTS",
+  "connectors.startFailure.installUv": "Abrir instruções de instalação do uv",
+  "connectors.startFailure.alreadyInstalled": "Já instalou?",
+  "connectors.startFailure.setupWindows":
+    "Abra Permissões → Ambiente de comandos, adicione a pasta do programa e tente de novo.",
+  "connectors.startFailure.setupUnix":
+    "Abra Permissões → Ambiente de comandos e adicione a pasta do programa. Para Homebrew, ~/.local/bin ou nvm, você pode importar o ambiente do terminal para achar o local. Depois tente de novo.",
+  "connectors.startFailure.advanced": "Avançado",
+  "connectors.startFailure.title": "Por que não iniciou",
+  "connectors.startFailure.reason.sandbox_start_failed":
+    "O b4dRoBot não conseguiu iniciar a proteção do sistema necessária para abrir esta conexão. Confira Ajustes → Permissões e tente de novo.",
+  "connectors.startFailure.reason.sandbox_denied":
+    "O isolamento bloqueou algo necessário, então não iniciou.",
+  "connectors.startFailure.reason.command_not_found":
+    "O b4dRoBot não conseguiu abrir o programa de que esta conexão precisa. Siga as instruções de instalação do provedor e tente de novo.",
+  "connectors.startFailure.reason.password_prompt":
+    "Esta conexão exige que você entre pelo Terminal.",
+  "connectors.startFailure.reason.login_required": "Esta conexão exige que você faça login antes.",
+  "connectors.startFailure.reason.dependency_missing":
+    "Falta um módulo necessário, ou a versão instalada da dependência é incompatível (expanda Avançado abaixo para os detalhes). Corrija a dependência na configuração de origem, por exemplo limitando a versão, e traga de novo ou reinicie a conexão.",
+  "connectors.startFailure.reason.timeout": "Não respondeu a tempo.",
+  "connectors.startFailure.reason.exited":
+    "Encerrou logo depois de iniciar. Expanda Avançado abaixo para os detalhes.",
+  "connectors.startFailure.reason.protocol_error":
+    "O programa iniciou, mas não respondeu como esperado.",
+  "connectors.startFailure.reason.outside_sandbox_reconfirm":
+    "A configuração mudou, então rodar fora do isolamento precisa de nova confirmação; não foi iniciado.",
+  "connectors.startFailure.reason.location_refused":
+    "Iniciaria de uma pasta protegida (como a pasta de dados do b4dRoBot ou de outra conexão), então não foi iniciado para proteger seus dados. Se é um pacote importado, remova e importe de novo; se você escreveu a configuração, mude a pasta de trabalho.",
+  "connectors.startFailure.reason.config_invalid":
+    "Os ajustes de inicialização salvos não podem ser usados (por exemplo, nome de variável de ambiente inválido), então não foi iniciado. Corrija a configuração de origem e traga de novo.",
+  "connectors.startFailure.reason.proxy_scheme":
+    "Esta conexão precisa de um proxy HTTP ou HTTPS. Escolha um nos ajustes de Proxy de rede e tente de novo.",
+  "connectors.startFailure.reason.unknown": "Falhou ao iniciar por motivo desconhecido.",
+  "connectors.startFailure.loginHint":
+    "Scripts assim costumam ter um comando de login separado: troque run por login no comando de inicialização (ou veja o --help antes) e rode uma vez no Terminal. Salvo o login, ligue a conexão aqui de novo.",
+  "connectors.startFailure.exitCode": "Código de saída {code}",
+  "connectors.startFailure.signal": "Encerrado por {signal}",
+  "connectors.startFailure.timedOut": "Tempo esgotado",
+  "connectors.startFailure.where.sandbox": "No isolamento",
+  "connectors.startFailure.where.outside": "Fora do isolamento",
+  "connectors.startFailure.denials": "O isolamento recusou:",
+  "connectors.startFailure.denial.credential_read": "Ler dados de login {target}",
+  "connectors.startFailure.denial.protected_read": "Ler um local protegido {target}",
+  "connectors.startFailure.denial.keychain": "Chaveiro",
+  "connectors.startFailure.denial.system_service": "Serviço do sistema {target}",
+  "connectors.startFailure.denial.network": "Conectar a {target}",
+  "connectors.startFailure.denial.other": "{target}",
+  "connectors.startFailure.stderr": "Última saída (segredos ocultos)",
+  "connectors.startFailure.restartToSee": "Reinicie esta conexão para ver por que não iniciou.",
+  "knowledge.category": "Conhecimento",
+  "knowledge.empty":
+    "O b4dRoBot conecta pastas locais de documentos (PDF, Word, TXT, Markdown), cofres do Obsidian e o Notion, para os Bots buscarem nos seus arquivos e citarem cada fonte.",
+  "knowledge.emptyTitle": "Nenhuma fonte de conhecimento ainda",
+  "knowledge.added": "Adicionado",
+  "knowledge.addTitle": "Adicionar fonte de conhecimento",
+  "knowledge.account": "Conta",
   "knowledge.account.workspace": "Espaço de trabalho",
   "knowledge.account.name": "Nome",
   "knowledge.account.email": "E-mail",
@@ -671,315 +1020,4 @@ export const part03: Partial<Record<TranslationKey, string>> = {
     "Aceite da entrada não confirmado. Reenviar usa o mesmo ID, que é mantido ao trocar de tópico nesta janela.",
   "execution.inputDeferred":
     "A entrada foi salva, mas o executor não a aceitou. Reenvie a mesma ou copie depois que a tarefa terminar.",
-  "execution.append": "Enviar atualização",
-  "execution.stopTask": "Parar",
-  "execution.stoppingHint": "Parando; esperando o comando atual terminar…",
-  "execution.verifySideEffects": "Conferi; pode continuar",
-  "execution.resumeTask": "Continuar",
-  "execution.taskHistory": "Histórico interno de execução",
-  "execution.noHistory": "Nenhum histórico de conversa ainda.",
-  "execution.taskRequest": "Entrada da tarefa",
-  "execution.taskReply": "Resposta da execução",
-  "execution.resultTruncated": "Resumo cortado. Leia a conversa de execução.",
-  "execution.limit.activeSeconds": "Segundos ativos",
-  "execution.limit.toolCalls": "Chamadas de ferramenta",
-  "execution.limit.modelRequests": "Pedidos ao modelo",
-  "execution.limit.childTasks": "Total de subtarefas",
-  "execution.limit.childConcurrency": "Subtarefas simultâneas",
-  "execution.limit.childDepth": "Profundidade das subtarefas",
-  "execution.limit.tokens": "Limite de tokens",
-  "execution.limit.costUsd": "Teto de custo (USD)",
-  "execution.task.queued": "Na fila",
-  "execution.task.running": "Executando",
-  "execution.task.stopping": "Parando",
-  "execution.task.done": "Concluído",
-  "execution.task.error": "Falhou",
-  "execution.task.aborted": "Parado",
-  "execution.task.interrupted": "Interrompido",
-  "execution.mode": "Modo de trabalho",
-  "execution.owner": "Dono do plano",
-  "execution.unknown": "Desconhecido",
-  "execution.execute": "Executar",
-  "execution.plan": "Só planejar",
-  "execution.planHint":
-    "Analisa e mantém o plano sem agir. A aprovação automática não passa por cima deste limite.",
-  "execution.progress": "Plano · {done}/{total}",
-  "execution.progressRunning": "Plano · {current}/{total} em andamento",
-  "execution.stepActions": "Ações para {title}",
-  "execution.expandStep": "Mostrar etapa completa",
-  "execution.collapseStep": "Mostrar menos",
-  "execution.empty": "Nenhum plano ainda. Peça ao Bot para listar as etapas.",
-  "execution.error": "Status do plano indisponível. Tente de novo.",
-  "execution.conflict":
-    "Os ajustes ou o plano mudaram em outro lugar. Tente de novo para carregar a versão atual.",
-  "execution.pending": "A fazer",
-  "execution.in_progress": "Em andamento",
-  "execution.done": "Concluído",
-  "execution.cancelled": "Cancelado",
-  "execution.stepStatus": "Status de {title}",
-  "execution.auditMode": "Modo de trabalho do tópico alterado",
-  "execution.auditTodo": "Plano do tópico atualizado",
-  "execution.auditPause": "Execução do plano pausada; etapas incompletas mantidas",
-  "execution.auditContinuationLimited": "Continuação automática parou depois de {used} rodadas",
-  "execution.auditTask": "Status da subtarefa mudou",
-  "personalTodos.list": "Lista",
-  "personalTodos.calendar": "Agenda",
-  "personalTodos.previous": "Mês anterior",
-  "personalTodos.next": "Próximo mês",
-  "personalTodos.today": "Hoje",
-  "personalTodos.show": "Mostrar",
-  "personalTodos.color": "Cor",
-  "personalTodos.none": "Nenhum",
-  "personalTodos.sticker.phone": "Celular",
-  "personalTodos.sticker.work": "Trabalho",
-  "personalTodos.open": "Aberto",
-  "personalTodos.complete": "Marcar como concluída",
-  "personalTodos.done": "Concluído",
-  "agentWork.ownFolder": "Pasta própria",
-  "agentWork.folderUnavailable": "Pasta indisponível",
-  "agentWork.waiting": "Esperando você",
-  "agentWork.running": "Executando",
-  "agentWork.queued": "Na fila",
-  "agentWork.restoreFile": "Selecionar {path} para restaurar",
-  "agentWork.restoreRunning": "Restaurando…",
-  "agentWork.limitOf": "limite {limit}",
-  "agentWork.restoreIntent": "Intenção de restaurar guardada; verificação pendente",
-  "agentWork.readPlan": "Ler plano",
-  "agentWork.updatePlan": "Atualizar plano",
-  "agentWork.spawnTask": "Delegar subtarefa",
-  "agentWork.messageTask": "Atualizar subtarefa",
-  "agentWork.waitTask": "Ver progresso da subtarefa",
-  "agentWork.cancelTask": "Parar subtarefa",
-  "agentWork.startReview": "Iniciar revisão somente leitura",
-  "agentWork.planBlocked": "Pulado no modo Só planejar",
-  "agentWork.backToChanges": "Voltar às Alterações",
-  "agentWork.workspaceUnavailable":
-    "É preciso um repositório Git com um commit para um espaço separado.",
-  "agentWork.namedPlan": "Plano de {name}",
-  "agentWork.local": "Neste computador",
-  "agentWork.remote": "Modelo online",
-  "agentWork.locationUnknown": "Local do modelo não confirmado",
-  "agentWork.integrateHint":
-    "Mesclar só revisões com commit, voltar à origem e remover este espaço, mantendo o branch. Arquivos sem commit, histórico divergente ou outras referências preservam o espaço com explicação.",
-  "agentWork.planHint": "Só planejar: ler e analisar sem mudar arquivos nem rodar comandos",
-  "agentWork.executeInstead": "Mudar para execução",
-  "agentWork.runningChildren": "{count} subtarefas ativas",
-  "agentWork.planTitle": "Plano",
-  "agentWork.tasks": "Tarefas",
-  "agentWork.sidePane": "Barra lateral da conversa",
-  "agentWork.backToTasks": "Voltar às tarefas",
-  "agentWork.skipStep": "Pular esta etapa",
-  "agentWork.inSidePane": "Ver na barra lateral",
-  "agentWork.minutes": "Tempo de execução (minutos)",
-  "agentWork.invalidRange": "Informe um número válido entre {min} e {max}.",
-  "agentWork.invalidField": "Informe um número válido dentro do intervalo.",
-  "agentWork.defaults": "Restaurar padrões",
-  "agentWork.tools": "Ferramentas",
-  "agentWork.requests": "Pedidos ao modelo",
-  "agentWork.time": "Tempo de execução",
-  "agentWork.duration": "{minutes}min {seconds}s",
-  "agentWork.knownCost": "Custo conhecido: USD {cost}",
-  "agentWork.unknownCost": "Preço desconhecido em {count} pedidos",
-  "agentWork.unknownUsage": "Uso desconhecido em {count} pedidos",
-  "agentWork.messageMode": "Como tratar mensagens",
-  "agentWork.whileBusy": "Enquanto o Bot está ocupado",
-  "agentWork.planDescription": "Ler, analisar e planejar sem mudar nada",
-  "agentWork.executeDescription": "Ler e gravar arquivos e rodar comandos dentro das permissões",
-  "agentWork.result": "Resultado",
-  "agentWork.expandAll": "Mostrar tudo",
-  "agentWork.collapse": "Recolher",
-  "agentWork.interrupted":
-    "Pode ter mudado arquivos ou rodado comandos antes de parar. Veja o histórico e as Alterações antes de continuar.",
-  "agentWork.delivered": "Entregue · será visto antes da próxima etapa",
-  "agentWork.reviewed": "Revisado",
-  "agentWork.reviewStale": "Revisão desatualizada",
-  "agentWork.notReviewed": "Ainda não revisado",
-  "agentWork.reviewRunning": "Revisão somente leitura em andamento",
-  "agentWork.reviewFailed": "Revisão não concluída",
-  "agentWork.proofNote": "Estes são resultados observados; o que não foi rodado não passou.",
-  "agentWork.reviewAction": "Pedir revisão",
-  "agentWork.commandPassed": "Aprovado",
-  "agentWork.exitCode": "Código de saída {code}",
-  "agentWork.workspaces": "Espaços separados",
-  "agentWork.restoreRecords": "Histórico de restauração",
-  "agentWork.newWorkspace": "Novo",
-  "agentWork.bindQuestion": "Trabalhar neste espaço neste tópico?",
-  "agentWork.restoreSelected": "Restaurar {count} arquivos selecionados",
-  "agentWork.fileRestored": "Restaurado",
-  "agentWork.fileConflict": "O arquivo mudou depois que o Bot o editou, então não foi restaurado.",
-  "agentWork.fileInterrupted": "A restauração foi interrompida. Veja o histórico antes.",
-  "agentWork.filePending": "Ainda não restaurado",
-  "agentWork.selectedElement": "Selecionado: {element}",
-  "agentWork.elementFeedback": "Página: {url}\nElemento: {element}\nPosição: {position}",
-  "agentWork.debugFeedback": "Página: {url}\nProblemas da página:\n{issues}",
-  "agentWork.debugAddAll": "Adicionar à caixa de mensagem",
-  "agentWork.unavailable": "Indisponível. Tente de novo.",
-  "agentReview.workspaceReviews": "Revisões independentes deste espaço",
-  "agentReview.topicReviews": "Revisões independentes neste tópico",
-  "agentReview.topicHistory": "Registros de execução neste tópico",
-  "agentReview.metadataNotProof":
-    "Expanda um registro para ver versão, cobertura e achados. Revisão terminada não é aceite do código atual.",
-  "agentReview.historyNotWorkspaceProof":
-    "Estes registros antigos do tópico não comprovam execução neste espaço nem no código atual, e não provam que o espaço passou.",
-  "agentReview.noWorkspaceReviews": "Nenhuma revisão independente neste escopo ainda.",
-  "agentReview.noTopicRecords": "Nenhum outro registro de execução ainda.",
-  "agentReview.moreReviews": "Carregar revisões anteriores",
-  "agentReview.findingsCount": "{count} achados",
-  "agentReview.pageBound": "Mostrando 200 registros.",
-  "agentReview.record.screenshot": "Registro de captura de tela",
-  "agentReview.record.unverified": "Afirmação não verificada",
-  "agentReview.record.review": "Revisão independente antiga",
-  "agentReview.findings": "Ver achados deste snapshot (somente leitura)",
-  "agentReview.noFindings":
-    "Nenhum achado registrado. Isso não garante cobertura completa nem ausência de problemas.",
-  "agentReview.historicalFindings": "Comentários de revisão antigos",
-  "agentReview.historyCount": "{count} comentários antigos",
-  "agentReview.historyExplanation":
-    "Estes comentários são de uma versão antiga ou não vinculada. Não provam problemas no código atual. O estado da versão atualiza após commits; peça nova revisão se precisar.",
-  "agentReview.legacy": "Comentário de revisão",
-  "agentReview.legacyCount": "{count} comentários de revisão",
-  "agentReview.legacyClean": "A revisão comum não relatou achados",
-  "agentReview.by": "por {name}",
-  "agentReview.legacyFix":
-    "A seguir há sugestões antigas, não uma revisão da versão atual. Verifique se cada problema ainda existe antes de agir; não trate comentários antigos como fatos verificados.",
-  "agentReview.status.commandDone": "Comando encerrado",
-  "agentReview.status.commandOther": "O comando não terminou normalmente",
-  "agentReview.title": "Evidências de revisão e entrega",
-  "agentReview.request":
-    "Inicie uma revisão independente somente leitura do código e diff congelados. Relate achados concretos e cobertura omitida; não substitua por autorrevisão.",
-  "agentReview.requested":
-    "Revisão independente pedida. A evidência aparece quando começar de fato.",
-  "agentReview.empty":
-    "Nenhuma revisão independente nem evidência de entrega ainda. Comentários comuns não verificam a versão atual.",
-  "agentReview.error": "A evidência está temporariamente indisponível. Tente de novo.",
-  "agentReview.refresh": "Atualizar evidências",
-  "agentReview.check": "Verificar versão atual e disponibilidade",
-  "agentReview.independent": "Revisão independente somente leitura",
-  "agentReview.version": "Snapshot {hash}",
-  "agentReview.coverage": "{files} arquivos capturados · {findings} achados",
-  "agentReview.partial":
-    "A cobertura está incompleta. Nenhum achado relatado não significa sem problemas.",
-  "agentReview.noPass": "A evidência registra observações, não um veredito geral de aceite.",
-  "agentReview.unbound": "A versão do código na execução não foi vinculada",
-  "agentReview.command": "Comando · código de saída {code}",
-  "agentReview.unknown": "desconhecido",
-  "agentReview.screenshot": "Ver captura de tela real",
-  "agentReview.screenshotAlt": "Captura feita durante a execução",
-  "agentReview.redactScreenshot": "Tarjar e exportar",
-  "agentReview.redactInstructions":
-    "Arraste sobre áreas sensíveis para cobri-las. Revise a captura inteira. O b4dRoBot não identifica todo conteúdo sensível sozinho.",
-  "agentReview.redactConfirm": "Revisei a captura inteira e cobri o que quero esconder.",
-  "agentReview.redactUndo": "Desfazer a última máscara",
-  "agentReview.redactActualSize": "Ver em tamanho real",
-  "agentReview.redactFit": "Ajustar ao visualizador",
-  "agentReview.redactSave": "Salvar PNG com máscaras",
-  "agentReview.redactUnavailable":
-    "A exportação falhou. A captura pode ter mudado, expirado ou estar ilegível.",
-  "agentReview.unavailable": "A origem está indisponível ou expirou",
-  "agentReview.unverified": "Não verificado: {label}",
-  "agentReview.more": "Carregar evidências anteriores",
-  "agentReview.status.capturing": "Congelando snapshot",
-  "agentReview.status.queued": "Esperando subtarefa",
-  "agentReview.status.running": "Revisando",
-  "agentReview.status.done": "Revisão terminada",
-  "agentReview.status.error": "A revisão falhou",
-  "agentReview.status.aborted": "Parado",
-  "agentReview.status.interrupted": "Interrompido",
-  "agentReview.freshness.checking": "Versão atual não verificada",
-  "agentReview.freshness.current": "Batia com o snapshot na última verificação",
-  "agentReview.freshness.stale": "O código mudou; a revisão está desatualizada",
-  "agentReview.freshness.unavailable": "Não foi possível verificar a versão",
-  "checkpoint.waitForRun": "Esta execução ainda está ativa. Veja o checkpoint depois que terminar.",
-  "checkpoint.noReceipt":
-    "Esta execução não tem checkpoint automático. Os arquivos são só para visualização.",
-  "checkpoint.noFiles": "Não há arquivos para restaurar nesta execução.",
-  "checkpoint.allRestored": "Todas as mudanças de arquivos desta execução foram restauradas.",
-  "checkpoint.noRestorable":
-    "Esta execução não tem snapshots completos. Os arquivos podem ser vistos, mas não restaurados.",
-  "checkpoint.skip.checkpoint_bytes_quota":
-    "Nenhum checkpoint guardado: os snapshots passaram de 32 MiB.",
-  "checkpoint.skip.project_items_quota":
-    "Nenhum checkpoint guardado: os novos snapshots passariam do limite de 500 arquivos do projeto.",
-  "checkpoint.skip.snapshot_unavailable":
-    "Nenhum checkpoint guardado: os snapshots não estavam disponíveis.",
-  "checkpoint.skip.authority_changed":
-    "Nenhum checkpoint guardado: a pasta ou as permissões mudaram.",
-  "checkpoint.skip.capture_interrupted": "Nenhum checkpoint guardado: a captura foi interrompida.",
-  "checkpoint.skip.capture_failed": "Nenhum checkpoint guardado: a captura não terminou.",
-  "checkpoint.restoreReason.file_changed":
-    "O arquivo mudou depois que o Bot o editou, então não foi restaurado.",
-  "checkpoint.restoreReason.file_in_use":
-    "O arquivo está aberto em outro programa. Feche e tente de novo, ou salve uma cópia.",
-  "checkpoint.restoreReason.unsafe_path":
-    "O caminho do arquivo não passou nas verificações de segurança, então não foi restaurado.",
-  "checkpoint.restoreReason.recovery_interrupted":
-    "A restauração foi interrompida. Veja antes o diário de recuperação.",
-  "checkpoint.fileConflictUnknown": "Este arquivo não foi restaurado. Confira o arquivo atual.",
-  "checkpoint.reselectConflict":
-    "Verifique e resolva os conflitos e selecione os arquivos de novo para uma nova restauração.",
-  "checkpoint.noRestores": "Nenhum histórico de restauração ainda.",
-  "checkpoint.retryRequest": "Repetir a restauração original",
-  "checkpoint.requestUnconfirmed":
-    "O resultado da restauração não está confirmado. Tentar de novo reusa o pedido original para não duplicar.",
-  "checkpoint.itemReason.snapshot_missing": "Não há snapshot completo para restaurar.",
-  "checkpoint.itemReason.command": "Arquivos mudados por comandos são só visualização.",
-  "checkpoint.itemReason.unsafe_path":
-    "O caminho do arquivo não passou nas verificações de segurança e não pode ser restaurado.",
-  "checkpoint.itemReason.quota":
-    "O snapshot passou do limite de retenção e não pode ser restaurado.",
-  "errors.managed_git_config_unsafe":
-    "O repositório tem filtros ou configurações de Git sem suporte, então a operação não pode ser concluída com segurança.",
-  "errors.managed_git_layout_unsupported": "Este formato de repositório Git ainda não é suportado.",
-  "errors.managed_git_config_unavailable":
-    "Não foi possível ler a configuração do Git com segurança. Confira se o repositório está acessível e tente de novo.",
-  "errors.managed_exclude_unsafe":
-    "Não é possível atualizar com segurança as exclusões locais do Git. Veja se .git/info/exclude tem links, mudanças simultâneas ou é grande demais.",
-  "errors.worktree_creation_missing":
-    "A criação não terminou e a pasta do espaço de trabalho sumiu. Crie um novo; o projeto original e o branch existente foram mantidos.",
-  "errors.worktree_dirty":
-    "O espaço de trabalho ou o projeto de origem tem arquivos alterados, não rastreados ou ignorados. Faça commit ou trate antes de integrar.",
-  "errors.worktree_diverged":
-    "O projeto principal tem commits mais novos que não estão neste espaço separado, então não dá para mesclar automaticamente. Sincronize ou mescle à mão primeiro.",
-  "errors.worktree_stale":
-    "A pasta, o commit ou a revisão do espaço de trabalho mudou. Confira e tente de novo.",
-  "errors.worktree_source_scope":
-    "Integre a partir do projeto original ou de um espaço vinculado a esta conversa.",
-  "errors.worktree_bound":
-    "O espaço de trabalho ainda está em uso. Desvincule e pare as tarefas relacionadas primeiro.",
-  "errors.worktree_integrated_binding_pending":
-    "O código foi mesclado na origem, mas a volta não terminou. O espaço foi mantido; pare as tarefas relacionadas e tente mesclar de novo.",
-  "errors.worktree_integrated_cleanup_pending":
-    "O código foi mesclado e a pasta de origem está ativa, mas a limpeza não terminou. Resolva referências ativas ou arquivos sem commit e tente limpar de novo.",
-  "errors.worktree_unmerged_or_dirty":
-    "O espaço tem commits não mesclados ou arquivos alterados, não rastreados ou ignorados. Ele foi mantido.",
-  "errors.managed_plan_readonly": "O modo só planejar está ativo. Mude para Executar primeiro.",
-  "errors.managed_plan_step_merge":
-    "Este é o espaço de uma etapa do plano; o b4dRoBot o mescla quando passar nas verificações.",
-  "errors.managed_permission_never":
-    "As permissões atuais negam esta operação. Confira as permissões de arquivos e comandos deste Bot.",
-  "errors.managed_invalid_operation":
-    "Operação inválida ou indisponível no momento. Confira e tente de novo.",
-  "errors.managed_path_changed": "O estado da pasta mudou. Confira antes de tentar de novo.",
-  "errors.managed_platform_unsupported":
-    "Esta operação de espaço de trabalho ainda não é suportada neste sistema.",
-  "errors.managed_resource_busy":
-    "O espaço de trabalho ou um recurso relacionado está em uso. Tente mais tarde.",
-  "errors.managed_background_running":
-    "Há um comando em segundo plano rodando nesta pasta (um servidor de prévia, por exemplo). Pare-o na conversa e tente de novo.",
-  "errors.managed_files_changed":
-    "O conteúdo ou estado dos arquivos mudou. Confira os arquivos atuais antes de tentar de novo.",
-  "errors.managed_git_unavailable":
-    "O Git não está disponível. Confira se está instalado e acessível ao app.",
-  "errors.managed_git_failed":
-    "A operação do Git não terminou. Confira o estado do repositório e tente de novo.",
-  "errors.managed_path_unavailable":
-    "Uma pasta necessária está indisponível. Confira se existe e está acessível e tente de novo.",
-  "errors.checkpoint_hardlink_unsupported":
-    "Não foi possível preparar uma restauração segura neste disco. O arquivo original continua no lugar. Confira espaço livre e acesso de escrita e tente de novo.",
-  "errors.checkpoint_cross_device":
-    "O projeto e a pasta de recuperação estão em discos diferentes, então não dá para restaurar com segurança.",
-  "errors.checkpoint_automatic_only":
-    "O checkpoint automático de arquivos ainda não está disponível para esta execução.",
-  "managed.resources": "Espaços de trabalho e checkpoints",
-  "managed.title": "Espaços separados",
 };

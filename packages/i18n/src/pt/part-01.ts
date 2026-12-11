@@ -298,11 +298,63 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "memorySettings.more": "Carregar mais",
   "memorySettings.previous": "Página anterior",
   "memorySettings.next": "Próxima página",
+  "memorySettings.undoable": "Desfazer mudanças de memória",
+  "memorySettings.undoNote":
+    "Inclui memórias apagadas. Só aparecem operações com snapshot guardado e sem conflito posterior.",
+  "memorySettings.undoEmpty": "Nenhuma operação desta página ainda pode ser desfeita.",
+  "memorySettings.undo": "Desfazer esta operação",
   "memorySettings.refresh": "Atualizar",
+  "memorySettings.failed": "Não foi possível concluir. Verifique a conexão e tente de novo.",
+  "memorySettings.notebookFull":
+    "A memória de destino está cheia (sempre ativa e referência). Apague algumas que não precisa e tente de novo.",
+  "memorySettings.unavailable":
+    "Essa memória ou o Bot dela não existe mais. A lista foi atualizada; confira e tente de novo.",
+  "memorySettings.pending": "Memórias pendentes",
+  "memorySettings.summary":
+    "{active} ativas · {archived} arquivadas · {unused} sem uso há muito tempo",
+  "memorySettings.organize":
+    "Precisa organizar: algumas memórias estão arquivadas e ainda podem ser lembradas quando fizer sentido.",
+  "memorySettings.unused": "Sem uso inferido há 90 dias",
+  "memorySettings.recallUsed": "Último uso inferido: {date} · {used}/{injected} execuções",
+  "memorySettings.recallUnused": "Incluída em {injected} execuções; nenhum uso inferido ainda",
+  "memorySettings.recallUnavailable": "Medições de uso indisponíveis",
+  "memorySettings.used": "Último uso: {date} · {count} lotes de uso somados",
+  "memorySettings.neverUsed": "Nenhum uso registrado ainda",
+  "memorySettings.created": "Criada {date}",
+  "memorySettings.updated": "Atualizada {date}",
+  "memorySettings.details": "Origens e histórico de edições",
+  "memorySettings.source": "Origem: {bot} · {conversation} · {date}",
+  "memorySettings.manual": "Adicionada por você, ou a origem sumiu",
+  "memorySettings.sourceManual": "Origem: adicionada por você · {date}",
+  "memorySettings.sourceManualUndated": "Origem: adicionada por você",
+  "memorySettings.baseline":
+    "Versão existente na atualização (edições anteriores não foram registradas)",
+  "memorySettings.historyNote":
+    "Cada mudança está listada abaixo. Apagar esta memória apaga também o histórico.",
   "memorySettings.category": "Categoria",
   "memorySettings.text": "Texto da memória",
   "memorySettings.edit": "Editar",
   "memorySettings.delete": "Apagar",
+  "memorySettings.clear": "Limpar tudo…",
+  "memorySettings.clearConfirm":
+    "Limpar todas as memórias deste escopo, inclusive arquivadas e histórico? Propostas pendentes também. Não dá para desfazer.",
+  "memorySettings.deleteConfirm": "Apagar esta memória e o histórico dela?",
+  "memorySettings.export": "Exportar Markdown",
+  "memorySettings.import": "Importar Markdown…",
+  "memorySettings.transferNote":
+    "Exporta todas as memórias do escopo, inclusive arquivadas (até 2000 entradas / 1 MiB). A importação só aceita exportações do b4dRoBot e confirma cada entrada antes de salvar; duplicadas são puladas. Origens e histórico não são importados.",
+  "memorySettings.invalidImport":
+    "Arquivo inválido ou grande demais. Escolha uma exportação Markdown do b4dRoBot (até 1 MiB / 2000 entradas).",
+  "memorySettings.importReview": "Importando {current} / {total}: confirme salvar neste escopo",
+  "memorySettings.acceptImport": "Confirmar esta entrada",
+  "memorySettings.skipImport": "Pular esta entrada",
+  "memorySettings.cancelImport": "Terminar importação",
+  "memorySettings.importResult":
+    "{added} salvas · {duplicate} duplicadas puladas · {skipped} puladas à mão",
+  "memorySettings.conflict":
+    "A memória mudou em outro lugar. Revise o conteúdo atual e tente de novo.",
+  "memorySettings.exportLimit":
+    "A exportação passa de 2000 entradas ou 1 MiB; nenhum arquivo gerado. Escolha um escopo menor.",
   "tool.memory_update": "Atualizar memória",
   "tool.contacts_count": "Contar contatos",
   "tool.contacts_search": "Buscar contatos",
@@ -313,10 +365,238 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "audit.topicFolderMoveDeclined": 'Recusou mover o tópico para {folder} no executor "{name}"',
   "audit.outputsMigrated":
     "Entregas antigas movidas para .b4drobot/out: {moved} movidas, {skipped} deixadas no lugar (nome em uso)",
+  "policy.reason.execution_check_failed": "Uma verificação de execução falhou",
+  "policy.reason.execution_busy": "O destino de execução está ocupado",
+  "policy.reason.unsupported_platform": "O destino de execução não suporta esta operação",
+  "policy.reason.cleanup_unconfirmed":
+    "O destino de execução ainda confirma a limpeza do comando anterior",
+  "policy.reason.authorization_changed": "A autorização ou o caminho do destino mudou",
+  "policy.reason.script_changed": "O script mudou depois de verificado; nada rodou",
+  "policy.reason.interpreter_untrusted":
+    "O interpretador aponta para uma pasta gravável ou um atalho de gerenciador de versões; nada rodou",
+  "policy.reason.process_monitor_failed":
+    "O monitoramento falhou no destino; a operação pode ter rodado em parte",
+  "policy.reason.path_canonicalization_failed":
+    "O destino não conseguiu resolver o caminho com segurança",
+  "policy.reason.write_path_alias": "O caminho de escrita é um alias e não passou na verificação",
+  "policy.reason.write_path_protected": "O destino da escrita está num local protegido",
+  "policy.reason.write_path_hardlink": "O destino da escrita tem outros hard links",
+  "policy.reason.write_path_outside_root":
+    "O destino da escrita está fora das raízes graváveis aprovadas",
+  "policy.reason.workspace_root_alias": "A raiz do espaço de trabalho é um alias",
+  "policy.reason.workspace_identity_missing":
+    "O destino não tem identidade de espaço para verificar",
+  "policy.reason.workspace_identity_changed": "O espaço mudou ou não é uma pasta verificável",
+  "policy.reason.tool_not_loaded": "Esta ferramenta não está carregada",
+  "policy.reason.background_input_unavailable":
+    "Nenhum processo em segundo plano aceita entrada nesta execução",
+  "policy.reason.browser_resource_busy": "O recurso de navegador está ocupado",
+  "policy.reason.cleanup_failed":
+    "A limpeza do comando em segundo plano não está confirmada; comandos novos pausados",
+  "policy.reason.path_resolution_failed":
+    "Não foi possível resolver o caminho do arquivo com segurança",
+  "policy.reason.url_resolution_failed": "O endereço do site é inválido ou sem suporte",
+  "policy.reason.target_realpath_unavailable": "O destino não resolve caminhos com segurança",
+  "policy.reason.authorization_execution_check_failed":
+    "Uma verificação necessária para autorizar não terminou; a chamada não foi autorizada",
+  "policy.reason.execution_command_failed":
+    "O comando não terminou; a causa exata não foi confirmada",
+  "policy.reason.execution_outside_workplace": "O destino recusou o limite de espaço ou caminho",
+  "policy.reason.execution_file_sensitive": "O destino recusou o acesso a um arquivo protegido",
+  "policy.reason.execution_file_access_denied": "O destino recusou o acesso ao sistema de arquivos",
+  "policy.reason.execution_file_not_found": "O destino não achou o arquivo ou pasta necessário",
+  "policy.reason.execution_isolation_unavailable": "O destino não confirmou o isolamento exigido",
+  "policy.reason.execution_isolation_scan_limit":
+    "O destino atingiu o limite de análise de proteção somente leitura",
+  "policy.reason.execution_authorization_changed": "A autorização ou o caminho do destino mudou",
+  "policy.reason.execution_timeout": "A verificação no destino expirou",
+  "policy.reason.process_snapshot_timeout": "A leitura do snapshot de processos expirou",
+  "policy.reason.process_snapshot_failed": "A leitura do snapshot de processos falhou",
+  "policy.reason.process_snapshot_limit": "O snapshot de processos passou do limite",
+  "policy.reason.profile_data_root":
+    "O perfil de isolamento recusou a verificação da raiz de dados do app",
+  "policy.reason.profile_bot_home": "O perfil de isolamento recusou a verificação da pasta do Bot",
+  "policy.reason.profile_bot_skills":
+    "O perfil de isolamento recusou a verificação da pasta de habilidades do Bot",
+  "policy.reason.profile_bot_attachments":
+    "O perfil de isolamento recusou a verificação da pasta de anexos do Bot",
+  "policy.reason.profile_group_skills":
+    "O perfil de isolamento recusou a verificação da pasta de habilidades do grupo",
+  "policy.reason.profile_group_home":
+    "O perfil de isolamento recusou a verificação da pasta do grupo",
+  "policy.reason.profile_skill_package":
+    "O perfil de isolamento recusou a verificação da pasta do pacote de habilidade",
+  "policy.reason.profile_skill_env":
+    "O perfil de isolamento recusou a verificação do ambiente da habilidade",
+  "policy.reason.profile_python_env":
+    "O perfil de isolamento recusou a verificação do ambiente Python",
+  "policy.reason.profile_managed_python":
+    "O perfil de isolamento recusou a verificação do Python gerenciado",
+  "policy.reason.profile_uv_cache":
+    "O perfil de isolamento recusou a verificação da pasta de cache do uv",
+  "policy.reason.profile_uv_binary":
+    "O perfil de isolamento recusou a verificação do caminho do uv",
+  "policy.reason.profile_write_root":
+    "O perfil de isolamento recusou a verificação da pasta gravável",
+  "policy.reason.profile_temp_root":
+    "O perfil de isolamento recusou a verificação da pasta temporária",
+  "policy.reason.profile_read_root":
+    "O perfil de isolamento recusou a verificação da pasta somente leitura",
+  "policy.reason.profile_temp_namespace":
+    "O perfil de isolamento recusou a verificação da pasta temporária privada",
   "facts.value.unknown_command_directory":
     "O local de escrita é desconhecido e este comando não tem isolamento confirmado; aprove esta chamada individualmente",
   "facts.value.unknown_command_directory_sandboxed":
     "O local de escrita é desconhecido; o isolamento restringe a escrita às pastas de trabalho. Esta aprovação não pode ser lembrada nem usada para pré-autorizar rotinas",
+  "policy.reason.knowledge_write_confirmation":
+    "Esta ação na biblioteca precisa de aprovação individual",
+  "policy.reason.dispatch_model_confirmation":
+    "Este despacho precisa de aprovação para usar outro provedor de modelo",
+  "policy.reason.dispatch_folder_confirmation":
+    "Usar a pasta indicada no tópico despachado exige confirmação",
+  "policy.reason.project_notes_confirmation":
+    "Instruções de projeto exigem confirmação em toda escrita, inclusive na criação",
+  "policy.reason.project_notes_reviewed":
+    "Este diff de instruções do projeto foi confirmado na prévia de importação",
+  "policy.reason.project_notes_review_changed":
+    "O destino ou conteúdo das instruções mudou. Revise o diff de novo.",
+  "policy.reason.consent_scope_narrowed":
+    "O consentimento vale só para esta operação e não amplia acesso lembrado",
+  "policy.reason.readonly_isolation_required":
+    "Pastas de referência somente leitura exigem isolamento de comandos",
+  "policy.reason.skill_script_unverified": "O b4dRoBot não identificou o script da habilidade",
+  "policy.reason.skill_runtime_required":
+    "Prepare o runtime nos detalhes da habilidade e tente de novo",
+  "policy.reason.skill_runtime_invocation_required":
+    "Peça ao Bot para rodar esta habilidade separadamente",
+  "policy.reason.browser_sensitive_confirmation":
+    "Escritas no navegador e revelar segredos exigem confirmação toda vez",
+  "policy.reason.read_ai_config_once": "Ler outra configuração de IA exige confirmação toda vez",
+  "policy.reason.bot_skill": "Lendo a pasta de habilidades do próprio Bot",
+  "policy.reason.bot_attachment": "Lendo um anexo desta mensagem (salvo por este Bot)",
+  "policy.reason.category_unavailable":
+    "Esta operação não tem categoria de permissão nem alvo disponível",
+  "policy.reason.connector_metadata": "Lendo metadados de ferramenta de uma conexão visível",
+  "policy.reason.connector_draft_only":
+    "Esta escrita só cria um rascunho; enviar ainda exige autorização",
+  "policy.reason.routine_preauth_unavailable":
+    "Esta operação não pode ter pré-autorização de rotina",
+  "policy.reason.permission_never": "Esta operação está em Nunca",
+  "policy.reason.permission_ask": "Esta operação exige aprovação",
+  "policy.reason.external_request_approval":
+    "Um contato autorizado pediu esta ação. Precisa da sua aprovação.",
+  "policy.reason.external_request_owner_only":
+    "Só o dono pode fazer esta ação. Peça ao dono no b4dRoBot.",
+  "policy.reason.yolo_not_covered":
+    "A aprovação automática não cobre este tipo; ainda precisa de você",
+  "policy.reason.run_allowable": "Este tipo pode ser permitido pelo resto desta rodada",
+  "policy.reason.permission_always": "Esta operação está em Sempre permitir",
+  "policy.reason.group_output_write":
+    "Escritas na pasta de saída do próprio grupo (que tem a de cada etapa) não precisam de aprovação por arquivo",
+  "policy.reason.permission_level": "Ler os ajustes de permissão em vigor",
+  "policy.reason.outside_workplace":
+    "O alvo está fora das pastas de trabalho; a permissão é restringida",
+  "policy.reason.inside_workplace": "O alvo está dentro de uma pasta de trabalho vinculada",
+  "policy.reason.outside_workplace_write_denied": "Escrever fora das pastas de trabalho é proibido",
+  "policy.reason.outside_workplace_write":
+    "Escreve fora das pastas de trabalho e só pode ser permitido uma vez",
+  "policy.reason.protected_path":
+    "A raiz do disco, a pasta pessoal, pastas do sistema, os dados do b4dRoBot e cofres de credenciais nunca podem ser escritos",
+  "policy.reason.outside_workplace_send_denied": "O anexo está fora das pastas legíveis",
+  "policy.reason.readonly_workplace": "Pastas de referência são somente leitura",
+  "policy.reason.workspace_readonly": "O local original de salvamento não é mais gravável",
+  "policy.reason.workspace_snapshot": "Verificar a identidade da pasta atual",
+  "policy.reason.workplace_roots": "Verificar pastas vinculadas",
+  "policy.reason.sensitive_path": "Locais protegidos não podem ser lidos",
+  "policy.reason.read_ai_config":
+    "Ler a configuração de outra ferramenta de IA exige consentimento separado",
+  "policy.reason.ai_config_requires_approval":
+    "Esta leitura de configuração de IA precisa de aprovação e não pode ser lembrada",
+  "policy.reason.invalid_workplace": "As pastas de trabalho atuais estão indisponíveis",
+  "policy.reason.path_or_url_unresolved": "Não foi possível resolver o alvo com segurança",
+  "policy.reason.domain_not_allowed": "O site está fora do alcance permitido",
+  "policy.reason.local_network_denied": "Acesso não aprovado a rede local ou privada é proibido",
+  "policy.reason.cloud_metadata_denied":
+    "Por segurança, metadados de nuvem e endereços link-local (como 169.254.169.254, 100.100.100.200 e metadados IPv6) são sempre bloqueados",
+  "policy.reason.b4drobot_local_service_denied":
+    "Por segurança, os serviços internos locais e de LAN do próprio b4dRoBot são sempre bloqueados",
+  "policy.reason.invalid_image_recipient":
+    "O alvo do serviço de imagem não bate com a configuração",
+  "policy.reason.configured_image_service": "Use o serviço de imagem configurado",
+  "policy.reason.paid_generation_confirmation":
+    "Toda geração de imagem é cobrada, então precisa da sua confirmação (a aprovação automática não pula); você pode escolher “Não perguntar de novo para este Bot com este modelo”",
+  "policy.reason.configured_search_endpoint": "Use o serviço de busca configurado",
+  "policy.reason.own_local_service": "Acesse só o serviço local ativo deste Bot",
+  "policy.reason.private_network_confirmation":
+    "Acessar este endereço privado ou de intranet (inclusive domínios internos que viram IP privado, roteadores ou dispositivos da LAN). No navegador do Bot dá para permitir nesta tarefa ou lembrar o endereço e revogar quando quiser",
+  "policy.reason.private_network_run_approved":
+    "Você permitiu este endereço de rede local antes nesta tarefa",
+  "policy.reason.private_network_only": "ping só alcança dispositivos da rede local",
+  "policy.reason.network_state_read":
+    "Só lê interfaces, rotas, DNS e Wi-Fi deste computador; não muda ajustes",
+  "policy.reason.dangerous_operation": "Esta operação tem passos arriscados e precisa de aprovação",
+  "policy.reason.command_network_confirmation":
+    "O comando acessa um alvo de rede que não é de pacotes ou é desconhecido e precisa de aprovação nesta chamada",
+  "policy.reason.command_install_confirmation":
+    "Instalar ou atualizar dependências precisa de aprovação nesta chamada",
+  "policy.reason.command_background_confirmation":
+    "Iniciar um comando que continua em segundo plano precisa de aprovação nesta chamada",
+  "policy.reason.sandboxed_command":
+    "O comando roda isolado, com acesso a repositórios de pacotes e os limites de escrita atuais",
+  "policy.reason.privilege_escalation_denied": "Elevação de privilégio no sistema é proibida",
+  "policy.reason.incomplete_analysis":
+    "O comando não pode ser totalmente analisado e precisa de aprovação",
+  "policy.reason.windows_requires_approval":
+    "Os efeitos deste comando do Windows não podem ser verificados; cada execução precisa de aprovação",
+  "policy.reason.windows_consent_missing":
+    "Este computador não concordou em rodar comandos comuns direto",
+  "policy.reason.windows_ordinary_command":
+    "Este comando do Windows precisa de aprovação, a menos que aprovação automática e consentimento a comandos diretos estejam ligados",
+  "policy.reason.windows_read_only":
+    "Comando do Windows verificado quanto a operações somente leitura e acesso a arquivos",
+  "policy.reason.windows_file_read_confirmation":
+    "Ler fora das pastas de trabalho precisa da sua aprovação",
+  "policy.reason.command_home_unavailable":
+    "A pasta pessoal do terminal de destino não foi verificada; use um caminho absoluto",
+  "policy.reason.windows_unisolated": "O comando não é isolado e precisa de consentimento separado",
+  "policy.reason.outside_sandbox_once":
+    "Rodar este comando direto pula o isolamento e exige sua confirmação.",
+  "policy.reason.outside_sandbox_strict":
+    "O isolamento estrito está ligado; comandos não podem rodar fora dele",
+  "policy.reason.sandbox_outside_command":
+    "Este comando está na sua lista dos que rodam fora do isolamento; cada execução precisa de confirmação",
+  "policy.reason.outside_sandbox_no_block":
+    "Rodar fora do isolamento só está disponível logo depois de o mesmo comando ser bloqueado por ele",
+  "policy.reason.local_service":
+    "É preciso uma conexão de serviço local; só a pasta, o programa e a porta indicados são permitidos",
+  "policy.reason.local_service_once":
+    "Abre também o endereço de serviço local do cartão para este programa; outros serviços locais continuam bloqueados e a rede existente não muda",
+  "policy.reason.outside_sandbox_unsupported":
+    "Rodar fora do isolamento não está disponível aqui (remoto, Docker, segundo plano, pastas somente leitura ou receita controlada)",
+  "policy.reason.runner_command_protection_unavailable":
+    "Informação de proteção de comandos indisponível; verifique a conexão e atualize o executor antes de repetir",
+  "policy.reason.acp_editor_terminal_unisolated":
+    "O comando roda direto no terminal do editor; o b4dRoBot não verifica o isolamento, então exige consentimento separado",
+  "policy.reason.isolation_unavailable": "Isolamento de comandos indisponível; execução recusada",
+  "policy.reason.grant_matched": "Uma permissão lembrada válida corresponde",
+  "policy.reason.grant_not_matched": "Nenhuma permissão lembrada corresponde",
+  "policy.reason.grant_unavailable": "Permissão lembrada indisponível para esta operação",
+  "policy.reason.confirmation_required": "Esta operação exige confirmação",
+  "policy.reason.current_policy_decision": "Manter a decisão de permissão atual",
+  "policy.reason.yolo": "A aprovação automática desta conversa permite sozinha",
+  "policy.reason.secret_yolo":
+    "A aprovação automática permite este uso de segredo sem lembrar a permissão",
+  "policy.reason.secret_grant_required": "Este uso de segredo não foi autorizado",
+  "policy.reason.secret_grant_matched": "Uma permissão válida cobre o uso de segredo necessário",
+  "policy.reason.secret_connector_config":
+    "Tokens da configuração desta conexão são usados com ela, sem permissão separada",
+  "policy.reason.secret_write_out": "O conteúdo tem um segredo e não pode ser escrito nem enviado",
+  "policy.reason.connector_unavailable": "A conexão está indisponível",
+  "policy.reason.connector_tool_denied": "A ferramenta da conexão está indisponível",
+  "policy.reason.connector_network_confirmation":
+    "Você precisa confirmar o acesso a um site novo para esta conexão",
+  "policy.reason.connector_confirmation_required":
+    "Esta conexão exige confirmação toda vez; aprovação automática desativada",
   "policy.whyAsk": "Por que precisa de aprovação: {reason}",
   "policy.details": "Mostrar etapas da decisão",
   "policy.source.bot": "Ajustes do Bot",
@@ -767,223 +1047,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "remote.runner.closeCode": "Fechar",
   "remote.runner.pairNote":
     "Rode b4drobot runner pair no outro computador e cole aqui o código de uso único. Os dois precisam usar este relay. Expira em 10 minutos.",
-  "remote.runner.kind": "Executor",
-  "remote.phone.kind": "Celular",
-  "remote.runner.name": "Nome do executor",
-  "remote.runner.folder": "Pasta do executor",
-  "remote.runner.mixed":
-    "A pasta principal e as somente leitura de um espaço precisam estar no mesmo dispositivo.",
-  "remote.runner.pick": "Escolher uma pasta num executor…",
-  "remote.runner.pickOn": 'Escolher uma pasta em "{name}"…',
-  "remote.runner.pickOffline": "Executor offline; não dá para escolher pastas dele agora",
-  "remote.runner.back": "Voltar",
-  "remote.runner.drives": "Este PC",
-  "remote.runner.reading": "Lendo as pastas do executor…",
-  "remote.runner.up": "Subir um nível",
-  "remote.runner.noFolders": "Sem subpastas aqui",
-  "remote.runner.truncated": "Itens demais; só algumas subpastas aparecem",
-  "remote.runner.useThis": "Usar esta pasta: {name}",
-  "remote.runner.offlineName": "{name} (offline)",
-  "remote.runner.offlineFolder":
-    "O executor está offline. Tente quando reconectar, ou use uma pasta deste computador.",
-  "remote.runner.pathUnavailable":
-    "Escolha uma pasta de projeto num disco local. O executor exclui unidades mapeadas, compartilhamentos de rede, pastas do sistema, raízes de disco e os próprios dados.",
-  "remote.runner.unreadable":
-    "Não foi possível ler esta pasta do executor (não existe ou sem permissão).",
-  "remote.runner.moveTitle": "{name} propõe trabalhar num executor",
-  "remote.runner.moveTarget": 'Executor "{runner}": {folder}',
-  "remote.runner.moveIntro":
-    "Se você concordar, este tópico trabalha nessa pasta a partir da próxima mensagem (referências somente leitura e pastas graváveis são limpas); senão nada muda.",
-  "remote.runner.moveAccept": "Mover para lá",
-  "remote.runner.moveDecline": "Não mover",
-  "remote.runner.moveAccepted": "Movido para a pasta do executor",
-  "remote.runner.moveDeclined": "Não movido",
-  "remote.runner.moveClosed": "Este cartão já foi respondido.",
-  "remote.lanDiscovery": "Descoberta na rede local",
-  "remote.lanDiscoveryNote":
-    "Depois de parear, anuncia um identificador aleatório na rede local e aceita só dispositivos pareados, mesmo sem internet. Desligue e salve para parar.",
-  "remote.phoneName": "Nome do celular",
-  "remote.audit.device": "ID do dispositivo",
-  "remote.revocationPending":
-    "Este computador rejeita o dispositivo. A revogação remota está incompleta; tente de novo.",
-  "remote.revocationPending.runner":
-    "Este executor está bloqueado localmente. O executor não confirmou a exclusão do pareamento. Tente revogar de novo ou escolha Remover mesmo assim.",
-  "remote.revocationPending.phone":
-    "Este celular está bloqueado localmente. A revogação da credencial no relay está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
-  "remote.removeAnyway": "Remover mesmo assim",
-  "remote.removeAnywayConfirm.runner":
-    "Este computador já bloqueou o outro dispositivo. Remover para de tentar avisá-lo e apaga os dados de pareamento daqui. O outro dispositivo pode ainda mostrar o pareamento antigo. Nele, escolha Despareear no menu do b4dRoBot Runner. No Linux, rode b4drobot runner revoke.",
-  "remote.removeAnywayConfirm.phone":
-    "A revogação da credencial no relay está incompleta. Isto para as tentativas, encerra a sala local e apaga as credenciais de pareamento locais. Os registros de auditoria ficam. O celular pode manter o pareamento; despareie nele para limpar. A confiança do computador já foi revogada, então ele não conecta mais aqui. Remover mesmo assim?",
-  "audit.actor.phone": "Celular",
-  "settings.remote": "Acesso remoto",
-  "remote.title": "Dispositivos",
-  "remote.lead":
-    "Converse, acompanhe tarefas e aprove num celular pareado; um executor é outro computador onde seus Bots trabalham. Este computador precisa estar online.",
-  "remote.enabled": "Permitir que dispositivos pareados conectem",
-  "remote.disclosure":
-    "Ligado, o b4dRoBot pode ligar dispositivos pareados pela internet. Seus dispositivos criptografam o que enviam para o serviço de conexão não ler o conteúdo.",
-  "remote.consent": "Entendo o que é enviado e quem recebe",
-  "remote.relay": "Serviço de relay",
-  "remote.custom": "Relay próprio",
-  "remote.address": "Endereço do relay (wss://)",
-  "remote.direct.mode": "Conexão direta",
-  "remote.direct.lan": "Só na mesma rede",
-  "remote.direct.stun": "Entre redes (automático)",
-  "remote.direct.scope":
-    "O b4dRoBot tenta uma conexão direta automaticamente. Escolha se isso também vale quando os dispositivos estão em redes diferentes.",
-  "remote.stun.address": "Consulta de endereço público (STUN)",
-  "remote.stun.disclosure":
-    "Antes de furar o NAT, os dispositivos perguntam a um serviço STUN público qual é o endereço público deles. Automático consulta Cloudflare e Bilibili e usa o mais rápido; escolher um ou um endereço próprio consulta só esse. Testar velocidade só roda quando você clica, com uma consulta por serviço. Os serviços veem só o endereço público, nunca conversas ou arquivos.",
-  "remote.stun.auto": "Automático (o mais rápido)",
-  "remote.stun.bilibili": "Bilibili",
-  "remote.stun.custom": "Personalizado",
-  "remote.stun.customAddress": "Endereço STUN próprio",
-  "remote.stun.measure": "Testar velocidade",
-  "remote.stun.measuring": "Testando…",
-  "remote.stun.ms": "{ms} ms",
-  "remote.stun.noAnswer": "Sem resposta",
-  "remote.stun.invalid": "Informe stun:host[:porta] sem credenciais, caminhos ou parâmetros.",
-  "remote.stun.privacy": "Registro de privacidade · Conexões de saída",
-  "remote.stun.inventory":
-    "Configuração STUN salva, não um histórico de pedidos. O serviço listado recebe informações de IP público.",
-  "remote.stun.active": "Permitido · Usado ao conectar",
-  "remote.stun.inactive": "Desligado · Sem conexão STUN",
-  "remote.desktopName": "Nome do computador",
-  "remote.keepAwakeRequested": "Mantendo este computador acordado",
-  "remote.keepAwakeUnsupported": "Sem suporte neste computador",
-  "remote.keepAwakeOff": "Não está mantendo este computador acordado",
-  "remote.keepAwake": "Manter acordado enquanto o acesso remoto estiver ligado",
-  "remote.keepAwakeNote":
-    "Desligado por padrão. Fechar a tampa ou suspender manualmente ainda pode desconectar.",
-  "remote.confirmNew":
-    "Esta mudança envia dados de conexão a um lugar novo (veja a nota acima). Confirme para salvar, ou cancele para manter o atual.",
-  "remote.confirmSave": "Confirmar e salvar",
-  "remote.save": "Salvar",
-  "remote.loading": "Carregando…",
-  "remote.retry": "Recarregar",
-  "remote.failed": "A operação não terminou. Recarregue o estado atual antes de tentar de novo.",
-  "remote.stale": "Os ajustes mudaram. Recarregue.",
-  "remote.devices": "Dispositivos",
-  "remote.phones": "Celulares",
-  "remote.runners": "Executores",
-  "remote.addDevice": "Adicionar dispositivo",
-  "remote.addPhone": "Celular (escanear)",
-  "remote.addRunner": "Outro computador / servidor",
-  "remote.advanced": "Avançado",
-  "remote.advancedSummary": "Relay · Conexão direta · Descoberta na LAN · Manter acordado",
-  "remote.tab.capabilities": "Capacidades",
-  "remote.tab.offline": "Quando este computador está offline",
-  "remote.tab.runners": "Executores que pode comandar",
-  "remote.tab.phones": "Controle pelo celular",
-  "remote.runner.commandsBlocked": "Comandos que precisam de proteção do sistema são bloqueados",
-  "remote.empty": "Nenhum dispositivo pareado",
-  "remote.add": "Adicionar celular",
-  "remote.more": "Carregar mais",
-  "remote.online": "Online",
-  "remote.runner.path.lan": "Direta · rede local",
-  "remote.runner.path.address": "Direto · Endereço informado",
-  "remote.runner.path.punched": "Direta · entre redes",
-  "remote.runner.path.relay": "Via relay",
-  "remote.path.direct": "Direta",
-  "remote.path.relay": "Via relay",
-  "remote.path.ipv6": "IPv6",
-  "remote.latency.relay": "Latência do relay ~{ms} ms",
-  "remote.latency.direct": "Latência direta ~{ms} ms",
-  "remote.path.directHint":
-    "Enviado direto entre os dispositivos com criptografia de ponta a ponta.",
-  "remote.path.relayHint":
-    "Conectado por um relay que repassa dados criptografados. Só os seus dispositivos conseguem ler o conteúdo.",
-  "remote.relayReason.short.lan_only": "Só rede local",
-  "remote.relayReason.short.local_tun_proxy": "VPN ou proxy local",
-  "remote.relayReason.short.peer_vpn_active": "VPN ativa no celular",
-  "remote.relayReason.short.stun_failed": "Endereço público indisponível",
-  "remote.relayReason.short.different_subnet": "Redes diferentes",
-  "remote.relayReason.short.local_mdns_only": "Endereços locais ocultos",
-  "remote.relayReason.short.path_mtu": "Pacotes grandes bloqueados",
-  "remote.relayReason.detail.lan_only":
-    "A conexão direta está só para a mesma rede, então não se tenta entre redes. Permitir furar o NAT consulta seu endereço público via STUN (sem conversas nem arquivos) e tenta a direta automaticamente.",
-  "remote.relayReason.detail.local_tun_proxy":
-    "Foi detectado um túnel de VPN ou proxy neste computador, que pode estar bloqueando conexões diretas. Você pode isentar o b4dRoBot nos ajustes; o tráfego criptografado segue pelo relay.",
-  "remote.relayReason.detail.peer_vpn_active":
-    "Há uma VPN ou proxy ativo no celular que pode bloquear conexões diretas. Isente o b4dRoBot ou redes locais na VPN do celular; o tráfego criptografado segue pelo relay.",
-  "remote.relayReason.detail.stun_failed":
-    "Não foi possível descobrir um endereço público. Sua rede pode estar bloqueando. Os dispositivos funcionam normalmente pelo relay, e a conexão direta continua sendo tentada.",
-  "remote.relayReason.detail.different_subnet":
-    "Seus dispositivos estão em redes diferentes e a conexão direta ainda não aconteceu. Eles funcionam normalmente pelo relay, e a direta continua sendo tentada.",
-  "remote.relayReason.detail.local_mdns_only":
-    "Um dispositivo só expôs endereços locais ocultos, então não foi possível conectar direto pela rede local. O tráfego criptografado segue pelo relay.",
-  "remote.relayReason.detail.path_mtu":
-    "O caminho direto descartou pacotes maiores (geralmente por limite de túneis de VPN ou proxy), então o b4dRoBot fica no relay criptografado para manter a estabilidade.",
-  "remote.relayReason.action.allowHolePunching": "Permitir furar o NAT",
-  "remote.relayReason.action.openProxySettings": "Ajustes de proxy",
-  "remote.phoneData": "O celular compartilha com este computador: {list}",
-  "remote.phoneData.none": "O celular não compartilha dados com este computador",
-  "remote.phoneData.media": "Fotos e vídeos",
-  "remote.phoneData.smsCode": "Códigos de verificação por SMS",
-  "remote.offline": "Offline",
-  "remote.lastSeen": "Visto por último: {time}",
-  "remote.neverSeen": "Ainda não conectado",
-  "remote.rename": "Salvar nome",
-  "remote.saved": "Salvo",
-  "remote.revoke": "Revogar pareamento",
-  "remote.revokeConfirm": "Este dispositivo não vai mais conseguir conectar. Revogar o pareamento?",
-  "remote.confirmRevoke": "Confirmar revogação",
-  "remote.cancel": "Cancelar",
-  "remote.scan": "Escaneie com o b4dRoBot no celular",
-  "remote.expires": "Expira em {seconds} segundos",
-  "remote.securityCode": "Código de segurança: {code}. Compare com o do celular.",
-  "remote.pairEnded": "O pareamento terminou. Adicione o celular de novo.",
-  "remote.status.off": "O acesso remoto está desligado",
-  "remote.status.connecting": "Conectando dispositivos…",
-  "remote.status.ready": "O acesso remoto está ligado",
-  "remote.status.sleeping": "Computador em espera",
-  "remote.status.link_unavailable": "Esta instalação não suporta conexões de dispositivos.",
-  "remote.status.rpc_unavailable": "Esta instalação não aceita conexões de outros dispositivos.",
-  "remote.status.relay_unavailable":
-    "Nenhum serviço de conexão configurado. Escolha um em Avançado.",
-  "remote.status.secrets_unavailable":
-    "O cofre do sistema precisa de nova permissão. Clique em Tentar de novo abaixo.",
-  "remote.status.connection_failed": "A conexão falhou. Esperando reconectar.",
-  "remote.status.keep_awake_unsupported":
-    "Manter este computador acordado para acesso remoto não é suportado.",
-  "remote.offline.notUsed": "não usado por um Bot que está disponível offline",
-  "remote.offline.title": "Modelos que o celular usa direto",
-  "remote.offline.note":
-    "Quando este computador está inacessível, o celular pode chamar modelos sozinho para responder conversas privadas. A configuração e as chaves dos modelos dos seus Bots sincronizam com este celular e seguem as mudanças feitas aqui; Bots desligados não respondem offline. Revogar ou desparear apaga as chaves no celular.",
-  "remote.offline.bots": "Bots que respondem offline",
-  "remote.offline.models": "Modelos sincronizados automaticamente",
-  "remote.offline.providers": "Provedores sincronizados com o celular",
-  "remote.offline.modelsCount": "modelos",
-  "remote.offline.synced": "Sincronizado",
-  "remote.offline.noModels": "Nenhum Bot usa um modelo ainda.",
-  "remote.offline.unavailable.subscription": "login de assinatura fica neste computador",
-  "remote.offline.unavailable.cloud": "credenciais de nuvem ficam neste computador",
-  "remote.offline.unavailable.headers": "cabeçalhos personalizados ficam neste computador",
-  "remote.offline.unavailable.no_key": "sem chave de API",
-  "remote.offline.unavailable.protocol": "o celular não consegue chamar este protocolo",
-  "remote.offline.delivered": "configuração e chave sincronizadas com o celular",
-  "remote.offline.botModel": "Offline usa {model}",
-  "remote.offline.botNoModel":
-    "O modelo dele não pode ser usado no celular (por exemplo, login por assinatura)",
-  "remote.offline.botToggle": "Disponível offline: {name}",
-  "appMenu.feedbackRepository": "Repositório no GitHub",
-  "appMenu.feedbackTitle": "Título",
-  "appMenu.feedbackOpen": "Abrir no GitHub",
-  "appMenu.feedbackOpenConfirmed": "Confirmar e abrir no navegador",
-  "appMenu.feedbackConfirm":
-    "Abrir um rascunho de issue em github.com/{repository} com o título, descrição, versão e sistema acima. Confira antes se há informação privada na descrição.",
-  "appMenu.feedbackOpened": "Rascunho aberto no navegador; ainda não foi publicado.",
-  "nativeMenu.hide": "Ocultar o b4dRoBot",
-  "nativeMenu.hideOthers": "Ocultar outros",
-  "nativeMenu.showAll": "Mostrar tudo",
-  "nativeMenu.quit": "Encerrar o b4dRoBot",
-  "nativeMenu.edit": "Editar",
-  "nativeMenu.undo": "Desfazer",
-  "nativeMenu.redo": "Refazer",
-  "nativeMenu.cut": "Recortar",
-  "nativeMenu.copy": "Copiar",
-  "nativeMenu.paste": "Colar",
-  "nativeMenu.selectAll": "Selecionar tudo",
-  "nativeMenu.window": "Janela",
 };

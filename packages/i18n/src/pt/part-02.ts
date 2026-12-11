@@ -1,6 +1,225 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "remote.runner.kind": "Executor",
+  "remote.phone.kind": "Celular",
+  "remote.runner.name": "Nome do executor",
+  "remote.runner.folder": "Pasta do executor",
+  "remote.runner.mixed":
+    "A pasta principal e as somente leitura de um espaço precisam estar no mesmo dispositivo.",
+  "remote.runner.pick": "Escolher uma pasta num executor…",
+  "remote.runner.pickOn": 'Escolher uma pasta em "{name}"…',
+  "remote.runner.pickOffline": "Executor offline; não dá para escolher pastas dele agora",
+  "remote.runner.back": "Voltar",
+  "remote.runner.drives": "Este PC",
+  "remote.runner.reading": "Lendo as pastas do executor…",
+  "remote.runner.up": "Subir um nível",
+  "remote.runner.noFolders": "Sem subpastas aqui",
+  "remote.runner.truncated": "Itens demais; só algumas subpastas aparecem",
+  "remote.runner.useThis": "Usar esta pasta: {name}",
+  "remote.runner.offlineName": "{name} (offline)",
+  "remote.runner.offlineFolder":
+    "O executor está offline. Tente quando reconectar, ou use uma pasta deste computador.",
+  "remote.runner.pathUnavailable":
+    "Escolha uma pasta de projeto num disco local. O executor exclui unidades mapeadas, compartilhamentos de rede, pastas do sistema, raízes de disco e os próprios dados.",
+  "remote.runner.unreadable":
+    "Não foi possível ler esta pasta do executor (não existe ou sem permissão).",
+  "remote.runner.moveTitle": "{name} propõe trabalhar num executor",
+  "remote.runner.moveTarget": 'Executor "{runner}": {folder}',
+  "remote.runner.moveIntro":
+    "Se você concordar, este tópico trabalha nessa pasta a partir da próxima mensagem (referências somente leitura e pastas graváveis são limpas); senão nada muda.",
+  "remote.runner.moveAccept": "Mover para lá",
+  "remote.runner.moveDecline": "Não mover",
+  "remote.runner.moveAccepted": "Movido para a pasta do executor",
+  "remote.runner.moveDeclined": "Não movido",
+  "remote.runner.moveClosed": "Este cartão já foi respondido.",
+  "remote.lanDiscovery": "Descoberta na rede local",
+  "remote.lanDiscoveryNote":
+    "Depois de parear, anuncia um identificador aleatório na rede local e aceita só dispositivos pareados, mesmo sem internet. Desligue e salve para parar.",
+  "remote.phoneName": "Nome do celular",
+  "remote.audit.device": "ID do dispositivo",
+  "remote.revocationPending":
+    "Este computador rejeita o dispositivo. A revogação remota está incompleta; tente de novo.",
+  "remote.revocationPending.runner":
+    "Este executor está bloqueado localmente. O executor não confirmou a exclusão do pareamento. Tente revogar de novo ou escolha Remover mesmo assim.",
+  "remote.revocationPending.phone":
+    "Este celular está bloqueado localmente. A revogação da credencial no relay está incompleta. Tente revogar de novo ou escolha Remover mesmo assim.",
+  "remote.removeAnyway": "Remover mesmo assim",
+  "remote.removeAnywayConfirm.runner":
+    "Este computador já bloqueou o outro dispositivo. Remover para de tentar avisá-lo e apaga os dados de pareamento daqui. O outro dispositivo pode ainda mostrar o pareamento antigo. Nele, escolha Despareear no menu do b4dRoBot Runner. No Linux, rode b4drobot runner revoke.",
+  "remote.removeAnywayConfirm.phone":
+    "A revogação da credencial no relay está incompleta. Isto para as tentativas, encerra a sala local e apaga as credenciais de pareamento locais. Os registros de auditoria ficam. O celular pode manter o pareamento; despareie nele para limpar. A confiança do computador já foi revogada, então ele não conecta mais aqui. Remover mesmo assim?",
+  "audit.actor.phone": "Celular",
+  "settings.remote": "Acesso remoto",
+  "remote.title": "Dispositivos",
+  "remote.lead":
+    "Converse, acompanhe tarefas e aprove num celular pareado; um executor é outro computador onde seus Bots trabalham. Este computador precisa estar online.",
+  "remote.enabled": "Permitir que dispositivos pareados conectem",
+  "remote.disclosure":
+    "Ligado, o b4dRoBot pode ligar dispositivos pareados pela internet. Seus dispositivos criptografam o que enviam para o serviço de conexão não ler o conteúdo.",
+  "remote.consent": "Entendo o que é enviado e quem recebe",
+  "remote.relay": "Serviço de relay",
+  "remote.custom": "Relay próprio",
+  "remote.address": "Endereço do relay (wss://)",
+  "remote.direct.mode": "Conexão direta",
+  "remote.direct.lan": "Só na mesma rede",
+  "remote.direct.stun": "Entre redes (automático)",
+  "remote.direct.scope":
+    "O b4dRoBot tenta uma conexão direta automaticamente. Escolha se isso também vale quando os dispositivos estão em redes diferentes.",
+  "remote.stun.address": "Consulta de endereço público (STUN)",
+  "remote.stun.disclosure":
+    "Antes de furar o NAT, os dispositivos perguntam a um serviço STUN público qual é o endereço público deles. Automático consulta Cloudflare e Bilibili e usa o mais rápido; escolher um ou um endereço próprio consulta só esse. Testar velocidade só roda quando você clica, com uma consulta por serviço. Os serviços veem só o endereço público, nunca conversas ou arquivos.",
+  "remote.stun.auto": "Automático (o mais rápido)",
+  "remote.stun.bilibili": "Bilibili",
+  "remote.stun.custom": "Personalizado",
+  "remote.stun.customAddress": "Endereço STUN próprio",
+  "remote.stun.measure": "Testar velocidade",
+  "remote.stun.measuring": "Testando…",
+  "remote.stun.ms": "{ms} ms",
+  "remote.stun.noAnswer": "Sem resposta",
+  "remote.stun.invalid": "Informe stun:host[:porta] sem credenciais, caminhos ou parâmetros.",
+  "remote.stun.privacy": "Registro de privacidade · Conexões de saída",
+  "remote.stun.inventory":
+    "Configuração STUN salva, não um histórico de pedidos. O serviço listado recebe informações de IP público.",
+  "remote.stun.active": "Permitido · Usado ao conectar",
+  "remote.stun.inactive": "Desligado · Sem conexão STUN",
+  "remote.desktopName": "Nome do computador",
+  "remote.keepAwakeRequested": "Mantendo este computador acordado",
+  "remote.keepAwakeUnsupported": "Sem suporte neste computador",
+  "remote.keepAwakeOff": "Não está mantendo este computador acordado",
+  "remote.keepAwake": "Manter acordado enquanto o acesso remoto estiver ligado",
+  "remote.keepAwakeNote":
+    "Desligado por padrão. Fechar a tampa ou suspender manualmente ainda pode desconectar.",
+  "remote.confirmNew":
+    "Esta mudança envia dados de conexão a um lugar novo (veja a nota acima). Confirme para salvar, ou cancele para manter o atual.",
+  "remote.confirmSave": "Confirmar e salvar",
+  "remote.save": "Salvar",
+  "remote.loading": "Carregando…",
+  "remote.retry": "Recarregar",
+  "remote.failed": "A operação não terminou. Recarregue o estado atual antes de tentar de novo.",
+  "remote.stale": "Os ajustes mudaram. Recarregue.",
+  "remote.devices": "Dispositivos",
+  "remote.phones": "Celulares",
+  "remote.runners": "Executores",
+  "remote.addDevice": "Adicionar dispositivo",
+  "remote.addPhone": "Celular (escanear)",
+  "remote.addRunner": "Outro computador / servidor",
+  "remote.advanced": "Avançado",
+  "remote.advancedSummary": "Relay · Conexão direta · Descoberta na LAN · Manter acordado",
+  "remote.tab.capabilities": "Capacidades",
+  "remote.tab.offline": "Quando este computador está offline",
+  "remote.tab.runners": "Executores que pode comandar",
+  "remote.tab.phones": "Controle pelo celular",
+  "remote.runner.commandsBlocked": "Comandos que precisam de proteção do sistema são bloqueados",
+  "remote.empty": "Nenhum dispositivo pareado",
+  "remote.add": "Adicionar celular",
+  "remote.more": "Carregar mais",
+  "remote.online": "Online",
+  "remote.runner.path.lan": "Direta · rede local",
+  "remote.runner.path.address": "Direto · Endereço informado",
+  "remote.runner.path.punched": "Direta · entre redes",
+  "remote.runner.path.relay": "Via relay",
+  "remote.path.direct": "Direta",
+  "remote.path.relay": "Via relay",
+  "remote.path.ipv6": "IPv6",
+  "remote.latency.relay": "Latência do relay ~{ms} ms",
+  "remote.latency.direct": "Latência direta ~{ms} ms",
+  "remote.path.directHint":
+    "Enviado direto entre os dispositivos com criptografia de ponta a ponta.",
+  "remote.path.relayHint":
+    "Conectado por um relay que repassa dados criptografados. Só os seus dispositivos conseguem ler o conteúdo.",
+  "remote.relayReason.short.lan_only": "Só rede local",
+  "remote.relayReason.short.local_tun_proxy": "VPN ou proxy local",
+  "remote.relayReason.short.peer_vpn_active": "VPN ativa no celular",
+  "remote.relayReason.short.stun_failed": "Endereço público indisponível",
+  "remote.relayReason.short.different_subnet": "Redes diferentes",
+  "remote.relayReason.short.local_mdns_only": "Endereços locais ocultos",
+  "remote.relayReason.short.path_mtu": "Pacotes grandes bloqueados",
+  "remote.relayReason.detail.lan_only":
+    "A conexão direta está só para a mesma rede, então não se tenta entre redes. Permitir furar o NAT consulta seu endereço público via STUN (sem conversas nem arquivos) e tenta a direta automaticamente.",
+  "remote.relayReason.detail.local_tun_proxy":
+    "Foi detectado um túnel de VPN ou proxy neste computador, que pode estar bloqueando conexões diretas. Você pode isentar o b4dRoBot nos ajustes; o tráfego criptografado segue pelo relay.",
+  "remote.relayReason.detail.peer_vpn_active":
+    "Há uma VPN ou proxy ativo no celular que pode bloquear conexões diretas. Isente o b4dRoBot ou redes locais na VPN do celular; o tráfego criptografado segue pelo relay.",
+  "remote.relayReason.detail.stun_failed":
+    "Não foi possível descobrir um endereço público. Sua rede pode estar bloqueando. Os dispositivos funcionam normalmente pelo relay, e a conexão direta continua sendo tentada.",
+  "remote.relayReason.detail.different_subnet":
+    "Seus dispositivos estão em redes diferentes e a conexão direta ainda não aconteceu. Eles funcionam normalmente pelo relay, e a direta continua sendo tentada.",
+  "remote.relayReason.detail.local_mdns_only":
+    "Um dispositivo só expôs endereços locais ocultos, então não foi possível conectar direto pela rede local. O tráfego criptografado segue pelo relay.",
+  "remote.relayReason.detail.path_mtu":
+    "O caminho direto descartou pacotes maiores (geralmente por limite de túneis de VPN ou proxy), então o b4dRoBot fica no relay criptografado para manter a estabilidade.",
+  "remote.relayReason.action.allowHolePunching": "Permitir furar o NAT",
+  "remote.relayReason.action.openProxySettings": "Ajustes de proxy",
+  "remote.phoneData": "O celular compartilha com este computador: {list}",
+  "remote.phoneData.none": "O celular não compartilha dados com este computador",
+  "remote.phoneData.media": "Fotos e vídeos",
+  "remote.phoneData.smsCode": "Códigos de verificação por SMS",
+  "remote.offline": "Offline",
+  "remote.lastSeen": "Visto por último: {time}",
+  "remote.neverSeen": "Ainda não conectado",
+  "remote.rename": "Salvar nome",
+  "remote.saved": "Salvo",
+  "remote.revoke": "Revogar pareamento",
+  "remote.revokeConfirm": "Este dispositivo não vai mais conseguir conectar. Revogar o pareamento?",
+  "remote.confirmRevoke": "Confirmar revogação",
+  "remote.cancel": "Cancelar",
+  "remote.scan": "Escaneie com o b4dRoBot no celular",
+  "remote.expires": "Expira em {seconds} segundos",
+  "remote.securityCode": "Código de segurança: {code}. Compare com o do celular.",
+  "remote.pairEnded": "O pareamento terminou. Adicione o celular de novo.",
+  "remote.status.off": "O acesso remoto está desligado",
+  "remote.status.connecting": "Conectando dispositivos…",
+  "remote.status.ready": "O acesso remoto está ligado",
+  "remote.status.sleeping": "Computador em espera",
+  "remote.status.link_unavailable": "Esta instalação não suporta conexões de dispositivos.",
+  "remote.status.rpc_unavailable": "Esta instalação não aceita conexões de outros dispositivos.",
+  "remote.status.relay_unavailable":
+    "Nenhum serviço de conexão configurado. Escolha um em Avançado.",
+  "remote.status.secrets_unavailable":
+    "O cofre do sistema precisa de nova permissão. Clique em Tentar de novo abaixo.",
+  "remote.status.connection_failed": "A conexão falhou. Esperando reconectar.",
+  "remote.status.keep_awake_unsupported":
+    "Manter este computador acordado para acesso remoto não é suportado.",
+  "remote.offline.notUsed": "não usado por um Bot que está disponível offline",
+  "remote.offline.title": "Modelos que o celular usa direto",
+  "remote.offline.note":
+    "Quando este computador está inacessível, o celular pode chamar modelos sozinho para responder conversas privadas. A configuração e as chaves dos modelos dos seus Bots sincronizam com este celular e seguem as mudanças feitas aqui; Bots desligados não respondem offline. Revogar ou desparear apaga as chaves no celular.",
+  "remote.offline.bots": "Bots que respondem offline",
+  "remote.offline.models": "Modelos sincronizados automaticamente",
+  "remote.offline.providers": "Provedores sincronizados com o celular",
+  "remote.offline.modelsCount": "modelos",
+  "remote.offline.synced": "Sincronizado",
+  "remote.offline.noModels": "Nenhum Bot usa um modelo ainda.",
+  "remote.offline.unavailable.subscription": "login de assinatura fica neste computador",
+  "remote.offline.unavailable.cloud": "credenciais de nuvem ficam neste computador",
+  "remote.offline.unavailable.headers": "cabeçalhos personalizados ficam neste computador",
+  "remote.offline.unavailable.no_key": "sem chave de API",
+  "remote.offline.unavailable.protocol": "o celular não consegue chamar este protocolo",
+  "remote.offline.delivered": "configuração e chave sincronizadas com o celular",
+  "remote.offline.botModel": "Offline usa {model}",
+  "remote.offline.botNoModel":
+    "O modelo dele não pode ser usado no celular (por exemplo, login por assinatura)",
+  "remote.offline.botToggle": "Disponível offline: {name}",
+  "appMenu.feedbackRepository": "Repositório no GitHub",
+  "appMenu.feedbackTitle": "Título",
+  "appMenu.feedbackOpen": "Abrir no GitHub",
+  "appMenu.feedbackOpenConfirmed": "Confirmar e abrir no navegador",
+  "appMenu.feedbackConfirm":
+    "Abrir um rascunho de issue em github.com/{repository} com o título, descrição, versão e sistema acima. Confira antes se há informação privada na descrição.",
+  "appMenu.feedbackOpened": "Rascunho aberto no navegador; ainda não foi publicado.",
+  "nativeMenu.hide": "Ocultar o b4dRoBot",
+  "nativeMenu.hideOthers": "Ocultar outros",
+  "nativeMenu.showAll": "Mostrar tudo",
+  "nativeMenu.quit": "Encerrar o b4dRoBot",
+  "nativeMenu.edit": "Editar",
+  "nativeMenu.undo": "Desfazer",
+  "nativeMenu.redo": "Refazer",
+  "nativeMenu.cut": "Recortar",
+  "nativeMenu.copy": "Copiar",
+  "nativeMenu.paste": "Colar",
+  "nativeMenu.selectAll": "Selecionar tudo",
+  "nativeMenu.window": "Janela",
   "nativeMenu.minimize": "Minimizar",
   "nativeMenu.zoom": "Zoom",
   "nativeMenu.close": "Fechar janela",
@@ -78,8 +297,96 @@ export const part02: Partial<Record<TranslationKey, string>> = {
     "Nada é enviado automaticamente. Remova chaves e dados privados antes de publicar. Os logs exportados têm dados ocultados e não contêm texto de conversas nem conteúdo de arquivos.",
   "appMenu.copyFeedback": "Copiar relato",
   "appMenu.copied": "Copiado. Nada foi enviado.",
+  "office.warning.rowHeight":
+    "Texto longo pode passar do limite de altura de linha da planilha. O conteúdo é preservado e visível na barra de fórmulas ou na prévia do B4dRoBot.",
+  "office.warning.partial":
+    "A prévia omite parte da formatação e elementos. Use um app de escritório para ver o documento completo.",
+  "office.convertHelp.title": "Este arquivo não pôde ser convertido",
+  "office.convertHelp.libreoffice_missing":
+    "Esta conversão precisa do LibreOffice. Instale e peça ao Bot para tentar de novo.",
+  "office.convertHelp.libreoffice_platform_unsupported":
+    "Este computador ainda não converte este arquivo. Abra no Word, Excel ou PowerPoint, salve num formato mais novo (como .docx) ou em PDF e envie de novo ao Bot.",
+  "office.convertHelp.libreoffice_isolation_unavailable":
+    "A proteção do sistema para esta conversão não iniciou. Veja Ajustes → Permissões e peça ao Bot para tentar de novo.",
+  "office.convertHelp.libreoffice_cleanup_unconfirmed":
+    "O b4dRoBot está esperando o conversor sair para apagar os arquivos temporários privados. Enquanto isso, exporte o arquivo no app original.",
+  "office.convertHelp.download": "Baixar o LibreOffice",
+  "office.convertHelp.libreoffice_timeout": "O b4dRoBot parou a conversão porque demorou demais.",
+  "office.convertHelp.libreoffice_failed": "O LibreOffice não terminou a conversão.",
+  "office.convertHelp.recovery": "Ver como recuperar",
+  "office.convertHelp.recoverySteps":
+    "Peça ao Bot para tentar a conversão de novo. Se falhar, abra o original no app de escritório e use Salvar como ou Exportar no formato desejado.",
+  "office.warning.macros": "Macros do documento não foram executadas.",
+  "office.warning.externalLinks": "Links externos e recursos remotos não foram carregados.",
+  "office.warning.formulas": "As fórmulas mostram resultados em cache e não foram recalculadas.",
+  "office.warning.fields": "Os campos do documento não foram recalculados.",
+  "office.render.summary":
+    "{pages} páginas renderizadas e verificadas; {issues} problemas encontrados.",
   "office.render.page": "Página {page}",
+  "office.render.sheet": "Planilha {page}",
+  "office.render.tabPage": "{name} · Página {page}",
+  "office.render.tabSheet": "{name} · Planilha {page}",
+  "office.render.openPage": "Abrir {page} na prévia",
+  "office.render.expired": "Esta renderização está indisponível ou expirou.",
+  "office.render.issuesExpired":
+    "As imagens renderizadas não estão mais disponíveis; abaixo estão as verificações.",
+  "office.render.status.partial": "Algumas páginas estão indisponíveis ou fora do intervalo.",
+  "office.render.status.unsupported":
+    "A prévia precisa do b4dRoBot no computador. Abaixo estão as verificações disponíveis.",
+  "office.render.status.restricted":
+    "O documento não passou na verificação de conteúdo sensível. A renderização foi pulada.",
+  "office.render.status.failed":
+    "A renderização das páginas falhou ou expirou. Abaixo estão as verificações disponíveis.",
+  "office.render.activeContent":
+    "Macros, conteúdo ativo ou links externos detectados; não serão executados nem carregados.",
+  "office.render.outOfRange": "Fora do intervalo: {pages}",
+  "office.render.clear": "As verificações não acharam problemas óbvios de layout nos slides.",
+  "office.render.hint": "{page} · Dica: {text}",
+  "office.render.issue.text_overflow": "O texto transborda em cerca de {count} linhas",
+  "office.render.issue.low_contrast": "Contraste cerca de {count}:1, abaixo de WCAG AA",
+  "office.render.issue.text_shrunk": "Texto demais; reduzido para cerca de {count}%",
+  "office.render.issue.too_many_fonts": "{count} fontes podem ser demais",
+  "office.render.issue.too_many_points": "{count} tópicos passam do limite de 6",
+  "office.render.issue.picture_outside": "{count} imagens podem passar da página",
+  "office.render.issue.element_outside": "{count} elementos podem passar do slide",
+  "office.render.issue.element_overlap": "{count} possíveis sobreposições de elementos",
+  "office.render.issue.empty_slide": "Nenhum objeto de conteúdo no slide",
+  "office.render.issue.small_text": "O menor texto do corpo é cerca de {count} pt",
+  "office.render.issue.missing_picture": "{count} referências de imagem não resolvidas",
+  "office.render.issue.layout_check_incomplete": "Parte do layout não pôde ser verificada",
+  "office.changed": "O arquivo mudou. Atualize a prévia para ver a nova versão.",
+  "office.preview": "Prévia do B4dRoBot",
   "office.open": "Aberto",
+  "office.systemApp": "App padrão do sistema",
+  "office.openIn": "Abrir no {app}",
+  "office.previewInfo": "Sobre esta prévia",
+  "office.openWith": "Abrir com outro app",
+  "office.contentPreview": "Prévia do conteúdo",
+  "office.layoutNotice":
+    "Esta visão mostra o conteúdo do documento. Use um app de escritório para layout, imagens, animação e fórmulas recalculadas.",
+  "office.editNotice":
+    "Documentos externos são somente leitura. Hoje só se editam documentos criados pelo B4dRoBot que não foram mudados por fora.",
+  "office.noApps":
+    "Nenhum app de escritório compatível. Você ainda pode abrir com o padrão do sistema.",
+  "office.appsFailed": "Não foi possível carregar os apps de escritório. Tente de novo.",
+  "office.previewFailed": "Não foi possível pré-visualizar. Abra num app de escritório local.",
+  "office.empty": "Não há conteúdo para pré-visualizar nesta seção.",
+  "office.previous": "Seção anterior",
+  "office.next": "Próxima seção",
+  "office.position": "{start}–{end} / {total}",
+  "office.part": "Seção {number}",
+  "office.sheet": "Planilha",
+  "office.row": "Número da linha",
+  "office.sheetNumber": "Planilha {number}",
+  "office.slideNumber": "Slide {number}",
+  "office.formula": "Fórmula: {formula}",
+  "office.noCachedValue": "Sem resultado em cache",
+  "office.refresh": "Atualizar prévia",
+  "office.truncated":
+    "O conteúdo foi limitado por segurança. Use um app de escritório para ver o documento completo.",
+  "office.warning":
+    "Este documento tem conteúdo sem suporte ou que não pode ser renderizado com segurança.",
+  "office.revision": "Revisão {revision} do arquivo",
   "preview.title": "Pré-visualizar",
   "preview.zoom": "Zoom",
   "preview.zoomIn": "Aproximar",
@@ -661,353 +968,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connectors.failure.secret_reconfiguration_required":
     "As referências de segredo do plugin antigo não puderam ser atualizadas com segurança. Importe e configure de novo.",
   "connectors.failure.auth_required": "Entre e autorize esta conexão para usar.",
-  "connectors.failure.connector_auth_not_configured":
-    "A autorização não está configurada nesta conexão. Escolha um método nos ajustes dela.",
-  "connectors.paste.label": "Colar dados da conexão",
-  "connectors.paste.placeholder":
-    "Cole uma URL de serviço, um comando local ou uma configuração MCP",
-  "connectors.paste.argument": "Opção de comando {index}",
-  "connectors.paste.variable": "Nome do ajuste",
-  "connectors.paste.value": "Valor do ajuste",
-  "connectors.paste.addArgument": "Adicionar opção de comando",
-  "connectors.paste.launchOptions": "Opções de inicialização de {command}",
-  "connectors.paste.addVariable": "Adicionar ajuste de ambiente",
-  "connectors.paste.cwd": "Pasta de trabalho",
-  "connectors.paste.pickFolder": "Escolher pasta",
-  "connectors.paste.timeout": "Espera na inicialização (segundos)",
-  "connectors.paste.registrySites": "Downloads usam {sites}",
-  "connectors.paste.manual": "Avançado: digitar manualmente",
-  "connectors.paste.mode": "Método de conexão",
-  "connectors.paste.manualUrl": "Endereço do serviço",
-  "connectors.paste.manualCommand": "Comando de inicialização",
-  "connectors.paste.recipients": "Destinos e credenciais",
-  "connectors.paste.error.duplicateNames":
-    "Dois serviços têm nomes parecidos demais. Dê nomes distintos e tente de novo.",
-  "connectors.paste.error.bringOverSourceChanged":
-    "A origem mudou ou não pôde ser lida. Analise de novo antes de repetir.",
-  "connectors.recovery.oauthRenewal":
-    "Se você entrou antes de atualizar, pode precisar entrar de novo para o b4dRoBot verificar que a concessão é deste endereço.",
-  "connectors.recovery.saveRemoteKey": "Salvar chave e conectar",
-  "connectors.recovery.packageLogin":
-    "Siga as instruções de login do serviço e selecione Tentar de novo.",
-  "connectors.recovery.loginGuide": "Abrir documentação do serviço",
-  "connectors.paste.fillKeys": "Informe as chaves do serviço",
-  "connectors.paste.pickKeyFile": "Selecione o arquivo de configuração de novo e pré-visualize",
-  "connectors.paste.fillKey": "Informe uma chave para {service} ({label})",
-  "connectors.paste.error.knowledgeManaged":
-    "Mude quem pode usar esta conexão na Base de conhecimento.",
-  "connectors.paste.error.keyRequired": "Informe a chave real do seu serviço.",
-  "connectors.paste.key": "Colar chave de acesso",
-  "connectors.paste.keyNote": "O b4dRoBot criptografa as chaves novas quando você confirmar.",
-  "connectors.paste.protectedFields": "{names}. Criptografadas ao conectar por padrão.",
-  "connectors.paste.savedKeys":
-    "Ao conectar, o b4dRoBot envia as chaves salvas {names} a este site.",
-  "connectors.paste.savedKeysForProgram":
-    "Ao iniciar, o b4dRoBot passa as chaves salvas {names} para {program}.",
-  "connectors.paste.configurationFields": "Os ajustes usados incluem {names}.",
-  "connectors.paste.useSavedKeys":
-    "Permita que cada serviço acima use as chaves salvas listadas para ele.",
-  "connectors.paste.error.savedKeysConsent":
-    "Confirme que os serviços acima podem usar as chaves salvas listadas.",
-  "connectors.paste.error.savedKeysChanged":
-    "A origem mudou uma chave salva ou o destinatário. Adicione a conexão de novo para revisar e confirmar.",
-  "connectors.paste.plainField": "{label} (ajuste simples)",
-  "connectors.paste.plainFields": "Marcar valores como ajustes simples",
-  "connectors.paste.plainFieldsNote":
-    "Selecione só valores sem chaves ou informação privada. Os selecionados são salvos em texto puro.",
-  "connectors.paste.savedKey": "Usar o nome de uma chave salva",
-  "connectors.paste.moveKey": "Mover a chave para o cofre seguro",
-  "connectors.paste.keyEnvironment": "Variável de ambiente indicada pelo provedor",
-  "connectors.paste.keyEnvironmentHint":
-    "Se o provedor aceitar ler a chave de uma variável de ambiente, informe o nome que ele indica. Ao confirmar, o b4dRoBot criptografa a chave e a tira do comando.",
-  "connectors.paste.error.moveCommandKey":
-    "O comando contém uma chave de acesso. Você pode movê-la para o cofre seguro.",
-  "connectors.paste.error.keyConflict":
-    "O comando tem várias chaves, ou o nome do ajuste já está em uso. Atualize a configuração original e tente de novo.",
-  "connectors.paste.siteExample": "Por exemplo, api.example.com.",
-  "connectors.paste.ignoredMetadata":
-    "Status, aprovações automáticas e ajustes externos de outros apps ficaram de fora. O b4dRoBot aplica as próprias permissões.",
-  "connectors.paste.asksToUse": "O b4dRoBot pergunta antes de cada leitura.",
-  "connectors.paste.error.command": "Cole um único comando completo.",
-  "connectors.paste.error.url":
-    "Informe um endereço http:// ou https:// válido. Chaves de acesso vão nos ajustes de autorização.",
-  "connectors.paste.error.variables":
-    "Cada nome de ajuste começa com letra ou sublinhado. Use letras, números e sublinhados. Não repita nomes.",
-  "connectors.paste.error.timeout": "Informe um número inteiro de 1 a 180 segundos.",
-  "connectors.paste.error.sites": "Informe até 64 nomes de site válidos, como api.example.com.",
-  "connectors.paste.error.key": "Cole a chave de acesso completa, sem espaços sobrando.",
-  "connectors.paste.error.folder":
-    "O seletor de pasta não abriu. Você pode digitar a pasta de trabalho.",
-  "connectors.paste.error.json":
-    "A configuração está incompleta ou com erro de formato. Copie e cole tudo de novo.",
-  "connectors.paste.error.shape":
-    "O b4dRoBot não achou ajustes MCP para importar. Confira se copiou a configuração completa.",
-  "connectors.paste.error.unknownField":
-    "A configuração tem um ajuste que o b4dRoBot não reconhece. Veja as instruções do provedor.",
-  "connectors.paste.error.target": "Cada conexão precisa de um endereço de serviço ou um comando.",
-  "connectors.paste.error.transport":
-    "O b4dRoBot não reconheceu como o serviço conecta. Use o endereço web ou o comando local.",
-  "connectors.paste.error.arguments":
-    "O comando tem opções inválidas. Confira o comando ou a configuração copiada.",
-  "connectors.paste.error.workingDirectory":
-    "Informe o caminho completo da pasta, ou use ~/ para uma pasta dentro da sua pasta pessoal.",
-  "connectors.paste.error.headers":
-    "Os ajustes de acesso da conexão são inválidos. Confira os cabeçalhos e o nome da chave.",
-  "connectors.paste.error.commandCredential":
-    "O comando contém uma chave de acesso. Salve-a pelo ajuste de ambiente documentado pelo provedor e remova a opção do comando.",
-  "connectors.recovery.authorize": "Continuar para autorização",
-  "connectors.recovery.extend": "Esperar mais e tentar de novo",
-  "connectors.recovery.runAsMe": "Rodar como eu (exige confirmação)",
-  "connectors.recovery.reconfirm": "Confirmar de novo",
-  "connectors.recovery.login": "Mostrar instruções de login",
-  "connectors.recovery.copyLogin": "Copiar comando de login do Terminal",
-  "connectors.recovery.loginCopied":
-    "Comando copiado. Cole e rode no Terminal, depois selecione Tentar de novo.",
-  "connectors.recovery.loginRun":
-    "Copie o comando abaixo e rode no Terminal, depois selecione Tentar de novo.",
-  "connectors.recovery.loginInstructions":
-    "Abra o guia do provedor e siga os passos de login no Terminal deste programa. Depois selecione Tentar de novo.",
-  "connectors.recovery.importPaths": "Importar pastas de comandos e tentar de novo",
-  "connectors.recovery.windowsPaths":
-    "O b4dRoBot vai ler as pastas de comandos configuradas no Windows para este computador e sua conta. Você pode revisar antes de salvar.",
-  "connectors.recovery.pathsConfirm":
-    "O b4dRoBot vai adicionar estas pastas ao ambiente de comandos e tentar a conexão de novo.",
-  "connectors.recovery.savePaths": "Confirmar importação e tentar de novo",
-  "connectors.recovery.pathsUnavailable":
-    "Não havia pastas de comandos para adicionar, ou eram demais para importar.",
-  "connectors.recovery.downloading":
-    "A primeira inicialização pode precisar baixar componentes. Isso pode levar 1 a 2 minutos…",
-  "connectors.recovery.startupCurrent":
-    "Hoje espera {seconds} segundos. Deixe o campo vazio para usar o automático. Vale na próxima inicialização.",
-  "connectors.recovery.automatic": "Automático",
-  "connectors.failure.unsupported_platform": "Plataforma ainda sem suporte",
-  "connectors.failure.isolation_unavailable":
-    "O isolamento de comandos está indisponível; não é possível iniciar",
-  "connectors.failure.dependency_missing": "Falta uma dependência local",
-  "connectors.failure.outlook_missing":
-    "Instale o Outlook clássico (o novo Outlook não é suportado), ou use macOS",
-  "connectors.failure.outlook_access_denied":
-    "O Outlook negou o acesso. Permita o acesso programático à agenda no Outlook clássico e tente de novo",
-  "connectors.failure.native_app_failed":
-    "Não foi possível acessar o app local. Veja se está disponível e permitido nas permissões do sistema e tente de novo.",
-  "connectors.failure.techCode": "Código técnico do erro",
-  "connectors.failure.connection_failed": "A conexão falhou",
-  "connectors.failure.cleanup_incomplete": "Limpeza incompleta; tente manualmente",
-  "connectors.failure.timeout": "A conexão expirou",
-  "connectors.failure.cancelled": "Operação cancelada",
-  "connectors.failure.revision_changed": "A versão da conexão mudou",
-  "connectors.failure.catalog_changed": "O catálogo de ferramentas mudou",
-  "connectors.failure.disabled": "A conexão está desativada",
-  "connectors.failure.not_found": "A conexão ou ferramenta não existe mais",
-  "connectors.failure.tool_denied": "Ferramenta não permitida",
-  "connectors.failure.invalid_arguments": "Argumentos de ferramenta inválidos",
-  "connectors.failure.internal": "Erro interno",
-  "connectors.nativeConfirmationTimedOut":
-    "A confirmação do sistema expirou e foi cancelada. Tente de novo e confirme em até 5 minutos.",
-  "connectors.nativeConfirmationWaiting":
-    "Confirme na janela do sistema. Se já houver uma aberta, responda a ela primeiro.",
-  "connectors.startFailure.reason.command_not_found_windows":
-    "O b4dRoBot não encontrou o programa de que esta conexão precisa.",
-  "connectors.importReason.manifest_not_found":
-    "Nenhum manifesto de plugin, configuração MCP ou habilidade importável encontrado. Selecione a pasta raiz do plugin.",
-  "connectors.importReason.mcp_duplicate":
-    "O plugin declara o mesmo MCP mais de uma vez. Remova a duplicata na origem e tente de novo.",
-  "connectors.importReason.path_outside_plugin":
-    "Um arquivo referenciado está fora da pasta do plugin. Corrija o caminho relativo na origem.",
-  "connectors.importReason.file_too_large":
-    "Um arquivo do plugin passa do limite de tamanho. Reduza e tente de novo.",
-  "connectors.importReason.layout_unsupported":
-    "O formato ou as pastas do plugin não são suportados, ou a origem mudou durante a leitura. Confira o manifesto e selecione de novo.",
-  "connectors.sourceDetails.before": "Antes",
-  "connectors.sourceDetails.after": "Depois",
-  "connectors.sourceDetails.command": "Comando",
-  "connectors.sourceDetails.arguments": "Argumentos (expanda para ver)",
-  "connectors.sourceDetails.envNames": "Nomes de variáveis de ambiente (valores ocultos)",
-  "connectors.sourceDetails.websites": "Sites permitidos",
-  "connectors.sourceDetails.files": "Arquivos do plugin",
-  "connectors.sourceDetails.added": "Adicionado",
-  "connectors.sourceDetails.removed": "Removido",
-  "connectors.sourceDetails.truncated":
-    "Esta lista mostra até 300 arquivos adicionados e 300 removidos.",
-  "connectors.audit.network": "Os sites permitidos da conexão mudaram",
-  "connectors.startup.cwd": "Diretório de trabalho: {cwd}",
-  "connectors.startup.timeout": "Tempo limite de inicialização: {seconds} segundos",
-  "connectors.network.advanced": "Avançado: editar sites permitidos manualmente",
-  "connectors.network.requestTitle": "{name} quer acessar um site novo",
-  "connectors.network.requestNote": "Roda no isolamento e só acessa os sites que você permitir.",
-  "connectors.network.allowRemember": "Permitir e não perguntar de novo",
-  "connectors.network.connection": "Esta conexão",
-  "connectors.network.declared": "Declarados pela conexão",
-  "connectors.network.blocked": "Site bloqueado: {host}",
-  "connectors.network.allow": "Permitir",
-  "connectors.network.reset": "Desfazer a negativa",
-  "connectors.network.unisolated":
-    "Esta conexão roda fora do isolamento. A lista de sites permitidos não se aplica.",
-  "connectors.network.remote": "Esta conexão usa o endereço de servidor remoto configurado.",
-  "connectors.network.revokeRemote": "Parar o acesso a {host}",
-  "connectors.network.revokeRemoteNote":
-    "Esta conexão não acessa o site nem faz login até você permitir de novo.",
-  "connectors.network.revoke": "Revogar acesso ao site",
-  "connectors.network.confirmRevoke": "Confirmar revogação",
-  "connectors.network.confirmAllow": "Confirmar e permitir",
-  "connectors.network.remoteConsent":
-    "Ao tentar de novo, o b4dRoBot pode enviar pedidos e as chaves salvas desta conexão a este site.",
-  "connectors.network.error": "A conexão foi impedida de acessar {host}.",
-  "connectors.network.errorAction":
-    "Escolha Permitir ao lado do site bloqueado nos ajustes da conexão.",
-  "connectors.network.reason.private":
-    "Endereços locais, de rede privada e de metadados de nuvem são bloqueados.",
-  "connectors.network.reason.ip": "Só nomes de site são permitidos.",
-  "connectors.network.reason.dns":
-    "Não foi possível verificar que o nome é acessível publicamente.",
-  "connectors.network.reason.scheme": "Só endereços HTTP e HTTPS são suportados.",
-  "connectors.network.reason.denied": "Você negou este pedido.",
-  "connectors.network.reason.unattended": "Não havia ninguém para aprovar.",
-  "connectors.network.reason.timeout": "A janela de aprovação terminou.",
-  "connectors.network.reason.limit": "A lista de sites permitidos está cheia.",
-  "connectors.network.reason.rate_limit": "Pedidos de aprovação de site demais. Tente mais tarde.",
-  "connectors.network.title": "Sites permitidos",
-  "connectors.network.note":
-    "Um site por linha, até 64, sem esquema nem caminho. Inclua portas diferentes de 80 e 443. Salvar reinicia a conexão.",
-  "connectors.network.invalid":
-    "Informe até 64 sites válidos. Inclua a porta quando não for 80 ou 443.",
-  "connectors.network.save": "Salvar ajustes de sites",
-  "connectors.audit.startupTimeout": "Atualizou a espera de inicialização da conexão",
-  "connectors.audit.outsideSandboxOn":
-    "MCP local definido para rodar fora do isolamento (como você)",
-  "connectors.audit.outsideSandboxOff": "MCP local voltou ao isolamento",
-  "connectors.audit.outsideSandboxDenied": "Recusou rodar o MCP local fora do isolamento",
-  "connectors.audit.windowsDenied": "Recusou rodar a conexão local sem isolamento",
-  "connectors.audit.runtimeInstalled": "Runtime do plugin instalado",
-  "connectors.audit.runtimeInstallFailed": "A instalação do runtime do plugin falhou",
-  "connectors.audit.runtimeTampered": "O checksum do runtime do plugin não bate; recusado",
-  "connectors.audit.runtimeDisconnected": "Saiu da conta e removeu o runtime do plugin",
-  "connectors.outsideSandbox.badge": "Roda fora do isolamento",
-  "connectors.outsideSandbox.alwaysTitle": "Roda fora do isolamento",
-  "connectors.outsideSandbox.alwaysFallback":
-    "O programa oficial de {name} não consegue fazer login dentro do isolamento, então roda fora, como você: acessa os arquivos e a rede que sua conta acessa. O b4dRoBot fixa a versão, verifica antes de cada execução e registra todas.",
-  "connectors.outsideSandbox.endpoints": "Pedidos enviados a: {domains}",
-  "connectors.signIn.title": "Login por conta",
-  "connectors.signIn.status.signed_in": "Conectado",
-  "connectors.signIn.status.signed_out": "Não conectado",
-  "connectors.signIn.status.reauth_required": "Entrar de novo",
-  "connectors.signIn.notInstalled":
-    "O programa oficial ainda não foi baixado. Clique abaixo para baixar, verificar e entrar por QR code.",
-  "connectors.signIn.signedOut": "O programa está pronto, mas nenhuma conta entrou ainda.",
-  "connectors.signIn.reauthRequired":
-    "Seu login expirou. Escaneie um novo QR code para entrar de novo.",
-  "connectors.signIn.signedIn": "Conectado",
-  "connectors.signIn.signedInAs": "Conectado: {account}",
-  "connectors.signIn.scanWithApp": "Escaneie com o app {name}",
-  "connectors.signIn.waitingScan": "Esperando a leitura",
-  "connectors.signIn.scanned": "Lido — confirme no celular",
-  "connectors.signIn.expired": "QR code expirado",
-  "connectors.signIn.expiresAt": "Válido até {time}",
-  "connectors.signIn.usageNotes": "Ler notas oficiais de uso",
-  "connectors.signIn.installing.downloading": "Baixando o programa oficial…",
-  "connectors.signIn.installing.verifying": "Verificando o programa oficial…",
-  "connectors.signIn.installing.extracting": "Preparando o programa oficial…",
-  "connectors.signIn.installing.percent": "{percent}%",
-  "connectors.signIn.action.start": "Entrar com QR code",
-  "connectors.signIn.action.downloadAndSignIn": "Baixar e entrar",
-  "connectors.signIn.action.refreshQr": "Atualizar QR code",
-  "connectors.signIn.action.retry": "Tentar de novo",
-  "connectors.signIn.action.signOut": "Sair da conta",
-  "connectors.signIn.action.removeRuntime": "Apagar programa",
-  "connectors.signIn.error.douyin_download_failed":
-    "Não foi possível baixar o programa oficial. Verifique a rede e tente de novo.",
-  "connectors.signIn.error.douyin_checksum_mismatch":
-    "O programa baixado não bateu com o checksum, então foi apagado e nada rodou. Tente mais tarde.",
-  "connectors.signIn.error.douyin_archive_invalid":
-    "O pacote baixado tinha conteúdo inesperado e foi recusado.",
-  "connectors.signIn.error.douyin_install_changed":
-    "O programa no disco mudou depois da instalação, então não foi executado. Clique em Apagar programa e baixe de novo.",
-  "connectors.signIn.error.AUTH_DENIED": "O login foi recusado no celular.",
-  "connectors.signIn.error.AUTH_PENDING_CONFLICT":
-    "Outro login por QR code já está esperando confirmação. Tente em instantes.",
-  "connectors.signIn.error.REQUEST_TIMEOUT":
-    "O serviço oficial não respondeu a tempo. Tente de novo.",
-  "connectors.signIn.error.REQUEST_FAILED":
-    "Não foi possível acessar o serviço oficial. Verifique a rede e tente de novo.",
-  "connectors.signIn.error.unknown": "O login não terminou. Tente de novo.",
-  "connectors.outsideSandbox.title": "Isolamento",
-  "connectors.outsideSandbox.switch": "Rodar fora do isolamento (como você)",
-  "connectors.outsideSandbox.note":
-    "No macOS e no Linux, o b4dRoBot bloqueia por padrão a leitura de certos locais sensíveis, como a pasta de chaves SSH e algumas pastas de perfil de navegador. Também bloqueia leituras da própria pasta de dados, exceto pastas concedidas ao plugin. A conexão ainda pode ler outros arquivos que sua conta lê, inclusive documentos. O b4dRoBot também limita onde ela escreve e quais sites acessa. Ligar esta chave abre uma janela do sistema. Se confirmar, o b4dRoBot remove esses limites e a conexão roda com as permissões da sua conta. As chamadas dos Bots continuam seguindo a confirmação acima e são registradas.",
-  "connectors.outsideSandbox.cancelled": "Cancelado; continua rodando no isolamento.",
-  "connectors.outsideSandbox.on":
-    "Rodando como você, sem isolamento. Desligue para voltar ao isolamento.",
-  "connectors.outsideSandbox.reconfirm":
-    "A configuração deste MCP mudou, então a confirmação anterior não vale mais. Confirme de novo para continuar.",
-  "connectors.outsideSandbox.suggest.ai_config_path":
-    "O comando está na pasta de ajustes de outra ferramenta de IA (como ~/.codex ou ~/.claude), que o isolamento não vê, então provavelmente não vai iniciar nele. Se você confiar, pode rodar fora do isolamento.",
-  "connectors.outsideSandbox.suggest.sandbox_start_failed":
-    "Não iniciou no isolamento. Se precisar do chaveiro, de um login ou de ferramentas locais, e você confiar, pode rodar fora do isolamento.",
-  "connectors.startFailure.launcher.node":
-    "Não foi possível iniciar o Node.js (node). Esta conexão o usa para rodar JavaScript. Instale e tente de novo.",
-  "connectors.startFailure.launcher.npx":
-    "Não foi possível iniciar o npx, que abre o programa JavaScript desta conexão. Instale o Node.js com npm e tente de novo.",
-  "connectors.startFailure.launcher.uvx":
-    "Não foi possível iniciar o uvx, que abre o programa Python desta conexão. Instale o uv, que inclui o uvx, e tente de novo.",
-  "connectors.startFailure.launcherIssue.windows_wrapper":
-    "O b4dRoBot não consegue abrir o script de {program} direto no Windows. Peça ao provedor um executável para Windows ou uma URL hospedada, atualize a conexão e tente de novo.",
-  "connectors.startFailure.launcherIssue.configured_path":
-    "O b4dRoBot não conseguiu abrir {program} no local salvo nesta conexão. Se está instalado, atualize o local ou peça ao provedor uma configuração atualizada e tente de novo.",
-  "connectors.startFailure.installNode": "Baixar Node.js LTS",
-  "connectors.startFailure.installUv": "Abrir instruções de instalação do uv",
-  "connectors.startFailure.alreadyInstalled": "Já instalou?",
-  "connectors.startFailure.setupWindows":
-    "Abra Permissões → Ambiente de comandos, adicione a pasta do programa e tente de novo.",
-  "connectors.startFailure.setupUnix":
-    "Abra Permissões → Ambiente de comandos e adicione a pasta do programa. Para Homebrew, ~/.local/bin ou nvm, você pode importar o ambiente do terminal para achar o local. Depois tente de novo.",
-  "connectors.startFailure.advanced": "Avançado",
-  "connectors.startFailure.title": "Por que não iniciou",
-  "connectors.startFailure.reason.sandbox_start_failed":
-    "O b4dRoBot não conseguiu iniciar a proteção do sistema necessária para abrir esta conexão. Confira Ajustes → Permissões e tente de novo.",
-  "connectors.startFailure.reason.sandbox_denied":
-    "O isolamento bloqueou algo necessário, então não iniciou.",
-  "connectors.startFailure.reason.command_not_found":
-    "O b4dRoBot não conseguiu abrir o programa de que esta conexão precisa. Siga as instruções de instalação do provedor e tente de novo.",
-  "connectors.startFailure.reason.password_prompt":
-    "Esta conexão exige que você entre pelo Terminal.",
-  "connectors.startFailure.reason.login_required": "Esta conexão exige que você faça login antes.",
-  "connectors.startFailure.reason.dependency_missing":
-    "Falta um módulo necessário, ou a versão instalada da dependência é incompatível (expanda Avançado abaixo para os detalhes). Corrija a dependência na configuração de origem, por exemplo limitando a versão, e traga de novo ou reinicie a conexão.",
-  "connectors.startFailure.reason.timeout": "Não respondeu a tempo.",
-  "connectors.startFailure.reason.exited":
-    "Encerrou logo depois de iniciar. Expanda Avançado abaixo para os detalhes.",
-  "connectors.startFailure.reason.protocol_error":
-    "O programa iniciou, mas não respondeu como esperado.",
-  "connectors.startFailure.reason.outside_sandbox_reconfirm":
-    "A configuração mudou, então rodar fora do isolamento precisa de nova confirmação; não foi iniciado.",
-  "connectors.startFailure.reason.location_refused":
-    "Iniciaria de uma pasta protegida (como a pasta de dados do b4dRoBot ou de outra conexão), então não foi iniciado para proteger seus dados. Se é um pacote importado, remova e importe de novo; se você escreveu a configuração, mude a pasta de trabalho.",
-  "connectors.startFailure.reason.config_invalid":
-    "Os ajustes de inicialização salvos não podem ser usados (por exemplo, nome de variável de ambiente inválido), então não foi iniciado. Corrija a configuração de origem e traga de novo.",
-  "connectors.startFailure.reason.proxy_scheme":
-    "Esta conexão precisa de um proxy HTTP ou HTTPS. Escolha um nos ajustes de Proxy de rede e tente de novo.",
-  "connectors.startFailure.reason.unknown": "Falhou ao iniciar por motivo desconhecido.",
-  "connectors.startFailure.loginHint":
-    "Scripts assim costumam ter um comando de login separado: troque run por login no comando de inicialização (ou veja o --help antes) e rode uma vez no Terminal. Salvo o login, ligue a conexão aqui de novo.",
-  "connectors.startFailure.exitCode": "Código de saída {code}",
-  "connectors.startFailure.signal": "Encerrado por {signal}",
-  "connectors.startFailure.timedOut": "Tempo esgotado",
-  "connectors.startFailure.where.sandbox": "No isolamento",
-  "connectors.startFailure.where.outside": "Fora do isolamento",
-  "connectors.startFailure.denials": "O isolamento recusou:",
-  "connectors.startFailure.denial.credential_read": "Ler dados de login {target}",
-  "connectors.startFailure.denial.protected_read": "Ler um local protegido {target}",
-  "connectors.startFailure.denial.keychain": "Chaveiro",
-  "connectors.startFailure.denial.system_service": "Serviço do sistema {target}",
-  "connectors.startFailure.denial.network": "Conectar a {target}",
-  "connectors.startFailure.denial.other": "{target}",
-  "connectors.startFailure.stderr": "Última saída (segredos ocultos)",
-  "connectors.startFailure.restartToSee": "Reinicie esta conexão para ver por que não iniciou.",
-  "knowledge.category": "Conhecimento",
-  "knowledge.empty":
-    "O b4dRoBot conecta pastas locais de documentos (PDF, Word, TXT, Markdown), cofres do Obsidian e o Notion, para os Bots buscarem nos seus arquivos e citarem cada fonte.",
-  "knowledge.emptyTitle": "Nenhuma fonte de conhecimento ainda",
-  "knowledge.added": "Adicionado",
-  "knowledge.addTitle": "Adicionar fonte de conhecimento",
-  "knowledge.account": "Conta",
 };
