@@ -106,7 +106,7 @@ export const part08: Partial<Record<TranslationKey, string>> = {
   "piHealth.outcome.state_changed": "O estado mudou",
   "piHealth.outcome.failed": "Não consertado",
   "piHealth.kind.approval": "Aprovação",
-  "piHealth.kind.run": "Corrida",
+  "piHealth.kind.run": "Execução",
   "piHealth.kind.topic": "Tópico",
   "piHealth.kind.plan": "Plano",
   "piHealth.kind.task": "Tarefa",

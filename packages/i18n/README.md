@@ -14,7 +14,7 @@ t("tray.quit"); // Quit：不指定语言时默认英文
 t("tray.quit", undefined, "zh"); // 退出
 ```
 
-`resolveLanguage(setting, systemLocale)`：显式 `zh` / `en` 优先；`system` 下以 `zh` 开头的系统语言用中文，其他用英文。调用方负责获取系统 locale，并在设置或系统语言变化后重建 translator。这里没有可变的全局语言，renderer 和 main 的托盘菜单可以各自绑定当前语言。
+`resolveLanguage(setting, systemLocale)`：显式 `zh` / `en` / `pt` 优先；`system` 下以 `zh` 开头的系统语言用中文，以 `pt` 开头的用巴西葡萄牙语，其他用英文。葡语表在 `src/pt/`，按键覆盖英文表，未翻译的键显示英文；Bot 撰写的内容仍只有中英两种（见 `contentLanguage`）。调用方负责获取系统 locale，并在设置或系统语言变化后重建 translator。这里没有可变的全局语言，renderer 和 main 的托盘菜单可以各自绑定当前语言。
 
 `t(key, vars?, language?)` 与绑定后的 `translate(key, vars?)` 支持 `{name}` 插值，值为字符串或数字。缺少变量时保留占位符，不递归解释插入的值；返回普通文本，由 React 等显示层负责转义，不用于拼接 HTML。
 

@@ -556,7 +556,7 @@ export const part09: Partial<Record<TranslationKey, string>> = {
   "welcome.model.chatgptBody":
     "Rode modelos da OpenAI no seu plano ChatGPT: você entra pela página da OpenAI, as conversas vão direto para a OpenAI e contam no uso do plano, e o token de login fica criptografado só neste computador.",
   "welcome.model.chatgptPlans": "Planos aceitos",
-  "welcome.model.plan.go": "Ir",
+  "welcome.model.plan.go": "Go",
   "welcome.model.plan.plus": "Plus",
   "welcome.model.plan.pro": "Pro",
   "welcome.model.plan.business": "Business",

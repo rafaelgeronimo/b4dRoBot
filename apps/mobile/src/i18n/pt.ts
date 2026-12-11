@@ -318,7 +318,7 @@ export const translatedPt: Record<string, string> = {
   gpPlanReady: "Validado, ainda não iniciado",
   gpPlanStarting: "Confirmado; o início ainda não foi verificado",
   gpPlanStarted: "Iniciado",
-  gpOpenPlan: "Aberto",
+  gpOpenPlan: "Abrir",
   gpPlanModify: "Aguardando mudanças · edite no computador",
   gpPlanRunning: "Em andamento",
   gpPlanWaiting: "Em andamento · esperando você",
@@ -690,7 +690,7 @@ export const translatedPt: Record<string, string> = {
   endpointsTitle: "Dispositivos e capacidades",
   endpointsEntryHint:
     "Veja as capacidades dos dispositivos, gerencie as chaves e escolha quem pode usá-las",
-  endpointsOpen: "Aberto",
+  endpointsOpen: "Abrir",
   endpointsCached: "Mostrando a última visão salva. Reconecte ao computador para alterar.",
   endpointsNoCache: "Esta página não está em cache. Conecte ao computador para vê-la.",
   endpointsOldComputer: "A versão deste computador não permite gerenciar capacidades pelo celular.",

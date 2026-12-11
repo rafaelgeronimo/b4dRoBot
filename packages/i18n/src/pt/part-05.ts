@@ -362,7 +362,7 @@ export const part05: Partial<Record<TranslationKey, string>> = {
     "Ative habilidades ou atribua conexões no painel de capacidades para escolhê-las aqui.",
   "skillCommands.failed": "Alguns comandos não carregaram.",
   "skillCommands.use": "Use a habilidade “{name}” na tarefa a seguir:\n",
-  "folders.open": "Aberto",
+  "folders.open": "Abrir",
   "folders.groupUsedNote":
     "Pastas pertencem aos tópicos e são escolhidas no topo da conversa. Aqui estão as que este grupo já usou.",
   "folders.home": "Pasta própria do Bot",
