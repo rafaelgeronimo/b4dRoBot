@@ -1,6 +1,7 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "connectors.destination.this_computer": "Só neste computador",
   "connectors.dataCategory.requests": "Pedidos que o Bot preenche (buscas, ids, intervalos)",
   "connectors.dataCategory.written_content": "Conteúdo de escritas confirmadas",
   "connectors.dataCategory.credential": "Credencial da conta (só para entrar neste serviço)",
@@ -991,5 +992,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.test": "Testar conexão",
   "connections.drawer.testNote": "Reconecta uma vez e lê a lista de ferramentas de novo",
   "connections.drawer.enable": "Ligar",
-  "connections.drawer.addKey": "Adicionar chave",
 };

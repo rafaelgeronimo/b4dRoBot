@@ -1,6 +1,7 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connections.drawer.addKey": "Adicionar chave",
   "connections.drawer.tab.access": "Quem pode usar",
   "connections.drawer.tab.tools": "Ferramentas",
   "connections.drawer.tab.confirm": "Confirmação",
@@ -618,16 +619,74 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
   "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
   "yolo.audit.allowed": "Aprovado automaticamente",
+  "autoCheck.notice.environment": "Verificação bloqueada pelo ambiente · {command}",
+  "autoCheck.notice.environmentHint":
+    "A verificação não pôde começar normalmente. Resolva antes versões de ferramentas, dependências ou acesso a pastas; o Bot não vai ficar mudando código por causa desta falha.",
+  "autoCheck.title": "Verificação automática",
+  "autoCheck.onNote":
+    "Depois que {name} muda código, roda os comandos de verificação desta pasta (testes, checagem de tipos…); se falharem, a saída volta para {name} corrigir, até {rounds} rodadas. Os comandos passam pela aprovação normal de execução.",
+  "autoCheck.offNote": "Desligada, {name} não verifica o código depois de mudar.",
+  "autoCheck.rounds": "Rodadas de correção após falha",
   "autoCheck.rounds0": "Nenhum",
   "autoCheck.roundsN": "{count}",
+  "autoCheck.folderTitle": "Comandos de verificação da pasta desta conversa",
+  "autoCheck.menuTitle": "Comandos de verificação automática",
+  "autoCheck.folderHome": "Pasta própria de {name}",
+  "autoCheck.folderUnknown":
+    "Nenhum ainda. Na primeira vez que {name} mudar código aqui, ele propõe alguns a partir dos arquivos do projeto para você confirmar.",
+  "autoCheck.folderSkipped": "Esta pasta não é verificada automaticamente.",
+  "autoCheck.folderUnavailable": "Não é possível ler a pasta desta conversa agora.",
+  "autoCheck.noConversation":
+    "Abra uma conversa com {name} para definir os comandos desta pasta aqui.",
+  "autoCheck.shared": "Os comandos são da pasta: conversas e Bots que trabalham nela compartilham.",
   "autoCheck.edit": "Editar",
+  "autoCheck.set": "Definir comandos",
   "autoCheck.clear": "Limpar",
+  "autoCheck.skip": "Não verificar esta pasta",
   "autoCheck.save": "Salvar",
   "autoCheck.cancel": "Cancelar",
+  "autoCheck.savesOnBlur": "Salva ao sair do campo; Esc ou Cancelar descarta.",
+  "autoCheck.commandsLabel": "Comandos de verificação (um por linha, até 3)",
+  "autoCheck.commandsInvalid": "Informe de 1 a 3 comandos, um por linha, até 1000 caracteres cada.",
+  "autoCheck.failed": "Não foi possível salvar. Tente de novo.",
+  "autoCheck.notice.running": "Rodando verificação automática · {command}",
+  "autoCheck.notice.passed": "Verificação automática aprovada · {command} · {duration}",
+  "autoCheck.notice.reused":
+    "Reaproveitadas verificações já aprovadas nesta execução (entradas iguais; não rodadas de novo): {commands}",
+  "autoCheck.notice.failed":
+    "Verificação automática falhou · {command} (código {code}) · {duration}",
+  "autoCheck.notice.failedUnknown": "Verificação automática falhou · {command} · {duration}",
+  "autoCheck.notice.timeout": "Verificação automática expirou · {command} · {duration}",
+  "autoCheck.notice.blocked": "Verificação automática não rodou: {command} não foi permitido",
+  "autoCheck.notice.stopped": "Verificação automática parada · {command}",
+  "autoCheck.notice.afterFix": "após correção {round} de {max}",
+  "autoCheck.notice.followUp": "A saída voltou para {name} corrigir.",
+  "autoCheck.notice.limit":
+    "Ainda falha após {max} rodadas de correção, então parou. Dê uma olhada.",
+  "autoCheck.notice.limitNone": "A correção automática está desligada. Dê uma olhada.",
+  "autoCheck.notice.output": "Últimas {lines} linhas da saída",
   "autoCheck.notice.reason": "Motivo",
+  "autoCheck.duration.seconds": "{seconds}s",
   "autoCheck.duration.minutes": "{minutes}min {seconds}s",
+  "autoCheck.proposal.title": "Comandos de verificação sugeridos por {name}",
+  "autoCheck.proposal.folder": "Pasta: {folder}",
+  "autoCheck.proposal.intro":
+    "Salvos, rodam automaticamente após mudanças de código nesta pasta, com a aprovação normal de execução.",
+  "autoCheck.proposal.accept": "Salvar e verificar",
   "autoCheck.proposal.decline": "Não, obrigado",
+  "autoCheck.proposal.accepted":
+    "Salvo. As mudanças de código passam a ser verificadas automaticamente.",
+  "autoCheck.proposal.declined":
+    "Esta pasta não é verificada automaticamente. Dá para mudar no perfil do Bot.",
   "autoCheck.proposal.closed": "Este cartão já foi respondido.",
+  "autoCheck.audit.on": "Ligou a verificação automática",
+  "autoCheck.audit.off": "Desligou a verificação automática",
+  "autoCheck.audit.rounds": "Rodadas de correção definidas como {rounds}",
+  "autoCheck.audit.saved": "Salvou comandos de verificação de “{folder}”: {command}",
+  "autoCheck.audit.skipped": "Definiu “{folder}” para não ser verificada",
+  "autoCheck.audit.forgotten": "Limpou os comandos de verificação de “{folder}”",
+  "autoCheck.audit.declined": "Recusou os comandos sugeridos para “{folder}”",
+  "autoCheck.audit.finished": "Verificação automática (rodada {round}): {command}",
   "autoCheck.audit.passed": "Aprovado",
   "autoCheck.audit.failed": "Falhou",
   "autoCheck.audit.timeout": "Tempo esgotado",
@@ -642,14 +701,61 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "folders.readonly": "Somente leitura",
   "folders.recent": "Usados recentemente",
   "folders.asReadonly": "Adicionar como referência somente leitura",
+  "background.reason.data_dir":
+    "Iniciar o serviço em segundo plano no login não está disponível com pasta de dados separada. Use a instalação e a pasta padrão.",
+  "background.title": "Depois de sair",
+  "background.startupFailed":
+    "O b4dRoBot não conseguiu iniciar. Tente de novo; se continuar, exporte os logs e fale com o desenvolvedor.",
+  "background.startupTimeout":
+    "O serviço em segundo plano demorou demais para iniciar. Computador ocupado deixa mais lento; tente de novo.",
+  "background.startupSecurityTimeout":
+    "A verificação de segurança em segundo plano expirou. Tente de novo; se continuar, exporte os logs e fale com o desenvolvedor.",
+  "background.startupWindowsListenerUnverified":
+    "O Windows não verificou que o b4dRoBot é dono do ouvinte local do serviço. Veja se há atualização cumulativa no Windows Update e tente depois de instalar. Se continuar, envie ao desenvolvedor um trecho sem segredos dos logs abaixo e o número da compilação do Windows.\n{logsFolder}",
+  "background.startupOldVersion":
+    "Uma versão antiga do b4dRoBot ainda está rodando. Feche por completo e tente de novo.",
+  "background.startupDataFolderUnsafe":
+    "Outras contas deste computador podem mudar a pasta de dados do b4dRoBot, então o serviço não foi iniciado, por segurança. Use o local padrão (sua pasta de usuário) ou restrinja as permissões da pasta e tente de novo.",
+  "background.startupDataFolderPathTooLong":
+    "O caminho da pasta de dados é longo demais para o arquivo de conexão local (socket), então o serviço não iniciou:\n{folder}\nMova para um caminho mais curto (até {max} letras sem acento; outros caracteres ocupam mais), ou use o local padrão, e tente de novo.",
   "background.startupRetry": "Tentar de novo",
   "background.startupQuit": "Sair",
+  "background.windowsUnavailable":
+    "Fechar a janela mantém o b4dRoBot e as rotinas na bandeja. Sair por completo para tudo; agendamento independente depois de sair ainda não é suportado neste sistema.",
+  "background.exit": "Depois que você sai do b4dRoBot",
   "background.independent.stop": "Parar",
+  "background.independent.continue": "Continuar rodando os agendamentos",
+  "background.note":
+    "Só as rotinas continuam; conversas e grupos param. Sair da conta, suspender e desligar ainda as interrompem.",
+  "background.login": "Iniciar em segundo plano no login",
+  "background.loginNote":
+    "Inicia só o serviço em segundo plano quando você faz login, sem abrir janela, para o b4dRoBot abrir mais rápido; as rotinas rodam enquanto ele estiver ativo. Com Parar, sair por completo encerra o serviço até o próximo login.",
+  "background.loginDefaultTitle": "O b4dRoBot inicia em segundo plano no login",
+  "background.loginDefaultBody":
+    "Isso faz a janela abrir mais rápido e nunca a abre sozinho. Para mudar, escolha Não iniciar ou Abrir janela em Quando você entra neste computador, em Ajustes · Geral.",
+  "background.actual": "Estado real em segundo plano",
+  "background.unknown": "Estado não confirmado",
+  "background.saving": "Salvando preferências",
+  "background.uncertain": "Ainda não confirmado; atualiza em alguns segundos.",
+  "background.phase.working": "Cérebro trabalhando",
+  "background.phase.preparing": "Preparando para espera",
+  "background.phase.prepared": "Pronto para espera; desligando o cérebro",
+  "background.phase.standby": "Segundo plano em espera; cérebro encerrado",
+  "background.phase.waking": "Acordando o cérebro",
+  "background.phase.unavailable": "Estado real do cérebro indisponível",
+  "background.failed": "Não foi possível mudar o ajuste de segundo plano. Tente mais tarde.",
   "background.state.starting": "Iniciando",
   "background.state.ready": "Executando",
   "background.state.stopping": "Parando",
   "background.state.stopped": "Parado",
   "background.state.failed": "Falhou",
+  "background.state.unsupported": "Sem suporte nesta plataforma",
+  "background.reason.available": "Dá para definir o início no login",
+  "background.reason.unpackaged": "Versões de desenvolvimento não iniciam no login",
+  "background.reason.platform_unverified":
+    "Iniciar em segundo plano no login ainda não é suportado neste sistema",
+  "background.reason.manager_unavailable": "Gerenciador de serviços do usuário indisponível",
+  "background.reason.query_failed": "Não foi possível consultar o estado do serviço do usuário",
   "tray.status": "b4dRoBot · {state}",
   "tray.statusOneTask": "b4dRoBot · {state} · 1 tarefa em andamento",
   "tray.statusTasks": "b4dRoBot · {state} · {count} tarefas em andamento",
@@ -884,106 +990,4 @@ export const part03: Partial<Record<TranslationKey, string>> = {
     "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
   "channels.failure.network_unreachable":
     "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
-  "channels.failure.rate_limited":
-    "O {platform} está limitando a velocidade de envio. Normaliza sozinho.",
-  "channels.failure.taken_by_other_computer":
-    "Outro computador está conectado a este bot. Só um por vez.",
-  "channels.failure.session_expired": "A sessão expirou. Reconecte para continuar.",
-  "channels.failure.platform_unavailable":
-    "O {platform} está temporariamente indisponível. O b4dRoBot tenta de novo sozinho.",
-  "channels.failure.unsupported": "O adaptador do {platform} ainda não está ativado nesta versão.",
-  "channels.failure.secrets_unavailable":
-    "Não foi possível ler o chaveiro do sistema. Desbloqueie e tente de novo.",
-  "channels.failure.internal": "Algo deu errado na conexão. Tente de novo.",
-  "channels.retry": "Tentar de novo",
-  "channels.pairing.title": "Esperando você",
-  "channels.pairing.section": "Esperando você · {count}",
-  "channels.pairing.hint":
-    "Confira se o código é o mesmo que a pessoa recebeu no {platform} antes de permitir.",
-  "channels.pairing.detail":
-    "Código de pareamento {code} · válido por mais {minutes} minutos. Confira se é o mesmo que a pessoa recebeu.",
-  "channels.pairing.ownerNote":
-    "Pedido de dono · {platform} · todos os Bots e grupos, pode aprovar se permitido",
-  "channels.pairing.authorizedNote": "Pedido de acesso · {platform} · só o RoBot se permitido",
-  "channels.pairing.approve": "Permitir",
-  "channels.pairing.reject": "Recusar",
-  "channels.people.title": "Pessoas que acessam o RoBot",
-  "channels.people.section": "Pessoas que acessam o RoBot · {count}",
-  "channels.people.empty":
-    "Depois de conectar um app, mande uma mensagem privada ao RoBot para parear — você aparece aqui.",
-  "channels.people.owner": "Dono",
-  "channels.people.authorized": "Autorizado",
-  "channels.people.ownerNote": "Dono · {platform} · todos os Bots e grupos, pode aprovar",
-  "channels.people.authorizedNote": "Autorizado · {platform} · {scope}",
-  "channels.people.platformApp": "{platform} “{app}”",
-  "channels.people.unknownFeishu": "Usuário Feishu …{suffix}",
-  "channels.people.unknownSlack": "Usuário Slack …{suffix}",
-  "channels.people.unknownWecom": "Conta WeCom {id}",
-  "channels.people.nameHintFeishu":
-    "Para mostrar nomes, conceda “Get basic user information” no console do Feishu / Lark.",
-  "channels.people.nameHintSlack":
-    "Para mostrar nomes, conceda users:read nos ajustes do app do Slack e reinstale.",
-  "channels.people.allowed": "Acessa: {list}",
-  "channels.people.allowedPi": "Só o RoBot",
-  "channels.people.allowedAll": "Todos os Bots e grupos",
-  "channels.people.editTitle": "Editar acesso de {name}",
-  "channels.people.editHint":
-    "O RoBot é sempre acessível. Escolha outros Bots ou grupos que a pessoa pode usar; ações sensíveis ainda precisam da aprovação do dono.",
-  "channels.people.remove": "Remover pessoa",
-  "channels.groups.title": "Grupos de mensagem mapeados",
-  "channels.groups.section": "Grupos de mensagem mapeados · {count}",
-  "channels.groups.pending": "Esperando configuração",
-  "channels.groups.active": "Ativo",
-  "channels.groups.blocked": "Bloqueado",
-  "channels.groups.unmapped": "Ainda sem grupo do b4dRoBot",
-  "channels.groups.mappedTo": "Vinculado a: {name}",
-  "channels.groups.configure": "Configurar",
-  "channels.groups.editTitle": 'Configurar o grupo "{title}"',
-  "channels.groups.targetLabel": "Grupo ou Bot do b4dRoBot vinculado",
-  "channels.groups.statusLabel": "Estado do grupo",
-  "channels.groups.emptyGroups": "Nenhum grupo do b4dRoBot ainda",
-  "channels.notify.title": "Aprovações e notificações",
-  "channels.notify.approvals": "Aprovar na conversa privada",
-  "channels.notify.approvalsNote":
-    "Cartões aparecem aqui, no computador e no celular ao mesmo tempo; vale qualquer um. Só o dono pode responder. Passos que precisam de chaves, desbloqueio ou navegador só são avisados.",
-  "channels.notify.sendTo": "Enviar para",
-  "channels.notify.sendToNote": "A conversa privada usada mais recentemente pelo dono",
-  "channels.notify.sendToAuto": "Automático (a mais recente)",
-  "channels.notify.sendToNone": "Disponível depois que o dono parear",
-  "channels.notify.sendToTitle": "Onde enviar aprovações e avisos",
-  "channels.notify.sendToHint":
-    "Deixe tudo desmarcado para enviar à conversa privada mais recente do dono.",
-  "channels.notify.summaries": "Incluir um resumo curto",
-  "channels.notify.summariesHint":
-    'Desligado, os avisos dizem só coisas como "Mia: resposta pronta". Ligado, o resumo passa pelos servidores da plataforma.',
-  "channels.notify.quiet": "Horário de silêncio",
-  "channels.notify.quietNote": "Só aprovações chegam; os outros avisos são juntados depois",
-  "channels.notify.quietOff": "Desligado",
-  "channels.notify.quietTitle": "Horário de silêncio",
-  "channels.notify.quietEnable": "Ativar horário de silêncio",
-  "channels.notify.quietFrom": "De",
-  "channels.notify.quietTo": "Até",
-  "channels.notify.event.approval": "Precisa de aprovação",
-  "channels.notify.event.question": "Um Bot pergunta algo",
-  "channels.notify.event.reply_done": "Resposta pronta",
-  "channels.notify.event.run_failed": "A execução falhou",
-  "channels.notify.event.routine_done": "Rotina concluída",
-  "channels.notify.event.group_plan": "Um plano de grupo precisa de você ou terminou",
-  "channels.notify.event.background_done": "Tarefa em segundo plano concluída",
-  "channels.privacy.title": "Detalhes de privacidade",
-  "channels.privacy.body":
-    "Conexões com apps de mensagem vêm desligadas. Ligadas, este computador conecta direto aos servidores oficiais de cada plataforma — nunca pelo relay do b4dRoBot nem por terceiros. Mensagens, respostas e notificações passam pelos servidores da plataforma conforme a política de privacidade dela. Imagens e arquivos enviados a um Bot são baixados para a pasta de dados deste computador. Tokens e segredos ficam no chaveiro do sistema, e o texto das mensagens nunca é salvo no banco do canal nem no log de auditoria.",
-  "channels.profile.title": "Onde me encontrar",
-  "channels.profile.empty":
-    "Nenhum app de mensagem conectado ainda. Conecte um em Ajustes › Acesso remoto › Apps de mensagem para trocar para este Bot ou chamá-lo pelo nome.",
-  "channels.profile.connected":
-    "Disponível em {platforms}: envie /switch {name} ou escreva {name}, um espaço e a mensagem",
-  "channels.profile.alias": "Apelido no app de mensagem",
-  "channels.profile.aliasHint":
-    "Letras minúsculas, números e sublinhados (ex.: mia), usado pelo /switch e em mensagens avulsas.",
-  "channels.profile.aliasPlaceholder": "ex.: mia",
-  "channels.profile.aliasInvalid":
-    "Comece com letra minúscula, 2 a 32 caracteres usando só a-z, 0-9 e _.",
-  "channels.profile.aliasTaken": "Esse apelido já é de outro Bot ou grupo.",
-  "channels.profile.aliasClear": "Limpar",
 };

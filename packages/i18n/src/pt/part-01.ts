@@ -881,6 +881,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "draft.calendar.location": "Local",
   "draft.calendar.create": "Criar evento",
   "draft.calendar.status.sent": "Criado",
+  "draft.tool": "Ação",
   "draft.user": "Sua conta",
   "draft.bot": "Identidade do Bot",
   "draft.send": "Enviar",
@@ -949,5 +950,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connectors.destinations": "Para onde vão os dados",
   "connectors.destinationsNote":
     "O que esta conexão envia e para onde, conforme os ajustes. Só categorias; sem conteúdo, argumentos ou segredos.",
-  "connectors.destination.this_computer": "Só neste computador",
 };
