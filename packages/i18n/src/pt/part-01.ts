@@ -5,6 +5,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "linuxStartup.close": "Fechar",
   "memoryGraph.aboutYou": "Sobre você",
   "memoryGraph.type": "Tipo",
+  "memoryGraph.archive": "Arquivar",
   "memoryGraph.groupName": "Nome do grupo",
   "memoryGraph.zoom": "Zoom",
   "memoryGraph.undo": "Desfazer",
@@ -323,6 +324,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connectors.action.allow": "Permitir",
   "connectors.action.settings": "Ajustes",
   "connectors.action.connect": "Conectar",
+  "connectors.manage": "Gerenciar",
   "connectors.advanced": "Avançado",
   "profile.sendTargets": "Destinos de envio",
   "connectors.customName": "Nome",
@@ -362,6 +364,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connectors.signIn.action.retry": "Tentar de novo",
   "connectors.startFailure.advanced": "Avançado",
   "connectors.startFailure.exitCode": "Código de saída {code}",
+  "connectors.startFailure.timedOut": "Tempo esgotado",
   "knowledge.added": "Adicionado",
   "knowledge.account.name": "Nome",
   "knowledge.add": "Adicionar",
@@ -384,6 +387,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.status.ok": "Conectado",
   "connections.drawer.status.busy": "Trabalhando",
   "connections.drawer.tab.advanced": "Avançado",
+  "connections.drawer.less": "Mostrar menos",
   "connections.drawer.direct": "Permitido sem perguntar",
   "connections.drawer.settings": "Ajustes",
   "connections.drawer.settingsUndo": "Desfazer",
@@ -393,16 +397,146 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.chooseFolder": "Escolher pasta",
   "connections.drawer.clearPath": "Limpar",
   "browserDebug.title": "Diagnóstico",
+  "execution.defaultsPending": "Valores padrão preenchidos. Salve para aplicar.",
+  "execution.pause.stalledStep":
+    "A execução não continuou: bloqueada na etapa {step}, “{title}”. O acompanhamento automático parou; o trabalho incompleto foi preservado.",
+  "execution.pause.noToolExecution":
+    "A execução não continuou: nenhuma ferramenta foi chamada nesta execução.",
+  "execution.groupSettingsShared":
+    "Este grupo usa modo de execução e limites compartilhados. Mude-os nos ajustes do grupo.",
+  "execution.completedChildren": "Subtarefas concluídas",
+  "execution.groupPermissions": "Permissões do grupo",
+  "execution.groupPermissionsNote":
+    "Compartilhadas por todos os membros e tópicos de tarefa deste grupo. Itens não definidos seguem os padrões globais; os ajustes das conversas privadas dos membros são independentes. A aprovação automática do grupo vale só aqui; ações negadas e limites de segurança continuam valendo.",
+  "execution.questionTitle": "Sua decisão é necessária",
+  "execution.questionChoose": "Escolha uma opção ou escreva sua resposta",
   "execution.questionRecommended": "Recomendado",
+  "execution.questionCustom": "Tenho outra ideia",
+  "execution.questionPermissionNote":
+    "Sua escolha responde a esta pergunta; não muda permissões nem substitui uma aprovação.",
+  "execution.questionContinue": "Confirmar e continuar",
+  "execution.questionError":
+    "Um erro no serviço impediu a confirmação. O que você escreveu foi mantido. Verifique a conexão e as últimas mensagens antes de tentar de novo.",
+  "execution.questionChanged":
+    "A pergunta mudou ou chegou uma mensagem mais nova. Veja as últimas mensagens e continue na conversa.",
+  "execution.questionAlreadyAnswered":
+    "Esta pergunta já foi respondida. Veja as últimas mensagens.",
+  "execution.questionUnavailable":
+    "O tópico, membro ou execução de origem está indisponível. Continue na conversa atual.",
+  "execution.questionBusy":
+    "A conversa está tratando outro pedido. O que você escreveu foi mantido; tente de novo em instantes.",
+  "execution.questionTimeout":
+    "A confirmação expirou; não se sabe se funcionou. Veja as últimas mensagens antes de decidir tentar de novo.",
+  "execution.questionDisconnected":
+    "O serviço de conversa está indisponível. O que você escreveu foi mantido. Reconecte e veja as últimas mensagens antes de tentar de novo.",
+  "execution.questionNoModel":
+    "Nenhum modelo disponível. Verifique os ajustes de modelo deste Bot e tente de novo.",
+  "execution.questionSecrets":
+    "O cofre de segredos do sistema está indisponível. O que você escreveu foi mantido; tente depois que ele voltar.",
+  "execution.questionAnswered": "Respondido: {answer}",
+  "execution.questionSubmitting": "Enviando a escolha…",
+  "execution.taskCurrentStep": "Etapa atual",
+  "execution.checkpointDetails": "Registro de recuperação",
   "execution.checkpoint.idle": "Aguardando",
   "execution.checkpoint.dispatch": "Em andamento",
+  "execution.checkpoint.settled": "Devolvido",
+  "execution.checkpoint.interrupted": "Precisa de verificação",
+  "execution.pause.blocked":
+    "Execução pausada por um impedimento; as etapas incompletas foram mantidas.",
+  "execution.pause.needs_user": "Execução pausada: precisa da sua resposta ou ação.",
+  "execution.pause.approval":
+    "Esperando sua decisão. Este tópico está pausado; os outros estão disponíveis.",
+  "execution.pause.approvalResumed":
+    "Decisão recebida; retomado depois de {seconds} segundos de pausa.",
+  "execution.pause.review": "Pausado no repasse para revisão; as etapas restantes foram mantidas.",
+  "execution.pause.checkpoint":
+    "Chegou ao ponto de parada pedido; as etapas restantes foram mantidas.",
+  "execution.pause.no_progress":
+    "Duas tentativas de continuar não avançaram. O acompanhamento automático pausou; veja o impedimento.",
+  "execution.pause.round_limit":
+    "Esta execução atingiu o limite de continuações. As etapas incompletas foram mantidas e podem ser retomadas.",
+  "execution.pause.waiting_tasks":
+    "Esperando subtarefas. Os resultados serão conferidos e o plano continua quando permitido.",
+  "execution.pause.check_blocked":
+    "A verificação automática não passou. A execução do plano pausou; resolva o resultado da verificação primeiro.",
+  "execution.pause.review_summary":
+    "Revisão independente resumida; esta revisão não alterou arquivos.",
+  "execution.manageEntry": "Gerenciar esta entrada",
+  "execution.manage": "Gerenciar",
   "execution.skip": "Pular",
+  "execution.archiveEntry": "Arquivar",
   "execution.restoreEntry": "Restaurar",
   "execution.deleteEntry": "Apagar",
   "execution.noPlanOrTasks": "Nenhum plano ou subtarefa ainda",
+  "execution.openArchive": "Ver planos e subtarefas arquivados",
+  "execution.closeArchive": "Ocultar planos e subtarefas arquivados",
+  "execution.backToArchive": "Voltar aos arquivados",
+  "execution.noArchivedPlans": "Nenhum plano arquivado ainda.",
+  "execution.noArchivedTasks": "Nenhuma subtarefa arquivada ainda.",
+  "execution.deleteTaskHint":
+    "Apagar esta tarefa e as filhas dela? Serão ocultadas e não podem ser restauradas. Registros de execução e auditoria são mantidos.",
+  "execution.deletePlanHint":
+    "Apagar este plano? Será ocultado e não pode ser restaurado. A conversa e os registros de auditoria são mantidos.",
+  "execution.restorePlanHint": "Arquive ou apague o plano atual antes de restaurar este.",
+  "execution.collectionBusy":
+    "Este tópico ainda tem uma execução, aprovação ou limpeza em andamento. Pare e espere terminar primeiro.",
+  "execution.collectionConflict":
+    "A entrada mudou, ou já existe um plano atual. Reabra Tarefas antes de tentar de novo.",
+  "execution.collectionError":
+    "Conclusão não confirmada. Reabra Tarefas para conferir antes de tentar de novo.",
+  "execution.moreToolRecords": "Carregar mais registros de ferramentas",
+  "execution.timelineMoreTools": "Mais {count} chamadas de ferramenta",
+  "execution.timelineExpand": "Mostrar mais",
+  "execution.timelineCollapse": "Mostrar menos",
+  "execution.tasksAndBudget": "Tarefas e orçamento",
+  "execution.usage": "Uso desta vez",
+  "execution.loadError": "Detalhes da tarefa indisponíveis. Atualize e tente de novo.",
+  "execution.noUsage": "Nenhum uso registrado neste tópico ainda.",
+  "execution.usageCounts":
+    "Ferramentas {tools} · Pedidos {requests} · Filhas {children} · Ativo {seconds}s · {tokens} tokens observados",
+  "execution.usageCost":
+    "Custo conhecido USD {cost} · Pedidos sem preço {unknownCost} · Pedidos sem dados de uso {unknownUsage}",
+  "execution.nextBudget": "Limites da próxima execução",
+  "execution.budgetHint":
+    "Os novos limites valem para as execuções seguintes. As árvores de tarefas atuais mantêm os limites e o uso registrado.",
+  "execution.limitsTitle": "Limites de execução (inclui o teto de custo)",
+  "execution.topicLimitsHint":
+    "Vale para este tópico a partir da próxima execução; a que está rodando não é afetada.",
+  "execution.noCostCap": "Não definido",
+  "execution.priceUnknownHint":
+    "Com teto de custo, pedidos sem preço conhecido param antes de sair. Custo desconhecido nunca é tratado como grátis.",
+  "execution.invalidBudget": "Um valor de orçamento está fora do intervalo aceito.",
+  "execution.children": "Subtarefas",
+  "execution.refresh": "Atualizar status",
+  "execution.noTasks": "Nenhuma subtarefa ainda. Peça ao Bot para delegar trabalho independente.",
+  "execution.noTasksShort": "Nenhuma subtarefa ainda",
+  "execution.verifyRequired": "Verificação necessária",
+  "execution.older": "Carregar registros mais antigos",
+  "execution.listBound": "Até 100 registros são exibidos.",
+  "execution.taskInput": "Enviar uma atualização",
+  "execution.retryInput": "Reenviar a entrada original",
+  "execution.inputUncertain":
+    "Aceite da entrada não confirmado. Reenviar usa o mesmo ID, que é mantido ao trocar de tópico nesta janela.",
+  "execution.inputDeferred":
+    "A entrada foi salva, mas o executor não a aceitou. Reenvie a mesma ou copie depois que a tarefa terminar.",
+  "execution.append": "Enviar atualização",
   "execution.stopTask": "Parar",
+  "execution.stoppingHint": "Parando; esperando o comando atual terminar…",
+  "execution.verifySideEffects": "Conferi; pode continuar",
   "execution.resumeTask": "Continuar",
+  "execution.taskHistory": "Histórico interno de execução",
+  "execution.noHistory": "Nenhum histórico de conversa ainda.",
+  "execution.taskRequest": "Entrada da tarefa",
+  "execution.taskReply": "Resposta da execução",
+  "execution.resultTruncated": "Resumo cortado. Leia a conversa de execução.",
+  "execution.limit.activeSeconds": "Segundos ativos",
+  "execution.limit.toolCalls": "Chamadas de ferramenta",
   "execution.limit.modelRequests": "Pedidos ao modelo",
+  "execution.limit.childTasks": "Total de subtarefas",
+  "execution.limit.childConcurrency": "Subtarefas simultâneas",
+  "execution.limit.childDepth": "Profundidade das subtarefas",
+  "execution.limit.tokens": "Limite de tokens",
+  "execution.limit.costUsd": "Teto de custo (USD)",
   "execution.task.queued": "Na fila",
   "execution.task.running": "Executando",
   "execution.task.stopping": "Parando",
@@ -410,12 +544,32 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "execution.task.error": "Falhou",
   "execution.task.aborted": "Parado",
   "execution.task.interrupted": "Interrompido",
+  "execution.mode": "Modo de trabalho",
+  "execution.owner": "Dono do plano",
   "execution.unknown": "Desconhecido",
   "execution.execute": "Executar",
   "execution.plan": "Só planejar",
+  "execution.planHint":
+    "Analisa e mantém o plano sem agir. A aprovação automática não passa por cima deste limite.",
+  "execution.progress": "Plano · {done}/{total}",
+  "execution.progressRunning": "Plano · {current}/{total} em andamento",
+  "execution.stepActions": "Ações para {title}",
+  "execution.expandStep": "Mostrar etapa completa",
+  "execution.collapseStep": "Mostrar menos",
+  "execution.empty": "Nenhum plano ainda. Peça ao Bot para listar as etapas.",
+  "execution.error": "Status do plano indisponível. Tente de novo.",
+  "execution.conflict":
+    "Os ajustes ou o plano mudaram em outro lugar. Tente de novo para carregar a versão atual.",
+  "execution.pending": "A fazer",
   "execution.in_progress": "Em andamento",
   "execution.done": "Concluído",
   "execution.cancelled": "Cancelado",
+  "execution.stepStatus": "Status de {title}",
+  "execution.auditMode": "Modo de trabalho do tópico alterado",
+  "execution.auditTodo": "Plano do tópico atualizado",
+  "execution.auditPause": "Execução do plano pausada; etapas incompletas mantidas",
+  "execution.auditContinuationLimited": "Continuação automática parou depois de {used} rodadas",
+  "execution.auditTask": "Status da subtarefa mudou",
   "personalTodos.previous": "Mês anterior",
   "personalTodos.next": "Próximo mês",
   "personalTodos.today": "Hoje",
@@ -437,6 +591,59 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "agentReview.redactScreenshot": "Tarjar e exportar",
   "agentReview.status.aborted": "Parado",
   "agentReview.status.interrupted": "Interrompido",
+  "errors.managed_git_config_unsafe":
+    "O repositório tem filtros ou configurações de Git sem suporte, então a operação não pode ser concluída com segurança.",
+  "errors.managed_git_layout_unsupported": "Este formato de repositório Git ainda não é suportado.",
+  "errors.managed_git_config_unavailable":
+    "Não foi possível ler a configuração do Git com segurança. Confira se o repositório está acessível e tente de novo.",
+  "errors.managed_exclude_unsafe":
+    "Não é possível atualizar com segurança as exclusões locais do Git. Veja se .git/info/exclude tem links, mudanças simultâneas ou é grande demais.",
+  "errors.worktree_creation_missing":
+    "A criação não terminou e a pasta do espaço de trabalho sumiu. Crie um novo; o projeto original e o branch existente foram mantidos.",
+  "errors.worktree_dirty":
+    "O espaço de trabalho ou o projeto de origem tem arquivos alterados, não rastreados ou ignorados. Faça commit ou trate antes de integrar.",
+  "errors.worktree_diverged":
+    "O projeto principal tem commits mais novos que não estão neste espaço separado, então não dá para mesclar automaticamente. Sincronize ou mescle à mão primeiro.",
+  "errors.worktree_stale":
+    "A pasta, o commit ou a revisão do espaço de trabalho mudou. Confira e tente de novo.",
+  "errors.worktree_source_scope":
+    "Integre a partir do projeto original ou de um espaço vinculado a esta conversa.",
+  "errors.worktree_bound":
+    "O espaço de trabalho ainda está em uso. Desvincule e pare as tarefas relacionadas primeiro.",
+  "errors.worktree_integrated_binding_pending":
+    "O código foi mesclado na origem, mas a volta não terminou. O espaço foi mantido; pare as tarefas relacionadas e tente mesclar de novo.",
+  "errors.worktree_integrated_cleanup_pending":
+    "O código foi mesclado e a pasta de origem está ativa, mas a limpeza não terminou. Resolva referências ativas ou arquivos sem commit e tente limpar de novo.",
+  "errors.worktree_unmerged_or_dirty":
+    "O espaço tem commits não mesclados ou arquivos alterados, não rastreados ou ignorados. Ele foi mantido.",
+  "errors.managed_plan_readonly": "O modo só planejar está ativo. Mude para Executar primeiro.",
+  "errors.managed_plan_step_merge":
+    "Este é o espaço de uma etapa do plano; o b4dRoBot o mescla quando passar nas verificações.",
+  "errors.managed_permission_never":
+    "As permissões atuais negam esta operação. Confira as permissões de arquivos e comandos deste Bot.",
+  "errors.managed_invalid_operation":
+    "Operação inválida ou indisponível no momento. Confira e tente de novo.",
+  "errors.managed_path_changed": "O estado da pasta mudou. Confira antes de tentar de novo.",
+  "errors.managed_platform_unsupported":
+    "Esta operação de espaço de trabalho ainda não é suportada neste sistema.",
+  "errors.managed_resource_busy":
+    "O espaço de trabalho ou um recurso relacionado está em uso. Tente mais tarde.",
+  "errors.managed_background_running":
+    "Há um comando em segundo plano rodando nesta pasta (um servidor de prévia, por exemplo). Pare-o na conversa e tente de novo.",
+  "errors.managed_files_changed":
+    "O conteúdo ou estado dos arquivos mudou. Confira os arquivos atuais antes de tentar de novo.",
+  "errors.managed_git_unavailable":
+    "O Git não está disponível. Confira se está instalado e acessível ao app.",
+  "errors.managed_git_failed":
+    "A operação do Git não terminou. Confira o estado do repositório e tente de novo.",
+  "errors.managed_path_unavailable":
+    "Uma pasta necessária está indisponível. Confira se existe e está acessível e tente de novo.",
+  "errors.checkpoint_hardlink_unsupported":
+    "Não foi possível preparar uma restauração segura neste disco. O arquivo original continua no lugar. Confira espaço livre e acesso de escrita e tente de novo.",
+  "errors.checkpoint_cross_device":
+    "O projeto e a pasta de recuperação estão em discos diferentes, então não dá para restaurar com segurança.",
+  "errors.checkpoint_automatic_only":
+    "O checkpoint automático de arquivos ainda não está disponível para esta execução.",
   "managed.reviewAction": "Revisar",
   "managed.file.modified": "Modificado",
   "managed.file.added": "Adicionado",
@@ -518,17 +725,78 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
   "panel.chooseFolder": "Escolher pasta",
   "yolo.menu": "Mais",
+  "yolo.menuItem": "Modo de aprovação automática",
+  "yolo.menuOn": "Ligado · clique para desligar",
+  "yolo.menuOff": "Parar de pedir permissão nesta conversa",
+  "yolo.badge": "Aprovação automática · sem perguntar",
+  "yolo.badgeHint":
+    "A aprovação automática está ligada nesta conversa. Operações elegíveis rodam sem perguntar; confirmações obrigatórias e recusas continuam valendo.",
   "yolo.turnOff": "Desligar aprovação automática",
+  "yolo.confirmTitle": "Ligar o modo de aprovação automática nesta conversa?",
+  "yolo.confirmIntro":
+    "Operações elegíveis rodam sem perguntar nesta conversa. Cada conversa tem sua própria chave. Tópicos e conversas novos começam com ela desligada.",
+  "yolo.confirmGroup":
+    "Em um grupo, todos os Bots seguem as mesmas regras de aprovação automática nesta conversa, inclusive nos tópicos de tarefa.",
   "yolo.privacy":
     "Comandos elegíveis podem usar tokens de acesso atribuídos ao Bot sem perguntar de novo. Quando um Bot opera o computador, capturas de tela podem ser enviadas ao provedor do modelo escolhido.",
   "yolo.skips": "Permitido sem perguntar",
+  "yolo.skipsList":
+    "Visitar sites, enviar formulários e aprovar o primeiro uso da busca\nOperar o computador (inclusive cliques por captura de tela e ações em primeiro plano)\nMensagens externas elegíveis do Bot (Bots configurados para confirmar todo envio continuam perguntando)\nEntrar com a única conta salva, ou quando o Bot indica uma conta que corresponde a exatamente uma salva",
   "yolo.keeps": "Ainda pergunta ou bloqueia",
+  "yolo.keepsList":
+    "Ações perigosas e envios como você ainda perguntam toda vez\nFerramentas de arquivo e comandos com isolamento continuam limitando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web e comandos com isolamento continuam limitando acesso a endereços da rede local não autorizados\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nElevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.savedDirectRuns":
+    "Comandos que correspondem a uma permissão salva de execução direta podem rodar sem perguntar. Eles podem usar o acesso do usuário do computador para ler e gravar arquivos, inclusive fora das pastas de trabalho, e usar a rede.",
   "yolo.detailsSummary": "Ver regras detalhadas",
+  "yolo.details":
+    "Comandos de Docker local continuam perguntando toda vez. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome. O b4dRoBot ainda bloqueia comandos de elevação como sudo e verifica locais protegidos conhecidos antes de iniciar. Comandos com isolamento também têm limites de acesso a arquivos. O controle do computador continua bloqueando o b4dRoBot, o chaveiro, gerenciadores de senhas e terminais. O app avisa sobre permissões do sistema faltando e plataformas sem suporte.",
+  "yolo.keepsSafety":
+    "Ao operar o computador, o indicador no topo, a pausa ao mover o mouse e o atalho global de parar continuam ativos.",
+  "yolo.nothingRemembered":
+    "A aprovação automática não salva permissões novas. Desligá-la restaura as regras normais de aprovação. Toda ação liberada automaticamente é registrada.",
   "yolo.unisolated":
     "O isolamento de comandos está indisponível. Comandos que exigem isolamento são bloqueados.",
+  "yolo.scopeUnavailable":
+    "Não foi possível verificar quais comandos podem ser aprovados automaticamente. Confira se o computador que roda os comandos desta conversa está conectado e tente de novo.",
+  "yolo.scopeChanged":
+    "O que pode ser aprovado automaticamente mudou. Revise os detalhes atualizados e confirme de novo.",
   "yolo.filesOnly": "Ler e gravar arquivos nas pastas de trabalho",
   "yolo.filesAndCommands":
     "Ler e gravar arquivos nas pastas de trabalho, e comandos elegíveis, incluindo instalação de programas, comandos em segundo plano e comandos que usam a rede",
+  "yolo.filesAndCommands.windows":
+    "Ler e gravar arquivos nas pastas de trabalho, e comandos comuns cobertos pelo consentimento de execução direta",
+  "yolo.pending":
+    "Ao ligar, as aprovações pendentes são verificadas de novo e as elegíveis são liberadas.",
+  "yolo.keepsList.windows":
+    "Comandos perigosos e comandos que não podem ser analisados com segurança continuam perguntando toda vez\nAs ferramentas de arquivo do b4dRoBot continuam perguntando ou bloqueando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web continuam limitando endereços locais não autorizados. Enviar como você continua perguntando\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nComandos de elevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.details.windows":
+    "Comandos de Docker local continuam perguntando toda vez. O b4dRoBot verifica locais protegidos conhecidos, como .git, dados do b4dRoBot e pastas de credenciais, antes de iniciar. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Comandos de elevação como runas são sempre recusados. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome.",
+  "yolo.readOnly.windows":
+    "Ações de leitura suportadas (como listar ou ler arquivos) funcionam sem ligar a aprovação automática quando as permissões deixam.",
+  "yolo.windowsDisclosureTitle": "O Windows não consegue isolar comandos.",
+  "yolo.windowsDisclosure":
+    "Com seu consentimento, comandos comuns elegíveis do Windows podem rodar direto com as permissões do usuário no dispositivo. Podem ler e gravar os arquivos que esse usuário acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsAcknowledge":
+    "Concordo que comandos comuns elegíveis do Windows rodem direto com as permissões do usuário no dispositivo. Este consentimento vale para todas as conversas com aprovação automática ligada agora ou depois. Posso retirá-lo em Ajustes › Permissões.",
+  "yolo.windowsReminder":
+    "Você permitiu execução direta em todas as conversas com aprovação automática ligada. Comandos comuns elegíveis do Windows podem ler e gravar os arquivos que o usuário do dispositivo acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsWithoutConsent":
+    "O Windows não consegue isolar comandos. Este computador não concordou em executar comandos comuns direto, então com a aprovação automática ligada eles continuam perguntando toda vez até você concordar no computador, ou verificar e concordar em um cartão de aprovação no celular. Comandos de leitura suportados podem rodar direto quando as permissões deixam.",
+  "yolo.windowsConsentUnknown":
+    "Não foi possível confirmar se a execução direta automática é permitida neste Windows. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Confira o consentimento em Permissões no computador.",
+  "yolo.windowsConsentSettings": "Retirar em Permissões",
+  "yolo.nothingRemembered.windows":
+    "Desligar volta a pedir permissão normalmente nesta conversa. Você pode retirar à parte o consentimento de execução direta do Windows em Permissões. Toda ação liberada automaticamente é registrada.",
+  "yolo.audit.unisolatedOn": "Ligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.audit.unisolatedOff": "Desligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.confirm": "Ligar aprovação automática",
+  "yolo.confirmWithoutConsent": "Ligar (comandos continuam perguntando)",
+  "yolo.failed": "Não foi possível trocar a aprovação automática. Tente de novo.",
+  "yolo.stepAllowed": "Aprovado automaticamente",
+  "yolo.stepAllowedDanger": "Aprovado automaticamente · perigoso",
+  "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
+  "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
+  "yolo.audit.allowed": "Aprovado automaticamente",
   "autoCheck.rounds0": "Nenhum",
   "autoCheck.roundsN": "{count}",
   "autoCheck.edit": "Editar",
@@ -538,6 +806,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "autoCheck.notice.reason": "Motivo",
   "autoCheck.proposal.decline": "Não, obrigado",
   "autoCheck.audit.failed": "Falhou",
+  "autoCheck.audit.timeout": "Tempo esgotado",
   "autoCheck.audit.stopped": "Parado",
   "skillCommands.skills": "Habilidades",
   "skillCommands.more": "Carregar mais",
@@ -574,10 +843,23 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "media.recheckReuse": "Verificar status",
   "media.delivery.saved": "Salvo",
   "media.error.aborted": "Parado",
+  "errors.image_input_required":
+    "Imagem para imagem precisa de pelo menos uma imagem de referência.",
+  "errors.image_mode_mismatch":
+    "O modo de imagem não combina com o modelo ou os anexos de referência.",
+  "errors.image_steer_unsupported":
+    "A geração de imagem não pode ser redirecionada. Seu rascunho foi preservado.",
   "errors.image_timeout":
     "O serviço de imagem não respondeu em 5 minutos, então a espera parou. Se esta tentativa será cobrada depende do provedor.",
+  "errors.image_url_unavailable":
+    "O serviço de imagem devolveu um link que não pôde ser baixado ou não era uma imagem válida. Se esta tentativa será cobrada depende do provedor.",
   "media.groups": "Grupos",
+  "media.referenceRequired": "Imagem para imagem precisa de pelo menos uma imagem de referência.",
   "video.api.none": "Nenhum",
+  "errors.video_approval_changed":
+    "Esta cotação ou modelo não está mais disponível. Escolha outro modelo ou recuse.",
+  "attachments.playMedia": "Carregar player de {name}",
+  "attachments.mediaFailed": "Reprodução aqui indisponível. Abra o arquivo para tocar.",
   "externalAgents.retry": "Tentar de novo",
   "externalAgents.create.create": "Criar",
   "externalAgents.custom.name": "Nome",
@@ -598,12 +880,45 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "externalAgents.receipt.tokensLabel": "Tokens",
   "externalAgents.receipt.plan2": "Plano",
   "externalAgents.receipt.thoughts": "Raciocínio",
+  "errors.agent_unavailable":
+    "Este agente externo não pode iniciar agora: o programa, adaptador ou sandbox está indisponível. Veja a aba Agente no painel deste Bot.",
+  "errors.agent_external_request":
+    "Este agente externo não consegue pedir aprovação a cada ação para um contato autorizado. Escolha um Bot comum ou peça ao dono para iniciá-lo no b4dRoBot.",
+  "errors.agent_group_task_required":
+    "Este turno de grupo não tinha tarefa atribuída. Mencione o agente externo no grupo ou peça ao coordenador para dar a ele uma etapa do plano.",
+  "errors.agent_folder_required":
+    "Escolha primeiro uma pasta de trabalho para este tópico; agentes externos só trabalham nas suas pastas.",
+  "errors.agent_login_required":
+    "Este agente externo não está conectado à conta. Rode o comando de login dele em um terminal (com sua conta ou chave de API) e envie de novo.",
+  "errors.agent_unconfirmed":
+    "No Windows, confirme primeiro que ele pode rodar sem isolamento, na aba Agente do painel deste Bot.",
+  "errors.agent_auth_failed":
+    "O login ou credencial do agente externo não vale mais. Rode o comando de login dele em um terminal (como opencode auth login, codex login, claude /login ou agy) e tente de novo.",
+  "errors.agent_quota":
+    "A cota ou o limite do plano da conta do agente externo acabou. Faça upgrade, adicione crédito ou troque de conta e tente de novo.",
+  "errors.agent_rate_limited":
+    "O agente externo está sendo limitado. Tente mais tarde; este turno não será reenviado sozinho.",
+  "errors.agent_model_unavailable":
+    "O agente externo não consegue usar o modelo escolhido agora. Escolha um disponível nos ajustes dele e tente de novo.",
+  "errors.agent_failed":
+    "O agente externo parou de repente. Você pode enviar de novo; se continuar, confira se ele roda em um terminal.",
+  "errors.agent_steer_unsupported":
+    "Agentes externos não aceitam acréscimos no meio do turno; envie de novo quando terminar.",
+  "errors.adapter_network":
+    "O conector não baixou (npm inacessível). Verifique a rede ou configure um proxy em Proxy de rede nos Ajustes e tente de novo.",
+  "errors.adapter_checksum":
+    "O conector baixado falhou na verificação e foi descartado. Tente de novo.",
+  "errors.adapter_archive":
+    "Não foi possível descompactar o conector baixado e ele foi descartado. Tente de novo.",
+  "errors.adapter_unsupported":
+    "O conector deste agente ainda não suporta o sistema ou o chip deste computador.",
   "channels.status.off": "Não conectado",
   "channels.status.connecting": "Conectando",
   "channels.status.connected": "Conectado",
   "channels.connect": "Conectar",
   "channels.reconnect": "Reconectar",
   "channels.remove": "Remover",
+  "channels.manage": "Gerenciar",
   "channels.edit": "Editar",
   "channels.save": "Salvar",
   "channels.cancel": "Cancelar",
@@ -619,6 +934,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "channels.privacy.title": "Detalhes de privacidade",
   "channels.profile.aliasClear": "Limpar",
   "channels.im.picker.cancel": "Cancelar",
+  "channels.im.question.answered": "Respondido: {answer}",
   "channels.im.approval.once": "Permitir uma vez",
   "channels.im.approval.round": "Permitir nesta rodada",
   "channels.im.approval.deny": "Negar",
@@ -633,6 +949,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "routines.canDo.revokeShort": "Revogar",
   "routines.autoApprove.row.computer": "Uso do computador",
   "routines.autoApprove.cancelButton": "Agora não",
+  "routines.autoApprove.enableButton": "Ligar aprovação automática",
   "routines.autoApprove.disableButton": "Desligar aprovação automática",
   "routines.computerPreauth.example.linux": "Arquivos",
   "routines.computerPreauth.editApps": "Editar",
@@ -649,226 +966,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "settings.routines": "Rotinas",
   "settings.computer": "Uso do computador",
   "routines.title": "Rotinas",
-  "routines.emptyTitle": "Nenhuma rotina ainda",
-  "routines.more": "Carregar mais",
-  "routines.name": "Nome",
-  "routines.remove": "Remover",
-  "routines.events": "Alterações",
-  "routines.workplace": "Pasta de trabalho",
-  "routines.notify.always": "Sempre",
-  "routines.notify.never": "Nunca",
-  "routines.enabled": "Ativada",
-  "routines.missed.skip": "Pular",
-  "routines.keepAwake.always": "Sempre",
-  "routines.keepAwake.never": "Nunca",
-  "routines.resume": "Retomar todas",
-  "routines.pausedIndefinitely": "Pausadas · até você retomar",
-  "routines.status.scheduled": "Na fila",
-  "routines.status.running": "Executando",
-  "routines.status.done": "Concluído",
-  "routines.status.failed": "Falhou",
-  "routines.status.cancelled": "Parado",
-  "routines.status.missed": "Perdido",
-  "routines.reason.cron": "Agendado",
-  "routines.runNow": "Executar agora",
-  "routines.resumeRun.tag": "Retomado",
-  "routines.ledger.none": "Nenhum",
-  "routines.ledger.delivery.sent": "Enviado",
-  "routines.ledger.delivery.failed": "Falhou",
-  "routines.ledger.delivery.expired": "Expirado",
-  "routines.ledger.delivery.none": "Não enviado",
-  "routines.leave": "Descartar alterações não salvas?",
-  "routines.calendar.when": "Quando",
-  "tray.routinesPause": "Pausar rotinas",
-  "tray.routinesPauseHour": "1 hora",
-  "tray.routinesPauseMorning": "Até amanhã de manhã",
-  "tray.routinesPauseIndefinite": "Até eu retomar",
-  "tray.routinesPausedUntil": "Rotinas pausadas até {time} · Retomar",
-  "tray.routinesPaused": "Rotinas pausadas · até você retomar · Retomar",
-  "tray.routinesResume": "Retomar todas as rotinas",
-  "runtime.commandsRecheck": "Verificar de novo",
-  "runtime.continuationResume": "Continuar",
-  "group.plan.choice.continue": "Continuar com as etapas restantes",
-  "group.plan.choice.newPlan": "Começar um novo plano",
-  "group.plan.choice.fixSkipped":
-    "O reparo foi pulado, então não há nova verificação automática; {steps} mantém o veredito REPROVADO. Aceite como está e siga com as etapas restantes, ou pare o plano.",
-  "group.plan.choice.accept": "Aceitar como está",
-  "group.collaboration.scope": "Escopo",
-  "group.collaboration.fail": "Falhou",
-  "group.plan.run.running": "Em andamento",
-  "group.plan.run.passed": "Concluído",
-  "group.plan.run.cancelled": "Substituído por um novo plano",
-  "group.plan.run.stopped": "Parado",
-  "group.plan.step.running": "Executando",
-  "group.plan.step.ready": "Na fila",
-  "group.plan.step.waiting": "Aguardando",
-  "group.plan.step.blocked": "Precisa de você",
-  "group.plan.step.failed": "Falhou",
-  "group.plan.step.skipped": "Ignorado",
-  "group.plan.step.paused": "Pausado",
-  "group.plan.step.stopped": "Parado",
-  "group.plan.attempt": "tentativa {n}",
-  "group.plan.stop": "Parar plano",
-  "group.plan.stopAction": "Parar",
-  "group.details": "Perfil",
-  "group.capabilities": "Habilidades",
-  "group.topics": "Tópicos",
-  "group.permissions": "Permissões",
-  "group.topicUntitled": "Novo tópico",
-  "group.topicCurrent": "Atual",
-  "group.taskFilter.all": "Todos",
-  "group.openTasks": "Em andamento · {count}",
-  "group.taskState.running": "Em andamento",
-  "group.taskState.waiting": "Aguardando",
-  "group.taskState.paused": "Pausado",
-  "group.taskState.cancelled": "Cancelado",
-  "group.removeFolder": "Remover",
-  "group.resolveConfirmAction": "Confirmar",
-  "group.members": "Membros",
-  "group.tasks": "Tarefas",
-  "group.settings": "Ajustes",
-  "group.files": "Arquivos",
-  "group.coordinator": "Coordenador",
-  "group.name": "Nome do grupo",
-  "group.roundLimit": "Limite de rodadas automáticas",
-  "group.handoff.files": "Arquivos",
-  "group.workflow.retry": "Tentar de novo",
-  "group.workflow.skip": "Pular",
-  "group.bar.pausedLead": "Pausado",
-  "group.bar.pause": "Pausar",
-  "group.bar.continue": "Continuar",
-  "group.status.done": "Concluído",
-  "group.status.cancelled": "Cancelado",
-  "group.runQueued": "{name} · Na fila",
-  "group.resultSummary": "Resultado",
-  "group.loadingRunPreview": "Carregando…",
-  "group.memberRole": "Membro",
-  "group.memberPermissions": "Permissões",
-  "group.memberMemory": "Memória",
-  "group.permission.always": "Permitido",
-  "group.permission.ask": "Perguntar antes",
-  "group.removeMember": "Remover {name}",
-  "group.workplace": "Pasta de trabalho",
-  "group.fileParent": "Pasta acima",
-  "group.confirm": "Confirmar remoção",
-  "group.send": "Enviar",
-  "group.member": "Membro",
-  "group.brief.stepDone": "Concluído",
-  "group.brief.what": "O que fazer",
-  "group.brief.delivered": "Entregue",
-  "group.brief.openAction": "Aberto",
-  "group.brief.state.fail": "Falhou",
-  "group.plan.summary.steps": "Etapas",
-  "group.plan.stepLine.failed": "Falhou",
-  "group.plan.stepLine.running": "Executando",
-  "group.plan.stepLine.queued": "Na fila",
-  "group.plan.stepLine.waiting": "Aguardando",
-  "teams.moreMenu": "Mais",
-  "teams.members": "Membros",
-  "permissions.category.bot_management": "Gerenciar Bots e grupos",
-  "permissions.category.work_dispatch": "Atribuir trabalho a Bots e grupos",
-  "permissions.note.bot_management":
-    "Criar, instalar do catálogo, editar, arquivar ou restaurar Bots e grupos, e mudar membros de grupo",
-  "permissions.note.work_dispatch":
-    "Abrir um novo tópico marcado 'do RoBot' com uma mensagem ou tarefa e trazer o resultado de volta",
-  "permissions.piSection": "Gerenciar, atribuir, reparar e configurar · só o RoBot",
-  "permissions.piNote":
-    "O RoBot pode arquivar e restaurar Bots ou grupos. Mudanças de permissão exigem sua confirmação. O trabalho atribuído usa as permissões do próprio Bot que recebe.",
-  "approval.piRemember.bot_management":
-    "Não perguntar de novo (define 'Gerenciar Bots e grupos' do RoBot como sempre)",
-  "approval.piRemember.work_dispatch":
-    "Não perguntar de novo (define 'Atribuir trabalho' do RoBot como sempre)",
-  "approval.taskAutoApprove":
-    "Aprovar automaticamente esta tarefa (o Bot que a pegar não pergunta etapa por etapa; elevar privilégios e mudar os dados do próprio b4dRoBot continuam bloqueados; desligue quando quiser no topo do tópico da tarefa)",
-  "approval.allow": "Permitir",
-  "chat.fromPi": "De {name} · {name} enviou a seu pedido",
-  "dispatch.row.result": "Resultado",
-  "dispatch.row.summary": "Resumo",
-  "dispatch.status.working": "Trabalhando",
-  "dispatch.status.done": "Concluído",
-  "dispatch.status.failed": "Falhou",
-  "dispatch.status.stopped": "Parado",
-  "dispatch.status.waiting": "Precisa de você",
-  "permissions.category.settings_change": "Mudar ajustes",
-  "permissions.note.settings_change":
-    "Este nível vale para ajustes comuns. Ajustes de segurança sempre precisam da sua confirmação.",
-  "approval.piRemember.settings_change": "Permitir que o RoBot mude ajustes comuns da próxima vez",
-  "tool.settings_change": "Mudar ajustes",
-  "piSettings.revoked": "Revogada",
-  "piSettings.empty": "Nenhum",
-  "piSettings.access.all": "Todos os Bots e grupos",
-  "piSettings.readWrite": "Leitura e escrita",
-  "piSettings.openSettings": "Abrir Ajustes",
-  "permissions.category.pi_repair": "Verificar e reparar travamentos",
-  "permissions.note.pi_repair":
-    "Encontra aprovações, execuções, tópicos, planos, tarefas, conexões e comandos em segundo plano travados e os corrige depois que você confirmar; parar uma execução ao vivo, encerrar um plano e fechar uma tarefa sempre perguntam",
-  "approval.piRemember.pi_repair":
-    "Não perguntar de novo (define 'Verificar e reparar travamentos' do RoBot como sempre)",
-  "piHealth.kind.approval": "Aprovação",
-  "piHealth.kind.plan": "Plano",
-  "piHealth.kind.connection": "Conexão",
-  "piHealth.action.plan_accept_as_is": "Aceitar como está",
-  "builtin.cloud.checking": "Verificando…",
-  "builtin.custom.name": "Nome (opcional)",
-  "builtin.role.name": "Nome",
-  "builtin.role.norms": "Normas de trabalho",
-  "builtin.category.all": "Todos",
-  "builtin.category.general": "Geral",
-  "builtin.template.coordinator": "Coordenador",
-  "builtin.preview.groups": "Grupos",
-  "builtin.preview.create": "Criar",
-  "builtin.profile.norms": "Normas de trabalho",
-  "builtin.group.export": "Exportar este grupo",
-  "builtin.update.line.norms": "Normas de trabalho",
-  "teams.view": "Ver",
-  "teams.norms": "Normas de trabalho",
-  "activity.refresh": "Atualizar",
-  "activity.routineStarted": "Iniciado",
-  "activity.routineFinished": "Terminado",
-  "activity.routineStatus.scheduled": "Na fila",
-  "activity.routineStatus.running": "Executando",
-  "activity.routineStatus.failed": "Falhou",
-  "activity.routineStatus.cancelled": "Parado",
-  "activity.routineStatus.missed": "Perdido",
-  "activity.kind.scheduling": "Rotinas",
-  "audit.routine.created": "Rotina criada",
-  "audit.routine.updated": "Rotina atualizada",
-  "audit.result.deleted": "Apagado",
-  "audit.result.paused": "Pausado",
-  "audit.actor.user": "Você",
-  "audit.actor.system": "Sistema",
-  "audit.operation.search": "Buscar",
-  "audit.operation.send": "Enviar para fora",
-  "audit.operation.messages": "Ler mensagens",
-  "audit.result.expired": "Expirado",
-  "audit.result.cancelled": "Cancelado",
-  "audit.result.stopped": "Parado",
-  "audit.result.completed": "Concluído",
-  "audit.result.reminded": "Na fila",
-  "audit.result.queued": "Na fila",
-  "audit.result.revoked": "Revogada",
-  "audit.result.sent": "Enviado",
-  "audit.result.connected": "Conectado",
-  "audit.result.failed": "Falhou",
-  "audit.role.coordinator": "Coordenador",
-  "activity.routines": "Rotinas",
-  "activity.kind.all": "Todos",
-  "activity.kind.approval": "Aprovações",
-  "activity.kind.run": "Comandos",
-  "activity.kind.file": "Arquivos",
-  "activity.kind.send": "Enviado",
-  "activity.kind.connectors": "Plugins",
-  "activity.allowedUnknown": "Permitido",
-  "activity.waiting": "Aguardando",
-  "activity.done": "Concluído",
-  "activity.failed": "Falhou",
-  "activity.running": "Iniciado",
-  "activity.yesterday": "Ontem",
-  "activity.folder": "Pasta",
-  "activity.network": "Rede",
-  "activity.duration": "Duração",
-  "audit.origin.runner": "Executor",
-  "audit.origin.system": "Sistema",
-  "activity.kind.memory": "Memória",
-  "audit.checkpoint.skippedBadge": "Ignorado",
 };
