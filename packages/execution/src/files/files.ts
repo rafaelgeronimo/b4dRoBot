@@ -258,7 +258,9 @@ export async function createParents(path: string, context: FileContext): Promise
     context.assertCurrent?.();
     await context.confirmDispatch?.();
     context.signal.throwIfAborted();
-    await mkdir(path, { mode: 0o700 });
+    // Like a new file (see newFileMode): the umask and the parent's default ACL decide who else
+    // gets in. A hard-coded 0700 hid new folders from the tools that sync or share the parent.
+    await mkdir(path);
   }
 }
 
