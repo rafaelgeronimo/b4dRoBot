@@ -1,6 +1,82 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part04: Partial<Record<TranslationKey, string>> = {
+  "channels.disclosure.body":
+    "O que você diz ao RoBot no {platform}, as respostas e as notificações passam pelos servidores da {company}. O b4dRoBot só trata essas mensagens no seu computador. O RoBot não responde enquanto o computador dorme ou está desligado.",
+  "channels.disclosure.accept": "Entendi, continuar",
+  "channels.company.telegram": "Telegram",
+  "channels.company.feishu": "Feishu / Lark (ByteDance)",
+  "channels.company.dingtalk": "DingTalk (Alibaba)",
+  "channels.company.wecom": "WeCom (Tencent)",
+  "channels.company.slack": "Slack",
+  "channels.company.discord": "Discord",
+  "channels.wizard.title": "Conectar {platform}",
+  "channels.wizard.stepOf": "Passo {current} de {total}",
+  "channels.wizard.credentialsTitle": "Cole as credenciais",
+  "channels.wizard.credentialsNote":
+    "As credenciais ficam só no chaveiro deste computador. Nunca vão para logs nem para modelos.",
+  "channels.wizard.telegram.step1Title": "Crie um bot no Telegram",
+  "channels.wizard.telegram.step1Body":
+    "Abra o Telegram, procure @BotFather, envie /newbot e escolha um nome de exibição (como RoBot) e um usuário que termine em bot.",
+  "channels.wizard.telegram.step2Title": "Opcional: ativar tópicos e modo inline",
+  "channels.wizard.telegram.step2Body":
+    "Se quiser tópicos separados por Bot ou sugestões inline com o usuário do seu robô, ative Inline Mode e Topics no @BotFather. O /switch funciona sem eles.",
+  "channels.wizard.feishu.step1Title": "Crie um app interno no Feishu / Lark",
+  "channels.wizard.feishu.step1Body":
+    "Abra a plataforma aberta do Feishu (ou o Lark Developer Console), crie um app corporativo personalizado e ative a capacidade Bot.",
+  "channels.wizard.feishu.step2Title": "Ative conexão persistente e permissões de mensagem",
+  "channels.wizard.feishu.step2Body":
+    "Em Events & Callbacks, escolha conexão persistente e assine im.message.receive_v1. Conceda permissões de ler/enviar mensagens, de enviar e baixar imagens e arquivos e de obter informação básica de usuário (contact:user.base:readonly, para mostrar nomes), e publique uma versão.",
+  "channels.wizard.feishu.step3Title": "Opcional: adicionar um menu ao bot",
+  "channels.wizard.feishu.step3Body":
+    "Em Bot › Custom menu no console, adicione os três itens abaixo com seus Event Keys. Assine o evento de menu (application.bot.menu_v6) em Events & Callbacks e publique nova versão. Sem menu, dá para enviar “switch”, “back to RoBot” ou “commands”.",
+  "channels.wizard.feishu.menuSwitch": "Trocar de Bot",
+  "channels.wizard.feishu.menuPi": "Voltar ao RoBot",
+  "channels.wizard.feishu.menuHelp": "Comandos",
+  "channels.wizard.dingtalk.step1Title": "Crie um app corporativo no DingTalk",
+  "channels.wizard.dingtalk.step1Body":
+    "Abra a plataforma aberta do DingTalk, crie um app interno, adicione a capacidade Bot e selecione o modo Stream.",
+  "channels.wizard.dingtalk.step2Title": "Copie o AppKey e o AppSecret",
+  "channels.wizard.dingtalk.step2Body":
+    "Credentials & Basic Info mostra três valores: AgentId, AppKey e AppSecret. Copie só o AppKey e o AppSecret (Client ID e Client Secret nas páginas novas); o AgentId não é preciso. Depois publique o app.",
+  "channels.wizard.wecom.step1Title": "Crie um bot inteligente no WeCom",
+  "channels.wizard.wecom.step1Body":
+    "Abra o console de administração do WeCom, vá em Smart Bots, crie um bot e ative o modo de conexão persistente.",
+  "channels.wizard.wecom.step2Title": "Copie o Bot ID e o Secret",
+  "channels.wizard.wecom.step2Body":
+    "Copie o Bot ID e o Secret na página de detalhes. Só um computador pode se conectar a um bot por vez.",
+  "channels.wizard.slack.step1Title": "Crie um app do Slack com Socket Mode",
+  "channels.wizard.slack.step1Body":
+    "Abra api.slack.com/apps, crie um app, ative o Socket Mode e gere um App-Level Token (xapp-...) com connections:write.",
+  "channels.wizard.slack.step2Title": "Conceda permissões e instale no workspace",
+  "channels.wizard.slack.step2Body":
+    '① Em OAuth & Permissions › Bot Token Scopes adicione chat:write, im:history, app_mentions:read, files:read, files:write, users:read e commands; ② em Event Subscriptions ligue Enable Events e adicione os eventos message.im e app_mention (sem message.im, DMs não chegam); ③ em App Home marque "Allow users to send Slash commands and messages from the messages tab"; ④ em Slash Commands crie /robot e ligue Interactivity em Interactivity & Shortcuts. O Slack trata mensagens que começam com / como comandos dele, então escolha comandos com /pi. Depois instale o app (reinstale se mudar escopos ou eventos) e copie o Bot User OAuth Token (xoxb-...).',
+  "channels.wizard.discord.step1Title": "Crie um app no Discord Developer Portal",
+  "channels.wizard.discord.step1Body":
+    "Abra discord.com/developers/applications, crie um app, ligue Message Content Intent na página Bot e copie o Bot Token.",
+  "channels.wizard.discord.step2Title": "Convide o bot para seu servidor",
+  "channels.wizard.discord.step2Body":
+    "No OAuth2 URL Generator, selecione bot e applications.commands com permissões de mensagem, e abra o link para adicionar o bot.",
+  "channels.field.telegramToken": "Bot Token",
+  "channels.field.telegramTokenPlaceholder": "ex.: 123456:ABC-DEF...",
+  "channels.field.feishuAppId": "App ID",
+  "channels.field.feishuAppSecret": "App Secret",
+  "channels.field.feishuLark": "Usar o Lark internacional",
+  "channels.field.dingtalkClientId": "AppKey (Client ID)",
+  "channels.field.dingtalkClientSecret": "AppSecret (Client Secret)",
+  "channels.field.wecomBotId": "Bot ID",
+  "channels.field.wecomSecret": "Secret",
+  "channels.field.slackBotToken": "Bot Token (xoxb-)",
+  "channels.field.slackAppToken": "App-Level Token (xapp-)",
+  "channels.field.discordToken": "Bot Token",
+  "channels.failure.credentials_invalid":
+    "O ID ou o segredo está errado. Copie de novo no console da plataforma.",
+  "channels.failure.permission_missing":
+    "Falta uma permissão ao bot. Ative no console como o guia mostra e tente de novo.",
+  "channels.failure.app_not_published":
+    "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
+  "channels.failure.network_unreachable":
+    "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
   "channels.failure.rate_limited":
     "O {platform} está limitando a velocidade de envio. Normaliza sozinho.",
   "channels.failure.taken_by_other_computer":
@@ -316,6 +392,7 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "routines.ledger.delivery.none": "Não enviado",
   "routines.deleted": "Rotina apagada",
   "routines.leave": "Descartar alterações não salvas?",
+  "routines.section.what": "O que faz",
   "routines.section.run": "Como roda",
   "workspace.primary": "Principal · Leitura e escrita (sujeito aos limites de permissão)",
   "workspace.readonly": "Adicional · Somente leitura",
@@ -903,72 +980,4 @@ export const part04: Partial<Record<TranslationKey, string>> = {
     "Grupos usam mais capacidade de modelo: vários Bots podem processar cada mensagem. A maioria das tarefas só precisa de uma conversa com um Bot.",
   "group.dismissUsage": "Dispensar aviso de uso em grupo",
   "group.placeholder": "Escreva no grupo, ou @ um Bot para ele responder…",
-  "group.threadPlaceholder": "Responder nesta thread…",
-  "group.thread": "Thread da tarefa",
-  "group.replyInThread": "Responder na thread: {title}",
-  "group.threadNote":
-    "Mensagens aqui vão só para o Bot desta tarefa, sem interromper os outros membros.",
-  "group.hello": "Este é {name}",
-  "group.empty": "Diga ao coordenador o que fazer, ou mencione um membro para ele responder.",
-  "group.taskEmpty": "Nenhuma tarefa atribuída ainda",
-  "group.taskCount": "Atribuições · {count} tarefas carregadas",
-  "group.taskProgress": "{done} / {count} concluídas",
-  "group.status.open": "Não concluída",
-  "group.status.done": "Concluído",
-  "group.status.cancelled": "Cancelado",
-  "group.moreTasks": "Carregar mais tarefas",
-  "group.runQueued": "{name} · Na fila",
-  "group.runRunning": "{name} · Respondendo",
-  "group.runTask": "{name} · Trabalhando em uma tarefa",
-  "group.viewThread": "Ver thread",
-  "group.viewThreadMore": "Ver thread ›",
-  "group.mentionHeading": "Escolha um Bot para @",
-  "group.collaborationThread": "Thread da tarefa · com {target}",
-  "group.threadHeading": "Thread da tarefa · {title}",
-  "group.threadHeadingPlain": "Thread da tarefa",
-  "group.taskError": "A execução falhou · Não concluída",
-  "group.markDone": "Marcar como concluída",
-  "group.cancelTask": "Cancelar tarefa",
-  "group.markDoneNamed": "Marcar como concluída: {title}",
-  "group.cancelTaskNamed": "Cancelar tarefa: {title}",
-  "group.resolveConfirm":
-    "Confirmar o encerramento de “{title}”? Isso para o trabalho em andamento desta tarefa.",
-  "group.resultSummary": "Resultado",
-  "group.cancelReason": "Motivo do cancelamento",
-  "group.completedSummary": "“{title}” está concluída",
-  "group.cancelledSummary": "Usuário cancelou “{title}”",
-  "group.existingReply": "Resposta existente do membro",
-  "group.newResult": "Nenhuma resposta selecionada; use a nota acima",
-  "group.resultHelp":
-    "Selecionar uma resposta existente a vincula sem publicar de novo. Mostra as últimas 50 mensagens do grupo.",
-  "group.stopRun": "Parar esta execução de {name}",
-  "group.stopFailed": "Esta execução ainda está parando. Atualize de novo em instantes.",
-  "group.sendBusy":
-    "Outra mensagem está sendo preparada, ou a fila está cheia. Tente em instantes.",
-  "group.uncertain":
-    "Esta mensagem pode ter sido enviada. Veja o histórico para não enviar duas vezes; reabra a conversa para continuar.",
-  "group.loadingRunPreview": "Carregando…",
-  "group.plan.registered": "Plano “{name}” registrado; agendando etapas.",
-  "group.plan.handedToProgram": "Plano enviado; acompanhe no cartão dele",
-  "group.partialRuns":
-    "Registros de execuções antigas não estão todos carregados. Não dá para confirmar que todas as execuções em segundo plano terminaram.",
-  "group.loadError":
-    "Não foi possível carregar as informações ou o estado do grupo. Tente de novo.",
-  "group.deleted":
-    "O grupo ou a tarefa está indisponível. Volte ao grupo ou escolha outra conversa.",
-  "group.addMember": "Adicionar membro",
-  "group.membersNote":
-    "Selecione um membro para ver o resumo. Gerencie as habilidades do grupo em Habilidades; as conversas privadas dos membros não mudam.",
-  "group.memberRole": "Membro",
-  "group.openMember": "Ver o resumo de {name}",
-  "group.backMembers": "‹ Membros",
-  "group.chooseMember": "Escolha um Bot para entrar",
-  "group.noCandidates": "Nenhum Bot disponível para entrar",
-  "group.loadMemberOptions": "Carregar mais Bots para escolher",
-  "group.join": "Entrar",
-  "group.memberUnavailable":
-    "Este membro foi removido, apagado ou arquivado. Voltando à lista de membros.",
-  "group.memberNoModel": "Nenhum modelo configurado",
-  "group.overviewUnknown": "Não confirmado",
-  "group.overviewFailed": "Algumas informações do resumo não carregaram. Tente de novo.",
 };

@@ -1,6 +1,9 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "connectors.destinations": "Para onde vão os dados",
+  "connectors.destinationsNote":
+    "O que esta conexão envia e para onde, conforme os ajustes. Só categorias; sem conteúdo, argumentos ou segredos.",
   "connectors.destination.this_computer": "Só neste computador",
   "connectors.dataCategory.requests": "Pedidos que o Bot preenche (buscas, ids, intervalos)",
   "connectors.dataCategory.written_content": "Conteúdo de escritas confirmadas",
@@ -709,6 +712,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "knowledge.category": "Conhecimento",
   "knowledge.added": "Adicionado",
   "knowledge.account.name": "Nome",
+  "knowledge.account.email": "E-mail",
   "knowledge.add": "Adicionar",
   "knowledge.add.notion": "Notion",
   "knowledge.add.pickBots": "Quem pode usar",
@@ -989,7 +993,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.keyMissing": "Falta a chave",
   "connections.drawer.lastUsed": "Usado {time}",
   "connections.drawer.neverUsed": "Ainda não usado",
-  "connections.drawer.test": "Testar conexão",
-  "connections.drawer.testNote": "Reconecta uma vez e lê a lista de ferramentas de novo",
-  "connections.drawer.enable": "Ligar",
 };

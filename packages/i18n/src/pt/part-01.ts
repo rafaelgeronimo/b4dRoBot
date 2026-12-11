@@ -5,6 +5,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "linuxStartup.close": "Fechar",
   "memoryGraph.all": "Todos os Bots",
   "memoryGraph.aboutYou": "Sobre você",
+  "memoryGraph.revision": "Revisão",
   "memoryGraph.type": "Tipo",
   "memoryGraph.archive": "Arquivar",
   "memoryGraph.rename": "Renomear grupo",
@@ -790,6 +791,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
     "Nada é enviado automaticamente. Remova chaves e dados privados antes de publicar. Os logs exportados têm dados ocultados e não contêm texto de conversas nem conteúdo de arquivos.",
   "appMenu.copyFeedback": "Copiar relato",
   "appMenu.copied": "Copiado. Nada foi enviado.",
+  "office.render.page": "Página {page}",
   "office.open": "Aberto",
   "preview.title": "Pré-visualizar",
   "preview.zoom": "Zoom",
@@ -947,7 +949,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connectors.useReason.draft_unknown": "Resultado desconhecido; confira no serviço",
   "connectors.use.receipt": "Ver recibo",
   "connectors.use.hideReceipt": "Ocultar recibo",
-  "connectors.destinations": "Para onde vão os dados",
-  "connectors.destinationsNote":
-    "O que esta conexão envia e para onde, conforme os ajustes. Só categorias; sem conteúdo, argumentos ou segredos.",
 };

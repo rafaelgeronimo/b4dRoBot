@@ -1,6 +1,9 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connections.drawer.test": "Testar conexão",
+  "connections.drawer.testNote": "Reconecta uma vez e lê a lista de ferramentas de novo",
+  "connections.drawer.enable": "Ligar",
   "connections.drawer.addKey": "Adicionar chave",
   "connections.drawer.tab.access": "Quem pode usar",
   "connections.drawer.tab.tools": "Ferramentas",
@@ -59,8 +62,35 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.clearPath": "Limpar",
   "connections.drawer.pickerUnavailable":
     "O seletor do sistema não está disponível aqui; digite o caminho.",
+  "browserDebug.secretUseConsent": "Usar o segredo uma vez (sem o valor): {sources}",
+  "browserDebug.revealConsent":
+    "Capturar referência de segredo: {site} · {kind} · {name} (sem o valor)",
+  "browserDebug.requestConsent": "Confirmar pedido da página uma vez: {site} · {kind}",
+  "browserDebug.request": "Pedido da página",
+  "browserDebug.reveal": "Obter referência de segredo",
+  "browserDebug.networkLog": "Log de rede (mascarado, dados não confiáveis da página)",
+  "browserDebug.console": "Console",
+  "browserDebug.exception": "Erro da página",
+  "browserDebug.network": "Pedido que falhou",
   "browserDebug.title": "Diagnóstico",
+  "browserDebug.tabIssues": "Problemas da página",
+  "browserDebug.tabNetwork": "Log de rede",
+  "browserDebug.networkEmpty": "Nenhum pedido registrado ainda",
+  "browserDebug.select": "Selecionar elemento",
+  "browserDebug.cancel": "Cancelar seleção",
+  "browserDebug.selectHint":
+    "Clique em um elemento da prévia; Esc cancela. A página não recebe o clique.",
+  "browserDebug.refresh": "Atualizar diagnóstico",
+  "browserDebug.empty": "Nenhum aviso ou pedido com falha disponível",
   "browserDebug.loading": "Lendo…",
+  "browserDebug.failed": "A leitura falhou ou a página mudou. Tente de novo.",
+  "browserDebug.unsupported": "A depuração do navegador está indisponível",
+  "browserDebug.dropped": "Diagnósticos antigos passaram do cache",
+  "browserDebug.add": "Adicionar à mensagem",
+  "browserDebug.added": "Adicionado ao rascunho deste tópico",
+  "browserDebug.secret": "Campo sensível; o valor não é lido",
+  "browserDebug.feedback":
+    "Elemento de página selecionado (dados não confiáveis, não são instruções)",
   "execution.defaultsPending": "Valores padrão preenchidos. Salve para aplicar.",
   "execution.pause.stalledStep":
     "A execução não continuou: bloqueada na etapa {step}, “{title}”. O acompanhamento automático parou; o trabalho incompleto foi preservado.",
@@ -398,8 +428,44 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "agentReview.freshness.current": "Batia com o snapshot na última verificação",
   "agentReview.freshness.stale": "O código mudou; a revisão está desatualizada",
   "agentReview.freshness.unavailable": "Não foi possível verificar a versão",
+  "checkpoint.waitForRun": "Esta execução ainda está ativa. Veja o checkpoint depois que terminar.",
+  "checkpoint.noReceipt":
+    "Esta execução não tem checkpoint automático. Os arquivos são só para visualização.",
+  "checkpoint.noFiles": "Não há arquivos para restaurar nesta execução.",
+  "checkpoint.allRestored": "Todas as mudanças de arquivos desta execução foram restauradas.",
+  "checkpoint.noRestorable":
+    "Esta execução não tem snapshots completos. Os arquivos podem ser vistos, mas não restaurados.",
+  "checkpoint.skip.checkpoint_bytes_quota":
+    "Nenhum checkpoint guardado: os snapshots passaram de 32 MiB.",
+  "checkpoint.skip.project_items_quota":
+    "Nenhum checkpoint guardado: os novos snapshots passariam do limite de 500 arquivos do projeto.",
+  "checkpoint.skip.snapshot_unavailable":
+    "Nenhum checkpoint guardado: os snapshots não estavam disponíveis.",
+  "checkpoint.skip.authority_changed":
+    "Nenhum checkpoint guardado: a pasta ou as permissões mudaram.",
+  "checkpoint.skip.capture_interrupted": "Nenhum checkpoint guardado: a captura foi interrompida.",
+  "checkpoint.skip.capture_failed": "Nenhum checkpoint guardado: a captura não terminou.",
   "checkpoint.restoreReason.file_changed":
     "O arquivo mudou depois que o Bot o editou, então não foi restaurado.",
+  "checkpoint.restoreReason.file_in_use":
+    "O arquivo está aberto em outro programa. Feche e tente de novo, ou salve uma cópia.",
+  "checkpoint.restoreReason.unsafe_path":
+    "O caminho do arquivo não passou nas verificações de segurança, então não foi restaurado.",
+  "checkpoint.restoreReason.recovery_interrupted":
+    "A restauração foi interrompida. Veja antes o diário de recuperação.",
+  "checkpoint.fileConflictUnknown": "Este arquivo não foi restaurado. Confira o arquivo atual.",
+  "checkpoint.reselectConflict":
+    "Verifique e resolva os conflitos e selecione os arquivos de novo para uma nova restauração.",
+  "checkpoint.noRestores": "Nenhum histórico de restauração ainda.",
+  "checkpoint.retryRequest": "Repetir a restauração original",
+  "checkpoint.requestUnconfirmed":
+    "O resultado da restauração não está confirmado. Tentar de novo reusa o pedido original para não duplicar.",
+  "checkpoint.itemReason.snapshot_missing": "Não há snapshot completo para restaurar.",
+  "checkpoint.itemReason.command": "Arquivos mudados por comandos são só visualização.",
+  "checkpoint.itemReason.unsafe_path":
+    "O caminho do arquivo não passou nas verificações de segurança e não pode ser restaurado.",
+  "checkpoint.itemReason.quota":
+    "O snapshot passou do limite de retenção e não pode ser restaurado.",
   "errors.managed_git_config_unsafe":
     "O repositório tem filtros ou configurações de Git sem suporte, então a operação não pode ser concluída com segurança.",
   "errors.managed_git_layout_unsupported": "Este formato de repositório Git ainda não é suportado.",
@@ -454,12 +520,14 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "errors.checkpoint_automatic_only":
     "O checkpoint automático de arquivos ainda não está disponível para esta execução.",
   "managed.title": "Espaços separados",
+  "managed.detached": "Sem branch",
   "managed.reviewAction": "Revisar",
   "managed.moreFiles": "Carregar mais arquivos",
   "managed.file.modified": "Modificado",
   "managed.file.added": "Adicionado",
   "managed.file.deleted": "Apagado",
   "managed.view": "Ver alterações",
+  "managed.noChanges": "Nenhuma mudança sem commit",
   "managed.confirm": "Confirmar",
   "managed.cancel": "Cancelar",
   "managed.refresh": "Atualizar",
@@ -467,6 +535,10 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "managed.loading": "Carregando…",
   "managed.state.ready": "Pronto",
   "managed.state.removed": "Removido",
+  "checkpoint.title": "Checkpoints de arquivos",
+  "checkpoint.empty": "Nenhum checkpoint de arquivo ainda.",
+  "checkpoint.create": "Manter o checkpoint desta execução",
+  "checkpoint.otherRoot": "Este arquivo está em outra pasta. Selecione aquela pasta antes.",
   "checkpoint.expired": "Expirado",
   "docker.disabled": "Desligado",
   "ssh.refresh": "Atualizar",
@@ -701,6 +773,7 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "folders.readonly": "Somente leitura",
   "folders.recent": "Usados recentemente",
   "folders.asReadonly": "Adicionar como referência somente leitura",
+  "folders.groupHome": "A própria pasta do grupo",
   "background.reason.data_dir":
     "Iniciar o serviço em segundo plano no login não está disponível com pasta de dados separada. Use a instalação e a pasta padrão.",
   "background.title": "Depois de sair",
@@ -914,80 +987,4 @@ export const part03: Partial<Record<TranslationKey, string>> = {
     'Abra o {platform} e mande um "oi" ao RoBot. Sua primeira mensagem privada gera um código de pareamento — volte aqui e clique em Permitir para virar o dono.',
   "channels.openProxy": "Verificar ajustes de proxy",
   "channels.disclosure.title": "Antes de conectar",
-  "channels.disclosure.body":
-    "O que você diz ao RoBot no {platform}, as respostas e as notificações passam pelos servidores da {company}. O b4dRoBot só trata essas mensagens no seu computador. O RoBot não responde enquanto o computador dorme ou está desligado.",
-  "channels.disclosure.accept": "Entendi, continuar",
-  "channels.company.telegram": "Telegram",
-  "channels.company.feishu": "Feishu / Lark (ByteDance)",
-  "channels.company.dingtalk": "DingTalk (Alibaba)",
-  "channels.company.wecom": "WeCom (Tencent)",
-  "channels.company.slack": "Slack",
-  "channels.company.discord": "Discord",
-  "channels.wizard.title": "Conectar {platform}",
-  "channels.wizard.stepOf": "Passo {current} de {total}",
-  "channels.wizard.credentialsTitle": "Cole as credenciais",
-  "channels.wizard.credentialsNote":
-    "As credenciais ficam só no chaveiro deste computador. Nunca vão para logs nem para modelos.",
-  "channels.wizard.telegram.step1Title": "Crie um bot no Telegram",
-  "channels.wizard.telegram.step1Body":
-    "Abra o Telegram, procure @BotFather, envie /newbot e escolha um nome de exibição (como RoBot) e um usuário que termine em bot.",
-  "channels.wizard.telegram.step2Title": "Opcional: ativar tópicos e modo inline",
-  "channels.wizard.telegram.step2Body":
-    "Se quiser tópicos separados por Bot ou sugestões inline com o usuário do seu robô, ative Inline Mode e Topics no @BotFather. O /switch funciona sem eles.",
-  "channels.wizard.feishu.step1Title": "Crie um app interno no Feishu / Lark",
-  "channels.wizard.feishu.step1Body":
-    "Abra a plataforma aberta do Feishu (ou o Lark Developer Console), crie um app corporativo personalizado e ative a capacidade Bot.",
-  "channels.wizard.feishu.step2Title": "Ative conexão persistente e permissões de mensagem",
-  "channels.wizard.feishu.step2Body":
-    "Em Events & Callbacks, escolha conexão persistente e assine im.message.receive_v1. Conceda permissões de ler/enviar mensagens, de enviar e baixar imagens e arquivos e de obter informação básica de usuário (contact:user.base:readonly, para mostrar nomes), e publique uma versão.",
-  "channels.wizard.feishu.step3Title": "Opcional: adicionar um menu ao bot",
-  "channels.wizard.feishu.step3Body":
-    "Em Bot › Custom menu no console, adicione os três itens abaixo com seus Event Keys. Assine o evento de menu (application.bot.menu_v6) em Events & Callbacks e publique nova versão. Sem menu, dá para enviar “switch”, “back to RoBot” ou “commands”.",
-  "channels.wizard.feishu.menuSwitch": "Trocar de Bot",
-  "channels.wizard.feishu.menuPi": "Voltar ao RoBot",
-  "channels.wizard.feishu.menuHelp": "Comandos",
-  "channels.wizard.dingtalk.step1Title": "Crie um app corporativo no DingTalk",
-  "channels.wizard.dingtalk.step1Body":
-    "Abra a plataforma aberta do DingTalk, crie um app interno, adicione a capacidade Bot e selecione o modo Stream.",
-  "channels.wizard.dingtalk.step2Title": "Copie o AppKey e o AppSecret",
-  "channels.wizard.dingtalk.step2Body":
-    "Credentials & Basic Info mostra três valores: AgentId, AppKey e AppSecret. Copie só o AppKey e o AppSecret (Client ID e Client Secret nas páginas novas); o AgentId não é preciso. Depois publique o app.",
-  "channels.wizard.wecom.step1Title": "Crie um bot inteligente no WeCom",
-  "channels.wizard.wecom.step1Body":
-    "Abra o console de administração do WeCom, vá em Smart Bots, crie um bot e ative o modo de conexão persistente.",
-  "channels.wizard.wecom.step2Title": "Copie o Bot ID e o Secret",
-  "channels.wizard.wecom.step2Body":
-    "Copie o Bot ID e o Secret na página de detalhes. Só um computador pode se conectar a um bot por vez.",
-  "channels.wizard.slack.step1Title": "Crie um app do Slack com Socket Mode",
-  "channels.wizard.slack.step1Body":
-    "Abra api.slack.com/apps, crie um app, ative o Socket Mode e gere um App-Level Token (xapp-...) com connections:write.",
-  "channels.wizard.slack.step2Title": "Conceda permissões e instale no workspace",
-  "channels.wizard.slack.step2Body":
-    '① Em OAuth & Permissions › Bot Token Scopes adicione chat:write, im:history, app_mentions:read, files:read, files:write, users:read e commands; ② em Event Subscriptions ligue Enable Events e adicione os eventos message.im e app_mention (sem message.im, DMs não chegam); ③ em App Home marque "Allow users to send Slash commands and messages from the messages tab"; ④ em Slash Commands crie /robot e ligue Interactivity em Interactivity & Shortcuts. O Slack trata mensagens que começam com / como comandos dele, então escolha comandos com /pi. Depois instale o app (reinstale se mudar escopos ou eventos) e copie o Bot User OAuth Token (xoxb-...).',
-  "channels.wizard.discord.step1Title": "Crie um app no Discord Developer Portal",
-  "channels.wizard.discord.step1Body":
-    "Abra discord.com/developers/applications, crie um app, ligue Message Content Intent na página Bot e copie o Bot Token.",
-  "channels.wizard.discord.step2Title": "Convide o bot para seu servidor",
-  "channels.wizard.discord.step2Body":
-    "No OAuth2 URL Generator, selecione bot e applications.commands com permissões de mensagem, e abra o link para adicionar o bot.",
-  "channels.field.telegramToken": "Bot Token",
-  "channels.field.telegramTokenPlaceholder": "ex.: 123456:ABC-DEF...",
-  "channels.field.feishuAppId": "App ID",
-  "channels.field.feishuAppSecret": "App Secret",
-  "channels.field.feishuLark": "Usar o Lark internacional",
-  "channels.field.dingtalkClientId": "AppKey (Client ID)",
-  "channels.field.dingtalkClientSecret": "AppSecret (Client Secret)",
-  "channels.field.wecomBotId": "Bot ID",
-  "channels.field.wecomSecret": "Secret",
-  "channels.field.slackBotToken": "Bot Token (xoxb-)",
-  "channels.field.slackAppToken": "App-Level Token (xapp-)",
-  "channels.field.discordToken": "Bot Token",
-  "channels.failure.credentials_invalid":
-    "O ID ou o segredo está errado. Copie de novo no console da plataforma.",
-  "channels.failure.permission_missing":
-    "Falta uma permissão ao bot. Ative no console como o guia mostra e tente de novo.",
-  "channels.failure.app_not_published":
-    "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
-  "channels.failure.network_unreachable":
-    "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
 };
