@@ -1,6 +1,451 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part08: Partial<Record<TranslationKey, string>> = {
+  "nextReply.plan":
+    "Revise este plano em busca de lacunas, riscos e critérios de aceite sem começar a executar.",
+  "nextReply.continue":
+    "Continue os itens incompletos já autorizados do plano. Explique antes qualquer autorização adicional necessária.",
+  "nextReply.image": "Ajuste esta imagem assim:",
+  "chat.quote": "Citar",
+  "chat.revealImage": "Mostrar na pasta",
+  "chat.attachmentOverflow": "Mais {count} arquivos não foram anexados. Estão em {folder}",
+  "chat.copyImage": "Copiar imagem",
+  "chat.copyingImage": "Copiando imagem…",
+  "chat.revealingImage": "Abrindo…",
+  "chat.revealImageFailed": "Não foi possível localizar o arquivo da imagem. Tente de novo.",
+  "chat.quoting": "Respondendo a uma mensagem",
+  "chat.cancelQuote": "Cancelar citação",
+  "chat.quoteImage": "Imagem",
+  "chat.quoteAttachment": "Anexo",
+  "chat.quoteImages": "{count} imagens",
+  "chat.quoteUnavailable":
+    "A mensagem citada não está disponível. Cancele a citação e escolha de novo.",
+  "errors.budget_exhausted":
+    "Esta execução atingiu o orçamento e parou. Revise o uso e as subtarefas antes de continuar.",
+  "errors.repeated_operation":
+    "A mesma etapa se repetiu vezes demais, então a execução parou. Veja se as últimas etapas estão travadas.",
+  "errors.computer_stalled":
+    "A operação no computador não avançou e parou. Confira a última etapa que falhou, a janela e o foco antes de continuar.",
+  "chat.readingWindow": "Lendo o conteúdo da janela",
+  "chat.startingAgent": "Iniciando {name}… ({seconds} s)",
+  "errors.task_unavailable":
+    "A subtarefa ou a conversa de origem mudou. Atualize o status antes de continuar.",
+  "errors.task_workplace_changed":
+    "A pasta de trabalho da subtarefa não é mais a mesma (movida, substituída ou sem como confirmar), então ela não rodou. Confira a pasta e despache de novo.",
+  "chat.sendOptions": "Opções de envio",
+  "chat.addition.steer": "Acrescentar à tarefa atual",
+  "chat.addition.followUp": "Tratar depois da tarefa atual",
+  "chat.additionHint.steer":
+    "Entra num ponto seguro depois da etapa atual; sem interrupção imediata nem tarefa separada.",
+  "chat.additionHint.followUp":
+    "Tratada na mesma tarefa depois que a resposta e as ferramentas terminarem.",
+  "chat.additionWaiting":
+    "Trate a aprovação primeiro; esta mensagem será enviada como um novo pedido depois.",
+  "chat.runQueued": "{name} · Na fila",
+  "chat.additionState.queued": "Esperando entrar na tarefa atual",
+  "chat.additionState.queuedFollowUp": "Esperando a tarefa atual terminar",
+  "chat.addition.switchToFollowUp": "Tratar depois da tarefa",
+  "chat.addition.switchToSteer": "Acrescentar à tarefa agora",
+  "chat.addition.switchLate": "Já entrou na tarefa; tarde demais para trocar",
+  "chat.additionState.unsent": "A tarefa parou antes de isto ser acrescentado",
+  "chat.addition.restore": "Devolvida à caixa de mensagem",
+  "chat.addition.restored": "Devolvida à caixa de mensagem",
+  "chat.addition.waitModel": "o modelo está terminando a saída atual",
+  "chat.addition.waitTool": "a ferramenta atual ainda está rodando",
+  "chat.addition.waitStep": "a etapa atual está terminando",
+  "chat.addition.waited": "esperou {seconds} s",
+  "chat.addition.waitedMinutes": "esperou {minutes} min",
+  "chat.addition.waitingFor": "{state} ({reason}, {waited})",
+  "chat.addition.waitingOnly": "{state} ({waited})",
+  "chat.additionState.received": "Entregue; o processamento ainda não foi confirmado",
+  "chat.additionState.processed": "Mensagem acrescentada processada",
+  "chat.additionState.interrupted":
+    "Processamento não confirmado; revise os resultados antes de enviar de novo",
+  "chat.appendUnavailable":
+    "A sessão terminou, está se preparando ou espera aprovação. Seu rascunho foi mantido; revise e tente de novo.",
+  "chat.appendFull":
+    "Esta execução atingiu o limite de mensagens acrescentadas. Espere terminar; seu rascunho foi mantido.",
+  "chat.appendDuplicate":
+    "Um acréscimo com o mesmo texto ainda está esperando; não foi enviado duas vezes. Espere ou mude o texto. Seu rascunho e anexos foram mantidos.",
+  "chat.appendConfirm": "Verificar mensagem acrescentada",
+  "chat.appendUncertain":
+    "Aceite não confirmado. O envio fica pausado até você conferir o resultado; seu rascunho foi mantido.",
+  "chat.groupAdditionUnsupported":
+    "Mensagens de grupo usam a fila de vários Bots já existente. Acrescentar ou dar seguimento a uma sessão ao vivo não é suportado aqui.",
+  "chat.compacting": "Organizando o contexto…",
+  "chat.compactNow": "Organizar agora",
+  "chat.compactMenu": "Organizar contexto",
+  "chat.compactNewTopic": "Novo tópico com resumo",
+  "chat.compactCancel": "Parar de organizar",
+  "chat.compactDone": "Contexto organizado.",
+  "chat.compactMechanical":
+    "Resumo do modelo indisponível. Um checkpoint mecânico foi mantido; os detalhes omitidos precisam ser conferidos.",
+  "chat.compactFailed": "Não foi possível organizar o contexto. Tente mais tarde.",
+  "chat.contextHint": "O novo modelo tem contexto menor. Organize este tópico primeiro.",
+  "chat.contextHintDismiss": "Agora não",
+  "chat.compactNothing": "Este tópico ainda não tem contexto para organizar.",
+  "chat.reconnecting":
+    "Conexão ou serviço do modelo temporariamente indisponível. Tentando de novo ({attempt}/{maxAttempts}); você pode parar a qualquer momento…",
+  "errors.compaction_failed":
+    "A organização automática do contexto falhou; nenhum resumo foi salvo. Tente de novo ou troque de modelo para continuar este tópico.",
+  "errors.compaction_timeout":
+    "A organização do contexto demorou demais. As mensagens e o resumo anterior foram preservados. Tente mais tarde.",
+  "errors.context_overflow":
+    "Este contexto não pode ser organizado com segurança pelo modelo atual. Troque para um com janela de contexto maior ou comece um novo tópico.",
+  "errors.session_event_handler_failed":
+    "Ocorreu um erro interno ao processar a resposta do modelo. Exporte os logs e fale com o desenvolvedor.",
+  "errors.repeated_tool_failure":
+    "A mesma chamada de ferramenta falhou 3 vezes, então a execução parou. Veja o erro antes de tentar de novo.",
+  "errors.session_unavailable":
+    "A sessão anterior do modelo desta conversa não está na pasta de dados atual (pode ter sido movida ou restaurada), então não dá para continuar. Suas mensagens estão salvas; comece um novo tópico.",
+  "errors.context_too_large":
+    "Falta contexto: as informações do grupo ou a conversa deste turno são maiores que a janela do modelo, então nada foi enviado. Escolha um modelo com janela maior, comece um novo tópico ou tente mais tarde.",
+  "errors.context_unavailable":
+    "Não foi possível preparar as informações de referência deste turno (membros, tarefas ou ajustes acabaram de mudar), então nada foi enviado. Tente de novo.",
+  "errors.group_workspace_unavailable":
+    "O espaço de tarefa paralela está indisponível. Confira a pasta do grupo, as permissões e o status. O trabalho existente foi mantido.",
+  "errors.group_workspace_unsupported":
+    "Espaços de tarefas paralelas ainda não são suportados nesta plataforma. Nada rodou na pasta compartilhada.",
+  "errors.tool_catalog_changed":
+    "A definição ou disponibilidade das ferramentas mudou; esta execução parou. Tente de novo com as ferramentas atuais. O trabalho existente foi preservado.",
+  "errors.workplace_unavailable":
+    "Esta pasta não existe ou não pode ser acessada. Vincule-a de novo.",
+  "errors.topic_busy":
+    "O grupo ainda tem uma tarefa, comando em segundo plano ou confirmação pendente, então um novo tópico não pode começar. Termine ou pare no tópico atual e envie.",
+  "errors.runner_offline":
+    "Esta pasta de trabalho está em um destino de execução offline. Espere reconectar ou mova a pasta para este computador.",
+  "errors.runner_update_required":
+    "Este destino de execução é antigo demais para tarefas paralelas de grupo em espaços separados. Atualize e tente de novo; nada rodou na pasta compartilhada.",
+  "errors.runner_revoked":
+    "Este destino de execução foi revogado, então seus arquivos e comandos estão indisponíveis. Pareie de novo em Conexões.",
+  "errors.runner_disconnected":
+    "A conexão com o destino de execução caiu no meio da operação e o resultado é desconhecido. Confira se está online e veja os arquivos antes de tentar de novo.",
+  "errors.workplace_mixed_locations":
+    "A pasta principal e as somente leitura de um espaço precisam estar no mesmo dispositivo. Mova-as para um só.",
+  "chat.openWorkplace": "Abrir pastas de trabalho",
+  "attachments.add": "Adicionar anexo",
+  "attachments.menu": "Adicionar",
+  "attachments.drop": "Solte para anexar",
+  "attachments.pending": "Anexos pendentes",
+  "attachments.remove": "Remover {name}",
+  "externalImage.title": "Imagem externa",
+  "externalImage.from": "De {domain}",
+  "externalImage.load": "Clique para carregar",
+  "externalImage.denied": "O acesso a sites está desativado",
+  "externalImage.network": "Falha ao carregar (rede indisponível)",
+  "externalImage.not_image": "Não é uma imagem",
+  "externalImage.too_large": "Imagem grande demais",
+  "externalImage.unsupported": "Carregar imagens não é suportado neste host",
+  "externalImage.cancelled": "Carregamento cancelado",
+  "externalImage.audit": "Carregou uma imagem externa · {domain}",
+  "attachments.view": "Ampliar {name}",
+  "attachments.open": "Abrir {name}",
+  "attachments.close": "Fechar",
+  "attachments.tooMany": "Uma mensagem aceita no máximo 5 anexos, contando imagens e arquivos.",
+  "attachments.unsupported":
+    "Este tipo de arquivo ainda não é aceito. Use texto, código, PDF, Word, Excel, PowerPoint, RTF, OpenDocument, imagens ou arquivos comuns de áudio e vídeo.",
+  "attachments.imageUnsupported":
+    "O modelo atual não aceita imagens. Escolha um com suporte a imagens nos Ajustes.",
+  "attachments.imageTooLarge": "Cada imagem deve ter até 10 MB.",
+  "attachments.fileTooLarge": "Cada arquivo deve ter até 20 MB.",
+  "attachments.invalid":
+    "Anexo inválido. Confira nome, tipo e conteúdo. Arquivos de texto precisam ser UTF-8.",
+  "attachments.readFailed": "Não foi possível ler este anexo. Selecione de novo.",
+  "attachments.reading": "Lendo anexos…",
+  "attachments.imageFailed": "A imagem não carregou",
+  "attachments.previewReleased": "Prévia liberada; tente de novo para recarregar",
+  "attachments.openFailed":
+    "Não foi possível abrir este arquivo. Confira a cópia salva e o app padrão.",
+  "attachments.pdfPreview.encrypted":
+    "“{name}” foi enviado, mas está criptografado e o texto não pôde ser lido automaticamente.",
+  "attachments.pdfPreview.scanned":
+    "“{name}” foi enviado, mas o escaneamento não tem texto extraível. O Bot pode precisar de outras ferramentas.",
+  "attachments.pdfPreview.too_large":
+    "“{name}” foi enviado, mas é grande ou complexo demais para extrair o texto automaticamente.",
+  "attachments.pdfPreview.timeout":
+    "“{name}” foi enviado, mas ler o texto demorou demais. O Bot pode ler quando precisar.",
+  "attachments.pdfPreview.unreadable":
+    "“{name}” foi enviado, mas o texto não pôde ser lido automaticamente. O Bot pode tentar com ferramentas de arquivo.",
+  "attachments.pdfPreview.context_full":
+    "“{name}” foi enviado, mas o modelo não tem espaço para a prévia do texto. O Bot pode ler quando precisar.",
+  "attachments.truncated": "O arquivo é longo demais. Só os primeiros {percent}% foram enviados.",
+  "attachments.truncatedTiny":
+    "O arquivo é muito longo. Só o começo (menos de 1%) foi enviado. O arquivo inteiro está salvo e o Bot pode ler quando precisar.",
+  "errors.agentImageUnsupported":
+    "{agent} não aceita imagens. Salve a imagem como arquivo e peça para ele ler o arquivo.",
+  "errors.image_unsupported":
+    "O modelo atual não suporta esta função de imagem. Escolha um que suporte o modo atual.",
+  "errors.attachment_invalid":
+    "Anexo inválido. Confira o tipo, a assinatura do arquivo e a codificação UTF-8.",
+  "errors.scanned_pdf_unsupported":
+    "Este PDF é escaneado. O modelo atual não consegue lê-lo. Escolha um com suporte a imagens.",
+  "errors.attachment_conversion":
+    "A conversão do anexo falhou ou demorou demais. Veja se está corrompido, criptografado ou complexo demais.",
+  "errors.attachment_context_full":
+    "Estes anexos são longos demais para o modelo atual receber de uma vez, então nada foi enviado. Envie menos arquivos por vez ou escolha um modelo com janela maior.",
+  "errors.mention_unresolved":
+    "Esta @menção não corresponde a exatamente um Bot do grupo. Escolha o Bot na lista do @ e envie de novo.",
+  "chat.metadataError": "Não foi possível carregar os dados do Bot e do modelo. Tente de novo.",
+  "chat.metadataWaiting": "Ainda carregando os dados do Bot e do modelo…",
+  "chat.stopError": "Não foi possível parar a resposta. Aperte Parar de novo.",
+  "chat.sendUncertain":
+    "Não foi possível confirmar se a mensagem foi enviada. Veja o histórico antes de tentar de novo.",
+  "chat.retryNeedsHistory": "Role para cima até a mensagem original antes de tentar de novo.",
+  "chat.focus.missing": "Essa mensagem não foi encontrada. Pode ter sido apagada.",
+  "chat.focus.failed": "Não foi possível localizar essa mensagem agora. Tente mais tarde.",
+  "chat.focus.stepMissing": "Essa etapa não foi encontrada. A mensagem é mostrada no lugar.",
+  "chat.jumpLatest": "Ir para o mais recente ({shortcut})",
+  "chat.newMessages": "{count} mensagens novas",
+  "chat.footnotes": "Notas de rodapé",
+  "chat.openTopicReference": "Abrir este tópico da conversa",
+  "chat.topicUnavailable": "Não é possível abrir este tópico; ele pode ter sido apagado.",
+  "chat.footnoteBack": "Voltar à referência {reference}",
+  "capabilities.builtinOverlap":
+    "Algumas ferramentas desta conexão repetem as nativas “{capabilities}”. Os Bots usam as nativas; as repetidas não são oferecidas.",
+  "setup.discard": "Descartar e sair",
+  "setup.close": "Fechar ajustes e voltar à conversa",
+  "setup.logsCanceled": "Exportação de logs cancelada",
+  "setup.loading": "Carregando…",
+  "setup.retry": "Tentar de novo",
+  "setup.failed": "A operação falhou. Tente de novo.",
+  "setup.disconnected": "O serviço em segundo plano está desconectado. Aguardando reconectar.",
+  "setup.saved": "Salvo",
+  "workspace.commandLogRetention": "Retenção de logs de comandos",
+  "workspace.commandLogRetentionNote":
+    "Por Bot. Depois de uma execução, remove os logs mais antigos que passarem do limite de idade ou tamanho. Logs de comandos ativos são mantidos; exclusões são auditadas.",
+  "workspace.commandLogDays": "Dias para guardar (1–3650)",
+  "workspace.commandLogMegabytes": "Limite de tamanho em MB (1–10000)",
+  "workspace.inboxOpenChat": "Abrir conversa",
+  "workspace.inboxSystem": "Item do sistema",
+  "workspace.inboxNoConversation": "Sem conversa de origem",
+  "workspace.inboxYours": "Seu afazer",
+  "workspace.inboxAddedByYou": "Adicionado por você",
+  "workspace.inboxJustNow": "agora mesmo",
+  "workspace.inboxUntitled": "Tópico sem título",
+  "workspace.inboxOldQuestion": "Talvez não seja mais necessário",
+  "workspace.inboxDismissQuestion": "Não é mais necessário",
+  "workspace.inboxDismissed": "Esta espera terminou",
+  "workspace.nameRequired": "O nome não pode ficar vazio.",
+  "workspace.archived": "Arquivado",
+  "workspace.archivedBotsEmpty": "Nenhum Bot arquivado",
+  "workspace.archivedCount": "{count} arquivados",
+  "workspace.archivedBots": "Bots arquivados",
+  "workspace.deletePermanently": "Apagar permanentemente",
+  "workspace.dissolveArchived": "Desfazer grupo",
+  "workspace.confirmPermanent":
+    "Conversas, tarefas e arquivos serão apagados e não podem ser restaurados. Continuar? Pastas vinculadas e seus arquivos não são apagados.",
+  "workspace.autoDeleteDays": "Apagado automaticamente em {days} dias",
+  "workspace.deleteBotHasGroups":
+    "Este Bot ainda faz parte de um grupo. Tire-o dos grupos ou desfaça-os antes de apagar permanentemente.",
+  "workspace.restoreBot": "Restaurar Bot",
+  "workspace.archiveBot": "Arquivar",
+  "workspace.archivedBotsHint":
+    "Conversas e anexos são mantidos. Restaure em até 30 dias; arquivos mais antigos são limpos automaticamente.",
+  "topic.archive": "Arquivar",
+  "topic.archiveHint": "Oculta este tópico; mantém conversas e anexos",
+  "topic.active": "Tópicos",
+  "topic.archived": "Arquivado",
+  "topic.archivedHint":
+    "Conversas e anexos são mantidos. Restaure um tópico para continuar conversando.",
+  "topic.restore": "Restaurar e abrir",
+  "topic.archiveBusy":
+    "Este tópico tem trabalho ativo, aprovações ou comandos em segundo plano. Termine ou pare antes de arquivar.",
+  "topic.archiveRoutine":
+    "Tópicos de rotina são gerenciados em Agendamentos. Gerencie a rotina lá.",
+  "topic.unavailable": "Este tópico está indisponível. Reabra a lista de tópicos.",
+  "topic.deleteTitle": "Apagar este tópico permanentemente?",
+  "topic.deleteBody":
+    "As mensagens, anexos e histórico de execuções são removidos deste computador e não podem ser recuperados. O que o Bot lembra é mantido.",
+  "topic.deleteNotArchived": "Arquive este tópico antes de apagá-lo permanentemente.",
+  "topic.deleteBusy":
+    "Este tópico tem trabalho ativo, aprovações ou comandos em segundo plano. Termine ou pare antes de apagar.",
+  "topic.deleteRoutine": "Este tópico pertence a uma rotina. Gerencie a rotina em Agendamentos.",
+  "topic.auditArchived": "Arquivou um tópico",
+  "topic.auditRestored": "Restaurou um tópico",
+  "topic.auditDeleted": "Apagou um tópico permanentemente",
+  "workspace.recentActivity": "Atividade recente",
+  "workspace.allActivity": "Toda a atividade de {name}",
+  "workspace.memoryAuto": "Lembrar",
+  "workspace.memoryAsk": "Perguntar antes",
+  "workspace.panel.details": "Perfil",
+  "workspace.panel.topics": "Tópicos",
+  "workspace.panel.memory": "Habilidades",
+  "workspace.panel.permissions": "Permissões",
+  "workspace.panel.agent": "Agente",
+  "workspace.dataTitle": "Para onde vão os dados",
+  "workspace.dataNoModel": "Nenhum modelo selecionado",
+  "workspace.modelUnavailable": "{model} (indisponível)",
+  "workspace.dataLocal": "Tudo fica neste computador",
+  "workspace.dataUnknown":
+    "O endpoint do modelo atual não está confirmado; os dados podem ir para um serviço remoto",
+  "workspace.modelLocationUnknown": "Local não confirmado",
+  "workspace.dataCloud":
+    "O texto da conversa vai para {provider}; os anexos originais ficam neste computador",
+  "workspace.advanced": "Avançado",
+  "workspace.topicSearch": "Buscar tópicos",
+  "workspace.topicGroup.today": "Hoje",
+  "workspace.topicGroup.week": "Esta semana",
+  "workspace.topicGroup.earlier": "Mais antigos",
+  "workspace.topicMessages": "{count} mensagens",
+  "workspace.renameTopic": "Renomear “{title}”",
+  "workspace.moreTopics": "Mais tópicos",
+  "workspace.topicsNote":
+    "Cada tópico é salvo separadamente. Um novo é criado quando você envia a primeira mensagem.",
+  "workspace.localModel": "Local",
+  "workspace.cloudModel": "Nuvem",
+  "workspace.category.about_you": "Sobre você",
+  "workspace.category.work": "Trabalho",
+  "workspace.category.how_to": "Como trabalhar",
+  "workspace.category.other": "Outro",
+  "workspace.memoryCategory": "Categoria",
+  "workspace.memoryPanelNote":
+    "Memórias do usuário são compartilhadas por todos os Bots; as outras são deste Bot. Cada escopo guarda até 100 entradas ativas e 8.000 caracteres. Memórias de trabalho ou outras sem uso são arquivadas quando falta espaço; até 100 aparecem aqui.",
+  "workspace.memoryNeedsOrganization":
+    "Precisa organizar: memórias sem uso foram arquivadas e não entram mais sozinhas nas conversas. O texto foi mantido.",
+  "workspace.memorySimilar":
+    "Já existe uma memória parecida; nada foi adicionado. Edite a existente.",
+  "workspace.memoryTotal": "{count} entradas · Até 100",
+  "workspace.clearAll": "Limpar as memórias deste Bot",
+  "workspace.userMemory": "Memória do usuário · compartilhada por todos os Bots",
+  "workspace.memoryScope.user":
+    "Memória do usuário · compartilhada por todos os Bots, inclusive em grupos",
+  "workspace.memoryScope.bot": "Memória do Bot · usada só por este Bot",
+  "workspace.memoryScope.group": "Memória do grupo · usada só por este grupo",
+  "workspace.memoryScope.project":
+    "Memória do projeto · compartilhada por todo Bot e grupo que trabalha nesta pasta",
+  "workspace.memoryProposalConflict":
+    "Esta memória mudou; a proposta não foi aplicada. Recuse a antiga e faça uma nova com a memória atual.",
+  "workspace.memoryPendingElsewhere": "{name} tem {count} memórias esperando sua confirmação",
+  "workspace.memoryPendingOpen": "Revisar na Caixa de entrada",
+  "workspace.permissionsNote":
+    "Os ajustes globais são o padrão. Siga-os ou escolha por campo. Valores próprios salvos valem sozinhos; limites do espaço de trabalho e do sistema continuam.",
+  "workspace.panelGlobal": "Padrão global: {level}",
+  "workspace.stricter": "Mais restrito aqui",
+  "workspace.networkAll": "Ligado",
+  "workspace.networkList": "Desligado",
+  "workspace.grantsNote": "Depois de revogar, será perguntado de novo",
+  "workspace.reauthDone": "Login feito de novo",
+  "workspace.messageToday": "Hoje {time}",
+  "workspace.inboxAction.list_dir": "{name} quer listar uma pasta",
+  "workspace.inboxAction.read_ai_config": "{name} quer ler configurações de IA",
+  "workspace.inboxAction.read_messages": "{name} quer ler mensagens",
+  "workspace.inboxAction.send_out": "{name} quer enviar conteúdo",
+  "workspace.inboxAction.agent_delegation": "{name} quer passar trabalho a um agente externo",
+  "workspace.memoryMode": "Quando ele aprende algo novo",
+  "workspace.inboxNote": "Pendências das conversas dos seus Bots, reunidas aqui",
+  "workspace.inboxKinds": "Categoria",
+  "workspace.inboxPending": "Para tratar",
+  "workspace.inboxView": "Ver",
+  "workspace.inboxAll": "Todos",
+  "workspace.inboxConfirmation": "Precisa confirmar",
+  "workspace.inboxActionRequired": "Precisa de ação",
+  "workspace.inboxRoutines": "Rotinas",
+  "workspace.inboxDone": "Tudo nesta categoria está resolvido",
+  "workspace.inboxEmpty": "Tudo em dia",
+  "workspace.inboxEmptyNote":
+    "Quando um Bot precisar de aprovação, decisão ou login, aparece aqui.",
+  "workspace.botUnknown": "Bot",
+  "workspace.sourceDm": "Conversa privada",
+  "workspace.sourceGroup": "Grupo",
+  "workspace.sourceConversation": "Conversa",
+  "workspace.inboxProvider": "{name} precisa que você faça login de novo",
+  "workspace.backgroundTask": "Tarefa em segundo plano continua falhando",
+  "workspace.backgroundTask.task.memory_extraction": "Extração de memória",
+  "workspace.backgroundTask.task.memory_organization": "Organização de memória",
+  "workspace.backgroundTask.task.routine_run": "Execuções de rotina",
+  "workspace.backgroundTask.task.skill_runtime": "Preparação do runtime de habilidades",
+  "workspace.backgroundTask.task.builtin_update": "Atualizações de funções nativas",
+  "workspace.backgroundTask.reason": "Motivo: {code}",
+  "workspace.backgroundTask.streak": "{count} vezes seguidas",
+  "workspace.backgroundTask.since": "desde {time}",
+  "workspace.backgroundTask.note":
+    "Falhas assim costumam ir só para o log. Este cartão some quando voltar a funcionar.",
+  "workspace.backgroundTask.memoryRetry": "A manutenção da memória tentará de novo sozinha.",
+  "workspace.backgroundTask.memoryCheck": "Verifique os ajustes do modelo e as chaves.",
+  "workspace.backgroundTask.action.routine_run":
+    "Vincule de novo a pasta de trabalho ou abra as rotinas",
+  "workspace.backgroundTask.action.skill_runtime": "Prepare o runtime de novo na habilidade",
+  "workspace.backgroundTask.action.builtin_update": "Leia o log e tente de novo",
+  "workspace.backgroundTaskModels": "Abrir modelos e chaves",
+  "workspace.backgroundTaskDismiss": "Dispensar",
+  "workspace.backgroundTaskDismissHint":
+    "Oculta este cartão por enquanto; se a tarefa continuar falhando, você será avisado de novo.",
+  "workspace.backgroundTaskRoutines": "Abrir rotinas",
+  "workspace.memoryRejected": "Proposta de memória recusada",
+  "workspace.provider": "Provedor",
+  "workspace.state": "Status",
+  "workspace.reauthNote": "O login expirou. Entre de novo em Modelos e chaves.",
+  "workspace.actionUncertain":
+    "O resultado não está confirmado. Veja o estado atual antes de tentar de novo.",
+  "workspace.inboxAction.read_file": "{name} quer ler um arquivo",
+  "workspace.inboxAction.write_file": "{name} quer editar um arquivo",
+  "workspace.inboxAction.memory": "{name} quer mudar a memória",
+  "workspace.inboxAction.run_command": "{name} quer executar um comando",
+  "workspace.inboxAction.web": "{name} quer visitar um site",
+  "workspace.inboxAction.computer": "{name} quer usar o computador",
+  "workspace.inboxAction.connector": "{name} quer usar plugins",
+  "workspace.inboxAction.apps": "{name} quer conectar um app",
+  "workspace.globalPermissions": "Ajustes globais de permissão",
+  "workspace.botFolder": "Pasta própria do Bot",
+  "workspace.botFolderNote": "Arquivos temporários vão para cá",
+  "workspace.noFolder": "Nenhuma pasta vinculada",
+  "workspace.acpConnected": "Editor conectado · {name}",
+  "workspace.acpDisconnect": "Desconectar",
+  "workspace.acpDisconnecting": "Desconectando…",
+  "workspace.acpDisconnectFailed": "Não foi possível desconectar o editor. Tente de novo.",
+  "workspace.acpDisconnectUncertain":
+    "Desconexão não confirmada. Veja o estado da conexão antes de tentar de novo.",
+  "workspace.background": "Rodando em segundo plano",
+  "workspace.backgroundNever": "Rodando em segundo plano · não impede a suspensão",
+  "workspace.backgroundOnAc":
+    "Rodando em segundo plano · mantém acordado perto das tarefas, na tomada",
+  "workspace.backgroundAlways": "Rodando em segundo plano · mantém acordado perto das tarefas",
+  "workspace.backgroundHint":
+    "Rodando em segundo plano; mantém o computador acordado enquanto há tarefas",
+  "workspace.brainUnavailable": "Serviço em segundo plano indisponível",
+  "workspace.brainStarting":
+    "O serviço em segundo plano ainda está iniciando (a primeira vez pode levar cerca de um minuto). Você pode ver o histórico; mensagens enviadas agora começam quando estiver pronto.",
+  "workspace.connectApps": "Conexões",
+  "workspace.connectHint": "Apps · MCP · habilidades · conhecimento",
+  "workspace.describeJob": "Diga o que ele deve fazer",
+  "workspace.describeHint":
+    "Uma frase basta. Ele vai perguntar sobre nome, avatar e permissões na primeira conversa.",
+  "workspace.keychainWait": "Se aparecer um aviso do chaveiro, escolha “Permitir sempre”.",
+  "workspace.modelNote": "Gerencie os modelos disponíveis em Modelos e chaves",
+  "workspace.title": "Conversas",
+  "workspace.new": "Novo",
+  "workspace.create": "Criar um Bot",
+  "workspace.createNote": "Escolha uma função ou descreva o seu",
+  "workspace.createStart": "Criar e começar a conversar",
+  "workspace.group": "Criar um grupo",
+  "workspace.groupNote": "Alguns Bots dividindo o trabalho",
+  "workspace.newBot": "Novo Bot",
+  "workspace.newGroup": "Novo grupo",
+  "workspace.newImportNote": "Pré-visualizar antes de importar",
+  "workspace.newSectionItem": "Novo grupo na barra lateral",
+  "workspace.newSectionNote": "Organizar a barra lateral",
+  "workspace.createSection": "Criar",
+  "workspace.memberSearch": "Encontrar um Bot pelo nome…",
+  "workspace.membersPicked": "Membros ({count} escolhidos)",
+  "workspace.groupName": "Nome do grupo",
+  "workspace.coordinator": "Coordenador",
+  "workspace.members": "Escolha pelo menos 2 Bots",
+  "workspace.addRecipient": "Adicionar outro…",
+  "workspace.noBotNamed": "Nenhum Bot chamado “{name}”. Você pode criar um direto.",
+  "workspace.existingGroups": "Grupos",
+  "workspace.viewMemory": "Ver na memória",
+  "workspace.noLoadedBotNamed":
+    "Nenhum Bot carregado chamado “{name}”. Carregue mais ou crie um direto.",
+  "workspace.groupHint":
+    "Escolha pelo menos 2 Bots. O coordenador decide quem assume; Bots mencionados respondem direto.",
+  "workspace.groupExample": "Por exemplo: Resumos de entrevistas com clientes",
+  "workspace.createGroupCount": "Criar grupo ({count})",
+  "workspace.jobExample":
+    "Por exemplo: Revisar o feedback de clientes no Lark às 9h e separar as mensagens que preciso responder",
+  "workspace.profile": "Perfil do Bot",
+  "workspace.name": "Nome",
+  "workspace.description": "O trabalho dele",
+  "workspace.persona": "Personalidade",
   "workspace.avatar": "Avatar",
   "workspace.robots": "Robôs",
   "workspace.shape": "Formato",
@@ -538,444 +983,4 @@ export const part08: Partial<Record<TranslationKey, string>> = {
   "computerUse.profile.follow": "Global: {level}",
   "computerUse.profile.always": "Sempre permitir",
   "computerUse.profile.never": "Não permitir",
-  "computerUse.profile.listLabel": "Não perguntar de novo nestes apps:",
-  "computerUse.profile.add": "Adicionar app",
-  "computerUse.profile.remove": "Remover {name}",
-  "computerUse.profile.info":
-    "Apps fora da lista ainda mostram o cartão de permissão. Cliques por captura são permitidos por tarefa. Apps bloqueados não entram.",
-  "computerUse.profile.empty": "A lista está vazia, então nada é sempre permitido.",
-  "computerUse.profile.inactive":
-    'Adicione os apps permitidos e escolha "Sempre". Esta lista está inativa; outros apps ainda exigem aprovação.',
-  "computerUse.preauth.apps": "Só estes apps: {apps}",
-  "computerUse.preauth.none":
-    "Não permitido de antemão; os pedidos vão para a Caixa de entrada quando necessário.",
-  "computerUse.preauth.never": "Este Bot não tem permissão para usar o computador.",
-  "computerUse.preauth.pending":
-    "O uso do computador ainda não pode ser permitido de antemão nesta versão. Os pedidos vão para a Caixa de entrada e esperam até 24 horas.",
-  "computerUse.preauth.coordinatesTag": "Cliques por captura · Não dá para permitir de antemão",
-  "computerUse.preauth.coordinates":
-    "Se uma rotina precisar de cliques por captura, o pedido vai para a Caixa de entrada.",
-  "computerHandoff.title": "Preciso de você um instante",
-  "computerHandoff.waiting": "{name} está esperando você",
-  "computerHandoff.continue": "Pronto, continuar",
-  "computerHandoff.decline": "Não, obrigado",
-  "computerHandoff.openSettings": "Abrir Ajustes do Sistema",
-  "computerHandoff.openChat": "Ir para a conversa",
-  "computerHandoff.expiresMinutes":
-    "Se não for resolvido em {minutes} minutos, o passo conta como não feito.",
-  "computerHandoff.expiresHours":
-    "Se não for resolvido em {hours} horas, o passo conta como não feito.",
-  "computerHandoff.runWaiting": "Esperando você",
-  "computerHandoff.inboxTab": "Precisa de ação",
-  "computerHandoff.closed": "Este cartão já foi respondido ou não vale mais.",
-  "computerHandoff.failed": "Não deu certo. Tente de novo.",
-  "computerHandoff.settingsFailed":
-    "Não foi possível abrir os Ajustes do Sistema. Abra você mesmo.",
-  "computerHandoff.result.continued": "Você resolveu · continuou",
-  "computerHandoff.result.declined": "Você escolheu não resolver",
-  "computerHandoff.result.timeout": "Expirou sem ser resolvido",
-  "computerHandoff.result.cancelled": "A execução parou, então este cartão foi cancelado",
-  "computerHandoff.say.accessibility.darwin":
-    "Ative o b4dRoBot em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade.",
-  "computerHandoff.say.accessibility.win32":
-    "Permita que o b4dRoBot opere o computador em Ajustes › Privacidade e segurança.",
-  "computerHandoff.say.accessibility.linux":
-    "Permita que o b4dRoBot use acessibilidade nos ajustes do sistema.",
-  "computerHandoff.say.screen_recording.darwin":
-    "Ative o b4dRoBot em Ajustes do Sistema › Privacidade e Segurança › Gravação de Tela.",
-  "computerHandoff.say.screen_recording.win32":
-    "Permita que o b4dRoBot capture a tela em Ajustes › Privacidade e segurança.",
-  "computerHandoff.say.screen_recording.linux":
-    "Permita que o b4dRoBot capture a tela nos ajustes do sistema.",
-  "computerHandoff.say.screen_recording_not_effective.darwin":
-    "A Gravação de Tela parece não estar valendo: nos Ajustes do Sistema, desligue e ligue a do b4dRoBot, depois feche o b4dRoBot por completo e abra.",
-  "computerHandoff.say.open_window": "Abra uma janela do “{app}”.",
-  "computerHandoff.say.window_minimized.darwin": "Restaure a janela do “{app}” pelo Dock.",
-  "computerHandoff.say.window_minimized.win32":
-    "Restaure a janela do “{app}” pela barra de tarefas.",
-  "computerHandoff.say.window_minimized.linux": "Restaure a janela do “{app}”.",
-  "computerHandoff.say.window_other_space.darwin":
-    "A janela do “{app}” está em outra área de trabalho ou atrás de um app em tela cheia. Vá para aquela área, ou saia da tela cheia.",
-  "computerHandoff.say.window_other_space.win32":
-    "Mova a janela do “{app}” para a área de trabalho virtual atual.",
-  "computerHandoff.say.window_other_space.linux": "Restaure a janela do “{app}”.",
-  "computerHandoff.say.window_covered":
-    "A janela do “{app}” está coberta por outras. Descubra parte dela.",
-  "computerHandoff.say.window_other.darwin":
-    "Deixe a janela do “{app}” aberta, nesta área de trabalho e não minimizada.",
-  "computerHandoff.say.window_other.win32":
-    "Deixe a janela do “{app}” aberta, nesta área de trabalho virtual e não minimizada.",
-  "computerHandoff.say.window_other.linux": "Abra ou restaure a janela do “{app}”.",
-  "computerHandoff.say.retry_limit":
-    "{name} continua falhando em “{step}” no “{app}”. Dê uma olhada na tela e continue depois de resolver.",
-  "computerUse.stepHandoff.waiting": "Esperando você",
-  "computerUse.stepHandoff.continuedDone": "Continuou depois de você · concluído",
-  "computerUse.stepHandoff.continuedError": "Continuou depois de você · falhou",
-  "computerUse.stepHandoff.notHandled": "Não tratado",
-  "audit.computerHandoff.shown": "Pediu sua ajuda com um passo no computador",
-  "audit.computerHandoff.continued":
-    "Você resolveu um passo no computador e deixou o Bot continuar",
-  "audit.computerHandoff.declined": "Você escolheu não resolver um passo no computador",
-  "audit.computerHandoff.timeout": "Um passo no computador esperando você expirou",
-  "audit.computerHandoff.cancelled": "Um passo no computador esperando você foi cancelado",
-  "skills.editor.steps": "Etapas",
-  "skills.runtime.advanced": "Avançado",
-  "skills.memoryTitle": "Memória",
-  "skills.import": "Importar arquivo",
-  "skills.importFolder": "Importar pasta",
-  "skills.source.taught": "Adicionado por você",
-  "skills.section.mine": "Habilidades",
-  "skills.view": "Ver",
-  "skills.rowActions": "Mais sobre {name}",
-  "skills.add": "Adicionar",
-  "skills.pick.skills": "Habilidades",
-  "skills.pick.done": "Concluído",
-  "skills.pick.mcp": "MCP",
-  "skills.planActions": "Mais sobre {name}",
-  "skills.rename": "Renomear",
-  "skills.source.imported": "Importada",
-  "skills.back": "Habilidades",
-  "skills.source.from": "De",
-  "skills.update.checking": "Verificando…",
-  "skills.update.dialog.files": "Arquivos",
-  "skills.update.dialog.apply": "Atualizar",
-  "skills.runtime.badge.not_required": "Não é necessário",
-  "skills.runtime.badge.ready": "Pronto",
-  "skills.runtime.badge.failed": "Falhou",
-  "skills.runtime.cancel": "Cancelar",
-  "skills.runtime.retry": "Tentar de novo",
-  "skills.runtime.recheck": "Verificar de novo",
-  "skills.runtime.approval.network": "Rede",
-  "skills.runtime.approval.writes": "Escritas",
-  "skills.runtime.approval.notNow": "Agora não",
-  "skills.edit": "Editar",
-  "skills.delete": "Apagar",
-  "skills.deleteMenu": "Apagar…",
-  "skills.editor.addFile": "Adicionar",
-  "skills.editor.deleteFile": "Apagar arquivo",
-  "skills.editor.binaryTag": "Binário",
-  "skills.import.scripts": "Scripts e programas · {count}",
-  "skills.import.view": "Ver",
-  "skills.import.hide": "Ocultar",
-  "skills.import.confirm": "Importar",
-  "skills.preview.source": "Origem",
-  "skills.preview.moreDetails": "Detalhes",
-  "skills.tools.back": "Voltar",
-  "skills.tools.copy": "Copiar comando",
-  "skills.tools.confirm": "Instalar",
-  "skills.tools.notNow": "Agora não",
-  "skills.tools.advanced": "Avançado",
-  "skills.tools.remove": "Remover",
-  "skills.preview.cli.refresh": "Verificar de novo",
-  "skills.preview.cli.copied": "Copiado",
-  "skills.preview.close": "Concluído",
-  "skills.proposal.decline": "Não, obrigado",
-  "skills.message.paramSeparator": ",",
-  "workflows.badge": "Fluxo",
-  "workflows.ownerChoose": "Escolha um membro",
-  "workflows.input.folder": "Pasta",
-  "workflows.input.required": "Obrigatório",
-  "workflows.editor.edit": "Editar",
-  "workflows.editor.name": "Nome",
-  "workflows.editor.description": "Descrição",
-  "workflows.editor.deliverables": "Entregáveis",
-  "workflows.editor.acceptance.exists": "Arquivo existe",
-  "workflows.editor.acceptance.manual": "Revisão manual",
-  "workflows.editor.acceptance.minCitations": "Mínimo de citações",
-  "workflows.editor.acceptance.sectionsSourced": "Fontes em cada seção",
-  "workflows.editor.acceptance.tableColumns": "Colunas obrigatórias da tabela",
-  "workflows.editor.acceptance.hasChart": "Tem um gráfico",
-  "workflows.editor.acceptance.fileNaming": "Pasta do tópico e nome de arquivo com data completa",
-  "workflows.editor.add": "Adicionar",
-  "workflows.editor.owner": "Dono",
-  "workflows.editor.task": "Tarefa",
-  "changes.remote.toolbar": "Ações do Git",
-  "changes.remote.push": "Push",
-  "changes.remote.pull": "Pull",
-  "changes.remote.pushTitle": "Enviar as mudanças com commit?",
-  "changes.remote.pullTitle": "Baixar os commits remotos?",
-  "changes.remote.remote": "Remoto",
-  "changes.remote.choose": "Escolha um remoto",
-  "changes.remote.localBranch": "Branch local",
-  "changes.remote.commit": "Commit",
-  "changes.remote.target": "Branch de destino",
-  "changes.remote.pushBody":
-    "Envia o commit acima ao branch remoto escolhido. O histórico remoto não é sobrescrito à força.",
-  "changes.remote.pullBody":
-    "Só fast-forward do branch remoto escolhido, sem autostash, reset ou rebase. Resolva antes as mudanças sem commit.",
-  "changes.remote.support":
-    "HTTPS sem interação é suportado. Use um terminal para SSH ou repositórios que exigem login.",
-  "changes.remote.working": "Sincronizando com o remoto…",
-  "changes.remote.pushed": "Push concluído",
-  "changes.remote.pulled": "Pull concluído",
-  "changes.remote.refresh": "Atualizar status",
-  "changes.remote.uncertain":
-    "O resultado não chegou; a operação pode ter terminado. Atualize e verifique. Não vai repetir sozinha.",
-  "changes.error.changes_remote_unavailable":
-    "Não foi possível ler a configuração de remotos do Git. Atualize e tente de novo.",
-  "changes.error.changes_remote_unsupported":
-    "Só uma URL HTTPS sem credenciais embutidas é suportada. Use um terminal para SSH, login interativo ou reescrita de URL. Sincronizar aqui ainda não é suportado no Windows.",
-  "changes.error.changes_remote_no_upstream":
-    "Este branch ainda não está ligado àquele remoto. Ligue num terminal antes do pull.",
-  "changes.error.changes_remote_dirty": "Faça commit ou descarte as mudanças antes de sincronizar.",
-  "changes.error.changes_remote_auth":
-    "O remoto exige autenticação ou sua conta não tem acesso. Autentique e continue num terminal.",
-  "changes.error.changes_remote_rejected":
-    "O remoto recusou o push, talvez por ter commits mais novos. Veja o histórico; não haverá force push.",
-  "changes.error.changes_remote_diverged":
-    "Os históricos local e remoto divergiram. Não dá fast-forward; resolva o merge ou rebase num terminal.",
-  "changes.error.changes_remote_network":
-    "Não foi possível conectar ou terminar a sincronização. Verifique a rede e o remoto e tente de novo.",
-  "changes.error.changes_remote_policy":
-    "As permissões desta conversa não permitem este remoto. Confira as permissões de rede e de comandos.",
-  "changes.refs.title": "Branches e tags",
-  "changes.refs.branches": "Branches",
-  "changes.refs.tags": "Tags",
-  "changes.refs.localOnly":
-    "Este painel gerencia branches e tags locais. Faça commit ou descarte antes de trocar de branch. Tags ficam no commit escolhido ao criar.",
-  "changes.refs.readonly":
-    "Aqui é só leitura. Gerencie branches e tags no painel Alterações do projeto principal, ou abra num app de Git.",
-  "changes.refs.current": "Branch atual: {name}",
-  "changes.refs.newBranch": "Nome do novo branch",
-  "changes.refs.newTag": "Nome da nova tag",
-  "changes.refs.nameHelp":
-    "Use letras, números, sublinhados, hifens ou grupos com /. O prefixo b4drobot/ é reservado.",
-  "changes.refs.fromCommit": "Do commit {oid}",
-  "changes.refs.createBranch": "Criar branch",
-  "changes.refs.createTag": "Criar tag",
-  "changes.refs.done": "Ação concluída",
-  "changes.refs.empty": "Nenhum branch ou tag local ainda.",
-  "changes.refs.occupied": "Em uso por um worktree",
-  "changes.refs.switch": "Trocar",
-  "changes.refs.more": "Carregar mais",
-  "changes.error.changes_ref_unavailable":
-    "Não foi possível ler ou mudar branches e tags aqui. Tente pelo painel Alterações do projeto principal, ou abra num app de Git.",
-  "changes.error.changes_ref_dirty":
-    "Faça commit ou descarte as mudanças antes de trocar de branch.",
-  "changes.error.changes_ref_exists": "Este nome já existe. Escolha outro.",
-  "sidePane.changes": "Alterações",
-  "sidePane.browserEntry": "Navegador",
-  "sidePane.empty.tasks": "Envie uma mensagem para ver planos, subtarefas e uso aqui.",
-  "sidePane.empty.changes": "Vincule uma pasta para ver as alterações de arquivos aqui.",
-  "sidePane.empty.browser":
-    "Nenhuma página aberta ainda. Peça ao Bot para abrir uma para pré-visualizar aqui.",
-  "sidePane.empty.preview":
-    "Abra um arquivo de um anexo ou de Alterações para pré-visualizar aqui.",
-  "sidePane.emptyTitle.tasks": "Nenhum plano ou subtarefa ainda",
-  "sidePane.emptyTitle.changes": "Nenhuma alteração para mostrar ainda",
-  "sidePane.emptyTitle.browser": "Nenhuma página aberta",
-  "sidePane.emptyTitle.preview": "Nenhum arquivo aberto",
-  "sidePane.browser": "Navegador do Bot",
-  "sidePane.close": "Fechar barra lateral",
-  "sidePane.wide": "Alargar",
-  "sidePane.narrow": "Estreitar",
-  "sidePane.wideTitle": "Alargar (⌘⇧E)",
-  "sidePane.narrowTitle": "Estreitar (⌘⇧E)",
-  "changes.pill.title": "Mudanças sem commit · abra para ver",
-  "changes.pill.label":
-    "Mudanças sem commit: {count} arquivos, {added} linhas adicionadas, {removed} removidas",
-  "changes.scope.label": "Quais mudanças",
-  "changes.scope.uncommitted": "Sem commit",
-  "changes.scope.turn": "Neste turno",
-  "changes.scope.history": "Histórico",
-  "changes.repo.ownFolder": "Pasta própria do Bot",
-  "changes.repo.groupFolder": "A própria pasta do grupo",
-  "changes.repo.folder": "Pasta",
-  "changes.repo.readonlyOption": "{name} (somente leitura)",
-  "changes.repo.worktreeOption": "{name} (mudanças do espaço)",
-  "changes.repo.detached": "Sem branch",
-  "changes.repo.notRepo": "Não é um repositório Git",
-  "changes.repo.noGit": "O Git não está instalado",
-  "changes.repo.noGitBody":
-    "O b4dRoBot não conseguiu usar o Git neste computador. Instale o Git para ver as mudanças sem commit, descartar ou fazer commit.",
-  "changes.repo.installGit": "Obter o Git",
-  "changes.git.whyCommand": "Este passo precisa do Git, mas o macOS não conseguiu iniciá-lo.",
-  "changes.git.commandRepairMac":
-    "Se o macOS disser que as ferramentas de desenvolvedor já estão instaladas, peça a um administrador para ver quais ele usa e peça ao Bot para tentar de novo.",
-  "changes.git.commandAvailable":
-    "O macOS não conseguiu iniciar o Git escolhido para este passo. O b4dRoBot achou outra instalação. Peça ao Bot para tentar com o Git instalado.",
-  "changes.git.advanced": "Avançado",
-  "changes.git.title": "O b4dRoBot precisa instalar o Git",
-  "changes.git.why": "Por quê",
-  "changes.git.what": "O que faz",
-  "changes.git.where": "Para onde vai",
-  "changes.git.whyParallel":
-    "Estas etapas rodam ao mesmo tempo, cada uma no próprio espaço, o que precisa do Git. Sem ele, revezam.",
-  "changes.git.whyChanges": "Ver mudanças sem commit, descartar e fazer commit precisam do Git.",
-  "changes.git.whatMac":
-    "Abre o instalador das Command Line Developer Tools da Apple (parte do macOS, alguns minutos)",
-  "changes.git.whatLinux":
-    "Instala pelo gerenciador de pacotes do sistema (neste computador: {command}); o sistema pede senha de administrador",
-  "changes.git.whatLinuxGeneric": "Instala o Git pelo gerenciador de pacotes do sistema",
-  "changes.git.whereValue": "Um local do sistema que todo programa pode usar",
-  "changes.git.note":
-    "Clique em Instalar para iniciar o instalador do sistema. Usa permissões do sistema e a ação aparece nos Registros.",
-  "changes.git.later": "Agora não (revezar)",
-  "changes.git.laterPlain": "Agora não",
-  "changes.git.install": "Instalar",
-  "changes.git.installing": "Instalando o Git… (as etapas revezam até ficar pronto)",
-  "changes.git.installingPlain": "Instalando o Git…",
-  "changes.git.installingMac": "Clique em Instalar na janela da Apple para continuar.",
-  "changes.git.installed": "Git instalado ({version}) · as próximas etapas podem rodar juntas",
-  "changes.git.installedNoVersion": "Git instalado · as próximas etapas podem rodar juntas",
-  "changes.git.installedPlain": "Git instalado ({version})",
-  "changes.git.installedPlainNoVersion": "Git instalado",
-  "changes.git.failed":
-    "Clique em Tentar de novo, ou rode {command} num terminal e clique em Verificar de novo.",
-  "changes.git.failedGeneric":
-    "Clique em Tentar de novo, ou instale o Git pelo gerenciador de pacotes e clique em Verificar de novo.",
-  "changes.git.manualAuthorization":
-    "Este computador não abre uma janela de aprovação de administrador. Copie o comando para o administrador e verifique de novo depois que ele instalar.",
-  "changes.git.manualInstall":
-    "O b4dRoBot não achou um instalador do sistema. Siga as instruções do Git e verifique de novo.",
-  "changes.git.notInstalled": "Não instalado.",
-  "changes.git.notInstalledReason": "Não instalado: {reason}.",
-  "changes.git.reason.denied": "a janela de senha foi fechada ou não autorizada",
-  "changes.git.reason.no_elevation":
-    "este computador não pôde mostrar a janela de autorização de administrador",
-  "changes.git.reason.failed": "o instalador saiu com erro",
-  "changes.git.reason.timeout": "o Git ainda não foi encontrado depois de esperar",
-  "changes.git.reason.cancelled": "a instalação foi parada",
-  "changes.git.recheck": "Verificar de novo",
-  "changes.git.retry": "Tentar de novo",
-  "changes.git.error": "Não foi possível iniciar a instalação. Tente de novo.",
-  "changes.git.checkError":
-    "O b4dRoBot não conseguiu verificar se o Git está disponível. Verifique de novo.",
-  "changes.repo.readonly": "Somente leitura",
-  "changes.repo.running": "{name} está em execução",
-  "changes.repo.subdirectory":
-    "Esta pasta é subpasta de um repositório ({path}); as mudanças aparecem só para leitura e não podem ser descartadas nem commitadas aqui.",
-  "changes.loadingSlow": "Lendo mudanças…",
-  "changes.error.title": "Não foi possível ler as mudanças",
-  "changes.error.generic": "A leitura ou a ação falhou. Tente em instantes.",
-  "changes.error.open": "Não foi possível abrir o arquivo no app padrão.",
-  "changes.error.changes_busy": "O Bot está rodando um comando. Tente em instantes.",
-  "changes.error.managed_background_running":
-    "Um comando em segundo plano ainda roda nesta pasta (um servidor de prévia, por exemplo). Pare na conversa e depois faça commit.",
-  "changes.error.changes_stale": "As mudanças avançaram; a lista foi atualizada. Tente de novo.",
-  "changes.error.changes_author_missing":
-    "Este repositório não tem autor de commit. Informe nome e e-mail.",
-  "changes.error.changes_operation_in_progress":
-    "O repositório está no meio de um merge ou rebase; só leitura por enquanto.",
-  "changes.error.changes_isolation_unavailable":
-    "O isolamento de comandos está indisponível, então descartar e commit estão desligados aqui.",
-  "changes.error.changes_git_unavailable": "Git não encontrado.",
-  "changes.error.changes_write_failed":
-    "O Git não terminou. Outro programa pode estar usando o repositório.",
-  "changes.error.changes_hunk_unsupported":
-    "Este bloco não pode ser descartado sozinho; descarte o arquivo inteiro.",
-  "changes.error.changes_office_unsupported":
-    "Esta versão não compara o conteúdo do documento; só o arquivo inteiro pode ser descartado.",
-  "changes.error.changes_office_unrestorable":
-    "Esta mudança não tem conteúdo anterior para restaurar; descarte o arquivo inteiro.",
-  "changes.error.changes_draft_unavailable":
-    "Nenhum modelo disponível para redigir a mensagem. Você pode escrever.",
-  "changes.error.changes_draft_invalid":
-    "O formato da mensagem de commit gerada era inválido. Tente de novo ou escreva uma descrição curta.",
-  "changes.error.changes_repo_above_folder":
-    "O repositório começa acima desta pasta, então descartar e commit estão desligados.",
-  "changes.error.changes_readonly_root":
-    "Esta pasta é somente leitura; descartar e commit estão desligados.",
-  "changes.error.changes_not_repo": "Esta pasta não é um repositório Git.",
-  "changes.tag.M": "M",
-  "changes.tag.A": "A",
-  "changes.tag.D": "D",
-  "changes.tag.U": "U",
-  "changes.tag.T": "T",
-  "changes.tag.C": "!",
-  "changes.tag.X": "R",
-  "changes.tagTitle.M": "Modificado",
-  "changes.tagTitle.A": "Adicionado",
-  "changes.tagTitle.D": "Apagado",
-  "changes.tagTitle.U": "Adicionado · ainda não rastreado pelo Git",
-  "changes.tagTitle.T": "Tipo mudou (por exemplo, arquivo virou link)",
-  "changes.tagTitle.C": "Conflito de merge",
-  "changes.tagTitle.X": "Alterado por um comando que o Bot rodou",
-  "changes.file.command": "Por comando",
-  "changes.file.image": "Imagem",
-  "changes.file.binary": "Binário",
-  "changes.list.label": "Arquivos alterados",
-  "changes.list.files": "{count} arquivos",
-  "changes.list.files.one": "{count} arquivo",
-  "changes.list.matched": "{count} resultado",
-  "changes.list.filter": "Filtrar arquivos",
-  "changes.list.filterPlaceholder": "Filtrar arquivos, ex.: preço ou .css",
-  "changes.list.layout": "Disposição",
-  "changes.list.byFolder": "Por pasta",
-  "changes.list.flat": "Lista plana",
-  "changes.list.noMatch": "Nenhum arquivo corresponde a “{query}”",
-  "changes.list.more": "mais {count} arquivos · mostrar tudo",
-  "changes.list.generated":
-    "Arquivos gerados e de dependências · {count} · geralmente não vale ler",
-  "changes.list.include": "Incluir {path} no commit",
-  "changes.list.comments": "Seus comentários",
-  "changes.list.many":
-    "É uma mudança grande: {count} arquivos. As pastas começam recolhidas e os arquivos gerados ou de dependências ({generated}) ficam no fim. Você pode pedir uma revisão a {name} e começar pelo que ele apontar.",
-  "changes.list.partial": "Só os primeiros {count} arquivos foram lidos.",
-  "changes.list.overflow":
-    "Mudanças demais para ler de uma vez, então a lista está vazia. Veja num terminal.",
-  "changes.turn.note":
-    "Os {count} arquivos que {name} mudou na última resposta. Diferente de “Sem commit”, cobre só aquele turno, não mudanças suas ou de outros Bots.",
-  "changes.turn.noteNotRepo":
-    "Os {count} arquivos que {name} mudou na última resposta. Esta pasta não é um repositório Git: dá para ver cada turno e restaurar snapshots completos, mas não fazer commit; arquivos mudados por comandos aparecem só pelo nome.",
-  "changes.turn.truncated": "Mostrando os primeiros {count}.",
-  "changes.turn.error": "Não foi possível ler as mudanças deste turno",
-  "changes.empty.clean": "Nenhuma mudança sem commit",
-  "changes.empty.head": "Commit atual: {oid}",
-  "changes.empty.history": "Ver histórico",
-  "changes.empty.pillNote":
-    "Escolha Alterações acima da conversa para ver as mudanças de arquivos.",
-  "changes.empty.turn": "{name} não mudou nenhum arquivo neste turno",
-  "changes.empty.turnReadonly": "Nada mudou nesta pasta neste turno",
-  "changes.empty.turnReadonlyBody":
-    "“{folder}” está vinculada como somente leitura, então os Bots nunca escrevem nela; neste turno {name} só mudou a pasta principal “{primary}”.",
-  "changes.empty.turnPrimary": "Ver a pasta principal",
-  "changes.empty.notRepo":
-    "“{folder}” não é um repositório Git, então aqui só aparece o que o Bot mudou em cada turno. Para ver tudo sem commit, descartar ou fazer commit, peça ao Bot para criar um repositório (ele pergunta antes, como sempre).",
-  "changes.empty.init": "Pedir a {name} para configurar",
-  "changes.empty.initMessage":
-    "Inicialize um repositório Git nesta pasta e faça um primeiro commit dos arquivos existentes.",
-  "changes.diff.back": "Voltar à lista de arquivos",
-  "changes.diff.previous": "Arquivo anterior (K)",
-  "changes.diff.next": "Próximo arquivo (J)",
-  "changes.diff.wrap": "Quebrar linhas",
-  "changes.diff.open": "Abrir no app padrão",
-  "changes.diff.preview": "Abrir na prévia",
-  "changes.diff.repoRoot": "Raiz do repositório",
-  "changes.diff.folderRoot": "Raiz da pasta",
-  "changes.diff.pick": "Escolha um arquivo para ver o que mudou",
-  "changes.diff.error": "Não foi possível ler as mudanças deste arquivo.",
-  "changes.diff.command":
-    "Um comando criou ou mudou este arquivo, e o conteúdo anterior não foi salvo, então não dá para mostrar as linhas.",
-  "changes.diff.snapshotMissing":
-    "O conteúdo anterior foi limpo após o prazo de retenção, então não dá para mostrar as linhas.",
-  "changes.diff.binary": "Arquivo binário: só dá para mostrar “modificado”.",
-  "changes.diff.officeReadOnly": "{count} mudanças.",
-  "changes.diff.office": "{count} mudanças neste documento; cada uma pode ser revertida sozinha.",
-  "changes.diff.officePartial":
-    "{count} mudanças neste documento; {retractableCount} podem ser revertidas sozinhas.",
-  "changes.diff.officeOmitted": "mais {count} mudanças não listadas.",
-  "changes.diff.officePage": "Página {page}",
-  "changes.diff.officeStale":
-    "Este arquivo mudou fora do painel, então mudanças isoladas não podem ser revertidas agora. Descarte o arquivo inteiro, ou atualize e tente de novo.",
-  "changes.diff.officeUnavailable":
-    "Esta mudança não pode ser revertida sozinha; descarte o arquivo inteiro.",
-  "changes.office.kind.slide": "Slide",
-  "changes.office.kind.shape": "Formato",
-  "changes.office.kind.paragraph": "Parágrafo",
-  "changes.office.kind.table": "Tabela",
-  "changes.office.kind.comment": "Comentário",
-  "changes.office.kind.revision": "Revisão",
-  "changes.office.kind.sheet": "Planilha",
-  "changes.office.kind.cell_range": "Intervalo de células",
-  "changes.office.kind.chart": "Gráfico",
-  "changes.office.kind.pivot": "Tabela dinâmica",
-  "changes.diff.tooLarge": "Este arquivo é grande demais; só totais: {count} linhas alteradas.",
-  "changes.diff.generated":
-    "Este é um arquivo gerado ({name}) com {count} linhas alteradas; geralmente não vale ler linha por linha.",
-  "changes.diff.showAnyway": "Mostrar mesmo assim",
-  "changes.diff.large": "Este arquivo tem {count} linhas alteradas e começa recolhido.",
-  "changes.diff.showAll": "Mostrar tudo",
-  "changes.diff.noText": "Sem mudanças de linhas (talvez só permissões ou fins de linha).",
-  "changes.diff.unchanged": "{count} linhas sem mudança",
 };

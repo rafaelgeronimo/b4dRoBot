@@ -1,6 +1,208 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part04: Partial<Record<TranslationKey, string>> = {
+  "conversationImport.error.unsupported":
+    "Este dispositivo ou arquivo não é suportado para a origem escolhida.",
+  "conversationImport.error.topicBusy":
+    "Dá para desfazer depois que as execuções ativas dos tópicos terminarem.",
+  "conversationImport.error.busy":
+    "Outra importação ou revisão está em andamento. Tente em instantes.",
+  "conversationImport.error.expired":
+    "A prévia ou revisão expirou. Volte e selecione o arquivo de novo.",
+  "conversationImport.error.selection":
+    "Não foi possível aplicar esta seleção. Revise suas escolhas.",
+  "panel.more": "Mais",
+  "panel.export": "Exportar arquivo .b4drobot",
+  "panel.editAvatar": "Clique para trocar o avatar",
+  "panel.avatarCollapse": "Clique no avatar para fechar",
+  "panel.editName": "Clique para renomear",
+  "panel.editDescription": "Clique para editar a descrição",
+  "panel.addDescription": "Adicionar uma descrição",
+  "panel.persona": "Personalidade e normas de trabalho",
+  "panel.personaSummary": "Editadas separadamente; cada uma salva quando você sai da caixa",
+  "panel.noRoutines": "Nenhuma rotina ainda",
+  "panel.once": "Uma vez",
+  "panel.next": "Próxima: {time}",
+  "panel.today": "Hoje {time}",
+  "panel.tomorrow": "Amanhã {time}",
+  "panel.import": "Importar",
+  "panel.importFile": "Importar arquivo",
+  "panel.importFolder": "Importar pasta",
+  "panel.memoryEmpty": "Nenhuma memória ainda",
+  "panel.memoryCount": "{count} entradas",
+  "panel.permissionsNote":
+    "Segue as permissões globais dos Ajustes, a menos que mude aqui; as mudanças ficam marcadas.",
+  "panel.imageOnly":
+    "{name} é um Bot de imagens: só cria imagens. Não roda comandos, não lê nem grava arquivos e não usa navegador.",
+  "panel.chatHistory": "Histórico de conversas",
+  "panel.overridden": "Definido para este Bot",
+  "panel.restore": "Redefinir",
+  "panel.restoreNamed": "Redefinir {name} para o ajuste global",
+  "panel.grants": "Aprovações lembradas",
+  "profile.otherGrants": "Arquivos, sites e mais",
+  "panel.browser": "Navegador",
+  "panel.googleCompatNote":
+    "Aparece como Firefox em sites do Google para que o Google permita o login",
+  "panel.browserData": "Dados de navegação",
+  "panel.browserDataNote": "Logins, cookies e cache",
+  "panel.activity": "Ver registro de atividade",
+  "panel.autoCheckNote": "{name} roda os comandos de verificação depois de mudar código",
+  "panel.review.title": "Revisão de código",
+  "panel.review.reviewer": "Revisor padrão",
+  "panel.review.recommend": "Recomendar um",
+  "panel.review.self": "O próprio {name}",
+  "panel.review.reviewerNote":
+    "As revisões que você pede no painel de alterações e as revisões independentes que {name} inicia vão para este Bot. A recomendação prefere um Bot com função de revisor de código, depois um Bot com outro modelo.",
+  "panel.review.auto.title": "Pedir revisão depois de mudar código",
+  "panel.review.auto.note":
+    "Só depois de turnos que alteraram arquivos; revisões são somente leitura.",
+  "panel.review.created":
+    "Criado {name} (revisor de código nativo) e definido como revisor padrão. Você pode escolher outro Bot quando quiser.",
+  "panel.review.failed": "Não foi possível salvar os ajustes de revisão de código. Tente de novo.",
+  "panel.exportGroup": "Exportar este grupo",
+  "panel.coordinatorNote":
+    "Bots que você @ respondem direto; o coordenador fica com as outras mensagens. Bots de imagem não podem coordenar.",
+  "panel.announcementNote": "Salvo quando você sai da caixa.",
+  "panel.roundLimitNote":
+    "Quantas rodadas os Bots podem responder entre si antes de parar para você.",
+  "panel.rounds": "{count}",
+  "panel.saved": "Salvo",
+  "panel.fileCount": "{count} itens",
+  "panel.noGroupFolder": "Nenhuma pasta de grupo ainda",
+  "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
+  "panel.chooseFolder": "Escolher pasta",
+  "yolo.menu": "Mais",
+  "yolo.menuItem": "Modo de aprovação automática",
+  "yolo.menuOn": "Ligado · clique para desligar",
+  "yolo.menuOff": "Parar de pedir permissão nesta conversa",
+  "yolo.badge": "Aprovação automática · sem perguntar",
+  "yolo.badgeHint":
+    "A aprovação automática está ligada nesta conversa. Operações elegíveis rodam sem perguntar; confirmações obrigatórias e recusas continuam valendo.",
+  "yolo.turnOff": "Desligar aprovação automática",
+  "yolo.confirmTitle": "Ligar o modo de aprovação automática nesta conversa?",
+  "yolo.confirmIntro":
+    "Operações elegíveis rodam sem perguntar nesta conversa. Cada conversa tem sua própria chave. Tópicos e conversas novos começam com ela desligada.",
+  "yolo.confirmGroup":
+    "Em um grupo, todos os Bots seguem as mesmas regras de aprovação automática nesta conversa, inclusive nos tópicos de tarefa.",
+  "yolo.privacy":
+    "Comandos elegíveis podem usar tokens de acesso atribuídos ao Bot sem perguntar de novo. Quando um Bot opera o computador, capturas de tela podem ser enviadas ao provedor do modelo escolhido.",
+  "yolo.skips": "Permitido sem perguntar",
+  "yolo.skipsList":
+    "Visitar sites, enviar formulários e aprovar o primeiro uso da busca\nOperar o computador (inclusive cliques por captura de tela e ações em primeiro plano)\nMensagens externas elegíveis do Bot (Bots configurados para confirmar todo envio continuam perguntando)\nEntrar com a única conta salva, ou quando o Bot indica uma conta que corresponde a exatamente uma salva",
+  "yolo.keeps": "Ainda pergunta ou bloqueia",
+  "yolo.keepsList":
+    "Ações perigosas e envios como você ainda perguntam toda vez\nFerramentas de arquivo e comandos com isolamento continuam limitando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web e comandos com isolamento continuam limitando acesso a endereços da rede local não autorizados\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nElevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.savedDirectRuns":
+    "Comandos que correspondem a uma permissão salva de execução direta podem rodar sem perguntar. Eles podem usar o acesso do usuário do computador para ler e gravar arquivos, inclusive fora das pastas de trabalho, e usar a rede.",
+  "yolo.detailsSummary": "Ver regras detalhadas",
+  "yolo.details":
+    "Comandos de Docker local continuam perguntando toda vez. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome. O b4dRoBot ainda bloqueia comandos de elevação como sudo e verifica locais protegidos conhecidos antes de iniciar. Comandos com isolamento também têm limites de acesso a arquivos. O controle do computador continua bloqueando o b4dRoBot, o chaveiro, gerenciadores de senhas e terminais. O app avisa sobre permissões do sistema faltando e plataformas sem suporte.",
+  "yolo.keepsSafety":
+    "Ao operar o computador, o indicador no topo, a pausa ao mover o mouse e o atalho global de parar continuam ativos.",
+  "yolo.nothingRemembered":
+    "A aprovação automática não salva permissões novas. Desligá-la restaura as regras normais de aprovação. Toda ação liberada automaticamente é registrada.",
+  "yolo.unisolated":
+    "O isolamento de comandos está indisponível. Comandos que exigem isolamento são bloqueados.",
+  "yolo.scopeUnavailable":
+    "Não foi possível verificar quais comandos podem ser aprovados automaticamente. Confira se o computador que roda os comandos desta conversa está conectado e tente de novo.",
+  "yolo.scopeChanged":
+    "O que pode ser aprovado automaticamente mudou. Revise os detalhes atualizados e confirme de novo.",
+  "yolo.filesOnly": "Ler e gravar arquivos nas pastas de trabalho",
+  "yolo.filesAndCommands":
+    "Ler e gravar arquivos nas pastas de trabalho, e comandos elegíveis, incluindo instalação de programas, comandos em segundo plano e comandos que usam a rede",
+  "yolo.filesAndCommands.windows":
+    "Ler e gravar arquivos nas pastas de trabalho, e comandos comuns cobertos pelo consentimento de execução direta",
+  "yolo.pending":
+    "Ao ligar, as aprovações pendentes são verificadas de novo e as elegíveis são liberadas.",
+  "yolo.keepsList.windows":
+    "Comandos perigosos e comandos que não podem ser analisados com segurança continuam perguntando toda vez\nAs ferramentas de arquivo do b4dRoBot continuam perguntando ou bloqueando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web continuam limitando endereços locais não autorizados. Enviar como você continua perguntando\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nComandos de elevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
+  "yolo.details.windows":
+    "Comandos de Docker local continuam perguntando toda vez. O b4dRoBot verifica locais protegidos conhecidos, como .git, dados do b4dRoBot e pastas de credenciais, antes de iniciar. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Comandos de elevação como runas são sempre recusados. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome.",
+  "yolo.readOnly.windows":
+    "Ações de leitura suportadas (como listar ou ler arquivos) funcionam sem ligar a aprovação automática quando as permissões deixam.",
+  "yolo.windowsDisclosureTitle": "O Windows não consegue isolar comandos.",
+  "yolo.windowsDisclosure":
+    "Com seu consentimento, comandos comuns elegíveis do Windows podem rodar direto com as permissões do usuário no dispositivo. Podem ler e gravar os arquivos que esse usuário acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsAcknowledge":
+    "Concordo que comandos comuns elegíveis do Windows rodem direto com as permissões do usuário no dispositivo. Este consentimento vale para todas as conversas com aprovação automática ligada agora ou depois. Posso retirá-lo em Ajustes › Permissões.",
+  "yolo.windowsReminder":
+    "Você permitiu execução direta em todas as conversas com aprovação automática ligada. Comandos comuns elegíveis do Windows podem ler e gravar os arquivos que o usuário do dispositivo acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
+  "yolo.windowsWithoutConsent":
+    "O Windows não consegue isolar comandos. Este computador não concordou em executar comandos comuns direto, então com a aprovação automática ligada eles continuam perguntando toda vez até você concordar no computador, ou verificar e concordar em um cartão de aprovação no celular. Comandos de leitura suportados podem rodar direto quando as permissões deixam.",
+  "yolo.windowsConsentUnknown":
+    "Não foi possível confirmar se a execução direta automática é permitida neste Windows. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Confira o consentimento em Permissões no computador.",
+  "yolo.windowsConsentSettings": "Retirar em Permissões",
+  "yolo.nothingRemembered.windows":
+    "Desligar volta a pedir permissão normalmente nesta conversa. Você pode retirar à parte o consentimento de execução direta do Windows em Permissões. Toda ação liberada automaticamente é registrada.",
+  "yolo.audit.unisolatedOn": "Ligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.audit.unisolatedOff": "Desligado “Aprovação automática executa comandos direto no Windows”",
+  "yolo.confirm": "Ligar aprovação automática",
+  "yolo.confirmWithoutConsent": "Ligar (comandos continuam perguntando)",
+  "yolo.failed": "Não foi possível trocar a aprovação automática. Tente de novo.",
+  "yolo.stepAllowed": "Aprovado automaticamente",
+  "yolo.stepAllowedDanger": "Aprovado automaticamente · perigoso",
+  "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
+  "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
+  "yolo.audit.allowed": "Aprovado automaticamente",
+  "autoCheck.notice.environment": "Verificação bloqueada pelo ambiente · {command}",
+  "autoCheck.notice.environmentHint":
+    "A verificação não pôde começar normalmente. Resolva antes versões de ferramentas, dependências ou acesso a pastas; o Bot não vai ficar mudando código por causa desta falha.",
+  "autoCheck.title": "Verificação automática",
+  "autoCheck.onNote":
+    "Depois que {name} muda código, roda os comandos de verificação desta pasta (testes, checagem de tipos…); se falharem, a saída volta para {name} corrigir, até {rounds} rodadas. Os comandos passam pela aprovação normal de execução.",
+  "autoCheck.offNote": "Desligada, {name} não verifica o código depois de mudar.",
+  "autoCheck.rounds": "Rodadas de correção após falha",
+  "autoCheck.rounds0": "Nenhum",
+  "autoCheck.roundsN": "{count}",
+  "autoCheck.folderTitle": "Comandos de verificação da pasta desta conversa",
+  "autoCheck.menuTitle": "Comandos de verificação automática",
+  "autoCheck.folderHome": "Pasta própria de {name}",
+  "autoCheck.folderUnknown":
+    "Nenhum ainda. Na primeira vez que {name} mudar código aqui, ele propõe alguns a partir dos arquivos do projeto para você confirmar.",
+  "autoCheck.folderSkipped": "Esta pasta não é verificada automaticamente.",
+  "autoCheck.folderUnavailable": "Não é possível ler a pasta desta conversa agora.",
+  "autoCheck.noConversation":
+    "Abra uma conversa com {name} para definir os comandos desta pasta aqui.",
+  "autoCheck.shared": "Os comandos são da pasta: conversas e Bots que trabalham nela compartilham.",
+  "autoCheck.edit": "Editar",
+  "autoCheck.set": "Definir comandos",
+  "autoCheck.clear": "Limpar",
+  "autoCheck.skip": "Não verificar esta pasta",
+  "autoCheck.save": "Salvar",
+  "autoCheck.cancel": "Cancelar",
+  "autoCheck.savesOnBlur": "Salva ao sair do campo; Esc ou Cancelar descarta.",
+  "autoCheck.commandsLabel": "Comandos de verificação (um por linha, até 3)",
+  "autoCheck.commandsInvalid": "Informe de 1 a 3 comandos, um por linha, até 1000 caracteres cada.",
+  "autoCheck.failed": "Não foi possível salvar. Tente de novo.",
+  "autoCheck.notice.running": "Rodando verificação automática · {command}",
+  "autoCheck.notice.passed": "Verificação automática aprovada · {command} · {duration}",
+  "autoCheck.notice.reused":
+    "Reaproveitadas verificações já aprovadas nesta execução (entradas iguais; não rodadas de novo): {commands}",
+  "autoCheck.notice.failed":
+    "Verificação automática falhou · {command} (código {code}) · {duration}",
+  "autoCheck.notice.failedUnknown": "Verificação automática falhou · {command} · {duration}",
+  "autoCheck.notice.timeout": "Verificação automática expirou · {command} · {duration}",
+  "autoCheck.notice.blocked": "Verificação automática não rodou: {command} não foi permitido",
+  "autoCheck.notice.stopped": "Verificação automática parada · {command}",
+  "autoCheck.notice.afterFix": "após correção {round} de {max}",
+  "autoCheck.notice.followUp": "A saída voltou para {name} corrigir.",
+  "autoCheck.notice.limit":
+    "Ainda falha após {max} rodadas de correção, então parou. Dê uma olhada.",
+  "autoCheck.notice.limitNone": "A correção automática está desligada. Dê uma olhada.",
+  "autoCheck.notice.output": "Últimas {lines} linhas da saída",
+  "autoCheck.notice.reason": "Motivo",
+  "autoCheck.duration.seconds": "{seconds}s",
+  "autoCheck.duration.minutes": "{minutes}min {seconds}s",
+  "autoCheck.proposal.title": "Comandos de verificação sugeridos por {name}",
+  "autoCheck.proposal.folder": "Pasta: {folder}",
+  "autoCheck.proposal.intro":
+    "Salvos, rodam automaticamente após mudanças de código nesta pasta, com a aprovação normal de execução.",
+  "autoCheck.proposal.accept": "Salvar e verificar",
+  "autoCheck.proposal.decline": "Não, obrigado",
+  "autoCheck.proposal.accepted":
+    "Salvo. As mudanças de código passam a ser verificadas automaticamente.",
+  "autoCheck.proposal.declined":
+    "Esta pasta não é verificada automaticamente. Dá para mudar no perfil do Bot.",
   "autoCheck.proposal.closed": "Este cartão já foi respondido.",
   "autoCheck.audit.on": "Ligou a verificação automática",
   "autoCheck.audit.off": "Desligou a verificação automática",
@@ -26,6 +228,7 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "folders.asReadonly": "Adicionar como referência somente leitura",
   "folders.pickOther": "Escolher outra pasta…",
   "folders.groupHome": "A própria pasta do grupo",
+  "folders.lastUsed": "Último uso {time}",
   "background.reason.data_dir":
     "Iniciar o serviço em segundo plano no login não está disponível com pasta de dados separada. Use a instalação e a pasta padrão.",
   "background.title": "Depois de sair",
@@ -127,38 +330,229 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "video.automatic": "Automático",
   "attachments.playMedia": "Carregar player de {name}",
   "attachments.mediaFailed": "Reprodução aqui indisponível. Abra o arquivo para tocar.",
+  "externalAgents.memory.share": "Enviar memórias sobre você a este agente",
+  "externalAgents.memory.note":
+    "Envia notas de memória sobre você, exceto as privadas de Bot, grupo e projeto, ao programa deste agente e depois ao provedor de modelo dele. Desligado por padrão.",
+  "externalAgents.category": "Agentes externos",
+  "externalAgents.categoryHint":
+    "Agentes externos são assistentes de código já instalados no seu computador, usados como Bots no b4dRoBot.",
+  "externalAgents.detectAgain": "Detectar de novo",
+  "externalAgents.detecting": "Verificando o que está instalado neste computador…",
+  "externalAgents.detectFailed":
+    "Não foi possível verificar os programas deste computador. Tente mais tarde.",
   "externalAgents.retry": "Tentar de novo",
+  "externalAgents.privacyNote":
+    "O b4dRoBot verifica se estes programas estão instalados (só caminhos e versões) logo depois de iniciar e quando você abre esta categoria. Nunca lê contas nem conversas.",
+  "externalAgents.installed": "Instalado",
   "externalAgents.notInstalled": "Não instalado",
+  "externalAgents.installHelp": "Como instalar",
+  "externalAgents.notFound": "Não encontrado neste computador",
+  "externalAgents.localProgram": "{vendor} · instalado {version}",
+  "externalAgents.localProgramNoVersion": "{vendor} · encontrado neste computador",
+  "externalAgents.custom": "Comando de inicialização próprio",
+  "externalAgents.customHint": "Qualquer agente que fale ACP",
+  "externalAgents.customFill": "Informe um comando",
   "externalAgents.vendor.custom": "Personalizado",
+  "externalAgents.create.title": "Adicionar {name} como Bot",
+  "externalAgents.create.subtitle": "Usa o {program} instalado no seu computador",
+  "externalAgents.create.account": "Conta e cobrança",
+  "externalAgents.create.accountValue":
+    "Login próprio do {name}, cobrado por {vendor}; o b4dRoBot nunca lê nem guarda os tokens",
+  "externalAgents.create.accountValueCustom":
+    "Login e cobrança próprios; o b4dRoBot nunca lê nem guarda os tokens",
+  "externalAgents.create.trustd":
+    "serviço de certificados do sistema (trustd: busca certificados intermediários fora do isolamento nos endereços do certificado, que a lista de domínios acima não limita)",
+  "externalAgents.create.write": "Onde pode escrever",
+  "externalAgents.create.writeValue": "Só na pasta de trabalho do tópico",
+  "externalAgents.create.network": "Rede que pode acessar",
+  "externalAgents.create.networkNone": "Sem rede (um comando próprio pode listar domínios abaixo)",
+  "externalAgents.create.allow": "Também permitido",
+  "externalAgents.create.allowNone": "Nada",
   "externalAgents.create.run": "Como roda",
+  "externalAgents.create.modeSandbox": "No isolamento do b4dRoBot",
+  "externalAgents.create.modeWindows": "Sem isolamento (Windows)",
+  "externalAgents.create.runSandbox":
+    "Dentro do isolamento do b4dRoBot; antes de agir ele pergunta com um cartão de aprovação; o que mudar aparece em Alterações. Os hooks, regras de permissão, ajustes de plugin e os hooks do .git do projeto são somente leitura lá",
+  "externalAgents.create.runWindows":
+    "O Windows não tem isolamento de comandos: roda direto neste computador, protegido só pelas próprias aprovações; ainda pergunta no b4dRoBot antes de agir",
+  "externalAgents.create.keychain": "arquivo do chaveiro (somente leitura)",
+  "externalAgents.create.readOnlyPath": "{path} (somente leitura)",
+  "externalAgents.create.dnsSocket":
+    "canal de DNS do sistema (ele resolve nomes sozinho; código no isolamento pode usar para consultar nomes)",
+  "externalAgents.create.localPorts":
+    "portas locais (ele fala consigo mesmo por uma porta local; código no isolamento também alcança outros serviços locais do computador)",
+  "externalAgents.create.pty":
+    "dispositivos de terminal (roda cada comando num pseudoterminal; código no isolamento também pode abrir os dispositivos de outras janelas de terminal)",
+  "externalAgents.codexCommandApprovals":
+    "No modo isolado do b4dRoBot, {name} envia os comandos para o b4dRoBot aprovar antes de rodar, a menos que uma regra do Codex já permita. Você pode permitir uma vez, permitir ações parecidas nesta rodada ou usar aprovação automática (YOLO) nos elegíveis.",
+  "externalAgents.create.adapter":
+    "No primeiro uso, baixa o adaptador ACP de {name} {package} {version} ({size}, versão fixa, verificado após baixar).",
+  "externalAgents.create.footnote":
+    "Você pode mudar o nome e o avatar depois; o avatar é o logo de {name} por padrão.",
+  "externalAgents.create.footnoteCustom": "Você pode mudar o nome e o avatar depois.",
+  "externalAgents.create.downloadAndCreate": "Baixar e criar",
   "externalAgents.create.create": "Criar",
   "externalAgents.create.confirmWindows": "Entendi, continuar",
+  "externalAgents.create.failed": "Não foi possível criar: {reason}",
+  "externalAgents.custom.title": "Comando de inicialização próprio",
   "externalAgents.custom.name": "Nome",
+  "externalAgents.custom.command": "Programa",
+  "externalAgents.custom.commandHint":
+    "Caminho completo do programa, ou comando no PATH; sem shell",
+  "externalAgents.custom.args": "Argumentos",
   "externalAgents.create.capabilities": "O que pode fazer",
   "externalAgents.custom.addEntry": "Adicionar",
+  "externalAgents.custom.program": "Programa",
+  "externalAgents.custom.required": "Informe nome e programa.",
+  "externalAgents.custom.access": "O que pode acessar",
+  "externalAgents.custom.argsHint": "Um argumento por linha, por exemplo acp",
+  "externalAgents.custom.folders": "Pastas de dados próprias",
+  "externalAgents.custom.foldersHint":
+    "Uma por linha, relativa à sua pasta pessoal, por exemplo .config/goose; pastas protegidas não podem ser abertas",
+  "externalAgents.custom.domains": "Domínios que pode acessar",
+  "externalAgents.custom.domainsHint": "Um por linha, por exemplo api.example.com ou *.example.com",
+  "externalAgents.custom.invalid": "Confira nome, programa, pastas e domínios.",
+  "externalAgents.windows.title": "Rodar {name} sem isolamento no Windows?",
+  "externalAgents.windows.body":
+    "O b4dRoBot não tem isolamento de comandos no Windows. {name} vai ler e escrever arquivos e rodar comandos direto neste computador como você, protegido só pelas próprias aprovações.",
+  "externalAgents.windows.advice":
+    "Use só em pastas de projeto em que confia; ele ainda pergunta no b4dRoBot antes de agir.",
+  "externalAgents.windows.band":
+    "O Windows não tem isolamento: agentes externos rodam direto neste computador, protegidos só pelas próprias aprovações. Cada um precisa da sua confirmação antes do primeiro uso.",
   "externalAgents.settings.added": "Adicionado",
+  "externalAgents.settings.available": "Também neste computador",
+  "externalAgents.settings.allowances": "Liberações do isolamento",
+  "externalAgents.settings.adapters": "Adaptadores ACP",
+  "externalAgents.settings.none": "Nenhum agente externo adicionado ainda.",
+  "externalAgents.settings.sandboxed": "Roda no isolamento",
+  "externalAgents.settings.unisolated": "Confirmado para rodar sem isolamento",
+  "externalAgents.settings.confirm": "Confirmar para usar",
   "externalAgents.settings.revoke": "Revogar",
+  "externalAgents.settings.addAsBot": "Adicionar como Bot",
   "externalAgents.settings.add": "Adicionar",
+  "externalAgents.settings.programLine": "{version} · adaptador {adapter}",
+  "externalAgents.settings.nativeAcp": "{version} · ACP nativo",
+  "externalAgents.settings.allowanceLine": "{paths} · {domains} domínios",
+  "externalAgents.settings.adapterInstalled": "Baixado e verificado",
+  "externalAgents.settings.adapterMissing": "Não baixado",
   "externalAgents.settings.download": "Baixar",
   "externalAgents.settings.remove": "Remover",
+  "externalAgents.settings.adapterNote":
+    "Adaptadores são baixados em versão fixa e verificados; uma atualização do b4dRoBot traz mais novos.",
+  "externalAgents.profile.kind": "Agente externo · {vendor}",
+  "externalAgents.profile.program": "Programa",
+  "externalAgents.profile.account": "Conta",
+  "externalAgents.profile.accountValue": "Login próprio do {name}",
+  "externalAgents.profile.accountNote": "Cobrado por {vendor}; o b4dRoBot nunca lê os tokens",
   "externalAgents.profile.sandbox": "Isolamento",
+  "externalAgents.profile.canWrite": "Pode escrever",
+  "externalAgents.profile.canReach": "Pode acessar",
   "externalAgents.profile.allowed": "Permitido",
+  "externalAgents.profile.reachCount": "{count} domínios",
+  "externalAgents.profile.programMissing": "Não encontrado neste computador",
+  "externalAgents.session.mode": "Modo",
   "externalAgents.session.model": "Modelo",
   "externalAgents.session.effort": "Esforço de raciocínio",
+  "externalAgents.session.speed": "Velocidade",
   "externalAgents.session.fast": "Rápidos",
+  "externalAgents.session.title": "Ajustes do {name}",
+  "externalAgents.session.open": "Ajustes do agente: {summary}",
   "externalAgents.session.empty": "Ajustes",
+  "externalAgents.session.topicHint":
+    "Muda este tópico e vira o padrão dos novos; com o agente trabalhando, vale a partir do próximo turno.",
+  "externalAgents.session.botHint":
+    "Tópicos novos começam com estes; os já iniciados mantêm as próprias escolhas.",
+  "externalAgents.session.none":
+    "{name} ainda não informou os ajustes; aparecem aqui após o primeiro turno.",
+  "externalAgents.session.failed": "Isso não mudou. Tente em instantes.",
+  "externalAgents.noAskMode.title": "Mudar para {mode}?",
+  "externalAgents.noAskMode.body":
+    "Neste modo {name} edita arquivos e roda comandos sem perguntar ao b4dRoBot, então as regras de permissão e cartões não o param mais. Comandos e edições continuam no log de auditoria.",
+  "externalAgents.noAskMode.sandbox":
+    "Ainda roda no isolamento do b4dRoBot: só escreve nas pastas permitidas e só acessa os sites permitidos.",
+  "externalAgents.noAskMode.windows":
+    "O Windows não tem isolamento: ele trabalha direto nos arquivos e programas deste computador como você, e nada o para.",
+  "externalAgents.noAskMode.undo": "Você pode voltar o modo aqui quando quiser.",
+  "externalAgents.noAskMode.confirm": "Entendo, mudar",
+  "externalAgents.noAskMode.reset":
+    "O modo sem perguntas escolhido antes para {name} precisa ser confirmado de novo; usando o modo padrão. Escolha acima para continuar com ele.",
+  "externalAgents.session.search": "Buscar {count}",
+  "externalAgents.session.customModel": "Outro ID de modelo",
+  "externalAgents.session.customModelHint":
+    "Para um modelo fora da lista, informe o ID; o agente decide se aceita.",
+  "externalAgents.session.customModelApply": "Usar",
+  "externalAgents.session.modelRefused": "{name} não aceita esse ID de modelo; mantém o anterior.",
+  "externalAgents.session.modelRefusedAtStart":
+    "{name} não aceitou o modelo {id} ao iniciar; está usando o padrão dele.",
+  "externalAgents.session.commands": "Comandos próprios",
+  "externalAgents.session.commandsHint": "Comece a mensagem com /nome e {name} executa.",
+  "externalAgents.profile.settings": "Ajustes do agente",
+  "externalAgents.status.login":
+    "{name} precisa que você entre de novo: rode {command} num terminal e verifique de novo.",
+  "externalAgents.status.quota":
+    "A cota ou o plano da conta do {name} acabou: faça upgrade, recarregue ou troque de conta e verifique de novo. Você também pode mudar o modelo no perfil.",
+  "externalAgents.status.loginBadge": "Precisa fazer login",
+  "externalAgents.status.quotaBadge": "Plano limitado",
   "externalAgents.status.copy": "Copiar comando",
+  "externalAgents.status.profile": "Abrir perfil",
   "externalAgents.status.check": "Verificar de novo",
+  "externalAgents.errors.launchDenied":
+    'As permissões deste Bot não permitem iniciar um agente externo: "executar comandos" ou "editar arquivos" está em Nunca. Mude nas permissões e tente de novo.',
+  "externalAgents.errors.agentSaid": "{name} disse: {detail}",
+  "externalAgents.panel.botDefaults": "Padrões deste Bot",
+  "externalAgents.panel.thisTopic": "Este tópico",
+  "externalAgents.panel.signIn": "Se não estiver conectado, rode {command} num terminal",
+  "externalAgents.panel.moved":
+    "Modelo, modo, programa e isolamento do {name} ficam na aba Agente.",
   "externalAgents.session.fastOn": "Ligado",
   "externalAgents.session.fastOff": "Desligado",
+  "externalAgents.session.modelValue": "Enviado como:",
   "externalAgents.settings.update": "Atualizar",
+  "externalAgents.unisolated.badge": "Roda sem isolamento",
+  "externalAgents.unisolated.hint":
+    "O Windows não tem isolamento de comandos: roda direto neste computador, protegido só pelas próprias aprovações.",
+  "externalAgents.unisolated.note":
+    "Roda direto neste computador, fora do isolamento do b4dRoBot; você confirma antes do primeiro uso, e ele ainda pergunta no b4dRoBot antes de agir.",
+  "externalAgents.commands.title": "Comandos do {name}",
+  "externalAgents.commands.noMatch": "Nenhum comando do {name} corresponde a “{query}”",
+  "externalAgents.commands.none": "{name} ainda não listou os comandos",
+  "externalAgents.commands.noneHint":
+    "Os comandos dele aparecem aqui após o primeiro turno; você também pode digitar e enviar.",
+  "externalAgents.commands.hint": "Depois digite: {hint}",
+  "externalAgents.commands.more": "mais {count}; continue digitando para filtrar",
+  "externalAgents.receipt.notReported": "Não informado por {name}",
+  "externalAgents.receipt.outputNote":
+    "Saída como {name} informou; os últimos 600 caracteres são mantidos.",
+  "externalAgents.receipt.steps": "{count} etapas",
+  "externalAgents.receipt.steps.one": "{count} etapa",
+  "externalAgents.receipt.tokens": "{count} tokens",
+  "externalAgents.receipt.tokensMissing": "Tokens: não informados por {name}",
+  "externalAgents.receipt.costMissing": "Custo: não informado por {name}",
+  "externalAgents.receipt.sessionCost": "{cost} nesta sessão",
+  "externalAgents.receipt.title": "Informado por {name}",
   "externalAgents.receipt.time": "Hora",
   "externalAgents.receipt.stepsLabel": "Etapas",
   "externalAgents.receipt.commands": "Comandos",
+  "externalAgents.receipt.edits": "Edições de arquivos",
   "externalAgents.receipt.approvals": "Aprovações",
+  "externalAgents.receipt.approvalsValue":
+    "Pediu {asked} · permitidos {allowed} · negados {denied}",
   "externalAgents.receipt.tokensLabel": "Tokens",
+  "externalAgents.receipt.tokenInput": "entrada",
+  "externalAgents.receipt.tokenOutput": "saída",
+  "externalAgents.receipt.tokenCachedRead": "leitura de cache",
+  "externalAgents.receipt.tokenCachedWrite": "escrita de cache",
+  "externalAgents.receipt.tokenThought": "raciocínio",
+  "externalAgents.receipt.tokenTotal": "total",
+  "externalAgents.receipt.turnCost": "Custo deste turno",
+  "externalAgents.receipt.sessionCostLabel": "Custo da sessão até agora",
+  "externalAgents.receipt.context": "Contexto usado",
   "externalAgents.receipt.plan2": "Plano",
   "externalAgents.receipt.thoughts": "Raciocínio",
+  "externalAgents.receipt.toolOutput": "Saída da etapa",
+  "externalAgents.receipt.locations": "Caminhos envolvidos",
+  "externalAgents.receipt.billing": "Cobrado na sua conta {name}",
+  "externalAgents.receipt.plan": "Plano do {name}",
   "errors.agent_unavailable":
     "Este agente externo não pode iniciar agora: o programa, adaptador ou sandbox está indisponível. Veja a aba Agente no painel deste Bot.",
   "errors.agent_external_request":
@@ -191,6 +585,7 @@ export const part04: Partial<Record<TranslationKey, string>> = {
     "Não foi possível descompactar o conector baixado e ele foi descartado. Tente de novo.",
   "errors.adapter_unsupported":
     "O conector deste agente ainda não suporta o sistema ou o chip deste computador.",
+  "externalAgents.startupNotice": "Aviso de inicialização do {agent}: {text}",
   "channels.title": "Apps de mensagem",
   "channels.tab.devices": "Celulares e computadores",
   "channels.tab.messaging": "Apps de mensagem",
@@ -562,6 +957,7 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "channels.im.decision.expired": "expirado",
   "routineProposal.save": "Confirmar mudanças",
   "routineProposal.decline": "Não, obrigado",
+  "routineProposal.field.botId": "Bot designado",
   "routineProposal.field.workplace": "Pasta de trabalho",
   "routineProposal.field.notify": "Notificações",
   "routineProposal.field.enabled": "Ativada",
@@ -598,380 +994,4 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "workspace.groupFallback": "Limpar a principal do grupo e usar a principal de cada Bot",
   "settings.routines": "Rotinas",
   "settings.computer": "Uso do computador",
-  "routines.title": "Rotinas",
-  "routines.emptyTitle": "Nenhuma rotina ainda",
-  "routines.more": "Carregar mais",
-  "routines.name": "Nome",
-  "routines.remove": "Remover",
-  "routines.time": "Hora",
-  "routines.events": "Alterações",
-  "routines.workplace": "Pasta de trabalho",
-  "routines.notify.always": "Sempre",
-  "routines.notify.never": "Nunca",
-  "routines.enabled": "Ativada",
-  "routines.missed.skip": "Pular",
-  "routines.keepAwake.always": "Sempre",
-  "routines.keepAwake.never": "Nunca",
-  "routines.resume": "Retomar todas",
-  "routines.pausedIndefinitely": "Pausadas · até você retomar",
-  "routines.status.scheduled": "Na fila",
-  "routines.status.running": "Executando",
-  "routines.status.waiting": "Esperando você",
-  "routines.status.done": "Concluído",
-  "routines.status.failed": "Falhou",
-  "routines.status.cancelled": "Parado",
-  "routines.status.timeout": "Tempo esgotado",
-  "routines.status.missed": "Perdido",
-  "routines.reason.cron": "Agendado",
-  "routines.paused.bot_archived": "Bot arquivado",
-  "routines.none": "Nenhum ainda",
-  "routines.runNow": "Executar agora",
-  "routines.resumeRun.tag": "Retomado",
-  "routines.ledger.none": "Nenhum",
-  "routines.ledger.delivery.pending": "Esperando confirmação",
-  "routines.ledger.delivery.sent": "Enviado",
-  "routines.ledger.delivery.failed": "Falhou",
-  "routines.ledger.delivery.expired": "Expirado",
-  "routines.ledger.delivery.none": "Não enviado",
-  "routines.deleted": "Rotina apagada",
-  "routines.leave": "Descartar alterações não salvas?",
-  "routines.section.what": "O que faz",
-  "routines.section.run": "Como roda",
-  "routines.background": "Serviço em segundo plano",
-  "computer.title": "Serviço em segundo plano",
-  "computer.restart": "Reiniciar serviço em segundo plano",
-  "computer.confirmRestart": "Reiniciar interrompe as execuções atuais. Reiniciar agora?",
-  "computer.restartRequested": "Reinício pedido. Esperando o estado atualizado.",
-  "workspace.primary": "Principal · Leitura e escrita (sujeito aos limites de permissão)",
-  "workspace.readonly": "Adicional · Somente leitura",
-  "workspace.makePrimary": "Tornar principal",
-  "workspace.boundaryNote":
-    "Só a pasta principal pode ser gravável. As adicionais são somente leitura. Trocar a principal invalida autorizações antigas. Pastas monitoradas não trocam a principal.",
-  "workspace.addNote":
-    "A primeira pasta adicionada à mão pode virar a principal; as seguintes são somente leitura. Pastas monitoradas automaticamente são sempre somente leitura.",
-  "routines.github": "GitHub",
-  "routines.connection.minutes": "{minutes} min",
-  "routines.calendar.when": "Quando",
-  "routines.triggerMessage.separator": ",",
-  "tray.routinesPause": "Pausar rotinas",
-  "tray.routinesPauseHour": "1 hora",
-  "tray.routinesPauseMorning": "Até amanhã de manhã",
-  "tray.routinesPauseIndefinite": "Até eu retomar",
-  "tray.routinesPausedUntil": "Rotinas pausadas até {time} · Retomar",
-  "tray.routinesPaused": "Rotinas pausadas · até você retomar · Retomar",
-  "tray.routinesResume": "Retomar todas as rotinas",
-  "runtime.drainFailedBot":
-    "Uma sessão não parou, então este Bot continuará aparecendo como ocupado. Reinicie o b4dRoBot para continuar.",
-  "runtime.drainFailedGlobal": "Uma sessão não parou. Reinicie o b4dRoBot antes de continuar.",
-  "runtime.auditDrainFailed": "Falha ao encerrar a sessão; é preciso reiniciar",
-  "runtime.forceRelease": "Forçar liberação",
-  "runtime.forceReleaseConfirm":
-    "Isto para a sessão em andamento, então a saída incompleta pode se perder. Se ainda assim não parar, nada é liberado e só reiniciar resolve.",
-  "runtime.forceReleaseFailed": "A sessão ainda não parou. Reinicie o b4dRoBot.",
-  "runtime.auditForceRequested": "Liberação forçada pedida",
-  "runtime.auditForceReleased": "Liberação forçada: liberada",
-  "runtime.auditForceRefused": "Liberação forçada recusada: ainda rodando",
-  "runtime.commandsPausedRetrying":
-    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou e está verificando sozinho. Voltam quando for confirmado.",
-  "runtime.commandsPausedStuck":
-    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou. Verifique de novo ou reinicie o b4dRoBot se não adiantar.",
-  "runtime.commandsRecheck": "Verificar de novo",
-  "runtime.commandsStillPaused":
-    "Ainda sem confirmação, então os comandos continuam pausados. Reinicie o b4dRoBot.",
-  "runtime.auditCommandsPaused": "Comandos pausados: parada do comando anterior não confirmada",
-  "runtime.auditCommandsStuck":
-    "Comandos ainda pausados: a verificação automática não confirmou; verifique de novo ou reinicie",
-  "runtime.auditCommandsRecovered": "Parada do comando anterior confirmada; comandos retomados",
-  "runtime.commandCleanupUnconfirmed":
-    "O b4dRoBot não conseguiu confirmar que um comando parou. Você ainda pode rodar outros.",
-  "runtime.auditCommandCleanupConfirmed": "Parada do comando confirmada",
-  "runtime.continuationPrompt": "Alguns acompanhamentos automáticos não terminaram. Continuar?",
-  "runtime.continuationResume": "Continuar",
-  "runtime.continuationDiscard": "Descartar",
-  "runtime.continuationDropped":
-    "{count} não continuaram: a origem, o plano, as permissões ou o limite de rodadas mudaram.",
-  "runtime.continuationKept": "{count} esperam sua resposta ou uma revisão, então não continuaram.",
-  "runtime.continuationBusy":
-    "Este tópico está respondendo. Escolha Continuar de novo quando terminar.",
-  "runtime.continuationFailed": "Não foi possível continuar. Tente em instantes.",
-  "runtime.auditContinuationResumed": "Acompanhamento após reiniciar: continuado",
-  "runtime.auditContinuationDiscarded": "Acompanhamento após reiniciar: descartado",
-  "runtime.auditContinuationDropped":
-    "Acompanhamento após reiniciar: não vale mais, não continuado",
-  "runtime.auditContinuationKept": "Acompanhamento após reiniciar: ainda pausado, não continuado",
-  "runtime.continuationStopped.round_limit":
-    "Acompanhamento automático parou: limite de 32 rodadas",
-  "runtime.continuationStopped.no_progress":
-    "Acompanhamento automático parou: duas rodadas seguidas sem avanço",
-  "runtime.continuationStopped.authority_narrowed":
-    "Acompanhamento automático parou: a origem ou as permissões mudaram",
-  "runtime.continuationStopped.restart_dropped":
-    "O acompanhamento de antes do reinício não continuou: as coisas mudaram",
-  "runtime.attachmentDeliveryMissing": "Nenhum arquivo ou captura foi de fato enviado neste turno.",
-  "runtime.groupVerification.choose_reviewer":
-    "Esperando o coordenador designar outro membro para revisar os resultados de forma independente.",
-  "runtime.groupVerification.direct_completion":
-    "Você escolheu que o coordenador termine o trabalho direto, então nenhuma revisão independente foi agendada.",
-  "runtime.groupVerification.paused":
-    "O grupo está pausado. A revisão independente continua pendente.",
-  "runtime.groupVerification.round_limit":
-    "O grupo atingiu o limite de rodadas automáticas antes de a revisão independente começar.",
-  "runtime.groupVerification.unavailable":
-    "A revisão independente não pôde começar. Confira os membros, as permissões e o orçamento do grupo.",
-  "audit.permissions.updated": "Permissões globais atualizadas",
-  "network.title": "Proxy de rede",
-  "network.enabled": "Usar proxy",
-  "network.note":
-    "Só este proxy é usado; o do sistema nunca é usado sozinho. O proxy pode ver quais domínios os Bots visitam.",
-  "network.systemSuggested":
-    "Preenchido com o proxy que este computador usa. Só vale depois que você ativar Usar proxy.",
-  "network.address": "Proxy HTTP(S)",
-  "network.placeholder": "http://127.0.0.1:7890",
-  "network.savedAccount": "Conta salva",
-  "network.clearAccount": "Remover conta salva",
-  "network.saved": "Ajustes de proxy salvos",
-  "network.test": "Testar conexão",
-  "network.socks": "SOCKS ainda não é suportado; informe o endereço de um proxy HTTP",
-  "network.invalid": "Informe um endereço de proxy HTTP(S) válido, sem caminho, query ou fragmento",
-  "network.connected": "Conexão bem-sucedida",
-  "network.proxy_auth_failed": "O proxy recusou a conta ou a senha. Atualize a conta salva.",
-  "errors.proxy_auth_failed":
-    "O proxy ({address}) recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
-  "network.disabled": "Ative o proxy primeiro",
-  "network.proxy_unavailable":
-    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
-  "network.destination_unavailable":
-    "O proxy está configurado, mas o site de teste está inacessível. Verifique a rede de saída do proxy.",
-  "network.timeout": "O teste de conexão expirou",
-  "network.credentials_unavailable":
-    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
-  "errors.proxy_credentials_unavailable":
-    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
-  "network.unknown": "o endereço salvo",
-  "errors.proxy_unavailable":
-    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
-  "errors.proxy_unavailable_no_address":
-    "Não é possível conectar ao seu proxy. Veja se o programa de proxy está rodando.",
-  "errors.proxy_auth_failed_no_address":
-    "O proxy recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
-  "errors.proxy_unsupported":
-    "Não dá para garantir que esta conexão use o seu proxy, então nada foi enviado (só acontece com Amazon Bedrock ou Google Vertex AI). Troque este Bot para o modelo de outro provedor, ou desligue o proxy em Ajustes → Geral → Proxy de rede.",
-  "audit.describe.proxy": "Ajustes de proxy mudaram",
-  "audit.proxy.enabled": "Proxy de rede ativado",
-  "audit.proxy.disabled": "Proxy de rede desativado",
-  "audit.proxy.updated": "Proxy de rede atualizado",
-  "group.plan.stop.cost": "Limite de custo atingido",
-  "group.plan.stop.requests": "Limite de pedidos atingido",
-  "group.plan.stop.time": "Limite de tempo de execução atingido",
-  "group.plan.stop.rounds": "Limite de rodadas do grupo atingido",
-  "group.plan.stop.progress": "Sem avanço novo",
-  "group.plan.stop.replans": "Limite de replanejamento atingido",
-  "group.plan.stop.other": "A execução precisa de revisão",
-  "group.pastBudgetStops":
-    "Este ciclo tem {count} registros de parada por orçamento; veja o cartão do plano para o estado atual.",
-  "group.plan.modifyInChat": "Abrir o grupo para mudar o plano",
-  "group.plan.modifyInChatHint":
-    "Mudanças precisam ser enviadas no grupo. Abra o cartão do plano na conversa original.",
-  "group.archive": "Arquivar",
-  "group.archived": "Grupos arquivados",
-  "group.archiveHint":
-    "Arquivar para as tarefas do grupo e mantém conversas e arquivos. Dá para restaurar em Arquivados, no fim da barra lateral. Arquivar este grupo?",
-  "group.restore": "Restaurar grupo",
-  "group.archiveRowNote":
-    "Para as tarefas do grupo e mantém conversas e arquivos; restaure em Arquivados na barra lateral.",
-  "group.archivedEmpty": "Nenhum grupo arquivado",
-  "group.restoredPaused": "Restaurado e pausado. Revise membros e permissões antes de continuar.",
-  "group.plan.limit.auditReached": "Envio do plano parado; esperando a escolha do usuário",
-  "group.plan.limit.auditExtend": "O usuário permitiu mais um envio de plano",
-  "group.plan.limit.auditSolo": "O usuário escolheu que o coordenador execute sozinho",
-  "group.plan.limit.auditEnd": "O usuário encerrou esta rodada de planejamento",
-  "group.plan.limit.question": "Não foi possível enviar o plano. Escolha o que acontece agora.",
-  "group.plan.limit.extend": "Ampliar o limite e tentar de novo",
-  "group.plan.limit.extendHint":
-    "Mais um envio de plano com o mesmo orçamento; se falhar de novo, este cartão volta",
-  "group.plan.limit.solo": "Pular o plano; o coordenador faz",
-  "group.plan.limit.soloHint":
-    "Fecha este cartão: o coordenador executa e responde direto, com as permissões e o orçamento atuais",
-  "group.plan.limit.end": "Encerrar esta rodada",
-  "group.plan.limit.endHint":
-    "Fecha este cartão e para esta rodada; envie uma nova mensagem para recomeçar",
-  "group.plan.inputFailure":
-    "A entrada “{name}” é obrigatória; local esperado: {expected}; entradas fornecidas: {found}. Coloque as fontes no local esperado ou anexe-as a este pedido e reenvie.",
-  "group.plan.noInputs": "nenhuma entrada correspondente",
-  "group.plan.startFailure.inputs":
-    "O plano não começou: as entradas do método não batem, estão vazias ou não podem ser lidas.",
-  "group.plan.startFailure.cancelled":
-    "O início foi cancelado ou expirou; o plano não foi admitido.",
-  "group.plan.startFailure.method":
-    "O plano não começou: o método de um responsável está indisponível. Confira e reenvie.",
-  "group.plan.startFailure.conditions":
-    "O plano não foi admitido. Confira membros, pastas, modo de execução e orçamento antes de reenviar.",
-  "group.plan.title": "Plano de execução",
-  "group.plan.estimate": "Custo estimado US$ {cost}",
-  "group.plan.depends": "Depende de: {steps}",
-  "group.plan.droppedDeps":
-    "Removidas {count} dependências desnecessárias; estas etapas agora podem rodar ao mesmo tempo.",
-  "group.plan.parallel": "Em paralelo: {steps}",
-  "group.plan.outputs": "Entregáveis: {files}",
-  "group.plan.outputFolder": "Pasta de saída: {folder}",
-  "group.plan.outputFolderLabel": "Saídas: {label}",
-  "group.plan.openOutputFolder": "Abrir pasta",
-  "group.plan.outputFolderPending": "Criada quando a primeira etapa entregar",
-  "group.budgetSettings": "Ajustar orçamento do grupo",
-  "group.budgetLimited": "Colaboração do grupo parada. Os arquivos concluídos são mantidos.",
-  "group.plan.pathsRelative":
-    "Os caminhos de entrega foram tornados relativos à pasta de artefatos.",
-  "group.plan.start": "Iniciar",
-  "group.plan.startRelaxed": "Iniciar mesmo assim",
-  "group.plan.dispositionReason": "Motivo do coordenador: {reason}",
-  "group.plan.relaxedWarning":
-    "Este replanejamento muda estes requisitos de entrega ou aceite. Revise cada mudança:",
-  "group.plan.relaxed.method": "Método removido ou alterado",
-  "group.plan.relaxed.check": "Aceite removido ou afrouxado",
-  "group.plan.relaxed.output": "Requisitos de entrega removidos ou afrouxados",
-  "group.plan.costPending": "{count} pedidos esperando acerto",
-  "group.plan.checkStart": "Verificar resultado do início",
-  "group.plan.modify": "Modificar",
-  "group.plan.modifyHint":
-    "Este plano está parado. Descreva as mudanças e peça ao coordenador para replanejar.",
-  "group.plan.sendChanges": "Enviar mudanças",
-  "group.plan.failed":
-    "Ação não confirmada. Atualize e veja o estado. Iniciar exige um motor disponível e grupo, tópico e orçamento sem mudanças.",
-  "group.plan.history": "Histórico de planos do grupo",
-  "group.plan.historyTruncated":
-    "Mostrando só os {count} registros de plano mais recentes. Os anteriores não aparecem.",
-  "group.plan.status.pending": "Esperando você",
-  "group.plan.status.ready": "Validado · não iniciado",
-  "group.plan.status.starting": "Verificando admissão",
-  "group.plan.status.started": "Registrado para execução",
-  "group.plan.status.modify": "Esperando mudanças",
-  "group.plan.check.exists": "Arquivo existe",
-  "group.plan.check.sections": "Seções obrigatórias",
-  "group.plan.check.citations": "Tem citações",
-  "group.plan.check.manual": "Revisão manual",
-  "group.plan.check.minCitations": "Mínimo de citações",
-  "group.plan.check.sectionsSourced": "Fontes em cada seção",
-  "group.plan.check.tableColumns": "Colunas obrigatórias da tabela",
-  "group.plan.check.hasChart": "Tem um gráfico",
-  "group.plan.check.fileNaming": "Pasta do tópico e nome de arquivo com data completa",
-  "group.plan.check.gbt7714": "Elementos de referência acadêmica",
-  "group.plan.check.verdict": "Veredito do relatório",
-  "group.plan.verdict.pass": "APROVADO",
-  "group.plan.verdict.repaired": "Corrigido, nova verificação aprovada ({step})",
-  "group.plan.verdict.skipped": "Pulado por você ({step})",
-  "group.plan.verdict.accepted": "REPROVADO, aceito assim por você ({step})",
-  "group.plan.choice.title": "Sua escolha",
-  "group.plan.choice.replanLimit":
-    "Não há mais replanejamentos; etapas e entregas concluídas são mantidas. Continue com as etapas restantes sem replanejar, ou encerre este plano e comece outro.",
-  "group.plan.choice.replanLimitVerdicts":
-    "Se continuar com as etapas restantes, os vereditos REPROVADO de {steps} ficam como estão.",
-  "group.plan.choice.continue": "Continuar com as etapas restantes",
-  "group.plan.choice.newPlan": "Começar um novo plano",
-  "group.plan.choice.newPlanDone":
-    "Este plano terminou e as entregas foram mantidas. Diga ao grupo o que fazer e o coordenador planeja o novo pedido.",
-  "group.plan.choice.newPlanFilled":
-    "Este plano terminou e as entregas foram mantidas. O objetivo original está na caixa de texto; edite e envie, e o coordenador planeja o novo pedido.",
-  "group.plan.choice.fixSkipped":
-    "O reparo foi pulado, então não há nova verificação automática; {steps} mantém o veredito REPROVADO. Aceite como está e siga com as etapas restantes, ou pare o plano.",
-  "group.plan.choice.accept": "Aceitar como está",
-  "group.plan.choice.failed": "Não foi possível enviar sua escolha. Atualize e tente de novo.",
-  "group.plan.verdict.fail": "REPROVADO ({count} itens)",
-  "group.plan.progress": "Progresso {done}/{total}",
-  "group.plan.spent": "Gasto US$ {cost}",
-  "group.plan.spentOf": "Gasto US$ {cost} / {budget}",
-  "group.plan.costUnknown": "Custo desconhecido",
-  "group.collaboration.needsYou": "Precisam de você ({count})",
-  "group.collaboration.explainer":
-    "Decisões de escopo, segurança, permissão e irreversíveis precisam de você. As que bloqueiam mais etapas vêm primeiro.",
-  "group.collaboration.noDecisions": "Não há decisões esperando você.",
-  "group.collaboration.blocked": "Esta decisão está bloqueando {count} etapas",
-  "group.collaboration.blocked.one": "Esta decisão está bloqueando {count} etapa",
-  "group.collaboration.scope": "Escopo",
-  "group.collaboration.security": "Segurança",
-  "group.collaboration.permission": "Permissão",
-  "group.collaboration.irreversible": "Irreversível",
-  "group.collaboration.main": "Tarefa principal · {name}",
-  "group.collaboration.criticalPath": "Caminho crítico: {path}",
-  "group.collaboration.critical": "Crítico",
-  "group.collaboration.round": "Rodada {n}",
-  "group.collaboration.acceptance": "Verificações de aceite",
-  "group.collaboration.showEvidence": "Ver evidência",
-  "group.collaboration.hideEvidence": "Ocultar evidência",
-  "group.collaboration.pass": "Aprovado",
-  "group.collaboration.fail": "Falhou",
-  "group.collaboration.unverified": "Não verificado",
-  "group.collaboration.reviewVerdict": "Veredito do revisor",
-  "group.collaboration.screenshotEvidence": "Evidência por captura de tela: {subject}",
-  "group.collaboration.programCheck": "Verificação do programa",
-  "group.collaboration.previous": "Verificação anterior",
-  "group.collaboration.latest": "Última verificação",
-  "group.collaboration.openApproval": "Decisão da revisão",
-  "group.plan.progressFailed":
-    "O progresso do plano está indisponível agora; tenta de novo sozinho.",
-  "group.plan.run.running": "Em andamento",
-  "group.plan.run.waiting": "Em andamento · esperando",
-  "group.plan.run.passed": "Concluído",
-  "group.plan.run.cancelled": "Substituído por um novo plano",
-  "group.plan.run.stopped": "Parado",
-  "group.plan.run.ended": "Parado ({reason})",
-  "group.plan.step.passed": "Aprovado",
-  "group.plan.step.running": "Executando",
-  "group.plan.step.background": "Esperando um comando em segundo plano ou continuação automática",
-  "group.plan.step.ready": "Na fila",
-  "group.plan.step.waiting": "Aguardando",
-  "group.plan.step.blocked": "Precisa de você",
-  "group.plan.step.failed": "Falhou",
-  "group.plan.step.skipped": "Ignorado",
-  "group.plan.step.paused": "Pausado",
-  "group.plan.step.stopped": "Parado",
-  "group.plan.attempt": "tentativa {n}",
-  "group.plan.workspace.own": "Escrevendo no próprio espaço",
-  "group.plan.workspace.merging": "Aprovado, esperando mesclar",
-  "group.plan.workspace.merged": "Mesclado na pasta do grupo",
-  "group.plan.workspace.conflict": "Integração incompleta, o coordenador cuida",
-  "group.plan.workspace.shared": "Revezando na pasta do grupo",
-  "group.plan.workspace.files": "Arquivos em conflito: {files}",
-  "group.plan.workspace.changes": "Ver alterações",
-  "group.plan.stop": "Parar plano",
-  "group.plan.stopConfirm":
-    "Parar aborta as etapas em andamento; as entregas concluídas são mantidas.",
-  "group.plan.stopAction": "Parar",
-  "group.plan.saveTemplate": "Salvar como plano reutilizável",
-  "group.plan.templateSaved":
-    "Salvo nos planos deste grupo. Da próxima vez, rode pelo perfil do grupo em Habilidades → Planos salvos; ele é validado de novo pelas regras de plano.",
-  "group.plan.templateFailed":
-    "Não foi possível montar um plano reutilizável: só planos com todas as etapas aprovadas podem ser salvos, dentro do limite de tamanho do fluxo.",
-  "group.skillsInherited":
-    "Ninguém mudou as habilidades de {bot} neste grupo ainda, então ele usa as próprias aqui. Depois que você adicionar, editar, desativar ou apagar uma aqui, este grupo usa só as definidas aqui.",
-  "group.skillImportWarning":
-    "Conteúdo de habilidade externa não é confiável. allowed-tools é ignorado; cada etapa de {bot} ainda exige as permissões deste grupo. As permissões da conversa privada não mudam.",
-  "group.details": "Perfil",
-  "group.capabilities": "Habilidades",
-  "group.resourcesIsolation":
-    "Estas memórias e habilidades valem só para este grupo, nunca para conversas privadas dos membros ou outros grupos.",
-  "group.sharedMemory": "Memória compartilhada do grupo",
-  "group.memoryHint":
-    "Compartilhada pelos membros nos tópicos deste grupo. Confirme aqui as propostas do modo normal. Até 100 notas e 8.000 caracteres no total.",
-  "group.memoryEmpty": "Nenhuma memória compartilhada do grupo ainda.",
-  "group.memoryAdd": "Adicionar memória do grupo",
-  "group.memoryEdit": "Editar memória do grupo",
-  "group.memorySave": "Salvar neste grupo",
-  "group.memoryPending": "Memórias do grupo pendentes",
-  "group.memoryRemoveConfirm": "Remover permanentemente esta memória deste grupo?",
-  "group.memoryAction.add": "Adição proposta",
-  "group.memoryAction.update": "Atualização proposta",
-  "group.memoryAction.remove": "Remoção proposta",
-  "group.memoryAction.move": "Mudança de lugar proposta",
-  "group.memberSkills": "Habilidades dos membros do grupo",
-  "group.skillMember": "Escolha um membro",
-  "group.memberSkillsHint":
-    "Importa para a biblioteca de habilidades separada deste membro neste grupo. As habilidades da conversa privada não mudam; scripts ainda exigem permissões do grupo.",
-  "group.resourceFailed":
-    "Não foi possível concluir a operação. Atualize; se uma nota mudou, selecione de novo antes de editar.",
-  "group.dissolve": "Desfazer grupo",
-  "group.dissolveHint":
-    "Desfazer para as execuções do grupo e apaga todos os tópicos, mensagens, anexos e tarefas. Os Bots membros e as conversas privadas são mantidos. Não dá para desfazer.",
-  "group.taskFailed": "A execução da tarefa falhou",
-  "group.failedNamed": "{name} · A execução da tarefa falhou",
-  "group.failedCount": "{count} execuções de subtarefa falharam",
 };

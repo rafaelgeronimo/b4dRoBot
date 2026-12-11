@@ -1,6 +1,65 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connections.drawer.importTrust.mixed":
+    "Conecte só origens em que confia. A parte local roda no isolamento e pergunta antes de acessar um site novo.",
+  "connections.drawer.importTrust.remote":
+    "O b4dRoBot conecta direto ao serviço remoto configurado.",
+  "connections.drawer.prep": "Antes de começar",
+  "connections.drawer.prepLink": "Guia de {name}",
+  "connections.drawer.prepLinkCjk": "Guia de {name}",
+  "connections.drawer.fill": "Preencher",
+  "connections.drawer.required": "Obrigatório",
+  "connections.drawer.secretNote":
+    "Guardado só no cofre de chaves deste computador — nunca vai para log nem para modelo.",
+  "connections.drawer.showSecret": "Mostrar {name}",
+  "connections.drawer.hideSecret": "Ocultar {name}",
+  "connections.drawer.checking": "Verificando o que você digitou…",
+  "connections.drawer.can": "O que pode fazer",
+  "connections.drawer.canLater": "As ferramentas aparecem depois de conectar",
+  "connections.drawer.read": "Ler",
+  "connections.drawer.readCount": "Ler · {count}",
+  "connections.drawer.write": "Alterar",
+  "connections.drawer.writeCount": "Alterar · {count}",
+  "connections.drawer.readFree": "Feito direto, sem interromper você",
+  "connections.drawer.writeAsk": "Você vê um cartão de confirmação antes",
+  "connections.drawer.writeOff": "Todas as ferramentas de alteração estão desligadas",
+  "connections.drawer.chipAsk": "Pergunta antes",
+  "connections.drawer.chipDirect": "Direta",
+  "connections.drawer.chipOff": "Desligado",
+  "connections.drawer.accessDefault":
+    "Quem pode usar depois de conectar: {access}. Mude quando quiser em Quem pode usar.",
+  "connections.drawer.accessDefaultBringOver":
+    "Conexões trazidas começam sem atribuição. Escolha quem usa em Quem pode usar depois.",
+  "connections.drawer.skills": "Habilidades · {count}",
+  "connections.drawer.tech": "Detalhes técnicos",
+  "connections.drawer.techSummary": "Como roda, sites que acessa, chaves e origem",
+  "connections.drawer.run": "Como roda",
+  "connections.drawer.run.node": "Processo próprio neste computador (Node incluído no b4dRoBot)",
+  "connections.drawer.run.command": "Processo próprio neste computador ({command})",
+  "connections.drawer.run.sandboxed": ", em isolamento",
+  "connections.drawer.run.unsandboxed": ", sem isolamento no Windows",
+  "connections.drawer.run.remote": "Conecta ao serviço remoto {url}",
+  "connections.drawer.run.builtin":
+    "Incluído no b4dRoBot, pelas interfaces de sistema deste computador",
+  "connections.drawer.run.extra": "{id}: {detail}",
+  "connections.drawer.sites": "Sites que pode acessar",
+  "connections.drawer.sitesNote": "Só estes; o resto é bloqueado",
+  "connections.drawer.sitesNone": "Sem acesso à rede",
+  "connections.drawer.secrets": "Chaves que usa",
+  "connections.drawer.secretsCount": "{count}: {names}",
+  "connections.drawer.secretsNone": "Nenhum",
+  "connections.drawer.source": "Origem",
+  "connections.drawer.source.digest": "SHA-256 {digest}…",
+  "connections.drawer.skipped": "Partes que não são importadas",
+  "connections.drawer.importOnly": "Só importar, não ligar ainda",
+  "connections.drawer.connect": "Conectar",
+  "connections.drawer.status.ok": "Conectado",
+  "connections.drawer.status.attention": "Precisa de atenção",
+  "connections.drawer.status.off": "Desligado",
+  "connections.drawer.status.busy": "Trabalhando",
+  "connections.drawer.keySaved": "Chave salva",
+  "connections.drawer.keyMissing": "Falta a chave",
   "connections.drawer.lastUsed": "Usado {time}",
   "connections.drawer.neverUsed": "Ainda não usado",
   "connections.drawer.test": "Testar conexão",
@@ -266,9 +325,11 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "execution.auditPause": "Execução do plano pausada; etapas incompletas mantidas",
   "execution.auditContinuationLimited": "Continuação automática parou depois de {used} rodadas",
   "execution.auditTask": "Status da subtarefa mudou",
+  "personalTodos.calendar": "Agenda",
   "personalTodos.previous": "Mês anterior",
   "personalTodos.next": "Próximo mês",
   "personalTodos.today": "Hoje",
+  "personalTodos.show": "Mostrar",
   "personalTodos.color": "Cor",
   "personalTodos.none": "Nenhum",
   "personalTodos.sticker.phone": "Celular",
@@ -560,7 +621,21 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "checkpoint.resume": "Retomar reversão incompleta",
   "checkpoint.operations": "Histórico de reversões",
   "checkpoint.recoveryPath": "Arquivos originais guardados em",
+  "docker.title": "Docker local",
   "docker.disabled": "Desligado",
+  "docker.risk":
+    "Alto privilégio: o Docker pode montar pastas do computador, ler e escrever fora do espaço de trabalho e usar redes fora da lista de domínios. Desligado por padrão.",
+  "docker.mac":
+    "Só o socket local escolhido é aberto para este comando em primeiro plano. Exige aprovação toda vez, mesmo com aprovação automática.",
+  "docker.linux":
+    "O cliente Docker roda direto por um canal dedicado, sem isolamento, sem abrir todos os sockets Unix nem executar um shell no computador. Exige aprovação toda vez. O Docker Engine usa o socket do sistema; endpoints rootless personalizados ainda não são suportados.",
+  "docker.windows":
+    "Atenção: comandos Docker não são isolados. Exigem aprovação toda vez, mesmo com aprovação automática; Nunca continua negando.",
+  "docker.lifecycle":
+    "Só um comando docker em primeiro plano com argumentos literais é suportado. Desligar o acesso bloqueia comandos futuros; não para contêineres existentes nem remove volumes.",
+  "docker.confirm":
+    "Entendo que o Docker pode ultrapassar os limites de isolamento do espaço de trabalho e da rede.",
+  "docker.enable": "Confirmar e ativar",
   "ssh.refresh": "Atualizar",
   "ssh.status.ready": "Pronto",
   "conversationImport.title": "Importar de outra IA",
@@ -800,199 +875,124 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "conversationImport.quoteFailed":
     "O b4dRoBot não calculou o custo desta vez. Tente de novo com a mesma seleção ou importe agora.",
   "conversationImport.quoteRetry": "Estimar de novo",
+  "conversationImport.quoteAdvancedToggle": "Detalhes avançados",
+  "conversationImport.quoteAdvanced":
+    "Uso estimado: ~{count} tokens ({input} de entrada, {output} de saída)",
+  "conversationImport.confirmDistilLocal":
+    "Destilação de memórias ligada: vai rodar localmente com {model} neste computador (grátis)",
+  "conversationImport.confirmDistilCloud":
+    "Estimado {cost} · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
+  "conversationImport.confirmDistilCloudUnknown":
+    "Custo desconhecido · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
+  "conversationImport.distillation.completed": "{count} conversas destiladas.",
+  "conversationImport.distillation.completedWithMemories":
+    "{count} conversas destiladas, {memories} memórias adicionadas.",
+  "conversationImport.distillation.budget":
+    "O orçamento desta importação acabou depois de destilar {count} conversas.",
+  "conversationImport.distillation.budgetWithMemories":
+    "O orçamento desta importação acabou depois de destilar {count} conversas, {memories} memórias adicionadas.",
+  "conversationImport.distillation.failed": "A destilação de memórias falhou: {reason}",
+  "conversationImport.distillation.failedPartial":
+    "A destilação de memórias falhou ({reason}) após processar {count} conversas.",
+  "conversationImport.distillation.failedPartialWithMemories":
+    "A destilação de memórias falhou ({reason}) após processar {count} conversas, {memories} memórias adicionadas.",
+  "conversationImport.distillationReason.timeout": "expirou",
+  "conversationImport.distillationReason.network":
+    "não foi possível acessar o serviço do modelo — verifique a rede ou o proxy",
+  "conversationImport.distillationReason.auth":
+    "falha de autenticação do modelo — confira a chave de API ou o login",
+  "conversationImport.distillationReason.quota": "a cota ou o saldo da conta do modelo acabou",
+  "conversationImport.distillationReason.rate_limited": "limite de taxa do provedor do modelo",
+  "conversationImport.distillationReason.overloaded":
+    "o serviço do modelo está ocupado — tente mais tarde",
+  "conversationImport.distillationReason.no_model": "nenhum modelo disponível para destilação",
+  "conversationImport.distillationReason.provider": "o serviço do modelo retornou erro",
+  "conversationImport.distillationReason.memory_quota":
+    "a memória sempre ativa estava cheia; importe de novo e o que não couber é salvo como referência",
+  "conversationImport.distillationReason.internal": "erro inesperado — veja os detalhes no log",
+  "conversationImport.skippedRecords": "{count} registros não reconhecidos foram pulados.",
+  "conversationImport.skippedTooLong": "{count} conversas longas demais foram puladas.",
+  "conversationImport.skippedAttachments":
+    "{count} referências a anexos de mensagens serão puladas.",
+  "conversationImport.skippedFiles": "{count} arquivos extras dentro do pacote serão pulados.",
+  "conversationImport.empty": "Não há nada para importar neste arquivo.",
+  "conversationImport.dataNote":
+    "Chaves e tokens reconhecidos são mascarados antes de importar; o conteúdo é mantido como material, nunca seguido como instrução. Dá para desfazer a importação inteira: pastas novas vazias são removidas; arquivos que você editou e pastas com conteúdo novo ficam.",
   "conversationImport.start": "Importar",
+  "conversationImport.loading.list": "Lendo a lista de conversas…",
+  "conversationImport.loading.preview": "Escolhendo e lendo um arquivo…",
+  "conversationImport.loading.plan": "Separando o que importar…",
+  "conversationImport.loading.persona": "Preparando a comparação de papel…",
+  "conversationImport.loading.project": "Preparando as mudanças de projeto…",
+  "conversationImport.loading.quote": "Estimando o custo da destilação…",
+  "conversationImport.loading.pick": "Esperando você escolher uma pasta…",
+  "conversationImport.state.running": "Importação em andamento",
+  "conversationImport.confirming": "Verificando o estado da importação",
+  "conversationImport.confirmingNote": "Verificando se esta importação começou.",
+  "conversationImport.reconnectNote": "Esta importação será verificada ao reconectar.",
+  "conversationImport.cleaning": "Limpando esta importação",
+  "conversationImport.cleanupBlocked": "A limpeza da importação precisa de atenção",
+  "conversationImport.error.startNotFound":
+    "Esta importação não foi encontrada. Você pode repetir por esta prévia.",
+  "conversationImport.state.completed": "Importação concluída",
+  "conversationImport.state.cancelled": "Importação cancelada",
+  "conversationImport.state.failed": "A importação falhou",
+  "conversationImport.state.undoing": "Desfazendo a importação",
+  "conversationImport.state.undone": "Importação desfeita",
+  "conversationImport.resultCounts": "{source} · {topics} conversas · {messages} mensagens",
+  "conversationImport.elapsed": "Levou {count} segundos",
+  "conversationImport.addedMemories": "{count} memórias adicionadas.",
+  "conversationImport.personaChanged": "A personalidade do Bot escolhido foi atualizada.",
+  "conversationImport.projectChanged": "{count} arquivos de notas de projeto escritos (AGENTS.md).",
+  "conversationImport.projectKept": "{count} arquivos de notas que você editou foram mantidos.",
+  "conversationImport.foldersCreated": "{count} pastas de trabalho criadas.",
+  "conversationImport.foldersKept": "{count} pastas que agora têm outros arquivos foram mantidas.",
+  "conversationImport.removed": "{topics} tópicos e {messages} mensagens removidos.",
+  "conversationImport.removedMemories": "{count} memórias importadas removidas.",
+  "conversationImport.removedProjectNotes":
+    "Notas importadas removidas de {count} arquivos de notas.",
+  "conversationImport.openInbox": "Abrir caixa de entrada",
+  "conversationImport.cancel": "Cancelar importação",
+  "conversationImport.cancelling":
+    "Cancelando e limpando. O estado atualiza quando a limpeza terminar.",
+  "conversationImport.undo": "Desfazer esta importação",
+  "conversationImport.retryCleanup": "Repetir a limpeza",
+  "conversationImport.openTopic": "Abrir tópico importado",
+  "conversationImport.viewTopics": "Ver tópicos importados",
   "conversationImport.importedBadge": "Importada",
   "conversationImport.another": "Escolher outro arquivo",
-  "panel.more": "Mais",
-  "panel.export": "Exportar arquivo .b4drobot",
-  "panel.editAvatar": "Clique para trocar o avatar",
-  "panel.avatarCollapse": "Clique no avatar para fechar",
-  "panel.editName": "Clique para renomear",
-  "panel.editDescription": "Clique para editar a descrição",
-  "panel.addDescription": "Adicionar uma descrição",
-  "panel.persona": "Personalidade e normas de trabalho",
-  "panel.personaSummary": "Editadas separadamente; cada uma salva quando você sai da caixa",
-  "panel.noRoutines": "Nenhuma rotina ainda",
-  "panel.once": "Uma vez",
-  "panel.next": "Próxima: {time}",
-  "panel.today": "Hoje {time}",
-  "panel.tomorrow": "Amanhã {time}",
-  "panel.import": "Importar",
-  "panel.importFile": "Importar arquivo",
-  "panel.importFolder": "Importar pasta",
-  "panel.memoryEmpty": "Nenhuma memória ainda",
-  "panel.memoryCount": "{count} entradas",
-  "panel.permissionsNote":
-    "Segue as permissões globais dos Ajustes, a menos que mude aqui; as mudanças ficam marcadas.",
-  "panel.imageOnly":
-    "{name} é um Bot de imagens: só cria imagens. Não roda comandos, não lê nem grava arquivos e não usa navegador.",
-  "panel.chatHistory": "Histórico de conversas",
-  "panel.overridden": "Definido para este Bot",
-  "panel.restore": "Redefinir",
-  "panel.restoreNamed": "Redefinir {name} para o ajuste global",
-  "panel.grants": "Aprovações lembradas",
-  "profile.otherGrants": "Arquivos, sites e mais",
-  "panel.browser": "Navegador",
-  "panel.googleCompatNote":
-    "Aparece como Firefox em sites do Google para que o Google permita o login",
-  "panel.browserData": "Dados de navegação",
-  "panel.browserDataNote": "Logins, cookies e cache",
-  "panel.activity": "Ver registro de atividade",
-  "panel.autoCheckNote": "{name} roda os comandos de verificação depois de mudar código",
-  "panel.review.title": "Revisão de código",
-  "panel.review.reviewer": "Revisor padrão",
-  "panel.review.recommend": "Recomendar um",
-  "panel.review.self": "O próprio {name}",
-  "panel.review.reviewerNote":
-    "As revisões que você pede no painel de alterações e as revisões independentes que {name} inicia vão para este Bot. A recomendação prefere um Bot com função de revisor de código, depois um Bot com outro modelo.",
-  "panel.review.auto.title": "Pedir revisão depois de mudar código",
-  "panel.review.auto.note":
-    "Só depois de turnos que alteraram arquivos; revisões são somente leitura.",
-  "panel.review.created":
-    "Criado {name} (revisor de código nativo) e definido como revisor padrão. Você pode escolher outro Bot quando quiser.",
-  "panel.review.failed": "Não foi possível salvar os ajustes de revisão de código. Tente de novo.",
-  "panel.exportGroup": "Exportar este grupo",
-  "panel.coordinatorNote":
-    "Bots que você @ respondem direto; o coordenador fica com as outras mensagens. Bots de imagem não podem coordenar.",
-  "panel.announcementNote": "Salvo quando você sai da caixa.",
-  "panel.roundLimitNote":
-    "Quantas rodadas os Bots podem responder entre si antes de parar para você.",
-  "panel.rounds": "{count}",
-  "panel.saved": "Salvo",
-  "panel.fileCount": "{count} itens",
-  "panel.noGroupFolder": "Nenhuma pasta de grupo ainda",
-  "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
-  "panel.chooseFolder": "Escolher pasta",
-  "yolo.menu": "Mais",
-  "yolo.menuItem": "Modo de aprovação automática",
-  "yolo.menuOn": "Ligado · clique para desligar",
-  "yolo.menuOff": "Parar de pedir permissão nesta conversa",
-  "yolo.badge": "Aprovação automática · sem perguntar",
-  "yolo.badgeHint":
-    "A aprovação automática está ligada nesta conversa. Operações elegíveis rodam sem perguntar; confirmações obrigatórias e recusas continuam valendo.",
-  "yolo.turnOff": "Desligar aprovação automática",
-  "yolo.confirmTitle": "Ligar o modo de aprovação automática nesta conversa?",
-  "yolo.confirmIntro":
-    "Operações elegíveis rodam sem perguntar nesta conversa. Cada conversa tem sua própria chave. Tópicos e conversas novos começam com ela desligada.",
-  "yolo.confirmGroup":
-    "Em um grupo, todos os Bots seguem as mesmas regras de aprovação automática nesta conversa, inclusive nos tópicos de tarefa.",
-  "yolo.privacy":
-    "Comandos elegíveis podem usar tokens de acesso atribuídos ao Bot sem perguntar de novo. Quando um Bot opera o computador, capturas de tela podem ser enviadas ao provedor do modelo escolhido.",
-  "yolo.skips": "Permitido sem perguntar",
-  "yolo.skipsList":
-    "Visitar sites, enviar formulários e aprovar o primeiro uso da busca\nOperar o computador (inclusive cliques por captura de tela e ações em primeiro plano)\nMensagens externas elegíveis do Bot (Bots configurados para confirmar todo envio continuam perguntando)\nEntrar com a única conta salva, ou quando o Bot indica uma conta que corresponde a exatamente uma salva",
-  "yolo.keeps": "Ainda pergunta ou bloqueia",
-  "yolo.keepsList":
-    "Ações perigosas e envios como você ainda perguntam toda vez\nFerramentas de arquivo e comandos com isolamento continuam limitando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web e comandos com isolamento continuam limitando acesso a endereços da rede local não autorizados\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nElevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
-  "yolo.savedDirectRuns":
-    "Comandos que correspondem a uma permissão salva de execução direta podem rodar sem perguntar. Eles podem usar o acesso do usuário do computador para ler e gravar arquivos, inclusive fora das pastas de trabalho, e usar a rede.",
-  "yolo.detailsSummary": "Ver regras detalhadas",
-  "yolo.details":
-    "Comandos de Docker local continuam perguntando toda vez. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome. O b4dRoBot ainda bloqueia comandos de elevação como sudo e verifica locais protegidos conhecidos antes de iniciar. Comandos com isolamento também têm limites de acesso a arquivos. O controle do computador continua bloqueando o b4dRoBot, o chaveiro, gerenciadores de senhas e terminais. O app avisa sobre permissões do sistema faltando e plataformas sem suporte.",
-  "yolo.keepsSafety":
-    "Ao operar o computador, o indicador no topo, a pausa ao mover o mouse e o atalho global de parar continuam ativos.",
-  "yolo.nothingRemembered":
-    "A aprovação automática não salva permissões novas. Desligá-la restaura as regras normais de aprovação. Toda ação liberada automaticamente é registrada.",
-  "yolo.unisolated":
-    "O isolamento de comandos está indisponível. Comandos que exigem isolamento são bloqueados.",
-  "yolo.scopeUnavailable":
-    "Não foi possível verificar quais comandos podem ser aprovados automaticamente. Confira se o computador que roda os comandos desta conversa está conectado e tente de novo.",
-  "yolo.scopeChanged":
-    "O que pode ser aprovado automaticamente mudou. Revise os detalhes atualizados e confirme de novo.",
-  "yolo.filesOnly": "Ler e gravar arquivos nas pastas de trabalho",
-  "yolo.filesAndCommands":
-    "Ler e gravar arquivos nas pastas de trabalho, e comandos elegíveis, incluindo instalação de programas, comandos em segundo plano e comandos que usam a rede",
-  "yolo.filesAndCommands.windows":
-    "Ler e gravar arquivos nas pastas de trabalho, e comandos comuns cobertos pelo consentimento de execução direta",
-  "yolo.pending":
-    "Ao ligar, as aprovações pendentes são verificadas de novo e as elegíveis são liberadas.",
-  "yolo.keepsList.windows":
-    "Comandos perigosos e comandos que não podem ser analisados com segurança continuam perguntando toda vez\nAs ferramentas de arquivo do b4dRoBot continuam perguntando ou bloqueando gravações fora das pastas de trabalho e protegendo pastas de referência somente leitura\nFerramentas web continuam limitando endereços locais não autorizados. Enviar como você continua perguntando\nGeração paga de vídeo pergunta toda vez. Geração paga de imagem continua perguntando, a menos que você tenha liberado este modelo sem confirmação\nComandos de elevação de administrador, permissões em Nunca e apps bloqueados continuam bloqueados",
-  "yolo.details.windows":
-    "Comandos de Docker local continuam perguntando toda vez. O b4dRoBot verifica locais protegidos conhecidos, como .git, dados do b4dRoBot e pastas de credenciais, antes de iniciar. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Comandos de elevação como runas são sempre recusados. Se um site tem várias contas salvas, o login é bloqueado, a menos que o Bot indique uma pelo nome.",
-  "yolo.readOnly.windows":
-    "Ações de leitura suportadas (como listar ou ler arquivos) funcionam sem ligar a aprovação automática quando as permissões deixam.",
-  "yolo.windowsDisclosureTitle": "O Windows não consegue isolar comandos.",
-  "yolo.windowsDisclosure":
-    "Com seu consentimento, comandos comuns elegíveis do Windows podem rodar direto com as permissões do usuário no dispositivo. Podem ler e gravar os arquivos que esse usuário acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
-  "yolo.windowsAcknowledge":
-    "Concordo que comandos comuns elegíveis do Windows rodem direto com as permissões do usuário no dispositivo. Este consentimento vale para todas as conversas com aprovação automática ligada agora ou depois. Posso retirá-lo em Ajustes › Permissões.",
-  "yolo.windowsReminder":
-    "Você permitiu execução direta em todas as conversas com aprovação automática ligada. Comandos comuns elegíveis do Windows podem ler e gravar os arquivos que o usuário do dispositivo acessa e usar a rede. Comandos perigosos ainda perguntam antes.",
-  "yolo.windowsWithoutConsent":
-    "O Windows não consegue isolar comandos. Este computador não concordou em executar comandos comuns direto, então com a aprovação automática ligada eles continuam perguntando toda vez até você concordar no computador, ou verificar e concordar em um cartão de aprovação no celular. Comandos de leitura suportados podem rodar direto quando as permissões deixam.",
-  "yolo.windowsConsentUnknown":
-    "Não foi possível confirmar se a execução direta automática é permitida neste Windows. Comandos diretos têm o acesso a arquivos e rede do usuário do dispositivo. Confira o consentimento em Permissões no computador.",
-  "yolo.windowsConsentSettings": "Retirar em Permissões",
-  "yolo.nothingRemembered.windows":
-    "Desligar volta a pedir permissão normalmente nesta conversa. Você pode retirar à parte o consentimento de execução direta do Windows em Permissões. Toda ação liberada automaticamente é registrada.",
-  "yolo.audit.unisolatedOn": "Ligado “Aprovação automática executa comandos direto no Windows”",
-  "yolo.audit.unisolatedOff": "Desligado “Aprovação automática executa comandos direto no Windows”",
-  "yolo.confirm": "Ligar aprovação automática",
-  "yolo.confirmWithoutConsent": "Ligar (comandos continuam perguntando)",
-  "yolo.failed": "Não foi possível trocar a aprovação automática. Tente de novo.",
-  "yolo.stepAllowed": "Aprovado automaticamente",
-  "yolo.stepAllowedDanger": "Aprovado automaticamente · perigoso",
-  "yolo.audit.on": "Ligou a aprovação automática nesta conversa",
-  "yolo.audit.off": "Desligou a aprovação automática nesta conversa",
-  "yolo.audit.allowed": "Aprovado automaticamente",
-  "autoCheck.notice.environment": "Verificação bloqueada pelo ambiente · {command}",
-  "autoCheck.notice.environmentHint":
-    "A verificação não pôde começar normalmente. Resolva antes versões de ferramentas, dependências ou acesso a pastas; o Bot não vai ficar mudando código por causa desta falha.",
-  "autoCheck.title": "Verificação automática",
-  "autoCheck.onNote":
-    "Depois que {name} muda código, roda os comandos de verificação desta pasta (testes, checagem de tipos…); se falharem, a saída volta para {name} corrigir, até {rounds} rodadas. Os comandos passam pela aprovação normal de execução.",
-  "autoCheck.offNote": "Desligada, {name} não verifica o código depois de mudar.",
-  "autoCheck.rounds": "Rodadas de correção após falha",
-  "autoCheck.rounds0": "Nenhum",
-  "autoCheck.roundsN": "{count}",
-  "autoCheck.folderTitle": "Comandos de verificação da pasta desta conversa",
-  "autoCheck.menuTitle": "Comandos de verificação automática",
-  "autoCheck.folderHome": "Pasta própria de {name}",
-  "autoCheck.folderUnknown":
-    "Nenhum ainda. Na primeira vez que {name} mudar código aqui, ele propõe alguns a partir dos arquivos do projeto para você confirmar.",
-  "autoCheck.folderSkipped": "Esta pasta não é verificada automaticamente.",
-  "autoCheck.folderUnavailable": "Não é possível ler a pasta desta conversa agora.",
-  "autoCheck.noConversation":
-    "Abra uma conversa com {name} para definir os comandos desta pasta aqui.",
-  "autoCheck.shared": "Os comandos são da pasta: conversas e Bots que trabalham nela compartilham.",
-  "autoCheck.edit": "Editar",
-  "autoCheck.set": "Definir comandos",
-  "autoCheck.clear": "Limpar",
-  "autoCheck.skip": "Não verificar esta pasta",
-  "autoCheck.save": "Salvar",
-  "autoCheck.cancel": "Cancelar",
-  "autoCheck.savesOnBlur": "Salva ao sair do campo; Esc ou Cancelar descarta.",
-  "autoCheck.commandsLabel": "Comandos de verificação (um por linha, até 3)",
-  "autoCheck.commandsInvalid": "Informe de 1 a 3 comandos, um por linha, até 1000 caracteres cada.",
-  "autoCheck.failed": "Não foi possível salvar. Tente de novo.",
-  "autoCheck.notice.running": "Rodando verificação automática · {command}",
-  "autoCheck.notice.passed": "Verificação automática aprovada · {command} · {duration}",
-  "autoCheck.notice.reused":
-    "Reaproveitadas verificações já aprovadas nesta execução (entradas iguais; não rodadas de novo): {commands}",
-  "autoCheck.notice.failed":
-    "Verificação automática falhou · {command} (código {code}) · {duration}",
-  "autoCheck.notice.failedUnknown": "Verificação automática falhou · {command} · {duration}",
-  "autoCheck.notice.timeout": "Verificação automática expirou · {command} · {duration}",
-  "autoCheck.notice.blocked": "Verificação automática não rodou: {command} não foi permitido",
-  "autoCheck.notice.stopped": "Verificação automática parada · {command}",
-  "autoCheck.notice.afterFix": "após correção {round} de {max}",
-  "autoCheck.notice.followUp": "A saída voltou para {name} corrigir.",
-  "autoCheck.notice.limit":
-    "Ainda falha após {max} rodadas de correção, então parou. Dê uma olhada.",
-  "autoCheck.notice.limitNone": "A correção automática está desligada. Dê uma olhada.",
-  "autoCheck.notice.output": "Últimas {lines} linhas da saída",
-  "autoCheck.notice.reason": "Motivo",
-  "autoCheck.duration.seconds": "{seconds}s",
-  "autoCheck.duration.minutes": "{minutes}min {seconds}s",
-  "autoCheck.proposal.title": "Comandos de verificação sugeridos por {name}",
-  "autoCheck.proposal.folder": "Pasta: {folder}",
-  "autoCheck.proposal.intro":
-    "Salvos, rodam automaticamente após mudanças de código nesta pasta, com a aprovação normal de execução.",
-  "autoCheck.proposal.accept": "Salvar e verificar",
-  "autoCheck.proposal.decline": "Não, obrigado",
-  "autoCheck.proposal.accepted":
-    "Salvo. As mudanças de código passam a ser verificadas automaticamente.",
-  "autoCheck.proposal.declined":
-    "Esta pasta não é verificada automaticamente. Dá para mudar no perfil do Bot.",
+  "conversationImport.backToSources": "Voltar às origens",
+  "conversationImport.reviewAgain": "Selecione o arquivo de novo para revisar",
+  "conversationImport.error.source_changed": "O arquivo de origem mudou. Selecione de novo.",
+  "conversationImport.error.source_in_use":
+    "Esta conversa ainda está em andamento (o arquivo está sendo escrito). Escolha uma terminada, ou tente depois.",
+  "conversationImport.error.format": "O formato do arquivo não foi reconhecido.",
+  "conversationImport.error.formatExport":
+    "Arquivo não reconhecido. Escolha o .zip baixado, ou o conversations.json da pasta descompactada (o Safari descompacta sozinho; se o ChatGPT dividiu em partes como conversations-000.json, importe uma de cada vez).",
+  "conversationImport.error.formatGemini":
+    "Nenhum JSON de atividade do Gemini neste arquivo. No Google Takeout, selecione Apps do Gemini e o formato JSON, e escolha o .zip ou o .json extraído.",
+  "conversationImport.error.gemini_html":
+    "Esta exportação do Takeout está em HTML e não pode ser importada. No Takeout, abra “Vários formatos”, mude a atividade dos Apps do Gemini de HTML para JSON e exporte de novo.",
+  "conversationImport.error.timeout": "A leitura ou importação expirou. Tente de novo.",
+  "conversationImport.error.target": "O Bot escolhido não está mais disponível. Escolha outro.",
+  "conversationImport.error.limit":
+    "O arquivo ou a seleção passa do limite. Escolha um arquivo menor ou volte à lista e importe menos conversas por vez.",
+  "conversationImport.error.limitChatgpt":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
+  "conversationImport.error.limitClaude":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json.",
+  "conversationImport.error.limitGemini":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione o JSON de atividade do Gemini, ou exporte só ele em JSON pelo Takeout.",
+  "conversationImport.error.interrupted": "A importação foi interrompida.",
+  "conversationImport.error.internal": "Não foi possível concluir. Tente de novo.",
+  "conversationImport.error.memory_conflict":
+    "As memórias mudaram. Revise de novo antes de importar.",
+  "conversationImport.error.memory_quota":
+    "Essas memórias não foram salvas porque a memória sempre ativa estava cheia. Importe de novo: o que não couber agora vira referência.",
+  "conversationImport.error.distillation":
+    "A destilação local não terminou. Desligue-a e tente de novo.",
+  "conversationImport.error.project":
+    "Não foi possível atualizar ou restaurar o arquivo do projeto. Confira a pasta, as mudanças e aprovações pendentes.",
+  "conversationImport.error.project_review_changed":
+    "O arquivo ou pasta de destino mudou. Revise e confirme de novo as notas de projeto.",
 };
