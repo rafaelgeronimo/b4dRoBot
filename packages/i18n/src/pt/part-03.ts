@@ -1,0 +1,65 @@
+import type { TranslationKey } from "../zh.ts";
+
+export const part03: Partial<Record<TranslationKey, string>> = {
+  "credentials.capture.save": "Salvar",
+  "credentials.card.site": "Site",
+  "connectors.secrets.name": "Nome",
+  "connectors.secrets.deleteButton": "Apagar",
+  "connectors.secrets.save": "Salvar",
+  "connectors.secrets.cancel": "Cancelar",
+  "connectors.secrets.back": "Voltar",
+  "settings.languageTheme": "Idioma e aparência",
+  "settings.themeNote": "Claro, escuro ou seguir o sistema.",
+  "settings.chatFontNote": "Muda só as mensagens e a caixa de texto nas conversas.",
+  "settings.versionLine": "b4dRoBot {version} · motor pi {pi}",
+  "search.removeShort": "Remover",
+  "settings.lead.general": "Idioma, aparência, inicialização e dados neste computador.",
+  "settings.lead.models": "Provedores de modelos nativos, ou modelos locais e seu próprio gateway.",
+  "settings.lead.computer":
+    "Pare a qualquer momento, apps proibidos, por quanto tempo as capturas ficam.",
+  "settings.lead.routines":
+    "Tarefas que rodam por horário, mudanças em pastas ou eventos de conexão.",
+  "permissions.isolationOn": "Comandos rodam em ambiente isolado (ligado)",
+  "permissions.advanced": "Avançado",
+  "permissions.advancedSummary": "Caminhos de busca de comandos, Docker local, hosts SSH",
+  "computerUse.settings.stop": "Parar",
+  "settings.moreInfo": "Mais informações",
+  "startup.loginStart": "Ao entrar neste computador",
+  "startup.loginStart.off": "Não iniciar",
+  "startup.loginStart.window": "Abrir janela",
+  "startup.loginStart.background": "Só em segundo plano",
+  "startup.loginStart.offNote": "O b4dRoBot não inicia no login; as rotinas esperam você abri-lo.",
+  "startup.loginStart.windowNote": "Abre a janela do b4dRoBot depois do login.",
+  "startup.loginStart.backgroundNote":
+    "Só em segundo plano: as rotinas rodam normalmente e nenhuma janela abre.",
+  "permissions.short.read_file": "Arquivos fora da pasta de trabalho perguntam antes",
+  "permissions.short.write_file": "Gravações fora da pasta de trabalho são confirmadas toda vez",
+  "permissions.short.web": "O primeiro login ou envio de formulário por site ainda pergunta",
+  "permissions.short.computer": "Cada tarefa pergunta antes com um cartão de aprovação",
+  "permissions.short.connector":
+    "Ferramentas de leitura seguem este nível; escritas passam por um rascunho",
+  "permissions.short.send_out": "Enviar como você é confirmado toda vez",
+  "permissions.short.read_ai_config": "Aprovado a cada vez; o conteúdo é ocultado antes",
+  "permissions.short.read_messages": "Os próprios tópicos e o histórico de grupo permitido",
+  "permissions.short.docker": "Privilégio alto; desligado por padrão",
+  "permissions.short.strictSandbox":
+    "Um comando bloqueado nunca recebe oferta para rodar fora do isolamento",
+  "permissions.short.yoloUnisolated":
+    "Ligar exige consentimento para rodar direto. Desligado, comandos comuns exigem aprovação individual.",
+  "permissions.commandEnv": "Comandos e isolamento",
+  "permissions.pathsCount": "Usa o PATH do computador, mais {count} pastas",
+  "permissions.pathsNone": "Usa o PATH do computador automaticamente",
+  "permissions.edit": "Editar",
+  "permissions.collapse": "Concluído",
+  "permissions.domains": "Sites permitidos",
+  "permissions.domainsCount": "Sites permitidos · {count}",
+  "permissions.domainsNote":
+    "Adicione sites para pedidos à web pública, navegador do Bot, serviços de imagem e vídeo e comandos isolados neste computador. Digite só o domínio, como feishu.cn. Editar a lista não muda a chave de rede.",
+  "permissions.domainsNoteWindows":
+    "Esta lista vale para pedidos à web pública, navegador do Bot, serviços de imagem e vídeo e comandos isolados. Comandos que rodam direto neste Windows alcançam sites além da lista.",
+  "liveIsland.kind.routine": "Rotinas",
+  "liveIsland.status.chat": "Trabalhando",
+  "liveIsland.status.waitingNamed": "Esperando você: {title}",
+  "liveIsland.previous": "Anterior",
+  "liveIsland.next": "Próximo",
+};
