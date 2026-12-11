@@ -1,6 +1,46 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "channels.notify.sendTo": "Enviar para",
+  "channels.notify.quietOff": "Desligado",
+  "channels.privacy.title": "Detalhes de privacidade",
+  "channels.profile.aliasClear": "Limpar",
+  "channels.im.picker.cancel": "Cancelar",
+  "channels.im.question.answered": "Respondido: {answer}",
+  "channels.im.approval.once": "Permitir uma vez",
+  "channels.im.approval.round": "Permitir nesta rodada",
+  "channels.im.approval.deny": "Negar",
+  "routineProposal.save": "Confirmar mudanças",
+  "routineProposal.decline": "Não, obrigado",
+  "routineProposal.field.workplace": "Pasta de trabalho",
+  "routineProposal.field.notify": "Notificações",
+  "routineProposal.field.enabled": "Ativada",
+  "routines.section.when": "Quando",
+  "routines.section.permissions": "Permissões",
+  "routines.canDo.revoke": "Revogar",
+  "routines.canDo.revokeShort": "Revogar",
+  "routines.autoApprove.row.computer": "Uso do computador",
+  "routines.autoApprove.cancelButton": "Agora não",
+  "routines.autoApprove.enableButton": "Ligar aprovação automática",
+  "routines.autoApprove.disableButton": "Desligar aprovação automática",
+  "routines.computerPreauth.example.linux": "Arquivos",
+  "routines.computerPreauth.editApps": "Editar",
+  "routines.summary.botFolder": "Pasta própria do Bot",
+  "routines.firstRun.dismiss": "Agora não",
+  "routines.futureSkip": "Pular",
+  "routines.resumeAwayAll": "Retomar todas as rotinas",
+  "routines.idle": "Ocioso",
+  "routines.globalSettings": "Rotinas",
+  "routines.disabled": "Desativada",
+  "computer.state.starting": "Iniciando",
+  "computer.state.failed": "Falhou",
+  "computer.state.stopped": "Parado",
+  "workspace.primaryShort": "Pasta principal",
+  "workspace.unverified": "Papel principal/somente leitura ainda não verificado",
+  "workspace.groupFallback": "Limpar a principal do grupo e usar a principal de cada Bot",
+  "settings.routines": "Rotinas",
+  "settings.computer": "Uso do computador",
+  "routines.title": "Rotinas",
   "routines.emptyTitle": "Nenhuma rotina ainda",
   "routines.more": "Carregar mais",
   "routines.name": "Nome",
@@ -32,6 +72,13 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "routines.ledger.delivery.expired": "Expirado",
   "routines.ledger.delivery.none": "Não enviado",
   "routines.leave": "Descartar alterações não salvas?",
+  "workspace.primary": "Principal · Leitura e escrita (sujeito aos limites de permissão)",
+  "workspace.readonly": "Adicional · Somente leitura",
+  "workspace.makePrimary": "Tornar principal",
+  "workspace.boundaryNote":
+    "Só a pasta principal pode ser gravável. As adicionais são somente leitura. Trocar a principal invalida autorizações antigas. Pastas monitoradas não trocam a principal.",
+  "workspace.addNote":
+    "A primeira pasta adicionada à mão pode virar a principal; as seguintes são somente leitura. Pastas monitoradas automaticamente são sempre somente leitura.",
   "routines.calendar.when": "Quando",
   "tray.routinesPause": "Pausar rotinas",
   "tray.routinesPauseHour": "1 hora",
@@ -40,8 +87,64 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "tray.routinesPausedUntil": "Rotinas pausadas até {time} · Retomar",
   "tray.routinesPaused": "Rotinas pausadas · até você retomar · Retomar",
   "tray.routinesResume": "Retomar todas as rotinas",
+  "runtime.drainFailedBot":
+    "Uma sessão não parou, então este Bot continuará aparecendo como ocupado. Reinicie o b4dRoBot para continuar.",
+  "runtime.drainFailedGlobal": "Uma sessão não parou. Reinicie o b4dRoBot antes de continuar.",
+  "runtime.auditDrainFailed": "Falha ao encerrar a sessão; é preciso reiniciar",
+  "runtime.forceRelease": "Forçar liberação",
+  "runtime.forceReleaseConfirm":
+    "Isto para a sessão em andamento, então a saída incompleta pode se perder. Se ainda assim não parar, nada é liberado e só reiniciar resolve.",
+  "runtime.forceReleaseFailed": "A sessão ainda não parou. Reinicie o b4dRoBot.",
+  "runtime.auditForceRequested": "Liberação forçada pedida",
+  "runtime.auditForceReleased": "Liberação forçada: liberada",
+  "runtime.auditForceRefused": "Liberação forçada recusada: ainda rodando",
+  "runtime.commandsPausedRetrying":
+    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou e está verificando sozinho. Voltam quando for confirmado.",
+  "runtime.commandsPausedStuck":
+    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou. Verifique de novo ou reinicie o b4dRoBot se não adiantar.",
   "runtime.commandsRecheck": "Verificar de novo",
+  "runtime.commandsStillPaused":
+    "Ainda sem confirmação, então os comandos continuam pausados. Reinicie o b4dRoBot.",
+  "runtime.auditCommandsPaused": "Comandos pausados: parada do comando anterior não confirmada",
+  "runtime.auditCommandsStuck":
+    "Comandos ainda pausados: a verificação automática não confirmou; verifique de novo ou reinicie",
+  "runtime.auditCommandsRecovered": "Parada do comando anterior confirmada; comandos retomados",
+  "runtime.commandCleanupUnconfirmed":
+    "O b4dRoBot não conseguiu confirmar que um comando parou. Você ainda pode rodar outros.",
+  "runtime.auditCommandCleanupConfirmed": "Parada do comando confirmada",
+  "runtime.continuationPrompt": "Alguns acompanhamentos automáticos não terminaram. Continuar?",
   "runtime.continuationResume": "Continuar",
+  "runtime.continuationDiscard": "Descartar",
+  "runtime.continuationDropped":
+    "{count} não continuaram: a origem, o plano, as permissões ou o limite de rodadas mudaram.",
+  "runtime.continuationKept": "{count} esperam sua resposta ou uma revisão, então não continuaram.",
+  "runtime.continuationBusy":
+    "Este tópico está respondendo. Escolha Continuar de novo quando terminar.",
+  "runtime.continuationFailed": "Não foi possível continuar. Tente em instantes.",
+  "runtime.auditContinuationResumed": "Acompanhamento após reiniciar: continuado",
+  "runtime.auditContinuationDiscarded": "Acompanhamento após reiniciar: descartado",
+  "runtime.auditContinuationDropped":
+    "Acompanhamento após reiniciar: não vale mais, não continuado",
+  "runtime.auditContinuationKept": "Acompanhamento após reiniciar: ainda pausado, não continuado",
+  "runtime.continuationStopped.round_limit":
+    "Acompanhamento automático parou: limite de 32 rodadas",
+  "runtime.continuationStopped.no_progress":
+    "Acompanhamento automático parou: duas rodadas seguidas sem avanço",
+  "runtime.continuationStopped.authority_narrowed":
+    "Acompanhamento automático parou: a origem ou as permissões mudaram",
+  "runtime.continuationStopped.restart_dropped":
+    "O acompanhamento de antes do reinício não continuou: as coisas mudaram",
+  "runtime.attachmentDeliveryMissing": "Nenhum arquivo ou captura foi de fato enviado neste turno.",
+  "runtime.groupVerification.choose_reviewer":
+    "Esperando o coordenador designar outro membro para revisar os resultados de forma independente.",
+  "runtime.groupVerification.direct_completion":
+    "Você escolheu que o coordenador termine o trabalho direto, então nenhuma revisão independente foi agendada.",
+  "runtime.groupVerification.paused":
+    "O grupo está pausado. A revisão independente continua pendente.",
+  "runtime.groupVerification.round_limit":
+    "O grupo atingiu o limite de rodadas automáticas antes de a revisão independente começar.",
+  "runtime.groupVerification.unavailable":
+    "A revisão independente não pôde começar. Confira os membros, as permissões e o orçamento do grupo.",
   "errors.proxy_auth_failed":
     "O proxy ({address}) recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
   "network.proxy_unavailable":
@@ -87,6 +190,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "group.topics": "Tópicos",
   "group.permissions": "Permissões",
   "group.topicUntitled": "Novo tópico",
+  "group.topicArchived": "Arquivado",
   "group.topicCurrent": "Atual",
   "group.taskFilter.all": "Todos",
   "group.openTasks": "Em andamento · {count}",
@@ -95,6 +199,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "group.taskState.paused": "Pausado",
   "group.taskState.cancelled": "Cancelado",
   "group.removeFolder": "Remover",
+  "group.title": "Grupo",
   "group.resolveConfirmAction": "Confirmar",
   "group.members": "Membros",
   "group.tasks": "Tarefas",
@@ -146,6 +251,8 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "permissions.piSection": "Gerenciar, atribuir, reparar e configurar · só o RoBot",
   "permissions.piNote":
     "O RoBot pode arquivar e restaurar Bots ou grupos. Mudanças de permissão exigem sua confirmação. O trabalho atribuído usa as permissões do próprio Bot que recebe.",
+  "workspace.inboxAction.bot_management": "{name} quer gerenciar Bots ou grupos",
+  "workspace.inboxAction.work_dispatch": "{name} quer atribuir trabalho",
   "approval.piRemember.bot_management":
     "Não perguntar de novo (define 'Gerenciar Bots e grupos' do RoBot como sempre)",
   "approval.piRemember.work_dispatch":
@@ -165,8 +272,11 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "permissions.note.settings_change":
     "Este nível vale para ajustes comuns. Ajustes de segurança sempre precisam da sua confirmação.",
   "approval.piRemember.settings_change": "Permitir que o RoBot mude ajustes comuns da próxima vez",
+  "workspace.inboxAction.settings_change": "{name} quer mudar ajustes",
   "tool.settings_change": "Mudar ajustes",
   "piSettings.revoked": "Revogada",
+  "piSettings.on": "Ligado",
+  "piSettings.off": "Desligado",
   "piSettings.empty": "Nenhum",
   "piSettings.access.all": "Todos os Bots e grupos",
   "piSettings.readWrite": "Leitura e escrita",
@@ -174,8 +284,10 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "permissions.category.pi_repair": "Verificar e reparar travamentos",
   "permissions.note.pi_repair":
     "Encontra aprovações, execuções, tópicos, planos, tarefas, conexões e comandos em segundo plano travados e os corrige depois que você confirmar; parar uma execução ao vivo, encerrar um plano e fechar uma tarefa sempre perguntam",
+  "workspace.inboxAction.pi_repair": "{name} quer reparar um travamento",
   "approval.piRemember.pi_repair":
     "Não perguntar de novo (define 'Verificar e reparar travamentos' do RoBot como sempre)",
+  "piHealth.since": "desde {time}",
   "piHealth.kind.approval": "Aprovação",
   "piHealth.kind.plan": "Plano",
   "piHealth.kind.connection": "Conexão",
@@ -208,11 +320,13 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "audit.routine.updated": "Rotina atualizada",
   "audit.result.deleted": "Apagado",
   "audit.result.paused": "Pausado",
+  "audit.actor.bot": "Bot",
   "audit.actor.user": "Você",
   "audit.actor.system": "Sistema",
   "audit.operation.search": "Buscar",
   "audit.operation.send": "Enviar para fora",
   "audit.operation.messages": "Ler mensagens",
+  "audit.toolJournal.result.unknown": "Precisa confirmar",
   "audit.result.expired": "Expirado",
   "audit.result.cancelled": "Cancelado",
   "audit.result.stopped": "Parado",
@@ -220,6 +334,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "audit.result.completed": "Concluído",
   "audit.result.reminded": "Na fila",
   "audit.result.queued": "Na fila",
+  "audit.result.remembered": "Lembrado",
   "audit.result.revoked": "Revogada",
   "audit.result.sent": "Enviado",
   "audit.result.connected": "Conectado",
@@ -241,6 +356,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "activity.folder": "Pasta",
   "activity.network": "Rede",
   "activity.duration": "Duração",
+  "activity.archived": "Arquivado",
   "audit.origin.runner": "Executor",
   "audit.origin.system": "Sistema",
   "activity.kind.memory": "Memória",
@@ -267,6 +383,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "receipt.phone.media": "Fotos e vídeos",
   "receipt.phone.calls": "Histórico de chamadas",
   "receipt.outputs.files": "Arquivos",
+  "receipt.kind.add": "Novo",
   "receipt.kind.delete": "Apagado",
   "receipt.approvals.allowed": "Permitido",
   "receipt.approvals.automatic": "Aprovado automaticamente",
@@ -407,6 +524,14 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "welcome.pi.hello":
     "Oi, eu sou o RoBot. Me conte o que você tem em mente. Podemos organizar ideias, rascunhar textos ou conversar sobre um problema. Posso ler e gravar arquivos nas pastas de trabalho, rodar comandos e ler páginas da web, pedindo sua permissão quando necessário.",
   "welcome.pi.chat": "Conversar com o RoBot",
+  "suggestion.plan": "Me ajude a planejar meu dia de trabalho",
+  "suggestion.write": "Me ajude a escrever um e-mail",
+  "suggestion.learn": "Explique um conceito em linguagem simples",
+  "suggestion.brainstorm": "Faça um brainstorm de ideias comigo",
+  "suggestion.image.poster": "Faça um pôster limpo para uma feira de fim de semana",
+  "suggestion.image.illustration": "Pinte um gato ruivo em aquarela no parapeito",
+  "suggestion.image.product": "Faça uma foto de produto limpa de uma caneca de cerâmica branca",
+  "suggestion.image.avatar": "Desenhe um avatar de desenho em estilo plano",
   "sidebar.chats": "Conversas",
   "sidebar.mainBot": "Bot principal",
   "sidebar.piLabel": "RoBot · seu bot principal",
@@ -841,133 +966,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "permissions.operations": "Operações locais",
   "permissions.category.run_command": "Executar comandos",
   "permissions.category.computer": "Usar o computador",
-  "permissions.category.connector": "Usar plugins",
-  "permissions.note.connector":
-    "Chama ferramentas ativadas visíveis para este Bot. Ferramentas de leitura seguem as permissões do conector; escritas usam rascunhos de envio.",
-  "permissions.category.read_file": "Ler arquivos",
-  "permissions.category.list_dir": "Listar pastas",
-  "permissions.category.write_file": "Gravar arquivos",
-  "permissions.category.memory": "Memória",
-  "permissions.category.read_ai_config": "Ler ajustes de outras ferramentas de IA",
-  "permissions.category.read_messages": "Ler mensagens",
-  "permissions.category.send_out": "Enviar para fora",
-  "permissions.category.agent_delegation": "Passar trabalho para agentes externos",
-  "permissions.category.web": "Visitar sites",
-  "permissions.note.run_command":
-    "Comandos conhecidos de leitura nas pastas de trabalho rodam direto. Sempre também roda direto os comandos isolados; escritas externas, rede fora de pacotes, instalação e início em segundo plano ainda precisam de aprovação. Locais protegidos continuam bloqueados",
-  "permissions.note.read_file":
-    "Arquivos fora das pastas de trabalho perguntam antes; depois de permitido, a pasta não é perguntada de novo na mesma resposta",
-  "permissions.note.list_dir": "Ver o que há em uma pasta, encontrar arquivos, buscar no conteúdo",
-  "permissions.note.write_file":
-    "Gravações dentro das pastas de trabalho seguem este ajuste. Gravações fora perguntam toda vez; locais protegidos continuam bloqueados. Executores não gravam fora das pastas de trabalho. Checkpoints disponíveis podem ser restaurados na página de alterações",
-  "permissions.note.web":
-    "Visitar e ler páginas públicas é permitido por padrão. Escolha Perguntar para receber pedidos. O primeiro login ou envio de formulário automático em cada site ainda pergunta.",
-  "permissions.level.never": "Nunca",
-  "permissions.level.ask": "Perguntar",
-  "permissions.level.always": "Sempre",
-  "permissions.grants": "Sempre permitido",
-  "permissions.revoke": "Revogar",
-  "permissions.noGrants":
-    "Nenhuma permissão lembrada. Os pedidos seguem seus ajustes de permissão.",
-  "permissions.grantsError": "Não foi possível carregar ou revogar permissões. Tente de novo.",
-  "permissions.loadMore": "Carregar mais",
-  "permissions.network": "Rede",
-  "permissions.allowNetwork": "Acesso ampliado à rede",
-  "permissions.webNetworkOn":
-    "Pedidos à web pública, o navegador do Bot e os serviços de imagem e vídeo configurados podem alcançar hosts além da lista de sites. As permissões de cada um continuam valendo.",
-  "permissions.webNetworkOff":
-    "Ligue para que pedidos à web pública, o navegador do Bot e os serviços de imagem e vídeo configurados alcancem hosts além da lista de sites. As permissões de cada um continuam valendo.",
-  "permissions.networkOn":
-    "Neste computador, comandos isolados que você aprova ou que a aprovação automática libera alcançam sites públicos. Comandos isolados que rodam com Sempre permitir alcançam só os sites listados e fontes comuns de download de software.",
-  "permissions.networkOff":
-    "Neste computador, comandos isolados comuns alcançam só os sites públicos listados.",
-  "permissions.networkOnWindows":
-    "Neste computador Windows, comandos comuns podem rodar quando as permissões deixam. Eles rodam direto com o seu acesso à rede, além dos limites da lista de sites.",
-  "permissions.networkOffWindows":
-    "Este computador Windows bloqueia comandos comuns. Os Bots ainda podem usar ferramentas de arquivo quando as permissões deixam.",
-  "permissions.networkOnUnknown":
-    "Comandos isolados aprovados alcançam sites públicos. Comandos comuns do Windows podem rodar com acesso direto à rede quando as permissões deixam.",
-  "permissions.networkOffUnknown":
-    "Comandos isolados comuns alcançam só os sites públicos listados. Comandos comuns do Windows são bloqueados.",
-  "permissions.networkDetails": "Mostrar regras de rede",
-  "permissions.networkHideDetails": "Ocultar regras de rede",
-  "permissions.networkExceptions":
-    "Comandos automáticos restritos em dispositivos de execução pareados alcançam fontes comuns de download, como npm e PyPI. Com o acesso ampliado ligado, elas já entram. Desligado, só valem as fontes que já estão na lista. Comandos aprovados à parte para rodar fora do isolamento usam a rede direto, além da lista de sites. Serviços de rede local e privada têm permissões próprias.",
-  "permissions.commandDomainsNote":
-    "Adicione sites como feishu.cn ou github.com para comandos isolados neste Mac ou Linux. Editar a lista não muda a chave de rede.",
-  "permissions.commandDomainsNoteOff":
-    "Com o acesso ampliado desligado, comandos isolados comuns neste Mac ou Linux alcançam só os sites públicos listados, incluindo as fontes de software que você adicionar.",
-  "permissions.noExplicitDomains": "Nenhum site adicionado ainda.",
-  "permissions.noDomains": "Nenhum site foi adicionado à lista.",
-  "permissions.domain": "Domínio do site (ex.: feishu.cn)",
-  "permissions.addDomain": "Adicionar site",
-  "permissions.domainInvalid":
-    "Digite só o domínio, como feishu.cn ou api.github.com, sem https://, portas ou caminhos (até 200 entradas).",
-  "permissions.removeDomain": "Remover o site {domain}",
-  "permissions.paths": "Caminhos de busca de comandos",
-  "permissions.pathsNote":
-    "O b4dRoBot lê o PATH do computador a cada início (o shell do terminal no macOS e Linux, as variáveis de ambiente no Windows), então não há o que configurar. Adicione pastas aqui só para programas instalados em outro lugar, um caminho absoluto por linha.",
-  "permissions.pathsInvalid":
-    "Digite caminhos absolutos sem caracteres de controle; no máximo 200 entradas.",
-  "permissions.viewAudit": "Ver registros de atividade →",
-  "permissions.back": "← Voltar às permissões",
-  "audit.kind": "Tipo",
-  "audit.allBots": "Todos os bots",
-  "tool.reveal_in_folder": "Mostrar na pasta",
-  "tool.website.scope": "Alcance da permissão",
-  "tool.status.running": "Executando",
-  "tool.status.done": "Concluído",
-  "tool.status.error": "Falhou",
-  "tool.status.aborted": "Parado",
-  "tool.exit": "Código de saída {code}",
-  "chat.topicModel.select": "Modelo deste tópico",
-  "chat.topicModel.default": "Modelo padrão",
-  "chat.topicModel.current": "O tópico usa {model}",
-  "chat.topicModel.restore": "Restaurar padrão do Bot",
-  "chat.topicModel.failed": "Não foi possível trocar o modelo. Tente de novo.",
-  "chat.topicModel.unavailable": "Nenhum modelo disponível, ou o escolhido está indisponível.",
-  "chat.topicModel.vision":
-    "Este tópico ou etapa tem imagens. Escolha um modelo que aceite imagens.",
-  "chat.topicModel.external": "Agentes externos usam o próprio modelo.",
-  "chat.taskModel.select": "Modelo da etapa",
-  "chat.taskModel.clear": "Limpar modelo da etapa",
-  "chat.taskModel.current": "A etapa usa {model}",
-  "chat.providerFailure": "Resposta do provedor: {response}",
-  "chat.providerStreamFailure": "O fluxo do modelo falhou: {response}",
-  "chat.technicalDetails": "Detalhes técnicos",
-  "chat.requestNotAllowed": "Esta ação não foi permitida. Veja Atividade para os detalhes.",
-  "errors.genericFailure": "Não foi possível terminar; veja os logs",
-  "errors.permission_denied": "As permissões atuais não permitem esta ação. Confira Permissões.",
-  "errors.action_not_allowed": "Esta ação não foi permitida.",
-  "errors.interrupted_restart": "Interrompido porque o b4dRoBot reiniciou",
-  "errors.restart": "Interrompido porque o b4dRoBot reiniciou",
-  "errors.stalled_step": "Parado porque a etapa não avançou",
-  "errors.no_tool_execution": "Parado porque nenhuma ferramenta rodou",
-  "errors.user_stopped": "Parado por você",
-  "errors.timeout": "Tempo esgotado",
-  "errors.shutdown": "Parado porque o app fechou",
-  "errors.superseded": "Cancelado porque uma ação mais nova o substituiu",
-  "errors.approval_expired": "Parado porque a aprovação expirou",
-  "errors.approval_paused": "Pausado esperando aprovação",
-  "errors.remote_disconnected": "Parado porque a conexão remota caiu",
-  "errors.park": "Pausado",
-  "errors.cancelled": "Cancelado",
-  "chat.citationsUnread":
-    "Nota sobre citações: {count} links não foram lidos com sucesso nesta execução. Confira antes de usar.",
-  "chat.citationsIncomplete":
-    "Nota sobre citações: os registros de fontes ou a resposta passaram do limite de verificação; a conferência ficou incompleta.",
-  "chat.citationsScope":
-    "Isto verifica se os links foram lidos; não confere os números ou conclusões citados.",
-  "recovery.run.queued": "Na fila",
-  "recovery.run.running": "Executando",
-  "recovery.run.done": "Terminado",
-  "recovery.run.error": "Falhou",
-  "recovery.run.aborted": "Interrompido",
-  "chat.groupAdditionTarget":
-    "Vários membros estão trabalhando. Mencione um para acrescentar à tarefa atual dele. A tarefa original não será despachada de novo.",
-  "chat.progress.label": "Notas de progresso",
-  "chat.progress.expand": "Expandir notas de progresso",
-  "chat.progress.collapse": "Recolher notas de progresso",
-  "chat.changeModel": "Trocar modelo",
-  "chat.adjustModel": "Ajustar modelo ou raciocínio e continuar",
 };
