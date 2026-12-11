@@ -1,6 +1,71 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "connectors.unsupported.secret":
+    "Parece conter uma credencial, então esta habilidade foi pulada; as outras são importadas",
+  "connectors.skippedCustomSkills":
+    "Algumas habilidades ou comandos personalizados deste pacote ainda não são suportados e foram pulados; o resto é importado.",
+  "connectors.skippedOtherNotice":
+    "{count} itens deste pacote não são suportados e foram pulados (veja os detalhes técnicos abaixo).",
+  "connectors.transport.http": "Endereço remoto",
+  "connectors.transport.stdio": "Comando local",
+  "connectors.transport.builtin": "Driver nativo",
+  "connectors.network": "Domínios de rede permitidos",
+  "connectors.bundledNode": "Roda com o Node incluído no b4dRoBot",
+  "connectors.noNetwork": "Nenhum domínio de rede declarado",
+  "connectors.remove": "Remover",
+  "connectors.removeNetworkDomain": "Remover o domínio {domain}",
+  "connectors.packageNetworkHint":
+    "Estes domínios foram adicionados para downloads de pacotes npx / uvx. Você pode removê-los, mas o serviço pode não iniciar.",
+  "connectors.configurationReviewNote":
+    "Os ajustes podem mudar destinos do serviço ou o acesso à rede. Atualize a prévia com os ajustes atuais antes de importar.",
+  "connectors.reviewConfiguration": "Atualizar prévia com os ajustes",
+  "connectors.requiredSecrets": "Segredos necessários (só os nomes)",
+  "connectors.noSecrets": "Nenhum segredo declarado",
+  "connectors.auth.none": "Sem autenticação",
+  "connectors.auth.bearer": "Referência a segredo Bearer",
+  "connectors.auth.oauth": "Precisa de autorização no navegador",
+  "connectors.auth.system": "Precisa de permissão do sistema",
+  "connectors.importDefaults":
+    "Quem pode usar: {access} · Confirmação: {confirmation}. Mude nos detalhes depois de importar.",
+  "connectors.importVersion": "Versão: {version}",
+  "connectors.previewSanitized":
+    "Só o resumo higienizado do backend aparece abaixo, sem valores de cabeçalho ou ambiente.",
+  "connectors.tooLarge": "A configuração passa de 1 MB. Encurte e tente de novo.",
+  "connectors.importUncertain":
+    "Nenhum resultado de importação recebido; o backend pode ter aceitado. Veja os plugins instalados antes de importar de novo.",
+  "connectors.checkList": "Ver plugins instalados",
+  "connectors.enabled": "Ativada",
+  "connectors.enable": "Ativar",
+  "connectors.disable": "Desativar",
+  "connectors.restart": "Reiniciar",
+  "connectors.updateSource": "Atualizar da origem",
+  "connectors.updateSourceDiff":
+    "Mudanças na origem: comandos {commands}, argumentos {arguments}, nomes de variáveis {envNames}, sites {websites}, arquivos {files}",
+  "connectors.updateSourceConfirm":
+    "A atualização usa os sites que você já permitiu. Se a origem mudar de site, você pode permitir o novo em Avançado. Um comando alterado exige confirmação antes de rodar como você.",
+  "connectors.updateSourceNotFound": "O arquivo ou pasta de origem não foi encontrado.",
+  "connectors.updateSourceDone": "Atualizado da origem; reconectando.",
+  "connectors.disconnect": "Desconectar",
+  "connectors.disconnectConfirm":
+    "Desconectar remove as credenciais e concessões lembradas desta conexão, mas mantém a extensão instalada. Continuar?",
+  "connectors.uninstall": "Remover",
+  "connectors.uninstallConfirm":
+    "Remover {name}? As conexões são desconectadas, e os tokens e concessões guardados pelo b4dRoBot são apagados. Histórico e registros são mantidos.",
+  "connectors.uninstallConnections": "Conexões removidas junto:",
+  "connectors.uninstallSkillsKept":
+    "Habilidades já copiadas para Bots ou grupos são mantidas; gerencie nas habilidades de cada um depois de remover.",
+  "connectors.removing": "Removendo; esperando as conexões esvaziarem…",
+  "connectors.uninstallRetry": "Tentar remover de novo",
+  "connectors.uninstallFailed": "A remoção falhou. Você pode tentar de novo.",
+  "connectors.uninstallCancelled": "Remoção cancelada. Você pode tentar de novo.",
+  "connectors.uninstallUnknown":
+    "O resultado da remoção não está confirmado. Veja o estado ou tente a recuperação de novo.",
+  "connectors.cleanupIncomplete":
+    "A limpeza está incompleta. Os dados privados não foram marcados como removidos; tente limpar de novo.",
+  "connectors.cleanupRetry": "Tentar limpeza de novo",
+  "connectors.removed": "Removido",
+  "connectors.removedNamed": "{name} removido",
   "connectors.status.disabled": "Importado · Desativado",
   "connectors.status.starting": "Iniciando",
   "connectors.status.ready": "Conectado",
@@ -414,8 +479,35 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connectors.startFailure.reason.dependency_missing":
     "Falta um módulo necessário, ou a versão instalada da dependência é incompatível (expanda Avançado abaixo para os detalhes). Corrija a dependência na configuração de origem, por exemplo limitando a versão, e traga de novo ou reinicie a conexão.",
   "connectors.startFailure.reason.timeout": "Não respondeu a tempo.",
+  "connectors.startFailure.reason.exited":
+    "Encerrou logo depois de iniciar. Expanda Avançado abaixo para os detalhes.",
+  "connectors.startFailure.reason.protocol_error":
+    "O programa iniciou, mas não respondeu como esperado.",
+  "connectors.startFailure.reason.outside_sandbox_reconfirm":
+    "A configuração mudou, então rodar fora do isolamento precisa de nova confirmação; não foi iniciado.",
+  "connectors.startFailure.reason.location_refused":
+    "Iniciaria de uma pasta protegida (como a pasta de dados do b4dRoBot ou de outra conexão), então não foi iniciado para proteger seus dados. Se é um pacote importado, remova e importe de novo; se você escreveu a configuração, mude a pasta de trabalho.",
+  "connectors.startFailure.reason.config_invalid":
+    "Os ajustes de inicialização salvos não podem ser usados (por exemplo, nome de variável de ambiente inválido), então não foi iniciado. Corrija a configuração de origem e traga de novo.",
+  "connectors.startFailure.reason.proxy_scheme":
+    "Esta conexão precisa de um proxy HTTP ou HTTPS. Escolha um nos ajustes de Proxy de rede e tente de novo.",
+  "connectors.startFailure.reason.unknown": "Falhou ao iniciar por motivo desconhecido.",
+  "connectors.startFailure.loginHint":
+    "Scripts assim costumam ter um comando de login separado: troque run por login no comando de inicialização (ou veja o --help antes) e rode uma vez no Terminal. Salvo o login, ligue a conexão aqui de novo.",
   "connectors.startFailure.exitCode": "Código de saída {code}",
+  "connectors.startFailure.signal": "Encerrado por {signal}",
   "connectors.startFailure.timedOut": "Tempo esgotado",
+  "connectors.startFailure.where.sandbox": "No isolamento",
+  "connectors.startFailure.where.outside": "Fora do isolamento",
+  "connectors.startFailure.denials": "O isolamento recusou:",
+  "connectors.startFailure.denial.credential_read": "Ler dados de login {target}",
+  "connectors.startFailure.denial.protected_read": "Ler um local protegido {target}",
+  "connectors.startFailure.denial.keychain": "Chaveiro",
+  "connectors.startFailure.denial.system_service": "Serviço do sistema {target}",
+  "connectors.startFailure.denial.network": "Conectar a {target}",
+  "connectors.startFailure.denial.other": "{target}",
+  "connectors.startFailure.stderr": "Última saída (segredos ocultos)",
+  "connectors.startFailure.restartToSee": "Reinicie esta conexão para ver por que não iniciou.",
   "knowledge.category": "Conhecimento",
   "knowledge.added": "Adicionado",
   "knowledge.account.name": "Nome",
@@ -910,93 +1002,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "execution.task.aborted": "Parado",
   "execution.task.interrupted": "Interrompido",
   "execution.mode": "Modo de trabalho",
-  "execution.owner": "Dono do plano",
-  "execution.unknown": "Desconhecido",
-  "execution.execute": "Executar",
-  "execution.plan": "Só planejar",
-  "execution.planHint":
-    "Analisa e mantém o plano sem agir. A aprovação automática não passa por cima deste limite.",
-  "execution.progress": "Plano · {done}/{total}",
-  "execution.progressRunning": "Plano · {current}/{total} em andamento",
-  "execution.stepActions": "Ações para {title}",
-  "execution.expandStep": "Mostrar etapa completa",
-  "execution.collapseStep": "Mostrar menos",
-  "execution.empty": "Nenhum plano ainda. Peça ao Bot para listar as etapas.",
-  "execution.error": "Status do plano indisponível. Tente de novo.",
-  "execution.conflict":
-    "Os ajustes ou o plano mudaram em outro lugar. Tente de novo para carregar a versão atual.",
-  "execution.pending": "A fazer",
-  "execution.in_progress": "Em andamento",
-  "execution.done": "Concluído",
-  "execution.cancelled": "Cancelado",
-  "execution.stepStatus": "Status de {title}",
-  "execution.auditMode": "Modo de trabalho do tópico alterado",
-  "execution.auditTodo": "Plano do tópico atualizado",
-  "execution.auditPause": "Execução do plano pausada; etapas incompletas mantidas",
-  "execution.auditContinuationLimited": "Continuação automática parou depois de {used} rodadas",
-  "execution.auditTask": "Status da subtarefa mudou",
-  "personalTodos.previous": "Mês anterior",
-  "personalTodos.next": "Próximo mês",
-  "personalTodos.today": "Hoje",
-  "personalTodos.color": "Cor",
-  "personalTodos.none": "Nenhum",
-  "personalTodos.sticker.work": "Trabalho",
-  "personalTodos.open": "Aberto",
-  "personalTodos.complete": "Marcar como concluída",
-  "personalTodos.done": "Concluído",
-  "agentWork.waiting": "Esperando você",
-  "agentWork.running": "Executando",
-  "agentWork.queued": "Na fila",
-  "agentWork.planTitle": "Plano",
-  "agentWork.tasks": "Tarefas",
-  "agentWork.tools": "Ferramentas",
-  "agentWork.requests": "Pedidos ao modelo",
-  "agentWork.time": "Tempo de execução",
-  "agentWork.whileBusy": "Enquanto o Bot está ocupado",
-  "agentWork.executeDescription": "Ler e gravar arquivos e rodar comandos dentro das permissões",
-  "agentWork.result": "Resultado",
-  "agentWork.commandPassed": "Aprovado",
-  "agentWork.exitCode": "Código de saída {code}",
-  "agentWork.newWorkspace": "Novo",
-  "agentWork.fileRestored": "Restaurado",
-  "agentReview.redactScreenshot": "Tarjar e exportar",
-  "agentReview.status.aborted": "Parado",
-  "agentReview.status.interrupted": "Interrompido",
-  "errors.managed_git_config_unsafe":
-    "O repositório tem filtros ou configurações de Git sem suporte, então a operação não pode ser concluída com segurança.",
-  "errors.managed_git_layout_unsupported": "Este formato de repositório Git ainda não é suportado.",
-  "errors.managed_git_config_unavailable":
-    "Não foi possível ler a configuração do Git com segurança. Confira se o repositório está acessível e tente de novo.",
-  "errors.managed_exclude_unsafe":
-    "Não é possível atualizar com segurança as exclusões locais do Git. Veja se .git/info/exclude tem links, mudanças simultâneas ou é grande demais.",
-  "errors.worktree_creation_missing":
-    "A criação não terminou e a pasta do espaço de trabalho sumiu. Crie um novo; o projeto original e o branch existente foram mantidos.",
-  "errors.worktree_dirty":
-    "O espaço de trabalho ou o projeto de origem tem arquivos alterados, não rastreados ou ignorados. Faça commit ou trate antes de integrar.",
-  "errors.worktree_diverged":
-    "O projeto principal tem commits mais novos que não estão neste espaço separado, então não dá para mesclar automaticamente. Sincronize ou mescle à mão primeiro.",
-  "errors.worktree_stale":
-    "A pasta, o commit ou a revisão do espaço de trabalho mudou. Confira e tente de novo.",
-  "errors.worktree_source_scope":
-    "Integre a partir do projeto original ou de um espaço vinculado a esta conversa.",
-  "errors.worktree_bound":
-    "O espaço de trabalho ainda está em uso. Desvincule e pare as tarefas relacionadas primeiro.",
-  "errors.worktree_integrated_binding_pending":
-    "O código foi mesclado na origem, mas a volta não terminou. O espaço foi mantido; pare as tarefas relacionadas e tente mesclar de novo.",
-  "errors.worktree_integrated_cleanup_pending":
-    "O código foi mesclado e a pasta de origem está ativa, mas a limpeza não terminou. Resolva referências ativas ou arquivos sem commit e tente limpar de novo.",
-  "errors.worktree_unmerged_or_dirty":
-    "O espaço tem commits não mesclados ou arquivos alterados, não rastreados ou ignorados. Ele foi mantido.",
-  "errors.managed_plan_readonly": "O modo só planejar está ativo. Mude para Executar primeiro.",
-  "errors.managed_plan_step_merge":
-    "Este é o espaço de uma etapa do plano; o b4dRoBot o mescla quando passar nas verificações.",
-  "errors.managed_permission_never":
-    "As permissões atuais negam esta operação. Confira as permissões de arquivos e comandos deste Bot.",
-  "errors.managed_invalid_operation":
-    "Operação inválida ou indisponível no momento. Confira e tente de novo.",
-  "errors.managed_path_changed": "O estado da pasta mudou. Confira antes de tentar de novo.",
-  "errors.managed_platform_unsupported":
-    "Esta operação de espaço de trabalho ainda não é suportada neste sistema.",
-  "errors.managed_resource_busy":
-    "O espaço de trabalho ou um recurso relacionado está em uso. Tente mais tarde.",
 };
