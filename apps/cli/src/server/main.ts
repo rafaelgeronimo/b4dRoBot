@@ -9,6 +9,7 @@ import { controlSocket, serve } from "./serve.ts";
 import { stopSignal } from "./stop-signals.ts";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:20128/v1";
+const DEFAULT_VAULTS_DIR = "/srv/b4drobot-vaults";
 const DEFAULT_RUNTIME_DIRECTORY = "/run/b4drobot";
 
 class ConfigError extends Error {}
