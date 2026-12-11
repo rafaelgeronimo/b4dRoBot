@@ -71,6 +71,7 @@ export function createHeadless(
     pickFolder?: ReturnType<typeof cliHost>["pickFolder"];
     /** A real cipher; without it the host stores credentials unencrypted (development only). */
     secrets?: ReturnType<typeof cliHost>["secrets"];
+    knowledge?: ReturnType<typeof cliHost>["knowledge"];
     modelRequest?: Parameters<typeof startBrain>[0]["modelRequest"];
     executionTarget?: ExecutionTarget;
     executionLocation?: {
@@ -95,7 +96,11 @@ export function createHeadless(
       port: brainPort,
       requestSource: options?.requestSource ? () => options.requestSource : undefined,
       modelRequest: options?.modelRequest,
-      host: cliHost({ pickFolder: options?.pickFolder, secrets: options?.secrets }),
+      host: cliHost({
+        pickFolder: options?.pickFolder,
+        secrets: options?.secrets,
+        knowledge: options?.knowledge,
+      }),
       executionTarget: options?.executionTarget,
       executionLocation: options?.executionLocation,
       // pi returns canonical session filenames; a symlink spelling here would fail its stored

@@ -9,6 +9,7 @@ import { controlSocket, serve } from "./serve.ts";
 import { stopSignal } from "./stop-signals.ts";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:20128/v1";
+const DEFAULT_VAULTS_DIR = "/srv/b4drobot-vaults";
 const DEFAULT_RUNTIME_DIRECTORY = "/run/b4drobot";
 
 class ConfigError extends Error {}
@@ -41,7 +42,8 @@ function required(env: NodeJS.ProcessEnv, name: string, hint: string): string {
  * Configuration (environment, set by the unit): `STATE_DIRECTORY` holds the data,
  * `B4DROBOT_SERVER_MODEL` names the model, `B4DROBOT_SERVER_BASE_URL` overrides the endpoint,
  * `B4DROBOT_SERVER_RELAY` is the relay's `wss://` address and `B4DROBOT_SERVER_NAME` the device
- * name phones see; `B4DROBOT_SERVER_DESKTOP_PORT` opens the loopback port for the desktop app. Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint key).
+ * name phones see; `B4DROBOT_SERVER_DESKTOP_PORT` opens the loopback port for the desktop app and
+ * `B4DROBOT_SERVER_VAULTS` names the folder of synced vaults. Credentials: `master-key` (32 bytes) and `omniroute-key` (the endpoint key).
  */
 export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promise<number> {
   try {
@@ -85,6 +87,7 @@ export async function serverMain(argv: string[], env: NodeJS.ProcessEnv): Promis
         provider: { baseUrl, model, apiKey: key },
         relayUrl: required(env, "B4DROBOT_SERVER_RELAY", "the wss:// address of your relay"),
         deviceName: env.B4DROBOT_SERVER_NAME ?? "Server",
+        vaultsDir: env.B4DROBOT_SERVER_VAULTS || DEFAULT_VAULTS_DIR,
         socketPath: controlSocket(runtime.split(":")[0] as string),
         desktopPort,
         signal: stop,

@@ -23,8 +23,9 @@ export const knowledgeZh = {
   "knowledge.empty.addObsidian": "添加 Obsidian 库",
   "knowledge.empty.addFolder": "添加本地文档文件夹",
   "knowledge.empty.addNotion": "连接 Notion",
-  "knowledge.detected": "在这台电脑上找到的 Obsidian 库",
-  "knowledge.detected.note": "从 Obsidian 自己的笔记库列表读出，只添加文件夹路径，不读笔记内容。",
+  "knowledge.detected": "找到的 Obsidian 库",
+  "knowledge.detected.note":
+    "来自 Obsidian 自己的列表，或服务器的笔记库文件夹。只添加文件夹路径，不读笔记内容。",
   "knowledge.installed": "已安装",
   "knowledge.add": "添加",
   "knowledge.add.notion": "Notion",
@@ -130,7 +131,8 @@ export const knowledgeZh = {
   "knowledge.error.repoint_stale": "文件夹或访问设置已变化，或确认已过期。请重新选择文件夹。",
   "knowledge.error.notion_write_consent_changed":
     "Notion 连接或可用操作已变化。请查看详情并重新确认。",
-  "knowledge.error.picker_unavailable": "现在打不开选择文件夹的窗口，请打开 b4dRoBot 窗口后再试。",
+  "knowledge.error.picker_unavailable":
+    "这里无法选择文件夹。使用服务器时，把笔记库共享到服务器的笔记库文件夹，它会显示在“找到的 Obsidian 库”里。",
   "knowledge.error.busy": "正在处理上一个知识库，请稍候再试。",
   "knowledge.error.vault_not_detected":
     "这个库不在这台电脑的 Obsidian 列表里了，请重新查找或直接选文件夹。",
@@ -196,9 +198,9 @@ export const knowledgeEn = {
   "knowledge.empty.addObsidian": "Add an Obsidian vault",
   "knowledge.empty.addFolder": "Add a local document folder",
   "knowledge.empty.addNotion": "Connect Notion",
-  "knowledge.detected": "Obsidian vaults found on this computer",
+  "knowledge.detected": "Obsidian vaults found",
   "knowledge.detected.note":
-    "Read from Obsidian's own vault list; only the folder path is added, never your notes.",
+    "From Obsidian's own list, or the server's vaults folder. Only the folder path is added; no notes are read.",
   "knowledge.installed": "Installed",
   "knowledge.add": "Add",
   "knowledge.add.notion": "Notion",
@@ -319,7 +321,7 @@ export const knowledgeEn = {
   "knowledge.error.notion_write_consent_changed":
     "The Notion connection or its available actions changed. Review the details and confirm again.",
   "knowledge.error.picker_unavailable":
-    "The folder dialog is not available right now. Open the b4dRoBot window and try again.",
+    "Folders can't be picked here. With a server, share the vault into the server's vaults folder and it appears under the vaults found.",
   "knowledge.error.busy": "Another knowledge source is still being handled; try again in a moment.",
   "knowledge.error.vault_not_detected":
     "That vault is not in this computer's Obsidian list any more. Search again or pick the folder instead.",

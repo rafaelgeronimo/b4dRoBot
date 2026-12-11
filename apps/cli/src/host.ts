@@ -12,6 +12,7 @@ import type { BrainHost } from "@b4drobot/brain-app";
 export function cliHost(options?: {
   pickFolder?: BrainHost["pickFolder"];
   secrets?: BrainHost["secrets"];
+  knowledge?: BrainHost["knowledge"];
 }): BrainHost {
   return {
     secrets: options?.secrets ?? {
@@ -21,5 +22,6 @@ export function cliHost(options?: {
     },
     env: { detect: async () => [], read: async () => undefined },
     ...(options?.pickFolder ? { pickFolder: options.pickFolder } : {}),
+    ...(options?.knowledge ? { knowledge: options.knowledge } : {}),
   };
 }
