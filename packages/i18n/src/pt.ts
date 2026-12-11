@@ -11,6 +11,7 @@ import { part08 } from "./pt/part-08.ts";
 import { part09 } from "./pt/part-09.ts";
 import { part10 } from "./pt/part-10.ts";
 import { part11 } from "./pt/part-11.ts";
+import { part12 } from "./pt/part-12.ts";
 import type { TranslationKey } from "./zh.ts";
 
 export const pt: Readonly<Record<TranslationKey, string>> = {
@@ -26,4 +27,5 @@ export const pt: Readonly<Record<TranslationKey, string>> = {
   ...part09,
   ...part10,
   ...part11,
+  ...part12,
 };

@@ -253,10 +253,23 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "hooks.foreground": "Janela já na frente; notificação suprimida",
   "hooks.unsupported": "Notificações do sistema não são suportadas aqui",
   "hooks.deliveryFailed": "A notificação falhou ou a entrega é desconhecida; não reenviada",
+  "skillCommands.title": "Escolha um comando",
+  "skillCommands.helpToken": "ajuda",
+  "skillCommands.helpHint": "Ajuda dos comandos",
   "skillCommands.skills": "Habilidades",
   "skillCommands.apps": "Apps",
   "skillCommands.mcp": "MCP",
+  "skillCommands.b4dRoBot.skill": "Habilidades do b4dRoBot",
+  "skillCommands.b4dRoBot.app": "Apps do b4dRoBot",
+  "skillCommands.b4dRoBot.mcp": "MCP do b4dRoBot",
   "skillCommands.more": "Carregar mais",
+  "skillCommands.limit": "Veja a lista completa no painel de capacidades do Bot.",
+  "skillCommands.noMatch": "Nenhum comando para “{query}”",
+  "skillCommands.none": "Nenhum comando disponível",
+  "skillCommands.noneHint":
+    "Ative habilidades ou atribua conexões no painel de capacidades para escolhê-las aqui.",
+  "skillCommands.failed": "Alguns comandos não carregaram.",
+  "skillCommands.use": "Use a habilidade “{name}” na tarefa a seguir:\n",
   "folders.open": "Aberto",
   "folders.groupUsedNote":
     "Pastas pertencem aos tópicos e são escolhidas no topo da conversa. Aqui estão as que este grupo já usou.",
@@ -1003,19 +1016,4 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "channels.failure.unsupported": "O adaptador do {platform} ainda não está ativado nesta versão.",
   "channels.failure.secrets_unavailable":
     "Não foi possível ler o chaveiro do sistema. Desbloqueie e tente de novo.",
-  "channels.failure.internal": "Algo deu errado na conexão. Tente de novo.",
-  "channels.retry": "Tentar de novo",
-  "channels.pairing.title": "Esperando você",
-  "channels.pairing.section": "Esperando você · {count}",
-  "channels.pairing.hint":
-    "Confira se o código é o mesmo que a pessoa recebeu no {platform} antes de permitir.",
-  "channels.pairing.detail":
-    "Código de pareamento {code} · válido por mais {minutes} minutos. Confira se é o mesmo que a pessoa recebeu.",
-  "channels.pairing.ownerNote":
-    "Pedido de dono · {platform} · todos os Bots e grupos, pode aprovar se permitido",
-  "channels.pairing.authorizedNote": "Pedido de acesso · {platform} · só o RoBot se permitido",
-  "channels.pairing.approve": "Permitir",
-  "channels.pairing.reject": "Recusar",
-  "channels.people.title": "Pessoas que acessam o RoBot",
-  "channels.people.section": "Pessoas que acessam o RoBot · {count}",
 };
