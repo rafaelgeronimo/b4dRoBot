@@ -1,6 +1,192 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part07: Partial<Record<TranslationKey, string>> = {
+  "routines.connection.blocked.permission": "As permissões deste Bot estão em nunca usar conexões.",
+  "routines.connection.blocked.no_read":
+    "Todas as ferramentas de {name} ainda contam como escrita, então a rotina não verifica sozinha. Abra em Conexões e marque as de leitura como somente leitura.",
+  "routines.connection.none": "Traga uma em Conexões antes",
+  "routines.connection.unavailable": "Este Bot não pode usar esta conexão agora. Veja em Conexões.",
+  "routines.connection.missing":
+    "A conexão escolhida antes não está mais disponível. Escolha de novo.",
+  "routines.check.github.assigned_issues": "Issues atribuídas a mim",
+  "routines.check.github.pr_comments": "Comentários novos nos meus PRs",
+  "routines.calendar": "Agenda",
+  "routines.calendar.when": "Quando",
+  "routines.calendar.event.before_start": "Antes de um evento começar",
+  "routines.calendar.event.new_event": "Quando surgir um evento novo",
+  "routines.triggerMessage.started": "Rotina iniciada ({reason})",
+  "routines.triggerMessage.connection": "{count} novidades em {connector} ({check})",
+  "routines.triggerMessage.calendarStart": "{count} evento(s) começando em breve: {titles}",
+  "routines.triggerMessage.calendarNew": "{count} evento(s) novos na agenda: {titles}",
+  "routines.triggerMessage.folder": "{count} mudança(s) na pasta: {names}",
+  "routines.triggerMessage.github": "{count} evento(s) novos do GitHub em {repository}",
+  "routines.triggerMessage.more": "{shown} e {count} no total",
+  "routines.triggerMessage.separator": ",",
+  "routines.calendar.minutesBefore": "Minutos antes",
+  "routines.calendar.beforeSummary": "{minutes} min antes dos eventos",
+  "routines.calendar.scope": "Agendas",
+  "routines.calendar.all": "Todas as agendas",
+  "routines.calendar.count": "{count} agendas",
+  "routines.calendar.choose": "Escolher agendas…",
+  "routines.calendar.hint":
+    "Verificar a agenda não usa o modelo; eventos de dia inteiro não têm lembrete.",
+  "routines.calendar.needConnection": "Conecte a agenda local antes.",
+  "routines.calendar.needConnectionNote": "Agenda: conecte a agenda local em Conexões antes.",
+  "routines.ledger.input.connection": "{count} itens novos na conexão",
+  "routines.ledger.input.calendar": "{count} eventos na agenda",
+  "routines.scopeSubmit": "Enviar formulários (site)",
+  "routines.powerLine": "Energia: {supply}. {lid}",
+  "tray.routinesPause": "Pausar rotinas",
+  "tray.routinesPauseHour": "1 hora",
+  "tray.routinesPauseMorning": "Até amanhã de manhã",
+  "tray.routinesPauseIndefinite": "Até eu retomar",
+  "tray.routinesPausedUntil": "Rotinas pausadas até {time} · Retomar",
+  "tray.routinesPaused": "Rotinas pausadas · até você retomar · Retomar",
+  "tray.routinesResume": "Retomar todas as rotinas",
+  "runtime.drainFailedBot":
+    "Uma sessão não parou, então este Bot continuará aparecendo como ocupado. Reinicie o b4dRoBot para continuar.",
+  "runtime.drainFailedGlobal": "Uma sessão não parou. Reinicie o b4dRoBot antes de continuar.",
+  "runtime.auditDrainFailed": "Falha ao encerrar a sessão; é preciso reiniciar",
+  "runtime.forceRelease": "Forçar liberação",
+  "runtime.forceReleaseConfirm":
+    "Isto para a sessão em andamento, então a saída incompleta pode se perder. Se ainda assim não parar, nada é liberado e só reiniciar resolve.",
+  "runtime.forceReleaseFailed": "A sessão ainda não parou. Reinicie o b4dRoBot.",
+  "runtime.auditForceRequested": "Liberação forçada pedida",
+  "runtime.auditForceReleased": "Liberação forçada: liberada",
+  "runtime.auditForceRefused": "Liberação forçada recusada: ainda rodando",
+  "runtime.commandsPausedRetrying":
+    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou e está verificando sozinho. Voltam quando for confirmado.",
+  "runtime.commandsPausedStuck":
+    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou. Verifique de novo ou reinicie o b4dRoBot se não adiantar.",
+  "runtime.commandsRecheck": "Verificar de novo",
+  "runtime.commandsStillPaused":
+    "Ainda sem confirmação, então os comandos continuam pausados. Reinicie o b4dRoBot.",
+  "runtime.auditCommandsPaused": "Comandos pausados: parada do comando anterior não confirmada",
+  "runtime.auditCommandsStuck":
+    "Comandos ainda pausados: a verificação automática não confirmou; verifique de novo ou reinicie",
+  "runtime.auditCommandsRecovered": "Parada do comando anterior confirmada; comandos retomados",
+  "runtime.commandCleanupUnconfirmed":
+    "O b4dRoBot não conseguiu confirmar que um comando parou. Você ainda pode rodar outros.",
+  "runtime.auditCommandCleanupConfirmed": "Parada do comando confirmada",
+  "runtime.continuationPrompt": "Alguns acompanhamentos automáticos não terminaram. Continuar?",
+  "runtime.continuationResume": "Continuar",
+  "runtime.continuationDiscard": "Descartar",
+  "runtime.continuationDropped":
+    "{count} não continuaram: a origem, o plano, as permissões ou o limite de rodadas mudaram.",
+  "runtime.continuationKept": "{count} esperam sua resposta ou uma revisão, então não continuaram.",
+  "runtime.continuationBusy":
+    "Este tópico está respondendo. Escolha Continuar de novo quando terminar.",
+  "runtime.continuationFailed": "Não foi possível continuar. Tente em instantes.",
+  "runtime.auditContinuationResumed": "Acompanhamento após reiniciar: continuado",
+  "runtime.auditContinuationDiscarded": "Acompanhamento após reiniciar: descartado",
+  "runtime.auditContinuationDropped":
+    "Acompanhamento após reiniciar: não vale mais, não continuado",
+  "runtime.auditContinuationKept": "Acompanhamento após reiniciar: ainda pausado, não continuado",
+  "runtime.continuationStopped.round_limit":
+    "Acompanhamento automático parou: limite de 32 rodadas",
+  "runtime.continuationStopped.no_progress":
+    "Acompanhamento automático parou: duas rodadas seguidas sem avanço",
+  "runtime.continuationStopped.authority_narrowed":
+    "Acompanhamento automático parou: a origem ou as permissões mudaram",
+  "runtime.continuationStopped.restart_dropped":
+    "O acompanhamento de antes do reinício não continuou: as coisas mudaram",
+  "runtime.attachmentDeliveryMissing": "Nenhum arquivo ou captura foi de fato enviado neste turno.",
+  "runtime.groupVerification.choose_reviewer":
+    "Esperando o coordenador designar outro membro para revisar os resultados de forma independente.",
+  "runtime.groupVerification.direct_completion":
+    "Você escolheu que o coordenador termine o trabalho direto, então nenhuma revisão independente foi agendada.",
+  "runtime.groupVerification.paused":
+    "O grupo está pausado. A revisão independente continua pendente.",
+  "runtime.groupVerification.round_limit":
+    "O grupo atingiu o limite de rodadas automáticas antes de a revisão independente começar.",
+  "runtime.groupVerification.unavailable":
+    "A revisão independente não pôde começar. Confira os membros, as permissões e o orçamento do grupo.",
+  "audit.permissions.updated": "Permissões globais atualizadas",
+  "network.title": "Proxy de rede",
+  "network.enabled": "Usar proxy",
+  "network.note":
+    "Só este proxy é usado; o do sistema nunca é usado sozinho. O proxy pode ver quais domínios os Bots visitam.",
+  "network.systemSuggested":
+    "Preenchido com o proxy que este computador usa. Só vale depois que você ativar Usar proxy.",
+  "network.address": "Proxy HTTP(S)",
+  "network.placeholder": "http://127.0.0.1:7890",
+  "network.savedAccount": "Conta salva",
+  "network.clearAccount": "Remover conta salva",
+  "network.saved": "Ajustes de proxy salvos",
+  "network.test": "Testar conexão",
+  "network.socks": "SOCKS ainda não é suportado; informe o endereço de um proxy HTTP",
+  "network.invalid": "Informe um endereço de proxy HTTP(S) válido, sem caminho, query ou fragmento",
+  "network.connected": "Conexão bem-sucedida",
+  "network.proxy_auth_failed": "O proxy recusou a conta ou a senha. Atualize a conta salva.",
+  "errors.proxy_auth_failed":
+    "O proxy ({address}) recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
+  "network.disabled": "Ative o proxy primeiro",
+  "network.proxy_unavailable":
+    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
+  "network.destination_unavailable":
+    "O proxy está configurado, mas o site de teste está inacessível. Verifique a rede de saída do proxy.",
+  "network.timeout": "O teste de conexão expirou",
+  "network.credentials_unavailable":
+    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
+  "errors.proxy_credentials_unavailable":
+    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
+  "network.unknown": "o endereço salvo",
+  "errors.proxy_unavailable":
+    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
+  "errors.proxy_unavailable_no_address":
+    "Não é possível conectar ao seu proxy. Veja se o programa de proxy está rodando.",
+  "errors.proxy_auth_failed_no_address":
+    "O proxy recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
+  "errors.proxy_unsupported":
+    "Não dá para garantir que esta conexão use o seu proxy, então nada foi enviado (só acontece com Amazon Bedrock ou Google Vertex AI). Troque este Bot para o modelo de outro provedor, ou desligue o proxy em Ajustes → Geral → Proxy de rede.",
+  "audit.describe.proxy": "Ajustes de proxy mudaram",
+  "audit.proxy.enabled": "Proxy de rede ativado",
+  "audit.proxy.disabled": "Proxy de rede desativado",
+  "audit.proxy.updated": "Proxy de rede atualizado",
+  "group.plan.stop.cost": "Limite de custo atingido",
+  "group.plan.stop.requests": "Limite de pedidos atingido",
+  "group.plan.stop.time": "Limite de tempo de execução atingido",
+  "group.plan.stop.rounds": "Limite de rodadas do grupo atingido",
+  "group.plan.stop.progress": "Sem avanço novo",
+  "group.plan.stop.replans": "Limite de replanejamento atingido",
+  "group.plan.stop.other": "A execução precisa de revisão",
+  "group.pastBudgetStops":
+    "Este ciclo tem {count} registros de parada por orçamento; veja o cartão do plano para o estado atual.",
+  "group.plan.modifyInChat": "Abrir o grupo para mudar o plano",
+  "group.plan.modifyInChatHint":
+    "Mudanças precisam ser enviadas no grupo. Abra o cartão do plano na conversa original.",
+  "group.archive": "Arquivar",
+  "group.archived": "Grupos arquivados",
+  "group.archiveHint":
+    "Arquivar para as tarefas do grupo e mantém conversas e arquivos. Dá para restaurar em Arquivados, no fim da barra lateral. Arquivar este grupo?",
+  "group.restore": "Restaurar grupo",
+  "group.archiveRowNote":
+    "Para as tarefas do grupo e mantém conversas e arquivos; restaure em Arquivados na barra lateral.",
+  "group.archivedEmpty": "Nenhum grupo arquivado",
+  "group.restoredPaused": "Restaurado e pausado. Revise membros e permissões antes de continuar.",
+  "group.plan.limit.auditReached": "Envio do plano parado; esperando a escolha do usuário",
+  "group.plan.limit.auditExtend": "O usuário permitiu mais um envio de plano",
+  "group.plan.limit.auditSolo": "O usuário escolheu que o coordenador execute sozinho",
+  "group.plan.limit.auditEnd": "O usuário encerrou esta rodada de planejamento",
+  "group.plan.limit.question": "Não foi possível enviar o plano. Escolha o que acontece agora.",
+  "group.plan.limit.extend": "Ampliar o limite e tentar de novo",
+  "group.plan.limit.extendHint":
+    "Mais um envio de plano com o mesmo orçamento; se falhar de novo, este cartão volta",
+  "group.plan.limit.solo": "Pular o plano; o coordenador faz",
+  "group.plan.limit.soloHint":
+    "Fecha este cartão: o coordenador executa e responde direto, com as permissões e o orçamento atuais",
+  "group.plan.limit.end": "Encerrar esta rodada",
+  "group.plan.limit.endHint":
+    "Fecha este cartão e para esta rodada; envie uma nova mensagem para recomeçar",
+  "group.plan.inputFailure":
+    "A entrada “{name}” é obrigatória; local esperado: {expected}; entradas fornecidas: {found}. Coloque as fontes no local esperado ou anexe-as a este pedido e reenvie.",
+  "group.plan.noInputs": "nenhuma entrada correspondente",
+  "group.plan.startFailure.inputs":
+    "O plano não começou: as entradas do método não batem, estão vazias ou não podem ser lidas.",
+  "group.plan.startFailure.cancelled":
+    "O início foi cancelado ou expirou; o plano não foi admitido.",
+  "group.plan.startFailure.method":
+    "O plano não começou: o método de um responsável está indisponível. Confira e reenvie.",
   "group.plan.startFailure.conditions":
     "O plano não foi admitido. Confira membros, pastas, modo de execução e orçamento antes de reenviar.",
   "group.plan.title": "Plano de execução",
@@ -724,6 +910,13 @@ export const part07: Partial<Record<TranslationKey, string>> = {
     "O RoBot pode arquivar e restaurar Bots ou grupos. Mudanças de permissão exigem sua confirmação. O trabalho atribuído usa as permissões do próprio Bot que recebe.",
   "workspace.inboxAction.bot_management": "{name} quer gerenciar Bots ou grupos",
   "workspace.inboxAction.work_dispatch": "{name} quer atribuir trabalho",
+  "tool.team_list": "Listar Bots e grupos",
+  "tool.team_directory": "Ler o diretório de encaminhamento de tarefas",
+  "tool.bot_manage": "Gerenciar um Bot",
+  "tool.group_manage": "Gerenciar um grupo",
+  "tool.catalog_install": "Instalar Bot ou grupo do catálogo",
+  "tool.send_to_bot": "Atribuir trabalho a um Bot",
+  "tool.send_to_group": "Atribuir trabalho a um grupo",
   "approval.piRemember.bot_management":
     "Não perguntar de novo (define 'Gerenciar Bots e grupos' do RoBot como sempre)",
   "approval.piRemember.work_dispatch":
@@ -770,189 +963,7 @@ export const part07: Partial<Record<TranslationKey, string>> = {
     "Este nível vale para ajustes comuns. Ajustes de segurança sempre precisam da sua confirmação.",
   "approval.piRemember.settings_change": "Permitir que o RoBot mude ajustes comuns da próxima vez",
   "workspace.inboxAction.settings_change": "{name} quer mudar ajustes",
+  "tool.settings_read": "Ler ajustes",
   "tool.settings_change": "Mudar ajustes",
   "piSettings.title": "Confirmar mudanças de ajustes",
-  "piSettings.securityTitle": "Confirmar mudança de ajuste de segurança",
-  "piSettings.savedDirectRunPermissions": "Permissões salvas de execução direta",
-  "piSettings.before": "Antes",
-  "piSettings.after": "Depois",
-  "piSettings.directRunPermissionsNote":
-    "Em conversas privadas, permissões ativas deixam comandos correspondentes das pastas listadas rodarem sem isolamento de arquivos ou rede quando as permissões comuns deixam. O isolamento estrito pausa essas permissões.",
-  "piSettings.apply": "Estes ajustes são salvos quando você permitir.",
-  "piSettings.risk.sandbox":
-    "Risco: muda o isolamento de comandos e pode afetar quais recursos do sistema eles alcançam.",
-  "piSettings.risk.permission":
-    "Risco: pode mudar o que os Bots acessam ou fazem, ou quais ações exigem aprovação.",
-  "piSettings.risk.remote":
-    "Risco: serviços de conexão podem ver endereços IP e metadados. Conversas e arquivos continuam criptografados de ponta a ponta.",
-  "piSettings.risk.browser":
-    "Risco: o b4dRoBot pode usar seu navegador com login e as contas dele.",
-  "piSettings.risk.yolo": "Risco: ligar isto pode liberar aprovações comuns neste tópico.",
-  "piSettings.yoloWindowsCommandsAsk":
-    "Este computador não concordou em rodar comandos comuns direto, então eles ainda perguntam toda vez até você concordar no computador, ou verificar e concordar num cartão no celular.",
-  "piSettings.extractionCost": "Orçamento diário de extração de memória (USD)",
-  "piSettings.extractionBudget": "Limite diário de uso na extração de memória",
-  "piSettings.pauseWhenAway": "Pausar rotinas após um tempo fora",
-  "piSettings.imageModel": "Modelo de imagem",
-  "piSettings.imageCatalogSetup":
-    "Nenhum modelo de imagem disponível. Abra Modelos e chaves de API para configurar.",
-  "piSettings.imageMode": "Modo de geração de imagem",
-  "piSettings.imageMode.text-to-image": "Texto para imagem",
-  "piSettings.imageMode.image-to-image": "Imagem para imagem",
-  "piSettings.folder": "Pasta de trabalho do tópico atual",
-  "piSettings.connectionConfig": "Ajustes de conexão",
-  "piSettings.connectionAccess": "Bots e grupos com acesso",
-  "piSettings.connectionConfirmation": "Confirmação da conexão",
-  "piSettings.connectionConfirmation.always_ask": "Perguntar toda vez",
-  "piSettings.connectionConfirmation.read_only": "Somente leitura",
-  "piSettings.connectionConfirmation.read_write": "Permitir leituras e escritas",
-  "piSettings.connectionTools": "Ferramentas da conexão",
-  "piSettings.revokeGrant": "Revogar concessão",
-  "piSettings.granted": "Concedido",
-  "piSettings.revoked": "Revogada",
-  "piSettings.yolo": "Aprovação automática do tópico atual do RoBot",
-  "piSettings.yoloDescription":
-    "Afeta só o tópico atual do RoBot. A aprovação automática é por tópico e não pode ser trocada aqui para outro Bot ou globalmente; a pessoa troca no topo daquele tópico.",
-  "piSettings.windowsYolo": "Permitir aprovação automática para comandos do Windows sem isolamento",
-  "piSettings.browserTakeover": "Conexão da extensão do navegador",
-  "piSettings.browserRegistration.here": "Conectada a este b4dRoBot",
-  "piSettings.browserRegistration.other_instance": "Conectada ao outro b4dRoBot",
-  "piSettings.browserRegistration.separate_data_dir": "Esta cópia não está conectada",
-  "piSettings.on": "Ligado",
-  "piSettings.off": "Desligado",
-  "piSettings.default": "Padrão",
-  "piSettings.empty": "Nenhum",
-  "piSettings.redacted": "Oculto",
-  "piSettings.access.all": "Todos os Bots e grupos",
-  "piSettings.access.selected": "Bots e grupos selecionados",
-  "piSettings.access.ask_first": "Perguntar toda vez",
-  "piSettings.readOnly": "Somente leitura",
-  "piSettings.readWrite": "Leitura e escrita",
-  "piSettings.openSettings": "Abrir Ajustes",
-  "audit.pi.settings_changed": "O RoBot mudou um ajuste",
-  "policy.reason.settings_security_confirm":
-    "Ajustes de segurança exigem sua confirmação explícita",
-  "policy.reason.settings_security_unattended":
-    "Execuções sem supervisão não mudam ajustes de segurança",
-  "policy.reason.settings_secret_refused": "Gerencie chaves, senhas, tokens e login em Ajustes",
-  "policy.reason.settings_unknown_scope": "Escolha um escopo de ajuste válido",
-  "policy.reason.settings_unknown_key": "Este ajuste não pode ser mudado pela conversa",
-  "policy.reason.settings_security_single":
-    "Proponha só uma mudança de ajuste de segurança por vez",
-  "policy.reason.settings_duplicate_key": "Um ajuste só pode aparecer uma vez no pedido",
-  "policy.reason.settings_invalid_value": "Este valor não é válido para o ajuste",
-  "policy.reason.settings_target_unavailable": "Este alvo de ajuste está indisponível",
-  "policy.reason.settings_unsupported_platform": "Este ajuste não está disponível neste computador",
-  "policy.reason.settings_folder_busy": "Mude a pasta quando o tópico estiver parado",
-  "policy.reason.settings_unavailable": "Este ajuste está indisponível agora",
-  "piSettings.applied": "{count} ajustes salvos.",
-  "piSettings.applyFailed":
-    "Não foi possível terminar de salvar. {count} ajustes salvos. Leia os Ajustes de novo antes de repetir.",
-  "policy.reason.acp_create_confirm":
-    "Todo pedido de criação vindo do ACP precisa ser confirmado no b4dRoBot",
-  "permissions.category.pi_repair": "Verificar e reparar travamentos",
-  "permissions.note.pi_repair":
-    "Encontra aprovações, execuções, tópicos, planos, tarefas, conexões e comandos em segundo plano travados e os corrige depois que você confirmar; parar uma execução ao vivo, encerrar um plano e fechar uma tarefa sempre perguntam",
-  "workspace.inboxAction.pi_repair": "{name} quer reparar um travamento",
-  "approval.piRemember.pi_repair":
-    "Não perguntar de novo (define 'Verificar e reparar travamentos' do RoBot como sempre)",
-  "policy.reason.pi_repair_confirm":
-    "Isto para trabalho em andamento, ou encerra um plano ou tarefa, então sempre pergunta",
-  "audit.pi.health_checked": "O RoBot verificou travamentos: {count} itens",
-  "audit.pi.repaired": "O RoBot consertou um travamento: {action}",
-  "audit.pi.repair_refused": "O RoBot não consertou (o estado mudou): {action}",
-  "piHealth.label": "Exame do RoBot",
-  "piHealth.title.ok": "Exame feito: nada travado",
-  "piHealth.title.found": "Exame feito: {count} travados",
-  "piHealth.scope.bot": "Só {name}",
-  "piHealth.scope.group": "Só o grupo “{name}”",
-  "piHealth.more": "mais {count} não listados; peça ao RoBot para continuar",
-  "piHealth.since": "desde {time}",
-  "piHealth.fixLabel": "Consertar isto:",
-  "piHealth.tapFailed": "Não foi possível enviar ao RoBot; toque de novo",
-  "piHealth.noFix": "Precisa de você lá",
-  "piHealth.outcome.fixed": "Consertado",
-  "piHealth.outcome.state_changed": "O estado mudou",
-  "piHealth.outcome.failed": "Não consertado",
-  "piHealth.kind.approval": "Aprovação",
-  "piHealth.kind.run": "Corrida",
-  "piHealth.kind.topic": "Tópico",
-  "piHealth.kind.plan": "Plano",
-  "piHealth.kind.task": "Tarefa",
-  "piHealth.kind.connection": "Conexão",
-  "piHealth.kind.background": "Comando em segundo plano",
-  "piHealth.reason.approval_superseded":
-    "Esta aprovação não pode mais continuar (veio um turno depois dela, ou o tópico, Bot ou grupo mudou)",
-  "piHealth.reason.approval_no_waiter": "Nenhuma execução espera esta aprovação",
-  "piHealth.reason.run_no_worker": "Diz que está rodando, mas nenhum processo trabalha nisso",
-  "piHealth.reason.run_queued_stuck": "Na fila, e nada vai iniciar",
-  "piHealth.reason.run_long_running": "Ainda rodando, mas há muito tempo",
-  "piHealth.reason.topic_busy_no_run": "Recusa mensagens novas, mas nada roda por trás",
-  "piHealth.reason.round_limit_reached":
-    "O grupo atingiu o limite de rodadas automáticas. O trabalho original espera continuar",
-  "piHealth.reason.plan_hold_replan_limit":
-    "Sem replanejamentos; o plano espera você: continuar as etapas restantes ou encerrar",
-  "piHealth.reason.plan_hold_fix_skipped":
-    "Um conserto foi pulado; o plano espera você: aceitar assim ou encerrar",
-  "piHealth.reason.plan_step_blocked": "Uma etapa está bloqueada esperando você: refazer ou pular",
-  "piHealth.reason.plan_manual_review": "O plano espera sua revisão manual",
-  "piHealth.reason.plan_confirmation": "O plano espera você confirmar",
-  "piHealth.reason.plan_running_no_worker":
-    "O plano diz que está rodando, mas nenhum membro trabalha nele",
-  "piHealth.reason.plan_waiting_you":
-    "O plano espera sua decisão no cartão (por exemplo, orçamento ou tentativas acabaram)",
-  "piHealth.reason.task_idle_open": "Aberto há muito tempo sem atividade e sem nada rodando",
-  "piHealth.reason.connection_failed": "A conexão falhou e não inicia",
-  "piHealth.reason.background_process_gone":
-    "Ainda listado como comando em segundo plano, mas o processo sumiu",
-  "piHealth.action.settle_approval": "Resolver a aprovação",
-  "piHealth.action.stop_run": "Parar a execução",
-  "piHealth.action.release_topic": "Liberar o tópico",
-  "piHealth.action.rounds_reset": "Continuar (zerar contagem)",
-  "piHealth.action.rounds_raise": "Aumentar o limite e continuar",
-  "piHealth.roundsRaiseTo": "Aumentar o limite para {limit} e continuar",
-  "piHealth.action.plan_continue": "Continuar as etapas restantes",
-  "piHealth.action.plan_accept_as_is": "Aceitar como está",
-  "piHealth.action.plan_stop": "Encerrar o plano",
-  "piHealth.action.step_retry": "Refazer a etapa",
-  "piHealth.action.step_skip": "Pular a etapa",
-  "piHealth.action.task_close": "Fechar a tarefa",
-  "piHealth.action.connection_restart": "Reiniciar a conexão",
-  "piHealth.action.background_forget": "Remover da lista",
-  "builtin.cloud.check": "Verificar a biblioteca de funções",
-  "builtin.cloud.refresh": "Atualizar a biblioteca de funções",
-  "builtin.cloud.checking": "Verificando…",
-  "builtin.cloud.notInstalled": "Não instalado",
-  "builtin.cloud.downloading": "Baixando…",
-  "builtin.cloud.newVersion": "Nova versão disponível",
-  "builtin.cloud.updateNote":
-    "Depois de instalar, Bots que usam esta função ou modelo se atualizam na próxima vez que o app iniciar.",
-  "builtin.cloud.offlineCard": "É preciso internet para baixar",
-  "builtin.cloud.offline":
-    "Não foi possível conectar à biblioteca de funções. Conecte à internet e tente de novo.",
-  "builtin.cloud.server":
-    "O servidor da biblioteca de funções está indisponível. Tente mais tarde.",
-  "builtin.cloud.integrity":
-    "A verificação da biblioteca de funções falhou. O conteúdo baixado não foi instalado. Atualize e tente de novo.",
-  "builtin.cloud.appTooOld": "Atualize o b4dRoBot antes de instalar este conteúdo.",
-  "builtin.cloud.failed":
-    "A operação da biblioteca de funções não terminou. Atualize e tente de novo.",
-  "builtin.cloud.uncertain":
-    "O resultado da instalação ainda não está confirmado. Atualize a biblioteca antes de tentar de novo.",
-  "builtin.cloud.targetMissing": "Esta versão ainda não está na biblioteca de funções",
-  "builtin.custom.title": "Criar um Bot personalizado",
-  "builtin.custom.hint": "Descreva o trabalho e, se quiser, defina nome, personalidade e normas.",
-  "builtin.custom.name": "Nome (opcional)",
-  "builtin.custom.nameHint": "Deixe vazio para um nome automático",
-  "builtin.custom.nameTaken": "Este nome já está em uso. Escolha outro.",
-  "builtin.custom.personaHint":
-    "Defina responsabilidades, tom e contexto, ou deixe vazio para gerar a partir da descrição",
-  "builtin.custom.normsHint":
-    "Defina passos de trabalho, padrões de entrega e convenções do projeto",
-  "builtin.custom.imageHint":
-    "Bots de imagem usam cada pedido de imagem/texto, não personalidade nem normas escritas.",
-  "builtin.custom.import": "Importar um arquivo .b4drobot",
-  "builtin.custom.importTitle": "Importar Bots ou grupos",
-  "builtin.custom.importHint":
-    "Pré-visualize antes de importar. Modelos com vários Bots ou grupos são importados juntos como mostrado.",
 };

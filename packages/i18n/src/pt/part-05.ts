@@ -1,6 +1,86 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part05: Partial<Record<TranslationKey, string>> = {
+  "conversationImport.distillationReason.network":
+    "não foi possível acessar o serviço do modelo — verifique a rede ou o proxy",
+  "conversationImport.distillationReason.auth":
+    "falha de autenticação do modelo — confira a chave de API ou o login",
+  "conversationImport.distillationReason.quota": "a cota ou o saldo da conta do modelo acabou",
+  "conversationImport.distillationReason.rate_limited": "limite de taxa do provedor do modelo",
+  "conversationImport.distillationReason.overloaded":
+    "o serviço do modelo está ocupado — tente mais tarde",
+  "conversationImport.distillationReason.no_model": "nenhum modelo disponível para destilação",
+  "conversationImport.distillationReason.provider": "o serviço do modelo retornou erro",
+  "conversationImport.distillationReason.memory_quota":
+    "a memória sempre ativa estava cheia; importe de novo e o que não couber é salvo como referência",
+  "conversationImport.distillationReason.internal": "erro inesperado — veja os detalhes no log",
+  "conversationImport.skippedRecords": "{count} registros não reconhecidos foram pulados.",
+  "conversationImport.skippedTooLong": "{count} conversas longas demais foram puladas.",
+  "conversationImport.skippedAttachments":
+    "{count} referências a anexos de mensagens serão puladas.",
+  "conversationImport.skippedFiles": "{count} arquivos extras dentro do pacote serão pulados.",
+  "conversationImport.empty": "Não há nada para importar neste arquivo.",
+  "conversationImport.dataNote":
+    "Chaves e tokens reconhecidos são mascarados antes de importar; o conteúdo é mantido como material, nunca seguido como instrução. Dá para desfazer a importação inteira: pastas novas vazias são removidas; arquivos que você editou e pastas com conteúdo novo ficam.",
+  "conversationImport.start": "Importar",
+  "conversationImport.loading.list": "Lendo a lista de conversas…",
+  "conversationImport.loading.preview": "Escolhendo e lendo um arquivo…",
+  "conversationImport.loading.plan": "Separando o que importar…",
+  "conversationImport.loading.persona": "Preparando a comparação de papel…",
+  "conversationImport.loading.project": "Preparando as mudanças de projeto…",
+  "conversationImport.loading.quote": "Estimando o custo da destilação…",
+  "conversationImport.loading.pick": "Esperando você escolher uma pasta…",
+  "conversationImport.state.running": "Importação em andamento",
+  "conversationImport.confirming": "Verificando o estado da importação",
+  "conversationImport.confirmingNote": "Verificando se esta importação começou.",
+  "conversationImport.reconnectNote": "Esta importação será verificada ao reconectar.",
+  "conversationImport.cleaning": "Limpando esta importação",
+  "conversationImport.cleanupBlocked": "A limpeza da importação precisa de atenção",
+  "conversationImport.error.startNotFound":
+    "Esta importação não foi encontrada. Você pode repetir por esta prévia.",
+  "conversationImport.state.completed": "Importação concluída",
+  "conversationImport.state.cancelled": "Importação cancelada",
+  "conversationImport.state.failed": "A importação falhou",
+  "conversationImport.state.undoing": "Desfazendo a importação",
+  "conversationImport.state.undone": "Importação desfeita",
+  "conversationImport.resultCounts": "{source} · {topics} conversas · {messages} mensagens",
+  "conversationImport.elapsed": "Levou {count} segundos",
+  "conversationImport.addedMemories": "{count} memórias adicionadas.",
+  "conversationImport.personaChanged": "A personalidade do Bot escolhido foi atualizada.",
+  "conversationImport.projectChanged": "{count} arquivos de notas de projeto escritos (AGENTS.md).",
+  "conversationImport.projectKept": "{count} arquivos de notas que você editou foram mantidos.",
+  "conversationImport.foldersCreated": "{count} pastas de trabalho criadas.",
+  "conversationImport.foldersKept": "{count} pastas que agora têm outros arquivos foram mantidas.",
+  "conversationImport.removed": "{topics} tópicos e {messages} mensagens removidos.",
+  "conversationImport.removedMemories": "{count} memórias importadas removidas.",
+  "conversationImport.removedProjectNotes":
+    "Notas importadas removidas de {count} arquivos de notas.",
+  "conversationImport.openInbox": "Abrir caixa de entrada",
+  "conversationImport.cancel": "Cancelar importação",
+  "conversationImport.cancelling":
+    "Cancelando e limpando. O estado atualiza quando a limpeza terminar.",
+  "conversationImport.undo": "Desfazer esta importação",
+  "conversationImport.retryCleanup": "Repetir a limpeza",
+  "conversationImport.openTopic": "Abrir tópico importado",
+  "conversationImport.viewTopics": "Ver tópicos importados",
+  "conversationImport.importedBadge": "Importada",
+  "conversationImport.another": "Escolher outro arquivo",
+  "conversationImport.backToSources": "Voltar às origens",
+  "conversationImport.reviewAgain": "Selecione o arquivo de novo para revisar",
+  "conversationImport.error.source_changed": "O arquivo de origem mudou. Selecione de novo.",
+  "conversationImport.error.source_in_use":
+    "Esta conversa ainda está em andamento (o arquivo está sendo escrito). Escolha uma terminada, ou tente depois.",
+  "conversationImport.error.format": "O formato do arquivo não foi reconhecido.",
+  "conversationImport.error.formatExport":
+    "Arquivo não reconhecido. Escolha o .zip baixado, ou o conversations.json da pasta descompactada (o Safari descompacta sozinho; se o ChatGPT dividiu em partes como conversations-000.json, importe uma de cada vez).",
+  "conversationImport.error.formatGemini":
+    "Nenhum JSON de atividade do Gemini neste arquivo. No Google Takeout, selecione Apps do Gemini e o formato JSON, e escolha o .zip ou o .json extraído.",
+  "conversationImport.error.gemini_html":
+    "Esta exportação do Takeout está em HTML e não pode ser importada. No Takeout, abra “Vários formatos”, mude a atividade dos Apps do Gemini de HTML para JSON e exporte de novo.",
+  "conversationImport.error.timeout": "A leitura ou importação expirou. Tente de novo.",
+  "conversationImport.error.target": "O Bot escolhido não está mais disponível. Escolha outro.",
+  "conversationImport.error.limit":
+    "O arquivo ou a seleção passa do limite. Escolha um arquivo menor ou volte à lista e importe menos conversas por vez.",
   "conversationImport.error.limitChatgpt":
     "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
   "conversationImport.error.limitClaude":
@@ -89,6 +169,17 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "panel.noGroupFolder": "Nenhuma pasta de grupo ainda",
   "panel.noGroupFolderNote": "Escolha uma pasta e os arquivos que os Bots gravarem aparecem aqui.",
   "panel.chooseFolder": "Escolher pasta",
+  "topicWorkplace.label": "Pasta de trabalho · {title}",
+  "topicWorkplace.inherit": "Usar a pasta padrão do Bot",
+  "topicWorkplace.note":
+    "Só este tópico muda; as outras pastas vinculadas ficam somente leitura. Adicione em Detalhes → Pasta de trabalho.",
+  "topicWorkplace.busy":
+    "Este tópico está preparando, na fila, rodando ou esperando aprovação. A pasta não pode mudar ainda.",
+  "topicWorkplace.missing": "Pasta vinculada indisponível",
+  "topicWorkplace.failed":
+    "Não foi possível mudar a pasta do tópico. Confira se ela está vinculada e disponível.",
+  "topicWorkplace.uncertain":
+    "A mudança não está confirmada. Reabra o painel do tópico antes de enviar de novo.",
   "yolo.menu": "Mais",
   "yolo.menuItem": "Modo de aprovação automática",
   "yolo.menuOn": "Ligado · clique para desligar",
@@ -235,6 +326,7 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "autoCheck.audit.timeout": "Tempo esgotado",
   "autoCheck.audit.blocked": "Não permitido",
   "autoCheck.audit.stopped": "Parado",
+  "tool.check_command_propose": "Propor comandos de verificação",
   "hooks.title": "Ações automáticas",
   "hooks.format": "Formatar depois de escrever",
   "hooks.command": "Comando de formatação",
@@ -449,6 +541,17 @@ export const part05: Partial<Record<TranslationKey, string>> = {
     "O sistema pode estar pedindo senha do chaveiro ou aprovação de acesso. Conclua e clique em Tentar de novo.",
   "keychain.error.timeout.short.other":
     "O sistema pode estar mostrando um aviso do chaveiro. Conclua e clique em Tentar de novo.",
+  "tool.fold.completed": "Passos concluídos",
+  "tool.fold.summary": "{count} passos de ferramenta · {types}",
+  "tool.fold.summaryOne": "{count} passo de ferramenta · {types}",
+  "tool.fold.approvals": "Resultados de aprovação: {count}",
+  "tool.fold.failed": "Falharam: {count}",
+  "tool.fold.denied": "Negados: {count}",
+  "tool.fold.blocked": "Bloqueados: {count}",
+  "tool.fold.aborted": "Parados: {count}",
+  "tool.fold.summaryShort": "{count} passos · {types}",
+  "tool.fold.summaryShortOne": "{count} passo · {types}",
+  "tool.fold.typeShort": "{tool} ×{count}",
   "media.batch.title": "Geração de imagens em lote",
   "media.compare.title": "Comparação de modelos de imagem",
   "media.multi.summary": "{images} imagens geradas · {success}/{total} pedidos deram certo",
@@ -608,9 +711,36 @@ export const part05: Partial<Record<TranslationKey, string>> = {
     "APIs só de imagem não listam modelos de conversa. Informe os modelos de imagem pela documentação da API.",
   "media.imageData":
     "Prompts e imagens de referência são enviados ao serviço de modelo {provider} escolhido. As imagens geradas ficam neste computador.",
+  "video.api": "API de vídeo",
   "video.api.none": "Nenhum",
+  "video.api.openai-videos": "Videos compatível com OpenAI",
+  "video.api.gemini-veo": "Gemini Veo",
+  "video.api.kling": "Kling",
+  "video.api.ark-seedance": "Volcengine Ark (Seedance)",
+  "video.api.agnes": "Agnes",
+  "video.api.openrouter-videos": "OpenRouter Videos",
+  "video.models": "Modelos de vídeo",
+  "video.builtinEmpty": "Este provedor não tem modelos de vídeo agora",
+  "video.builtinGoogleNote": "Modelos Veo foram aposentados na API Gemini. Use Gemini Omni Flash.",
+  "video.builtinOpenRouterNote":
+    "Usa sua chave do OpenRouter salva. O catálogo do OpenRouter fornece os modelos Seedance e preços.",
+  "video.builtinFallback":
+    "O Google não listou modelos Gemini Omni. Estes IDs podem estar indisponíveis.",
+  "video.builtinOpenRouterFallback":
+    "O OpenRouter não listou modelos de vídeo. Estes IDs sugeridos podem estar indisponíveis.",
   "video.recommended": "Sugerido",
   "video.model": "Modelo de vídeo",
+  "video.noModels": "Nenhum modelo de vídeo configurado.",
+  "video.catalogSetup":
+    "Nenhum modelo de vídeo disponível. Abra Modelos e chaves de API para ver o catálogo ou adicionar uma chave.",
+  "video.enableModel": "Ativar modelo de vídeo",
+  "video.modelEnabled": "Modelo de vídeo ativado.",
+  "video.catalogPricePerSecond": "{price} / seg",
+  "video.catalogPricePerClip": "{price} / clipe",
+  "video.catalogPriceUnknown": "Preço indisponível",
+  "video.catalogPriceCached": "{price} (em cache)",
+  "video.catalogCached":
+    "Não foi possível verificar o catálogo atual. Mostrando os últimos modelos e preços salvos.",
   "audit.provider.video_model_changed": "A disponibilidade do modelo de vídeo mudou",
   "policy.reason.video_enable_needed":
     "Use o cartão Ativar modelo de vídeo nesta conversa e depois continue a troca de modelo.",
@@ -620,9 +750,48 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "policy.reason.video_no_models": "Nenhum modelo de vídeo configurado",
   "errors.video_approval_changed":
     "Esta cotação ou modelo não está mais disponível. Escolha outro modelo ou recuse.",
+  "video.modelsHint":
+    "Digite um ID de modelo ou marque um do catálogo. Os Bots usam pela ferramenta de vídeo.",
+  "video.klingKey":
+    "Para autenticação AK/SK do Kling, digite access-key:secret-key no campo da chave.",
+  "video.addModel": "Adicionar modelo de vídeo",
+  "video.pricePerSecond": "USD por segundo",
+  "video.pricePerClip": "USD por clipe",
+  "video.timeout": "Limite em minutos",
+  "video.markModel": "Usar para vídeo",
+  "video.selectCatalogModel": "Escolher um modelo do catálogo",
+  "video.modelId": "ID do modelo de vídeo",
   "video.automatic": "Automático",
+  "video.queued": "Vídeo na fila",
+  "video.queueFull": "A fila de vídeo da Agnes está cheia. Tentando de novo sozinho.",
+  "video.generating": "Gerando vídeo",
+  "video.downloading": "Baixando vídeo",
+  "video.done": "Vídeo pronto",
+  "video.failed": "A geração de vídeo falhou",
+  "video.cancelled": "Vídeo cancelado",
+  "video.cancel": "Cancelar vídeo",
+  "video.cancelFailed": "Não foi possível cancelar o vídeo",
+  "video.retry": "Tentar de novo (cobra de novo)",
+  "video.retryHint": "Repetir envia o mesmo pedido como um novo trabalho pago.",
+  "video.retryFailed": "Não foi possível repetir este vídeo",
+  "video.workspaceFailed":
+    "O vídeo está anexado. O b4dRoBot não conseguiu salvá-lo na pasta do tópico.",
+  "video.timeoutError": "O trabalho expirou.",
+  "video.sizeError": "O vídeo passou do limite de anexo de 20 MiB.",
+  "video.authError": "Falha de autenticação. Confira sua chave em Ajustes.",
+  "video.billingError": "Créditos ou cota insuficientes no provedor. Recarregue e tente de novo.",
+  "video.rejectedError":
+    "O provedor recusou o pedido: o modelo pode não suportar a duração, resolução ou proporção, ou o conteúdo lembra um personagem ou obra protegida, uma pessoa real ou algo sensível. Mude e tente de novo.",
+  "video.networkError": "Não foi possível alcançar o provedor de vídeo. Verifique rede ou proxy.",
+  "video.providerSaid": "O provedor diz: {detail}",
+  "video.providerError": "O provedor não conseguiu concluir este trabalho.",
+  "video.changedError": "A configuração do provedor mudou ou ficou indisponível.",
+  "video.interruptedError": "O b4dRoBot reiniciou antes de receber o ID do trabalho no provedor.",
+  "video.deliveryError": "O b4dRoBot não conseguiu anexar o vídeo baixado.",
   "attachments.playMedia": "Carregar player de {name}",
   "attachments.mediaFailed": "Reprodução aqui indisponível. Abra o arquivo para tocar.",
+  "tool.generate_video": "Gerar vídeo",
+  "tool.list_video_models": "Listar modelos de vídeo",
   "policy.reason.video_generation_confirmation": "Confirme esta geração de vídeo paga",
   "externalAgents.memory.share": "Enviar memórias sobre você a este agente",
   "externalAgents.memory.note":
@@ -829,191 +998,4 @@ export const part05: Partial<Record<TranslationKey, string>> = {
   "externalAgents.receipt.commands": "Comandos",
   "externalAgents.receipt.edits": "Edições de arquivos",
   "externalAgents.receipt.approvals": "Aprovações",
-  "externalAgents.receipt.approvalsValue":
-    "Pediu {asked} · permitidos {allowed} · negados {denied}",
-  "externalAgents.receipt.tokensLabel": "Tokens",
-  "externalAgents.receipt.tokenInput": "entrada",
-  "externalAgents.receipt.tokenOutput": "saída",
-  "externalAgents.receipt.tokenCachedRead": "leitura de cache",
-  "externalAgents.receipt.tokenCachedWrite": "escrita de cache",
-  "externalAgents.receipt.tokenThought": "raciocínio",
-  "externalAgents.receipt.tokenTotal": "total",
-  "externalAgents.receipt.turnCost": "Custo deste turno",
-  "externalAgents.receipt.sessionCostLabel": "Custo da sessão até agora",
-  "externalAgents.receipt.context": "Contexto usado",
-  "externalAgents.receipt.plan2": "Plano",
-  "externalAgents.receipt.thoughts": "Raciocínio",
-  "externalAgents.receipt.toolOutput": "Saída da etapa",
-  "externalAgents.receipt.locations": "Caminhos envolvidos",
-  "externalAgents.receipt.billing": "Cobrado na sua conta {name}",
-  "externalAgents.receipt.plan": "Plano do {name}",
-  "errors.agent_unavailable":
-    "Este agente externo não pode iniciar agora: o programa, adaptador ou sandbox está indisponível. Veja a aba Agente no painel deste Bot.",
-  "errors.agent_external_request":
-    "Este agente externo não consegue pedir aprovação a cada ação para um contato autorizado. Escolha um Bot comum ou peça ao dono para iniciá-lo no b4dRoBot.",
-  "errors.agent_group_task_required":
-    "Este turno de grupo não tinha tarefa atribuída. Mencione o agente externo no grupo ou peça ao coordenador para dar a ele uma etapa do plano.",
-  "errors.agent_folder_required":
-    "Escolha primeiro uma pasta de trabalho para este tópico; agentes externos só trabalham nas suas pastas.",
-  "errors.agent_login_required":
-    "Este agente externo não está conectado à conta. Rode o comando de login dele em um terminal (com sua conta ou chave de API) e envie de novo.",
-  "errors.agent_unconfirmed":
-    "No Windows, confirme primeiro que ele pode rodar sem isolamento, na aba Agente do painel deste Bot.",
-  "errors.agent_auth_failed":
-    "O login ou credencial do agente externo não vale mais. Rode o comando de login dele em um terminal (como opencode auth login, codex login, claude /login ou agy) e tente de novo.",
-  "errors.agent_quota":
-    "A cota ou o limite do plano da conta do agente externo acabou. Faça upgrade, adicione crédito ou troque de conta e tente de novo.",
-  "errors.agent_rate_limited":
-    "O agente externo está sendo limitado. Tente mais tarde; este turno não será reenviado sozinho.",
-  "errors.agent_model_unavailable":
-    "O agente externo não consegue usar o modelo escolhido agora. Escolha um disponível nos ajustes dele e tente de novo.",
-  "errors.agent_failed":
-    "O agente externo parou de repente. Você pode enviar de novo; se continuar, confira se ele roda em um terminal.",
-  "errors.agent_steer_unsupported":
-    "Agentes externos não aceitam acréscimos no meio do turno; envie de novo quando terminar.",
-  "errors.adapter_network":
-    "O conector não baixou (npm inacessível). Verifique a rede ou configure um proxy em Proxy de rede nos Ajustes e tente de novo.",
-  "errors.adapter_checksum":
-    "O conector baixado falhou na verificação e foi descartado. Tente de novo.",
-  "errors.adapter_archive":
-    "Não foi possível descompactar o conector baixado e ele foi descartado. Tente de novo.",
-  "errors.adapter_unsupported":
-    "O conector deste agente ainda não suporta o sistema ou o chip deste computador.",
-  "externalAgents.startupNotice": "Aviso de inicialização do {agent}: {text}",
-  "channels.title": "Apps de mensagem",
-  "channels.tab.devices": "Celulares e computadores",
-  "channels.tab.messaging": "Apps de mensagem",
-  "channels.lead":
-    "Fale com o RoBot nos apps de mensagem que você já usa. Envie /switch para trocar de Bot, ou escreva um nome, um espaço e a mensagem para falar com um por uma vez. Aprovações e avisos também chegam lá. Este computador precisa estar ligado.",
-  "channels.subtitle":
-    "Fale com o RoBot e outros Bots pelo Telegram, Feishu / Lark, DingTalk, WeCom, Slack e Discord.",
-  "channels.section.platforms": "Apps de mensagem",
-  "channels.section.platformsConnected": "Apps de mensagem · {count} conectados",
-  "channels.platform.telegram": "Telegram",
-  "channels.platform.feishu": "Feishu / Lark",
-  "channels.platform.dingtalk": "DingTalk",
-  "channels.platform.wecom": "WeCom",
-  "channels.platform.slack": "Slack",
-  "channels.platform.discord": "Discord",
-  "channels.tagline.telegram": "Crie um bot no @BotFather e cole o token",
-  "channels.tagline.feishu": "Cole o ID e o segredo do app e siga o guia de permissões",
-  "channels.tagline.dingtalk": "Cole o AppKey e o AppSecret do app",
-  "channels.tagline.wecom": "Bot inteligente: cole o ID e o segredo",
-  "channels.tagline.slack": "Cole dois tokens; o guia cria o app",
-  "channels.tagline.discord": "Cole o token do bot",
-  "channels.status.off": "Não conectado",
-  "channels.status.connecting": "Conectando",
-  "channels.status.connected": "Conectado",
-  "channels.status.error": "Problema de conexão",
-  "channels.status.ownerLabel": "Dono: {owner}",
-  "channels.status.waitingOwner":
-    "Mande uma mensagem ao RoBot no {platform} para se vincular como dono",
-  "channels.connect": "Conectar",
-  "channels.reconnect": "Reconectar",
-  "channels.disconnect": "Desconectar",
-  "channels.remove": "Remover",
-  "channels.removeConfirm":
-    "Remover a conexão com {platform}? Isso esquece credenciais, pessoas autorizadas e mapeamentos de grupo. Suas conversas no b4dRoBot continuam.",
-  "channels.manage": "Gerenciar",
-  "channels.edit": "Editar",
-  "channels.save": "Salvar",
-  "channels.cancel": "Cancelar",
-  "channels.close": "Fechar",
-  "channels.back": "Voltar",
-  "channels.next": "Próximo",
-  "channels.done": "Concluído",
-  "channels.loading": "Carregando apps de mensagem…",
-  "channels.loadFailed": "Não foi possível carregar os ajustes de apps de mensagem.",
-  "channels.connecting": "Verificando credenciais e conectando…",
-  "channels.connectedSuccess": "Conectado ao {platform}!",
-  "channels.connectedNext":
-    'Abra o {platform} e mande um "oi" ao RoBot. Sua primeira mensagem privada gera um código de pareamento — volte aqui e clique em Permitir para virar o dono.',
-  "channels.openProxy": "Verificar ajustes de proxy",
-  "channels.disclosure.title": "Antes de conectar",
-  "channels.disclosure.body":
-    "O que você diz ao RoBot no {platform}, as respostas e as notificações passam pelos servidores da {company}. O b4dRoBot só trata essas mensagens no seu computador. O RoBot não responde enquanto o computador dorme ou está desligado.",
-  "channels.disclosure.accept": "Entendi, continuar",
-  "channels.company.telegram": "Telegram",
-  "channels.company.feishu": "Feishu / Lark (ByteDance)",
-  "channels.company.dingtalk": "DingTalk (Alibaba)",
-  "channels.company.wecom": "WeCom (Tencent)",
-  "channels.company.slack": "Slack",
-  "channels.company.discord": "Discord",
-  "channels.wizard.title": "Conectar {platform}",
-  "channels.wizard.stepOf": "Passo {current} de {total}",
-  "channels.wizard.credentialsTitle": "Cole as credenciais",
-  "channels.wizard.credentialsNote":
-    "As credenciais ficam só no chaveiro deste computador. Nunca vão para logs nem para modelos.",
-  "channels.wizard.telegram.step1Title": "Crie um bot no Telegram",
-  "channels.wizard.telegram.step1Body":
-    "Abra o Telegram, procure @BotFather, envie /newbot e escolha um nome de exibição (como RoBot) e um usuário que termine em bot.",
-  "channels.wizard.telegram.step2Title": "Opcional: ativar tópicos e modo inline",
-  "channels.wizard.telegram.step2Body":
-    "Se quiser tópicos separados por Bot ou sugestões inline com o usuário do seu robô, ative Inline Mode e Topics no @BotFather. O /switch funciona sem eles.",
-  "channels.wizard.feishu.step1Title": "Crie um app interno no Feishu / Lark",
-  "channels.wizard.feishu.step1Body":
-    "Abra a plataforma aberta do Feishu (ou o Lark Developer Console), crie um app corporativo personalizado e ative a capacidade Bot.",
-  "channels.wizard.feishu.step2Title": "Ative conexão persistente e permissões de mensagem",
-  "channels.wizard.feishu.step2Body":
-    "Em Events & Callbacks, escolha conexão persistente e assine im.message.receive_v1. Conceda permissões de ler/enviar mensagens, de enviar e baixar imagens e arquivos e de obter informação básica de usuário (contact:user.base:readonly, para mostrar nomes), e publique uma versão.",
-  "channels.wizard.feishu.step3Title": "Opcional: adicionar um menu ao bot",
-  "channels.wizard.feishu.step3Body":
-    "Em Bot › Custom menu no console, adicione os três itens abaixo com seus Event Keys. Assine o evento de menu (application.bot.menu_v6) em Events & Callbacks e publique nova versão. Sem menu, dá para enviar “switch”, “back to RoBot” ou “commands”.",
-  "channels.wizard.feishu.menuSwitch": "Trocar de Bot",
-  "channels.wizard.feishu.menuPi": "Voltar ao RoBot",
-  "channels.wizard.feishu.menuHelp": "Comandos",
-  "channels.wizard.dingtalk.step1Title": "Crie um app corporativo no DingTalk",
-  "channels.wizard.dingtalk.step1Body":
-    "Abra a plataforma aberta do DingTalk, crie um app interno, adicione a capacidade Bot e selecione o modo Stream.",
-  "channels.wizard.dingtalk.step2Title": "Copie o AppKey e o AppSecret",
-  "channels.wizard.dingtalk.step2Body":
-    "Credentials & Basic Info mostra três valores: AgentId, AppKey e AppSecret. Copie só o AppKey e o AppSecret (Client ID e Client Secret nas páginas novas); o AgentId não é preciso. Depois publique o app.",
-  "channels.wizard.wecom.step1Title": "Crie um bot inteligente no WeCom",
-  "channels.wizard.wecom.step1Body":
-    "Abra o console de administração do WeCom, vá em Smart Bots, crie um bot e ative o modo de conexão persistente.",
-  "channels.wizard.wecom.step2Title": "Copie o Bot ID e o Secret",
-  "channels.wizard.wecom.step2Body":
-    "Copie o Bot ID e o Secret na página de detalhes. Só um computador pode se conectar a um bot por vez.",
-  "channels.wizard.slack.step1Title": "Crie um app do Slack com Socket Mode",
-  "channels.wizard.slack.step1Body":
-    "Abra api.slack.com/apps, crie um app, ative o Socket Mode e gere um App-Level Token (xapp-...) com connections:write.",
-  "channels.wizard.slack.step2Title": "Conceda permissões e instale no workspace",
-  "channels.wizard.slack.step2Body":
-    '① Em OAuth & Permissions › Bot Token Scopes adicione chat:write, im:history, app_mentions:read, files:read, files:write, users:read e commands; ② em Event Subscriptions ligue Enable Events e adicione os eventos message.im e app_mention (sem message.im, DMs não chegam); ③ em App Home marque "Allow users to send Slash commands and messages from the messages tab"; ④ em Slash Commands crie /robot e ligue Interactivity em Interactivity & Shortcuts. O Slack trata mensagens que começam com / como comandos dele, então escolha comandos com /pi. Depois instale o app (reinstale se mudar escopos ou eventos) e copie o Bot User OAuth Token (xoxb-...).',
-  "channels.wizard.discord.step1Title": "Crie um app no Discord Developer Portal",
-  "channels.wizard.discord.step1Body":
-    "Abra discord.com/developers/applications, crie um app, ligue Message Content Intent na página Bot e copie o Bot Token.",
-  "channels.wizard.discord.step2Title": "Convide o bot para seu servidor",
-  "channels.wizard.discord.step2Body":
-    "No OAuth2 URL Generator, selecione bot e applications.commands com permissões de mensagem, e abra o link para adicionar o bot.",
-  "channels.field.telegramToken": "Bot Token",
-  "channels.field.telegramTokenPlaceholder": "ex.: 123456:ABC-DEF...",
-  "channels.field.feishuAppId": "App ID",
-  "channels.field.feishuAppSecret": "App Secret",
-  "channels.field.feishuLark": "Usar o Lark internacional",
-  "channels.field.dingtalkClientId": "AppKey (Client ID)",
-  "channels.field.dingtalkClientSecret": "AppSecret (Client Secret)",
-  "channels.field.wecomBotId": "Bot ID",
-  "channels.field.wecomSecret": "Secret",
-  "channels.field.slackBotToken": "Bot Token (xoxb-)",
-  "channels.field.slackAppToken": "App-Level Token (xapp-)",
-  "channels.field.discordToken": "Bot Token",
-  "channels.failure.credentials_invalid":
-    "O ID ou o segredo está errado. Copie de novo no console da plataforma.",
-  "channels.failure.permission_missing":
-    "Falta uma permissão ao bot. Ative no console como o guia mostra e tente de novo.",
-  "channels.failure.app_not_published":
-    "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
-  "channels.failure.network_unreachable":
-    "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
-  "channels.failure.rate_limited":
-    "O {platform} está limitando a velocidade de envio. Normaliza sozinho.",
-  "channels.failure.taken_by_other_computer":
-    "Outro computador está conectado a este bot. Só um por vez.",
-  "channels.failure.session_expired": "A sessão expirou. Reconecte para continuar.",
-  "channels.failure.platform_unavailable":
-    "O {platform} está temporariamente indisponível. O b4dRoBot tenta de novo sozinho.",
-  "channels.failure.unsupported": "O adaptador do {platform} ainda não está ativado nesta versão.",
-  "channels.failure.secrets_unavailable":
-    "Não foi possível ler o chaveiro do sistema. Desbloqueie e tente de novo.",
 };

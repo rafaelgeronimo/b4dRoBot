@@ -1,6 +1,63 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connectors.unwired": "Conexão nativa não ligada; indisponível",
+  "connectors.customNote": "Cole a configuração MCP / mcpServers / plugin.json",
+  "connectors.sharedCredentialNote":
+    "Esta conexão usa um token compartilhado. Substituir o valor em Tokens de acesso atualiza todas as conexões que o usam.",
+  "connectors.privateCredentialsNote":
+    "Abra Ajustes avançados para trocar os tokens desta conexão um a um.",
+  "connectors.secretSettingsRequired":
+    "Esta conexão usa um token compartilhado. Abra Tokens de acesso para trocar; o novo valor atualiza todas as conexões que o usam.",
+  "connectors.openAccessTokens": "Abrir Tokens de acesso",
+  "connectors.openAccessTokenNamed": "Atualize {name} em Tokens de acesso",
+  "connectors.scopeNote":
+    "Ferramentas ativas funcionam em conversas, subtarefas e rotinas com as permissões de origem. No modo Plano só ferramentas de leitura. Escritas usam rascunhos de envio; sua identidade sempre exige confirmação.",
+  "connectors.json": "Colar configuração MCP",
+  "connectors.jsonNote":
+    "Escolha uma pasta de pacote, um ZIP ou um arquivo de configuração MCP, ou cole uma configuração de até 1 MB. Você revisa cada parte antes de instalar.",
+  "connectors.preview": "Pré-visualizar",
+  "connectors.reading": "Lendo…",
+  "connectors.importOnly": "Só importar",
+  "connectors.importEnable": "Importar e ativar",
+  "connectors.importProgress": "Copiando arquivos {files}/{total}",
+  "connectors.importNote":
+    "Só importar não inicia, conecta nem autoriza. Importar e ativar começa a conectar; depois, ative as ferramentas explicitamente e confirme nos detalhes quais são somente leitura.",
+  "connectors.nothingToImport":
+    "Este pacote não tem habilidades, servidores MCP nem comandos para importar.",
+  "connectors.expired": "A prévia expirou. Cole a configuração de novo para criar outra.",
+  "connectors.expires": "A prévia expira às {time}",
+  "connectors.newPreview": "Digitar novo JSON",
+  "connectors.source.json": "JSON",
+  "connectors.source.builtin": "Nativo",
+  "connectors.source.directory": "Pasta do plugin",
+  "connectors.source": "Origem: {source} · Versão: {version}",
+  "connectors.previewSource": "Prévia da importação · {count} servidores",
+  "connectors.previewConnections": "Adicionar {count} conexões",
+  "connectors.previewToolsUnknown": "A contagem de ferramentas aparece depois de conectar.",
+  "connectors.previewSkills": "Adicionar {count} habilidades a:",
+  "connectors.skillTargets": "Escolher Bots ou grupos",
+  "connectors.skillTargetRequired":
+    "Escolha quem fica com as habilidades. Sem escolha, só as conexões são importadas.",
+  "connectors.skillOnlyTargetRequired":
+    "Escolha antes um Bot ou grupo acima para estas habilidades.",
+  "connectors.skillsPartial":
+    "A importação foi salva, mas algumas habilidades não puderam ser copiadas. As cópias feitas são mantidas. Tente de novo para copiar o resto.",
+  "connectors.pendingSkillImports":
+    "{count} extensões importadas têm habilidades esperando atribuição",
+  "connectors.unassignedSkills": "{count} habilidades ainda sem atribuição",
+  "connectors.skillCount": "{count} habilidades",
+  "connectors.skillUpdates":
+    "{count} habilidades têm atualização: o Bot ou grupo já tem uma cópia de importação anterior, que foi mantida como estava; nenhuma segunda cópia foi feita.",
+  "connectors.assignSkills": "Atribuir",
+  "connectors.connectionToolCount": "{tools} ferramentas",
+  "connectors.previewComponents":
+    "Componentes do plugin · {count} itens ({skills} habilidades/comandos)",
+  "connectors.componentImport": "Será importado",
+  "connectors.componentUnsupported": "Sem suporte",
+  "connectors.generatedSecret":
+    "Salvo no cofre criptografado do b4dRoBot na instalação; nunca é mostrado.",
+  "connectors.generatedSetting": "Salvo como ajuste comum do b4dRoBot na instalação.",
   "connectors.unsupported.policy-bypass": "Contornaria a política e as aprovações do b4dRoBot",
   "connectors.unsupported.executable": "Pontos de entrada executáveis nunca são importados",
   "connectors.unsupported.not-supported": "Sem suporte nesta versão",
@@ -965,52 +1022,4 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.secretsNone": "Nenhum",
   "connections.drawer.source": "Origem",
   "connections.drawer.source.digest": "SHA-256 {digest}…",
-  "connections.drawer.skipped": "Partes que não são importadas",
-  "connections.drawer.importOnly": "Só importar, não ligar ainda",
-  "connections.drawer.connect": "Conectar",
-  "connections.drawer.status.ok": "Conectado",
-  "connections.drawer.status.attention": "Precisa de atenção",
-  "connections.drawer.status.off": "Desligado",
-  "connections.drawer.status.busy": "Trabalhando",
-  "connections.drawer.keySaved": "Chave salva",
-  "connections.drawer.keyMissing": "Falta a chave",
-  "connections.drawer.lastUsed": "Usado {time}",
-  "connections.drawer.neverUsed": "Ainda não usado",
-  "connections.drawer.test": "Testar conexão",
-  "connections.drawer.testNote": "Reconecta uma vez e lê a lista de ferramentas de novo",
-  "connections.drawer.enable": "Ligar",
-  "connections.drawer.addKey": "Adicionar chave",
-  "connections.drawer.tab.access": "Quem pode usar",
-  "connections.drawer.tab.tools": "Ferramentas",
-  "connections.drawer.tab.confirm": "Confirmação",
-  "connections.drawer.tab.activity": "Atividade",
-  "connections.drawer.tab.advanced": "Avançado",
-  "connections.drawer.whoNote": "Toque em um avatar para alternar; os cinzas não podem usar.",
-  "connections.drawer.allBots": "Todos os Bots",
-  "connections.drawer.allBotsNote": "Bots que você adicionar depois também podem usar",
-  "connections.drawer.firstUse": "Pergunta no primeiro uso",
-  "connections.drawer.more": "mais {count}…",
-  "connections.drawer.less": "Mostrar menos",
-  "connections.drawer.noTools":
-    "Nenhuma ferramenta lida ainda; aparecem aqui quando estiver ligado.",
-  "connections.drawer.toolSwitch": "Deixar os Bots usarem “{name}”",
-  "connections.drawer.confirm.read_write": "Ler livremente, perguntar antes de alterar",
-  "connections.drawer.confirm.read_writeNote": "Padrão",
-  "connections.drawer.confirm.always_ask": "Perguntar toda vez",
-  "connections.drawer.confirm.always_askNote": "Rotinas também param e esperam você",
-  "connections.drawer.confirm.read_only": "Somente leitura",
-  "connections.drawer.confirm.read_onlyNote": "Todas as ferramentas de alteração estão desligadas",
-  "connections.drawer.confirmNote":
-    "Os controles por ferramenta e os tipos em Ferramentas e Avançado continuam valendo.",
-  "connections.drawer.direct": "Permitido sem perguntar",
-  "connections.drawer.recent": "Uso recente",
-  "connections.drawer.destinations": "Para onde vão os dados",
-  "connections.drawer.use": "Usar esta conexão",
-  "connections.drawer.useNote":
-    "Desligada, os Bots não podem usar por enquanto; os ajustes são mantidos",
-  "connections.drawer.settings": "Ajustes",
-  "connections.drawer.settingsNote":
-    "Outros ajustes ficam no plugin; mude lá e depois Atualize da origem.",
-  "connections.drawer.settingsEditNote":
-    "Mudar um ajuste reinicia esta conexão (como Testar conexão). Chaves nunca aparecem aqui; use Substituir para mudar.",
 };

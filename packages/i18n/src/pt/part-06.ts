@@ -1,6 +1,193 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part06: Partial<Record<TranslationKey, string>> = {
+  "externalAgents.receipt.approvalsValue":
+    "Pediu {asked} · permitidos {allowed} · negados {denied}",
+  "externalAgents.receipt.tokensLabel": "Tokens",
+  "externalAgents.receipt.tokenInput": "entrada",
+  "externalAgents.receipt.tokenOutput": "saída",
+  "externalAgents.receipt.tokenCachedRead": "leitura de cache",
+  "externalAgents.receipt.tokenCachedWrite": "escrita de cache",
+  "externalAgents.receipt.tokenThought": "raciocínio",
+  "externalAgents.receipt.tokenTotal": "total",
+  "externalAgents.receipt.turnCost": "Custo deste turno",
+  "externalAgents.receipt.sessionCostLabel": "Custo da sessão até agora",
+  "externalAgents.receipt.context": "Contexto usado",
+  "externalAgents.receipt.plan2": "Plano",
+  "externalAgents.receipt.thoughts": "Raciocínio",
+  "externalAgents.receipt.toolOutput": "Saída da etapa",
+  "externalAgents.receipt.locations": "Caminhos envolvidos",
+  "externalAgents.receipt.billing": "Cobrado na sua conta {name}",
+  "externalAgents.receipt.plan": "Plano do {name}",
+  "errors.agent_unavailable":
+    "Este agente externo não pode iniciar agora: o programa, adaptador ou sandbox está indisponível. Veja a aba Agente no painel deste Bot.",
+  "errors.agent_external_request":
+    "Este agente externo não consegue pedir aprovação a cada ação para um contato autorizado. Escolha um Bot comum ou peça ao dono para iniciá-lo no b4dRoBot.",
+  "errors.agent_group_task_required":
+    "Este turno de grupo não tinha tarefa atribuída. Mencione o agente externo no grupo ou peça ao coordenador para dar a ele uma etapa do plano.",
+  "errors.agent_folder_required":
+    "Escolha primeiro uma pasta de trabalho para este tópico; agentes externos só trabalham nas suas pastas.",
+  "errors.agent_login_required":
+    "Este agente externo não está conectado à conta. Rode o comando de login dele em um terminal (com sua conta ou chave de API) e envie de novo.",
+  "errors.agent_unconfirmed":
+    "No Windows, confirme primeiro que ele pode rodar sem isolamento, na aba Agente do painel deste Bot.",
+  "errors.agent_auth_failed":
+    "O login ou credencial do agente externo não vale mais. Rode o comando de login dele em um terminal (como opencode auth login, codex login, claude /login ou agy) e tente de novo.",
+  "errors.agent_quota":
+    "A cota ou o limite do plano da conta do agente externo acabou. Faça upgrade, adicione crédito ou troque de conta e tente de novo.",
+  "errors.agent_rate_limited":
+    "O agente externo está sendo limitado. Tente mais tarde; este turno não será reenviado sozinho.",
+  "errors.agent_model_unavailable":
+    "O agente externo não consegue usar o modelo escolhido agora. Escolha um disponível nos ajustes dele e tente de novo.",
+  "errors.agent_failed":
+    "O agente externo parou de repente. Você pode enviar de novo; se continuar, confira se ele roda em um terminal.",
+  "errors.agent_steer_unsupported":
+    "Agentes externos não aceitam acréscimos no meio do turno; envie de novo quando terminar.",
+  "errors.adapter_network":
+    "O conector não baixou (npm inacessível). Verifique a rede ou configure um proxy em Proxy de rede nos Ajustes e tente de novo.",
+  "errors.adapter_checksum":
+    "O conector baixado falhou na verificação e foi descartado. Tente de novo.",
+  "errors.adapter_archive":
+    "Não foi possível descompactar o conector baixado e ele foi descartado. Tente de novo.",
+  "errors.adapter_unsupported":
+    "O conector deste agente ainda não suporta o sistema ou o chip deste computador.",
+  "externalAgents.startupNotice": "Aviso de inicialização do {agent}: {text}",
+  "channels.title": "Apps de mensagem",
+  "channels.tab.devices": "Celulares e computadores",
+  "channels.tab.messaging": "Apps de mensagem",
+  "channels.lead":
+    "Fale com o RoBot nos apps de mensagem que você já usa. Envie /switch para trocar de Bot, ou escreva um nome, um espaço e a mensagem para falar com um por uma vez. Aprovações e avisos também chegam lá. Este computador precisa estar ligado.",
+  "channels.subtitle":
+    "Fale com o RoBot e outros Bots pelo Telegram, Feishu / Lark, DingTalk, WeCom, Slack e Discord.",
+  "channels.section.platforms": "Apps de mensagem",
+  "channels.section.platformsConnected": "Apps de mensagem · {count} conectados",
+  "channels.platform.telegram": "Telegram",
+  "channels.platform.feishu": "Feishu / Lark",
+  "channels.platform.dingtalk": "DingTalk",
+  "channels.platform.wecom": "WeCom",
+  "channels.platform.slack": "Slack",
+  "channels.platform.discord": "Discord",
+  "channels.tagline.telegram": "Crie um bot no @BotFather e cole o token",
+  "channels.tagline.feishu": "Cole o ID e o segredo do app e siga o guia de permissões",
+  "channels.tagline.dingtalk": "Cole o AppKey e o AppSecret do app",
+  "channels.tagline.wecom": "Bot inteligente: cole o ID e o segredo",
+  "channels.tagline.slack": "Cole dois tokens; o guia cria o app",
+  "channels.tagline.discord": "Cole o token do bot",
+  "channels.status.off": "Não conectado",
+  "channels.status.connecting": "Conectando",
+  "channels.status.connected": "Conectado",
+  "channels.status.error": "Problema de conexão",
+  "channels.status.ownerLabel": "Dono: {owner}",
+  "channels.status.waitingOwner":
+    "Mande uma mensagem ao RoBot no {platform} para se vincular como dono",
+  "channels.connect": "Conectar",
+  "channels.reconnect": "Reconectar",
+  "channels.disconnect": "Desconectar",
+  "channels.remove": "Remover",
+  "channels.removeConfirm":
+    "Remover a conexão com {platform}? Isso esquece credenciais, pessoas autorizadas e mapeamentos de grupo. Suas conversas no b4dRoBot continuam.",
+  "channels.manage": "Gerenciar",
+  "channels.edit": "Editar",
+  "channels.save": "Salvar",
+  "channels.cancel": "Cancelar",
+  "channels.close": "Fechar",
+  "channels.back": "Voltar",
+  "channels.next": "Próximo",
+  "channels.done": "Concluído",
+  "channels.loading": "Carregando apps de mensagem…",
+  "channels.loadFailed": "Não foi possível carregar os ajustes de apps de mensagem.",
+  "channels.connecting": "Verificando credenciais e conectando…",
+  "channels.connectedSuccess": "Conectado ao {platform}!",
+  "channels.connectedNext":
+    'Abra o {platform} e mande um "oi" ao RoBot. Sua primeira mensagem privada gera um código de pareamento — volte aqui e clique em Permitir para virar o dono.',
+  "channels.openProxy": "Verificar ajustes de proxy",
+  "channels.disclosure.title": "Antes de conectar",
+  "channels.disclosure.body":
+    "O que você diz ao RoBot no {platform}, as respostas e as notificações passam pelos servidores da {company}. O b4dRoBot só trata essas mensagens no seu computador. O RoBot não responde enquanto o computador dorme ou está desligado.",
+  "channels.disclosure.accept": "Entendi, continuar",
+  "channels.company.telegram": "Telegram",
+  "channels.company.feishu": "Feishu / Lark (ByteDance)",
+  "channels.company.dingtalk": "DingTalk (Alibaba)",
+  "channels.company.wecom": "WeCom (Tencent)",
+  "channels.company.slack": "Slack",
+  "channels.company.discord": "Discord",
+  "channels.wizard.title": "Conectar {platform}",
+  "channels.wizard.stepOf": "Passo {current} de {total}",
+  "channels.wizard.credentialsTitle": "Cole as credenciais",
+  "channels.wizard.credentialsNote":
+    "As credenciais ficam só no chaveiro deste computador. Nunca vão para logs nem para modelos.",
+  "channels.wizard.telegram.step1Title": "Crie um bot no Telegram",
+  "channels.wizard.telegram.step1Body":
+    "Abra o Telegram, procure @BotFather, envie /newbot e escolha um nome de exibição (como RoBot) e um usuário que termine em bot.",
+  "channels.wizard.telegram.step2Title": "Opcional: ativar tópicos e modo inline",
+  "channels.wizard.telegram.step2Body":
+    "Se quiser tópicos separados por Bot ou sugestões inline com o usuário do seu robô, ative Inline Mode e Topics no @BotFather. O /switch funciona sem eles.",
+  "channels.wizard.feishu.step1Title": "Crie um app interno no Feishu / Lark",
+  "channels.wizard.feishu.step1Body":
+    "Abra a plataforma aberta do Feishu (ou o Lark Developer Console), crie um app corporativo personalizado e ative a capacidade Bot.",
+  "channels.wizard.feishu.step2Title": "Ative conexão persistente e permissões de mensagem",
+  "channels.wizard.feishu.step2Body":
+    "Em Events & Callbacks, escolha conexão persistente e assine im.message.receive_v1. Conceda permissões de ler/enviar mensagens, de enviar e baixar imagens e arquivos e de obter informação básica de usuário (contact:user.base:readonly, para mostrar nomes), e publique uma versão.",
+  "channels.wizard.feishu.step3Title": "Opcional: adicionar um menu ao bot",
+  "channels.wizard.feishu.step3Body":
+    "Em Bot › Custom menu no console, adicione os três itens abaixo com seus Event Keys. Assine o evento de menu (application.bot.menu_v6) em Events & Callbacks e publique nova versão. Sem menu, dá para enviar “switch”, “back to RoBot” ou “commands”.",
+  "channels.wizard.feishu.menuSwitch": "Trocar de Bot",
+  "channels.wizard.feishu.menuPi": "Voltar ao RoBot",
+  "channels.wizard.feishu.menuHelp": "Comandos",
+  "channels.wizard.dingtalk.step1Title": "Crie um app corporativo no DingTalk",
+  "channels.wizard.dingtalk.step1Body":
+    "Abra a plataforma aberta do DingTalk, crie um app interno, adicione a capacidade Bot e selecione o modo Stream.",
+  "channels.wizard.dingtalk.step2Title": "Copie o AppKey e o AppSecret",
+  "channels.wizard.dingtalk.step2Body":
+    "Credentials & Basic Info mostra três valores: AgentId, AppKey e AppSecret. Copie só o AppKey e o AppSecret (Client ID e Client Secret nas páginas novas); o AgentId não é preciso. Depois publique o app.",
+  "channels.wizard.wecom.step1Title": "Crie um bot inteligente no WeCom",
+  "channels.wizard.wecom.step1Body":
+    "Abra o console de administração do WeCom, vá em Smart Bots, crie um bot e ative o modo de conexão persistente.",
+  "channels.wizard.wecom.step2Title": "Copie o Bot ID e o Secret",
+  "channels.wizard.wecom.step2Body":
+    "Copie o Bot ID e o Secret na página de detalhes. Só um computador pode se conectar a um bot por vez.",
+  "channels.wizard.slack.step1Title": "Crie um app do Slack com Socket Mode",
+  "channels.wizard.slack.step1Body":
+    "Abra api.slack.com/apps, crie um app, ative o Socket Mode e gere um App-Level Token (xapp-...) com connections:write.",
+  "channels.wizard.slack.step2Title": "Conceda permissões e instale no workspace",
+  "channels.wizard.slack.step2Body":
+    '① Em OAuth & Permissions › Bot Token Scopes adicione chat:write, im:history, app_mentions:read, files:read, files:write, users:read e commands; ② em Event Subscriptions ligue Enable Events e adicione os eventos message.im e app_mention (sem message.im, DMs não chegam); ③ em App Home marque "Allow users to send Slash commands and messages from the messages tab"; ④ em Slash Commands crie /robot e ligue Interactivity em Interactivity & Shortcuts. O Slack trata mensagens que começam com / como comandos dele, então escolha comandos com /pi. Depois instale o app (reinstale se mudar escopos ou eventos) e copie o Bot User OAuth Token (xoxb-...).',
+  "channels.wizard.discord.step1Title": "Crie um app no Discord Developer Portal",
+  "channels.wizard.discord.step1Body":
+    "Abra discord.com/developers/applications, crie um app, ligue Message Content Intent na página Bot e copie o Bot Token.",
+  "channels.wizard.discord.step2Title": "Convide o bot para seu servidor",
+  "channels.wizard.discord.step2Body":
+    "No OAuth2 URL Generator, selecione bot e applications.commands com permissões de mensagem, e abra o link para adicionar o bot.",
+  "channels.field.telegramToken": "Bot Token",
+  "channels.field.telegramTokenPlaceholder": "ex.: 123456:ABC-DEF...",
+  "channels.field.feishuAppId": "App ID",
+  "channels.field.feishuAppSecret": "App Secret",
+  "channels.field.feishuLark": "Usar o Lark internacional",
+  "channels.field.dingtalkClientId": "AppKey (Client ID)",
+  "channels.field.dingtalkClientSecret": "AppSecret (Client Secret)",
+  "channels.field.wecomBotId": "Bot ID",
+  "channels.field.wecomSecret": "Secret",
+  "channels.field.slackBotToken": "Bot Token (xoxb-)",
+  "channels.field.slackAppToken": "App-Level Token (xapp-)",
+  "channels.field.discordToken": "Bot Token",
+  "channels.failure.credentials_invalid":
+    "O ID ou o segredo está errado. Copie de novo no console da plataforma.",
+  "channels.failure.permission_missing":
+    "Falta uma permissão ao bot. Ative no console como o guia mostra e tente de novo.",
+  "channels.failure.app_not_published":
+    "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
+  "channels.failure.network_unreachable":
+    "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
+  "channels.failure.rate_limited":
+    "O {platform} está limitando a velocidade de envio. Normaliza sozinho.",
+  "channels.failure.taken_by_other_computer":
+    "Outro computador está conectado a este bot. Só um por vez.",
+  "channels.failure.session_expired": "A sessão expirou. Reconecte para continuar.",
+  "channels.failure.platform_unavailable":
+    "O {platform} está temporariamente indisponível. O b4dRoBot tenta de novo sozinho.",
+  "channels.failure.unsupported": "O adaptador do {platform} ainda não está ativado nesta versão.",
+  "channels.failure.secrets_unavailable":
+    "Não foi possível ler o chaveiro do sistema. Desbloqueie e tente de novo.",
   "channels.failure.internal": "Algo deu errado na conexão. Tente de novo.",
   "channels.retry": "Tentar de novo",
   "channels.pairing.title": "Esperando você",
@@ -783,190 +970,4 @@ export const part06: Partial<Record<TranslationKey, string>> = {
   "routines.connection.blocked.ask":
     '{name} está em "Perguntar antes de cada operação", então a rotina não verifica sozinha. Mude a confirmação nos detalhes da conexão.',
   "routines.connection.blocked.not_running": "{name} não está rodando. Ative em Conexões antes.",
-  "routines.connection.blocked.permission": "As permissões deste Bot estão em nunca usar conexões.",
-  "routines.connection.blocked.no_read":
-    "Todas as ferramentas de {name} ainda contam como escrita, então a rotina não verifica sozinha. Abra em Conexões e marque as de leitura como somente leitura.",
-  "routines.connection.none": "Traga uma em Conexões antes",
-  "routines.connection.unavailable": "Este Bot não pode usar esta conexão agora. Veja em Conexões.",
-  "routines.connection.missing":
-    "A conexão escolhida antes não está mais disponível. Escolha de novo.",
-  "routines.check.github.assigned_issues": "Issues atribuídas a mim",
-  "routines.check.github.pr_comments": "Comentários novos nos meus PRs",
-  "routines.calendar": "Agenda",
-  "routines.calendar.when": "Quando",
-  "routines.calendar.event.before_start": "Antes de um evento começar",
-  "routines.calendar.event.new_event": "Quando surgir um evento novo",
-  "routines.triggerMessage.started": "Rotina iniciada ({reason})",
-  "routines.triggerMessage.connection": "{count} novidades em {connector} ({check})",
-  "routines.triggerMessage.calendarStart": "{count} evento(s) começando em breve: {titles}",
-  "routines.triggerMessage.calendarNew": "{count} evento(s) novos na agenda: {titles}",
-  "routines.triggerMessage.folder": "{count} mudança(s) na pasta: {names}",
-  "routines.triggerMessage.github": "{count} evento(s) novos do GitHub em {repository}",
-  "routines.triggerMessage.more": "{shown} e {count} no total",
-  "routines.triggerMessage.separator": ",",
-  "routines.calendar.minutesBefore": "Minutos antes",
-  "routines.calendar.beforeSummary": "{minutes} min antes dos eventos",
-  "routines.calendar.scope": "Agendas",
-  "routines.calendar.all": "Todas as agendas",
-  "routines.calendar.count": "{count} agendas",
-  "routines.calendar.choose": "Escolher agendas…",
-  "routines.calendar.hint":
-    "Verificar a agenda não usa o modelo; eventos de dia inteiro não têm lembrete.",
-  "routines.calendar.needConnection": "Conecte a agenda local antes.",
-  "routines.calendar.needConnectionNote": "Agenda: conecte a agenda local em Conexões antes.",
-  "routines.ledger.input.connection": "{count} itens novos na conexão",
-  "routines.ledger.input.calendar": "{count} eventos na agenda",
-  "routines.scopeSubmit": "Enviar formulários (site)",
-  "routines.powerLine": "Energia: {supply}. {lid}",
-  "tray.routinesPause": "Pausar rotinas",
-  "tray.routinesPauseHour": "1 hora",
-  "tray.routinesPauseMorning": "Até amanhã de manhã",
-  "tray.routinesPauseIndefinite": "Até eu retomar",
-  "tray.routinesPausedUntil": "Rotinas pausadas até {time} · Retomar",
-  "tray.routinesPaused": "Rotinas pausadas · até você retomar · Retomar",
-  "tray.routinesResume": "Retomar todas as rotinas",
-  "runtime.drainFailedBot":
-    "Uma sessão não parou, então este Bot continuará aparecendo como ocupado. Reinicie o b4dRoBot para continuar.",
-  "runtime.drainFailedGlobal": "Uma sessão não parou. Reinicie o b4dRoBot antes de continuar.",
-  "runtime.auditDrainFailed": "Falha ao encerrar a sessão; é preciso reiniciar",
-  "runtime.forceRelease": "Forçar liberação",
-  "runtime.forceReleaseConfirm":
-    "Isto para a sessão em andamento, então a saída incompleta pode se perder. Se ainda assim não parar, nada é liberado e só reiniciar resolve.",
-  "runtime.forceReleaseFailed": "A sessão ainda não parou. Reinicie o b4dRoBot.",
-  "runtime.auditForceRequested": "Liberação forçada pedida",
-  "runtime.auditForceReleased": "Liberação forçada: liberada",
-  "runtime.auditForceRefused": "Liberação forçada recusada: ainda rodando",
-  "runtime.commandsPausedRetrying":
-    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou e está verificando sozinho. Voltam quando for confirmado.",
-  "runtime.commandsPausedStuck":
-    "Comandos pausados: o b4dRoBot não conseguiu confirmar que o comando anterior parou. Verifique de novo ou reinicie o b4dRoBot se não adiantar.",
-  "runtime.commandsRecheck": "Verificar de novo",
-  "runtime.commandsStillPaused":
-    "Ainda sem confirmação, então os comandos continuam pausados. Reinicie o b4dRoBot.",
-  "runtime.auditCommandsPaused": "Comandos pausados: parada do comando anterior não confirmada",
-  "runtime.auditCommandsStuck":
-    "Comandos ainda pausados: a verificação automática não confirmou; verifique de novo ou reinicie",
-  "runtime.auditCommandsRecovered": "Parada do comando anterior confirmada; comandos retomados",
-  "runtime.commandCleanupUnconfirmed":
-    "O b4dRoBot não conseguiu confirmar que um comando parou. Você ainda pode rodar outros.",
-  "runtime.auditCommandCleanupConfirmed": "Parada do comando confirmada",
-  "runtime.continuationPrompt": "Alguns acompanhamentos automáticos não terminaram. Continuar?",
-  "runtime.continuationResume": "Continuar",
-  "runtime.continuationDiscard": "Descartar",
-  "runtime.continuationDropped":
-    "{count} não continuaram: a origem, o plano, as permissões ou o limite de rodadas mudaram.",
-  "runtime.continuationKept": "{count} esperam sua resposta ou uma revisão, então não continuaram.",
-  "runtime.continuationBusy":
-    "Este tópico está respondendo. Escolha Continuar de novo quando terminar.",
-  "runtime.continuationFailed": "Não foi possível continuar. Tente em instantes.",
-  "runtime.auditContinuationResumed": "Acompanhamento após reiniciar: continuado",
-  "runtime.auditContinuationDiscarded": "Acompanhamento após reiniciar: descartado",
-  "runtime.auditContinuationDropped":
-    "Acompanhamento após reiniciar: não vale mais, não continuado",
-  "runtime.auditContinuationKept": "Acompanhamento após reiniciar: ainda pausado, não continuado",
-  "runtime.continuationStopped.round_limit":
-    "Acompanhamento automático parou: limite de 32 rodadas",
-  "runtime.continuationStopped.no_progress":
-    "Acompanhamento automático parou: duas rodadas seguidas sem avanço",
-  "runtime.continuationStopped.authority_narrowed":
-    "Acompanhamento automático parou: a origem ou as permissões mudaram",
-  "runtime.continuationStopped.restart_dropped":
-    "O acompanhamento de antes do reinício não continuou: as coisas mudaram",
-  "runtime.attachmentDeliveryMissing": "Nenhum arquivo ou captura foi de fato enviado neste turno.",
-  "runtime.groupVerification.choose_reviewer":
-    "Esperando o coordenador designar outro membro para revisar os resultados de forma independente.",
-  "runtime.groupVerification.direct_completion":
-    "Você escolheu que o coordenador termine o trabalho direto, então nenhuma revisão independente foi agendada.",
-  "runtime.groupVerification.paused":
-    "O grupo está pausado. A revisão independente continua pendente.",
-  "runtime.groupVerification.round_limit":
-    "O grupo atingiu o limite de rodadas automáticas antes de a revisão independente começar.",
-  "runtime.groupVerification.unavailable":
-    "A revisão independente não pôde começar. Confira os membros, as permissões e o orçamento do grupo.",
-  "audit.permissions.updated": "Permissões globais atualizadas",
-  "network.title": "Proxy de rede",
-  "network.enabled": "Usar proxy",
-  "network.note":
-    "Só este proxy é usado; o do sistema nunca é usado sozinho. O proxy pode ver quais domínios os Bots visitam.",
-  "network.systemSuggested":
-    "Preenchido com o proxy que este computador usa. Só vale depois que você ativar Usar proxy.",
-  "network.address": "Proxy HTTP(S)",
-  "network.placeholder": "http://127.0.0.1:7890",
-  "network.savedAccount": "Conta salva",
-  "network.clearAccount": "Remover conta salva",
-  "network.saved": "Ajustes de proxy salvos",
-  "network.test": "Testar conexão",
-  "network.socks": "SOCKS ainda não é suportado; informe o endereço de um proxy HTTP",
-  "network.invalid": "Informe um endereço de proxy HTTP(S) válido, sem caminho, query ou fragmento",
-  "network.connected": "Conexão bem-sucedida",
-  "network.proxy_auth_failed": "O proxy recusou a conta ou a senha. Atualize a conta salva.",
-  "errors.proxy_auth_failed":
-    "O proxy ({address}) recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
-  "network.disabled": "Ative o proxy primeiro",
-  "network.proxy_unavailable":
-    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
-  "network.destination_unavailable":
-    "O proxy está configurado, mas o site de teste está inacessível. Verifique a rede de saída do proxy.",
-  "network.timeout": "O teste de conexão expirou",
-  "network.credentials_unavailable":
-    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
-  "errors.proxy_credentials_unavailable":
-    "Não foi possível descriptografar as credenciais do proxy. Desbloqueie o chaveiro do sistema ou remova a conta salva.",
-  "network.unknown": "o endereço salvo",
-  "errors.proxy_unavailable":
-    "Não é possível conectar ao seu proxy ({address}); veja se o programa de proxy está rodando.",
-  "errors.proxy_unavailable_no_address":
-    "Não é possível conectar ao seu proxy. Veja se o programa de proxy está rodando.",
-  "errors.proxy_auth_failed_no_address":
-    "O proxy recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
-  "errors.proxy_unsupported":
-    "Não dá para garantir que esta conexão use o seu proxy, então nada foi enviado (só acontece com Amazon Bedrock ou Google Vertex AI). Troque este Bot para o modelo de outro provedor, ou desligue o proxy em Ajustes → Geral → Proxy de rede.",
-  "audit.describe.proxy": "Ajustes de proxy mudaram",
-  "audit.proxy.enabled": "Proxy de rede ativado",
-  "audit.proxy.disabled": "Proxy de rede desativado",
-  "audit.proxy.updated": "Proxy de rede atualizado",
-  "group.plan.stop.cost": "Limite de custo atingido",
-  "group.plan.stop.requests": "Limite de pedidos atingido",
-  "group.plan.stop.time": "Limite de tempo de execução atingido",
-  "group.plan.stop.rounds": "Limite de rodadas do grupo atingido",
-  "group.plan.stop.progress": "Sem avanço novo",
-  "group.plan.stop.replans": "Limite de replanejamento atingido",
-  "group.plan.stop.other": "A execução precisa de revisão",
-  "group.pastBudgetStops":
-    "Este ciclo tem {count} registros de parada por orçamento; veja o cartão do plano para o estado atual.",
-  "group.plan.modifyInChat": "Abrir o grupo para mudar o plano",
-  "group.plan.modifyInChatHint":
-    "Mudanças precisam ser enviadas no grupo. Abra o cartão do plano na conversa original.",
-  "group.archive": "Arquivar",
-  "group.archived": "Grupos arquivados",
-  "group.archiveHint":
-    "Arquivar para as tarefas do grupo e mantém conversas e arquivos. Dá para restaurar em Arquivados, no fim da barra lateral. Arquivar este grupo?",
-  "group.restore": "Restaurar grupo",
-  "group.archiveRowNote":
-    "Para as tarefas do grupo e mantém conversas e arquivos; restaure em Arquivados na barra lateral.",
-  "group.archivedEmpty": "Nenhum grupo arquivado",
-  "group.restoredPaused": "Restaurado e pausado. Revise membros e permissões antes de continuar.",
-  "group.plan.limit.auditReached": "Envio do plano parado; esperando a escolha do usuário",
-  "group.plan.limit.auditExtend": "O usuário permitiu mais um envio de plano",
-  "group.plan.limit.auditSolo": "O usuário escolheu que o coordenador execute sozinho",
-  "group.plan.limit.auditEnd": "O usuário encerrou esta rodada de planejamento",
-  "group.plan.limit.question": "Não foi possível enviar o plano. Escolha o que acontece agora.",
-  "group.plan.limit.extend": "Ampliar o limite e tentar de novo",
-  "group.plan.limit.extendHint":
-    "Mais um envio de plano com o mesmo orçamento; se falhar de novo, este cartão volta",
-  "group.plan.limit.solo": "Pular o plano; o coordenador faz",
-  "group.plan.limit.soloHint":
-    "Fecha este cartão: o coordenador executa e responde direto, com as permissões e o orçamento atuais",
-  "group.plan.limit.end": "Encerrar esta rodada",
-  "group.plan.limit.endHint":
-    "Fecha este cartão e para esta rodada; envie uma nova mensagem para recomeçar",
-  "group.plan.inputFailure":
-    "A entrada “{name}” é obrigatória; local esperado: {expected}; entradas fornecidas: {found}. Coloque as fontes no local esperado ou anexe-as a este pedido e reenvie.",
-  "group.plan.noInputs": "nenhuma entrada correspondente",
-  "group.plan.startFailure.inputs":
-    "O plano não começou: as entradas do método não batem, estão vazias ou não podem ser lidas.",
-  "group.plan.startFailure.cancelled":
-    "O início foi cancelado ou expirou; o plano não foi admitido.",
-  "group.plan.startFailure.method":
-    "O plano não começou: o método de um responsável está indisponível. Confira e reenvie.",
 };

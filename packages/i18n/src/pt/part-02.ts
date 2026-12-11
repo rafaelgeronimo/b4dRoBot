@@ -1,6 +1,46 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "models.removeConfirm":
+    "Apagar a configuração de {provider}? Os modelos dele ficam indisponíveis até você configurar de novo.",
+  "models.keyInvalid":
+    "A chave não pode ser vazia, ter quebras de linha ou espaços nas pontas, nem começar com !.",
+  "models.secretStoreTimeout":
+    "O sistema pode estar pedindo para definir ou desbloquear a senha do chaveiro. Depois, clique em Tentar de novo.",
+  "models.secretStoreTemporary":
+    "O cofre de chaves do sistema está temporariamente indisponível. Tente em instantes.",
+  "models.noSecretStore":
+    "Este computador não tem cofre de segredos do sistema. Chaves de API não podem ser salvas com segurança.",
+  "models.cloudSoon": "Credenciais de nuvem serão suportadas em uma versão futura.",
+  "models.custom.add": "Adicionar provedor personalizado",
+  "models.custom.name": "Nome",
+  "models.custom.namePlaceholder": "Por exemplo: Ollama local",
+  "models.custom.baseUrl": "URL base",
+  "models.custom.baseUrlHint":
+    "Informe a URL do serviço e escolha uma API. OpenAI acrescenta /v1, a menos que o caminho já tenha uma versão ou termine em /openapi. Google acrescenta /v1beta; uma versão final existente é mantida. Anthropic acrescenta /v1 e só suporta essa versão.",
+  "models.custom.api": "Formato da API",
+  "models.custom.api.openai-completions": "OpenAI Chat Completions",
+  "models.custom.api.openai-responses": "OpenAI Responses",
+  "models.custom.api.anthropic-messages": "Anthropic Messages",
+  "models.custom.api.google-generative-ai": "Google Generative AI",
+  "models.custom.key": "Chave de API (opcional para modelos locais)",
+  "models.custom.headers": "Cabeçalhos personalizados",
+  "models.custom.addHeader": "Adicionar cabeçalho",
+  "models.custom.headerName": "Nome do cabeçalho",
+  "models.custom.headerValue": "Valor do cabeçalho",
+  "models.custom.fetchModels": "Buscar modelos",
+  "models.custom.fetchingModels": "Buscando modelos…",
+  "models.custom.noModels": "Nenhum modelo encontrado. Você pode adicionar um manualmente.",
+  "models.custom.fetchError": "Não foi possível buscar modelos. Confira a URL e a conexão.",
+  "models.custom.addModel": "Adicionar modelo manualmente",
+  "models.custom.modelId": "ID do modelo",
+  "models.custom.contextWindow": "Janela de contexto (tokens)",
+  "models.custom.modelName": "Nome de exibição do modelo",
+  "models.custom.selectModels": "Selecionar modelos",
+  "models.custom.maxTokens": "Máximo de tokens de saída",
+  "models.custom.inferred": "Detectado automaticamente de {source}",
+  "models.custom.manual": "Ajustes manuais",
+  "models.custom.provider": "Salvo a partir do retorno do provedor",
   "models.custom.family": "Deduzido da família de modelos {family}; você pode editar.",
   "models.custom.unrecognized": "Não reconhecido; usando padrões. Você pode editar manualmente.",
   "models.custom.resetCapabilities": "Voltar à detecção automática",
@@ -467,6 +507,13 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "office.warning.externalLinks": "Links externos e recursos remotos não foram carregados.",
   "office.warning.formulas": "As fórmulas mostram resultados em cache e não foram recalculadas.",
   "office.warning.fields": "Os campos do documento não foram recalculados.",
+  "tool.office_inspect": "Inspecionar estrutura do documento",
+  "tool.office_read": "Ler conteúdo do documento",
+  "tool.office_create": "Criar documento de escritório",
+  "tool.office_edit": "Editar documento de escritório",
+  "tool.office_preview": "Pré-visualizar conteúdo do documento",
+  "tool.office_render": "Renderizar páginas do documento",
+  "tool.office_validate": "Validar documento de escritório",
   "office.render.summary":
     "{pages} páginas renderizadas e verificadas; {issues} problemas encontrados.",
   "office.render.page": "Página {page}",
@@ -501,6 +548,8 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "office.render.issue.small_text": "O menor texto do corpo é cerca de {count} pt",
   "office.render.issue.missing_picture": "{count} referências de imagem não resolvidas",
   "office.render.issue.layout_check_incomplete": "Parte do layout não pôde ser verificada",
+  "tool.office_capabilities": "Ver capacidades de escritório",
+  "tool.office_convert": "Converter documento de escritório",
   "office.changed": "O arquivo mudou. Atualize a prévia para ver a nova versão.",
   "office.preview": "Prévia do B4dRoBot",
   "office.open": "Aberto",
@@ -906,61 +955,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connectors.preset.calendar": "Agenda local",
   "connectors.preset.contacts": "Contatos locais",
   "connectors.preset.custom": "MCP personalizado",
-  "connectors.unwired": "Conexão nativa não ligada; indisponível",
-  "connectors.customNote": "Cole a configuração MCP / mcpServers / plugin.json",
-  "connectors.sharedCredentialNote":
-    "Esta conexão usa um token compartilhado. Substituir o valor em Tokens de acesso atualiza todas as conexões que o usam.",
-  "connectors.privateCredentialsNote":
-    "Abra Ajustes avançados para trocar os tokens desta conexão um a um.",
-  "connectors.secretSettingsRequired":
-    "Esta conexão usa um token compartilhado. Abra Tokens de acesso para trocar; o novo valor atualiza todas as conexões que o usam.",
-  "connectors.openAccessTokens": "Abrir Tokens de acesso",
-  "connectors.openAccessTokenNamed": "Atualize {name} em Tokens de acesso",
-  "connectors.scopeNote":
-    "Ferramentas ativas funcionam em conversas, subtarefas e rotinas com as permissões de origem. No modo Plano só ferramentas de leitura. Escritas usam rascunhos de envio; sua identidade sempre exige confirmação.",
-  "connectors.json": "Colar configuração MCP",
-  "connectors.jsonNote":
-    "Escolha uma pasta de pacote, um ZIP ou um arquivo de configuração MCP, ou cole uma configuração de até 1 MB. Você revisa cada parte antes de instalar.",
-  "connectors.preview": "Pré-visualizar",
-  "connectors.reading": "Lendo…",
-  "connectors.importOnly": "Só importar",
-  "connectors.importEnable": "Importar e ativar",
-  "connectors.importProgress": "Copiando arquivos {files}/{total}",
-  "connectors.importNote":
-    "Só importar não inicia, conecta nem autoriza. Importar e ativar começa a conectar; depois, ative as ferramentas explicitamente e confirme nos detalhes quais são somente leitura.",
-  "connectors.nothingToImport":
-    "Este pacote não tem habilidades, servidores MCP nem comandos para importar.",
-  "connectors.expired": "A prévia expirou. Cole a configuração de novo para criar outra.",
-  "connectors.expires": "A prévia expira às {time}",
-  "connectors.newPreview": "Digitar novo JSON",
-  "connectors.source.json": "JSON",
-  "connectors.source.builtin": "Nativo",
-  "connectors.source.directory": "Pasta do plugin",
-  "connectors.source": "Origem: {source} · Versão: {version}",
-  "connectors.previewSource": "Prévia da importação · {count} servidores",
-  "connectors.previewConnections": "Adicionar {count} conexões",
-  "connectors.previewToolsUnknown": "A contagem de ferramentas aparece depois de conectar.",
-  "connectors.previewSkills": "Adicionar {count} habilidades a:",
-  "connectors.skillTargets": "Escolher Bots ou grupos",
-  "connectors.skillTargetRequired":
-    "Escolha quem fica com as habilidades. Sem escolha, só as conexões são importadas.",
-  "connectors.skillOnlyTargetRequired":
-    "Escolha antes um Bot ou grupo acima para estas habilidades.",
-  "connectors.skillsPartial":
-    "A importação foi salva, mas algumas habilidades não puderam ser copiadas. As cópias feitas são mantidas. Tente de novo para copiar o resto.",
-  "connectors.pendingSkillImports":
-    "{count} extensões importadas têm habilidades esperando atribuição",
-  "connectors.unassignedSkills": "{count} habilidades ainda sem atribuição",
-  "connectors.skillCount": "{count} habilidades",
-  "connectors.skillUpdates":
-    "{count} habilidades têm atualização: o Bot ou grupo já tem uma cópia de importação anterior, que foi mantida como estava; nenhuma segunda cópia foi feita.",
-  "connectors.assignSkills": "Atribuir",
-  "connectors.connectionToolCount": "{tools} ferramentas",
-  "connectors.previewComponents":
-    "Componentes do plugin · {count} itens ({skills} habilidades/comandos)",
-  "connectors.componentImport": "Será importado",
-  "connectors.componentUnsupported": "Sem suporte",
-  "connectors.generatedSecret":
-    "Salvo no cofre criptografado do b4dRoBot na instalação; nunca é mostrado.",
-  "connectors.generatedSetting": "Salvo como ajuste comum do b4dRoBot na instalação.",
 };
