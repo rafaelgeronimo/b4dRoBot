@@ -1,6 +1,21 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "channels.disconnect": "Desconectar",
+  "channels.remove": "Remover",
+  "channels.manage": "Gerenciar",
+  "channels.edit": "Editar",
+  "channels.save": "Salvar",
+  "channels.cancel": "Cancelar",
+  "channels.close": "Fechar",
+  "channels.back": "Voltar",
+  "channels.next": "Próximo",
+  "channels.done": "Concluído",
+  "channels.wizard.feishu.menuHelp": "Comandos",
+  "channels.retry": "Tentar de novo",
+  "channels.pairing.title": "Esperando você",
+  "channels.pairing.approve": "Permitir",
+  "channels.people.allowedAll": "Todos os Bots e grupos",
   "channels.notify.sendTo": "Enviar para",
   "channels.notify.quietOff": "Desligado",
   "channels.privacy.title": "Detalhes de privacidade",
@@ -57,6 +72,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "routines.pausedIndefinitely": "Pausadas · até você retomar",
   "routines.status.scheduled": "Na fila",
   "routines.status.running": "Executando",
+  "routines.status.waiting": "Esperando você",
   "routines.status.done": "Concluído",
   "routines.status.failed": "Falhou",
   "routines.status.cancelled": "Parado",
@@ -161,19 +177,163 @@ export const part02: Partial<Record<TranslationKey, string>> = {
     "O proxy recusou a conta ou a senha. Atualize a conta nos ajustes de Proxy de rede.",
   "errors.proxy_unsupported":
     "Não dá para garantir que esta conexão use o seu proxy, então nada foi enviado (só acontece com Amazon Bedrock ou Google Vertex AI). Troque este Bot para o modelo de outro provedor, ou desligue o proxy em Ajustes → Geral → Proxy de rede.",
+  "group.plan.stop.cost": "Limite de custo atingido",
+  "group.plan.stop.requests": "Limite de pedidos atingido",
+  "group.plan.stop.time": "Limite de tempo de execução atingido",
+  "group.plan.stop.rounds": "Limite de rodadas do grupo atingido",
+  "group.plan.stop.progress": "Sem avanço novo",
+  "group.plan.stop.replans": "Limite de replanejamento atingido",
+  "group.plan.stop.other": "A execução precisa de revisão",
+  "group.pastBudgetStops":
+    "Este ciclo tem {count} registros de parada por orçamento; veja o cartão do plano para o estado atual.",
+  "group.plan.modifyInChat": "Abrir o grupo para mudar o plano",
+  "group.plan.modifyInChatHint":
+    "Mudanças precisam ser enviadas no grupo. Abra o cartão do plano na conversa original.",
   "group.archive": "Arquivar",
+  "group.archived": "Grupos arquivados",
+  "group.archiveHint":
+    "Arquivar para as tarefas do grupo e mantém conversas e arquivos. Dá para restaurar em Arquivados, no fim da barra lateral. Arquivar este grupo?",
+  "group.restore": "Restaurar grupo",
+  "group.archiveRowNote":
+    "Para as tarefas do grupo e mantém conversas e arquivos; restaure em Arquivados na barra lateral.",
+  "group.archivedEmpty": "Nenhum grupo arquivado",
+  "group.restoredPaused": "Restaurado e pausado. Revise membros e permissões antes de continuar.",
+  "group.plan.limit.auditReached": "Envio do plano parado; esperando a escolha do usuário",
+  "group.plan.limit.auditExtend": "O usuário permitiu mais um envio de plano",
+  "group.plan.limit.auditSolo": "O usuário escolheu que o coordenador execute sozinho",
+  "group.plan.limit.auditEnd": "O usuário encerrou esta rodada de planejamento",
+  "group.plan.limit.question": "Não foi possível enviar o plano. Escolha o que acontece agora.",
+  "group.plan.limit.extend": "Ampliar o limite e tentar de novo",
+  "group.plan.limit.extendHint":
+    "Mais um envio de plano com o mesmo orçamento; se falhar de novo, este cartão volta",
+  "group.plan.limit.solo": "Pular o plano; o coordenador faz",
+  "group.plan.limit.soloHint":
+    "Fecha este cartão: o coordenador executa e responde direto, com as permissões e o orçamento atuais",
+  "group.plan.limit.end": "Encerrar esta rodada",
+  "group.plan.limit.endHint":
+    "Fecha este cartão e para esta rodada; envie uma nova mensagem para recomeçar",
+  "group.plan.inputFailure":
+    "A entrada “{name}” é obrigatória; local esperado: {expected}; entradas fornecidas: {found}. Coloque as fontes no local esperado ou anexe-as a este pedido e reenvie.",
+  "group.plan.noInputs": "nenhuma entrada correspondente",
+  "group.plan.startFailure.inputs":
+    "O plano não começou: as entradas do método não batem, estão vazias ou não podem ser lidas.",
+  "group.plan.startFailure.cancelled":
+    "O início foi cancelado ou expirou; o plano não foi admitido.",
+  "group.plan.startFailure.method":
+    "O plano não começou: o método de um responsável está indisponível. Confira e reenvie.",
+  "group.plan.startFailure.conditions":
+    "O plano não foi admitido. Confira membros, pastas, modo de execução e orçamento antes de reenviar.",
+  "group.plan.title": "Plano de execução",
+  "group.plan.estimate": "Custo estimado US$ {cost}",
+  "group.plan.depends": "Depende de: {steps}",
+  "group.plan.droppedDeps":
+    "Removidas {count} dependências desnecessárias; estas etapas agora podem rodar ao mesmo tempo.",
+  "group.plan.parallel": "Em paralelo: {steps}",
+  "group.plan.outputs": "Entregáveis: {files}",
+  "group.plan.outputFolder": "Pasta de saída: {folder}",
+  "group.plan.outputFolderLabel": "Saídas: {label}",
+  "group.plan.openOutputFolder": "Abrir pasta",
+  "group.plan.outputFolderPending": "Criada quando a primeira etapa entregar",
+  "group.budgetSettings": "Ajustar orçamento do grupo",
+  "group.budgetLimited": "Colaboração do grupo parada. Os arquivos concluídos são mantidos.",
+  "group.plan.pathsRelative":
+    "Os caminhos de entrega foram tornados relativos à pasta de artefatos.",
+  "group.plan.start": "Iniciar",
+  "group.plan.startRelaxed": "Iniciar mesmo assim",
+  "group.plan.dispositionReason": "Motivo do coordenador: {reason}",
+  "group.plan.relaxedWarning":
+    "Este replanejamento muda estes requisitos de entrega ou aceite. Revise cada mudança:",
+  "group.plan.relaxed.method": "Método removido ou alterado",
+  "group.plan.relaxed.check": "Aceite removido ou afrouxado",
+  "group.plan.relaxed.output": "Requisitos de entrega removidos ou afrouxados",
+  "group.plan.costPending": "{count} pedidos esperando acerto",
+  "group.plan.checkStart": "Verificar resultado do início",
+  "group.plan.modify": "Modificar",
+  "group.plan.modifyHint":
+    "Este plano está parado. Descreva as mudanças e peça ao coordenador para replanejar.",
+  "group.plan.sendChanges": "Enviar mudanças",
+  "group.plan.failed":
+    "Ação não confirmada. Atualize e veja o estado. Iniciar exige um motor disponível e grupo, tópico e orçamento sem mudanças.",
+  "group.plan.history": "Histórico de planos do grupo",
+  "group.plan.historyTruncated":
+    "Mostrando só os {count} registros de plano mais recentes. Os anteriores não aparecem.",
+  "group.plan.status.pending": "Esperando você",
+  "group.plan.status.ready": "Validado · não iniciado",
+  "group.plan.status.starting": "Verificando admissão",
+  "group.plan.status.started": "Registrado para execução",
+  "group.plan.status.modify": "Esperando mudanças",
+  "group.plan.check.exists": "Arquivo existe",
+  "group.plan.check.sections": "Seções obrigatórias",
+  "group.plan.check.citations": "Tem citações",
+  "group.plan.check.manual": "Revisão manual",
+  "group.plan.check.minCitations": "Mínimo de citações",
+  "group.plan.check.sectionsSourced": "Fontes em cada seção",
+  "group.plan.check.tableColumns": "Colunas obrigatórias da tabela",
+  "group.plan.check.hasChart": "Tem um gráfico",
+  "group.plan.check.fileNaming": "Pasta do tópico e nome de arquivo com data completa",
+  "group.plan.check.gbt7714": "Elementos de referência acadêmica",
+  "group.plan.check.verdict": "Veredito do relatório",
+  "group.plan.verdict.pass": "APROVADO",
+  "group.plan.verdict.repaired": "Corrigido, nova verificação aprovada ({step})",
+  "group.plan.verdict.skipped": "Pulado por você ({step})",
+  "group.plan.verdict.accepted": "REPROVADO, aceito assim por você ({step})",
+  "group.plan.choice.title": "Sua escolha",
+  "group.plan.choice.replanLimit":
+    "Não há mais replanejamentos; etapas e entregas concluídas são mantidas. Continue com as etapas restantes sem replanejar, ou encerre este plano e comece outro.",
+  "group.plan.choice.replanLimitVerdicts":
+    "Se continuar com as etapas restantes, os vereditos REPROVADO de {steps} ficam como estão.",
   "group.plan.choice.continue": "Continuar com as etapas restantes",
   "group.plan.choice.newPlan": "Começar um novo plano",
+  "group.plan.choice.newPlanDone":
+    "Este plano terminou e as entregas foram mantidas. Diga ao grupo o que fazer e o coordenador planeja o novo pedido.",
+  "group.plan.choice.newPlanFilled":
+    "Este plano terminou e as entregas foram mantidas. O objetivo original está na caixa de texto; edite e envie, e o coordenador planeja o novo pedido.",
   "group.plan.choice.fixSkipped":
     "O reparo foi pulado, então não há nova verificação automática; {steps} mantém o veredito REPROVADO. Aceite como está e siga com as etapas restantes, ou pare o plano.",
   "group.plan.choice.accept": "Aceitar como está",
+  "group.plan.choice.failed": "Não foi possível enviar sua escolha. Atualize e tente de novo.",
+  "group.plan.verdict.fail": "REPROVADO ({count} itens)",
+  "group.plan.progress": "Progresso {done}/{total}",
+  "group.plan.spent": "Gasto US$ {cost}",
+  "group.plan.spentOf": "Gasto US$ {cost} / {budget}",
+  "group.plan.costUnknown": "Custo desconhecido",
+  "group.collaboration.needsYou": "Precisam de você ({count})",
+  "group.collaboration.explainer":
+    "Decisões de escopo, segurança, permissão e irreversíveis precisam de você. As que bloqueiam mais etapas vêm primeiro.",
+  "group.collaboration.noDecisions": "Não há decisões esperando você.",
+  "group.collaboration.blocked": "Esta decisão está bloqueando {count} etapas",
+  "group.collaboration.blocked.one": "Esta decisão está bloqueando {count} etapa",
   "group.collaboration.scope": "Escopo",
+  "group.collaboration.security": "Segurança",
+  "group.collaboration.permission": "Permissão",
+  "group.collaboration.irreversible": "Irreversível",
+  "group.collaboration.main": "Tarefa principal · {name}",
+  "group.collaboration.criticalPath": "Caminho crítico: {path}",
+  "group.collaboration.critical": "Crítico",
+  "group.collaboration.round": "Rodada {n}",
+  "group.collaboration.acceptance": "Verificações de aceite",
+  "group.collaboration.showEvidence": "Ver evidência",
+  "group.collaboration.hideEvidence": "Ocultar evidência",
+  "group.collaboration.pass": "Aprovado",
   "group.collaboration.fail": "Falhou",
+  "group.collaboration.unverified": "Não verificado",
+  "group.collaboration.reviewVerdict": "Veredito do revisor",
+  "group.collaboration.screenshotEvidence": "Evidência por captura de tela: {subject}",
+  "group.collaboration.programCheck": "Verificação do programa",
+  "group.collaboration.previous": "Verificação anterior",
+  "group.collaboration.latest": "Última verificação",
+  "group.collaboration.openApproval": "Decisão da revisão",
+  "group.plan.progressFailed":
+    "O progresso do plano está indisponível agora; tenta de novo sozinho.",
   "group.plan.run.running": "Em andamento",
+  "group.plan.run.waiting": "Em andamento · esperando",
   "group.plan.run.passed": "Concluído",
   "group.plan.run.cancelled": "Substituído por um novo plano",
   "group.plan.run.stopped": "Parado",
+  "group.plan.run.ended": "Parado ({reason})",
+  "group.plan.step.passed": "Aprovado",
   "group.plan.step.running": "Executando",
+  "group.plan.step.background": "Esperando um comando em segundo plano ou continuação automática",
   "group.plan.step.ready": "Na fila",
   "group.plan.step.waiting": "Aguardando",
   "group.plan.step.blocked": "Precisa de você",
@@ -182,14 +342,93 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "group.plan.step.paused": "Pausado",
   "group.plan.step.stopped": "Parado",
   "group.plan.attempt": "tentativa {n}",
+  "group.plan.workspace.own": "Escrevendo no próprio espaço",
+  "group.plan.workspace.merging": "Aprovado, esperando mesclar",
+  "group.plan.workspace.merged": "Mesclado na pasta do grupo",
+  "group.plan.workspace.conflict": "Integração incompleta, o coordenador cuida",
+  "group.plan.workspace.shared": "Revezando na pasta do grupo",
+  "group.plan.workspace.files": "Arquivos em conflito: {files}",
+  "group.plan.workspace.changes": "Ver alterações",
   "group.plan.stop": "Parar plano",
+  "group.plan.stopConfirm":
+    "Parar aborta as etapas em andamento; as entregas concluídas são mantidas.",
   "group.plan.stopAction": "Parar",
+  "group.plan.saveTemplate": "Salvar como plano reutilizável",
+  "group.plan.templateSaved":
+    "Salvo nos planos deste grupo. Da próxima vez, rode pelo perfil do grupo em Habilidades → Planos salvos; ele é validado de novo pelas regras de plano.",
+  "group.plan.templateFailed":
+    "Não foi possível montar um plano reutilizável: só planos com todas as etapas aprovadas podem ser salvos, dentro do limite de tamanho do fluxo.",
+  "group.skillsInherited":
+    "Ninguém mudou as habilidades de {bot} neste grupo ainda, então ele usa as próprias aqui. Depois que você adicionar, editar, desativar ou apagar uma aqui, este grupo usa só as definidas aqui.",
+  "group.skillImportWarning":
+    "Conteúdo de habilidade externa não é confiável. allowed-tools é ignorado; cada etapa de {bot} ainda exige as permissões deste grupo. As permissões da conversa privada não mudam.",
   "group.details": "Perfil",
   "group.capabilities": "Habilidades",
+  "group.resourcesIsolation":
+    "Estas memórias e habilidades valem só para este grupo, nunca para conversas privadas dos membros ou outros grupos.",
+  "group.sharedMemory": "Memória compartilhada do grupo",
+  "group.memoryHint":
+    "Compartilhada pelos membros nos tópicos deste grupo. Confirme aqui as propostas do modo normal. Até 100 notas e 8.000 caracteres no total.",
+  "group.memoryEmpty": "Nenhuma memória compartilhada do grupo ainda.",
+  "group.memoryAdd": "Adicionar memória do grupo",
+  "group.memoryEdit": "Editar memória do grupo",
+  "group.memorySave": "Salvar neste grupo",
+  "group.memoryPending": "Memórias do grupo pendentes",
+  "group.memoryRemoveConfirm": "Remover permanentemente esta memória deste grupo?",
+  "group.memoryAction.add": "Adição proposta",
+  "group.memoryAction.update": "Atualização proposta",
+  "group.memoryAction.remove": "Remoção proposta",
+  "group.memoryAction.move": "Mudança de lugar proposta",
+  "group.memberSkills": "Habilidades dos membros do grupo",
+  "group.skillMember": "Escolha um membro",
+  "group.memberSkillsHint":
+    "Importa para a biblioteca de habilidades separada deste membro neste grupo. As habilidades da conversa privada não mudam; scripts ainda exigem permissões do grupo.",
+  "group.resourceFailed":
+    "Não foi possível concluir a operação. Atualize; se uma nota mudou, selecione de novo antes de editar.",
+  "group.dissolve": "Desfazer grupo",
+  "group.dissolveHint":
+    "Desfazer para as execuções do grupo e apaga todos os tópicos, mensagens, anexos e tarefas. Os Bots membros e as conversas privadas são mantidos. Não dá para desfazer.",
+  "group.taskFailed": "A execução da tarefa falhou",
+  "group.failedNamed": "{name} · A execução da tarefa falhou",
+  "group.failedCount": "{count} execuções de subtarefa falharam",
+  "group.taskFinishing": "Entregue · Finalizando",
+  "group.recoverTask": "Escolher modelo e continuar",
+  "group.recoverHelp":
+    "Continua a tarefa original a partir do trabalho feito. O modelo escolhido passa a ser o deste Bot nas próximas tarefas e conversas privadas também. A tarefa não é despachada de novo; o Bot confere os resultados anteriores antes de agir.",
+  "group.recoverStart": "Continuar tarefa original",
+  "group.recoverCheck": "Verificar recibo da continuação",
+  "group.recoverFailed":
+    "Não foi possível continuar. Atualize para ver se a tarefa ainda é recuperável e tente de novo.",
+  "group.recoverModelsError": "Não foi possível carregar os modelos disponíveis.",
+  "group.recoverUncertain":
+    "A continuação ainda não foi confirmada. Verifique o estado; verificar de novo reusa o mesmo recibo e não cria execução duplicada.",
+  "group.taskWaitingAssignments": "Esperando tarefas dos membros",
+  "group.taskWaitingChildren": "Esperando subtarefas de execução",
+  "group.taskCollaborationLine": "{target} · Tarefa de colaboração · {status}",
+  "group.taskSupplementFailed": "As instruções da tarefa não foram enviadas. Tente enviar de novo.",
+  "group.sharedRunLimitsHint":
+    "Novas execuções dos membros do grupo dividem estes limites. Os ajustes também limitam o total de pedidos ao modelo, tempo ativo e custo do ciclo atual.",
+  "group.groupUsageRoots": "Uso total de {count} execuções independentes nesta rodada",
+  "group.taskOpenDetails": "Ver tarefa: {title}",
+  "group.taskViewDetails": "Ver tarefa",
+  "group.taskInstructions": "Instruções da tarefa",
+  "group.taskSupplement": "Adicionar instruções à tarefa",
   "group.taskInternalHistory": "Histórico interno de execução",
+  "group.taskLocateResult": "Localizar resultado no grupo",
+  "group.taskModeSerial": "Tarefa sequencial · Pasta do grupo",
+  "group.taskModeParallel": "Tarefa paralela · Espaço isolado",
+  "group.taskExecutionChildren": "Subtarefas",
+  "group.taskExecution": "Subtarefa de execução do membro",
+  "group.taskNestedExecution": "Subtarefa de execução aninhada",
+  "group.taskDirectExecution": "Execução direta no grupo",
+  "group.taskTreeUnavailable": "Hierarquia de tarefas indisponível. Atualize para tentar de novo.",
+  "group.taskTreeBound":
+    "Mostrando as 200 subtarefas de execução mais recentes. O conteúdo antigo continua no histórico interno.",
   "group.topics": "Tópicos",
   "group.permissions": "Permissões",
   "group.topicUntitled": "Novo tópico",
+  "group.topicNewFolder": "Novo tópico · Escolher pasta",
+  "group.topicNewHome": "Novo tópico · Pasta padrão",
   "group.topicArchived": "Arquivado",
   "group.topicCurrent": "Atual",
   "group.taskFilter.all": "Todos",
@@ -207,8 +446,10 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "group.files": "Arquivos",
   "group.coordinator": "Coordenador",
   "group.name": "Nome do grupo",
+  "group.announcement": "Anúncio",
   "group.roundLimit": "Limite de rodadas automáticas",
   "group.handoff.files": "Arquivos",
+  "group.handoff.check": "Verificação do programa",
   "group.workflow.retry": "Tentar de novo",
   "group.workflow.skip": "Pular",
   "group.bar.pausedLead": "Pausado",
@@ -234,14 +475,79 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "group.brief.what": "O que fazer",
   "group.brief.delivered": "Entregue",
   "group.brief.openAction": "Aberto",
+  "group.brief.byProgram": "Verificação do programa",
+  "group.brief.state.pass": "Aprovado",
   "group.brief.state.fail": "Falhou",
   "group.plan.summary.steps": "Etapas",
+  "group.plan.stepLine.passed": "Aprovado",
+  "group.plan.stepLine.repaired": "Corrigido, nova verificação aprovada ({step})",
   "group.plan.stepLine.failed": "Falhou",
+  "group.plan.stepLine.needsYou": "Esperando você",
   "group.plan.stepLine.running": "Executando",
   "group.plan.stepLine.queued": "Na fila",
   "group.plan.stepLine.waiting": "Aguardando",
+  "teams.localOmitted":
+    "Não incluída: {name} (importação local, passa do limite de exportação). Pegue os arquivos originais e importe de novo.",
+  "teams.sourceRequired":
+    "{name}: esta habilidade precisa ser importada de novo da origem. O modelo não tem os arquivos dela.",
+  "teams.sourcePrepare": "Confirmar download da origem e pré-visualizar",
+  "teams.sourceReview":
+    "O conteúdo da origem não é confiável. Importando {files} arquivos, {bytes} bytes. Revise o texto. Scripts não rodam sozinhos e nenhuma permissão é restaurada.",
+  "teams.sourceConfirm": "Confirmar importação da habilidade",
+  "teams.sourceImported": "Habilidade importada.",
+  "teams.sourceUnavailable":
+    "Importação por link ainda não disponível. A origem foi guardada; tente quando estiver disponível.",
+  "teams.sourceFailed":
+    "A importação da origem não terminou. Confira a origem e pré-visualize de novo.",
   "teams.moreMenu": "Mais",
+  "teams.backMenu": "Voltar ao menu",
+  "teams.saveCancelled": "Salvamento cancelado.",
+  "teams.exportBotNote":
+    "Exporta perfil, avatar, permissões e habilidades do Bot; sem conversas, memórias, segredos e arquivos de trabalho.",
+  "teams.exportNote":
+    "Compartilha personalidades, normas, avatares, preferências de modelo, permissões restringidas e habilidades (com scripts) dos Bots membros, e as regras do grupo. Chaves, conversas, memórias, senhas salvas e caminhos de pastas ficam fora.",
+  "teams.exportFailed": "O modelo não foi salvo. Confira o modelo ou o destino e tente de novo.",
+  "teams.choose": "Escolher um arquivo .b4drobot",
+  "teams.professionsNote": "Sem arquivo? Escolha um conjunto pronto de Bots e grupos por profissão",
+  "teams.chooseAgain": "Escolher outro arquivo",
+  "teams.confirm": "Confirmar importação",
+  "teams.empty": "Escolha um modelo compartilhado e revise antes de criar Bots e grupos.",
+  "teams.picking": "Esperando a escolha do arquivo e carregando a prévia…",
+  "teams.provenanceOfficial":
+    "Verificado oficialmente: este arquivo corresponde à biblioteca de funções assinada.",
+  "teams.provenanceUnverified":
+    "Origem não verificada: este arquivo não está na biblioteca assinada. Revise permissões, habilidades e política de comandos.",
+  "teams.review":
+    "Leia a personalidade inteira. Ela vira o prompt do sistema do Bot depois de importar; as instruções não são executadas nesta prévia.",
+  "teams.permissions":
+    "Bots importados partem das permissões padrão globais deste computador e só adotam ajustes mais restritos (o que não for aplicado aparece abaixo). Chaves, conversas, memórias, pastas e concessões lembradas ficam fora; os limites do espaço de trabalho e do sistema continuam.",
+  "teams.count": "Cria {bots} Bots e {groups} grupos",
+  "teams.preferred": "Modelo preferido",
+  "teams.resolved": "Modelo usado na importação",
+  "teams.noPreference": "Não especificado",
+  "teams.fallback":
+    "O modelo preferido não está disponível aqui e foi trocado pelo modelo padrão disponível.",
+  "teams.noModel": "Nenhum modelo disponível",
+  "teams.noModelNote":
+    "Você ainda pode importar. Escolha um modelo configurado no perfil antes de conversar.",
+  "teams.noDescription": "Sem descrição do trabalho",
+  "teams.emptyPersona": "Personalidade vazia",
+  "teams.noAnnouncement": "Sem anúncio",
   "teams.members": "Membros",
+  "teams.rounds": "Limite de rodadas automáticas: {count}",
+  "teams.expired": "Esta prévia expirou ou já foi usada. Escolha o arquivo de novo.",
+  "teams.readFailed":
+    "Não foi possível pré-visualizar. Escolha um arquivo .b4drobot válido de até 20 MB.",
+  "teams.importFailed":
+    "A importação falhou e as mudanças foram desfeitas. Você pode repetir esta prévia antes de expirar.",
+  "teams.uncertain":
+    "O resultado da importação não está confirmado. Feche a prévia e veja a lista de conversas antes de importar de novo.",
+  "teams.busy":
+    "Outra operação de arquivo ainda está ativa. Feche a janela do sistema e tente de novo.",
+  "teams.importedPartly": "Importado, mas estas habilidades não foram adicionadas:",
+  "teams.skippedSkill": "“{skill}” ({bot})",
+  "teams.skippedHint": "Você pode adicioná-las depois no perfil do Bot.",
+  "teams.done": "Entendi",
   "permissions.category.bot_management": "Gerenciar Bots e grupos",
   "permissions.category.work_dispatch": "Atribuir trabalho a Bots e grupos",
   "permissions.note.bot_management":
@@ -292,20 +598,256 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "piHealth.kind.plan": "Plano",
   "piHealth.kind.connection": "Conexão",
   "piHealth.action.plan_accept_as_is": "Aceitar como está",
+  "builtin.cloud.check": "Verificar a biblioteca de funções",
+  "builtin.cloud.refresh": "Atualizar a biblioteca de funções",
   "builtin.cloud.checking": "Verificando…",
+  "builtin.cloud.notInstalled": "Não instalado",
+  "builtin.cloud.downloading": "Baixando…",
+  "builtin.cloud.newVersion": "Nova versão disponível",
+  "builtin.cloud.updateNote":
+    "Depois de instalar, Bots que usam esta função ou modelo se atualizam na próxima vez que o app iniciar.",
+  "builtin.cloud.offlineCard": "É preciso internet para baixar",
+  "builtin.cloud.offline":
+    "Não foi possível conectar à biblioteca de funções. Conecte à internet e tente de novo.",
+  "builtin.cloud.server":
+    "O servidor da biblioteca de funções está indisponível. Tente mais tarde.",
+  "builtin.cloud.integrity":
+    "A verificação da biblioteca de funções falhou. O conteúdo baixado não foi instalado. Atualize e tente de novo.",
+  "builtin.cloud.appTooOld": "Atualize o b4dRoBot antes de instalar este conteúdo.",
+  "builtin.cloud.failed":
+    "A operação da biblioteca de funções não terminou. Atualize e tente de novo.",
+  "builtin.cloud.uncertain":
+    "O resultado da instalação ainda não está confirmado. Atualize a biblioteca antes de tentar de novo.",
+  "builtin.cloud.targetMissing": "Esta versão ainda não está na biblioteca de funções",
+  "builtin.custom.title": "Criar um Bot personalizado",
+  "builtin.custom.hint": "Descreva o trabalho e, se quiser, defina nome, personalidade e normas.",
   "builtin.custom.name": "Nome (opcional)",
+  "builtin.custom.nameHint": "Deixe vazio para um nome automático",
+  "builtin.custom.nameTaken": "Este nome já está em uso. Escolha outro.",
+  "builtin.custom.personaHint":
+    "Defina responsabilidades, tom e contexto, ou deixe vazio para gerar a partir da descrição",
+  "builtin.custom.normsHint":
+    "Defina passos de trabalho, padrões de entrega e convenções do projeto",
+  "builtin.custom.imageHint":
+    "Bots de imagem usam cada pedido de imagem/texto, não personalidade nem normas escritas.",
+  "builtin.custom.import": "Importar um arquivo .b4drobot",
+  "builtin.custom.importTitle": "Importar Bots ou grupos",
+  "builtin.custom.importHint":
+    "Pré-visualize antes de importar. Modelos com vários Bots ou grupos são importados juntos como mostrado.",
+  "builtin.permissionLine": "{category}: {level}",
+  "builtin.role.title": "Escolha uma função",
+  "builtin.role.hint":
+    "Uma função traz normas de trabalho, habilidades e permissões padrão. Você também pode pular e descrever o trabalho.",
+  "builtin.role.search": "Buscar funções",
+  "builtin.role.custom": "Geral (descreva você mesmo)",
+  "builtin.role.customHint":
+    "Como antes: escreva a descrição do trabalho e o b4dRoBot gera nome e personalidade.",
+  "builtin.role.none": "Nenhuma função corresponde a “{name}”",
+  "builtin.role.unavailable":
+    "Ainda indisponível: não há modelo de geração de imagem. Adicione um em Ajustes · Modelos primeiro.",
+  "builtin.role.visionWarning":
+    "O modelo padrão não vê imagens, então o trabalho com imagens desta função será limitado.",
   "builtin.role.name": "Nome",
+  "builtin.role.extra": "Descrição extra (opcional)",
+  "builtin.role.extraHint":
+    "Contexto extra para este Bot, como qual projeto ele cobre. É referência, não instrução.",
   "builtin.role.norms": "Normas de trabalho",
+  "builtin.role.skills": "Habilidades · {count}",
+  "builtin.role.noSkills": "Sem habilidades padrão",
+  "builtin.role.skillList": "Habilidades: {names}",
+  "builtin.role.scripts": "{count} scripts incluídos",
+  "builtin.role.quickPrompts": "Experimente começar com",
+  "builtin.role.permissions": "Permissões padrão",
+  "builtin.role.noPermissions": "Nada foi restringido; segue os padrões globais",
+  "builtin.role.permissionsNote":
+    "Comandos podem rodar direto em isolamento; a execução automática não é definida quando o padrão global é Nunca. Instalação, rede fora de pacotes e início em segundo plano precisam de aprovação. As outras permissões só ficam mais restritas. Bots existentes mantêm ajustes explícitos de Perguntar ou Nunca.",
+  "builtin.role.permissionsNote.win32":
+    "O Windows não tem isolamento de comandos, então eles sempre perguntam antes (exceto em conversas com aprovação automática). A execução automática não é definida quando o padrão global é Nunca, e as outras permissões só ficam mais restritas. Bots existentes mantêm ajustes explícitos de Perguntar ou Nunca.",
+  "builtin.permission.sandboxedCommand": "Rodar automaticamente em isolamento",
+  "builtin.permission.windowsCommand": "Pergunta antes de cada comando",
+  "builtin.role.defaultLabel": "Modelo padrão atual",
+  "builtin.role.model": "Modelo: {model} (modelo padrão)",
+  "builtin.role.noModel": "Ainda não há modelo padrão; escolha um no perfil depois de criar.",
+  "builtin.role.imageModel": "Modelo: o primeiro modelo de geração de imagem disponível",
+  "builtin.role.create": "Criar Bot",
+  "builtin.role.back": "Escolher outra função",
+  "builtin.role.loadFailed": "Não foi possível ler as funções nativas agora.",
   "builtin.category.all": "Todos",
+  "builtin.category.label": "Categorias de função",
+  "builtin.category.engineering": "Engenharia",
+  "builtin.category.product-design": "Produto e design",
+  "builtin.category.data-research": "Dados e pesquisa",
+  "builtin.category.content": "Conteúdo e marketing",
+  "builtin.category.office": "Escritório e operações",
   "builtin.category.general": "Geral",
+  "builtin.templates": "Modelos de grupo",
+  "builtin.template.members": "{count} membros · coordenador: {name}",
+  "builtin.template.title": "Grupo a partir de um modelo",
+  "builtin.template.note":
+    "Membros novos usam o modelo padrão e as permissões da função. Membros existentes entram como estão. O coordenador publica uma mensagem fixa de boas-vindas depois que o grupo é criado.",
   "builtin.template.coordinator": "Coordenador",
+  "builtin.template.reusedPermissions": "Mantém as permissões atuais deste Bot",
+  "builtin.template.connectImageInspiration":
+    "Adicione Inspiração de imagens em Conexões e dê acesso ao redator.",
+  "builtin.template.announcement": "Anúncio",
+  "builtin.template.skipped": "Ainda não criados: {names} (sem modelo de geração de imagem)",
+  "builtin.template.unavailable":
+    "Ainda não há membros suficientes disponíveis para criar este grupo.",
+  "builtin.template.create": "Criar grupo e Bots",
+  "builtin.profession.title": "O que você mais faz?",
+  "builtin.profession.subtitle":
+    "Escolha até 3 e nós montamos os Bots e grupos adequados. Depois você adiciona mais pelo botão + da barra lateral.",
+  "builtin.profession.limit": "Até 3",
+  "builtin.profession.skip": "Pular, usar só o RoBot",
+  "builtin.profession.includes": "Bots: {bots} · Grupos: {groups}",
+  "builtin.profession.includesBots": "Bots: {bots}",
+  "builtin.firstBot.title": "Escolha um Bot para começar",
+  "builtin.firstBot.subtitle":
+    "Ele entra na barra lateral junto do RoBot. Adicione mais Bots e grupos depois pelo botão +.",
+  "builtin.firstBot.more": "Mais funções…",
+  "builtin.firstBot.skip": "Pular, começar com o assistente geral",
+  "builtin.firstBot.summary": "Cria o Bot “{name}” · {role}",
+  "builtin.firstBot.showDetails": "Mostrar detalhes",
+  "builtin.firstBot.hideDetails": "Ocultar detalhes",
+  "builtin.preview.title": "Vamos criar",
+  "builtin.preview.subtitle":
+    "Desmarque o que não precisar. Uma função repetida em várias escolhas é criada uma só vez.",
   "builtin.preview.groups": "Grupos",
+  "builtin.preview.bots": "Bots avulsos",
+  "builtin.preview.groupLine": "Coordenador: {name} · {count} membros",
+  "builtin.preview.reuse": "Usa o seu “{name}” já existente",
+  "builtin.preview.again": "Criar outro {role}",
+  "builtin.preview.counts": "Cria {groups} grupos e {bots} Bots",
+  "builtin.preview.overLimit":
+    "No máximo {maxGroups} grupos e {maxBots} Bots de uma vez; aqui são {groups} grupos e {bots} Bots. Desmarque alguns.",
+  "builtin.preview.nothing": "Nada para criar.",
   "builtin.preview.create": "Criar",
+  "builtin.preview.done": "Pronto: {groups} grupos e {bots} Bots.",
+  "builtin.preview.skippedSkills":
+    "Estas habilidades não puderam ser copiadas; adicione depois no perfil: {names}",
+  "builtin.settings.entry": "Adicionar Bots e grupos por profissão",
+  "builtin.error.limit": "É mais do que dá para criar de uma vez. Desmarque alguns.",
+  "builtin.error.busy": "Já está criando; aguarde.",
+  "builtin.error.noImage":
+    "Não há modelo de geração de imagem, então esta função ainda não pode ser criada.",
+  "builtin.error.failed":
+    "Nada foi criado e as mudanças foram desfeitas. Você pode tentar de novo.",
+  "builtin.profile.role": "Da função: {name} (versão {version})",
   "builtin.profile.norms": "Normas de trabalho",
+  "builtin.profile.normsHint":
+    "Entra depois da personalidade no prompt do sistema; edite quando quiser.",
+  "builtin.profile.compareNorms": "Comparar com as normas nativas",
+  "builtin.profile.normsCurrent": "As normas atuais são iguais à versão nativa.",
+  "builtin.profile.normsReplaceHint":
+    "Adotar substitui só as normas de trabalho nas próximas execuções. Personalidade, permissões, modelo e habilidades continuam como estão. Você pode manter as normas atuais.",
+  "builtin.profile.currentNorms": "Normas atuais",
+  "builtin.profile.newNorms": "Normas nativas · versão {version}",
+  "builtin.profile.emptyNorms": "Nenhuma norma de trabalho ainda.",
+  "builtin.profile.normsChanged": "As normas mudaram. Compare de novo antes de adotar.",
+  "builtin.profile.normsSaveFailed":
+    "Não foi possível confirmar o salvamento. Confira as normas atuais antes de tentar de novo.",
+  "builtin.profile.adoptNorms": "Adotar normas nativas",
+  "builtin.profile.keepNorms": "Manter normas atuais",
   "builtin.group.export": "Exportar este grupo",
+  "builtin.group.exportHint":
+    "Salva um arquivo .b4drobot com os Bots membros, personalidades, normas e habilidades (com scripts). Sem conversas, memórias, segredos, senhas salvas ou caminhos de pastas.",
+  "builtin.audit.thinkingLow":
+    "Reduziu o nível de raciocínio padrão de uma função nativa que não é de engenharia",
+  "builtin.audit.created.role":
+    "Criou um Bot de uma função ({skills} habilidades, {scripts} scripts)",
+  "builtin.audit.created.role.noSkills": "Criou um Bot de uma função",
+  "builtin.audit.created.role.bot":
+    "Criou o Bot “{bot}” de uma função ({skills} habilidades, {scripts} scripts)",
+  "builtin.audit.created.role.botNoSkills": "Criou o Bot “{bot}” de uma função",
+  "builtin.audit.created.role.named":
+    "Criou o Bot “{bot}” da função “{role}” ({skills} habilidades, {scripts} scripts)",
+  "builtin.audit.created.role.namedNoSkills": "Criou o Bot “{bot}” da função “{role}”",
+  "builtin.audit.created.template":
+    "Criados Bots: {bots}, grupos: {groups} de um modelo ({skills} habilidades)",
+  "builtin.audit.created.profession":
+    "Criados Bots: {bots}, grupos: {groups} por profissão ({skills} habilidades)",
+  "builtin.audit.created.import":
+    "Importados Bots: {bots}, grupos: {groups} ({files} arquivos, {scripts} scripts)",
+  "builtin.audit.exported":
+    "Exportados Bots: {bots}, grupos: {groups} ({files} arquivos, {scripts} scripts)",
+  "builtin.audit.adopted": "Adotada a nova versão nativa: {target}",
+  "builtin.audit.catalogChecked": "Biblioteca de funções verificada: {target}",
+  "builtin.audit.catalogInstalled": "Instalado da biblioteca de funções: {target}",
+  "builtin.audit.partial": "A nova versão nativa foi aplicada só em parte: {target}",
+  "builtin.audit.permission": "A nova versão nativa mudou uma permissão: {target}",
+  "builtin.audit.kept": "Mantida a versão atual: {target}",
+  "builtin.audit.auto": "Atualizado automaticamente para a nova versão nativa: {target}",
+  "builtin.audit.restored": "Restaurada a versão anterior: {target}",
+  "builtin.update.title": "Nova versão nativa",
+  "builtin.update.available": "Nova versão: {name} v{from} → v{to}",
+  "builtin.update.availableUnknown": "Nova versão: {name} v{to}",
+  "builtin.update.dismissed": "Mantida a versão atual ({name} v{to} disponível).",
+  "builtin.update.view": "Ver mudanças",
+  "builtin.update.hide": "Ocultar",
+  "builtin.update.loading": "Comparando…",
+  "builtin.update.changes": "Vai mudar",
+  "builtin.update.kept": "Vai ficar",
+  "builtin.update.nothing": "Nada a mudar; adotar só registra a nova versão.",
+  "builtin.update.fixedBot": "Personalidade, nome, avatar e modelo continuam iguais.",
+  "builtin.update.fixedGroup":
+    "O nome do grupo e os membros atuais continuam. As mudanças de coordenador estão acima; marque os membros novos obrigatórios. O coordenador e o anúncio que você editou são mantidos.",
+  "builtin.update.provenanceHistory":
+    "Isto foi feito antes de a origem ser registrada, então é comparado com as versões antigas que vieram no app; o que não é reconhecido conta como alterado por você.",
+  "builtin.update.provenanceNone":
+    "O conteúdo nativo original não foi encontrado, então tudo conta como alterado por você; adotar só registra a nova versão.",
+  "builtin.update.adopt": "Adotar nova versão",
+  "builtin.update.keep": "Manter a atual",
+  "builtin.update.autoDone": "Atualizado automaticamente: {name} agora é v{to}.",
+  "builtin.update.restore": "Restaurar versão anterior",
+  "builtin.update.restored": "Versão anterior restaurada.",
+  "builtin.update.restorePartial": "{count} itens não puderam ser restaurados; tente de novo.",
+  "builtin.update.done": "Nova versão adotada.",
+  "builtin.update.partialDone":
+    "{count} itens não puderam ser atualizados; adote de novo depois para terminar.",
+  "builtin.update.changed":
+    "Algo mudou nesse meio-tempo. Revise as mudanças de novo antes de adotar.",
+  "builtin.update.failed": "Não foi possível terminar. Tente de novo.",
+  "builtin.update.coordinatorMemberRequired":
+    "Marque o novo membro exigido pela troca de coordenador e então adote a versão.",
+  "builtin.update.members": "Membros adicionados na nova versão (marque para adicionar)",
+  "builtin.update.memberNew": "{name} (novo)",
+  "builtin.update.memberReuse": "{name} (usa o seu “{bot}” já existente)",
+  "builtin.update.quickStarts":
+    "Inícios rápidos da nova versão (ficam na mensagem de boas-vindas; peça como estão):",
+  "builtin.update.default": "Seguir o padrão",
   "builtin.update.line.norms": "Normas de trabalho",
+  "builtin.update.line.thinking": "Raciocínio: {from} → {to}",
+  "builtin.update.line.permission": "{category}: {from} → {to}",
+  "builtin.update.line.skillAdd": "Adicionar a habilidade “{name}”",
+  "builtin.update.line.skillUpdate": "Atualizar a habilidade “{name}”",
+  "builtin.update.line.skillRemove":
+    "Remover a habilidade “{name}” (saiu na nova versão, sem alteração sua)",
+  "builtin.update.line.skill": "Habilidade “{name}”",
+  "builtin.update.line.announcement": "Anúncio do grupo",
+  "builtin.update.line.coordinator": "Coordenador: {name}",
+  "builtin.update.line.roundLimit": "Limite de rodadas automáticas: {from} → {to}",
+  "builtin.update.line.member": "Membro “{name}”",
+  "builtin.update.reason.changed": "alterado por você",
+  "builtin.update.reason.removed": "removido por você",
+  "builtin.update.reason.unknown": "não dá para saber se foi alterado",
+  "builtin.update.reason.dropped": "saiu na nova versão",
+  "teams.untrusted":
+    "Este arquivo vem de fora e não é confiável. Personalidades, normas e habilidades mudam como os Bots trabalham depois de importar; scripts nunca rodam sozinhos e continuam precisando de aprovação toda vez.",
+  "teams.files": "Arquivos de habilidade · {count}",
+  "teams.scripts": "Scripts e programas · {count}",
   "teams.view": "Ver",
+  "teams.hide": "Ocultar",
+  "teams.binary": "Arquivo binário; não dá para mostrar como texto",
+  "teams.skippedFiles":
+    "{count} outros arquivos não pertencem a nenhuma habilidade e não serão importados.",
+  "teams.permissionNotes": "As permissões só ficam mais restritas, nunca mais soltas:",
+  "teams.lowered": "“{bot}”: {categories} reduzidas de “Sempre permitir” para “Perguntar”",
+  "teams.relaxed":
+    "“{bot}”: {categories} não são mais restritas que os padrões deste computador; segue os padrões",
+  "teams.networkDropped": "“{bot}”: o alcance de rede do arquivo não é importado; segue os padrões",
   "teams.norms": "Normas de trabalho",
+  "teams.tooLarge": "O arquivo passa de 20 MB ou tem arquivos demais para importar.",
+  "teams.unsafe": "O arquivo tem caminhos ou links inseguros e foi recusado.",
   "activity.refresh": "Atualizar",
   "activity.routineStarted": "Iniciado",
   "activity.routineFinished": "Terminado",
@@ -371,8 +913,17 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "providerImport.model": "Modelo",
   "receipt.relaxation.hide": "Mostrar menos",
   "receipt.details": "Detalhes",
+  "receipt.hide": "Ocultar",
   "receipt.memories.scope.user": "Sobre você",
   "receipt.memories.scope.group": "Memória do grupo",
+  "receipt.chip.costUnknown": "Custo desconhecido",
+  "receipt.delivery.status.passed": "Aprovado",
+  "receipt.delivery.check.exists": "Arquivo existe",
+  "receipt.delivery.check.minCitations": "Mínimo de citações",
+  "receipt.delivery.check.sectionsSourced": "Fontes em cada seção",
+  "receipt.delivery.check.tableColumns": "Colunas obrigatórias da tabela",
+  "receipt.delivery.check.hasChart": "Tem um gráfico",
+  "receipt.delivery.pass": "Aprovado",
   "receipt.outcome.done": "Concluído",
   "receipt.outcome.failed": "Falhou",
   "receipt.outcome.stopped": "Parado",
@@ -387,6 +938,7 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "receipt.kind.delete": "Apagado",
   "receipt.approvals.allowed": "Permitido",
   "receipt.approvals.automatic": "Aprovado automaticamente",
+  "receipt.actions.children": "Subtarefas",
   "receipt.cost.model": "Modelo",
   "receipt.cost.requests": "Pedidos ao modelo",
   "receipt.cost.tokens": "Tokens",
@@ -394,576 +946,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "receipt.origin.runner": "Executor",
   "receipt.origin.system": "Sistema",
   "computerGuard.allow": "Permitir",
-  "computerGuard.skip": "Pular",
-  "computerGuard.pause": "Pausar",
-  "computerGuard.stop": "Parar",
-  "background.section": "Comandos em segundo plano",
-  "background.runningShort": "Executando",
-  "background.stoppedShort": "Parado",
-  "background.failedShort": "Falhou",
-  "background.running": "Rodando em segundo plano",
-  "background.stop": "Parar",
-  "backgroundLog.running": "Executando",
-  "backgroundLog.ended": "Parado",
-  "app.name": "b4dRoBot",
-  "common.back": "Voltar",
-  "common.continue": "Continuar",
-  "common.getStarted": "Começar",
-  "common.skip": "Pular",
-  "common.cancel": "Cancelar",
-  "common.save": "Salvar",
-  "common.delete": "Apagar",
-  "common.replace": "Substituir",
-  "common.retry": "Tentar de novo",
-  "common.loading": "Carregando…",
-  "common.search": "Buscar",
-  "combobox.searchPlaceholder": "Buscar por nome ou ID…",
-  "combobox.searchCategories": "Categorias de busca",
-  "combobox.noResults": "Nenhuma opção encontrada",
-  "combobox.moreResults": "Mais {count} opções. Continue digitando para filtrar.",
-  "datePicker.placeholder.date": "Escolha uma data",
-  "datePicker.placeholder.datetime": "Escolha data e hora",
-  "datePicker.placeholder.time": "Escolha um horário",
-  "datePicker.previousMonth": "Mês anterior",
-  "datePicker.nextMonth": "Próximo mês",
-  "datePicker.today": "Hoje",
-  "datePicker.tomorrow": "Amanhã",
-  "datePicker.nextMonday": "Próxima segunda",
-  "datePicker.clear": "Limpar",
-  "datePicker.time": "Hora (24h)",
-  "datePicker.hour": "Hora",
-  "datePicker.minute": "Minuto",
-  "common.optional": "Opcional",
-  "common.comingSoon": "Em breve",
-  "common.unsupported": "Ainda sem suporte nesta plataforma",
-  "language.label": "Idioma",
-  "language.zh": "中文",
-  "language.en": "English",
-  "language.system": "Sistema",
-  "language.note": "Muda só menus e botões. Os Bots respondem no idioma que você usar.",
-  "theme.label": "Aparência",
-  "theme.light": "Claro",
-  "theme.dark": "Escuro",
-  "theme.system": "Sistema",
-  "theme.preview": "Prévia da aparência {theme}",
-  "chatFont.label": "Tamanho do texto da conversa",
-  "chatFont.small": "Pequeno",
-  "chatFont.medium": "Médio",
-  "chatFont.large": "Grande",
-  "welcome.title": "Conheça o b4dRoBot",
-  "welcome.subtitle": "Seu time de bots, trabalhando no seu computador",
-  "welcome.progress": "Etapa {step} de {total}",
-  "welcome.value.team.title": "Um time de bots",
-  "welcome.value.team.body":
-    "Comece conversando com o RoBot. Depois, crie mais bots e grupos pela barra lateral e deixe que dividam o trabalho.",
-  "welcome.value.local.title": "No seu computador",
-  "welcome.value.local.body":
-    "O histórico e os ajustes ficam no seu computador. Ao usar um modelo online, as mensagens vão para o provedor que você escolher.",
-  "welcome.value.approval.title": "Pergunta antes de agir",
-  "welcome.value.approval.body":
-    "Acesso a pastas, operações com arquivos, comandos e pedidos a páginas seguem suas permissões e perguntam quando necessário.",
-  "welcome.model.title": "Qual modelo o RoBot deve usar?",
-  "welcome.model.subtitle": "Você pode mudar isso depois em Ajustes.",
-  "welcome.model.route": "Origem do modelo",
-  "welcome.model.recommended": "Recomendado · OpenRouter",
-  "welcome.model.deepseek": "DeepSeek",
-  "welcome.model.deepseekShort":
-    "A API oficial: baixo custo, boa com ferramentas; o DeepSeek V4.1 Flash já vem escolhido.",
-  "welcome.model.deepseekPrivacy": "As mensagens vão direto para a DeepSeek, sem relay no meio.",
-  "welcome.model.deepseekGetKey": "Obter uma chave de API na DeepSeek",
-  "welcome.model.openrouter": "OpenRouter",
-  "welcome.model.recommendedTag": "Recomendado",
-  "welcome.model.recommendedNote":
-    "Uma chave para vários modelos; já vem escolhido um modelo barato que lida bem com ferramentas.",
-  "welcome.model.recommendedPrivacy":
-    "O OpenRouter também tem modelos gratuitos. As mensagens vão para o OpenRouter e depois para o fornecedor do modelo.",
-  "welcome.model.getKey": "Obter uma chave de API no OpenRouter",
-  "welcome.model.recommendedModel": "Modelo: {name}",
-  "welcome.model.changeModel": "Trocar modelo",
-  "welcome.model.local": "Local · Ollama",
-  "welcome.model.localNote": "Totalmente offline: roda neste computador e a conversa fica aqui.",
-  "welcome.model.apiKey": "Usar minha chave de API",
-  "welcome.model.apiKeyNote":
-    "Conecte ao provedor de modelos que preferir. O provedor cobra pelo uso.",
-  "welcome.model.openrouterShort":
-    "Uma chave para vários modelos; já vem escolhido um modelo barato que usa ferramentas.",
-  "welcome.model.chatgptNote": "Use a cota do seu plano ChatGPT, sem precisar de chave de API.",
-  "welcome.model.apiKeyShort": "Chave de API, credenciais de nuvem ou URL própria.",
-  "welcome.model.chatgptBody":
-    "Rode modelos da OpenAI no seu plano ChatGPT: você entra pela página da OpenAI, as conversas vão direto para a OpenAI e contam no uso do plano, e o token de login fica criptografado só neste computador.",
-  "welcome.model.chatgptPlans": "Planos aceitos",
-  "welcome.model.plan.go": "Ir",
-  "welcome.model.plan.plus": "Plus",
-  "welcome.model.plan.pro": "Pro",
-  "welcome.model.plan.business": "Business",
-  "welcome.model.proxyToggle": "Precisa de proxy? Configure um proxy de rede",
-  "welcome.model.proxyFromError": "Configurar um proxy de rede",
-  "welcome.model.proxyHint":
-    "Em algumas regiões, serviços de modelos como Google e OpenAI precisam de proxy.",
-  "welcome.model.chatgptAfter":
-    "Depois de entrar, escolha um modelo aqui. Você pode trocar ou desconectar depois em Ajustes › Modelos e chaves de API › Assinaturas › Plano ChatGPT.",
-  "welcome.model.detecting": "Procurando o Ollama…",
-  "welcome.model.detected": "Ollama encontrado · modelos: {count}",
-  "welcome.model.notDetected": "Ollama não detectado",
-  "welcome.model.installOllama": "Ver instruções de instalação do Ollama",
-  "welcome.model.noLocalModels":
-    "O Ollama está rodando, mas não há modelos instalados. Baixe um modelo primeiro.",
-  "welcome.model.detectAgain": "Verificar de novo",
-  "welcome.computer.title": "Permissões do sistema",
-  "welcome.computer.body":
-    "Deixe os bots operarem apps neste computador. Cada operação continua seguindo suas permissões.",
-  "welcome.computer.later": "Agora não",
-  "welcome.computer.restartHint":
-    "Se a Gravação de Tela ainda não valer depois de ativada, reinicie o b4dRoBot.",
-  "welcome.computer.restart": "Reiniciar o b4dRoBot",
-  "welcome.computer.restartFailed":
-    "Não foi possível reiniciar o b4dRoBot. Encerre por completo e abra de novo.",
-  "welcome.pi.title": "Conheça seu bot principal",
-  "welcome.pi.subtitle":
-    "O RoBot é o seu bot principal. Comece contando suas ideias. Depois você pode criar mais bots, grupos e tarefas agendadas pela barra lateral.",
-  "welcome.pi.hello":
-    "Oi, eu sou o RoBot. Me conte o que você tem em mente. Podemos organizar ideias, rascunhar textos ou conversar sobre um problema. Posso ler e gravar arquivos nas pastas de trabalho, rodar comandos e ler páginas da web, pedindo sua permissão quando necessário.",
-  "welcome.pi.chat": "Conversar com o RoBot",
-  "suggestion.plan": "Me ajude a planejar meu dia de trabalho",
-  "suggestion.write": "Me ajude a escrever um e-mail",
-  "suggestion.learn": "Explique um conceito em linguagem simples",
-  "suggestion.brainstorm": "Faça um brainstorm de ideias comigo",
-  "suggestion.image.poster": "Faça um pôster limpo para uma feira de fim de semana",
-  "suggestion.image.illustration": "Pinte um gato ruivo em aquarela no parapeito",
-  "suggestion.image.product": "Faça uma foto de produto limpa de uma caneca de cerâmica branca",
-  "suggestion.image.avatar": "Desenhe um avatar de desenho em estilo plano",
-  "sidebar.chats": "Conversas",
-  "sidebar.mainBot": "Bot principal",
-  "sidebar.piLabel": "RoBot · seu bot principal",
-  "sidebar.settings": "Ajustes",
-  "startup.cached": "Interface anterior (cache somente leitura)",
-  "startup.connecting": "Conectando ao serviço em segundo plano…",
-  "startup.connectingPhase": "Conectando ao serviço em segundo plano… ({step})",
-  "startup.startingPhase": "Iniciando… ({step})",
-  "startup.step.recovery": "recuperando dados",
-  "startup.step.network": "preparando a rede",
-  "startup.step.capabilities": "preparando recursos",
-  "startup.step.services": "preparando serviços",
-  "startup.refreshing": "Atualizando a interface…",
-  "startup.readonly":
-    "Envio, aprovações e ajustes ficam desativados até conectar. Mensagens em cache não são comprovante de envio.",
-  "startup.clearFailed":
-    "Não foi possível limpar o cache da interface; prévias antigas podem continuar no disco. Tente de novo; o histórico de execuções não foi limpo.",
-  "startup.installIncomplete":
-    "A instalação do b4dRoBot está incompleta: faltam arquivos do programa (geralmente por uma atualização interrompida). Baixe o instalador e instale por cima para corrigir. Suas conversas, Bots e ajustes continuam como estão.",
-  "startup.installDownload": "Baixar instalador",
-  "startup.newerData":
-    "Estes dados foram criados por uma versão mais nova do b4dRoBot e não abrem nesta versão. Atualize o b4dRoBot e tente de novo; não apague os dados.",
-  "startup.clear": "Limpar cache de prévia da inicialização",
-  "startup.clearNote":
-    "Limpa só o cache da barra lateral e das mensagens recentes usado na inicialização. Não apaga conversas nem dados.",
-  "chat.hello": "Oi, eu sou {name}",
-  "chat.empty": "Me conte o que você tem em mente e vamos começar.",
-  "chat.placeholder": "Mensagem para {name}…",
-  "chat.send": "Enviar",
-  "chat.stop": "Parar de gerar",
-  "chat.generating": "{name} está respondendo…",
-  "chat.answeredOnPhone": "Respondido no celular enquanto este computador estava offline",
-  "chat.activity.waiting": "Aguardando o modelo · {seconds}s",
-  "chat.activity.preparing": "Preparando {tool} · cerca de {characters} caracteres · {seconds}s",
-  "chat.activity.executing": "Executando {tool} · {seconds}s",
-  "chat.activity.generatingImage": "Gerando imagem · {seconds}s",
-  "chat.stopped": "Parado. O texto gerado até aqui foi mantido.",
-  "chat.stoppedEmpty": "Parado.",
-  "chat.stoppedPreserved": "O texto gerado até aqui foi mantido.",
-  "chat.interrupted": "Interrompido ·",
-  "chat.resuming": "Continuando…",
-  "chat.resumeFailed":
-    "Não foi possível continuar. Atualize e veja se esta execução ainda está disponível.",
-  "chat.resumeUncertain":
-    "O pedido de continuar pode ter chegado. Atualize antes de tentar de novo para não iniciar o trabalho duas vezes.",
-  "chat.inputHint":
-    "Enter para enviar, Shift+Enter para nova linha, ↑/↓ na primeira/última linha para o histórico",
-  "chat.noModel": "Nenhum modelo disponível ainda",
-  "chat.goToSettings": "Abrir Ajustes",
-  "chat.checkKey": "Verificar chave de API",
-  "chat.loadEarlier": "Carregar mensagens anteriores",
-  "chat.loadingHistory": "Carregando o histórico…",
-  "chat.historyError": "Não foi possível carregar o histórico. Tente de novo.",
-  "chat.noMoreHistory": "Você chegou ao início desta conversa",
-  "chat.you": "Você",
-  "chat.model": "Modelo atual: {model}",
-  "chat.thinking": "Raciocínio: {level}",
-  "chat.busy":
-    "{name} ainda está respondendo sua última mensagem. Espere ou pare a geração primeiro.",
-  "settings.title": "Ajustes",
-  "settings.general": "Geral",
-  "settings.models": "Modelos e chaves de API",
-  "settings.browser": "Navegador",
-  "settings.browserSection": "Navegador",
-  "settings.browserDefault": "Navegador padrão",
-  "settings.browserUnknown": "Desconhecido",
-  "settings.browserExtension": "Extensão de navegador do b4dRoBot",
-  "settings.browserExtensionStatus.connected": "Conectado",
-  "settings.browserExtensionActive":
-    "Os Bots estão usando {name}: a extensão no seu navegador padrão não está conectada",
-  "settings.browserExtensionStatus.installed": "Desconectado (já esteve conectado)",
-  "settings.browserExtensionStatus.not_installed": "Extensão ainda não detectada",
-  "settings.browserExtensionStatus.unsupported": "Usa o navegador de Bot embutido",
-  "settings.browserExtensionStatus.separate_data_dir":
-    "A extensão pode ser registrada a partir do b4dRoBot instalado, usando a pasta de dados padrão.",
-  "settings.browserExtensionStatus.other_instance":
-    "A extensão está conectada a outro b4dRoBot. Escolha Conectar aqui para passá-la para este.",
-  "settings.browserExtensionInstall": "Abrir loja",
-  "settings.browserExtensionCheck": "Verificar conexão",
-  "settings.browserExtensionRetry": "Tentar conectar de novo",
-  "settings.browserExtensionEdgeHelp":
-    "Instale pela Chrome Web Store. Se o Edge pedir, permita extensões de outras lojas.",
-  "settings.browserExtensionSafariHelp":
-    "Não existe extensão do b4dRoBot para Safari. Os Bots usam o navegador embutido automaticamente. Instale a extensão no Chrome ou Firefox para aproveitar seus logins.",
-  "settings.browserExtensionStoreHelp":
-    "Se a Chrome Web Store estiver indisponível, verifique a rede ou o proxy do navegador. Você também pode instalar a extensão no Firefox ou continuar com o navegador de Bot embutido.",
-  "settings.browserExtensionCheckHelp":
-    "Abra a extensão do b4dRoBot na barra do navegador e escolha Verificar conexão de novo.",
-  "settings.browserExtensionStatus.registration_failed":
-    "O b4dRoBot não conseguiu preparar a conexão com o navegador. Escolha Tentar conectar de novo.",
-  "settings.browserExtensionConnectHere": "Conectar aqui",
-  "settings.browserPreference": "Usar navegador",
-  "settings.browserPreferenceUser": "Preferir o seu navegador (usa seu login)",
-  "settings.browserPreferenceBot": "Usar só o navegador de Bot embutido do b4dRoBot",
-  "settings.startup": "Inicialização",
-  "settings.openAtLogin": "Abrir ao fazer login",
-  "settings.openAtLoginNote":
-    "Inicia o b4dRoBot automaticamente quando você entra neste computador.",
-  "settings.showTrayIcon": "Mostrar ícone na bandeja",
-  "settings.showTrayIconNote":
-    "Depois de fechar a janela, o b4dRoBot continua em segundo plano; abra pela bandeja ou barra de menu. Para encerrar, use Sair por completo no menu da bandeja.",
-  "settings.about": "Sobre",
-  "settings.exportLogs": "Exportar logs",
-  "settings.exportLogsNote":
-    "O arquivo contém logs com dados ocultados, versão e idioma/fuso do sistema, estados de conexão e de permissões observados, e status/códigos de erro/tempos das últimas 50 execuções e 200 chamadas de ferramentas. Sem texto de conversas, conteúdo de arquivos, contatos ou segredos. Nada é enviado automaticamente. Permissões não observadas aparecem como desconhecidas.",
-  "settings.exportingLogs": "Exportando logs…",
-  "settings.logsExported": "Logs exportados",
-  "settings.logsExportError": "Não foi possível exportar os logs. Tente de novo.",
-  "settings.data": "Dados e armazenamento",
-  "settings.dataLocation": "Local dos dados",
-  "settings.dataLocationNote":
-    "A cópia no computador das conversas, anexos, logs e runtimes de habilidades fica nesta pasta (um celular pareado ainda vê o histórico quando conectado). Chaves de API e senhas salvas ficam criptografadas no banco local com a proteção do sistema, nunca em texto puro.",
-  "settings.dataLocationLoading": "Lendo o local da pasta de dados…",
-  "settings.dataLocationError": "Não foi possível ler o local da pasta de dados. Tente de novo.",
-  "settings.openDataDir.darwin": "Abrir no Finder",
-  "settings.openDataDir.win32": "Abrir no Explorador",
-  "settings.openDataDir.linux": "Abrir pasta de dados",
-  "settings.openDataDirError": "Não foi possível abrir a pasta de dados. Tente de novo.",
-  "settings.storageUsageLoading": "Verificando uso do disco…",
-  "settings.storageUsageError": "Não foi possível calcular o uso do disco. Tente de novo.",
-  "settings.storageUsageSummary":
-    "Cerca de {total} no total · Banco e arquivos de Bots {chats} · Habilidades e runtimes {runtimes} · Logs e cache {logs} · Outros arquivos {other}",
-  "settings.storageUsageTruncated": " (estimativa parcial)",
-  "settings.storageUsageRefresh": "Atualizar",
-  "settings.runCleanup": "Limpar registros antigos de tarefas e arquivos temporários",
-  "settings.runCleanupNote":
-    "Remove registros antigos de tarefas elegíveis e arquivos temporários sem uso. O histórico de conversas e as tarefas com registro de restauração são mantidos. Você perde a opção de desfazer alterações de arquivos das tarefas removidas. A limpeza também apaga a prévia de inicialização e remove arquivos de resultado sem uso parados há pelo menos 10 minutos. Registros de auditoria ficam por 90 dias.",
-  "settings.runCleanupEstimateLoading":
-    "Estimando a limpeza de registros de tarefas com mais de {days} dias…",
-  "settings.runCleanupEstimate":
-    "Cerca de {size} em {files} arquivos temporários e {runs} registros antigos de tarefas para limpar. O tamanho conta só os arquivos. A prévia de inicialização também é apagada.",
-  "settings.runCleanupEstimateEmpty":
-    "Nenhum registro elegível com mais de {days} dias nem arquivos temporários. A limpeza ainda apaga a prévia de inicialização.",
-  "settings.runCleanupEstimateError":
-    "Não foi possível estimar o espaço a recuperar agora. Tente estimar de novo ou limpe mesmo assim.",
-  "settings.runCleanupEstimateIncomplete":
-    "Esta estimativa conta só os arquivos que o b4dRoBot conseguiu verificar. Tente de novo para uma estimativa mais completa.",
-  "settings.runCleanupEstimateRetry": "Estimar de novo",
-  "settings.runCleanupDays": "Dias",
-  "settings.backgroundCommands": "Comandos em segundo plano",
-  "settings.backgroundLimit": "Limite de tempo total",
-  "settings.backgroundLimitNote":
-    "Padrão de 120 minutos a partir do início do comando. Mover para segundo plano não reinicia a contagem. Mudanças valem na hora para comandos em andamento.",
-  "settings.backgroundMinutes": "Minutos",
-  "settings.backgroundLimitInvalid": "Digite um número inteiro de 30 a 1440",
-  "settings.backgroundLimitSave": "Salvar",
-  "settings.runCleanupAction": "Limpar",
-  "settings.runCleanupConfirm": "Confirmar limpeza",
-  "settings.runCleaning": "Limpando…",
-  "settings.runCleanupInvalid": "Digite um número inteiro de 1 a 36500 dias.",
-  "settings.runCleanupError":
-    "Não foi possível terminar de limpar registros e arquivos temporários. Tente de novo.",
-  "settings.runCleanupDone":
-    "Limpos {runs} registros antigos de tarefas e {files} arquivos temporários ({size} desses arquivos). A prévia de inicialização também foi apagada. Suas conversas continuam disponíveis.",
-  "settings.saveError": "Não foi possível salvar os ajustes. Tente de novo.",
-  "errors.import_format_chatgpt": "O formato de exportação do ChatGPT não foi reconhecido.",
-  "errors.import_format_claude": "O formato de exportação do Claude não foi reconhecido.",
-  "errors.no_model":
-    "Nenhum modelo disponível. Configure um provedor nos Ajustes e escolha um modelo para este Bot.",
-  "errors.secrets_unavailable":
-    "Não foi possível acessar as credenciais no cofre do sistema (pode ser preciso aprovar de novo após uma atualização). Tente de novo e aprove o aviso do sistema, ou encerre o b4dRoBot por completo e reabra.",
-  "errors.subscription_unsupported":
-    "O login por assinatura está temporariamente indisponível. Use uma chave de API.",
-  "errors.claude_subscription_unsupported":
-    "O login por assinatura do Claude não é mais suportado. Use uma chave de API.",
-  "errors.chatgpt_reconnect_required":
-    "O login por assinatura está temporariamente indisponível. Use uma chave de API.",
-  "errors.openai_approval_required":
-    "É preciso aprovação da OpenAI. O login está indisponível no momento. Você ainda pode usar uma chave de API da OpenAI.",
-  "errors.chatgpt_plan_denied":
-    "O plano ChatGPT recusou o pedido: o login expirou ou o plano não pode usar este modelo. Entre de novo em Ajustes › Modelos e chaves de API › Assinaturas › Plano ChatGPT, ou escolha outro modelo.",
-  "errors.chatgpt_plan_not_eligible":
-    'A OpenAI diz que esta conta ChatGPT não pode usar o plano em outros apps agora (restrição de conta, workspace ou política). Entrar de novo não muda isso. Mude para "ChatGPT (login do Codex)" em Ajustes › Modelos e chaves de API › Assinaturas, ou escolha outro modelo ou uma chave de API da OpenAI.',
-  "errors.auth_failed":
-    "A autenticação falhou. Confira se a chave de API está certa, válida e com acesso a este modelo.",
-  "errors.billing":
-    "Sua conta não tem crédito suficiente ou cota paga. Recarregue no provedor e tente de novo.",
-  "errors.network":
-    "Não foi possível conectar ao serviço do modelo. Verifique a rede (em algumas regiões Google, OpenAI e outros precisam de proxy, configurado nos Ajustes) ou veja se o serviço local está rodando, e tente de novo.",
-  "errors.rate_limited":
-    "O serviço do modelo está limitando os pedidos temporariamente. Tente mais tarde.",
-  "errors.provider_error":
-    "O provedor do modelo não conseguiu concluir o pedido. Tente mais tarde.",
-  "errors.provider_overloaded":
-    "O provedor do modelo está sobrecarregado ou temporariamente indisponível. Tente mais tarde ou troque de modelo.",
-  "errors.provider_rejected":
-    "O provedor do modelo recusou o pedido (nome do modelo ou parâmetros não suportados). Tentar de novo não ajuda — troque de modelo ou revise os ajustes.",
-  "errors.aborted": "A resposta foi interrompida. O texto gerado até aqui foi mantido.",
-  "errors.internal":
-    "Algo deu errado internamente. Tente de novo. Se continuar, exporte os logs e fale com o desenvolvedor.",
-  "tray.open": "Abrir o b4dRoBot",
-  "tray.quit": "Sair",
-  "tray.backgroundTitle": "O b4dRoBot continua rodando em segundo plano",
-  "tray.backgroundBody":
-    "Abra o b4dRoBot pela bandeja. Para encerrar de vez, escolha Sair por completo no menu da bandeja.",
-  "permissions.serviceTrust": "Avaliação de confiança de certificados",
-  "permissions.serviceDirectory": "Consulta de usuários e grupos",
-  "permissions.serviceNotification": "Notificações do sistema",
-  "permissions.serviceKeychain": "Chaveiro do sistema",
-  "permissions.servicePasteboard": "Área de transferência do sistema",
-  "permissions.serviceProcessList": "Lista de processos",
-  "permissions.serviceUnknown": "Outro serviço do sistema",
-  "permissions.serviceOther": "Serviço do sistema {service}",
-  "permissions.sandboxRemembered": "Permissões de isolamento lembradas",
-  "permissions.sandboxRememberedSummary":
-    "{count} itens · Caminhos de escrita {writes} · Serviços locais {local} · Serviços do sistema {system}",
-  "permissions.sandboxRememberedSummary.one":
-    "{count} item · Caminhos de escrita {writes} · Serviços locais {local} · Serviços do sistema {system}",
-  "permissions.sandboxWrites": "Caminhos de escrita",
-  "permissions.sandboxLocal": "Serviços locais",
-  "permissions.sandboxSystem": "Serviços do sistema",
-  "approval.sandboxRemember": "Permitir e não perguntar de novo nesta pasta",
-  "approval.allowTaskWeb": "Permitir leitura da web pública nesta tarefa",
-  "approval.taskWebsiteHint":
-    "Vale para os membros, tentativas e reatribuições desta tarefa ou plano de grupo; só leitura de páginas públicas. Não inclui o navegador do Bot, logins, formulários nem endereços privados. Expira ao fim da tarefa, no cancelamento, ao concluir o plano ou ao reiniciar.",
-  "approval.allowConversation": "Permitir este site nesta conversa",
-  "approval.conversationWebsiteHint":
-    "Só leitura de páginas públicas em {domain} e subdomínios; sem navegador, login, formulários ou redes privadas. Só para este Bot e conversa; expira ao reiniciar.",
-  "permissions.singleRootScope": "Só na pasta {root}",
-  "permissions.topicGrantScope":
-    "Tópico {topic} · Pastas graváveis atuais: {roots} (acompanha mudanças do tópico)",
-  "permissions.topicGrantUnavailable":
-    "Pastas de trabalho indisponíveis; verificadas de novo antes de executar",
-  "permissions.topicGrantNoRoots": "Nenhuma pasta gravável",
-  "permissions.yoloUnisolated": "A aprovação automática executa comandos direto no Windows",
-  "permissions.yoloWindowsConsentedAt":
-    "Consentido em {date}. Comandos comuns elegíveis do Windows podem rodar direto em toda conversa com aprovação automática ligada. Retirar volta a exigir aprovação individual deles em todas essas conversas.",
-  "permissions.yoloWindowsConsented":
-    "Consentido. Comandos comuns elegíveis do Windows podem rodar direto em toda conversa com aprovação automática ligada. Retirar volta a exigir aprovação individual deles em todas essas conversas.",
-  "permissions.yoloWindowsNotConsented":
-    "Consentimento não dado. Você pode confirmar ao ligar a aprovação automática.",
-  "permissions.yoloWindowsWithdraw": "Retirar",
-  "permissions.yoloWindowsWithdrawFailed":
-    "Não foi possível retirar o consentimento. Tente de novo.",
-  "permissions.strictSandbox": "Isolamento estrito",
-  "permissions.strictSandboxNote":
-    "Ligado, um comando bloqueado pelo isolamento só explica o motivo; rodá-lo uma vez fora do isolamento não é oferecido, e a lista abaixo é ignorada.",
-  "permissions.sandboxAutoOutside": "Salvo automaticamente por uma versão antiga · inativo",
-  "permissions.sandboxUserOutside": "Permissão ativa · permitida por você",
-  "permissions.sandboxUserOutsidePaused":
-    "O isolamento estrito está ligado · sua permissão está pausada",
-  "permissions.sandboxRememberedOutside": "Permissão de execução direta lembrada",
-  "permissions.sandboxAutoDelete": "Apagar",
-  "permissions.sandboxOutsideCommands": "Comandos que rodam direto (fora do isolamento)",
-  "permissions.sandboxOutsideCommandsNote":
-    "Uma entrada por linha, com o programa e argumentos fixos, opcionalmente terminando em * (por exemplo git *). Cada parte de um comando composto precisa corresponder. Comandos com redirecionamento, cd ou expansão de variável não correspondem. Entradas manuais exigem confirmação toda vez. Permissões lembradas valem só na pasta listada e seguem as permissões comuns em conversas diretas. Execuções diretas não têm isolamento de arquivos nem de rede.",
-  "permissions.sandboxOutsidePlaceholder": "ex.: git * (um por linha)",
-  "permissions.sandboxOutsideCommandsStrict":
-    "O isolamento estrito está ligado, então a lista não está em vigor.",
-  "permissions.sandboxOutsideCommandsInvalid":
-    "Entrada inválida: uma por linha, um programa e seus argumentos, * só no final, no máximo 32 entradas.",
-  "permissions.unisolated": "Roda direto (sem isolamento)",
-  "permissions.note.run_command.windows":
-    "O Windows não consegue isolar comandos, então eles rodam direto como você. Ações de leitura suportadas (como listar ou ler arquivos) rodam direto quando as permissões deixam.",
-  "permissions.info.run_command.windows":
-    "Não permitir bloqueia comandos. Ações de leitura suportadas rodam direto quando as permissões deixam. Os outros comandos perguntam toda vez, a menos que a aprovação automática esteja ligada na conversa e você tenha consentido com a execução direta.",
-  "permissions.windowsAlwaysUnavailable":
-    "O Windows não consegue isolar comandos, então Executar comandos não pode ser Sempre; ligue a aprovação automática em uma conversa separadamente",
-  "permissions.connectionsAndSending": "Conexões e envios",
-  "permissions.confirmEverySend": "Este Bot pergunta antes de todo envio",
-  "approval.connection": "App conectado",
-  "approval.connectedTool": "Esta operação",
-  "approval.connectionId": "ID da conexão",
-  "approval.toolId": "ID da ferramenta",
-  "approval.connectorDetails": "Detalhes da conexão e da ferramenta",
-  "approval.connectorHint.once":
-    "Permitir só esta chamada de leitura. Perguntar de novo da próxima vez.",
-  "approval.connectorHint.bot":
-    "Permitir que este Bot use a conexão. Permissões de ferramentas e confirmações de envio continuam valendo.",
-  "approval.connectorHint.all":
-    "Permitir que todos os Bots usem a conexão. Permissões de ferramentas e confirmações de envio continuam valendo.",
-  "approval.connectorAccess": "Acesso a esta conexão",
-  "approval.connectorOnce": "Só desta vez",
-  "approval.connectorBot": "Sempre permitir este Bot",
-  "approval.connectorAll": "Permitir todos os Bots",
-  "approval.connectorAllow": "Permitir",
-  "log.previous": "Anterior",
-  "log.next": "Próximo",
-  "log.close": "Fechar",
-  "log.more": "Carregar mais",
-  "permissions.adjust": "Ajustar permissões",
-  "permissions.scope": "Alcance da permissão",
-  "permissions.allBots": "Todos os bots",
-  "permissions.followGlobal": "Seguir os ajustes globais",
-  "permissions.ceiling": "Padrão global: {level}; este Bot pode escolher por conta própria.",
-  "permissions.custom": "Ajuste independente",
-  "permissions.limited": "Os limites da pasta de trabalho e do sistema continuam valendo",
-  "permissions.effective": "Nível em vigor: {level}",
-  "permissions.globalNetwork":
-    "Os ajustes globais de rede são o padrão; este Bot pode escolher os próprios sites.",
-  "permissions.domainOutsideGlobal": "Digite um domínio de site válido.",
-  "permissions.domainLimited": "Sites: {domain}",
-  "permissions.note.computer":
-    "Cada tarefa pergunta antes com um cartão de concessão. Permissões do sistema e apps bloqueados ficam na página Uso do computador.",
-  "permissions.note.read_ai_config":
-    "Aprove cada leitura; valores sensíveis são removidos antes. A aprovação automática permite uma vez sem lembrar.",
-  "permissions.note.read_messages":
-    "Permitido por padrão. Lê os próprios tópicos e o histórico de grupo permitido; busca só nas conversas privadas deste Bot ou no grupo atual.",
-  "permissions.note.send_out":
-    "Mensagens e mudanças feitas por conexões. Enviar como você exige sua confirmação toda vez.",
-  "permissions.note.agent_delegation":
-    "Passa um trabalho para um agente externo que você adicionou (como o Codex); ele trabalha na pasta deste tópico com a própria conta. O trabalho é enviado a esse agente e ao provedor de modelo dele.",
-  "settings.permissions": "Permissões",
-  "sidebar.waiting": "Precisa da sua atenção",
-  "sidebar.waitingFor": "Esperando você: {title}",
-  "approval.label": "Aprovação de operação",
-  "approval.danger": "Operação perigosa: revise com cuidado. A permissão é pedida toda vez.",
-  "approval.dangerReview": "Operação perigosa. Revise com cuidado.",
-  "approval.deny": "Negar",
-  "approval.allowOnce": "Permitir desta vez",
-  "approval.allowRound": "Permitir nesta rodada",
-  "approval.windowsConsentAgree": "Concordar e executar direto",
-  "approval.windowsConsentTitle": "Executar comandos comuns direto neste computador?",
-  "approval.windowsConsentBody":
-    "O Windows não tem sandbox de comandos. Se você concordar, comandos comuns que um Bot roda na pasta de trabalho (como builds, testes, git e instalação de dependências) podem rodar sem perguntar toda vez. Eles rodam na sua conta do Windows, então podem ler e alterar arquivos que você acessa e usar a rede.",
-  "approval.windowsConsentStillAsks":
-    "O b4dRoBot ainda pergunta antes de apagar arquivos fora da pasta de trabalho ou que não consegue confirmar, usar direitos de administrador, gravar fora da pasta de trabalho, mexer em pastas de chaves ou credenciais ou mudar ajustes do sistema.",
-  "approval.windowsConsentScope":
-    "Isto vale só em conversas com aprovação automática ligada ou quando você escolheu “Permitir nesta rodada”; concordar também libera os comandos comuns desta rodada. Todo comando executado direto é registrado, e você pode retirar isso em Ajustes › Permissões.",
-  "approval.windowsCommandsAsk":
-    "Este computador não concordou em executar comandos comuns direto: com a aprovação automática ligada, os comandos comuns desta tarefa ainda perguntam toda vez.",
-  "approval.allowRoundHint":
-    "Não perguntar de novo sobre este tipo de ação até o fim desta rodada. Etapas arriscadas, pagas e enviadas em seu nome continuam perguntando. Nada fica lembrado.",
-  "approval.allowAlways": "Sempre permitir",
-  "approval.alwaysHint":
-    "“Sempre permitir”: {scope}. Você pode revogar na aba Permissões deste Bot.",
-  "approval.sandboxRememberHint":
-    "Sempre permitir: {scope}. Revogue em Ajustes › Permissões › Permissões de isolamento lembradas.",
-  "approval.routineRememberHint":
-    "{scope}. Você pode revogar quando quiser nas Permissões desta rotina.",
-  "approval.revokeServiceHint": "Revogar o acesso ao serviço nos Ajustes",
-  "approval.systemServiceDetails": "Mostrar identificador do serviço do sistema",
-  "approval.rememberPrograms":
-    "Não perguntar de novo para os mesmos programas ({programs}) nas pastas de trabalho, incluindo subpastas",
-  "approval.rememberWeb": "Não perguntar de novo para {scope} (sem subdomínios)",
-  "approval.rememberPrivateOrigin":
-    "Lembrar este endereço privado ({origin}) e não perguntar de novo (revogável em Permissões)",
-  "permissions.privateOriginScope": "Endereço privado · {origin}",
-  "approval.rememberSubmit":
-    "Não perguntar de novo antes de enviar formulários em {scope} (inclui subdomínios)",
-  "permissions.submitScope": "Enviar formulários · {site}",
-  "approval.rememberWebRead":
-    "Não perguntar de novo quando este Bot lê páginas públicas (só leitura; navegador do Bot, logins e envio de formulários continuam perguntando; endereços privados continuam bloqueados)",
-  "permissions.webReadScope": "Ler páginas públicas da web",
-  "approval.rememberPaidImage": "Não perguntar de novo para este Bot com este modelo ({model})",
-  "permissions.paidImageScope": "Geração de imagem paga · {model}",
-  "approval.rememberWrite":
-    "Não perguntar de novo para gravações nas pastas de trabalho, incluindo subpastas",
-  "approval.groupWriteHint":
-    "O ajuste de gravação de arquivos deste grupo exige aprovação. Lembrar o acesso de gravação nestas pastas cobre os membros do grupo, então etapas seguintes no mesmo local não perguntam de novo. Gravações fora destas pastas continuam exigindo aprovação toda vez.",
-  "approval.rememberFolder": "Não perguntar de novo para este tipo de operação nesta pasta",
-  "approval.chatCountdown": "Restam {time} · Pausa para sua decisão quando o tempo acabar",
-  "approval.countdown": "Restam {time} · Expira se não for respondido",
-  "approval.paused": "Pausado — esperando você",
-  "approval.awaitingExpiry": "Confirmando o resultado…",
-  "approval.row.command": "Comando",
-  "approval.row.tokens": "Tokens",
-  "approval.row.cwd": "Pasta",
-  "approval.tokensHidden": "{names} (o valor nunca é mostrado)",
-  "approval.tokenInjection":
-    "O cartão esconde o valor do token. Depois de aprovado, o programa recebe o valor original em uma variável de ambiente ao rodar.",
-  "approval.allowTokenAlways": "Sempre permitir este token",
-  "approval.allowTokensAlways": "Sempre permitir estes tokens",
-  "approval.allowFuture": "Sempre permitir",
-  "approval.whyAsk": "Por que estão me perguntando?",
-  "approval.yoloSkip":
-    "A aprovação automática está ligada, mas {reason}, então sempre precisa do seu OK.",
-  "approval.yoloSkip.danger": "esta etapa é arriscada",
-  "approval.yoloSkip.windows_delete_variable":
-    "o alvo da exclusão usa uma variável, então o b4dRoBot não sabe o que será removido",
-  "approval.yoloSkip.windows_delete_wildcard":
-    "o alvo da exclusão usa curingas (* ou ?) e pode remover vários arquivos",
-  "approval.yoloSkip.windows_delete_piped":
-    "o alvo da exclusão vem de um pipeline, então o b4dRoBot não sabe de antemão o que será removido",
-  "approval.yoloSkip.windows_delete_outside":
-    "o alvo da exclusão está fora da pasta de trabalho deste comando",
-  "approval.yoloSkip.windows_delete_protected":
-    "o alvo da exclusão está em uma pasta protegida (dados do b4dRoBot, pasta inicial de comandos, raiz somente leitura ou pasta do sistema)",
-  "approval.yoloSkip.windows_delete_workplace_root":
-    "a exclusão recursiva atinge a própria pasta de trabalho ou uma das pastas acima",
-  "approval.yoloSkip.windows_delete_dynamic":
-    "a exclusão está dentro de uma sintaxe dinâmica ou aninhada (como cmd /c, bloco de script, Invoke-Expression ou um alias)",
-  "approval.yoloSkip.windows_delete_unparsed":
-    "não foi possível resolver o caminho do alvo da exclusão",
-  "approval.yoloSkip.send": "esta etapa envia algo a outras pessoas em seu nome",
-  "approval.yoloSkip.paid": "esta etapa custa dinheiro",
-  "approval.yoloSkip.stop": "esta etapa interrompe um trabalho em andamento",
-  "approval.yoloSkip.unknownAgentAction":
-    "esta é uma ação de agente externo que o b4dRoBot não consegue identificar",
-  "approval.yoloSkip.windows": "esta etapa roda sem o isolamento de comandos do Windows",
-  "approval.yoloSkip.windowsConsent":
-    "A aprovação automática está ligada, mas este computador não concordou em executar comandos comuns direto. Revise esse consentimento na confirmação da aprovação automática da conversa.",
-  "approval.yoloSkip.windowsCommand":
-    "os efeitos deste comando do Windows não podem ser verificados",
-  "approval.yoloSkip.windowsRead":
-    "este comando do Windows lê arquivos fora das pastas de trabalho",
-  "approval.yoloSkip.other": "este tipo de ação",
-  "approval.connectorTitle": "{bot} quer usar {name} para ler: {tool}",
-  "approval.secretChanged":
-    "Os segredos mudaram em outro lugar e precisam ser confirmados de novo. Atualize as aprovações pendentes.",
-  "approval.error": "Não foi possível confirmar a decisão. Atualize e tente de novo.",
-  "approval.loadError": "Não foi possível carregar as aprovações pendentes.",
-  "approval.pending": "Esperando sua decisão",
-  "approval.allowed": "Você permitiu isto",
-  "approval.denied": "Você negou isto",
-  "approval.auto_denied": "Negado automaticamente",
-  "approval.cancelled": "Parado; aprovação cancelada",
-  "approval.expired": "Aprovação expirada",
-  "approval.superseded":
-    "Esta etapa ficou desatualizada: a conversa já avançou. Peça ao Bot para fazer de novo se ainda precisar.",
-  "approval.revokeHint": "Revogar nos Ajustes",
-  "approval.showDiff": "Mostrar diff",
-  "facts.network": "Rede",
-  "approval.directRunRemember": "Executar e lembrar",
-  "approval.manageDirectRun": "Gerenciar permissões salvas de execução direta",
-  "approval.directRunLegacy":
-    "O b4dRoBot antigo deste computador pode lembrar sozinho esta permissão de execução direta. Atualize o b4dRoBot no computador para escolher se quer lembrar.",
-  "approval.directRunRememberHint":
-    "Depois que esta execução terminar, qualquer Bot em conversa direta poderá rodar comandos correspondentes que começam com “{program}” a partir de “{folder}” com permissões comuns, sem pedido separado para pular o isolamento. Comandos futuros podem usar outros argumentos e acessar arquivos fora da pasta e a rede. Remova esta permissão em Ajustes › Permissões › Avançado.",
-  "approval.outsideWriteFolderHint":
-    "Use o seletor do sistema para adicionar uma pasta gravável a este tópico. Adicionar invalida este pedido para o Bot tentar de novo. Você também pode adicionar pastas pelo menu de pasta do tópico.",
-  "approval.addWritableFolder": "Adicionar esta pasta como gravável",
-  "commandProtection.advanced": "Avançado",
-  "commandProtection.copied": "Copiado",
-  "commandProtection.recheck": "Verificar de novo",
-  "isolation.available": "Ativada",
-  "workplaces.remove": "Remover",
-  "workplaces.removeNamed": "Remover {name}",
-  "permissions.note":
-    "Estas são as permissões padrão de todo Bot. Cada Bot pode mudá-las em Permissões no perfil dele.",
-  "permissions.error": "Não foi possível carregar ou salvar as permissões. Tente de novo.",
-  "permissions.operations": "Operações locais",
-  "permissions.category.run_command": "Executar comandos",
-  "permissions.category.computer": "Usar o computador",
 };
