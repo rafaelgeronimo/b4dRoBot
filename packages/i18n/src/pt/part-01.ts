@@ -20,11 +20,13 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "memorySettings.dream.undo": "Desfazer",
   "memorySettings.dream.changes": "Ver alterações",
   "memorySettings.dream.options": "Avançado",
+  "projectMemory.titleGeneric": "Memória do projeto",
   "memorySettings.restore": "Restaurar",
   "memorySettings.addedByYou": "Adicionado por você",
   "memorySettings.deleted": "Memória apagada",
   "memorySettings.archivedCount": "{count} arquivados",
   "memorySettings.title": "Memória",
+  "memorySettings.bot": "Memória do Bot",
   "memorySettings.group": "Memória compartilhada do grupo",
   "memorySettings.archivedOwner": "Arquivado",
   "memorySettings.state": "Mostrar",
@@ -36,6 +38,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "memorySettings.next": "Próxima página",
   "memorySettings.refresh": "Atualizar",
   "memorySettings.category": "Categoria",
+  "memorySettings.text": "Texto da memória",
   "memorySettings.edit": "Editar",
   "memorySettings.delete": "Apagar",
   "tool.memory_update": "Atualizar memória",
@@ -50,6 +53,8 @@ export const part01: Partial<Record<TranslationKey, string>> = {
     "Entregas antigas movidas para .b4drobot/out: {moved} movidas, {skipped} deixadas no lugar (nome em uso)",
   "facts.value.unknown_command_directory":
     "O local de escrita é desconhecido e este comando não tem isolamento confirmado; aprove esta chamada individualmente",
+  "facts.value.unknown_command_directory_sandboxed":
+    "O local de escrita é desconhecido; o isolamento restringe a escrita às pastas de trabalho. Esta aprovação não pode ser lembrada nem usada para pré-autorizar rotinas",
   "policy.whyAsk": "Por que precisa de aprovação: {reason}",
   "policy.details": "Mostrar etapas da decisão",
   "policy.source.bot": "Ajustes do Bot",
@@ -947,9 +952,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "draft.error.load": "Não foi possível ler o rascunho. Tente de novo.",
   "draft.error.changed": "O rascunho ou a conexão mudou. Veja o resultado mais recente.",
   "draft.error.invalid": "O conteúdo tem no máximo 64 KiB. Encurte antes de enviar.",
-  "draft.error.denied": "As permissões atuais não permitem enviar.",
-  "draft.error.failed": "O envio falhou. Confira o destino antes de preparar um novo rascunho.",
-  "draft.error.uncertain":
-    "Não foi possível confirmar o resultado. Verifique antes para não enviar duas vezes.",
-  "draft.inboxTab": "Rascunhos",
 };

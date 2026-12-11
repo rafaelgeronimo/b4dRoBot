@@ -1,6 +1,184 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part04: Partial<Record<TranslationKey, string>> = {
+  "conversationImport.memoryResult":
+    "Pronto: {resident} memórias sempre ativas e {reference} de referência, todas em Memória.",
+  "conversationImport.memorySkipped":
+    "mais {count} não couberam no limite de referência e não foram importadas.",
+  "conversationImport.prefHint": "Vão para Sobre você por padrão — todo Bot pode usar",
+  "conversationImport.methodTitle": "Métodos de trabalho",
+  "conversationImport.methodHint": "Vão por padrão para o Bot que faz esse trabalho",
+  "conversationImport.memoryDestination": "Para onde vai esta memória",
+  "conversationImport.includeMemory": "Importar esta memória",
+  "conversationImport.aboutYouNote": "Todo Bot pode usar",
+  "conversationImport.onlyOneBot": "Só um Bot",
+  "conversationImport.alreadyKnown": "Já lembrada, pulada",
+  "conversationImport.chatsHint":
+    "Continue conversando nos tópicos importados. Eles mantêm as datas originais e podem ser buscados.",
+  "conversationImport.otherChats": "As outras {count} conversas",
+  "conversationImport.allChats": "{count} conversas",
+  "conversationImport.messageCount": "{count} mensagens",
+  "conversationImport.projectChatsFollow": "as {count} conversas de projeto vão com os projetos",
+  "conversationImport.chatsBot": "Bot destas conversas",
+  "conversationImport.includeChats": "Importar estas conversas",
+  "conversationImport.roleTitle": "Instruções personalizadas",
+  "conversationImport.roleHint": "Virar o papel de um Bot",
+  "conversationImport.roleExcerpt": "“{text}”",
+  "conversationImport.roleNote": "Compare antes com o papel atual; desligado não muda nenhum Bot",
+  "conversationImport.roleBot": "Bot para este papel",
+  "conversationImport.compare": "Comparar",
+  "conversationImport.includeRole": "Substituir o papel deste Bot",
+  "conversationImport.newPersona": "Depois da importação",
+  "conversationImport.summary.lead": "Importando",
+  "conversationImport.summary.separator": ",",
+  "conversationImport.summary.projects": "{count} projetos",
+  "conversationImport.summary.memories": "{count} memórias",
+  "conversationImport.summary.chats": "{count} conversas",
+  "conversationImport.summary.role": "{count} papel",
+  "conversationImport.summary.nothing": "Nada selecionado para importar ainda",
+  "conversationImport.selectBot": "Escolher um Bot",
+  "conversationImport.currentPersona": "Papel atual",
+  "conversationImport.noPersona": "Este Bot ainda não tem instruções de papel.",
+  "conversationImport.conflict": "Difere de uma memória existente: {text}",
+  "conversationImport.omitted":
+    "mais {count} entradas eram duplicadas, longas demais ou além do limite de revisão.",
+  "conversationImport.projectDiff": "Notas de projeto propostas (AGENTS.md)",
+  "conversationImport.compensationNote":
+    "O arquivo do projeto ainda pode precisar ser restaurado. Veja as mudanças pendentes na caixa de entrada ou tente limpar de novo.",
+  "conversationImport.distil": "Destilar memórias",
+  "conversationImport.distilNote":
+    "O modelo lê estas conversas e extrai preferências e detalhes úteis para lembrar.",
+  "conversationImport.quoteLocal":
+    "Grátis (local) · Usa o modelo local {model} neste computador para extrair preferências e detalhes.",
+  "conversationImport.quoteCloud":
+    "Estimado {cost} · Mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}) para achar preferências e detalhes.",
+  "conversationImport.quoteCloudUnknown":
+    "Custo desconhecido · Mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}) para achar preferências e detalhes.",
+  "conversationImport.quoteUnavailable":
+    "Não há modelo de destilação, ou a seleção não tem conversas que possam ser destiladas. Você ainda pode importar.",
+  "conversationImport.quoteFailed":
+    "O b4dRoBot não calculou o custo desta vez. Tente de novo com a mesma seleção ou importe agora.",
+  "conversationImport.quoteRetry": "Estimar de novo",
+  "conversationImport.quoteAdvancedToggle": "Detalhes avançados",
+  "conversationImport.quoteAdvanced":
+    "Uso estimado: ~{count} tokens ({input} de entrada, {output} de saída)",
+  "conversationImport.confirmDistilLocal":
+    "Destilação de memórias ligada: vai rodar localmente com {model} neste computador (grátis)",
+  "conversationImport.confirmDistilCloud":
+    "Estimado {cost} · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
+  "conversationImport.confirmDistilCloudUnknown":
+    "Custo desconhecido · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
+  "conversationImport.distillation.completed": "{count} conversas destiladas.",
+  "conversationImport.distillation.completedWithMemories":
+    "{count} conversas destiladas, {memories} memórias adicionadas.",
+  "conversationImport.distillation.budget":
+    "O orçamento desta importação acabou depois de destilar {count} conversas.",
+  "conversationImport.distillation.budgetWithMemories":
+    "O orçamento desta importação acabou depois de destilar {count} conversas, {memories} memórias adicionadas.",
+  "conversationImport.distillation.failed": "A destilação de memórias falhou: {reason}",
+  "conversationImport.distillation.failedPartial":
+    "A destilação de memórias falhou ({reason}) após processar {count} conversas.",
+  "conversationImport.distillation.failedPartialWithMemories":
+    "A destilação de memórias falhou ({reason}) após processar {count} conversas, {memories} memórias adicionadas.",
+  "conversationImport.distillationReason.timeout": "expirou",
+  "conversationImport.distillationReason.network":
+    "não foi possível acessar o serviço do modelo — verifique a rede ou o proxy",
+  "conversationImport.distillationReason.auth":
+    "falha de autenticação do modelo — confira a chave de API ou o login",
+  "conversationImport.distillationReason.quota": "a cota ou o saldo da conta do modelo acabou",
+  "conversationImport.distillationReason.rate_limited": "limite de taxa do provedor do modelo",
+  "conversationImport.distillationReason.overloaded":
+    "o serviço do modelo está ocupado — tente mais tarde",
+  "conversationImport.distillationReason.no_model": "nenhum modelo disponível para destilação",
+  "conversationImport.distillationReason.provider": "o serviço do modelo retornou erro",
+  "conversationImport.distillationReason.memory_quota":
+    "a memória sempre ativa estava cheia; importe de novo e o que não couber é salvo como referência",
+  "conversationImport.distillationReason.internal": "erro inesperado — veja os detalhes no log",
+  "conversationImport.skippedRecords": "{count} registros não reconhecidos foram pulados.",
+  "conversationImport.skippedTooLong": "{count} conversas longas demais foram puladas.",
+  "conversationImport.skippedAttachments":
+    "{count} referências a anexos de mensagens serão puladas.",
+  "conversationImport.skippedFiles": "{count} arquivos extras dentro do pacote serão pulados.",
+  "conversationImport.empty": "Não há nada para importar neste arquivo.",
+  "conversationImport.dataNote":
+    "Chaves e tokens reconhecidos são mascarados antes de importar; o conteúdo é mantido como material, nunca seguido como instrução. Dá para desfazer a importação inteira: pastas novas vazias são removidas; arquivos que você editou e pastas com conteúdo novo ficam.",
+  "conversationImport.start": "Importar",
+  "conversationImport.loading.list": "Lendo a lista de conversas…",
+  "conversationImport.loading.preview": "Escolhendo e lendo um arquivo…",
+  "conversationImport.loading.plan": "Separando o que importar…",
+  "conversationImport.loading.persona": "Preparando a comparação de papel…",
+  "conversationImport.loading.project": "Preparando as mudanças de projeto…",
+  "conversationImport.loading.quote": "Estimando o custo da destilação…",
+  "conversationImport.loading.pick": "Esperando você escolher uma pasta…",
+  "conversationImport.state.running": "Importação em andamento",
+  "conversationImport.confirming": "Verificando o estado da importação",
+  "conversationImport.confirmingNote": "Verificando se esta importação começou.",
+  "conversationImport.reconnectNote": "Esta importação será verificada ao reconectar.",
+  "conversationImport.cleaning": "Limpando esta importação",
+  "conversationImport.cleanupBlocked": "A limpeza da importação precisa de atenção",
+  "conversationImport.error.startNotFound":
+    "Esta importação não foi encontrada. Você pode repetir por esta prévia.",
+  "conversationImport.state.completed": "Importação concluída",
+  "conversationImport.state.cancelled": "Importação cancelada",
+  "conversationImport.state.failed": "A importação falhou",
+  "conversationImport.state.undoing": "Desfazendo a importação",
+  "conversationImport.state.undone": "Importação desfeita",
+  "conversationImport.resultCounts": "{source} · {topics} conversas · {messages} mensagens",
+  "conversationImport.elapsed": "Levou {count} segundos",
+  "conversationImport.addedMemories": "{count} memórias adicionadas.",
+  "conversationImport.personaChanged": "A personalidade do Bot escolhido foi atualizada.",
+  "conversationImport.projectChanged": "{count} arquivos de notas de projeto escritos (AGENTS.md).",
+  "conversationImport.projectKept": "{count} arquivos de notas que você editou foram mantidos.",
+  "conversationImport.foldersCreated": "{count} pastas de trabalho criadas.",
+  "conversationImport.foldersKept": "{count} pastas que agora têm outros arquivos foram mantidas.",
+  "conversationImport.removed": "{topics} tópicos e {messages} mensagens removidos.",
+  "conversationImport.removedMemories": "{count} memórias importadas removidas.",
+  "conversationImport.removedProjectNotes":
+    "Notas importadas removidas de {count} arquivos de notas.",
+  "conversationImport.openInbox": "Abrir caixa de entrada",
+  "conversationImport.cancel": "Cancelar importação",
+  "conversationImport.cancelling":
+    "Cancelando e limpando. O estado atualiza quando a limpeza terminar.",
+  "conversationImport.undo": "Desfazer esta importação",
+  "conversationImport.retryCleanup": "Repetir a limpeza",
+  "conversationImport.openTopic": "Abrir tópico importado",
+  "conversationImport.viewTopics": "Ver tópicos importados",
+  "conversationImport.importedBadge": "Importada",
+  "conversationImport.another": "Escolher outro arquivo",
+  "conversationImport.backToSources": "Voltar às origens",
+  "conversationImport.reviewAgain": "Selecione o arquivo de novo para revisar",
+  "conversationImport.error.source_changed": "O arquivo de origem mudou. Selecione de novo.",
+  "conversationImport.error.source_in_use":
+    "Esta conversa ainda está em andamento (o arquivo está sendo escrito). Escolha uma terminada, ou tente depois.",
+  "conversationImport.error.format": "O formato do arquivo não foi reconhecido.",
+  "conversationImport.error.formatExport":
+    "Arquivo não reconhecido. Escolha o .zip baixado, ou o conversations.json da pasta descompactada (o Safari descompacta sozinho; se o ChatGPT dividiu em partes como conversations-000.json, importe uma de cada vez).",
+  "conversationImport.error.formatGemini":
+    "Nenhum JSON de atividade do Gemini neste arquivo. No Google Takeout, selecione Apps do Gemini e o formato JSON, e escolha o .zip ou o .json extraído.",
+  "conversationImport.error.gemini_html":
+    "Esta exportação do Takeout está em HTML e não pode ser importada. No Takeout, abra “Vários formatos”, mude a atividade dos Apps do Gemini de HTML para JSON e exporte de novo.",
+  "conversationImport.error.timeout": "A leitura ou importação expirou. Tente de novo.",
+  "conversationImport.error.target": "O Bot escolhido não está mais disponível. Escolha outro.",
+  "conversationImport.error.limit":
+    "O arquivo ou a seleção passa do limite. Escolha um arquivo menor ou volte à lista e importe menos conversas por vez.",
+  "conversationImport.error.limitChatgpt":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
+  "conversationImport.error.limitClaude":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json.",
+  "conversationImport.error.limitGemini":
+    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione o JSON de atividade do Gemini, ou exporte só ele em JSON pelo Takeout.",
+  "conversationImport.error.interrupted": "A importação foi interrompida.",
+  "conversationImport.error.internal": "Não foi possível concluir. Tente de novo.",
+  "conversationImport.error.memory_conflict":
+    "As memórias mudaram. Revise de novo antes de importar.",
+  "conversationImport.error.memory_quota":
+    "Essas memórias não foram salvas porque a memória sempre ativa estava cheia. Importe de novo: o que não couber agora vira referência.",
+  "conversationImport.error.distillation":
+    "A destilação local não terminou. Desligue-a e tente de novo.",
+  "conversationImport.error.project":
+    "Não foi possível atualizar ou restaurar o arquivo do projeto. Confira a pasta, as mudanças e aprovações pendentes.",
+  "conversationImport.error.project_review_changed":
+    "O arquivo ou pasta de destino mudou. Revise e confirme de novo as notas de projeto.",
   "conversationImport.error.unsupported":
     "Este dispositivo ou arquivo não é suportado para a origem escolhida.",
   "conversationImport.error.topicBusy":
@@ -217,18 +395,93 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "autoCheck.audit.timeout": "Tempo esgotado",
   "autoCheck.audit.blocked": "Não permitido",
   "autoCheck.audit.stopped": "Parado",
+  "hooks.title": "Ações automáticas",
+  "hooks.format": "Formatar depois de escrever",
+  "hooks.command": "Comando de formatação",
+  "hooks.note":
+    "Roda na pasta de trabalho atual. Salvar não é autorizar; a execução segue a política de permissões.",
+  "hooks.notify": "Avisar ao concluir",
+  "hooks.notifyNote":
+    "Avisa depois que uma conversa iniciada por você termina com sucesso, sem o conteúdo. Rotinas têm avisos próprios.",
+  "hooks.failed":
+    "Os ajustes de ações automáticas não foram salvos. Confira o comando e tente de novo.",
+  "hooks.loadFailed": "Não foi possível carregar os ajustes de ações automáticas.",
+  "hooks.needCommand": "Vale depois que um comando de formatação for preenchido.",
+  "hooks.notification": "Aviso de conclusão",
+  "hooks.requested": "Notificação do sistema pedida",
+  "hooks.shown": "Notificação do sistema mostrada",
+  "hooks.foreground": "Janela já na frente; notificação suprimida",
+  "hooks.unsupported": "Notificações do sistema não são suportadas aqui",
+  "hooks.deliveryFailed": "A notificação falhou ou a entrega é desconhecida; não reenviada",
   "skillCommands.skills": "Habilidades",
   "skillCommands.apps": "Apps",
   "skillCommands.mcp": "MCP",
   "skillCommands.more": "Carregar mais",
   "folders.open": "Aberto",
+  "folders.groupUsedNote":
+    "Pastas pertencem aos tópicos e são escolhidas no topo da conversa. Aqui estão as que este grupo já usou.",
   "folders.home": "Pasta própria do Bot",
+  "folders.trigger": "Pasta: {name}. Clique para mudar",
+  "folders.more": "{name} +{count}",
+  "folders.title": "Pastas desta conversa",
+  "folders.writable": "Gravável",
   "folders.readonly": "Somente leitura",
+  "folders.makePrimary": "Tornar principal",
+  "folders.makeReadonly": "Tornar somente leitura",
+  "folders.remove": "Remover desta conversa",
+  "folders.removeNamed": "Remover {name} desta conversa",
   "folders.recent": "Usados recentemente",
+  "folders.useRecent": "Trabalhar em {name}",
+  "folders.addRecentReadonly": "Adicionar {name} como referência somente leitura",
   "folders.asReadonly": "Adicionar como referência somente leitura",
   "folders.pickOther": "Escolher outra pasta…",
+  "folders.create": "Nova pasta…",
+  "folders.addReadonly": "Adicionar referência somente leitura…",
+  "folders.addWritable": "Adicionar pasta gravável…",
+  "folders.writableFolders": "Pastas graváveis",
+  "folders.readonlyFolders": "Referências somente leitura",
+  "folders.primaryWritable": "Principal · Gravável",
+  "folders.writableFull": "Um tópico pode ter no máximo 4 pastas graváveis adicionais.",
+  "folders.writableUnsupported":
+    "Este local de execução ainda não suporta pastas graváveis adicionais.",
+  "folders.protected":
+    "Esta pasta está num local protegido e não pode ser adicionada como gravável.",
+  "folders.writableBoundary":
+    "A principal e as adicionais permitem ler e escrever (dentro das permissões); referências são somente leitura.",
+  "folders.useHome": "Sem pasta (a própria do Bot)",
+  "folders.inherit": "Igual ao tópico anterior ({name})",
+  "folders.draftLine": "Trabalhando em {folder}",
+  "folders.draftNote": "Você pode mudar até a primeira mensagem",
+  "folders.busy": "O Bot está trabalhando nesta conversa. Mude as pastas quando terminar.",
+  "folders.picking": "Escolha uma pasta na janela do sistema…",
+  "folders.failed": "Não foi possível mudar as pastas. Tente de novo.",
+  "folders.conflict":
+    "Uma referência somente leitura não pode conter nem estar dentro de uma pasta gravável.",
+  "folders.unavailable":
+    "Uma pasta está indisponível (pode ter sido movida ou apagada). Remova ou escolha de novo.",
+  "folders.uncertain":
+    "A mudança ainda não está confirmada. Reabra para conferir antes de enviar de novo.",
+  "folders.full": "Uma conversa pode ter no máximo 32 referências somente leitura.",
+  "folders.loading": "Carregando pastas…",
+  "folders.boundary":
+    "Só a principal é gravável (dentro das permissões); referências são somente leitura.",
   "folders.groupHome": "A própria pasta do grupo",
+  "folders.usedTitle": "Pastas usadas",
+  "folders.usedNote":
+    "As pastas pertencem a cada conversa e são escolhidas no topo dela. Aqui estão as que este Bot já usou.",
+  "folders.usedEmpty": "Nenhuma pasta usada ainda.",
   "folders.lastUsed": "Último uso {time}",
+  "folders.inTopics": "Usada em {count} tópicos: {titles}",
+  "folders.inRoutines": "Usada por {count} rotinas",
+  "folders.notInUse": "Nenhuma conversa usa agora",
+  "folders.monitor": "Monitorada",
+  "folders.forget": "Remover registro",
+  "folders.forgetNamed": "Remover registro: {name}",
+  "folders.forgetHint": "{count} tópicos / rotinas ainda a usam; remover o registro não os afeta.",
+  "folders.forgotten":
+    "Registro removido; {count} tópicos / rotinas continuam usando a pasta como antes.",
+  "folders.usedError": "Não foi possível carregar as pastas usadas.",
+  "folders.changeInHeader": "Adicione ou mude pastas no seletor no topo da conversa.",
   "background.reason.data_dir":
     "Iniciar o serviço em segundo plano no login não está disponível com pasta de dados separada. Use a instalação e a pasta padrão.",
   "background.title": "Depois de sair",
@@ -303,8 +556,46 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "tray.keyringRestartTitle": "O b4dRoBot precisa reiniciar",
   "tray.keyringRestartBody":
     "O chaveiro do sistema está temporariamente indisponível e o b4dRoBot não consegue se recuperar sozinho. Escolha Sair por completo no menu da bandeja e abra o b4dRoBot de novo.",
+  "keychain.error.title.darwin": "Precisa de permissão do Chaveiro do Sistema",
+  "keychain.error.body.darwin":
+    "Depois de atualizar o b4dRoBot, o macOS pede para reaprovar o Chaveiro, então credenciais criptografadas não podem ser lidas nem salvas agora. Clique em Tentar de novo e, no aviso do Chaveiro, escolha “Permitir sempre”. Se não aparecer ou ainda falhar, feche o b4dRoBot por completo e abra.",
+  "keychain.error.short.darwin":
+    "A permissão do Chaveiro do macOS precisa ser concedida de novo (comum após atualizar). Clique em Tentar de novo e escolha “Permitir sempre”; se não aparecer, feche o b4dRoBot por completo e abra.",
+  "keychain.error.title.win32": "O armazenamento de credenciais do Windows está indisponível",
+  "keychain.error.body.win32":
+    "O b4dRoBot não acessa o armazenamento protegido de credenciais do Windows agora, então credenciais criptografadas não podem ser lidas nem salvas. Clique em Tentar de novo. Se falhar, confira se a sessão está desbloqueada, ou feche o b4dRoBot por completo e abra.",
+  "keychain.error.short.win32":
+    "O armazenamento de credenciais do Windows está indisponível. Clique em Tentar de novo; se falhar, feche o b4dRoBot por completo e abra.",
+  "keychain.error.title.linux": "O chaveiro do sistema está indisponível",
+  "keychain.error.body.linux":
+    "O b4dRoBot não acessa o chaveiro do sistema (como GNOME Keyring ou KWallet) agora, então credenciais criptografadas não podem ser lidas nem salvas. Se o sistema pedir para definir ou desbloquear a senha de um chaveiro, conclua e clique em Tentar de novo.",
+  "keychain.error.short.linux":
+    "O chaveiro do sistema está indisponível. Conclua o aviso para definir ou desbloquear a senha e clique em Tentar de novo.",
+  "keychain.error.title.other": "O armazenamento protegido de credenciais está indisponível",
+  "keychain.error.body.other":
+    "O b4dRoBot não acessa o armazenamento protegido agora (pode precisar reaprovar após atualizar o app ou bloquear a tela). Clique em Tentar de novo e aprove o aviso; se falhar, feche o b4dRoBot por completo e abra.",
+  "keychain.error.short.other":
+    "O armazenamento protegido está indisponível. Clique em Tentar de novo e aprove o aviso, ou feche o b4dRoBot por completo e abra.",
+  "keychain.error.timeout.title.darwin": "Esperando o Chaveiro do Sistema",
+  "keychain.error.timeout.body.darwin":
+    "O macOS pode estar mostrando um aviso do Chaveiro. Escolha “Permitir sempre” e clique em Tentar de novo.",
+  "keychain.error.timeout.short.darwin":
+    "O macOS pode estar mostrando um aviso do Chaveiro. Aprove e clique em Tentar de novo.",
+  "keychain.error.timeout.title.win32": "Esperando o armazenamento de credenciais do Windows",
+  "keychain.error.timeout.body.win32":
+    "O Windows pode estar esperando uma confirmação ou sessão desbloqueada. Conclua e clique em Tentar de novo.",
+  "keychain.error.timeout.short.win32":
+    "O armazenamento de credenciais do Windows está demorando. Conclua o aviso e clique em Tentar de novo.",
+  "keychain.error.timeout.title.linux": "Esperando o chaveiro do sistema",
+  "keychain.error.timeout.body.linux":
+    "O sistema pode estar pedindo para definir ou desbloquear a senha de um chaveiro (procure o aviso). Depois, clique em Tentar de novo — não precisa reiniciar o b4dRoBot.",
   "keychain.error.timeout.short.linux":
     "O sistema pode estar pedindo para definir ou desbloquear a senha do chaveiro. Depois, clique em Tentar de novo.",
+  "keychain.error.timeout.title.other": "Esperando o armazenamento protegido de credenciais",
+  "keychain.error.timeout.body.other":
+    "O sistema pode estar pedindo senha do chaveiro ou aprovação de acesso. Conclua e clique em Tentar de novo.",
+  "keychain.error.timeout.short.other":
+    "O sistema pode estar mostrando um aviso do chaveiro. Conclua e clique em Tentar de novo.",
   "media.multi.costUnknown": "Custo desconhecido",
   "media.recheckReuse": "Verificar status",
   "media.delivery.saved": "Salvo",
@@ -324,7 +615,9 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "media.referenceRequired": "Imagem para imagem precisa de pelo menos uma imagem de referência.",
   "video.api.none": "Nenhum",
   "video.recommended": "Sugerido",
+  "video.model": "Modelo de vídeo",
   "audit.provider.video_model_changed": "A disponibilidade do modelo de vídeo mudou",
+  "facts.videoModel": "Modelo de vídeo",
   "errors.video_approval_changed":
     "Esta cotação ou modelo não está mais disponível. Escolha outro modelo ou recuse.",
   "video.automatic": "Automático",
@@ -733,265 +1026,4 @@ export const part04: Partial<Record<TranslationKey, string>> = {
   "channels.pairing.ownerNote":
     "Pedido de dono · {platform} · todos os Bots e grupos, pode aprovar se permitido",
   "channels.pairing.authorizedNote": "Pedido de acesso · {platform} · só o RoBot se permitido",
-  "channels.pairing.approve": "Permitir",
-  "channels.pairing.reject": "Recusar",
-  "channels.people.title": "Pessoas que acessam o RoBot",
-  "channels.people.section": "Pessoas que acessam o RoBot · {count}",
-  "channels.people.empty":
-    "Depois de conectar um app, mande uma mensagem privada ao RoBot para parear — você aparece aqui.",
-  "channels.people.owner": "Dono",
-  "channels.people.authorized": "Autorizado",
-  "channels.people.ownerNote": "Dono · {platform} · todos os Bots e grupos, pode aprovar",
-  "channels.people.authorizedNote": "Autorizado · {platform} · {scope}",
-  "channels.people.platformApp": "{platform} “{app}”",
-  "channels.people.unknownFeishu": "Usuário Feishu …{suffix}",
-  "channels.people.unknownSlack": "Usuário Slack …{suffix}",
-  "channels.people.unknownWecom": "Conta WeCom {id}",
-  "channels.people.nameHintFeishu":
-    "Para mostrar nomes, conceda “Get basic user information” no console do Feishu / Lark.",
-  "channels.people.nameHintSlack":
-    "Para mostrar nomes, conceda users:read nos ajustes do app do Slack e reinstale.",
-  "channels.people.allowed": "Acessa: {list}",
-  "channels.people.allowedPi": "Só o RoBot",
-  "channels.people.allowedAll": "Todos os Bots e grupos",
-  "channels.people.editTitle": "Editar acesso de {name}",
-  "channels.people.editHint":
-    "O RoBot é sempre acessível. Escolha outros Bots ou grupos que a pessoa pode usar; ações sensíveis ainda precisam da aprovação do dono.",
-  "channels.people.remove": "Remover pessoa",
-  "channels.groups.title": "Grupos de mensagem mapeados",
-  "channels.groups.section": "Grupos de mensagem mapeados · {count}",
-  "channels.groups.pending": "Esperando configuração",
-  "channels.groups.active": "Ativo",
-  "channels.groups.blocked": "Bloqueado",
-  "channels.groups.unmapped": "Ainda sem grupo do b4dRoBot",
-  "channels.groups.mappedTo": "Vinculado a: {name}",
-  "channels.groups.configure": "Configurar",
-  "channels.groups.editTitle": 'Configurar o grupo "{title}"',
-  "channels.groups.targetLabel": "Grupo ou Bot do b4dRoBot vinculado",
-  "channels.groups.statusLabel": "Estado do grupo",
-  "channels.groups.emptyGroups": "Nenhum grupo do b4dRoBot ainda",
-  "channels.notify.title": "Aprovações e notificações",
-  "channels.notify.approvals": "Aprovar na conversa privada",
-  "channels.notify.approvalsNote":
-    "Cartões aparecem aqui, no computador e no celular ao mesmo tempo; vale qualquer um. Só o dono pode responder. Passos que precisam de chaves, desbloqueio ou navegador só são avisados.",
-  "channels.notify.sendTo": "Enviar para",
-  "channels.notify.sendToNote": "A conversa privada usada mais recentemente pelo dono",
-  "channels.notify.sendToAuto": "Automático (a mais recente)",
-  "channels.notify.sendToNone": "Disponível depois que o dono parear",
-  "channels.notify.sendToTitle": "Onde enviar aprovações e avisos",
-  "channels.notify.sendToHint":
-    "Deixe tudo desmarcado para enviar à conversa privada mais recente do dono.",
-  "channels.notify.summaries": "Incluir um resumo curto",
-  "channels.notify.summariesHint":
-    'Desligado, os avisos dizem só coisas como "Mia: resposta pronta". Ligado, o resumo passa pelos servidores da plataforma.',
-  "channels.notify.quiet": "Horário de silêncio",
-  "channels.notify.quietNote": "Só aprovações chegam; os outros avisos são juntados depois",
-  "channels.notify.quietOff": "Desligado",
-  "channels.notify.quietTitle": "Horário de silêncio",
-  "channels.notify.quietEnable": "Ativar horário de silêncio",
-  "channels.notify.quietFrom": "De",
-  "channels.notify.quietTo": "Até",
-  "channels.notify.event.approval": "Precisa de aprovação",
-  "channels.notify.event.question": "Um Bot pergunta algo",
-  "channels.notify.event.reply_done": "Resposta pronta",
-  "channels.notify.event.run_failed": "A execução falhou",
-  "channels.notify.event.routine_done": "Rotina concluída",
-  "channels.notify.event.group_plan": "Um plano de grupo precisa de você ou terminou",
-  "channels.notify.event.background_done": "Tarefa em segundo plano concluída",
-  "channels.privacy.title": "Detalhes de privacidade",
-  "channels.privacy.body":
-    "Conexões com apps de mensagem vêm desligadas. Ligadas, este computador conecta direto aos servidores oficiais de cada plataforma — nunca pelo relay do b4dRoBot nem por terceiros. Mensagens, respostas e notificações passam pelos servidores da plataforma conforme a política de privacidade dela. Imagens e arquivos enviados a um Bot são baixados para a pasta de dados deste computador. Tokens e segredos ficam no chaveiro do sistema, e o texto das mensagens nunca é salvo no banco do canal nem no log de auditoria.",
-  "channels.profile.title": "Onde me encontrar",
-  "channels.profile.empty":
-    "Nenhum app de mensagem conectado ainda. Conecte um em Ajustes › Acesso remoto › Apps de mensagem para trocar para este Bot ou chamá-lo pelo nome.",
-  "channels.profile.connected":
-    "Disponível em {platforms}: envie /switch {name} ou escreva {name}, um espaço e a mensagem",
-  "channels.profile.alias": "Apelido no app de mensagem",
-  "channels.profile.aliasHint":
-    "Letras minúsculas, números e sublinhados (ex.: mia), usado pelo /switch e em mensagens avulsas.",
-  "channels.profile.aliasPlaceholder": "ex.: mia",
-  "channels.profile.aliasInvalid":
-    "Comece com letra minúscula, 2 a 32 caracteres usando só a-z, 0-9 e _.",
-  "channels.profile.aliasTaken": "Esse apelido já é de outro Bot ou grupo.",
-  "channels.profile.aliasClear": "Limpar",
-  "channels.profile.openSettings": "Gerenciar apps de mensagem",
-  "channels.source": "Do {platform}",
-  "channels.sourceNamed": "Do {platform} · {name}",
-  "channels.im.pairing":
-    "Oi, sou o RoBot. Seu código de pareamento é {code}. Peça ao dono deste b4dRoBot para confirmar no computador (vale 1 hora).",
-  "channels.im.pairingOwner":
-    "Oi, sou o RoBot. Confirme o código {code} no b4dRoBot do seu computador para virar o dono (vale 1 hora).",
-  "channels.im.needsOwner": "É preciso autorização do dono antes de usar o RoBot.",
-  "channels.im.groupPending":
-    "Esperando a confirmação do dono (enviei um cartão de configuração a ele no privado).",
-  "channels.im.groupSetup":
-    'Fui adicionado ao grupo "{title}". Qual grupo do b4dRoBot usar, quais Bots participam e quem pode dar ordens?',
-  "channels.im.groupSetup.createNew": 'Criar o grupo "{title}" no b4dRoBot',
-  "channels.im.groupSetup.bindExisting": 'Vincular a "{name}"',
-  "channels.im.groupSetup.block": "Bloquear este grupo",
-  "channels.im.groupSetup.bound": 'Grupo "{title}" vinculado a "{target}". Quem pode dar ordens?',
-  "channels.im.groupSetup.directorsOwner": "Só o dono",
-  "channels.im.groupSetup.directorsAuthorized": "Dono e pessoas autorizadas",
-  "channels.im.groupSetup.confirmed":
-    'O grupo "{title}" está ativo: vinculado a "{target}" ({who}).',
-  "channels.im.groupSetup.blocked": 'Grupo "{title}" bloqueado.',
-  "channels.im.groupSetup.expired": "Este cartão de configuração expirou.",
-  "channels.im.stranger.dm":
-    "É preciso autorização do dono. Seu código de pareamento é {code} — avisei o dono.",
-  "channels.im.stranger.cardTitle": "Novo pedido de acesso",
-  "channels.im.stranger.cardBody":
-    "{name} mandou mensagem ao RoBot no {platform} pedindo acesso (código: {code}).",
-  "channels.im.stranger.approved": "{name} agora acessa o RoBot (só o RoBot por padrão).",
-  "channels.im.stranger.declined": "Pedido de acesso de {name} recusado.",
-  "channels.im.stranger.expired": "Este pedido de acesso expirou ou já foi tratado.",
-  "channels.im.picker.fuzzy": 'Nada exato para "{name}". Quis dizer um destes?',
-  "channels.im.picker.selected": 'Enviado para "{name}".',
-  "channels.im.picker.cancelled": "Cancelado.",
-  "channels.im.picker.expired": "Este seletor expirou. Envie a mensagem de novo.",
-  "channels.im.picker.senderOnly": "Só quem enviou a mensagem pode escolher.",
-  "channels.im.picker.cancel": "Cancelar",
-  "channels.im.question.title": "{bot} tem uma pergunta",
-  "channels.im.question.replyHint": "Toque em uma opção, ou responda a esta mensagem.",
-  "channels.im.question.answered": "Respondido: {answer}",
-  "channels.im.question.answeredElsewhere": "Respondida em outro lugar.",
-  "channels.im.question.expired": "Esta pergunta já foi respondida ou expirou.",
-  "channels.im.question.batchMore":
-    "Mais decisões esperando em Precisam de você no b4dRoBot: {count}, ordenadas por quantas etapas cada uma bloqueia.",
-  "channels.im.notAllowed":
-    "Você ainda não pode falar com {name}. Peça ao dono para permitir no b4dRoBot.",
-  "channels.im.multiBotNoGroup":
-    "Estes Bots ainda não têm um grupo em comum. Peça ao dono para criar no b4dRoBot e fale com eles aqui.",
-  "channels.im.whoTitle": "Quem você quer?",
-  "channels.im.whoNumbered": "Responda com um número:",
-  "channels.im.ambiguous": 'Há mais de um "{name}". Qual?',
-  "channels.im.notFound": 'Não encontrei "{name}".',
-  "channels.im.openInB4dRoBot": "Abrir no b4dRoBot",
-  "channels.im.offline": "O b4dRoBot não está rodando no computador. Tente quando estiver aberto.",
-  "channels.im.hello":
-    "Oi, sou o RoBot. Diga o que precisa; envie /switch para trocar de Bot, ou escreva um nome, um espaço e a mensagem para falar com um por uma vez.",
-  "channels.im.hello.text":
-    "Oi, sou o RoBot. Diga o que precisa. Envie “switch” para trocar de Bot, ou um nome, um espaço e a mensagem para uma mensagem avulsa.",
-  "channels.im.hello.feishuMenu": "Você também pode tocar no menu abaixo.",
-  "channels.im.hello.slashMenu": "Você também pode usar o menu /.",
-  "channels.im.slackHint":
-    "O Slack pode bloquear comandos não registrados. Escreva um nome, um espaço e a mensagem, ou digite o comando depois de /robot e envie.",
-  "channels.im.switch.heading": "Escolha o Bot ou grupo para onde trocar.",
-  "channels.im.selectionGone":
-    "O Bot ou grupo escolhido não está mais disponível. Envie “switch” para escolher outro ou “back to RoBot” para voltar.",
-  "channels.im.switch.title": "Trocado para {name}",
-  "channels.im.switch.body":
-    "Agora você fala com {name}. As próximas mensagens vão para lá; toque abaixo ou envie “back to RoBot” (/robot) para voltar.",
-  "channels.im.switch.again": "Trocar de novo",
-  "channels.im.switch.pi": "Voltar ao RoBot",
-  "channels.im.switch.menu": "Trocar de Bot",
-  "channels.im.switch.help": "Comandos e ajuda",
-  "channels.im.help.switch":
-    "Envie /switch (switch) para escolher um Bot, ou /switch nome (switch nome) para ir direto. As próximas mensagens vão para lá.",
-  "channels.im.help.once":
-    "Para uma mensagem só: escreva um nome, um espaço e a mensagem. Não troca de Bot. Em grupo, @ o robô da plataforma antes.",
-  "channels.im.help.pi":
-    "Envie /robot (back to RoBot) para voltar ao RoBot, ou ao destino padrão do grupo.",
-  "channels.im.help.list": "Comandos do Bot atual:",
-  "channels.im.help.empty": "O Bot atual não tem outros comandos.",
-  "channels.im.help.more": "Envie /help (commands) para os principais.",
-  "channels.im.help.rest":
-    "…e mais {count}. Envie /nome para usar; digite / na caixa deste Bot no b4dRoBot para a lista completa.",
-  "channels.im.command.unknown": "O Bot atual não tem o comando /{name}.",
-  "channels.im.failed": "Não foi possível passar para {name}. Tente em instantes.",
-  "channels.im.approval.title": "{bot} precisa do seu OK",
-  "channels.im.approval.once": "Permitir uma vez",
-  "channels.im.approval.round": "Permitir nesta rodada",
-  "channels.im.approval.deny": "Negar",
-  "channels.im.approval.localOnly": "Trate este passo no b4dRoBot (no computador ou no celular).",
-  "channels.im.approval.ownerOnly": "Só o dono pode aprovar.",
-  "channels.im.approval.resolved": "Tratado no {place}: {decision}",
-  "channels.im.approval.expired": "Esta aprovação expirou.",
-  "channels.im.approval.done": "Tratado: {decision}",
-  "channels.im.approval.reason": "Motivo: {reason}",
-  "channels.im.approval.reminder": "{bot} ainda está esperando você. Pausa aos 10 minutos.",
-  "channels.im.approval.numbered": "Responda com um número:",
-  "channels.im.approval.numberInvalid":
-    "Esse número não é uma opção desta aprovação. Responda com um dos listados.",
-  "channels.im.approval.oneTimeOnly":
-    "Esta aprovação está pausada. Agora só dá para permitir uma vez ou negar.",
-  "channels.im.notice.reply_done": "{bot}: resposta pronta",
-  "channels.im.file.notSent": '"{name}" não foi enviado para cá ({reason}); está no b4dRoBot',
-  "channels.im.file.tooLarge": "passa do limite de tamanho da plataforma",
-  "channels.im.file.unsupported": "esta plataforma ainda não recebe arquivos",
-  "channels.im.file.failed": "o envio falhou",
-  "channels.im.file.format": "esta plataforma não aceita este tipo de arquivo",
-  "channels.im.inboundFile.skipped": 'Não foi possível receber "{name}" ({reason}).',
-  "channels.im.inboundFile.skippedUnnamed": "Não foi possível receber um anexo ({reason}).",
-  "channels.im.inboundFile.tooLargeImage": "imagem passa do limite de 10 MB",
-  "channels.im.inboundFile.tooLargeFile": "arquivo passa do limite de 20 MB",
-  "channels.im.inboundFile.unsupported": "tipo de arquivo ainda não suportado",
-  "channels.im.inboundFile.downloadFailed": "o download falhou; envie de novo",
-  "channels.im.inboundFile.decryptFailed": "falha ao descriptografar a mídia; envie de novo",
-  "channels.im.inboundFile.tooMany": "No máximo {max} anexos por vez; os extras foram pulados.",
-  "channels.im.inboundFile.permissionFeishu":
-    "o app do Feishu/Lark não tem permissão de download de recursos — ative no console e publique nova versão",
-  "channels.im.inboundFile.permissionSlack":
-    "o app do Slack não tem files:read — adicione em OAuth & Permissions em api.slack.com/apps e reinstale",
-  "channels.im.inboundFile.permissionGeneric":
-    "o app desta plataforma não tem permissão para baixar anexos — conceda no console e tente de novo",
-  "channels.im.inboundFile.imageUnsupported": "O modelo atual de {name} não suporta imagens.",
-  "channels.im.inboundFile.scannedPdf":
-    "Este PDF parece ser uma imagem escaneada e ainda não pode ser lido direto.",
-  "channels.im.inboundFile.invalid": "O anexo não pôde ser lido ou tem formato sem suporte.",
-  "channels.im.inboundFile.textKept": "Sua mensagem de texto foi enviada a {name} mesmo assim.",
-  "channels.im.notice.run_failed": "{bot}: a execução falhou",
-  "channels.im.notice.routine_done": 'Rotina "{title}" concluída',
-  "channels.im.notice.routine_failed": 'Rotina "{title}" falhou',
-  "channels.im.notice.group_plan": 'O plano em "{title}" precisa de atenção',
-  "channels.im.notice.group_plan_started":
-    'O grupo "{title}" começou o plano: {goal} ({steps} etapas)',
-  "channels.im.notice.group_plan_done": 'O plano em "{title}" foi concluído e entregue',
-  "channels.im.notice.background_done": "{bot}: tarefa em segundo plano concluída",
-  "channels.im.notice.quietDigest": "Notificações do horário de silêncio ({count}):",
-  "channels.im.routine.resultHead": 'Resultado da rotina "{title}":',
-  "channels.im.routine.failedHead": 'A rotina "{title}" falhou.',
-  "channels.im.place.desktop": "computador",
-  "channels.im.place.phone": "celular",
-  "channels.im.decision.allow": "permitido",
-  "channels.im.decision.deny": "negado",
-  "channels.im.decision.expired": "expirado",
-  "routineProposal.save": "Confirmar mudanças",
-  "routineProposal.decline": "Não, obrigado",
-  "routineProposal.field.botId": "Bot designado",
-  "routineProposal.field.workplace": "Pasta de trabalho",
-  "routineProposal.field.notify": "Notificações",
-  "routineProposal.field.enabled": "Ativada",
-  "routines.section.when": "Quando",
-  "routines.section.permissions": "Permissões",
-  "routines.canDo.revoke": "Revogar",
-  "routines.canDo.revokeShort": "Revogar",
-  "routines.autoApprove.row.computer": "Uso do computador",
-  "routines.autoApprove.cancelButton": "Agora não",
-  "routines.autoApprove.enableButton": "Ligar aprovação automática",
-  "routines.autoApprove.disableButton": "Desligar aprovação automática",
-  "routines.computerPreauth.example.linux": "Arquivos",
-  "routines.computerPreauth.editApps": "Editar",
-  "routines.moreSettings": "Mais ajustes",
-  "routines.moreSettings.collapse": "Recolher",
-  "routines.summary.botFolder": "Pasta própria do Bot",
-  "routines.firstRun.dismiss": "Agora não",
-  "routines.futureSkip": "Pular",
-  "routines.resumeAwayAll": "Retomar todas as rotinas",
-  "routines.disable": "Desativar",
-  "routines.idle": "Ocioso",
-  "routines.enable": "Ativar",
-  "routines.discard": "Descartar mudanças",
-  "routines.globalSettings": "Rotinas",
-  "routines.disabled": "Desativada",
-  "computer.state.starting": "Iniciando",
-  "computer.state.ready": "Funcionando normalmente",
-  "computer.state.restarting": "Reiniciando",
-  "computer.state.failed": "Falhou",
-  "computer.state.stopped": "Parado",
-  "computer.powerUnknown": "Lendo o estado de energia e suspensão.",
-  "workspace.primaryShort": "Pasta principal",
-  "workspace.unverified": "Papel principal/somente leitura ainda não verificado",
-  "workspace.groupFallback": "Limpar a principal do grupo e usar a principal de cada Bot",
-  "settings.routines": "Rotinas",
-  "settings.computer": "Uso do computador",
 };

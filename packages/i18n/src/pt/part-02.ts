@@ -1,6 +1,11 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "draft.error.denied": "As permissões atuais não permitem enviar.",
+  "draft.error.failed": "O envio falhou. Confira o destino antes de preparar um novo rascunho.",
+  "draft.error.uncertain":
+    "Não foi possível confirmar o resultado. Verifique antes para não enviar duas vezes.",
+  "draft.inboxTab": "Rascunhos",
   "connectors.commandDangerous":
     "Comando perigoso: a inicialização desta extensão bate com regras de alto risco e pode apagar dados ou mudar o sistema. Revise a origem e o comando antes de importar. Importar não autoriza a execução.",
   "connectors.importSymlink":
@@ -769,20 +774,199 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connectors.startFailure.stderr": "Última saída (segredos ocultos)",
   "connectors.startFailure.restartToSee": "Reinicie esta conexão para ver por que não iniciou.",
   "knowledge.category": "Conhecimento",
+  "knowledge.empty":
+    "O b4dRoBot conecta pastas locais de documentos (PDF, Word, TXT, Markdown), cofres do Obsidian e o Notion, para os Bots buscarem nos seus arquivos e citarem cada fonte.",
+  "knowledge.emptyTitle": "Nenhuma fonte de conhecimento ainda",
   "knowledge.added": "Adicionado",
+  "knowledge.addTitle": "Adicionar fonte de conhecimento",
   "knowledge.account": "Conta",
+  "knowledge.account.workspace": "Espaço de trabalho",
   "knowledge.account.name": "Nome",
   "knowledge.account.email": "E-mail",
+  "knowledge.account.loading": "Lendo a conta…",
+  "knowledge.account.unavailable": "Não foi possível ler a conta",
+  "knowledge.account.reason.no_bot":
+    "Escolha um Bot abaixo e os dados da sua conta do Notion carregam sozinhos.",
+  "knowledge.account.reason.signin": "Mostrado depois que você entrar no Notion.",
+  "knowledge.account.reason.tool_missing":
+    "Esta conexão do Notion não compartilha dados da conta (espaços de equipe podem não compartilhar); a conexão funciona.",
+  "knowledge.account.reason.denied":
+    "Suas permissões não deixam ler automaticamente; a conexão funciona.",
+  "knowledge.account.reason.failed": "O Notion não respondeu desta vez. Tente mais tarde.",
+  "knowledge.account.reason.unreadable": "A resposta do Notion não trouxe dados da conta.",
+  "knowledge.empty.addObsidian": "Adicionar um cofre do Obsidian",
+  "knowledge.empty.addFolder": "Adicionar uma pasta local de documentos",
+  "knowledge.empty.addNotion": "Conectar o Notion",
+  "knowledge.detected": "Cofres do Obsidian encontrados neste computador",
+  "knowledge.detected.note":
+    "Lidos da lista de cofres do Obsidian; só o caminho da pasta é adicionado, nunca suas notas.",
   "knowledge.installed": "Instalado",
   "knowledge.add": "Adicionar",
   "knowledge.add.notion": "Notion",
+  "knowledge.add.notionHint":
+    "Entre com o Notion; somente leitura por padrão, a edição pode ser ligada nos detalhes",
+  "knowledge.add.obsidian": "Cofre do Obsidian",
+  "knowledge.add.obsidianHint":
+    "Escolha a pasta do cofre; somente leitura por padrão, a edição pode ser ligada nos detalhes",
+  "knowledge.add.folder": "Pasta local de documentos",
+  "knowledge.add.folderHint":
+    "Lê PDF, Word, TXT e Markdown; somente leitura por padrão, edição de Markdown pode ser ligada nos detalhes",
+  "knowledge.add.dialogTitle.obsidian": "Adicionar cofre do Obsidian",
+  "knowledge.add.dialogTitle.folder": "Adicionar pasta local",
+  "knowledge.add.dialogTitle.notion": "Conectar o Notion",
   "knowledge.add.pickBots": "Quem pode usar",
+  "knowledge.add.pickBotsNote":
+    "Seu Bot principal vem selecionado. Escolha quem pode usar a nova fonte. Se a pasta já foi adicionada, o b4dRoBot abre os detalhes para revisar o acesso.",
+  "knowledge.add.alreadyAdded":
+    "Esta pasta já está em Conhecimento. Os Bots e grupos com acesso aparecem abaixo.",
+  "knowledge.add.confirmFolder": "Escolher pasta e adicionar",
+  "knowledge.add.confirmDetected": "Adicionar cofre",
+  "knowledge.add.confirmNotion": "Conectar o Notion",
+  "knowledge.picking": "Escolha a pasta na janela…",
   "knowledge.origin": "Origem",
+  "knowledge.reselectFolder": "Escolher a pasta de novo",
+  "knowledge.vaultChangedTitle": "A pasta foi movida ou mudada por sincronização",
+  "knowledge.vaultChangedNote":
+    "A pasta pode ter sido movida, restaurada pela nuvem ou adicionada numa versão antiga. Escolha de novo e confirme quem pode acessar e editar.",
+  "knowledge.summary.scanning": "Analisando documentos da pasta…",
+  "knowledge.summary.allSupported":
+    "{supported} documentos reconhecidos (Markdown / TXT / PDF / Word)",
+  "knowledge.summary.withUnsupported":
+    "{supported} documentos reconhecidos; {unsupported} arquivos sem suporte pulados",
+  "knowledge.summary.empty": "Nenhum documento nesta pasta ainda (aceita Markdown, TXT, PDF, Word)",
+  "knowledge.summary.truncated": "A análise está incompleta. Pode haver mais arquivos.",
+  "knowledge.summary.unexamined": "{count} arquivos ainda a verificar",
+  "knowledge.summary.scannedPdf": "{count} PDF(s) só de imagem sem texto pesquisável",
+  "knowledge.summary.skippedLarge": "{count} arquivo(s) grandes demais pulados",
+  "knowledge.summary.skippedUnreadable": "{count} arquivo(s) ou pasta(s) ilegíveis pulados",
+  "knowledge.summary.timeout":
+    "Esta pasta está respondendo devagar; tente analisar de novo em instantes.",
+  "knowledge.summary.failed": "Não foi possível analisar os documentos desta pasta",
+  "knowledge.summary.denied":
+    "As permissões de leitura bloquearam a análise. Confira as do Bot atribuído e tente de novo.",
+  "knowledge.advancedNote": "Ver detalhes técnicos, como o caminho da pasta",
+  "knowledge.advancedPath": "Caminho da pasta",
+  "knowledge.assignPromptTitle": "Escolha um Bot para começar",
+  "knowledge.assignPromptNote":
+    "Nenhum Bot acessa esta biblioteca ainda. Clique em um abaixo para dar acesso.",
+  "knowledge.notionNote":
+    "Abre o navegador para entrar no Notion. As páginas lidas seguem o que você conceder ao b4dRoBot no Notion; só os Bots atribuídos abaixo consultam esta fonte.",
+  "knowledge.notionConnect": "Entrar no Notion",
+  "knowledge.notionConnectorMissing":
+    "A conexão do Notion desta biblioteca sumiu. Reconecte abaixo para restaurar sem perder as atribuições de Bots.",
+  "knowledge.notionReconnect": "Reconectar o Notion",
+  "knowledge.notionReauthPages": "Autorizar páginas do Notion de novo",
+  "knowledge.removed": "“{name}” desconectada",
+  "knowledge.kind.obsidian": "Cofre do Obsidian",
+  "knowledge.kind.folder": "Pasta local de documentos",
   "knowledge.kind.notion": "Notion",
+  "knowledge.origin.obsidian": "Pasta: {path}",
+  "knowledge.origin.folder": "Pasta: {path}",
+  "knowledge.origin.notion": "Conexão do Notion",
   "knowledge.lastUsed": "Último uso: {time}",
   "knowledge.neverUsed": "Ainda não usado",
   "knowledge.remove": "Desconectar",
+  "knowledge.removeNote":
+    "Remove só o registro; seus arquivos e páginas do Notion não são tocados.",
+  "knowledge.removeConfirm": "Desconectar “{name}”?",
+  "knowledge.readOnlyNote":
+    "Bibliotecas novas são somente leitura. Ative edições em Permissões de leitura e escrita nos detalhes.",
+  "knowledge.permissions": "Permissões de leitura e escrita",
+  "knowledge.writable": "Bots podem editar esta biblioteca",
+  "knowledge.writableNote":
+    "Em edições pelo Conhecimento, o b4dRoBot mostra as mudanças e pede confirmação toda vez.",
+  "knowledge.writableNote.local":
+    "Vale só para notas Markdown (.md) (PDF, Word e TXT ficam somente leitura). Antes de salvar, o b4dRoBot mostra o que muda e pede confirmação.",
+  "knowledge.writableConfirmTitle": "Permitir que os Bots editem esta biblioteca do Notion?",
+  "knowledge.writableConfirmNote":
+    "Os Bots podem {actions}. O b4dRoBot mostra as mudanças e pede confirmação em cada ação.",
+  "knowledge.writableConfirmAction": "Ativar edição",
+  "knowledge.notionWriteToolsMissing": "Algumas ações do Notion ainda precisam da sua confirmação.",
+  "knowledge.notionWriteToolsEnable": "Ativar permissões de escrita agora",
+  "knowledge.notionWriteToolsUnavailable":
+    "Esta conexão do Notion não oferece estas ações: {actions}.",
+  "knowledge.notionAction.create": "criar páginas",
+  "knowledge.notionAction.update": "atualizar páginas",
+  "knowledge.notionAction.delete": "apagar páginas",
+  "knowledge.notionReadUnavailable":
+    "A leitura de páginas está indisponível. O b4dRoBot precisa ler a página do Notion antes de mostrar as mudanças.",
+  "knowledge.notionEnableRead": "Ativar leitura de páginas",
+  "knowledge.notionAuthFailed": "O login no Notion não terminou. Tente de novo.",
+  "knowledge.notionReauthFailed":
+    "A autorização de páginas do Notion não terminou. Seu login continua valendo.",
+  "knowledge.notionReadOnlyBlocked":
+    "Esta conexão do Notion está em somente leitura, então a política bloqueia edições. Mude para Perguntar antes de escrever.",
+  "knowledge.notionSwitchToAskWrites": "Mudar para perguntar antes de escrever",
+  "knowledge.repointSuccess": "Pasta reconectada. Você pode abrir ou tentar de novo.",
+  "knowledge.repointConflict": "Esta pasta já é usada por “{name}”. Escolha outra.",
+  "knowledge.repointConfirmTitle": "Usar esta pasta para “{name}”?",
+  "knowledge.repointRecipients": "Acesso à pasta escolhida: {recipients}",
+  "knowledge.repointAllRecipients": "todos os Bots e grupos, inclusive os restaurados do arquivo",
+  "knowledge.repointGroupRecipient": "{name} (grupo)",
+  "knowledge.repointArchivedRecipient": "{name} (arquivado, o acesso volta ao restaurar)",
+  "knowledge.repointUnknownRecipient.bot": "Bot não reconhecido",
+  "knowledge.repointUnknownRecipient.group": "grupo não reconhecido",
+  "knowledge.repointUnknownAssignmentsKept":
+    "Confirmar também mantém as atribuições não reconhecidas.",
+  "knowledge.repointNoRecipients": "nenhum Bot ou grupo atribuído",
+  "knowledge.repointWritable":
+    "Os Bots atribuídos também podem editar notas Markdown desta pasta. O b4dRoBot pede confirmação em cada edição.",
+  "knowledge.repointReadOnly": "Os Bots atribuídos podem ler esta pasta.",
+  "knowledge.repointConfirmAction": "Confirmar pasta",
+  "knowledge.openKnowledge": "Abrir detalhes da biblioteca",
+  "knowledge.notionWriteRecovery": "Veja as ações disponíveis e o acesso às páginas nos detalhes.",
+  "knowledge.error.repoint_stale":
+    "A pasta ou o acesso mudou, ou a confirmação expirou. Escolha a pasta de novo.",
+  "knowledge.error.notion_write_consent_changed":
+    "A conexão do Notion ou as ações mudaram. Revise e confirme de novo.",
+  "knowledge.error.picker_unavailable":
+    "A janela de pastas não está disponível agora. Abra a janela do b4dRoBot e tente de novo.",
+  "knowledge.error.busy": "Outra fonte ainda está sendo tratada; tente em instantes.",
+  "knowledge.error.vault_not_detected":
+    "Esse cofre não está mais na lista do Obsidian. Busque de novo ou escolha a pasta.",
+  "knowledge.error.vault_missing": "Essa pasta sumiu ou está ilegível. Escolha de novo.",
+  "knowledge.error.vault_not_directory":
+    "Isso não é uma pasta. Escolha a pasta com seus documentos.",
+  "knowledge.error.vault_changed":
+    "A pasta da fonte mudou. Escolha de novo nos detalhes da biblioteca.",
+  "knowledge.error.vault_invalid": "Esse local não é uma pasta local válida. Escolha de novo.",
+  "knowledge.error.vault_unreadable":
+    "O b4dRoBot não tem permissão para ler essa pasta. Confira o acesso a arquivos no sistema e tente de novo.",
+  "knowledge.error.source_missing": "Essa fonte não existe mais; a lista foi atualizada.",
+  "knowledge.error.connector_missing": "A conexão desta fonte sumiu. Adicione de novo.",
+  "knowledge.error.notion_search_tool_missing":
+    "Esta conexão do Notion não tem ferramenta de busca utilizável.",
+  "knowledge.error.notion_read_tool_missing":
+    "Esta conexão do Notion não tem ferramenta de leitura utilizável.",
+  "knowledge.error.notion_query_empty": "Digite algo para buscar.",
+  "knowledge.error.notion_ref_empty": "Escolha uma página para ler.",
+  "knowledge.error.notion_read_only":
+    "Esta conexão do Notion está em somente leitura. Mude antes para Perguntar antes de escrever.",
+  "knowledge.error.notion_write_tools_missing":
+    "A conexão atual do Notion não oferece ações de edição. Veja o estado nos detalhes da biblioteca.",
+  "knowledge.openNote": "Abrir origem",
   "knowledge.openingNote": "Abrindo…",
+  "knowledge.revealed.obsidian_unavailable":
+    "O Obsidian não foi encontrado; mostrei o arquivo no gerenciador de arquivos.",
+  "knowledge.revealed.duplicate_vault":
+    "Vários cofres do Obsidian têm este nome; mostrei o arquivo exato no gerenciador de arquivos.",
+  "knowledge.revealed.not_in_obsidian":
+    "Esta pasta não está na lista de cofres do Obsidian; mostrei o arquivo no gerenciador.",
+  "knowledge.revealed.document_file": "Documento mostrado no gerenciador de arquivos.",
+  "knowledge.error.reference_invalid":
+    "Esta referência não está na resposta, ou não é um link de conhecimento que abre.",
+  "knowledge.error.reference_ambiguous":
+    "Esta referência antiga pode apontar para mais de um cofre ou arquivo. Peça ao Bot para citar o arquivo de novo.",
+  "knowledge.error.reference_missing": "Resposta não encontrada; pode ter sido apagada.",
+  "knowledge.error.reference_changed": "A fonte ou a referência mudou. Atualize e clique de novo.",
+  "knowledge.error.reference_reselect":
+    "Esta fonte foi adicionada numa versão antiga. Escolha a pasta de novo em Conexões → Conhecimento e abra.",
+  "knowledge.error.reference_unsupported":
+    "Esta referência não pode ser aberta neste computador agora.",
+  "knowledge.error.reference_denied":
+    "Suas permissões de arquivo negam esta fonte, e clicar não passa por cima de uma negativa de leitura.",
+  "knowledge.error.reference_unknown":
+    "Foi entregue ao sistema para abrir, mas não dá para confirmar se abriu. Confira antes de clicar de novo.",
   "connections.subtitle":
     "Apps, servidores MCP e habilidades que seus Bots podem usar, tudo neste computador.",
   "connections.fromPackage": "Pacote de plugin",
@@ -836,161 +1020,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connections.action.connect": "Conectar",
   "connections.action.addKey": "Adicionar chave",
   "connections.action.give": "Dar a um Bot",
-  "connections.action.check": "Ver problema",
-  "connections.faces.more": "mais {count}",
-  "connections.faces.label": "Podem usar: {names}",
-  "connections.panel.who": "Quem pode usar",
-  "connections.panel.whoNote":
-    "Clique em um Bot ou grupo para alternar; cinza significa que não pode.",
-  "connections.panel.can": "{name}: pode usar",
-  "connections.panel.cannot": "{name}: não pode usar",
-  "connections.panel.noBots": "Nenhum Bot ainda.",
-  "connections.panel.recent": "Usados recentemente",
-  "connections.panel.keys": "Chaves",
-  "connections.panel.keysNeeded": "Faltando",
-  "connections.panel.keysOk": "Nada faltando",
-  "connections.panel.tools": "Ferramentas",
-  "connections.panel.toolCount": "{count}",
-  "connections.panel.more": "Mais ajustes",
-  "connections.panel.delete": "Apagar",
-  "connections.panel.kindMcp": "MCP",
-  "connections.panel.kindPlugin": "Plugin",
-  "connections.panel.skillsNote": "Dê as habilidades deste plugin aos Bots em Habilidades.",
-  "connections.panel.assignAll":
-    "“Atribuir” aqui dá todas as habilidades do pacote. Para só uma, use “Dar a um Bot” na habilidade na lista.",
-  "connections.dialog.title": "Trazer",
-  "connections.dialog.keysStored": "Salva a chave {names} no b4dRoBot",
-  "connections.dialog.keysNeeded": "Precisa preencher a chave {names} depois",
-  "connections.dialog.keysReused": "Você pode escolher a chave salva {names} na configuração",
-  "connections.dialog.sameName": 'Você já tem um com este nome; pode pular (viria como "{name} 2")',
-  "connections.dialog.imported": "Já trazido",
-  "connections.dialog.internal": "Serviço interno do próprio {tool}; só funciona dentro do {tool}",
-  "connections.dialog.empty": "Nada que o b4dRoBot possa usar (sem habilidades nem servidores MCP)",
-  "connections.dialog.invalid":
-    "O b4dRoBot não consegue ler os ajustes, então não pode vir. Continue usando na ferramenta original",
-  "connections.dialog.notInstalled": "Não instalado",
-  "connections.dialog.none": "Nada encontrado",
-  "connections.dialog.footer":
-    "Conexões e habilidades trazidas começam desligadas e sem nenhum Bot; escolha quem usa depois.",
-  "connections.dialog.submit": "Trazer {count}",
-  "connections.dialog.selectAll": "Selecionar tudo",
-  "connections.dialog.selectNone": "Desmarcar tudo",
-  "connections.dialog.selectGroup": "Selecionar ou limpar tudo de {tool}",
-  "connections.dialog.selectedCount": "{count} de {total} selecionados",
-  "connections.dialog.selectAllCapped":
-    "Até {max} habilidades e {max} servidores MCP vêm por vez; o resto ficou desmarcado",
-  "connections.preview.title": "Uma olhada antes de trazer",
-  "connections.preview.note":
-    "Nada é importado até você confirmar; os arquivos da ferramenta de origem ficam somente leitura.",
-  "connections.preview.failed": "「{name}」 não pôde ser pré-visualizado: {reason}",
-  "connections.preview.batchTotal": "Trazendo {count}",
-  "connections.preview.batchSkills": "{count} habilidades",
-  "connections.preview.batchMcp": "{count} MCP",
-  "connections.preview.batchPlugins": "{count} plugins",
-  "connections.preview.batchReady": "{count} prontos para usar",
-  "connections.preview.batchMissing": "{count} precisam de um programa antes: {names}",
-  "connections.preview.batchKeys":
-    "{count} precisam de chave (vincule depois na página da habilidade)",
-  "connections.preview.batchUnix": "{count} funcionam só em Mac/Linux",
-  "connections.preview.batchLicense": "{count} têm licença tipo GPL; atenção antes de compartilhar",
-  "connections.preview.batchTemplate": "{count} são modelos de instalação e não virão",
-  "connections.preview.batchFailed": "{count} não puderam ser lidos e não virão",
-  "connections.preview.programsTitle": "Programas para instalar antes",
-  "connections.preview.programUsers": "usado por {count} habilidades",
-  "connections.preview.programUser": "usado por {name}",
-  "connections.preview.allTitle": "Tudo",
-  "connections.preview.chipMissing": "precisa de {name}",
-  "connections.preview.chipKey": "precisa de chave",
-  "connections.preview.chipUnix": "só Mac/Linux",
-  "connections.preview.chipLicense": "licença",
-  "connections.preview.chipTemplate": "modelo",
-  "connections.preview.chipFailed": "não foi possível ler",
-  "connections.preview.keyLater":
-    "Esta habilidade usa uma chave; vincule nos detalhes dela depois de trazer.",
-  "connections.preview.missingProgram": "{program}: usado por {skills}",
-  "connections.preview.uncertain":
-    "「{name}」 pode ou não ter sido importado. Atualize e confira antes de importar de novo.",
-  "connections.dialog.rescan": "Olhar de novo",
-  "connections.dialog.stop": "Parar de olhar outras ferramentas de IA",
-  "connections.dialog.needsSetup": "Precisa de ajustes antes de importar",
-  "connections.dialog.goSetup": "Preencher ajustes",
-  "connections.dialog.batchLimit":
-    "Até {limit} habilidades e {limit} conexões por lote; traga o resto no próximo.",
-  "connections.result.done": "{count} trazidos.",
-  "connections.result.failed": '"{name}" não veio: {reason}',
-  "connections.result.needsSetup": '"{name}" precisa de ajustes antes de ser importado.',
-  "connections.result.assignPrompt": "Conexões recém-trazidas começam desligadas e sem atribuição.",
-  "connections.result.skillsOff":
-    "As {count} habilidades trazidas começam desligadas; um Bot só as usa depois que você as der a ele.",
-  "connections.result.giveSkills": "Dar todas a um Bot",
-  "connections.result.confirmGive": "Dar a estes Bots",
-  "connections.result.skillsGiven": "{count} habilidades dadas a {names}.",
-  "connections.result.skillsGiveFailed":
-    '{count} habilidades não puderam ser dadas; dê uma a uma com "Dar a um Bot" em Habilidades.',
-  "connections.result.enableAssign": "Ativar e atribuir a um Bot",
-  "connections.result.confirmAssign": "Confirmar e ativar",
-  "connections.result.recipientsSaved": "Atribuído a {names}.",
-  "connections.result.retryEnable": "Tentar ativar de novo",
-  "connections.result.pickBotFirst": "Selecione ao menos um Bot ou grupo antes",
-  "connections.result.lookupFailed":
-    "Não foi possível ler as novas conexões ainda. O estado atual foi mantido. Tente quando quiser.",
-  "connections.reason.unknown_item": "a lista mudou, olhe de novo",
-  "connections.reason.no_consent": "olhar outras ferramentas de IA ainda não é permitido",
-  "connections.reason.changed": "o arquivo mudou, olhe de novo",
-  "connections.reason.unsupported": "este não pode ser trazido",
-  "connections.reason.invalid":
-    "o b4dRoBot não consegue ler os ajustes (pode depender de algo que só a ferramenta original oferece); continue usando lá",
-  "connections.reason.internal":
-    "é um serviço interno da ferramenta original e só funciona dentro dela",
-  "connections.reason.unsafe":
-    "o pacote tem um link ou arquivo que não pode ser importado com segurança",
-  "connections.reason.too_large": "grande demais",
-  "connections.reason.needs_setup": "precisa de ajustes antes de importar",
-  "connections.reason.secret_conflict": "uma chave com esse nome já tem outro valor",
-  "connections.reason.name_exists": "já está aqui",
-  "connections.reason.busy": "outra importação está em andamento, tente em instantes",
-  "connections.reason.failed": "não funcionou",
-  "connections.searchSkills": "Buscar habilidades",
-  "connections.skill.builtin": "Nativa",
-  "connections.skill.own": "Salva por {bot}",
-  "connections.skill.taught": "Adicionado por você",
-  "connections.skill.edit": "Editar",
-  "connections.skill.editTitle": "Editar habilidade · {name}",
-  "connections.skill.editOne":
-    "Só a cópia de {owner} muda; as outras {count} cópias ficam como estão.",
-  "connections.skill.inGroup": "{bot} (em {group})",
-  "connections.skill.team": "De um modelo de grupo",
-  "connections.skill.imported": "Importada",
-  "connections.skill.from": "Trazida de {tool}",
-  "connections.skill.fromPackage": "Do pacote de plugin “{name}”",
-  "connections.skill.managePackage": "Gerenciar pacote de plugin",
-  "connections.skill.removePackage": "Apagar pacote de plugin",
-  "connections.skill.note":
-    "Dar a um Bot copia para as habilidades dele; tirar só desliga essa cópia.",
-  "connections.skill.allBotsNote":
-    "Só Bots existentes; os que você adicionar depois não recebem automaticamente",
-  "connections.skill.groups": "Habilidades de grupo são gerenciadas no perfil do grupo:",
-  "connections.skill.deleteMenu": "Apagar…",
-  "connections.kind.pluginMcp": "Plugin · MCP",
-  "connections.kind.pluginSkills": "Plugin · habilidades",
-  "connections.kind.pluginBoth": "Plugin · MCP e habilidades",
-  "connections.skill.delete": "Apagar",
-  "connections.skill.deleteConfirm":
-    'Apagar "{name}"? A cópia de cada Bot e as cópias em grupos são apagadas e não podem ser restauradas.',
-  "connections.skill.noMatch": "Nenhuma habilidade encontrada.",
-  "connections.skill.writeNote":
-    "Pode deixar vazio e dar aos Bots depois nos detalhes da habilidade. Senão, é salva para o primeiro Bot escolhido, e cada um dos outros recebe a própria cópia.",
-  "connections.noRows": "Nada aqui ainda.",
-  "connections.drawer.connectTitle": "Conectar {name}",
-  "connections.drawer.chip.plugin": "Plugin {version}",
-  "connections.drawer.chip.pluginNoVersion": "Plugin",
-  "connections.drawer.chip.mcp": "Configuração MCP",
-  "connections.drawer.chip.builtin": "Incluído no b4dRoBot",
-  "connections.drawer.chip.local": "Roda neste computador",
-  "connections.drawer.chip.remote": "Serviço remoto",
-  "connections.drawer.importTrust":
-    "Esta conexão vem de uma configuração que você forneceu, então o b4dRoBot não pode garantir que é segura.",
-  "connections.drawer.importTrust.trusted": "Conecte só origens em que você confia.",
-  "connections.drawer.importTrust.sandboxed":
-    "Conecte só origens em que confia; roda no isolamento e pergunta antes de acessar um site novo.",
 };

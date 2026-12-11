@@ -1,6 +1,163 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "connections.action.check": "Ver problema",
+  "connections.faces.more": "mais {count}",
+  "connections.faces.label": "Podem usar: {names}",
+  "connections.panel.who": "Quem pode usar",
+  "connections.panel.whoNote":
+    "Clique em um Bot ou grupo para alternar; cinza significa que não pode.",
+  "connections.panel.can": "{name}: pode usar",
+  "connections.panel.cannot": "{name}: não pode usar",
+  "connections.panel.noBots": "Nenhum Bot ainda.",
+  "connections.panel.recent": "Usados recentemente",
+  "connections.panel.keys": "Chaves",
+  "connections.panel.keysNeeded": "Faltando",
+  "connections.panel.keysOk": "Nada faltando",
+  "connections.panel.tools": "Ferramentas",
+  "connections.panel.toolCount": "{count}",
+  "connections.panel.more": "Mais ajustes",
+  "connections.panel.delete": "Apagar",
+  "connections.panel.kindMcp": "MCP",
+  "connections.panel.kindPlugin": "Plugin",
+  "connections.panel.skillsNote": "Dê as habilidades deste plugin aos Bots em Habilidades.",
+  "connections.panel.assignAll":
+    "“Atribuir” aqui dá todas as habilidades do pacote. Para só uma, use “Dar a um Bot” na habilidade na lista.",
+  "connections.dialog.title": "Trazer",
+  "connections.dialog.keysStored": "Salva a chave {names} no b4dRoBot",
+  "connections.dialog.keysNeeded": "Precisa preencher a chave {names} depois",
+  "connections.dialog.keysReused": "Você pode escolher a chave salva {names} na configuração",
+  "connections.dialog.sameName": 'Você já tem um com este nome; pode pular (viria como "{name} 2")',
+  "connections.dialog.imported": "Já trazido",
+  "connections.dialog.internal": "Serviço interno do próprio {tool}; só funciona dentro do {tool}",
+  "connections.dialog.empty": "Nada que o b4dRoBot possa usar (sem habilidades nem servidores MCP)",
+  "connections.dialog.invalid":
+    "O b4dRoBot não consegue ler os ajustes, então não pode vir. Continue usando na ferramenta original",
+  "connections.dialog.notInstalled": "Não instalado",
+  "connections.dialog.none": "Nada encontrado",
+  "connections.dialog.footer":
+    "Conexões e habilidades trazidas começam desligadas e sem nenhum Bot; escolha quem usa depois.",
+  "connections.dialog.submit": "Trazer {count}",
+  "connections.dialog.selectAll": "Selecionar tudo",
+  "connections.dialog.selectNone": "Desmarcar tudo",
+  "connections.dialog.selectGroup": "Selecionar ou limpar tudo de {tool}",
+  "connections.dialog.selectedCount": "{count} de {total} selecionados",
+  "connections.dialog.selectAllCapped":
+    "Até {max} habilidades e {max} servidores MCP vêm por vez; o resto ficou desmarcado",
+  "connections.preview.title": "Uma olhada antes de trazer",
+  "connections.preview.note":
+    "Nada é importado até você confirmar; os arquivos da ferramenta de origem ficam somente leitura.",
+  "connections.preview.failed": "「{name}」 não pôde ser pré-visualizado: {reason}",
+  "connections.preview.batchTotal": "Trazendo {count}",
+  "connections.preview.batchSkills": "{count} habilidades",
+  "connections.preview.batchMcp": "{count} MCP",
+  "connections.preview.batchPlugins": "{count} plugins",
+  "connections.preview.batchReady": "{count} prontos para usar",
+  "connections.preview.batchMissing": "{count} precisam de um programa antes: {names}",
+  "connections.preview.batchKeys":
+    "{count} precisam de chave (vincule depois na página da habilidade)",
+  "connections.preview.batchUnix": "{count} funcionam só em Mac/Linux",
+  "connections.preview.batchLicense": "{count} têm licença tipo GPL; atenção antes de compartilhar",
+  "connections.preview.batchTemplate": "{count} são modelos de instalação e não virão",
+  "connections.preview.batchFailed": "{count} não puderam ser lidos e não virão",
+  "connections.preview.programsTitle": "Programas para instalar antes",
+  "connections.preview.programUsers": "usado por {count} habilidades",
+  "connections.preview.programUser": "usado por {name}",
+  "connections.preview.allTitle": "Tudo",
+  "connections.preview.chipMissing": "precisa de {name}",
+  "connections.preview.chipKey": "precisa de chave",
+  "connections.preview.chipUnix": "só Mac/Linux",
+  "connections.preview.chipLicense": "licença",
+  "connections.preview.chipTemplate": "modelo",
+  "connections.preview.chipFailed": "não foi possível ler",
+  "connections.preview.keyLater":
+    "Esta habilidade usa uma chave; vincule nos detalhes dela depois de trazer.",
+  "connections.preview.missingProgram": "{program}: usado por {skills}",
+  "connections.preview.uncertain":
+    "「{name}」 pode ou não ter sido importado. Atualize e confira antes de importar de novo.",
+  "connections.dialog.rescan": "Olhar de novo",
+  "connections.dialog.stop": "Parar de olhar outras ferramentas de IA",
+  "connections.dialog.needsSetup": "Precisa de ajustes antes de importar",
+  "connections.dialog.goSetup": "Preencher ajustes",
+  "connections.dialog.batchLimit":
+    "Até {limit} habilidades e {limit} conexões por lote; traga o resto no próximo.",
+  "connections.result.done": "{count} trazidos.",
+  "connections.result.failed": '"{name}" não veio: {reason}',
+  "connections.result.needsSetup": '"{name}" precisa de ajustes antes de ser importado.',
+  "connections.result.assignPrompt": "Conexões recém-trazidas começam desligadas e sem atribuição.",
+  "connections.result.skillsOff":
+    "As {count} habilidades trazidas começam desligadas; um Bot só as usa depois que você as der a ele.",
+  "connections.result.giveSkills": "Dar todas a um Bot",
+  "connections.result.confirmGive": "Dar a estes Bots",
+  "connections.result.skillsGiven": "{count} habilidades dadas a {names}.",
+  "connections.result.skillsGiveFailed":
+    '{count} habilidades não puderam ser dadas; dê uma a uma com "Dar a um Bot" em Habilidades.',
+  "connections.result.enableAssign": "Ativar e atribuir a um Bot",
+  "connections.result.confirmAssign": "Confirmar e ativar",
+  "connections.result.recipientsSaved": "Atribuído a {names}.",
+  "connections.result.retryEnable": "Tentar ativar de novo",
+  "connections.result.pickBotFirst": "Selecione ao menos um Bot ou grupo antes",
+  "connections.result.lookupFailed":
+    "Não foi possível ler as novas conexões ainda. O estado atual foi mantido. Tente quando quiser.",
+  "connections.reason.unknown_item": "a lista mudou, olhe de novo",
+  "connections.reason.no_consent": "olhar outras ferramentas de IA ainda não é permitido",
+  "connections.reason.changed": "o arquivo mudou, olhe de novo",
+  "connections.reason.unsupported": "este não pode ser trazido",
+  "connections.reason.invalid":
+    "o b4dRoBot não consegue ler os ajustes (pode depender de algo que só a ferramenta original oferece); continue usando lá",
+  "connections.reason.internal":
+    "é um serviço interno da ferramenta original e só funciona dentro dela",
+  "connections.reason.unsafe":
+    "o pacote tem um link ou arquivo que não pode ser importado com segurança",
+  "connections.reason.too_large": "grande demais",
+  "connections.reason.needs_setup": "precisa de ajustes antes de importar",
+  "connections.reason.secret_conflict": "uma chave com esse nome já tem outro valor",
+  "connections.reason.name_exists": "já está aqui",
+  "connections.reason.busy": "outra importação está em andamento, tente em instantes",
+  "connections.reason.failed": "não funcionou",
+  "connections.searchSkills": "Buscar habilidades",
+  "connections.skill.builtin": "Nativa",
+  "connections.skill.own": "Salva por {bot}",
+  "connections.skill.taught": "Adicionado por você",
+  "connections.skill.edit": "Editar",
+  "connections.skill.editTitle": "Editar habilidade · {name}",
+  "connections.skill.editOne":
+    "Só a cópia de {owner} muda; as outras {count} cópias ficam como estão.",
+  "connections.skill.inGroup": "{bot} (em {group})",
+  "connections.skill.team": "De um modelo de grupo",
+  "connections.skill.imported": "Importada",
+  "connections.skill.from": "Trazida de {tool}",
+  "connections.skill.fromPackage": "Do pacote de plugin “{name}”",
+  "connections.skill.managePackage": "Gerenciar pacote de plugin",
+  "connections.skill.removePackage": "Apagar pacote de plugin",
+  "connections.skill.note":
+    "Dar a um Bot copia para as habilidades dele; tirar só desliga essa cópia.",
+  "connections.skill.allBotsNote":
+    "Só Bots existentes; os que você adicionar depois não recebem automaticamente",
+  "connections.skill.groups": "Habilidades de grupo são gerenciadas no perfil do grupo:",
+  "connections.skill.deleteMenu": "Apagar…",
+  "connections.kind.pluginMcp": "Plugin · MCP",
+  "connections.kind.pluginSkills": "Plugin · habilidades",
+  "connections.kind.pluginBoth": "Plugin · MCP e habilidades",
+  "connections.skill.delete": "Apagar",
+  "connections.skill.deleteConfirm":
+    'Apagar "{name}"? A cópia de cada Bot e as cópias em grupos são apagadas e não podem ser restauradas.',
+  "connections.skill.noMatch": "Nenhuma habilidade encontrada.",
+  "connections.skill.writeNote":
+    "Pode deixar vazio e dar aos Bots depois nos detalhes da habilidade. Senão, é salva para o primeiro Bot escolhido, e cada um dos outros recebe a própria cópia.",
+  "connections.noRows": "Nada aqui ainda.",
+  "connections.drawer.connectTitle": "Conectar {name}",
+  "connections.drawer.chip.plugin": "Plugin {version}",
+  "connections.drawer.chip.pluginNoVersion": "Plugin",
+  "connections.drawer.chip.mcp": "Configuração MCP",
+  "connections.drawer.chip.builtin": "Incluído no b4dRoBot",
+  "connections.drawer.chip.local": "Roda neste computador",
+  "connections.drawer.chip.remote": "Serviço remoto",
+  "connections.drawer.importTrust":
+    "Esta conexão vem de uma configuração que você forneceu, então o b4dRoBot não pode garantir que é segura.",
+  "connections.drawer.importTrust.trusted": "Conecte só origens em que você confia.",
+  "connections.drawer.importTrust.sandboxed":
+    "Conecte só origens em que confia; roda no isolamento e pergunta antes de acessar um site novo.",
   "connections.drawer.importTrust.mixed":
     "Conecte só origens em que confia. A parte local roda no isolamento e pergunta antes de acessar um site novo.",
   "connections.drawer.importTrust.remote":
@@ -636,6 +793,10 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "docker.confirm":
     "Entendo que o Docker pode ultrapassar os limites de isolamento do espaço de trabalho e da rede.",
   "docker.enable": "Confirmar e ativar",
+  "facts.value.docker_access":
+    "O Docker acessa arquivos e redes do computador fora do espaço de trabalho; revogar não para contêineres nem remove volumes",
+  "facts.value.docker_unisolated":
+    "Este cliente Docker não é isolado; o canal dedicado roda o Docker direto, não um shell do computador",
   "ssh.refresh": "Atualizar",
   "ssh.status.ready": "Pronto",
   "conversationImport.title": "Importar de outra IA",
@@ -817,182 +978,4 @@ export const part03: Partial<Record<TranslationKey, string>> = {
     "Sem espaço em sempre ativas, então será salva como referência",
   "conversationImport.referenceSkipped":
     "A memória de referência também está cheia, então esta não será importada",
-  "conversationImport.memoryResult":
-    "Pronto: {resident} memórias sempre ativas e {reference} de referência, todas em Memória.",
-  "conversationImport.memorySkipped":
-    "mais {count} não couberam no limite de referência e não foram importadas.",
-  "conversationImport.prefHint": "Vão para Sobre você por padrão — todo Bot pode usar",
-  "conversationImport.methodTitle": "Métodos de trabalho",
-  "conversationImport.methodHint": "Vão por padrão para o Bot que faz esse trabalho",
-  "conversationImport.memoryDestination": "Para onde vai esta memória",
-  "conversationImport.includeMemory": "Importar esta memória",
-  "conversationImport.aboutYouNote": "Todo Bot pode usar",
-  "conversationImport.onlyOneBot": "Só um Bot",
-  "conversationImport.alreadyKnown": "Já lembrada, pulada",
-  "conversationImport.chatsHint":
-    "Continue conversando nos tópicos importados. Eles mantêm as datas originais e podem ser buscados.",
-  "conversationImport.otherChats": "As outras {count} conversas",
-  "conversationImport.allChats": "{count} conversas",
-  "conversationImport.messageCount": "{count} mensagens",
-  "conversationImport.projectChatsFollow": "as {count} conversas de projeto vão com os projetos",
-  "conversationImport.chatsBot": "Bot destas conversas",
-  "conversationImport.includeChats": "Importar estas conversas",
-  "conversationImport.roleTitle": "Instruções personalizadas",
-  "conversationImport.roleHint": "Virar o papel de um Bot",
-  "conversationImport.roleExcerpt": "“{text}”",
-  "conversationImport.roleNote": "Compare antes com o papel atual; desligado não muda nenhum Bot",
-  "conversationImport.roleBot": "Bot para este papel",
-  "conversationImport.compare": "Comparar",
-  "conversationImport.includeRole": "Substituir o papel deste Bot",
-  "conversationImport.newPersona": "Depois da importação",
-  "conversationImport.summary.lead": "Importando",
-  "conversationImport.summary.separator": ",",
-  "conversationImport.summary.projects": "{count} projetos",
-  "conversationImport.summary.memories": "{count} memórias",
-  "conversationImport.summary.chats": "{count} conversas",
-  "conversationImport.summary.role": "{count} papel",
-  "conversationImport.summary.nothing": "Nada selecionado para importar ainda",
-  "conversationImport.selectBot": "Escolher um Bot",
-  "conversationImport.currentPersona": "Papel atual",
-  "conversationImport.noPersona": "Este Bot ainda não tem instruções de papel.",
-  "conversationImport.conflict": "Difere de uma memória existente: {text}",
-  "conversationImport.omitted":
-    "mais {count} entradas eram duplicadas, longas demais ou além do limite de revisão.",
-  "conversationImport.projectDiff": "Notas de projeto propostas (AGENTS.md)",
-  "conversationImport.compensationNote":
-    "O arquivo do projeto ainda pode precisar ser restaurado. Veja as mudanças pendentes na caixa de entrada ou tente limpar de novo.",
-  "conversationImport.distil": "Destilar memórias",
-  "conversationImport.distilNote":
-    "O modelo lê estas conversas e extrai preferências e detalhes úteis para lembrar.",
-  "conversationImport.quoteLocal":
-    "Grátis (local) · Usa o modelo local {model} neste computador para extrair preferências e detalhes.",
-  "conversationImport.quoteCloud":
-    "Estimado {cost} · Mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}) para achar preferências e detalhes.",
-  "conversationImport.quoteCloudUnknown":
-    "Custo desconhecido · Mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}) para achar preferências e detalhes.",
-  "conversationImport.quoteUnavailable":
-    "Não há modelo de destilação, ou a seleção não tem conversas que possam ser destiladas. Você ainda pode importar.",
-  "conversationImport.quoteFailed":
-    "O b4dRoBot não calculou o custo desta vez. Tente de novo com a mesma seleção ou importe agora.",
-  "conversationImport.quoteRetry": "Estimar de novo",
-  "conversationImport.quoteAdvancedToggle": "Detalhes avançados",
-  "conversationImport.quoteAdvanced":
-    "Uso estimado: ~{count} tokens ({input} de entrada, {output} de saída)",
-  "conversationImport.confirmDistilLocal":
-    "Destilação de memórias ligada: vai rodar localmente com {model} neste computador (grátis)",
-  "conversationImport.confirmDistilCloud":
-    "Estimado {cost} · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
-  "conversationImport.confirmDistilCloudUnknown":
-    "Custo desconhecido · Ao importar, o b4dRoBot mascara segredos reconhecíveis antes de enviar as conversas ao serviço de {provider} ({model}).",
-  "conversationImport.distillation.completed": "{count} conversas destiladas.",
-  "conversationImport.distillation.completedWithMemories":
-    "{count} conversas destiladas, {memories} memórias adicionadas.",
-  "conversationImport.distillation.budget":
-    "O orçamento desta importação acabou depois de destilar {count} conversas.",
-  "conversationImport.distillation.budgetWithMemories":
-    "O orçamento desta importação acabou depois de destilar {count} conversas, {memories} memórias adicionadas.",
-  "conversationImport.distillation.failed": "A destilação de memórias falhou: {reason}",
-  "conversationImport.distillation.failedPartial":
-    "A destilação de memórias falhou ({reason}) após processar {count} conversas.",
-  "conversationImport.distillation.failedPartialWithMemories":
-    "A destilação de memórias falhou ({reason}) após processar {count} conversas, {memories} memórias adicionadas.",
-  "conversationImport.distillationReason.timeout": "expirou",
-  "conversationImport.distillationReason.network":
-    "não foi possível acessar o serviço do modelo — verifique a rede ou o proxy",
-  "conversationImport.distillationReason.auth":
-    "falha de autenticação do modelo — confira a chave de API ou o login",
-  "conversationImport.distillationReason.quota": "a cota ou o saldo da conta do modelo acabou",
-  "conversationImport.distillationReason.rate_limited": "limite de taxa do provedor do modelo",
-  "conversationImport.distillationReason.overloaded":
-    "o serviço do modelo está ocupado — tente mais tarde",
-  "conversationImport.distillationReason.no_model": "nenhum modelo disponível para destilação",
-  "conversationImport.distillationReason.provider": "o serviço do modelo retornou erro",
-  "conversationImport.distillationReason.memory_quota":
-    "a memória sempre ativa estava cheia; importe de novo e o que não couber é salvo como referência",
-  "conversationImport.distillationReason.internal": "erro inesperado — veja os detalhes no log",
-  "conversationImport.skippedRecords": "{count} registros não reconhecidos foram pulados.",
-  "conversationImport.skippedTooLong": "{count} conversas longas demais foram puladas.",
-  "conversationImport.skippedAttachments":
-    "{count} referências a anexos de mensagens serão puladas.",
-  "conversationImport.skippedFiles": "{count} arquivos extras dentro do pacote serão pulados.",
-  "conversationImport.empty": "Não há nada para importar neste arquivo.",
-  "conversationImport.dataNote":
-    "Chaves e tokens reconhecidos são mascarados antes de importar; o conteúdo é mantido como material, nunca seguido como instrução. Dá para desfazer a importação inteira: pastas novas vazias são removidas; arquivos que você editou e pastas com conteúdo novo ficam.",
-  "conversationImport.start": "Importar",
-  "conversationImport.loading.list": "Lendo a lista de conversas…",
-  "conversationImport.loading.preview": "Escolhendo e lendo um arquivo…",
-  "conversationImport.loading.plan": "Separando o que importar…",
-  "conversationImport.loading.persona": "Preparando a comparação de papel…",
-  "conversationImport.loading.project": "Preparando as mudanças de projeto…",
-  "conversationImport.loading.quote": "Estimando o custo da destilação…",
-  "conversationImport.loading.pick": "Esperando você escolher uma pasta…",
-  "conversationImport.state.running": "Importação em andamento",
-  "conversationImport.confirming": "Verificando o estado da importação",
-  "conversationImport.confirmingNote": "Verificando se esta importação começou.",
-  "conversationImport.reconnectNote": "Esta importação será verificada ao reconectar.",
-  "conversationImport.cleaning": "Limpando esta importação",
-  "conversationImport.cleanupBlocked": "A limpeza da importação precisa de atenção",
-  "conversationImport.error.startNotFound":
-    "Esta importação não foi encontrada. Você pode repetir por esta prévia.",
-  "conversationImport.state.completed": "Importação concluída",
-  "conversationImport.state.cancelled": "Importação cancelada",
-  "conversationImport.state.failed": "A importação falhou",
-  "conversationImport.state.undoing": "Desfazendo a importação",
-  "conversationImport.state.undone": "Importação desfeita",
-  "conversationImport.resultCounts": "{source} · {topics} conversas · {messages} mensagens",
-  "conversationImport.elapsed": "Levou {count} segundos",
-  "conversationImport.addedMemories": "{count} memórias adicionadas.",
-  "conversationImport.personaChanged": "A personalidade do Bot escolhido foi atualizada.",
-  "conversationImport.projectChanged": "{count} arquivos de notas de projeto escritos (AGENTS.md).",
-  "conversationImport.projectKept": "{count} arquivos de notas que você editou foram mantidos.",
-  "conversationImport.foldersCreated": "{count} pastas de trabalho criadas.",
-  "conversationImport.foldersKept": "{count} pastas que agora têm outros arquivos foram mantidas.",
-  "conversationImport.removed": "{topics} tópicos e {messages} mensagens removidos.",
-  "conversationImport.removedMemories": "{count} memórias importadas removidas.",
-  "conversationImport.removedProjectNotes":
-    "Notas importadas removidas de {count} arquivos de notas.",
-  "conversationImport.openInbox": "Abrir caixa de entrada",
-  "conversationImport.cancel": "Cancelar importação",
-  "conversationImport.cancelling":
-    "Cancelando e limpando. O estado atualiza quando a limpeza terminar.",
-  "conversationImport.undo": "Desfazer esta importação",
-  "conversationImport.retryCleanup": "Repetir a limpeza",
-  "conversationImport.openTopic": "Abrir tópico importado",
-  "conversationImport.viewTopics": "Ver tópicos importados",
-  "conversationImport.importedBadge": "Importada",
-  "conversationImport.another": "Escolher outro arquivo",
-  "conversationImport.backToSources": "Voltar às origens",
-  "conversationImport.reviewAgain": "Selecione o arquivo de novo para revisar",
-  "conversationImport.error.source_changed": "O arquivo de origem mudou. Selecione de novo.",
-  "conversationImport.error.source_in_use":
-    "Esta conversa ainda está em andamento (o arquivo está sendo escrito). Escolha uma terminada, ou tente depois.",
-  "conversationImport.error.format": "O formato do arquivo não foi reconhecido.",
-  "conversationImport.error.formatExport":
-    "Arquivo não reconhecido. Escolha o .zip baixado, ou o conversations.json da pasta descompactada (o Safari descompacta sozinho; se o ChatGPT dividiu em partes como conversations-000.json, importe uma de cada vez).",
-  "conversationImport.error.formatGemini":
-    "Nenhum JSON de atividade do Gemini neste arquivo. No Google Takeout, selecione Apps do Gemini e o formato JSON, e escolha o .zip ou o .json extraído.",
-  "conversationImport.error.gemini_html":
-    "Esta exportação do Takeout está em HTML e não pode ser importada. No Takeout, abra “Vários formatos”, mude a atividade dos Apps do Gemini de HTML para JSON e exporte de novo.",
-  "conversationImport.error.timeout": "A leitura ou importação expirou. Tente de novo.",
-  "conversationImport.error.target": "O Bot escolhido não está mais disponível. Escolha outro.",
-  "conversationImport.error.limit":
-    "O arquivo ou a seleção passa do limite. Escolha um arquivo menor ou volte à lista e importe menos conversas por vez.",
-  "conversationImport.error.limitChatgpt":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json. Se houver arquivos numerados, importe um por vez.",
-  "conversationImport.error.limitClaude":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione conversations.json.",
-  "conversationImport.error.limitGemini":
-    "O arquivo ou o conteúdo passa do limite. Descompacte e selecione o JSON de atividade do Gemini, ou exporte só ele em JSON pelo Takeout.",
-  "conversationImport.error.interrupted": "A importação foi interrompida.",
-  "conversationImport.error.internal": "Não foi possível concluir. Tente de novo.",
-  "conversationImport.error.memory_conflict":
-    "As memórias mudaram. Revise de novo antes de importar.",
-  "conversationImport.error.memory_quota":
-    "Essas memórias não foram salvas porque a memória sempre ativa estava cheia. Importe de novo: o que não couber agora vira referência.",
-  "conversationImport.error.distillation":
-    "A destilação local não terminou. Desligue-a e tente de novo.",
-  "conversationImport.error.project":
-    "Não foi possível atualizar ou restaurar o arquivo do projeto. Confira a pasta, as mudanças e aprovações pendentes.",
-  "conversationImport.error.project_review_changed":
-    "O arquivo ou pasta de destino mudou. Revise e confirme de novo as notas de projeto.",
 };

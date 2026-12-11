@@ -1,6 +1,416 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part08: Partial<Record<TranslationKey, string>> = {
+  "approval.yoloSkip":
+    "A aprovação automática está ligada, mas {reason}, então sempre precisa do seu OK.",
+  "approval.yoloSkip.danger": "esta etapa é arriscada",
+  "approval.yoloSkip.windows_delete_variable":
+    "o alvo da exclusão usa uma variável, então o b4dRoBot não sabe o que será removido",
+  "approval.yoloSkip.windows_delete_wildcard":
+    "o alvo da exclusão usa curingas (* ou ?) e pode remover vários arquivos",
+  "approval.yoloSkip.windows_delete_piped":
+    "o alvo da exclusão vem de um pipeline, então o b4dRoBot não sabe de antemão o que será removido",
+  "approval.yoloSkip.windows_delete_outside":
+    "o alvo da exclusão está fora da pasta de trabalho deste comando",
+  "approval.yoloSkip.windows_delete_protected":
+    "o alvo da exclusão está em uma pasta protegida (dados do b4dRoBot, pasta inicial de comandos, raiz somente leitura ou pasta do sistema)",
+  "approval.yoloSkip.windows_delete_workplace_root":
+    "a exclusão recursiva atinge a própria pasta de trabalho ou uma das pastas acima",
+  "approval.yoloSkip.windows_delete_dynamic":
+    "a exclusão está dentro de uma sintaxe dinâmica ou aninhada (como cmd /c, bloco de script, Invoke-Expression ou um alias)",
+  "approval.yoloSkip.windows_delete_unparsed":
+    "não foi possível resolver o caminho do alvo da exclusão",
+  "approval.yoloSkip.send": "esta etapa envia algo a outras pessoas em seu nome",
+  "approval.yoloSkip.paid": "esta etapa custa dinheiro",
+  "approval.yoloSkip.stop": "esta etapa interrompe um trabalho em andamento",
+  "approval.yoloSkip.unknownAgentAction":
+    "esta é uma ação de agente externo que o b4dRoBot não consegue identificar",
+  "approval.yoloSkip.windows": "esta etapa roda sem o isolamento de comandos do Windows",
+  "approval.yoloSkip.windowsConsent":
+    "A aprovação automática está ligada, mas este computador não concordou em executar comandos comuns direto. Revise esse consentimento na confirmação da aprovação automática da conversa.",
+  "approval.yoloSkip.windowsCommand":
+    "os efeitos deste comando do Windows não podem ser verificados",
+  "approval.yoloSkip.windowsRead":
+    "este comando do Windows lê arquivos fora das pastas de trabalho",
+  "approval.yoloSkip.other": "este tipo de ação",
+  "approval.connectorTitle": "{bot} quer usar {name} para ler: {tool}",
+  "approval.secretChanged":
+    "Os segredos mudaram em outro lugar e precisam ser confirmados de novo. Atualize as aprovações pendentes.",
+  "approval.error": "Não foi possível confirmar a decisão. Atualize e tente de novo.",
+  "approval.loadError": "Não foi possível carregar as aprovações pendentes.",
+  "approval.pending": "Esperando sua decisão",
+  "approval.allowed": "Você permitiu isto",
+  "approval.denied": "Você negou isto",
+  "approval.auto_denied": "Negado automaticamente",
+  "approval.cancelled": "Parado; aprovação cancelada",
+  "approval.expired": "Aprovação expirada",
+  "approval.superseded":
+    "Esta etapa ficou desatualizada: a conversa já avançou. Peça ao Bot para fazer de novo se ainda precisar.",
+  "approval.revokeHint": "Revogar nos Ajustes",
+  "facts.program": "Programas",
+  "facts.read": "Lê",
+  "facts.write": "Escritas",
+  "facts.library": "Biblioteca",
+  "facts.note": "Nota",
+  "facts.diff": "Diff",
+  "facts.memoryUser": "Memória do usuário",
+  "facts.memoryBot": "Memória do Bot",
+  "facts.memoryGroup": "Memória compartilhada do grupo",
+  "facts.memoryProject": "Memória do projeto",
+  "facts.memoryChange": "Mudança de memória",
+  "facts.memoryRemove": "Memória a apagar",
+  "facts.memoryNote": "Texto da memória",
+  "facts.value.memoryUser": "Compartilhada por todos os Bots",
+  "approval.showDiff": "Mostrar diff",
+  "facts.network": "Rede",
+  "facts.cwd": "Diretório de trabalho",
+  "facts.warning": "Aviso",
+  "facts.value.network_target_unknown": "Destino de rede desconhecido",
+  "facts.value.readonly": "Operação somente leitura",
+  "facts.value.topic_writable_scope":
+    "Lembrar vale só para as pastas graváveis atuais deste tópico, não outros; remover uma pasta a tira do escopo.",
+  "facts.value.incomplete_analysis":
+    "A operação não pode ser totalmente determinada; a permissão não pode ser lembrada",
+  "facts.value.command_home": "~ / $HOME no comando é a pasta própria do Bot",
+  "facts.value.windows_opaque_variables":
+    "O comando usa variáveis, então o b4dRoBot não determina alvo nem efeitos; aprove esta chamada individualmente",
+  "facts.value.windows_delete_variable":
+    "O alvo da exclusão usa variável, então o b4dRoBot não sabe o que será removido; aprove individualmente",
+  "facts.value.windows_delete_wildcard":
+    "O alvo da exclusão usa curingas (* ou ?), então não dá para saber exatamente quais arquivos; aprove individualmente",
+  "facts.value.windows_delete_piped":
+    "O alvo da exclusão vem de um pipeline, então não dá para saber antes o que será removido; aprove individualmente",
+  "facts.value.windows_delete_outside":
+    "O alvo da exclusão está fora da pasta de trabalho deste comando; aprove individualmente",
+  "facts.value.windows_delete_protected":
+    "O alvo da exclusão está numa pasta protegida (dados do b4dRoBot, home de comandos, raiz somente leitura ou pasta do sistema); aprove individualmente",
+  "facts.value.windows_delete_workplace_root":
+    "A exclusão recursiva mira a própria pasta de trabalho ou uma superior; aprove individualmente",
+  "facts.value.windows_delete_dynamic":
+    "A exclusão está em sintaxe dinâmica ou aninhada (como cmd /c, -Command, bloco de script, Invoke-Expression ou alias); aprove individualmente",
+  "facts.value.windows_delete_unparsed":
+    "Não foi possível resolver o caminho da exclusão; aprove individualmente",
+  "facts.value.windows_unisolated":
+    "O Windows não tem isolamento de comandos. Este comando roda na sua conta. Pode ler e escrever o que você acessa e usar sua rede.",
+  "facts.value.local_service":
+    "Abre também este endereço de serviço local; outros serviços locais não autorizados continuam bloqueados pelo isolamento, e as permissões de rede existentes não mudam.",
+  "facts.value.outside_sandbox_login":
+    "Este programa precisa do seu login ou configuração (aws, gh, kubectl, ssh e afins) e não funciona isolado, então pede para rodar direto fora do isolamento",
+  "facts.value.outside_sandbox":
+    "O comando roda direto com suas permissões. Pode ler e escrever o que você acessa e usar a rede, sem isolamento de arquivos nem de rede.",
+  "approval.directRunRemember": "Executar e lembrar",
+  "approval.manageDirectRun": "Gerenciar permissões salvas de execução direta",
+  "approval.directRunLegacy":
+    "O b4dRoBot antigo deste computador pode lembrar sozinho esta permissão de execução direta. Atualize o b4dRoBot no computador para escolher se quer lembrar.",
+  "approval.directRunRememberHint":
+    "Depois que esta execução terminar, qualquer Bot em conversa direta poderá rodar comandos correspondentes que começam com “{program}” a partir de “{folder}” com permissões comuns, sem pedido separado para pular o isolamento. Comandos futuros podem usar outros argumentos e acessar arquivos fora da pasta e a rede. Remova esta permissão em Ajustes › Permissões › Avançado.",
+  "facts.value.acp_editor_terminal_unisolated":
+    "O comando roda direto no terminal do editor; o b4dRoBot não verifica o isolamento lá",
+  "facts.value.editor_session_rememberable":
+    "“Permitir nesta sessão” acaba quando o editor desconecta. Cada comando é conferido contra as pastas da sessão. Comandos só de leitura com o mesmo programa e opções podem usar outros arquivos, termos ou valores. Mudar de pasta pode escolher outra dentro da sessão. Comandos que mudam arquivos precisam dos mesmos argumentos.",
+  "facts.value.outside_delete": "Apaga arquivos fora das pastas de trabalho",
+  "facts.value.protected_command_path":
+    "Referencia dados protegidos fora das pastas graváveis desta execução",
+  "facts.value.outside_workplace_write":
+    "Escreve fora das pastas de trabalho: permitido só nesta chamada, só os caminhos listados acima; pergunta de novo na próxima",
+  "approval.outsideWriteFolderHint":
+    "Use o seletor do sistema para adicionar uma pasta gravável a este tópico. Adicionar invalida este pedido para o Bot tentar de novo. Você também pode adicionar pastas pelo menu de pasta do tópico.",
+  "approval.addWritableFolder": "Adicionar esta pasta como gravável",
+  "facts.value.outside_permissions": "Muda permissões de arquivos fora das pastas de trabalho",
+  "facts.value.remove_workplace_root": "Apaga uma pasta de trabalho inteira",
+  "facts.value.system_settings": "Pode mudar ajustes do sistema",
+  "facts.value.force_push": "Faz force push no histórico do Git",
+  "facts.value.hard_remote_reset": "Descarta mudanças locais e reinicia o histórico do Git",
+  "facts.value.shutdown": "Desliga ou reinicia o computador",
+  "facts.value.kill_init": "Encerra um processo crítico do sistema",
+  "facts.value.killall_without_target": "Encerra vários processos",
+  "facts.value.download_and_execute": "Baixa e executa código externo",
+  "facts.value.readableConversations": "Conversas e grupos acessíveis a este Bot",
+  "facts.value.scriptByContent": "Um script verificado pelo conteúdo (pergunta de novo se mudar)",
+  "facts.value.currentChatHistory":
+    "Tópicos antigos nas conversas privadas deste Bot ou no grupo atual",
+  "facts.value.unknownWarning": "O impacto não pode ser totalmente determinado; revise com cuidado",
+  "commandProtection.title": "Proteção do sistema para comandos",
+  "commandProtection.blocked":
+    "Comandos de Bots que exigem proteção do sistema ficam bloqueados neste computador até ela ser restaurada.",
+  "commandProtection.ready":
+    "A proteção do sistema está pronta. Pode pedir ao Bot para tentar de novo.",
+  "commandProtection.checkFailed":
+    "O b4dRoBot não conseguiu verificar se a proteção está pronta. Verifique de novo.",
+  "commandProtection.installNote":
+    "O b4dRoBot vai instalar isto pelo instalador de software do sistema. O sistema pode pedir confirmação de administrador.",
+  "commandProtection.manualNote":
+    "Peça ao administrador para instalar o software necessário e verifique de novo.",
+  "commandProtection.outcome.installed":
+    "Instalação concluída. Espere alguns segundos e verifique a proteção de novo.",
+  "commandProtection.outcome.denied":
+    "O sistema não aprovou a instalação. Tente de novo ou copie o comando para o administrador.",
+  "commandProtection.outcome.failed":
+    "O instalador do sistema não terminou. Tente de novo ou copie o comando para o administrador.",
+  "commandProtection.outcome.busy":
+    "Já há uma instalação em andamento. Espere um momento e verifique de novo.",
+  "commandProtection.advanced": "Avançado",
+  "commandProtection.apparmor":
+    "Peça ao administrador para ver o log de negativas do AppArmor do executável e perfil afetados. Se já houver um perfil bwrap que permite user namespaces mas ainda não carregado, ele pode usar o comando abaixo.",
+  "commandProtection.copy": "Copiar comando",
+  "commandProtection.copied": "Copiado",
+  "commandProtection.recheck": "Verificar de novo",
+  "commandProtection.install": "Instalar {dependency}",
+  "isolation.warning": "Comandos rodam sem isolamento no dispositivo de execução.",
+  "isolation.deviceBlocked":
+    "Comandos que precisam de proteção ficam bloqueados em {name} até ela funcionar lá.",
+  "isolation.deviceInstall": "Peça a um administrador para instalar {dependency} em {name}.",
+  "isolation.reason.windows_unisolated":
+    "Comandos no Windows rodam com suas permissões. Comandos só de leitura suportados rodam direto quando permitido. Os demais exigem confirmação, a menos que você ligue a aprovação automática na conversa e aceite rodar sem proteção do sistema.",
+  "isolation.warning.device": "O isolamento de comandos está indisponível neste dispositivo.",
+  "isolation.warning.device.blocked":
+    "O isolamento de comandos está indisponível neste dispositivo. Comandos comuns que precisam dele são bloqueados.",
+  "isolation.reason.windows_unisolated_consented":
+    "O Windows não tem isolamento de comandos. Comandos só de leitura suportados rodam quando permitido. Você consentiu a execução sem isolamento, então comandos comuns rodam em conversas com YOLO ligado. Comandos perigosos e os que o RoBot não entende ainda perguntam.",
+  "isolation.reason.acp_editor_terminal_unisolated":
+    "O comando roda direto no terminal do editor; o b4dRoBot não verifica o isolamento lá.",
+  "isolation.reason.platform_unsupported": "Este sistema não suporta isolamento de comandos.",
+  "isolation.reason.sandbox_dependencies_or_runtime_unavailable":
+    "Os componentes de isolamento estão faltando ou não iniciaram.",
+  "isolation.reason.linux_bubblewrap_missing":
+    "O b4dRoBot precisa do bubblewrap para limitar quais arquivos os comandos acessam.",
+  "isolation.reason.linux_socat_missing":
+    "O b4dRoBot precisa do socat para encaminhar o tráfego dos comandos conforme os ajustes de rede.",
+  "isolation.reason.linux_userns_disabled":
+    "Este computador desativou um recurso do sistema necessário para proteger comandos. Rode o b4dRoBot num computador que o suporte.",
+  "isolation.reason.linux_ripgrep_unavailable":
+    "O b4dRoBot não achou um componente incluído necessário para rodar comandos. Reinstale e reabra.",
+  "isolation.reason.linux_sandbox_host_unavailable":
+    "Um componente de proteção de comandos não iniciou. Reinstale e reabra o b4dRoBot.",
+  "isolation.reason.linux_userns_limit_zero":
+    "Este computador desativou um recurso do sistema necessário para proteger comandos. Rode o b4dRoBot num computador que o suporte.",
+  "isolation.reason.linux_seccomp_helper_unavailable":
+    "O b4dRoBot não iniciou um componente que limita o que os comandos fazem. Reinstale e reabra.",
+  "isolation.reason.linux_userns_restricted":
+    "O sistema não conseguiu configurar a proteção necessária. Peça a um administrador para verificar o AppArmor no computador afetado.",
+  "isolation.reason.isolation_check_unfinished":
+    "A autoverificação do isolamento não terminou (computador ocupado); é verificada de novo quando um comando rodar.",
+  "isolation.available": "Ativada",
+  "isolation.unavailable": "Indisponível",
+  "workplaces.unavailable": "Indisponível",
+  "workplaces.remove": "Remover",
+  "workplaces.removeNamed": "Remover {name}",
+  "permissions.note":
+    "Estas são as permissões padrão de todo Bot. Cada Bot pode mudá-las em Permissões no perfil dele.",
+  "permissions.error": "Não foi possível carregar ou salvar as permissões. Tente de novo.",
+  "permissions.operations": "Operações locais",
+  "permissions.category.run_command": "Executar comandos",
+  "permissions.category.computer": "Usar o computador",
+  "permissions.category.connector": "Usar plugins",
+  "permissions.note.connector":
+    "Chama ferramentas ativadas visíveis para este Bot. Ferramentas de leitura seguem as permissões do conector; escritas usam rascunhos de envio.",
+  "permissions.category.read_file": "Ler arquivos",
+  "permissions.category.list_dir": "Listar pastas",
+  "permissions.category.write_file": "Gravar arquivos",
+  "permissions.category.memory": "Memória",
+  "permissions.category.read_ai_config": "Ler ajustes de outras ferramentas de IA",
+  "permissions.category.read_messages": "Ler mensagens",
+  "permissions.category.send_out": "Enviar para fora",
+  "permissions.category.agent_delegation": "Passar trabalho para agentes externos",
+  "permissions.category.web": "Visitar sites",
+  "permissions.note.run_command":
+    "Comandos conhecidos de leitura nas pastas de trabalho rodam direto. Sempre também roda direto os comandos isolados; escritas externas, rede fora de pacotes, instalação e início em segundo plano ainda precisam de aprovação. Locais protegidos continuam bloqueados",
+  "permissions.note.read_file":
+    "Arquivos fora das pastas de trabalho perguntam antes; depois de permitido, a pasta não é perguntada de novo na mesma resposta",
+  "permissions.note.list_dir": "Ver o que há em uma pasta, encontrar arquivos, buscar no conteúdo",
+  "permissions.note.write_file":
+    "Gravações dentro das pastas de trabalho seguem este ajuste. Gravações fora perguntam toda vez; locais protegidos continuam bloqueados. Executores não gravam fora das pastas de trabalho. Checkpoints disponíveis podem ser restaurados na página de alterações",
+  "permissions.note.web":
+    "Visitar e ler páginas públicas é permitido por padrão. Escolha Perguntar para receber pedidos. O primeiro login ou envio de formulário automático em cada site ainda pergunta.",
+  "permissions.level.never": "Nunca",
+  "permissions.level.ask": "Perguntar",
+  "permissions.level.always": "Sempre",
+  "permissions.grants": "Sempre permitido",
+  "permissions.revoke": "Revogar",
+  "permissions.noGrants":
+    "Nenhuma permissão lembrada. Os pedidos seguem seus ajustes de permissão.",
+  "permissions.grantsError": "Não foi possível carregar ou revogar permissões. Tente de novo.",
+  "permissions.loadMore": "Carregar mais",
+  "permissions.network": "Rede",
+  "permissions.allowNetwork": "Acesso ampliado à rede",
+  "permissions.webNetworkOn":
+    "Pedidos à web pública, o navegador do Bot e os serviços de imagem e vídeo configurados podem alcançar hosts além da lista de sites. As permissões de cada um continuam valendo.",
+  "permissions.webNetworkOff":
+    "Ligue para que pedidos à web pública, o navegador do Bot e os serviços de imagem e vídeo configurados alcancem hosts além da lista de sites. As permissões de cada um continuam valendo.",
+  "permissions.networkOn":
+    "Neste computador, comandos isolados que você aprova ou que a aprovação automática libera alcançam sites públicos. Comandos isolados que rodam com Sempre permitir alcançam só os sites listados e fontes comuns de download de software.",
+  "permissions.networkOff":
+    "Neste computador, comandos isolados comuns alcançam só os sites públicos listados.",
+  "permissions.networkOnWindows":
+    "Neste computador Windows, comandos comuns podem rodar quando as permissões deixam. Eles rodam direto com o seu acesso à rede, além dos limites da lista de sites.",
+  "permissions.networkOffWindows":
+    "Este computador Windows bloqueia comandos comuns. Os Bots ainda podem usar ferramentas de arquivo quando as permissões deixam.",
+  "permissions.networkOnUnknown":
+    "Comandos isolados aprovados alcançam sites públicos. Comandos comuns do Windows podem rodar com acesso direto à rede quando as permissões deixam.",
+  "permissions.networkOffUnknown":
+    "Comandos isolados comuns alcançam só os sites públicos listados. Comandos comuns do Windows são bloqueados.",
+  "permissions.networkDetails": "Mostrar regras de rede",
+  "permissions.networkHideDetails": "Ocultar regras de rede",
+  "permissions.networkExceptions":
+    "Comandos automáticos restritos em dispositivos de execução pareados alcançam fontes comuns de download, como npm e PyPI. Com o acesso ampliado ligado, elas já entram. Desligado, só valem as fontes que já estão na lista. Comandos aprovados à parte para rodar fora do isolamento usam a rede direto, além da lista de sites. Serviços de rede local e privada têm permissões próprias.",
+  "permissions.commandDomainsNote":
+    "Adicione sites como feishu.cn ou github.com para comandos isolados neste Mac ou Linux. Editar a lista não muda a chave de rede.",
+  "permissions.commandDomainsNoteOff":
+    "Com o acesso ampliado desligado, comandos isolados comuns neste Mac ou Linux alcançam só os sites públicos listados, incluindo as fontes de software que você adicionar.",
+  "permissions.noExplicitDomains": "Nenhum site adicionado ainda.",
+  "permissions.noDomains": "Nenhum site foi adicionado à lista.",
+  "permissions.domain": "Domínio do site (ex.: feishu.cn)",
+  "permissions.addDomain": "Adicionar site",
+  "permissions.domainInvalid":
+    "Digite só o domínio, como feishu.cn ou api.github.com, sem https://, portas ou caminhos (até 200 entradas).",
+  "permissions.removeDomain": "Remover o site {domain}",
+  "permissions.paths": "Caminhos de busca de comandos",
+  "permissions.pathsNote":
+    "O b4dRoBot lê o PATH do computador a cada início (o shell do terminal no macOS e Linux, as variáveis de ambiente no Windows), então não há o que configurar. Adicione pastas aqui só para programas instalados em outro lugar, um caminho absoluto por linha.",
+  "permissions.pathsInvalid":
+    "Digite caminhos absolutos sem caracteres de controle; no máximo 200 entradas.",
+  "permissions.viewAudit": "Ver registros de atividade →",
+  "permissions.back": "← Voltar às permissões",
+  "audit.title": "Registros de atividade",
+  "audit.note":
+    "Fatos de aprovação e execução, guardados por 90 dias. Sem saída de comandos nem conteúdo de arquivos.",
+  "audit.bot": "Bot",
+  "audit.kind": "Tipo",
+  "audit.allBots": "Todos os bots",
+  "audit.allKinds": "Todos os tipos",
+  "audit.botsError": "Não foi possível carregar os nomes dos Bots; mostrando os IDs.",
+  "audit.error": "Não foi possível carregar a atividade. Tente de novo.",
+  "audit.empty": "Nenhum registro de atividade ainda.",
+  "audit.details": "Ver detalhes do fato",
+  "audit.kind.approval.requested": "Aprovação pedida",
+  "audit.kind.approval.paused": "Aprovação pausada",
+  "audit.kind.approval.resolved": "Aprovação resolvida",
+  "audit.kind.exec.started": "Execução iniciada",
+  "audit.kind.exec.finished": "Execução terminada",
+  "audit.kind.file.written": "Arquivo escrito",
+  "audit.kind.grant.created": "Permissão lembrada",
+  "audit.kind.grant.revoked": "Permissão revogada",
+  "audit.kind.policy.denied": "Negado pela política",
+  "audit.summary.approval.requested": "Esperando sua aprovação.",
+  "audit.summary.approval.paused":
+    "A aprovação expirou. A execução está pausada esperando sua decisão.",
+  "audit.summary.approval.resolved": "A aprovação foi resolvida.",
+  "audit.summary.exec.started": "O comando começou.",
+  "audit.summary.exec.finished": "O comando terminou.",
+  "audit.summary.file.written": "O arquivo foi escrito.",
+  "audit.summary.grant.created": "A permissão foi lembrada. Revogue em Ajustes.",
+  "audit.summary.grant.revoked": "A permissão lembrada foi revogada.",
+  "audit.summary.policy.denied": "A ferramenta foi bloqueada.",
+  "audit.summary.stopped": "O comando foi parado.",
+  "audit.summary.timedOut": "O comando expirou.",
+  "tool.run_command": "Executar comando",
+  "tool.read_file": "Ler arquivo",
+  "tool.reveal_in_folder": "Mostrar na pasta",
+  "tool.write_file": "Escrever arquivo",
+  "tool.edit_file": "Editar arquivo",
+  "tool.list_dir": "Listar pasta",
+  "tool.website.scope": "Alcance da permissão",
+  "tool.group.separator": ",",
+  "tool.status.running": "Executando",
+  "tool.status.done": "Concluído",
+  "tool.status.error": "Falhou",
+  "tool.status.userDenied": "Negado",
+  "tool.status.aborted": "Parado",
+  "tool.exit": "Código de saída {code}",
+  "tool.openLog": "Abrir saída completa",
+  "chat.topicModel.select": "Modelo deste tópico",
+  "chat.topicModel.default": "Modelo padrão",
+  "chat.topicModel.current": "O tópico usa {model}",
+  "chat.topicModel.restore": "Restaurar padrão do Bot",
+  "chat.topicModel.failed": "Não foi possível trocar o modelo. Tente de novo.",
+  "chat.topicModel.unavailable": "Nenhum modelo disponível, ou o escolhido está indisponível.",
+  "chat.topicModel.vision":
+    "Este tópico ou etapa tem imagens. Escolha um modelo que aceite imagens.",
+  "chat.topicModel.external": "Agentes externos usam o próprio modelo.",
+  "chat.taskModel.select": "Modelo da etapa",
+  "chat.taskModel.clear": "Limpar modelo da etapa",
+  "chat.taskModel.current": "A etapa usa {model}",
+  "chat.providerFailure": "Resposta do provedor: {response}",
+  "chat.providerStreamFailure": "O fluxo do modelo falhou: {response}",
+  "chat.technicalDetails": "Detalhes técnicos",
+  "chat.requestNotAllowed": "Esta ação não foi permitida. Veja Atividade para os detalhes.",
+  "errors.genericFailure": "Não foi possível terminar; veja os logs",
+  "errors.permission_denied": "As permissões atuais não permitem esta ação. Confira Permissões.",
+  "errors.action_not_allowed": "Esta ação não foi permitida.",
+  "errors.interrupted_restart": "Interrompido porque o b4dRoBot reiniciou",
+  "errors.restart": "Interrompido porque o b4dRoBot reiniciou",
+  "errors.stalled_step": "Parado porque a etapa não avançou",
+  "errors.no_tool_execution": "Parado porque nenhuma ferramenta rodou",
+  "errors.user_stopped": "Parado por você",
+  "errors.timeout": "Tempo esgotado",
+  "errors.shutdown": "Parado porque o app fechou",
+  "errors.superseded": "Cancelado porque uma ação mais nova o substituiu",
+  "errors.approval_expired": "Parado porque a aprovação expirou",
+  "errors.approval_paused": "Pausado esperando aprovação",
+  "errors.remote_disconnected": "Parado porque a conexão remota caiu",
+  "errors.checkpoint_failed": "Parado porque não foi possível salvar um snapshot de arquivo",
+  "errors.compaction_no_progress": "Parado porque a organização do contexto não avançou",
+  "errors.park": "Pausado",
+  "errors.detached": "Desvinculado da conversa atual",
+  "errors.cancelled": "Cancelado",
+  "errors.error": "Falhou; veja os logs",
+  "errors.workspace_changed": "Parado porque a pasta de trabalho mudou",
+  "errors.bot_retired": "Parado porque este Bot foi arquivado ou aposentado",
+  "errors.workflow_stopped": "Fluxo do plano parado",
+  "errors.background_source_changed":
+    "A operação original em segundo plano mudou, então esta continuação nunca começou.",
+  "errors.task_source_changed":
+    "A tarefa original terminou ou mudou, então esta execução nunca começou.",
+  "errors.group_run_unavailable":
+    "Os membros ou o tópico do grupo mudaram, então esta execução nunca começou.",
+  "errors.group_plan_waits_for_user":
+    "O plano do grupo espera sua decisão ou terminou, então esta execução nunca começou.",
+  "errors.group_cycle_stale":
+    "Uma nova rodada começou no grupo, então esta execução foi cancelada.",
+  "errors.group_paused": "O grupo foi pausado, então esta execução foi cancelada.",
+  "errors.member_request_source_stopped":
+    "A execução que fez a pergunta parou antes de o membro começar.",
+  "errors.queue_admission_failed": "Um erro na fila impediu esta execução de começar.",
+  "chat.citationsUnread":
+    "Nota sobre citações: {count} links não foram lidos com sucesso nesta execução. Confira antes de usar.",
+  "chat.citationsIncomplete":
+    "Nota sobre citações: os registros de fontes ou a resposta passaram do limite de verificação; a conferência ficou incompleta.",
+  "chat.citationsScope":
+    "Isto verifica se os links foram lidos; não confere os números ou conclusões citados.",
+  "recovery.run.queued": "Na fila",
+  "recovery.run.running": "Executando",
+  "recovery.run.done": "Terminado",
+  "recovery.run.error": "Falhou",
+  "recovery.run.aborted": "Interrompido",
+  "chat.groupAdditionTarget":
+    "Vários membros estão trabalhando. Mencione um para acrescentar à tarefa atual dele. A tarefa original não será despachada de novo.",
+  "chat.progress.label": "Notas de progresso",
+  "chat.progress.expand": "Expandir notas de progresso",
+  "chat.progress.collapse": "Recolher notas de progresso",
+  "errors.quota_exhausted":
+    "A cota de uso do serviço de modelo atual acabou. Mude para um modelo ou conta com cota, ou continue depois que renovar.",
+  "chat.changeModel": "Trocar modelo",
+  "chat.adjustModel": "Ajustar modelo ou raciocínio e continuar",
+  "errors.output_limit":
+    "O modelo atingiu o limite de saída, contando o raciocínio, mesmo depois de 2 continuações automáticas, então a entrega ficou incompleta. Peça ao Bot para trabalhar em passos menores, reduza o raciocínio ou troque de modelo; o que já foi feito está salvo.",
+  "chat.recoverModel": "Trocar modelo e continuar",
+  "chat.recoverModelHelp":
+    "Continua o trabalho incompleto nesta conversa ou subtarefa, preservando o que já foi feito. O modelo escolhido passa a ser o deste Bot nas próximas mensagens; o padrão global não muda.",
+  "chat.retryAfterQuota": "Tentar depois que a cota renovar",
+  "nextReply.label": "Resposta sugerida",
+  "nextReply.hint": "Tab para aceitar, Esc para dispensar. Envie você mesmo depois de aceitar.",
+  "nextReply.accept": "Usar a sugestão como rascunho: {text}",
+  "nextReply.investigate":
+    "Analise esta falha e explique a causa e os possíveis próximos passos antes de tentar de novo ou contornar restrições.",
+  "nextReply.clarify":
+    "Liste as informações ou decisões específicas que precisa de mim e o impacto de cada opção.",
+  "nextReply.review":
+    "Resuma as mudanças que esperam revisão, os resultados da verificação e as dúvidas em aberto. Não mescle ainda.",
+  "nextReply.children":
+    "Verifique o status real das subtarefas e resuma o que foi concluído e o que falta.",
+  "nextReply.stopped":
+    "Verifique o estado da execução e o trabalho concluído depois de parar. Explique o que precisa de confirmação antes de continuar.",
+  "nextReply.nextSteps": "Resuma os resultados atuais e explique os possíveis próximos passos.",
   "nextReply.plan":
     "Revise este plano em busca de lacunas, riscos e critérios de aceite sem começar a executar.",
   "nextReply.continue":
@@ -608,379 +1018,4 @@ export const part08: Partial<Record<TranslationKey, string>> = {
   "workspace.undo": "Desfazer",
   "workspace.remembered": "Lembrado",
   "workspace.inbox": "Precisa de você",
-  "workspace.inboxShort": "Caixa de entrada",
-  "workspace.failedPreview": "Falhou: {reason}",
-  "workspace.routinesShort": "Rotinas",
-  "workspace.auditShort": "Log",
-  "workspace.approval": "Aprovação",
-  "workspace.reauth": "Entrar de novo",
-  "workspace.openChat": "Abrir conversa",
-  "workspace.search": "Buscar Bots, grupos e mensagens",
-  "workspace.running": "Executando",
-  "workspace.groupPaused": "Pausado",
-  "workspace.queued": "Na fila",
-  "workspace.idle": "Ocioso",
-  "workspace.active": "Cérebro pronto",
-  "workspace.permissions": "Permissões próprias",
-  "workspace.inherit": "Seguir o global",
-  "workspace.global": "Ajuste global: {level}",
-  "workspace.network": "Acesso à rede e concessões",
-  "workspace.secrets": "Chaves e gerenciador de senhas",
-  "workspace.createUncertain":
-    "Pode ter sido criado. Feche esta janela e veja suas conversas antes de criar de novo.",
-  "workspace.thinking": "Nível de raciocínio",
-  "workspace.model": "Modelo",
-  "workspace.edit": "Editar",
-  "workspace.deleteMemory": "Apagar memória",
-  "workspace.sectionActions": "Ações do grupo",
-  "workspace.invalid": "Confira os campos.",
-  "workspace.cancelCreation": "Parar de esperar",
-  "workspace.waitingNote":
-    "A criação ainda pode terminar. Depois de fechar, atualize a lista de conversas para ver o resultado.",
-  "workspace.pendingCount": "{count} itens precisam de você",
-  "workspace.searchNote": "Busca em todas as mensagens, das mais novas primeiro",
-  "workspace.searchOlder": "Buscar mensagens antigas",
-  "workspace.searchChats": "Conversas · {count}",
-  "workspace.searchMessages": "Mensagens · {count}",
-  "workspace.searchUnknownChat": "Conversa desconhecida",
-  "workspace.chatWith": "Conversa com {name}",
-  "workspace.refresh": "Atualizar conversas",
-  "botBrowser.title": "Navegador de {name}",
-  "botBrowser.live": "Ao vivo",
-  "botBrowser.youDrive": "Você está no controle",
-  "botBrowser.connecting": "Conectando",
-  "botBrowser.wide": "Largo",
-  "botBrowser.narrow": "Estreitar",
-  "botBrowser.close": "Ocultar",
-  "botBrowser.fullscreen": "Tela cheia",
-  "botBrowser.exitFullscreen": "Sair da tela cheia",
-  "botBrowser.escHint": "Esc para sair",
-  "botBrowser.tabs": "Abas",
-  "botBrowser.untitled": "Nova aba",
-  "botBrowser.address": "Endereço",
-  "botBrowser.addressEdit": "Digite um endereço e pressione Enter",
-  "botBrowser.back": "Voltar",
-  "botBrowser.reload": "Recarregar",
-  "botBrowser.loading": "Carregando",
-  "botBrowser.takeover": "Assumir controle",
-  "botBrowser.handBack": "Devolver para {name}",
-  "botBrowser.takeoverBanner":
-    "Você assumiu o navegador. Nada do que fizer é capturado nem enviado ao modelo; {name} está esperando você.",
-  "botBrowser.takeoverWindowBanner":
-    "A página está em janela própria. Use como qualquer navegador e depois escolha “Devolver para {name}”. Nada é enviado ao modelo.",
-  "botBrowser.showWindow": "Mostrar janela",
-  "googleCompat.turnOn": "Ligar",
-  "googleCompat.cancel": "Cancelar",
-  "botBrowser.googleSigninRefused":
-    "O Google não permite entrar em conta Google por navegadores embutidos como o do Bot. Não é a sua conta nem a senha, e tentar de novo não adianta. Para usar serviços Google, conecte depois pela conexão oficial Google do b4dRoBot; para entrar em outro site, use a conta do próprio site ou outra opção de login.",
-  "botBrowser.takeoverStatus": "Assumido por {time} · Os logins ficam no navegador de {name}",
-  "botBrowser.statusWorking": "{name} está usando o navegador",
-  "botBrowser.statusIdle":
-    "{name} terminou com o navegador · As páginas fecham após 10 minutos sem uso",
-  "botBrowser.statusSleeping":
-    "Páginas fechadas para poupar memória · Voltam quando {name} usar o navegador",
-  "botBrowser.statusRecording": "Gravando · Só este navegador; campos de senha nunca são gravados",
-  "botBrowser.footnote":
-    "Até 2 quadros por segundo na barra lateral, 5 ampliado ou assumido, nenhum quando oculto · Separado do seu navegador, sem seus logins",
-  "botBrowser.emptyTitle": "{name} não está usando o navegador agora.",
-  "botBrowser.emptyBody":
-    "Quando ele abrir uma página, aparece aqui ao vivo e você pode assumir a qualquer momento.",
-  "botBrowser.waitingFrame": "Obtendo a visão…",
-  "botBrowser.loadFailed":
-    "Esta página não carregou ({error}), então aparece uma página de erro em branco. Verifique a rede ou o proxy e recarregue.",
-  "botBrowser.loadBlocked":
-    "O b4dRoBot parou esta página ({error}), então aparece uma página de erro em branco. Recarregue; se não adiantar, veja os ajustes de rede.",
-  "botBrowser.reloadPage": "Recarregar",
-  "botBrowser.paused": "Visão pausada",
-  "botBrowser.unavailable": "A visão do navegador ainda não está disponível neste computador.",
-  "botBrowser.failed": "Não funcionou. Tente em instantes.",
-  "botBrowser.notTakenOver": "Assuma antes para usar a página.",
-  "botBrowser.invalidAddress": "Só dá para abrir endereços http e https.",
-  "botBrowser.view": "Visão do navegador de {name}",
-  "botBrowser.pill": "Navegador",
-  "botBrowser.audit.takeover": "Você assumiu o navegador por {minutes} min ({domain})",
-  "botBrowser.audit.handedBack": "Devolvido",
-  "botBrowser.audit.cleared": "Limpou os dados do navegador do Bot",
-  "botBrowser.audit.clearedResult": "Limpo",
-  "botBrowser.closeTab": "Fechar a aba “{title}”",
-  "botBrowser.closeTabRecording":
-    "Ensino em andamento: termine a gravação antes de fechar a última aba",
-  "botBrowser.audit.tabClosed": "Você fechou uma aba do navegador do Bot ({domain})",
-  "botBrowser.audit.tabClosedResult": "Fechada",
-  "botBrowser.audit.localOpened": "Você abriu o serviço local {target} no navegador do Bot",
-  "botBrowser.audit.localOpenedResult": "Aberto",
-  "botBrowser.audit.open": "Abrir no navegador do Bot",
-  "botBrowser.audit.userOpened": "Você abriu um endereço no navegador do Bot ({domain})",
-  "botBrowser.audit.userBrowser": "Abriu uma página no seu {browser} ({domain})",
-  "botBrowser.newTab": "Nova aba",
-  "botBrowser.sleeping": "Dormindo · clique para restaurar",
-  "botBrowser.sleepingBody":
-    "Páginas ociosas foram fechadas para poupar memória; as abas são lembradas. Clique, assuma ou deixe o Bot usar o navegador para trazê-las de volta.",
-  "botBrowser.sleepingTab": "Dormindo: {title}",
-  "botBrowser.waking": "Restaurando…",
-  "botBrowser.botActing": "{name} está usando esta aba; recarregue ou volte em instantes",
-  "botBrowser.openBlank": "Abrir nova aba",
-  "botBrowser.data.title": "Navegador de {name}",
-  "botBrowser.data.note":
-    "Dados de navegação separados do seu navegador e dos outros Bots. Limpar remove logins, cookies, armazenamento e cache.",
-  "botBrowser.data.clear": "Limpar dados de navegação",
-  "botBrowser.data.confirm":
-    "Limpar todos os logins e dados de sites no navegador de {name}? As páginas abertas fecham. Não dá para desfazer.",
-  "botBrowser.data.confirmButton": "Limpar",
-  "botBrowser.data.cancel": "Cancelar",
-  "botBrowser.data.cleared": "Limpo.",
-  "botBrowser.data.busy": "Assumido ou gravando; limpe depois que terminar.",
-  "botBrowser.notice.handBack": "{took} · Devolvido para {name}",
-  "botBrowser.notice.handBackSites": "{took} (visitou {sites}) · Devolvido para {name}",
-  "botBrowser.notice.handBackSignedIn": "{took} (entrou em {sites}) · Devolvido para {name}",
-  "browserExtension.install.title": "Deixar o Bot usar seu {browser}?",
-  "browserExtension.install.description":
-    "Com a extensão, os Bots usam os logins que você já tem no navegador. Trabalham num grupo de abas próprio do b4dRoBot e seguem suas permissões ao enviar formulários. Esta tarefa continua no navegador do Bot.",
-  "browserExtension.install.step.open": "Abrir a página da extensão b4dRoBot Browser no {browser}",
-  "browserExtension.install.step.add": "Escolha o botão de adicionar ou instalar da loja",
-  "browserExtension.install.step.addFirefox":
-    "Escolha “Adicionar ao Firefox” e depois permita o acesso a sites pelo botão da extensão",
-  "browserExtension.install.step.connect":
-    "Conecta sozinho; as próximas tarefas usam seu navegador",
-  "browserExtension.install.open": "Abrir a página da loja",
-  "browserExtension.install.again": "Abrir de novo",
-  "browserExtension.install.useBot": "Continuar usando o navegador do Bot",
-  "browserExtension.install.waiting":
-    "A página da loja está aberta no {browser}. Isto muda para conectado quando a extensão for adicionada.",
-  "browserExtension.install.success": "Seu {browser} está conectado",
-  "browserExtension.install.successNote":
-    "O b4dRoBot vai usá-lo daqui em diante. Mude em Ajustes › Navegador.",
-  "browserExtension.install.failed": "A extensão ainda não conectou",
-  "browserExtension.install.failedNote":
-    "Se você a adicionou, veja se o botão na barra diz Conectado, ou abra a página da loja de novo. Esta tarefa continua no navegador do Bot.",
-  "browserExtension.install.never": "Não perguntar de novo",
-  "botBrowser.notice.tookUnderMinute": "Você assumiu por menos de um minuto",
-  "botBrowser.notice.tookMinutes": "Você assumiu por {minutes} min",
-  "botBrowser.notice.tookHours": "Você assumiu por {hours} h {minutes} min",
-  "botBrowser.notice.siteSeparator": ",",
-  "botBrowser.notice.someone": "o Bot",
-  "botBrowser.page.privateTitle": "Bloqueado: um endereço local ou privado não permitido",
-  "botBrowser.page.privateBody":
-    "{host} aponta para este computador, uma intranet ou um dispositivo da sua rede. Antes de o Bot abrir uma página de rede privada (incluindo domínios internos que resolvem para IP privado ou a página do roteador), ele pede sua aprovação (permitir nesta tarefa ou lembrar e revogar quando quiser). Metadados de nuvem, os serviços internos do b4dRoBot, endereços privados não aprovados e endereços locais digitados quando você assume continuam bloqueados.",
-  "botBrowser.page.notListedTitle": "Bloqueado: este site não está na lista permitida",
-  "botBrowser.page.notListedBody":
-    "Os ajustes de rede só permitem os sites da lista, e {host} não está nela. Você pode adicionar em Ajustes · Permissões · Rede.",
-  "botBrowser.page.failedTitle": "Não foi possível abrir este endereço",
-  "botBrowser.page.failedBody":
-    "{host} não abriu ({error}). Confira o endereço e o proxy e tente de novo.",
-  "teach.stage.record": "Registro",
-  "teach.stage.review": "Revisar",
-  "teach.stage.saved": "Salvar",
-  "teach.url": "Endereço",
-  "teach.finish": "Concluído",
-  "teach.cancel": "Descartar",
-  "teach.removed": "Removido",
-  "teach.taught": "Adicionado por você",
-  "teach.stepsHeading": "Etapas",
-  "teach.doneEditing": "Concluído",
-  "teach.paramName": "Nome",
-  "teach.paramDefault": "Padrão",
-  "teach.trialAgain": "Tentar de novo",
-  "teach.openTrialChat": "Abrir a conversa",
-  "teach.discardYes": "Descartar",
-  "activity.kind.computer": "Computador",
-  "computerUse.listSeparator": ",",
-  "computerUse.error.notReady":
-    "O controle do computador ainda não está pronto. Tente em instantes.",
-  "computerUse.error.failed": "Não funcionou. Tente de novo.",
-  "computerUse.card.label": "Pedido de acesso ao computador",
-  "computerUse.card.subtitle":
-    "Só os apps marcados podem ser usados. As sugestões vêm desta tarefa.",
-  "computerUse.card.reason.first":
-    "Só os apps marcados podem ser usados. As sugestões vêm desta tarefa.",
-  "computerUse.card.reason.new_app":
-    "Este app não está coberto pela permissão atual. Confirme de novo.",
-  "computerUse.card.reason.expired": "A permissão anterior expirou. Confirme de novo.",
-  "computerUse.card.reason.coordinates":
-    "Este passo clica por posição na captura e precisa de permissão separada.",
-  "computerUse.card.suggested": "Sugerido",
-  "computerUse.card.blocked": "Bloqueado, não pode ser marcado",
-  "computerUse.card.inAlways": "Já sempre permitido",
-  "computerUse.card.duration": "Duração",
-  "computerUse.duration.task": "Esta tarefa · 30 minutos",
-  "computerUse.duration.today": "Hoje",
-  "computerUse.card.foregroundAsk": "Perguntar antes de assumir o primeiro plano",
-  "computerUse.card.coordinates": "Permitir cliques por captura",
-  "computerUse.card.coordinatesNote":
-    "Onde a interface não pode ser lida, o Bot clica e arrasta em posições de uma captura. Isso mexe no seu mouse e só acontece enquanto você está parado. Capturas de tela inteira contam como cliques por captura. Só nesta tarefa.",
-  "computerUse.card.coordinatesRequested": "Este pedido inclui cliques por captura.",
-  "computerUse.card.alwaysNote":
-    "“Sempre permitir”: não perguntar de novo nos apps marcados (exceto cliques por captura). Dá para revogar na aba Permissões deste Bot.",
-  "computerUse.card.noticeProvider": "Capturas de tela são enviadas a {provider} (o modelo atual)",
-  "computerUse.card.noticeLocal": "Capturas só vão para o modelo local neste computador",
-  "computerUse.card.noticeNoImages":
-    "O modelo atual não aceita capturas; cliques por captura indisponíveis",
-  "computerUse.card.noticeScope": "Apps fora da lista nunca são capturados nem usados",
-  "computerUse.card.noticePassword": "Campos de senha não podem ser preenchidos",
-  "computerUse.card.noticeRecord": "Cada passo é salvo nos Registros",
-  "computerUse.card.noneSelected": "Marque ao menos um app para permitir.",
-  "computerUse.result.task": "Esta tarefa, 30 minutos",
-  "computerUse.result.today": "Hoje",
-  "computerUse.result.denied": "Você negou · o Bot não vai usar seu computador",
-  "computerUse.system.cardNote":
-    "Falta uma permissão do sistema. O macOS exige ativar nos Ajustes do Sistema; depois volte aqui para permitir.",
-  "computerUse.permission.accessibility": "Acessibilidade",
-  "computerUse.permission.screen": "Gravação de Tela",
-  "computerUse.permission.automation": "Automação",
-  "computerUse.permission.accessibilityNote":
-    "Pressionar botões e preencher campos; move o mouse nos cliques por captura",
-  "computerUse.permission.screenNote": "Capturas de tela (recortadas aos apps permitidos)",
-  "computerUse.permission.automationNote":
-    "Permite que os Bots automatizem o System Events e o Finder; depois de Ativar, escolha OK na janela do sistema",
-  "computerUse.permission.open": "Ligar",
-  "computerUse.permission.openError":
-    "Não foi possível abrir os Ajustes do Sistema. Abra Privacidade e Segurança você mesmo.",
-  "computerUse.permission.staleHint":
-    "Se já está ligado nos Ajustes do Sistema mas aparece desligado aqui (comum após atualizar ou reinstalar), remova o b4dRoBot da lista e adicione de novo.",
-  "computerUse.permissionStatus.granted": "Ligado",
-  "computerUse.permissionStatus.denied": "Desligado",
-  "computerUse.permissionStatus.not_determined": "Desligado",
-  "computerUse.permissionStatus.unknown": "Perguntado no primeiro uso",
-  "computerUse.permissionStatus.not_required": "Não é necessário",
-  "computerUse.permissions.title": "Permissões do sistema",
-  "computerUse.permissions.noteWin32":
-    "O Windows não precisa de permissão extra. Janelas do Windows rodando como administrador não podem ser controladas.",
-  "computerUse.permissions.noteLinux":
-    "O X11 não precisa de permissão extra. No Wayland, capturas são confirmadas uma vez por sessão e cliques por posição são limitados.",
-  "computerUse.permissions.none": "Este computador não precisa de permissão extra.",
-  "computerUse.unavailable.unsupported_platform":
-    "O controle do computador ainda não é suportado neste sistema.",
-  "computerUse.unavailable.non_interactive_session":
-    "Esta sessão não tem área de trabalho, então o computador não pode ser controlado.",
-  "computerUse.unavailable.wayland_limited":
-    "Limitado no Wayland: capturas precisam de confirmação e cliques por posição são restritos.",
-  "computerUse.unavailable.driver_missing":
-    "Falta o componente de controle do computador. Reinstale o b4dRoBot.",
-  "computerUse.unavailable.permission_missing":
-    "Ative Acessibilidade e Gravação de Tela nos ajustes do sistema.",
-  "computerUse.unavailable.permission_missing_desktop":
-    "O sistema não concede o acesso a tela ou entrada necessário. Confira se esta sessão tem área de trabalho e se o b4dRoBot pode capturar a tela e simular entrada, e reabra o b4dRoBot.",
-  "computerUse.unavailable.runner":
-    "Este executor não suporta controle do computador, ou precisa ser atualizado.",
-  "computerUse.tool.screenshot": "Captura de tela",
-  "computerUse.tool.ui_tree": "Ler interface",
-  "computerUse.tool.ui_action": "Usar interface",
-  "computerUse.tool.pointer": "Clique por captura",
-  "computerUse.tool.keys": "Digitar teclas",
-  "computerUse.tool.open_app": "Abrir app",
-  "computerUse.tool.open_file": "Abrir arquivo no app",
-  "computerUse.tool.browser": "Usar navegador",
-  "computerUse.method.ui": "Interface",
-  "computerUse.method.browser": "Navegador do Bot",
-  "computerUse.method.coordinates": "Clique por captura",
-  "computerUse.method.keys": "Chaves",
-  "computerUse.stage.background": "Segundo plano",
-  "computerUse.stage.foreground": "Primeiro plano",
-  "computerUse.step.tag": "{app} · {stage} · {method}",
-  "computerUse.step.click": "Clicar em ({x}, {y}) na captura",
-  "computerUse.step.view": "Ver a captura de “{step}”",
-  "computerUse.stepResult.done": "Concluído",
-  "computerUse.stepResult.error": "Erro",
-  "computerUse.stepResult.denied": "Recusado",
-  "computerUse.stepResult.skipped": "Ignorado",
-  "computerUse.steps.loadError": "Não foi possível carregar os passos.",
-  "computerUse.viewer.title": "Captura do passo",
-  "computerUse.viewer.click": "Clicou em ({x}, {y}), convertido da captura para a tela",
-  "computerUse.viewer.note":
-    "Recortada às janelas dos apps permitidos, enviada ao provedor do modelo atual e guardada na pasta deste Bot até expirar.",
-  "computerUse.state.working": "Usando {app}",
-  "computerUse.state.workingNoApp": "Usando o computador",
-  "computerUse.state.paused": "Uso do computador pausado",
-  "computerUse.state.queued": "Esperando o primeiro plano",
-  "computerUse.state.waiting": "Esperando você confirmar",
-  "computerUse.foreground.label": "Confirmação de primeiro plano",
-  "computerUse.foreground.ask":
-    "Quer trabalhar no {app} em primeiro plano: {action}. Isso mexe no seu mouse.",
-  "computerUse.foreground.allow": "Permitir",
-  "computerUse.foreground.bringAsk":
-    "A janela do {app} não está na tela. Deixar o b4dRoBot trazê-la para a frente?",
-  "computerUse.foreground.bringAsk.window_minimized":
-    "A janela do {app} está minimizada. Deixar o b4dRoBot trazê-la para a frente?",
-  "computerUse.foreground.bringAsk.window_hidden":
-    "A janela do {app} não está aparecendo. Deixar o b4dRoBot trazê-la para a frente?",
-  "computerUse.foreground.bringAsk.window_on_other_space.darwin":
-    "A janela do {app} não está na tela (pode estar no Stage Manager, em outra área de trabalho ou num app em tela cheia). Deixar o b4dRoBot trazê-la?",
-  "computerUse.foreground.bringAsk.window_on_other_space.win32":
-    "A janela do {app} não está na tela (pode estar em outra área de trabalho virtual ou atrás de um app em tela cheia). Deixar o b4dRoBot trazê-la?",
-  "computerUse.foreground.bringAsk.window_on_other_space.linux":
-    "A janela do {app} não está na tela (pode estar em outro workspace ou atrás de um app em tela cheia). Deixar o b4dRoBot trazê-la?",
-  "computerUse.foreground.bringAllow": "Trazer para a frente",
-  "computerUse.stepReason.window_on_other_space":
-    "Janela fora da tela atual (outra área / tela cheia)",
-  "computerUse.stepReason.window_minimized": "Janela minimizada",
-  "computerUse.stepReason.window_hidden": "Janela oculta",
-  "computerUse.stepReason.window_covered": "Janela coberta por outras",
-  "computerUse.stepReason.window_not_capturable": "O sistema não conseguiu capturar a janela",
-  "computerUse.stepReason.brought_to_front": "Concluído depois de trazer a janela para a frente",
-  "computerUse.stepReason.app_still_starting": "O app ainda está iniciando",
-  "computerUse.stepReason.app_not_running": "O app não está rodando",
-  "computerUse.stepReason.window_not_found": "A janela não foi encontrada",
-  "computerUse.stepReason.screenshot_expired": "A captura está desatualizada; tire outra",
-  "computerUse.stepReason.ui_changed": "A janela mudou; leia de novo",
-  "computerUse.stepReason.timed_out": "Tempo esgotado",
-  "computerUse.stepReason.driver_error": "O componente de controle do computador falhou",
-  "computerUse.stepReason.input_unverified":
-    "Não deu para confirmar que o campo não é de senha; nada foi digitado",
-  "computerUse.stepReason.still_failing_in_front":
-    "A janela está na frente, mas o passo ainda não pôde rodar nela",
-  "computerUse.stepReason.not_frontmost":
-    "Não foi possível trazer a janela para a frente; nada foi enviado",
-  "computerUse.stepReason.screenshot_stale": "A captura estava velha ou vazia",
-  "computerUse.foreground.skip": "Pular esta etapa",
-  "computerUse.foreground.asking": "Esperando você confirmar o uso de {app} em primeiro plano",
-  "computerUse.foreground.queued":
-    "Esperando o primeiro plano: outro Bot está usando (#{position} na fila)",
-  "computerUse.foreground.waiting_idle":
-    "Vai usar {app} em primeiro plano quando você estiver parado",
-  "computerUse.foreground.waiting_unlock":
-    "Tela bloqueada. {app} pode ser usado em primeiro plano depois que desbloquear",
-  "computerUse.chat.stopped":
-    "Uso do computador parado · Esta permissão foi revogada · Salvo nos Registros",
-  "computerUse.chat.pausedActivity":
-    "Você mexeu no mouse ou digitou, então o primeiro plano pausou · Retoma após 3 segundos parado",
-  "computerUse.log.note":
-    "Cada passo: o que foi feito, em qual app, como e a captura. Capturas expiradas deixam só o texto.",
-  "computerUse.log.empty": "Nenhum uso do computador registrado ainda.",
-  "computerUse.settings.inUse": "Em uso agora",
-  "computerUse.settings.idle": "Nenhum Bot está usando o computador",
-  "computerUse.settings.botState": "{name}: {state}",
-  "computerUse.settings.someBot": "Um Bot",
-  "computerUse.shortcut.title": "Parar quando quiser",
-  "computerUse.shortcut.label": "Atalho global",
-  "computerUse.shortcut.note":
-    "Para todo trabalho no computador de todos os Bots e revoga a permissão atual",
-  "computerUse.browserData.title": "Navegadores dos Bots",
-  "computerUse.browserData.note":
-    "Cada Bot tem o próprio navegador, totalmente separado do seu. Usa o proxy manual de Geral.",
-  "computerUse.browserData.isolated": "Perfil separado, sem seus logins",
-  "computerUse.browserData.clear": "Limpar dados de navegação",
-  "computerUse.blocklist.title": "Apps que os Bots não podem usar",
-  "computerUse.blocklist.note":
-    "Estes apps nunca são capturados nem controlados, e não podem entrar na lista de sempre permitidos.",
-  "computerUse.blocklist.always": "Sempre bloqueado",
-  "computerUse.blocklist.remove": "Remover {name}",
-  "computerUse.picker.search": "Buscar apps",
-  "computerUse.picker.noMatch": "Nenhum app encontrado",
-  "computerUse.picker.more": "mais {count}. Busque para filtrar",
-  "computerUse.picker.truncated": "Apps demais; só alguns aparecem.",
-  "computerUse.picker.unsupported": "Não foi possível listar os apps deste computador: {reason}",
-  "computerUse.picker.unsupportedGeneric":
-    "Não foi possível listar os apps deste computador agora.",
-  "computerUse.unavailable.helper_unavailable":
-    "O auxiliar do sistema para listar apps não iniciou.",
-  "computerUse.picker.loading": "Lendo os apps deste computador…",
-  "computerUse.picker.done": "Concluído",
-  "computerUse.retention.title": "Capturas dos passos",
-  "computerUse.retention.label": "Guardar por",
-  "computerUse.retention.note":
-    "Guardadas na pasta de cada Bot e apagadas automaticamente quando expiram",
-  "computerUse.retention.days": "{count} dias",
-  "computerUse.profile.follow": "Global: {level}",
-  "computerUse.profile.always": "Sempre permitir",
-  "computerUse.profile.never": "Não permitir",
 };
