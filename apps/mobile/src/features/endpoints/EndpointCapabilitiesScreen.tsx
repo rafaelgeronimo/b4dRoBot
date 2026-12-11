@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import { RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { Fragment, useEffect, useState } from "react";
@@ -79,7 +80,7 @@ function Page({
       setEdit(undefined);
       if (requiresBiometric(row, enabled, scope))
         await confirmBiometrically(
-          t("endpointsBiometricPrompt", { name: row.name[language] }),
+          t("endpointsBiometricPrompt", { name: row.name[contentLanguage(language)] }),
           t("cancel"),
           signal,
         );
@@ -174,7 +175,7 @@ function Page({
       {edit && edit.enabled === undefined && (
         <EndpointScopeSheet
           row={edit.row}
-          name={edit.row.name[language]}
+          name={edit.row.name[contentLanguage(language)]}
           disabled={!writable}
           close={close}
           save={(scope) => submit(edit, scope)}
@@ -182,7 +183,9 @@ function Page({
       )}
       {edit && edit.enabled !== undefined && (
         <Sheet visible onClose={close}>
-          <SheetTitle text={t("endpointsConfirm", { name: edit.row.name[language] })} />
+          <SheetTitle
+            text={t("endpointsConfirm", { name: edit.row.name[contentLanguage(language)] })}
+          />
           {edit.enabled && sensitive(edit.row) && <SheetText text={t("endpointsBiometricHint")} />}
           <Button
             size="lg"

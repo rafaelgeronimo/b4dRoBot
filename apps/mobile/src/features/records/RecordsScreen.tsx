@@ -110,7 +110,7 @@ export function RecordsScreen() {
     yesterday.setDate(now.getDate() - 1);
     if (date.toDateString() === now.toDateString()) return t("today");
     if (date.toDateString() === yesterday.toDateString()) return t("yesterday");
-    return new Intl.DateTimeFormat(language === "zh" ? "zh-CN" : "en", {
+    return new Intl.DateTimeFormat(language === "zh" ? "zh-CN" : language, {
       month: "long",
       day: "numeric",
       weekday: "short",

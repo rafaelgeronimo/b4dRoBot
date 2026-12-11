@@ -1,5 +1,7 @@
 // TODO: move this catalog into @b4drobot/i18n / remote-contract once shared ownership lands.
 // Approval facts, tool names and next-step suggestions use the shared @b4drobot/i18n translator.
+
+import { translatedPt } from "./pt.ts";
 import { approvalsEn, approvalsZh } from "./sections/approvals.ts";
 import { baseEn, baseZh } from "./sections/base.ts";
 import { browserEn, browserZh } from "./sections/browser.ts";
@@ -105,6 +107,8 @@ export const en: Record<MobileKey, string> = {
   ...redesignEn,
   ...todosEn,
 };
+// A string that is not translated yet reads in English.
+export const pt: Record<MobileKey, string> = { ...en, ...translatedPt };
 export type TextVars = Record<string, string | number>;
 export function formatText(text: string, vars?: TextVars) {
   if (!vars) return text;

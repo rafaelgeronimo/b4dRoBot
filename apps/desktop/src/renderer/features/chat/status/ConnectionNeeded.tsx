@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { ChatNotice, ConnectionAvailability, ConnectionTarget } from "@b4drobot/protocol";
 import { connectionNeedsUser } from "@b4drobot/protocol";
 import { useNavigation, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
@@ -83,7 +84,7 @@ export function ConnectionNeeded({
       : value.reason === "not_connected" || value.reason === "error"
         ? "connect"
         : "settings";
-  const name = value.name[language];
+  const name = value.name[contentLanguage(language)];
   return (
     <section className={styles.card} aria-label={t(`connectors.reason.${reasonKey}`, { name })}>
       <div className={styles.cardHead}>

@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   type ComputerApp,
   type Permissions,
@@ -156,7 +157,8 @@ export function RoutinePermissionsSection({
   const requiresWindowsWarning =
     summary?.autoApprove.requiresWindowsWarning ??
     (platform === "win32" || permissions?.isolation.reason === "windows_unisolated");
-  const windowsWarningText = summary?.autoApprove.confirmation.windowsWarning?.[language];
+  const windowsWarningText =
+    summary?.autoApprove.confirmation.windowsWarning?.[contentLanguage(language)];
 
   const handleToggleAutoApprove = (next: boolean) => {
     if (disabled || action.disabled) return;
@@ -312,7 +314,9 @@ export function RoutinePermissionsSection({
               <ul className={styles.permList}>
                 {routineId
                   ? generalRecords.map((entry) => {
-                      const title = entry.summary?.[language] ?? operationText(entry.operation, t);
+                      const title =
+                        entry.summary?.[contentLanguage(language)] ??
+                        operationText(entry.operation, t);
                       const subtitle = entry.invalidReason
                         ? t(invalidReasonKey(entry.invalidReason))
                         : isScriptPinned(entry.operation)

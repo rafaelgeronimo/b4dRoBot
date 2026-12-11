@@ -11,7 +11,7 @@ import { rulesGuard, type UserBrowser } from "@b4drobot/browser/host";
 import { inboxTotal } from "@b4drobot/client-core";
 import { childNodeRuntime, unpackedPath } from "@b4drobot/execution";
 import { matchesFileIdentity } from "@b4drobot/execution/file-identity";
-import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
+import { contentLanguage, createTranslator, type Language, resolveLanguage } from "@b4drobot/i18n";
 import { detectKnowledge, openKnowledgeNote } from "@b4drobot/plugins/host";
 import {
   BackgroundBrainReplySchema,
@@ -122,7 +122,7 @@ export function startBrainHost(options: BrainHostOptions) {
     },
   });
   const systemLocale = options.systemLocale ?? app.getLocale();
-  let language: "zh" | "en" = resolveLanguage("system", systemLocale);
+  let language: Language = resolveLanguage("system", systemLocale);
   let mainPeer: MainPeer | undefined;
   const requirePeer = () => {
     if (!mainPeer) throw new RpcError(RpcErrorCodes.closed, "brain_disconnected");
@@ -139,7 +139,7 @@ export function startBrainHost(options: BrainHostOptions) {
     toolbars,
     browsers,
     frames,
-  } = createHostServices(options, { requirePeer, locale: () => language });
+  } = createHostServices(options, { requirePeer, locale: () => contentLanguage(language) });
   // The user's own browser lives as long as this process, across brain restarts. Created in
   // the background so startup never waits on it; until then nothing is routed to it.
   // Run the native-messaging bridge on the bundled console Node runtime (unpacked from app.asar)

@@ -1,4 +1,5 @@
 import type { createTranslator } from "@b4drobot/i18n";
+import { contentLanguage, type Language } from "@b4drobot/i18n";
 import { type Approval, credentialSiteLabel, type RoutinePreauthInput } from "@b4drobot/protocol";
 import { approvalFactText } from "./facts.ts";
 
@@ -6,8 +7,13 @@ import { approvalFactText } from "./facts.ts";
  * The card's title and facts in the current UI language. brain writes both languages;
  * approvals created before that only have the text of the language they were made in.
  */
-export function approvalText(approval: Approval, language: "zh" | "en") {
-  return approval.localized?.[language] ?? { title: approval.title, facts: approval.facts };
+export function approvalText(approval: Approval, language: Language) {
+  return (
+    approval.localized?.[contentLanguage(language)] ?? {
+      title: approval.title,
+      facts: approval.facts,
+    }
+  );
 }
 
 /** Plain-language summary of the narrowed scope remembered when pre-authorizing a routine step. */

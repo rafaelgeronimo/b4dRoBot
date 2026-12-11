@@ -7,7 +7,7 @@ import { tintOf } from "../../theme/tint.ts";
 import { type Colors, useColors } from "../../theme/use-theme.ts";
 import type { TodoRow } from "./model.ts";
 
-export const locale = (language: string) => (language === "zh" ? "zh-CN" : "en");
+export const locale = (language: string) => (language === "zh" ? "zh-CN" : language);
 export function todoColor(colors: Colors, row: Pick<TodoRow, "color">) {
   return colors[`todo-${row.color ?? "apricot"}` as keyof Colors];
 }

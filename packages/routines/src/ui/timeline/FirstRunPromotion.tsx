@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { RoutinePreauthInput } from "@b4drobot/protocol";
 import { type Peer, useRpc, useSettings } from "@b4drobot/renderer-kit";
 import { Button } from "@b4drobot/ui";
@@ -143,7 +144,7 @@ export function FirstRunPromotion({
                     });
                   }}
                 />
-                <span>{item.summary[language]}</span>
+                <span>{item.summary[contentLanguage(language)]}</span>
                 {item.alreadyAuthorized && (
                   <span className={styles.firstRunBadge}>
                     {t("routines.firstRun.alreadyAuthorized")}
@@ -163,7 +164,8 @@ export function FirstRunPromotion({
           <ul>
             {summary.nonRememberable.map((item) => (
               <li key={`${item.category}-${item.reason}-${item.summary.en}`}>
-                {item.summary[language]} — {item.reasonText[language]}
+                {item.summary[contentLanguage(language)]} —{" "}
+                {item.reasonText[contentLanguage(language)]}
               </li>
             ))}
           </ul>

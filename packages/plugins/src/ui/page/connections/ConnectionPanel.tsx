@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Connector, PluginSummary } from "@b4drobot/plugins-contract/full";
 import { hostPlatform, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
 import { Chip, Icon, IconTile } from "@b4drobot/ui";
@@ -70,7 +71,7 @@ export function ConnectionPanel({
     );
   };
   const missingKey = connectors.find(needsKey);
-  const name = localText(summary.name[language], language);
+  const name = localText(summary.name[contentLanguage(language)], contentLanguage(language));
   return (
     <ConnectorPanel title={name} close={close} busy={action.busy}>
       <div className={styles.panelHead}>
@@ -85,7 +86,7 @@ export function ConnectionPanel({
                   ? "connections.panel.kindPlugin"
                   : "connections.panel.kindMcp",
               ),
-              localText(summary.description[language], language),
+              localText(summary.description[contentLanguage(language)], contentLanguage(language)),
               summary.originTool &&
                 t("connections.skill.from", {
                   tool: toolName[summary.originTool] ?? summary.originTool,

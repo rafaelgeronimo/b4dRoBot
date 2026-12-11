@@ -1,4 +1,5 @@
 import type { MobileKey } from "../messages.ts";
+import { translatedAndroidPt } from "../pt.ts";
 
 /**
  * Android has no Face ID; its unlock is a fingerprint or the screen lock. These replace the
@@ -25,3 +26,6 @@ export const androidEn: Partial<Record<MobileKey, string>> = {
     "The file goes back to how it was before the Bot changed it. Confirm with your fingerprint or screen lock first.",
   endpointsBiometricHint: "Turning on or widening a scope needs your fingerprint or screen lock.",
 };
+
+// Falls back to English like pt in ../messages.ts.
+export const androidPt: typeof androidEn = { ...androidEn, ...translatedAndroidPt };

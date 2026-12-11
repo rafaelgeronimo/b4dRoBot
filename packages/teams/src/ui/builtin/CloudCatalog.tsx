@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 // Present downloads inside the existing card grid without inventing pre-install role details.
 import type { BuiltinRoleView, RoleCatalogEntry } from "@b4drobot/protocol";
 import { avatarColors, avatarEyes, avatarShapes, useT } from "@b4drobot/renderer-kit";
@@ -78,8 +79,11 @@ export function CatalogCard({
   const t = useT();
   const pending = cloud.busy === `${entry.kind}:${entry.id}`;
   const update = entry.bundled !== null || entry.installed !== null;
-  const title = entry.title?.[cloud.language] ?? entry.name[cloud.language];
-  const summary = entry.summary?.[cloud.language] ?? entry.description[cloud.language];
+  const title =
+    entry.title?.[contentLanguage(cloud.language)] ?? entry.name[contentLanguage(cloud.language)];
+  const summary =
+    entry.summary?.[contentLanguage(cloud.language)] ??
+    entry.description[contentLanguage(cloud.language)];
   const avatar = entry.avatar;
   const blurb = pending
     ? "builtin.cloud.downloading"
@@ -108,7 +112,7 @@ export function CatalogCard({
             <Avatar
               key={member.id}
               size={20}
-              label={member.defaultBotName?.[cloud.language] ?? ""}
+              label={member.defaultBotName?.[contentLanguage(cloud.language)] ?? ""}
               shape={
                 avatarShapes.includes(member.avatar?.shape as (typeof avatarShapes)[number])
                   ? (member.avatar?.shape as (typeof avatarShapes)[number])
@@ -132,7 +136,7 @@ export function CatalogCard({
       ) : avatar ? (
         <Avatar
           size={32}
-          label={entry.defaultBotName?.[cloud.language] ?? ""}
+          label={entry.defaultBotName?.[contentLanguage(cloud.language)] ?? ""}
           shape={
             avatarShapes.includes(avatar.shape as (typeof avatarShapes)[number])
               ? (avatar.shape as (typeof avatarShapes)[number])

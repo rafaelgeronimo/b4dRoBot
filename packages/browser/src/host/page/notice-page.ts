@@ -25,7 +25,7 @@ export function noticePage(kind: NoticeKind, detail: { host: string; error?: str
   const values = { host: detail.host || "-", error: detail.error ?? "ERR_FAILED" };
   const section = (language: "zh" | "en") => {
     const t = createTranslator(language);
-    return `<section lang="${language === "zh" ? "zh-CN" : "en"}"><h1>${escapeHtml(t(title))}</h1><p>${escapeHtml(t(body, values))}</p></section>`;
+    return `<section lang="${language === "zh" ? "zh-CN" : language}"><h1>${escapeHtml(t(title))}</h1><p>${escapeHtml(t(body, values))}</p></section>`;
   };
   return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(
     createTranslator("zh")(title),

@@ -84,7 +84,7 @@ export function SandboxOutsideCommandsRow({
       ? t("permissions.sandboxOutsideCount", { list: preview, count })
       : t("permissions.sandboxOutsideCountOnly", { count })
     : t("permissions.sandboxOutsideNone");
-  const locale = language === "zh" ? "zh-CN" : "en";
+  const locale = language === "zh" ? "zh-CN" : language;
   return (
     <>
       <SettingsRow

@@ -1,5 +1,5 @@
 import { budgetAmount } from "@b4drobot/client-core";
-import { localizedPlanStepTitle } from "@b4drobot/i18n";
+import { contentLanguage, localizedPlanStepTitle } from "@b4drobot/i18n";
 import {
   type GroupPlanCard as GroupPlanCardData,
   GroupPlanCardSchema,
@@ -187,7 +187,10 @@ export function GroupPlanCard({
   const byId = new Map(bots.map((bot) => [bot.id, bot]));
   const owners = new Map(card.owners.map((owner) => [owner.stepId, owner.botId]));
   const titles = new Map(
-    card.plan.steps.map((step) => [step.id, localizedPlanStepTitle(step.title, language)]),
+    card.plan.steps.map((step) => [
+      step.id,
+      localizedPlanStepTitle(step.title, contentLanguage(language)),
+    ]),
   );
   if (taskPanel && card.status === "started")
     return (

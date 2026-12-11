@@ -22,7 +22,7 @@ function formatHistoryDate(iso: string | null | undefined, language: string) {
   if (!iso) return undefined;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso.slice(0, 10);
-  return date.toLocaleDateString(language === "zh" ? "zh-CN" : "en");
+  return date.toLocaleDateString(language === "zh" ? "zh-CN" : language);
 }
 
 /** Past batches, newest first, refreshed by the batches' own progress events. */

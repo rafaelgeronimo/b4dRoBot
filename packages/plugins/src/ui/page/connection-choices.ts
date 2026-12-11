@@ -1,4 +1,5 @@
 import type { TranslationKey } from "@b4drobot/i18n";
+import { contentLanguage } from "@b4drobot/i18n";
 import { type Peer, useRpc, useRpcEvent, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
 import { useCallback } from "react";
 import { connectorError, useConnectorRead } from "../shell/remote.ts";
@@ -40,8 +41,8 @@ export function useConnectionChoices(target: AccessTarget) {
   );
   const rows = items.map((summary) => ({
     id: summary.installationId,
-    name: summary.name[language],
-    description: summary.description[language],
+    name: summary.name[contentLanguage(language)],
+    description: summary.description[contentLanguage(language)],
     on: accessIsOn(summary.access, target),
   }));
   const apply = async (

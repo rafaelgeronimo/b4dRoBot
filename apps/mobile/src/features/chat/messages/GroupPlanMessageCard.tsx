@@ -1,4 +1,4 @@
-import { localizedPlanStepTitle } from "@b4drobot/i18n";
+import { contentLanguage, localizedPlanStepTitle } from "@b4drobot/i18n";
 import { GroupPlanCardSchema, type Message, visibleTaskText } from "@b4drobot/protocol";
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -54,7 +54,7 @@ export function GroupPlanMessageCard({ message }: { message: Message }) {
           {/* History can contain more than one plan; show the steps from this message. */}
           {plan.steps.map((step) => (
             <View key={step.id}>
-              <SheetLabel text={localizedPlanStepTitle(step.title, language)} />
+              <SheetLabel text={localizedPlanStepTitle(step.title, contentLanguage(language))} />
               {/* Planner tasks are Markdown; this sheet shows them as plain text. */}
               <SheetText text={plainText(visibleTaskText(step.task))} />
             </View>

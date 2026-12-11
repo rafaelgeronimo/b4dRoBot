@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   type Connector,
   type ConnectorAccess,
@@ -118,9 +119,11 @@ export function ImportPreview({
   const { t, language } = useSettings();
   const inputId = useId();
   const card = preview.plugin?.application;
-  const name = card?.name[language] || localText(preview.name[language], language);
+  const name =
+    card?.name[contentLanguage(language)] ||
+    localText(preview.name[contentLanguage(language)], contentLanguage(language));
   const mode = card?.modes[0];
-  const help = mode?.help[language];
+  const help = mode?.help[contentLanguage(language)];
   const fields = preview.plugin?.config ?? [];
   const local = preview.servers.some((server) => server.transport === "stdio");
   const windows = hostPlatform() === "win32";
@@ -133,7 +136,7 @@ export function ImportPreview({
       (candidate) => candidate.key === name || name.endsWith(`_${candidate.key}`),
     );
     return field
-      ? localText(field.title, language)
+      ? localText(field.title, contentLanguage(language))
       : name.replace(/^IMPORT_[0-9A-F]+_(?:S\d+_)?/, "");
   };
   const secretNames = [...new Set(preview.servers.flatMap((server) => server.secrets))];
@@ -218,7 +221,10 @@ export function ImportPreview({
     <div className={styles.drawer}>
       <DrawerHero
         name={name}
-        note={card?.description[language] || localText(preview.description[language], language)}
+        note={
+          card?.description[contentLanguage(language)] ||
+          localText(preview.description[contentLanguage(language)], contentLanguage(language))
+        }
         chips={
           <>
             <Chip>
@@ -453,7 +459,7 @@ export function ImportPreview({
                   .filter(
                     (component) => component.kind === "skill" && component.status === "import",
                   )
-                  .map((component) => localText(component.name, language))
+                  .map((component) => localText(component.name, contentLanguage(language)))
                   .join(language === "zh" ? "、" : ", ")}
               />
             </SettingsSection>

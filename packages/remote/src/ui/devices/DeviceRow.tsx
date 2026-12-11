@@ -22,7 +22,7 @@ export function DeviceRow({
 }) {
   // Dates follow the app language, not the system locale (a Chinese UI showed "12/2/2026, 9:11 AM").
   const { t, language } = useSettings();
-  const locale = language === "zh" ? "zh-CN" : "en";
+  const locale = language === "zh" ? "zh-CN" : language;
   const [name, setName] = useState(device.name);
   const [confirm, setConfirm] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);

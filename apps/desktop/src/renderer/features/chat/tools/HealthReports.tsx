@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import { nextGroupRoundLimit, type PiHealthItem, type PiHealthReport } from "@b4drobot/protocol";
 import { approvalStyles as styles, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
 import { Button, Icon, type IconName } from "@b4drobot/ui";
@@ -115,7 +116,7 @@ function HealthReportCard({ report }: { report: PiHealthReport }) {
                     <small>
                       {t(`piHealth.kind.${item.kind}`)}
                       {item.since &&
-                        ` · ${t("piHealth.since", { time: since(item.since, language) })}`}
+                        ` · ${t("piHealth.since", { time: since(item.since, contentLanguage(language)) })}`}
                     </small>
                   </div>
                   <p className={own.reason}>{t(`piHealth.reason.${item.reason}`)}</p>

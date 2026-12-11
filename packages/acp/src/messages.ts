@@ -4,8 +4,8 @@
  */
 import type { AcpApproval, AcpMcpPreview } from "./types.ts";
 
-export function language(value: "system" | "zh" | "en") {
-  if (value !== "system") return value;
+export function language(value: "system" | "zh" | "en" | "pt") {
+  if (value !== "system") return value === "zh" ? "zh" : "en";
   return Intl.DateTimeFormat().resolvedOptions().locale.toLowerCase().startsWith("zh")
     ? "zh"
     : "en";

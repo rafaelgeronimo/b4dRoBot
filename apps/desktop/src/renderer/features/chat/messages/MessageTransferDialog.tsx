@@ -1,4 +1,5 @@
 import { forwardCard } from "@b4drobot/client-core";
+import { contentLanguage } from "@b4drobot/i18n";
 import type { MessageTransferReceipt, MethodParams, MethodResults } from "@b4drobot/protocol";
 import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@b4drobot/renderer-kit";
 import { Button, CloseButton, IconTile } from "@b4drobot/ui";
@@ -169,7 +170,7 @@ export function MessageTransferDialog({
     try {
       const result = await peer.call(
         "messages.handoff",
-        { ...source, language },
+        { ...source, language: contentLanguage(language) },
         { signal, timeoutMs: 95000 },
       );
       if (!signal.aborted) setSummary(result);
@@ -217,7 +218,7 @@ export function MessageTransferDialog({
                 {selection.previewForward
                   ? (() => {
                       const card = forwardCard(selection.previewForward, t, (iso) =>
-                        new Date(iso).toLocaleString(language === "zh" ? "zh-CN" : "en"),
+                        new Date(iso).toLocaleString(language === "zh" ? "zh-CN" : language),
                       );
                       return [
                         card.title,

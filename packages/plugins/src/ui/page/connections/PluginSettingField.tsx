@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   type ClaudePluginConfigField,
   RpcError,
@@ -65,12 +66,12 @@ export function PluginSettingField({
   const [pickerError, setPickerError] = useState<ReturnType<typeof connectorError>>();
   if (!fieldVisible(field, fields, config)) return null;
   const id = `${idPrefix}-${field.key}`;
-  const label = localText(field.title, language);
+  const label = localText(field.title, contentLanguage(language));
   const value = config[field.key] ?? "";
   const note = field.description && field.description !== field.key ? field.description : "";
   const help = localText(
     note || (field.sensitive ? t("connectors.generatedSecret") : t("connectors.generatedSetting")),
-    language,
+    contentLanguage(language),
   );
   if (field.type === "boolean")
     return (
@@ -213,7 +214,7 @@ export function PluginSettingField({
         >
           {field.options.map((option) => (
             <option key={String(option.value)} value={String(option.value)}>
-              {localText(option.label, language)}
+              {localText(option.label, contentLanguage(language))}
             </option>
           ))}
         </select>

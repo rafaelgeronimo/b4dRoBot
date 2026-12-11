@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import { useSettings } from "@b4drobot/renderer-kit";
 import { type Skill, skillLabels, type WorkflowSummary } from "@b4drobot/skills-contract/full";
 import { Button, IconTile, Switch } from "@b4drobot/ui";
@@ -19,7 +20,7 @@ export function SkillMain({
 }) {
   const { t, language } = useSettings();
   const meta = skillMeta(t, skill, workflow, language, roleName);
-  const label = skillLabels(skill, language);
+  const label = skillLabels(skill, contentLanguage(language));
   // One tile colour per kind — methods and role skills violet, saved plans teal, own blue.
   const tone =
     skill.builtinKey || skill.source === "team" ? "violet" : skill.savedFromPlan ? "teal" : "blue";
@@ -61,7 +62,7 @@ export function SkillRow({
 }) {
   const { t, language } = useSettings();
   const { PanelMenu } = useSkillsPorts();
-  const label = skillLabels(skill, language);
+  const label = skillLabels(skill, contentLanguage(language));
   return (
     <div className={styles.row} data-enabled={skill.enabled}>
       <SkillMain skill={skill} workflow={workflow} roleName={roleName} open={open} />

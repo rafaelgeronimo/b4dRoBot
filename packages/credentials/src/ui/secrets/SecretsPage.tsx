@@ -227,7 +227,7 @@ export function SecretsPage({
   const formatTime = (value: string | null) =>
     value
       ? t("connectors.secrets.lastUsedAt", {
-          time: new Date(value).toLocaleString(language === "zh" ? "zh-CN" : "en", {
+          time: new Date(value).toLocaleString(language === "zh" ? "zh-CN" : language, {
             dateStyle: "short",
             timeStyle: "short",
           }),

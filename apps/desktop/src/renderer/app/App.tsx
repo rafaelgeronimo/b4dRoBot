@@ -1,4 +1,4 @@
-import { en, zh } from "@b4drobot/i18n";
+import { en, pt, zh } from "@b4drobot/i18n";
 import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@b4drobot/renderer-kit";
 import { RoutineOverlay, routineTarget } from "@b4drobot/routines/ui";
 import { TeamOverlays } from "@b4drobot/teams/ui";
@@ -37,7 +37,11 @@ import { TeamsPorts } from "./teams-ports.tsx";
 import { WorkspacesPorts } from "./workspaces-ports.tsx";
 
 // The live tree already loaded the full tables; the cached cover reads the same strings.
-const startupLabels = { zh: pickStartupLabels(zh), en: pickStartupLabels(en) };
+const startupLabels = {
+  zh: pickStartupLabels(zh),
+  en: pickStartupLabels(en),
+  pt: pickStartupLabels(pt),
+};
 
 // These surfaces are opened after the first screen. Keeping them out of the initial module graph
 // lets the cached/live chat paint while their chunks remain available on first use.

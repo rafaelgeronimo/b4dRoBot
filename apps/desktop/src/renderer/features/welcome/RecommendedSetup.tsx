@@ -1,4 +1,4 @@
-import type { Language, TranslationKey } from "@b4drobot/i18n";
+import type { ContentLanguage, TranslationKey } from "@b4drobot/i18n";
 import { ProviderForm, type Task } from "@b4drobot/models/ui";
 import type { ModelInfo, Provider } from "@b4drobot/protocol";
 import { modelDisplayName, useComboboxText, useT } from "@b4drobot/renderer-kit";
@@ -29,7 +29,7 @@ export interface RecommendedRoute {
   mark: { icon: IconName; brand?: never } | { brand: BrandGlyph; icon?: never };
   tone: Tone;
 }
-export const RECOMMENDED_ROUTES: Record<Language, RecommendedRoute> = {
+export const RECOMMENDED_ROUTES: Record<ContentLanguage, RecommendedRoute> = {
   zh: {
     provider: "deepseek",
     model: "deepseek-flash",

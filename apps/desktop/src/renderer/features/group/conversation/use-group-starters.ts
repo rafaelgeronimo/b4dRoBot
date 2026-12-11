@@ -1,4 +1,5 @@
 import type { ChatPeer } from "@b4drobot/client-core";
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Bot, Group } from "@b4drobot/protocol";
 import { useSettings } from "@b4drobot/renderer-kit";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -130,6 +131,6 @@ export function useGroupStarters({
 
   return useMemo(() => {
     if (saved?.length) return [...new Set(saved)].slice(0, 3);
-    return roundRobinMemberStarters(bots, rolePrompts, language);
+    return roundRobinMemberStarters(bots, rolePrompts, contentLanguage(language));
   }, [saved, bots, rolePrompts, language]);
 }

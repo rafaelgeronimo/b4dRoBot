@@ -10,7 +10,7 @@ import { CachedAvatar, CachedGroupAvatar } from "./startup-avatar.tsx";
 import displayStyles from "./startup-display.module.css";
 
 type Translate = StartupTranslate;
-type Language = "zh" | "en";
+type Language = "zh" | "en" | "pt";
 
 /** Same markup and classes as ChatHeader, ChatMessage and the composer, as plain text. */
 export function CachedChat({

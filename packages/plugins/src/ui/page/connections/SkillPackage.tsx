@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { PluginSummary } from "@b4drobot/plugins-contract/full";
 import { type Peer, useSettings } from "@b4drobot/renderer-kit";
 import { Icon, IconTile } from "@b4drobot/ui";
@@ -49,7 +50,7 @@ export function PackageActions({
   remove(summary: PluginSummary): void;
 }) {
   const { t, language } = useSettings();
-  const name = localText(summary.name[language], language);
+  const name = localText(summary.name[contentLanguage(language)], contentLanguage(language));
   return (
     <section className={styles.block}>
       <h3 className={styles.blockTitle} data-mark="violet">

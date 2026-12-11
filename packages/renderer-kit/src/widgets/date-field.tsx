@@ -30,7 +30,7 @@ export function DateField(props: DateFieldProps) {
     <DatePicker
       {...props}
       labels={labels}
-      locale={language === "zh" ? "zh-CN" : "en-US"}
+      locale={language === "zh" ? "zh-CN" : language}
       weekStartsOn={language === "zh" ? 1 : 0}
     />
   );

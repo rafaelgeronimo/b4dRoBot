@@ -21,7 +21,7 @@ export function RunnerControl({
 }) {
   // Dates follow the app language, not the system locale (a Chinese UI showed "12/2/2026, 9:11 AM").
   const { t, language } = useSettings();
-  const locale = language === "zh" ? "zh-CN" : "en";
+  const locale = language === "zh" ? "zh-CN" : language;
   const { peer } = useRpc();
   const owner = useRef<AbortController>(undefined);
   const read = useRef<AbortController>(undefined);

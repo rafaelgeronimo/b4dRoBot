@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { EventPayloads } from "@b4drobot/protocol";
 import { useGlobalSearchParams, usePathname, useRootNavigationState, useRouter } from "expo-router";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
@@ -178,7 +179,7 @@ function useNotificationsState() {
     const { computerId, enabled } = prefs;
     void (async () => {
       const token = want ? await expoPushToken(controller.signal) : null;
-      await runtime.registerPush(token, language, computerId);
+      await runtime.registerPush(token, contentLanguage(language), computerId);
       controller.signal.throwIfAborted();
       const next = { enabled, push: want };
       await writeNotifyPrefs(runtime.storage.data, computerId, next);

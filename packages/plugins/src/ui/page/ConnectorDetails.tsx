@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   type BuiltinApp,
   CAPABILITIES,
@@ -177,7 +178,7 @@ export function ConnectorDetails({
   const connector = detail.value?.connector;
   const pluginSettings = usePluginSettings(connector?.pluginInstallationId, snapshot);
   const name = connector
-    ? connectorName(connector, catalog.value?.items ?? [], language)
+    ? connectorName(connector, catalog.value?.items ?? [], contentLanguage(language))
     : t("connectors.title");
   const app = catalog.value?.items.find((row) => row.id === connector?.appId);
   const localApp = app?.category === "local";
@@ -214,7 +215,7 @@ export function ConnectorDetails({
   // just connections, and where a connection overlaps a built-in tool the built-in one is used.
   const overlapNames = suggestedCapabilities.flatMap((capabilityId) => {
     const definition = CAPABILITIES.find(({ id }) => id === capabilityId);
-    return definition?.hasBuiltin ? [definition.name[language]] : [];
+    return definition?.hasBuiltin ? [definition.name[contentLanguage(language)]] : [];
   });
   // Restart keeps the connector "stopping" until discovery completes. The
   // operation, rather than that snapshot status, identifies a cancellable start.
@@ -422,8 +423,8 @@ export function ConnectorDetails({
   const alwaysOutside =
     diagnostics.value?.outsideSandbox === "always" || app?.outsideSandbox === "always";
   const outsideNoticeText =
-    detail.value?.outsideSandboxNotice?.[language] ??
-    app?.outsideSandboxNotice?.[language] ??
+    detail.value?.outsideSandboxNotice?.[contentLanguage(language)] ??
+    app?.outsideSandboxNotice?.[contentLanguage(language)] ??
     t("connectors.outsideSandbox.alwaysFallback", { name });
   const statusChip = connector && (
     <Chip
@@ -472,7 +473,7 @@ export function ConnectorDetails({
     keyHint,
     lastUse.value &&
       (used
-        ? t("connections.drawer.lastUsed", { time: relativeTime(used, language) })
+        ? t("connections.drawer.lastUsed", { time: relativeTime(used, contentLanguage(language)) })
         : t("connections.drawer.neverUsed")),
   ]
     .filter(Boolean)

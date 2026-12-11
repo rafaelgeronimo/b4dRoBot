@@ -1,4 +1,10 @@
-import { type createTranslator, type Language, type TranslationKey, zh } from "@b4drobot/i18n";
+import {
+  contentLanguage,
+  type createTranslator,
+  type Language,
+  type TranslationKey,
+  zh,
+} from "@b4drobot/i18n";
 import type { Approval, ToolCallRecord } from "@b4drobot/protocol";
 import { policyCodeText, policyStepText } from "../approvals/explanation.ts";
 import type { LiveRunActivity } from "./activity-types.ts";
@@ -154,7 +160,7 @@ export function connectorToolLabel(
 ) {
   const key = `connectors.tool.${tool.tool}`;
   if (Object.hasOwn(zh, key)) return t(key as TranslationKey);
-  return tool.label?.[language] || tool.tool;
+  return tool.label?.[contentLanguage(language)] || tool.tool;
 }
 
 /** Unknown tools use a neutral action rather than exposing an internal identifier. */

@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 // Let downloadable templates enter the same preview flow as shipped groups.
 import { useNavigation, useT } from "@b4drobot/renderer-kit";
 import { GroupAvatar } from "@b4drobot/ui";
@@ -41,7 +42,7 @@ export function TemplateList({
         localVersion >= entry.version)
     )
       return false;
-    return catalogMatches(entry, cloud.language, query);
+    return catalogMatches(entry, contentLanguage(cloud.language), query);
   });
   const remoteIds = new Set(downloads.map((entry) => entry.id));
   async function download(entry: (typeof candidates)[number]) {
