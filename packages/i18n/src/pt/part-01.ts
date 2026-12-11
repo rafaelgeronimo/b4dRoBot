@@ -3,36 +3,298 @@ import type { TranslationKey } from "../zh.ts";
 export const part01: Partial<Record<TranslationKey, string>> = {
   "linuxStartup.advanced": "Avançado",
   "linuxStartup.close": "Fechar",
+  "linuxStartup.apparmorDetails":
+    'Um administrador pode salvar o perfil abaixo como arquivo novo em /etc/apparmor.d/b4drobot-appimage, rodar sudo apparmor_parser -r /etc/apparmor.d/b4drobot-appimage e reabrir o b4dRoBot do mesmo local. Não sobrescreva arquivos existentes. Se o nome do arquivo ou perfil já estiver em uso, escolha um nome único e use o novo caminho no comando.\n\nabi <abi/4.0>,\ninclude <tunables/global>\nprofile b4drobot-appimage "{appImagePath}" flags=(unconfined) {\n  userns,\n}',
+  "linuxStartup.apparmorDebDetails":
+    "Peça a um administrador para rodar sudo apparmor_parser -r /etc/apparmor.d/b4drobot. Se o perfil não existir, confira se o AppArmor está instalado, reinstale o b4dRoBot e reabra.",
+  "linuxStartup.flagsDetails":
+    "Remova opções de inicialização que desligam a proteção do sistema (como --no-sandbox) e a variável ELECTRON_DISABLE_SANDBOX, e reabra o b4dRoBot.",
+  "linuxStartup.title": "O b4dRoBot não pode iniciar com segurança",
+  "linuxStartup.intro":
+    "O b4dRoBot precisa da proteção do sistema para limitar o que os processos do app acessam.",
+  "linuxStartup.flags":
+    "Os ajustes de inicialização desligam a proteção obrigatória. Reabra o b4dRoBot com os ajustes padrão.",
+  "linuxStartup.root": "Saia da sessão de administrador e abra o b4dRoBot com uma conta comum.",
+  "linuxStartup.clone":
+    "Este computador impede usuários comuns de iniciar a proteção de que o b4dRoBot precisa. Peça a um administrador para ver as instruções avançadas.",
+  "linuxStartup.cloneDetails":
+    "Peça ao administrador para verificar kernel.unprivileged_userns_clone. Está em 0, o que impede usuários comuns de criar os user namespaces usados para isolar processos. Reabra o b4dRoBot depois que ele resolver conforme as regras de segurança.",
+  "linuxStartup.max":
+    "O limite do sistema para criar ambientes isolados está em zero. Peça a um administrador para ver as instruções avançadas.",
+  "linuxStartup.maxDetails":
+    "Peça ao administrador para verificar user.max_user_namespaces. Está em 0, o que impede o sistema de criar os user namespaces usados para isolar processos. Reabra o b4dRoBot depois que ele resolver.",
+  "linuxStartup.apparmor":
+    "Os ajustes do AppArmor deste computador podem estar impedindo o b4dRoBot de iniciar. Peça ao administrador para ver as instruções avançadas.",
+  "linuxStartup.useDeb":
+    "No Ubuntu 24.04 ou mais novo, gere o pacote .deb a partir do código e instale. Ele inclui a configuração de segurança deste app.",
+  "linuxStartup.apparmorDeb":
+    "A configuração de segurança incluída no b4dRoBot pode não estar ativa. Peça ao administrador para ver as instruções avançadas.",
+  "linuxStartup.runtime":
+    "A proteção do sistema não iniciou. Reabra o b4dRoBot numa sessão de área de trabalho de um usuário comum. Se falhar, peça a um administrador para verificar a segurança do sistema.",
+  "memoryGraph.title": "Grafo de memória",
+  "memoryGraph.list": "Lista",
   "memoryGraph.all": "Todos os Bots",
   "memoryGraph.aboutYou": "Sobre você",
+  "memoryGraph.count": "{notes} notas · {groups} grupos",
+  "memoryGraph.empty": "Há poucas notas para mostrar conexões.",
+  "memoryGraph.filteredEmpty": "Nenhuma nota neste escopo corresponde aos filtros.",
+  "memoryGraph.failed": "O grafo de memória não abriu. Tente de novo ou volte à lista.",
+  "memoryGraph.detailFailed": "Não foi possível abrir esta nota.",
+  "memoryGraph.noSemantic":
+    "Ative Achar memórias pelo sentido para ver conexões entre notas parecidas.",
   "memoryGraph.revision": "Revisão",
+  "memoryGraph.source": "Mesma origem",
+  "memoryGraph.co_used": "Usadas juntas",
+  "memoryGraph.ownership": "Mesmo escopo",
+  "memoryGraph.lexical": "Texto parecido",
+  "memoryGraph.semantic": "Sentido parecido",
+  "memoryGraph.conflict": "Possível conflito",
+  "memoryGraph.preference": "Preferência",
+  "memoryGraph.episodic": "Experiência",
+  "memoryGraph.fact": "Fato",
+  "memoryGraph.procedural": "Procedimento",
+  "memoryGraph.constraint": "Restrição",
   "memoryGraph.reference": "Referência",
+  "memoryGraph.referenceHidden":
+    "mais {count} memórias de referência não desenhadas; a lista mostra todas.",
   "memoryGraph.type": "Tipo",
+  "memoryGraph.used": "Usada",
+  "memoryGraph.usedCount": "{count} vezes",
+  "memoryGraph.lastUsed": "Último uso {date}",
+  "memoryGraph.history": "Histórico de revisões",
+  "memoryGraph.review": "Sugestão de revisão",
+  "memoryGraph.keep": "Manter as duas",
+  "memoryGraph.keepHint":
+    "As duas podem valer em situações diferentes. Manter as duas preserva as notas originais.",
+  "memoryGraph.merge": "Juntar duplicadas",
+  "memoryGraph.mergeHint":
+    "Mantém a primeira nota e arquiva a segunda como versão anterior. Dá para desfazer.",
   "memoryGraph.archive": "Arquivar",
+  "memoryGraph.archiveHint":
+    "Os Bots vão deixar de usar esta nota. Você pode restaurá-la pela lista.",
   "memoryGraph.rename": "Renomear grupo",
   "memoryGraph.groupName": "Nome do grupo",
+  "memoryGraph.zoomIn": "Aproximar",
+  "memoryGraph.zoomOut": "Afastar",
   "memoryGraph.zoom": "Zoom",
+  "memoryGraph.actionFailed": "A mudança não foi salva. Atualize as notas e tente de novo.",
   "memoryGraph.undo": "Desfazer",
   "memoryGraph.saved": "Salvo",
+  "memoryLocal.checking": "Procurando um modelo neste computador…",
+  "memoryLocal.ready": "Há um modelo local pronto",
+  "memoryLocal.readyNote":
+    "A organização de memória vai usar {model}. Suas memórias ficam neste computador.",
+  "memoryLocal.configure": "Achou um modelo local para memória",
+  "memoryLocal.configureNote":
+    "Usar {model} para organizar memórias. Seus ajustes de modelo de conversa não mudam.",
+  "memoryLocal.stopped": "O Ollama está instalado e fechado",
+  "memoryLocal.stoppedNote": "O b4dRoBot procura um modelo local quando o Ollama abrir.",
+  "memoryLocal.no_model": "O Ollama está pronto para baixar um modelo",
+  "memoryLocal.no_modelNote":
+    "Recomendamos {model}, cerca de {size}. O Ollama baixa quando você concordar. Suas memórias ficam neste computador.",
+  "memoryLocal.missing": "O Ollama não está instalado",
+  "memoryLocal.missingNote":
+    "O Ollama roda modelos neste computador. O recomendado precisa de cerca de {size}. Suas memórias ficam aqui. O b4dRoBot continua quando o Ollama abrir.",
+  "memoryLocal.downloading": "Baixando um modelo local",
+  "memoryLocal.downloadingNote": "{model} · {progress}% · cerca de {size}",
+  "memoryLocal.failed": "O download do modelo local parou",
+  "memoryLocal.failedNote":
+    "Verifique a conexão e o espaço em disco e tente de novo. Você ainda pode organizar memórias.",
+  "memoryLocal.action.configure": "Usar este modelo",
+  "memoryLocal.action.open": "Abrir o Ollama",
+  "memoryLocal.action.help": "Abrir o site do Ollama",
+  "memoryLocal.action.download": "Concordar e baixar",
   "memoryLocal.action.cancel": "Cancelar download",
+  "memoryLocal.compact":
+    "Este computador usa um modelo menor. Organizar memórias pode demorar um pouco mais.",
+  "memoryLocal.consent":
+    "Deixar o Ollama baixar um modelo de cerca de {size}? O download deixa suas memórias neste computador.",
+  "memoryLocal.error": "Não funcionou. Veja se o Ollama está rodando e tente de novo.",
+  "memorySettings.semantic.label": "Achar memórias pelo sentido",
+  "memorySettings.semantic.source": "Modelo de embeddings local",
+  "memorySettings.semantic.builtin": "Modelo incluído",
+  "memorySettings.semantic.off":
+    "Usa palavras-chave. O modelo incluído tem cerca de 45 MB e fica neste computador.",
+  "memorySettings.semantic.ready": "{model} · {count} memórias indexadas",
+  "memorySettings.semantic.inviteTitle": "Deixar seu Bot achar memórias pelo sentido?",
+  "memorySettings.semantic.inviteBody":
+    "Acha correspondências com palavras diferentes, como “responda em chinês” e “fale em chinês”. Baixa cerca de 45 MB para este computador. Suas memórias ficam aqui.",
   "memorySettings.semantic.dismiss": "Não, obrigado",
+  "memorySettings.semantic.accept": "Pode ser",
+  "memorySettings.semantic.downloading":
+    "Baixando o modelo incluído. A busca por palavra-chave continua disponível.",
+  "memorySettings.semantic.indexing": "Indexando memórias ({count}/{total}).",
+  "memorySettings.semantic.problem.download":
+    "O download não terminou. Verifique a conexão e tente de novo, ou continue com busca por palavra-chave.",
+  "memorySettings.semantic.problem.checksum":
+    "O arquivo baixado falhou na verificação e não pôde ser usado. Baixe de novo.",
+  "memorySettings.semantic.problem.disk_full":
+    "Seu disco está cheio. Libere espaço e tente de novo.",
+  "memorySettings.semantic.problem.index":
+    "O índice de memória não pôde ser lido. Você pode reconstruí-lo e usar a busca por palavra-chave enquanto isso.",
+  "memorySettings.semantic.problem.ollama_unavailable":
+    "O modelo de embeddings local do Ollama está indisponível. Confira o Ollama e os modelos, ou use o incluído.",
+  "memorySettings.semantic.problem.unsupported":
+    "Este dispositivo não roda o modelo incluído. Continue com busca por palavra-chave.",
+  "memorySettings.semantic.failed": "Não foi possível mudar o ajuste. Tente de novo.",
   "memorySettings.semantic.retry": "Tentar de novo",
+  "memorySettings.semantic.rebuild": "Reconstruir índice",
+  "memorySettings.semantic.turnOff": "Desligar",
+  "memorySettings.maintenance.lastExtraction": "Última tentativa: {time}.",
+  "memorySettings.maintenance.healthy": "A memória está saudável · Salva por último {time}.",
+  "memorySettings.maintenance.extraction":
+    "Tentativas de extração não concluídas ({count}): {reason}",
+  "memorySettings.maintenance.organization":
+    "Tentativas de organização não concluídas ({count}): {reason}",
+  "memorySettings.maintenance.no_model":
+    "Nenhum modelo de texto disponível. Defina um em Modelos e chaves.",
+  "memorySettings.maintenance.local_only_no_model":
+    "Só local está ligado, mas não há modelo local. Desligue ou adicione um em Modelos e chaves e tente de novo.",
+  "memorySettings.maintenance.busy": "O serviço do modelo está ocupado.",
+  "memorySettings.maintenance.network": "A rede está temporariamente indisponível.",
+  "memorySettings.maintenance.configuration":
+    "A configuração do modelo ou serviço precisa de atenção.",
+  "memorySettings.maintenance.auth_failed": "A chave de API é inválida ou o login expirou.",
+  "memorySettings.maintenance.budget_exhausted":
+    "Não há orçamento de memória suficiente no limite diário. Zera à meia-noite.",
+  "memorySettings.maintenance.draft_invalid": "O modelo devolveu um rascunho de memória ilegível.",
+  "memorySettings.maintenance.memory_full":
+    "A memória está cheia, então notas novas não são salvas. Abra a memória e apague ou mova o que não precisa.",
+  "memorySettings.maintenance.not_saved":
+    "As notas encontradas não foram salvas: conflitavam com memórias existentes, ou a nota a mudar sumiu. As conversas não são afetadas; tenta de novo após a próxima.",
+  "memorySettings.maintenance.openMemory": "Abrir memória",
+  "memorySettings.maintenance.failed": "A manutenção da memória falhou por motivo desconhecido.",
+  "memorySettings.maintenance.fallback": "{provider} estava ocupado — terminou com {model}",
+  "memorySettings.maintenance.fallbackPartial":
+    "{provider} estava ocupado — parte da limpeza foi feita com {model}",
+  "memorySettings.maintenance.modelOrder":
+    "A manutenção da memória usa o modelo auxiliar de Modelos e chaves, ou o padrão. Com só local desligado, um serviço ocupado pode fazer o conteúdo relevante ir para outro provedor configurado.",
+  "memorySettings.maintenance.raiseLimit": "Aumentar limite",
+  "memorySettings.dream.heading": "Limpeza de memória",
+  "memorySettings.dream.title": "Última limpeza de memória",
+  "memorySettings.dream.summary":
+    "{merged} juntadas · {retired} aposentadas · {proposed} propostas",
+  "memorySettings.dream.lead": "Arrumar memórias salvas",
+  "memorySettings.dream.sharedNote": "Aprovar mudanças em memórias compartilhadas.",
+  "memorySettings.dream.run": "Limpar agora",
   "memorySettings.dream.undo": "Desfazer",
   "memorySettings.dream.changes": "Ver alterações",
+  "memorySettings.dream.waiting": "Revise as propostas em Esperando você.",
   "memorySettings.dream.options": "Avançado",
+  "memorySettings.dream.automatic": "Organizar automaticamente",
+  "memorySettings.dream.automaticNote":
+    "O b4dRoBot decide quanto organizar quando as conversas terminam e o computador está ocioso.",
+  "memorySettings.dream.localOnly": "Usar só um modelo local",
+  "memorySettings.dream.localOnlyNote":
+    "A organização de memória usa só modelos locais. Sem nenhum, o b4dRoBot faz o que não precisa de modelo.",
+  "memorySettings.dream.budget": "Orçamento por rodada (USD)",
+  "memorySettings.dream.budgetNote": "Custo máximo de uma limpeza",
+  "memorySettings.dream.dailyLimit": "Limite diário (USD)",
+  "memorySettings.dream.dailyUsage": "Usado hoje: {used} de {limit}",
+  "memorySettings.dream.budgetUpdated": "Atualizado. A próxima rodada usa o novo orçamento.",
+  "memorySettings.dream.budgetInvalid": "Informe de $0 a $100 em centavos inteiros.",
+  "memorySettings.dream.empty": "Nenhuma memória precisava de limpeza desta vez.",
+  "memorySettings.dream.busy":
+    "A manutenção de conversa ou memória está ocupada. Tente em instantes.",
+  "memorySettings.dream.diskFull":
+    "O disco está cheio. Libere espaço e escolha Organizar agora para continuar.",
+  "memorySettings.dream.failed":
+    "Não foi possível concluir. Se as memórias mudaram, revise as mudanças recentes.",
+  "memorySettings.dream.runFailed":
+    "A limpeza parou. Confira o modelo ou a conexão e escolha Limpar agora. O que foi feito foi mantido.",
+  "memorySettings.dream.noModel":
+    "Nenhum modelo de texto disponível. Defina um em Modelos e chaves e escolha Limpar agora.",
+  "memorySettings.dream.programOnly":
+    "Nenhum modelo local disponível. O b4dRoBot fez a organização que não precisa de modelo.",
+  "memorySettings.dream.programOnlyWithoutModel":
+    "O b4dRoBot fez a organização que não precisa de modelo. Não havia modelo de texto.",
+  "memorySettings.dream.localOnlyNoModel":
+    "Só local está ligado, mas não há modelo local. Desligue ou adicione um em Modelos e chaves e escolha Limpar agora.",
+  "memorySettings.dream.runStopped": "A limpeza parou. {reason} O que foi feito foi mantido.",
+  "memorySettings.dream.limited":
+    "Esta rodada atingiu o orçamento. A limpeza continua com o resto na próxima.",
+  "memorySettings.dream.dailyLimited":
+    "O orçamento de memória de hoje é baixo demais. A limpeza continua quando houver orçamento.",
+  "memorySettings.dream.interrupted": "Limpeza pausada. Continua com o resto na próxima.",
+  "memorySettings.sortIntoPlace": "Colocar no lugar",
+  "memorySettings.sortLead":
+    "Usa o modelo para devolver memórias de trabalho ao Bot de origem e manter as preferências pessoais compartilhadas; confirme cada movimento.",
+  "memorySettings.sortProgress": "Organizando: {processed} / {total} memórias verificadas…",
+  "memorySettings.sortResult":
+    "{count} propostas de movimento criadas. Confirme em Esperando você.",
+  "memorySettings.sortEmpty": "Nenhuma memória precisa mudar de lugar.",
+  "memorySettings.sortBusy":
+    "A manutenção de conversa ou memória está ocupada. Tente em instantes.",
+  "memorySettings.sort.cancelled":
+    "Organização cancelada. As propostas já criadas continuam disponíveis.",
+  "memorySettings.sort.limited":
+    "Esta rodada atingiu o limite de tempo, conteúdo ou uso. O resto não foi processado; as propostas criadas continuam disponíveis.",
+  "memorySettings.sort.failed":
+    "A organização não terminou. Confira o modelo e a conexão e tente de novo. As propostas criadas continuam disponíveis.",
+  "memorySettings.sort.noModel":
+    "Nenhum modelo de texto disponível. Defina um em Modelos e chaves e escolha Colocar no lugar. As propostas continuam disponíveis.",
+  "memorySettings.sort.localOnlyNoModel":
+    "Só local está ligado, mas não há modelo local. Desligue ou adicione um e escolha Colocar no lugar. As propostas continuam disponíveis.",
+  "memorySettings.sort.busyProvider":
+    "O serviço do modelo está ocupado — tente em instantes (as sugestões feitas ainda podem ser confirmadas)",
+  "memorySettings.sort.network":
+    "A rede está indisponível — tente quando conectar (as sugestões feitas ainda podem ser confirmadas)",
+  "memorySettings.sort.unknown": "{reason} As propostas criadas continuam disponíveis.",
+  "memorySettings.projectFileChanged":
+    "O AGENTS.md mudou depois desta proposta, então nada foi escrito. Organize de novo e confirme.",
+  "memorySettings.projectTargetInvalid":
+    "O AGENTS.md do projeto não é um arquivo comum (pode ser um link), então nada foi escrito.",
+  "memorySettings.moveCopyRequired":
+    "Confirme antes a adição ou reescrita do Bot e depois apague a cópia de Sobre você. Confira a cópia do Bot se foi mudada ou arquivada.",
+  "memorySettings.moveRestoreRequired":
+    "Desfaça antes a exclusão de Sobre você para restaurar a cópia compartilhada, depois desfaça a do Bot.",
   "projectMemory.titleGeneric": "Memória do projeto",
+  "memorySettings.panelLead": "Estas memórias são deste Bot ou grupo. Edite quando quiser.",
+  "memorySettings.add": "+ Adicionar",
+  "memorySettings.addOne": "Adicionar memória",
+  "memorySettings.emptyUser": "Nenhuma memória sobre você ainda",
+  "memorySettings.emptyArchive": "Nenhuma memória arquivada ainda",
+  "memorySettings.emptyGuide": "Diga a um Bot “Lembre que eu prefiro…”, ou adicione aqui.",
+  "memorySettings.moreMenu": "Mais ▾",
+  "memorySettings.archive": "Mover para o arquivo",
   "memorySettings.restore": "Restaurar",
+  "memorySettings.actions": "Ações da memória",
+  "memorySettings.rememberedBy": "Lembrado por {name}",
   "memorySettings.addedByYou": "Adicionado por você",
+  "memorySettings.edits": "Editada {count} vezes",
   "memorySettings.deleted": "Memória apagada",
+  "memorySettings.archiveView": "Ativas ou arquivadas",
+  "memorySettings.activeCount": "Ativas {count}",
   "memorySettings.archivedCount": "{count} arquivados",
   "memorySettings.title": "Memória",
+  "memorySettings.unusedSummary": "Sem uso inferido há 90 dias: {count}",
+  "memorySettings.aboutYouLead":
+    "Todos os Bots usam estas memórias. Ficam neste computador; edite quando quiser.",
+  "memorySettings.lead":
+    "Gerencie as memórias deste dispositivo. Memórias são material de referência e nunca dão permissão.",
+  "memorySettings.scope": "Dono da memória",
+  "memorySettings.user": "Usuário (todos os Bots)",
   "memorySettings.bot": "Memória do Bot",
   "memorySettings.group": "Memória compartilhada do grupo",
   "memorySettings.archivedOwner": "Arquivado",
+  "memorySettings.open": "Gerenciar memórias",
+  "memorySettings.collapse": "Recolher memórias",
   "memorySettings.state": "Mostrar",
+  "memorySettings.all": "Todas, inclusive arquivadas",
   "memorySettings.active": "Ativo",
   "memorySettings.archived": "Arquivado",
   "memorySettings.reference": "Referência",
+  "memorySettings.referenceHint":
+    "Memórias de referência não vão toda vez; aparecem quando a conversa toca no assunto.",
+  "memorySettings.referenceCount": "Referência {count}",
+  "memorySettings.residentCount": "Sempre ativas {count}",
+  "memorySettings.makeResident": "Manter em toda conversa",
+  "memorySettings.makeReference": "Mover para referência",
+  "memorySettings.residentFull":
+    "A memória sempre ativa está cheia (100 notas, 8.000 caracteres). Mova algumas para referência e tente de novo.",
+  "memorySettings.search": "Buscar memórias",
+  "memorySettings.searchEmpty": "Nenhuma memória contém essas palavras.",
+  "memorySettings.empty": "Nenhuma memória neste escopo ainda.",
   "memorySettings.more": "Carregar mais",
   "memorySettings.previous": "Página anterior",
   "memorySettings.next": "Próxima página",
@@ -724,232 +986,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "nativeMenu.paste": "Colar",
   "nativeMenu.selectAll": "Selecionar tudo",
   "nativeMenu.window": "Janela",
-  "nativeMenu.minimize": "Minimizar",
-  "nativeMenu.zoom": "Zoom",
-  "nativeMenu.close": "Fechar janela",
-  "nativeMenu.developer": "Desenvolvimento",
-  "nativeMenu.devTools": "Ferramentas do desenvolvedor",
-  "appMenu.close": "Fechar",
-  "appMenu.title": "Perfil e menu do app",
-  "appMenu.profile": "Seu avatar",
-  "appMenu.editAvatar": "Trocar avatar",
-  "appMenu.aboutYou": "Sobre você",
-  "appMenu.uploadAvatar": "Enviar imagem",
-  "appMenu.restoreAvatar": "Restaurar padrão",
-  "appMenu.avatarHint":
-    "PNG, JPEG ou WebP, até 8 MB. Recortada ao centro em quadrado e guardada só neste computador.",
-  "appMenu.avatarError":
-    "Não foi possível processar ou salvar a imagem. Confira se é um PNG, JPEG ou WebP válido dentro do limite.",
-  "appMenu.website": "Site",
-  "appMenu.productName": "b4dRoBot",
-  "appMenu.about": "Sobre o b4dRoBot",
-  "appMenu.feedback": "Relatar um problema",
-  "appMenu.updates": "Procurar atualizações",
-  "appMenu.dependencies": "Dependências de terceiros e licenças · {count}",
-  "appMenu.searchDependencies": "Buscar dependências, versões ou licenças",
-  "appMenu.dependenciesUnavailable": "Este ambiente não fornece um manifesto de dependências.",
-  "appMenu.checking": "Procurando atualizações no site…",
-  "appMenu.updateUnavailable": "Não foi possível procurar atualizações. Tente mais tarde.",
-  "appMenu.update.available": "A versão {version} está disponível.",
-  "appMenu.update.current": "Você está na versão mais recente.",
-  "appMenu.update.not_ready":
-    "O serviço de atualização do site ainda não está pronto. Tente mais tarde.",
-  "appMenu.update.unavailable":
-    "Não foi possível obter informações válidas de atualização. Tente mais tarde.",
-  "appMenu.update.no_download":
-    "Há uma versão nova, mas ainda não há download para este sistema ou arquitetura.",
-  "appMenu.update.noticeLabel": "Atualização do app",
-  "appMenu.update.noticeTitle": "A versão {version} está disponível",
-  "appMenu.update.downloading": "Baixando {version}… {percent}%",
-  "appMenu.update.downloaded": "A nova versão foi baixada e termina de instalar ao reiniciar",
-  "appMenu.update.restartHint":
-    "Reiniciar agora fecha o b4dRoBot e o serviço em segundo plano, instala a atualização e reabre o b4dRoBot. Escolha Depois para instalar na próxima vez que encerrar o b4dRoBot.",
-  "appMenu.update.installing": "Fechando o b4dRoBot para instalar a atualização…",
-  "appMenu.update.error.network":
-    "Não foi possível procurar atualizações. Verifique a conexão e tente de novo.",
-  "appMenu.update.error.download": "A nova versão não terminou de baixar. Tente de novo.",
-  "appMenu.update.error.install":
-    "Não foi possível instalar esta atualização. Tente de novo ou baixe pelo site.",
-  "appMenu.update.reason.off":
-    "Esta versão não procura atualizações. Para atualizar, compile de novo a partir do código.",
-  "appMenu.update.reason.dev":
-    "Versões de desenvolvimento não se atualizam sozinhas. Baixe pelo site.",
-  "appMenu.update.reason.mac_unsigned":
-    "Esta versão não é assinada para atualização pelo app. Baixe a nova versão pelo site.",
-  "appMenu.update.reason.mac_location":
-    "Mova o b4dRoBot para a pasta Aplicativos para atualizar pelo app, ou baixe pelo site.",
-  "appMenu.update.reason.linux_format":
-    "Só o AppImage consegue se atualizar. Baixe a nova versão pelo site.",
-  "appMenu.update.reason.linux_deb":
-    "Baixe o novo .deb pelo site, ou atualize com apt se tiver o repositório do b4dRoBot configurado.",
-  "appMenu.update.update": "Atualizar",
-  "appMenu.update.later": "Depois",
-  "appMenu.update.restart": "Reiniciar agora",
-  "appMenu.update.cancel": "Cancelar download",
-  "appMenu.update.recheck": "Verificar de novo",
-  "appMenu.update.notes": "Novidades",
-  "appMenu.currentVersion": "Versão atual v{version}",
-  "appMenu.manualUpdates":
-    "Depois de iniciar e a cada poucas horas, o b4dRoBot pergunta ao servidor de atualização pela última versão. Só a informação de versão é lida; nenhum dado de identidade ou uso é enviado. Baixar e instalar sempre esperam por você.",
-  "appMenu.download": "Abrir download",
-  "appMenu.diagnostics": "Diagnóstico",
-  "appMenu.feedbackNote":
-    "Abre uma issue pré-preenchida no navegador. Você decide no GitHub se publica.",
-  "appMenu.problem": "O que deu errado",
-  "appMenu.problemHint": "O que você fez, o que esperava e o que aconteceu?",
-  "appMenu.feedbackPrivacy":
-    "Nada é enviado automaticamente. Remova chaves e dados privados antes de publicar. Os logs exportados têm dados ocultados e não contêm texto de conversas nem conteúdo de arquivos.",
-  "appMenu.copyFeedback": "Copiar relato",
-  "appMenu.copied": "Copiado. Nada foi enviado.",
-  "office.render.page": "Página {page}",
-  "office.open": "Aberto",
-  "preview.title": "Pré-visualizar",
-  "preview.zoom": "Zoom",
-  "messages.retry": "Refazer a partir daqui",
-  "messages.retryHint":
-    "Cria um novo tópico e mantém o original intacto. O texto e os anexos selecionados viram um rascunho não enviado. A aprovação automática e as aprovações únicas não são herdadas.",
-  "messages.retryFiles":
-    "Restaurar {count} arquivos para antes desta mensagem. Alterações posteriores nesses arquivos no tópico original serão desfeitas.",
-  "messages.retryNoFiles":
-    "Esta nova tentativa só ramifica a conversa. Os arquivos da pasta ficam como estão.",
-  "messages.retryExternal":
-    "Checkpoints restauram só os arquivos capturados. Envios externos e outras ações no sistema não são desfeitos.",
-  "messages.retryUnavailable":
-    "Ainda não dá para tentar de novo com segurança. Espere as execuções terminarem, verifique a sessão e os checkpoints e reabra.",
-  "messages.retrySubmitted": "Pedido enviado. Verifique o status antes de criar outro tópico.",
-  "messages.retryFailed":
-    "Conclusão não confirmada. Verifique o status. Se falhou ou não existe, feche e pré-visualize de novo; revise os arquivos restaurados no painel de checkpoints.",
-  "messages.retryDraftFailed": "Não foi possível carregar o rascunho. O envio está pausado.",
-  "messages.retryDraftLoad": "Recarregar rascunho",
-  "messages.destination": "Encaminhar para",
-  "messages.chooseDestination": "Escolha um Bot ou grupo",
-  "messages.botDestinations": "Bots",
-  "messages.groupDestinations": "Grupos",
-  "messages.actions": "Ações da mensagem",
-  "messages.close": "Fechar",
-  "messages.copy": "Copiar",
-  "messages.copySelection": "Copiar texto selecionado",
-  "messages.copyFailed": "Não foi possível copiar. Tente de novo.",
-  "messages.translate": "Traduzir",
-  "messages.translation": "Tradução",
-  "messages.hideTranslation": "Ocultar tradução",
-  "messages.translating": "Traduzindo…",
-  "messages.translateFailed": "A tradução falhou. Verifique os ajustes do modelo e tente de novo.",
-  "messages.select": "Selecionar mensagens",
-  "messages.selected": "{count} selecionadas (até 50)",
-  "messages.forward": "Avançar",
-  "messages.forwardedTitle": "Conversa encaminhada",
-  "messages.createGroup": "Criar grupo a partir das mensagens",
-  "messages.preview": "Encaminhando {count} mensagens",
-  "messages.attachments": "Inclui {count} anexos",
-  "messages.search": "Buscar Bots ou grupos",
-  "messages.loadMore": "Carregar mais conversas",
-  "messages.groupMembers":
-    "Escolha pelo menos 2 Bots. Os Bots da conversa de origem já estão incluídos.",
-  "messages.groupName": "Nome do grupo (opcional)",
-  "messages.coordinator": "Coordenador",
-  "messages.note": "Contexto e instruções (opcional)",
-  "messages.handoff": "Gerar resumo de repasse",
-  "messages.regenerateHandoff": "Gerar resumo de novo",
-  "messages.removeHandoff": "Omitir resumo",
-  "messages.handoffHint":
-    "Usa o modelo atual para resumir até 100 mensagens de texto recentes deste tópico e as selecionadas. Isso chama o seu modelo. Os originais vão junto; o tópico de origem fica intacto.",
-  "messages.summarizing": "Preparando o resumo de repasse…",
-  "messages.handoffCount": "Resumo baseado em {count} mensagens. Revise antes de enviar.",
-  "messages.handoffLimited":
-    "Resumo baseado em {count} mensagens, limitado por intervalo ou tamanho. Veja se falta contexto.",
-  "messages.selectionFailed":
-    "Não foi possível ler as mensagens selecionadas. Volte e selecione de novo.",
-  "messages.selectionTooLarge":
-    "As mensagens selecionadas são longas demais. Selecione menos e encaminhe de novo.",
-  "messages.operationFailed":
-    "Não foi possível concluir a operação. Verifique o modelo, as mensagens ou o destino.",
-  "messages.pending":
-    "O encaminhamento está em andamento. Verifique o status em vez de enviar de novo.",
-  "messages.transferFailed":
-    "O encaminhamento não terminou. Se um grupo foi criado, abra para conferir. Nenhum grupo duplicado será criado.",
-  "messages.uncertain":
-    "Entrega não confirmada. Verifique o status ou o destino antes de enviar de novo.",
-  "messages.checkStatus": "Verificar status",
-  "messages.openDestination": "Abrir destino",
-  "messages.sending": "Enviando…",
-  "messages.send": "Enviar",
-  "messages.createAndSend": "Criar grupo e encaminhar",
-  "messages.forwardedCount": "{count} mensagens encaminhadas",
-  "messages.forwardedFrom": "de {chat}",
-  "messages.forwardedFromTopic": "de {chat} ({topic})",
-  "messages.forwardedAttachments": "Anexos: {names}",
-  "messages.forwardedSummary":
-    "Resumo de repasse (para referência; as mensagens originais prevalecem)",
-  "messages.forwardedTruncated":
-    "Algumas mensagens longas aparecem abreviadas aqui; o Bot as recebeu inteiras.",
-  "messages.forwardedExpand": "Mostrar mensagens encaminhadas",
-  "messages.forwardedCollapse": "Ocultar mensagens encaminhadas",
-  "draft.error.unavailable":
-    "Não foi possível identificar a conversa do rascunho. Abra pela conversa original.",
-  "approval.rememberConnector": "Permitir que este bot use esta conexão no futuro",
-  "audit.connector.draft": "O estado da confirmação de escrita mudou",
-  "audit.connector.read": "Chamada de ferramenta conectada somente leitura",
-  "draft.calendar.title": "Criar evento",
-  "draft.calendar.calendar": "Agenda",
-  "draft.calendar.default": "Agenda padrão do sistema",
-  "draft.calendar.unnamed": "Agenda selecionada (nome indisponível)",
-  "draft.calendar.confirmation": "Criar o evento exige que você revise agenda, horário e detalhes",
-  "draft.calendar.time": "Horário e fuso",
-  "draft.calendar.event": "Título",
-  "draft.calendar.notes": "Notas",
-  "draft.calendar.allDay": "Evento de dia inteiro",
-  "draft.calendar.location": "Local",
-  "draft.calendar.create": "Criar evento",
-  "draft.calendar.discard": "Não criar",
-  "draft.calendar.view": "Ver evento",
-  "draft.calendar.check": "Verificar resultado da criação",
-  "draft.calendar.status.pending": "Esperando confirmação",
-  "draft.calendar.status.sending": "Criando. Não repita a ação.",
-  "draft.calendar.status.sent": "Criado",
-  "draft.calendar.status.discarded": "Não criado",
-  "draft.calendar.status.expired":
-    "A confirmação do evento expirou. Peça ao Bot para preparar de novo.",
-  "draft.calendar.status.failed": "A criação falhou",
-  "draft.calendar.status.unknown":
-    "Resultado da criação desconhecido. Veja a Agenda antes; não vai repetir sozinho.",
-  "draft.calendar.error.unavailable":
-    "Não foi possível confirmar a conversa do evento. Reabra na conversa original.",
-  "draft.calendar.error.load": "Não foi possível ler o evento. Tente de novo.",
-  "draft.calendar.error.changed": "O evento ou a conexão mudou. Veja o resultado mais recente.",
-  "draft.calendar.error.invalid":
-    "Não foi possível confirmar todos os detalhes. Peça ao Bot para preparar de novo.",
-  "draft.calendar.error.denied": "As permissões atuais não permitem criar eventos.",
-  "draft.calendar.error.failed": "A criação falhou. Veja a Agenda antes de preparar de novo.",
-  "draft.calendar.error.uncertain":
-    "Não foi possível confirmar a criação. Veja a Agenda antes para não criar duas vezes.",
-  "draft.title": "Rascunho de envio",
-  "draft.target": "Para",
-  "draft.identity": "Identidade",
-  "draft.tool": "Ação",
-  "draft.user": "Sua conta",
-  "draft.bot": "Identidade do Bot",
-  "draft.userNote": "Isto age em seu nome. Confirme a operação.",
-  "draft.calendar.userNote": "Isto vai criar um evento na sua agenda “{name}”. Confirme.",
-  "draft.view": "Ver conteúdo",
-  "draft.reviewFirst": "Veja e revise o conteúdo antes de enviar.",
-  "draft.content": "Conteúdo do rascunho",
-  "draft.send": "Enviar",
-  "draft.edit": "Editar",
-  "draft.doneEdit": "Cancelar edições",
-  "draft.discard": "Descartar",
-  "draft.check": "Verificar resultado do envio",
-  "draft.remember": "Permitir que este Bot envie ao mesmo destino no futuro",
-  "draft.duplicateSkipped": "Envio duplicado pulado",
-  "draft.status.pending": "Esperando confirmação",
-  "draft.status.sending": "Enviando. Não repita a ação.",
-  "draft.status.sent": "Enviado",
-  "draft.status.discarded": "Descartado",
-  "draft.status.expired": "O rascunho expirou. Peça ao Bot um novo.",
-  "draft.status.failed": "O envio falhou",
-  "draft.status.unknown":
-    "Resultado do envio desconhecido. Confira o destino antes; não vai reenviar sozinho.",
-  "draft.error.load": "Não foi possível ler o rascunho. Tente de novo.",
-  "draft.error.changed": "O rascunho ou a conexão mudou. Veja o resultado mais recente.",
-  "draft.error.invalid": "O conteúdo tem no máximo 64 KiB. Encurte antes de enviar.",
 };

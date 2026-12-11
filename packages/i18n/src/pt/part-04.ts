@@ -1,6 +1,293 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part04: Partial<Record<TranslationKey, string>> = {
+  "managed.main": "Projeto principal · Só visualização",
+  "managed.detached": "Sem branch",
+  "managed.review": "Revisar este espaço de forma independente",
+  "managed.reviewAction": "Revisar",
+  "managed.reviewStarted":
+    "Revisão independente iniciada com o escopo fixado no espaço selecionado.",
+  "managed.scmHint":
+    "Veja mudanças de arquivos nos espaços deste projeto sem trocar a pasta de execução.",
+  "managed.otherScope":
+    "Espaço de outra conversa: veja e revise aqui; gerencie pela conversa dona.",
+  "managed.external":
+    "Espaço externo: só ver e revisar; mesclar e apagar não estão disponíveis aqui.",
+  "managed.locked": "Este espaço está travado. Libere o uso ativo antes.",
+  "managed.unavailable": "A pasta do espaço está indisponível. Veja o estado do worktree do Git.",
+  "managed.moreFiles": "Carregar mais arquivos",
+  "managed.readError": "Não foi possível ler as mudanças. Tente de novo.",
+  "managed.tooManyFiles": "As mudanças passam do limite de leitura. Reduza o escopo antes.",
+  "managed.integrateHint":
+    "Mescla os commits no projeto original, remove a pasta do espaço e mantém o branch. Conflitos ou uso ativo preservam o espaço.",
+  "managed.file.modified": "Modificado",
+  "managed.file.added": "Adicionado",
+  "managed.file.deleted": "Apagado",
+  "managed.file.untracked": "Não rastreado",
+  "managed.file.typechange": "Tipo mudou",
+  "managed.file.conflicted": "Em conflito",
+  "managed.empty": "Nenhum espaço separado ainda.",
+  "managed.create": "Criar espaço",
+  "managed.bind": "Vincule a pasta principal deste tópico / grupo",
+  "managed.view": "Ver alterações",
+  "managed.changedFiles": "Mudanças de arquivos",
+  "managed.noChanges": "Nenhuma mudança sem commit",
+  "managed.allChanges": "Ver todas as mudanças",
+  "managed.commitIntegrate": "Commit, mesclar no projeto e limpar",
+  "managed.commitIntegrateHint":
+    "Faz commit das mudanças atuais desta tarefa com segurança, mescla no projeto principal e remove a pasta do espaço. O branch fica; conflitos preservam os dois.",
+  "managed.integrate": "Mesclar na origem e limpar",
+  "managed.createdUnbound": "Espaço criado. A pasta de execução continua como estava.",
+  "managed.destination": "Destino da integração · Projeto original",
+  "managed.current": "Espaço em visualização",
+  "managed.commitFirst":
+    "Este espaço tem arquivos sem commit ou não tratados. Faça commit ou limpe antes; a integração leva só commits.",
+  "managed.sourceDirty":
+    "O projeto de origem tem arquivos sem commit ou não tratados. Resolva antes.",
+  "managed.returnToSource": "Volte o tópico para o projeto de origem para criar outro espaço.",
+  "managed.remove": "Limpar espaço",
+  "managed.confirm": "Confirmar",
+  "managed.cancel": "Cancelar",
+  "managed.refresh": "Atualizar",
+  "managed.recover": "Verificar estado interrompido",
+  "managed.more": "Carregar mais",
+  "managed.hint":
+    "Criado em .b4drobot/wt/ do projeto. Veja mudanças de vários espaços sem trocar a pasta de execução. Usa exclusões locais do Git sem mudar o .gitignore. Só arquivos com commit entram.",
+  "managed.removeHint":
+    "Remove a pasta deste espaço e mantém o branch. Precisa estar sem uso e sem arquivos alterados, não rastreados ou ignorados. Commits não mesclados ficam no branch.",
+  "managed.loading": "Carregando…",
+  "managed.error":
+    "A operação não terminou. Confira se as pastas estão paradas, as revisões atuais e as permissões, e tente de novo.",
+  "managed.state.creating": "Criando",
+  "managed.state.ready": "Pronto",
+  "managed.state.integrating": "Integrando",
+  "managed.state.removing": "Removendo",
+  "managed.state.removed": "Removido",
+  "managed.state.interrupted": "Interrompido; precisa verificar",
+  "managed.state.conflict": "Conflito",
+  "checkpoint.title": "Checkpoints de arquivos",
+  "checkpoint.empty": "Nenhum checkpoint de arquivo ainda.",
+  "checkpoint.create": "Manter o checkpoint desta execução",
+  "checkpoint.otherRoot": "Este arquivo está em outra pasta. Selecione aquela pasta antes.",
+  "checkpoint.chooseRoot":
+    "Escolha uma pasta para reverter as mudanças deste turno (restaure cada pasta separadamente)",
+  "checkpoint.restore": "Reverter arquivos selecionados",
+  "checkpoint.confirmHint":
+    "Reverte só quando os arquivos atuais ainda batem com o conteúdo final da execução. Os originais ficam numa pasta de recuperação. Comandos, estado do Git e efeitos externos não são desfeitos.",
+  "checkpoint.coverage":
+    "Mudanças por comandos, registros antigos e arquivos sem snapshot completo são só visualização.",
+  "checkpoint.select": "Selecionar arquivos restauráveis",
+  "checkpoint.details": "Ver arquivos",
+  "checkpoint.partial": "Restaurável em parte",
+  "checkpoint.available": "Restaurável",
+  "checkpoint.expired": "Expirado",
+  "checkpoint.done": "Revertido",
+  "checkpoint.conflict": "Alguns arquivos não foram restaurados",
+  "checkpoint.interrupted": "Interrompido; veja o diário de recuperação",
+  "checkpoint.recover": "Ver diário de recuperação",
+  "checkpoint.resume": "Retomar reversão incompleta",
+  "checkpoint.operations": "Histórico de reversões",
+  "checkpoint.recoveryPath": "Arquivos originais guardados em",
+  "docker.title": "Docker local",
+  "docker.disabled": "Desligado",
+  "docker.risk":
+    "Alto privilégio: o Docker pode montar pastas do computador, ler e escrever fora do espaço de trabalho e usar redes fora da lista de domínios. Desligado por padrão.",
+  "docker.mac":
+    "Só o socket local escolhido é aberto para este comando em primeiro plano. Exige aprovação toda vez, mesmo com aprovação automática.",
+  "docker.linux":
+    "O cliente Docker roda direto por um canal dedicado, sem isolamento, sem abrir todos os sockets Unix nem executar um shell no computador. Exige aprovação toda vez. O Docker Engine usa o socket do sistema; endpoints rootless personalizados ainda não são suportados.",
+  "docker.windows":
+    "Atenção: comandos Docker não são isolados. Exigem aprovação toda vez, mesmo com aprovação automática; Nunca continua negando.",
+  "docker.lifecycle":
+    "Só um comando docker em primeiro plano com argumentos literais é suportado. Desligar o acesso bloqueia comandos futuros; não para contêineres existentes nem remove volumes.",
+  "docker.confirm":
+    "Entendo que o Docker pode ultrapassar os limites de isolamento do espaço de trabalho e da rede.",
+  "docker.enable": "Confirmar e ativar",
+  "facts.value.docker_access":
+    "O Docker acessa arquivos e redes do computador fora do espaço de trabalho; revogar não para contêineres nem remove volumes",
+  "facts.value.docker_unisolated":
+    "Este cliente Docker não é isolado; o canal dedicado roda o Docker direto, não um shell do computador",
+  "ssh.refresh": "Atualizar",
+  "ssh.status.ready": "Pronto",
+  "conversationImport.title": "Importar de outra IA",
+  "conversationImport.chooseSource":
+    "Escolha uma origem. A prévia e a importação rodam neste computador. Se ligar a destilação de memórias, o modelo mostrado na estimativa processa as conversas escolhidas.",
+  "conversationImport.sources": "Origens de importação",
+  "conversationImport.group.consumer": "Chats de IA populares",
+  "conversationImport.group.coding": "Ferramentas de código locais",
+  "conversationImport.group.codingSummary": "Claude Code, Codex, Cursor, OpenCode, Antigravity",
+  "conversationImport.source.chatgpt": "ChatGPT",
+  "conversationImport.source.claude": "Claude",
+  "conversationImport.source.claude-code": "Claude Code",
+  "conversationImport.source.codex": "Codex",
+  "conversationImport.source.cursor": "Cursor",
+  "conversationImport.source.opencode": "OpenCode",
+  "conversationImport.source.antigravity": "Antigravity",
+  "conversationImport.source.gemini": "Gemini",
+  "conversationImport.source.fixture": "Dados de teste",
+  "conversationImport.sourceNote.chatgpt":
+    "Conversas (.zip ou .json). ZIPs também podem ter memórias e instruções personalizadas.",
+  "conversationImport.sourceNote.claude":
+    "Conversas (.zip ou .json). ZIPs também podem ter projetos e memórias.",
+  "conversationImport.sourceNote.claude-code":
+    "Este computador · Conversas, memória, notas de projeto",
+  "conversationImport.sourceNote.codex": "Este computador · Conversas, memória, notas de projeto",
+  "conversationImport.sourceNote.cursor": "Este computador · Conversas e regras de projeto",
+  "conversationImport.sourceNote.opencode": "Este computador · Conversas, notas de projeto",
+  "conversationImport.sourceNote.antigravity": "Este computador · Conversas, notas de projeto",
+  "conversationImport.sourceNote.gemini": "Google Takeout (.zip ou .json) · Conversas",
+  "conversationImport.exportGuide.title": "Como exportar do {source}",
+  "conversationImport.exportGuide.chatgpt":
+    "1. Abra o ChatGPT na web → clique no seu perfil → Settings → Data controls → Export data.\n2. Baixe o .zip do e-mail (se o Safari descompactou, escolha o conversations.json direto; se a exportação veio em partes numeradas como conversations-000.json, importe uma de cada vez).",
+  "conversationImport.exportGuide.claude":
+    "1. Abra o Claude na web → clique no seu perfil → Settings → Privacy → Export data.\n2. Baixe o .zip do e-mail (se o Safari descompactou, escolha o conversations.json direto).",
+  "conversationImport.exportGuide.gemini":
+    "1. Abra o Google Takeout → clique em “Desmarcar tudo”, marque só “Minha atividade” → clique em “Todos os dados de atividade incluídos” e deixe só “Apps do Gemini”.\n2. Clique em “Vários formatos”, mude a atividade de HTML para JSON, depois crie e baixe a exportação.\n3. Escolha abaixo o .zip baixado ou o .json extraído.",
+  "conversationImport.exportGuide.openLink.chatgpt": "Abrir ChatGPT",
+  "conversationImport.exportGuide.openLink.claude": "Abrir Claude",
+  "conversationImport.exportGuide.openLink.gemini": "Abrir Google Takeout",
+  "conversationImport.exportGuide.openLinkError":
+    "Não foi possível abrir o navegador. Confira o navegador padrão e tente de novo.",
+  "conversationImport.localHintPlain":
+    "Clique em “Listar conversas” para escolher conversas, memórias ou notas de projeto do {source}, ou escolha um arquivo local.",
+  "conversationImport.localHintAdvancedToggle": "Avançado: locais comuns dos arquivos",
+  "conversationImport.exportFilter": "Arquivos exportados (ZIP, JSON)",
+  "conversationImport.pickExport": "Escolher arquivo exportado…",
+  "conversationImport.pickLocal": "Escolher arquivo local…",
+  "conversationImport.listConversations": "Listar conversas",
+  "conversationImport.listTitle": "Conversas do {source}",
+  "conversationImport.listIntro":
+    "Selecione conversas para importar (até {max}), ou inclua memória e regras de projeto.",
+  "conversationImport.listIntroMemoryOnly":
+    "Selecione conversas para importar (até {max}), ou inclua memória.",
+  "conversationImport.listIntroRulesOnly":
+    "Selecione conversas para importar (até {max}), ou inclua regras de projeto.",
+  "conversationImport.listIntroChatsOnly": "Selecione conversas para importar (até {max}).",
+  "conversationImport.listClaudePrivacy":
+    "Para listar conversas do Claude Code, o b4dRoBot lê o início dos arquivos neste computador. Procura a pasta de trabalho e usa uma linha das suas mensagens como título quando houver. A prévia lê as conversas selecionadas.",
+  "conversationImport.listSearch": "Buscar títulos ou projetos…",
+  "conversationImport.listEmpty": "Nenhuma conversa encontrada.",
+  "conversationImport.listNoMatch": "Nenhuma conversa correspondente.",
+  "conversationImport.listCount": "{total} conversas · {selected} / {max} selecionadas",
+  "conversationImport.listClear": "Limpar seleção",
+  "conversationImport.listInProgress": "Em andamento",
+  "conversationImport.listMore": "Carregar mais",
+  "conversationImport.listBack": "Voltar",
+  "conversationImport.listNext": "Pré-visualizar importação",
+  "conversationImport.includeLocalMemory": "Incluir memória do {source}",
+  "conversationImport.includeLocalMemoryNote":
+    "Revise o destino de cada item antes de importar (Sobre você, um projeto ou um Bot)",
+  "conversationImport.includeProjectRules": "Incluir regras de projeto",
+  "conversationImport.includeProjectRulesNote":
+    "Procura notas de projeto nas pastas de trabalho e mostra o que será escrito antes de importar",
+  "conversationImport.cannotExport.no_load_session":
+    "Este agente não exporta o conteúdo das conversas",
+  "conversationImport.cannotExport.agent_unavailable":
+    "O CLI do {source} não foi encontrado, então o conteúdo não pode ser exportado agora (você ainda importa regras de projeto ou escolhe um arquivo).",
+  "conversationImport.cannotExport.agent_unconfirmed":
+    "Confirme a execução do {source} nos ajustes de Agentes externos antes de exportar o conteúdo.",
+  "conversationImport.cannotExport.unsupported":
+    "Exportar conversas do {source} não é suportado neste dispositivo.",
+  "conversationImport.pickHint.claude-code":
+    "Clique em “Listar conversas” para escolher sessões, memória e CLAUDE.md, ou escolha uma sessão em {path}, o CLAUDE.md de um projeto ou {notes}.",
+  "conversationImport.pickHint.codex":
+    "Clique em “Listar conversas” para escolher sessões, memória e AGENTS.md, ou escolha uma sessão em {path}, ou o AGENTS.md de um projeto.",
+  "conversationImport.pickHint.cursor":
+    "Clique em “Listar conversas” para escolher chats e regras, ou escolha uma transcrição em {path}, o .cursorrules de um projeto ou {rule}.",
+  "conversationImport.pickHint.opencode":
+    "Clique em “Listar conversas” para escolher sessões do OpenCode e regras de projeto, ou escolha {path} ou o AGENTS.md de um projeto.",
+  "conversationImport.pickHint.antigravity":
+    "Clique em “Listar conversas” para escolher sessões do Antigravity e regras de projeto, ou escolha o GEMINI.md de um projeto.",
+  "conversationImport.preview": "Prévia da importação",
+  "conversationImport.topicSource": "Importado do {source}",
+  "conversationImport.importedTopic": "Conversa importada",
+  "conversationImport.emptyTopic": "Não há mensagens neste tópico importado.",
+  "conversationImport.dateRange": "{from} até {through}",
+  "conversationImport.sourceExport": "Exportação de dados do {source}",
+  "conversationImport.sourceLocal": "{source} · este computador",
+  "conversationImport.readLocally": "Prévia gerada neste computador",
+  "conversationImport.tab.projects": "Projetos",
+  "conversationImport.tab.memories": "Memórias",
+  "conversationImport.tab.chats": "Conversas",
+  "conversationImport.tab.role": "Papel",
+  "conversationImport.projectsHint": "Cada projeto ganha uma pasta de trabalho e um Bot",
+  "conversationImport.projectChats": "{count} conversas",
+  "conversationImport.projectKnowledge": "Arquivos de conhecimento: {count}",
+  "conversationImport.unnamedProject": "Projeto do ChatGPT {n}",
+  "conversationImport.unnamedProjectOther": "Projeto sem nome {n}",
+  "conversationImport.longMessages":
+    "{count} mensagens longas mantêm o começo no tópico; o texto completo é salvo como anexo.",
+  "conversationImport.folderHomeNote": "Nenhuma pasta nova e nenhuma nota de projeto escrita",
+  "conversationImport.agentsNeedsFolder": "Escolha uma pasta de trabalho para salvar as notas",
+  "conversationImport.history.title": "Importações anteriores",
+  "conversationImport.history.hint": "Importações concluídas podem ser desfeitas aqui",
+  "conversationImport.history.label": "{source} · {date}",
+  "conversationImport.history.files": "Notas de projeto: {count}",
+  "conversationImport.history.undo": "Desfazer",
+  "conversationImport.history.more": "Carregar mais",
+  "conversationImport.undoConfirm.title": "Desfazer importação?",
+  "conversationImport.undoConfirm.intro": "Isto vai desfazer o lote importado do {source}.",
+  "conversationImport.undoConfirm.chats":
+    "Remover {messages} mensagens importadas e anexos, e apagar tópicos importados que nunca foram continuados",
+  "conversationImport.undoConfirm.continued":
+    "Tópicos continuados mantêm as mensagens enviadas depois da importação.",
+  "conversationImport.undoConfirm.memories": "Remover memórias importadas ({count})",
+  "conversationImport.undoConfirm.notes":
+    "Remover notas importadas de {count} arquivos de notas (AGENTS.md), mantendo os que você editou",
+  "conversationImport.undoConfirm.folders":
+    "Remover as {count} pastas criadas por esta importação que ainda estiverem vazias",
+  "conversationImport.undoConfirm.role": "Restaurar o papel anterior do Bot",
+  "conversationImport.includeProject": "Importar o projeto “{name}”",
+  "conversationImport.projectBot": "Bot de “{name}”",
+  "conversationImport.into": "Para dentro de",
+  "conversationImport.to": "Para",
+  "conversationImport.folderMenu": "Escolher pasta de trabalho",
+  "conversationImport.folderNew": "Nova {path}",
+  "conversationImport.folderCreate": "Criada ao importar",
+  "conversationImport.folderExists": "Esta pasta já existe",
+  "conversationImport.folderSource": "Pasta do próprio projeto",
+  "conversationImport.folderUsed": "Pastas de trabalho em uso",
+  "conversationImport.folderPick": "Escolher outra pasta…",
+  "conversationImport.agentsNew": "Novas notas de projeto (AGENTS.md)",
+  "conversationImport.agentsAppend": "Adicionar {count} linhas às notas de projeto (AGENTS.md)",
+  "conversationImport.agentsUnchanged":
+    "Já está nas notas de projeto (AGENTS.md), nada a adicionar",
+  "conversationImport.agentsChecking": "Preparando notas de projeto…",
+  "conversationImport.agentsFailed": "Não foi possível preparar notas aqui; tente outra pasta",
+  "conversationImport.agentsConfirmed": "Confirmado, escrito ao importar",
+  "conversationImport.viewContent": "Ver",
+  "conversationImport.viewChanges": "Ver alterações",
+  "conversationImport.hideDiff": "Ocultar",
+  "conversationImport.create.folder": "pasta nova, criada também",
+  "conversationImport.create.file": "arquivo novo",
+  "conversationImport.confirmWrite": "Está certo, pode escrever",
+  "conversationImport.writeLogged": "A escrita é registrada no log de atividade",
+  "conversationImport.prefTitle": "Preferências e hábitos",
+  "conversationImport.layerSummary":
+    "Sempre ativas {resident} (vão em toda conversa) · Referência {reference} (usadas quando a conversa toca no assunto)",
+  "conversationImport.groupAboutYou": "Sobre você (todo Bot pode usar) · {count}",
+  "conversationImport.groupBot": "Para {name} · {count}",
+  "conversationImport.groupProject": "Projeto · {name} (qualquer Bot nesta pasta) · {count}",
+  "conversationImport.projectsMenu": "Projetos",
+  "conversationImport.projectMemoryNote":
+    "Memória do projeto: qualquer Bot que trabalhe nesta pasta pode usar",
+  "conversationImport.moveGroup": "Mover tudo para",
+  "conversationImport.moveGroupLabel": "Mover toda memória de “{target}” para outro lugar",
+  "conversationImport.groupSpace": "Restam: {resident} · {reference}",
+  "conversationImport.spaceResident": "{entries} sempre ativas",
+  "conversationImport.spaceResidentChars": "{entries} sempre ativas ({chars} caracteres restantes)",
+  "conversationImport.spaceReference": "{entries} de referência",
+  "conversationImport.spaceReferenceChars":
+    "{entries} de referência ({chars} caracteres restantes)",
+  "conversationImport.layerResident": "Sempre ativa",
+  "conversationImport.layerReference": "Referência",
+  "conversationImport.layerSwitch": "Sempre ativa ou referência",
+  "conversationImport.residentNoRoom":
+    "Não cabe na memória sempre ativa: {target} tem {entries} notas e {chars} caracteres restantes. Mova antes outra para referência.",
+  "conversationImport.movedToReference":
+    "Sem espaço em sempre ativas, então será salva como referência",
+  "conversationImport.referenceSkipped":
+    "A memória de referência também está cheia, então esta não será importada",
   "conversationImport.memoryResult":
     "Pronto: {resident} memórias sempre ativas e {reference} de referência, todas em Memória.",
   "conversationImport.memorySkipped":
@@ -596,11 +883,82 @@ export const part04: Partial<Record<TranslationKey, string>> = {
     "O sistema pode estar pedindo senha do chaveiro ou aprovação de acesso. Conclua e clique em Tentar de novo.",
   "keychain.error.timeout.short.other":
     "O sistema pode estar mostrando um aviso do chaveiro. Conclua e clique em Tentar de novo.",
+  "media.batch.title": "Geração de imagens em lote",
+  "media.compare.title": "Comparação de modelos de imagem",
+  "media.multi.summary": "{images} imagens geradas · {success}/{total} pedidos deram certo",
+  "media.multi.item": "Pedido {index}",
+  "media.multi.failure": "Falhou: {code}",
+  "media.multi.failureGeneric": "A geração falhou; veja os detalhes no log",
+  "media.multi.actionModels": "Verificar modelos e chaves",
+  "media.multi.actionLogs": "Ver registros de atividade",
+  "media.multi.imageCount": "Imagens pedidas",
+  "media.multi.workflowCount": "Execuções do fluxo (a quantidade de imagens é definida pelo fluxo)",
+  "media.multi.size": "Tamanho pedido",
+  "media.multi.ratio": "Proporção pedida",
+  "media.multi.cost": "Custo estimado",
   "media.multi.costUnknown": "Custo desconhecido",
+  "media.multi.send":
+    "Os prompts e imagens de referência serão enviados aos serviços de modelo listados.",
+  "media.attachmentRetained": "Imagem original mantida como anexo.",
+  "media.deliveryUnknown": "Salvamento na pasta de trabalho não confirmado.",
+  "media.retrySaveOnly": "Tentar só salvar",
+  "media.resendExisting": "Reenviar imagem original",
+  "media.noRegeneration":
+    "Salvar ou reenviar usa a imagem original, sem gerar de novo nem cobrar de novo.",
+  "media.reusePending": "Processando a imagem original. Confirme no cartão de aprovação se pedido.",
+  "media.reuseUnconfirmed":
+    "Conclusão não confirmada. Veja o estado; a imagem não será gerada de novo.",
   "media.recheckReuse": "Verificar status",
+  "media.reuseFailed": "Não dá para reusar esta imagem. Confira dono, conexão ou permissões.",
   "media.delivery.saved": "Salvo",
+  "media.delivery.failed": "Falha ao salvar",
+  "media.delivery.denied": "Salvamento negado",
+  "media.delivery.cancelled": "Salvamento cancelado",
+  "media.delivery.needs_verification": "O salvamento precisa de verificação",
+  "media.deliveryError.permission_denied": "Permissão de escrita negada",
   "media.deliveryError.cancelled": "Operação cancelada",
+  "media.deliveryError.workspace_changed":
+    "A pasta de trabalho foi movida, substituída ou não pôde ser verificada",
+  "media.deliveryError.file_conflict": "O destino já existe ou mudou",
+  "media.deliveryError.file_failed": "A escrita do arquivo falhou",
+  "media.deliveryError.attachment_invalid": "O anexo gerenciado não pode ser lido com segurança",
+  "media.deliveryError.receipt_failed": "Não foi possível confirmar o recibo de escrita",
+  "media.deliveryError.internal": "Não foi possível confirmar o estado do salvamento",
+  "media.autoMode":
+    "Use primeiro as imagens anexadas ou citadas; senão, edita a última imagem do tópico, ou gera uma nova se não houver.",
+  "media.routineReferencesUnsupported":
+    "Este modelo não roda rotinas sem referências. Escolha um com texto para imagem.",
+  "media.audit.operation": "Gerar imagem",
+  "media.audit.started": "Geração de imagem iniciada · {provider} · {model}",
+  "media.audit.finished": "Geração de imagem concluída · {provider} · {model}",
+  "media.audit.replacementDeclined": "Pedido de imagem pago recusado · {provider} · {model}",
+  "media.audit.unknownModel": "Modelo de geração desconhecido",
+  "media.audit.references": "Imagens de referência",
+  "media.audit.outputs": "Imagens geradas",
+  "media.audit.unknownResult": "Resultado não confirmado",
+  "media.duplicateModelId":
+    "Modelos de texto e de imagem precisam de IDs diferentes. Remova os só de imagem do catálogo de texto.",
+  "media.error.permission_denied":
+    "Este pedido de imagem não pôde ser concluído. Veja os detalhes em Atividade.",
+  "media.error.approvalDeclined":
+    "Você recusou este pedido de imagem pago. Nenhum pedido de geração foi enviado.",
+  "media.error.replacementApprovalDeclined":
+    "O b4dRoBot tentou outro modelo antes. Você recusou o pedido pago para o modelo substituto, então nada foi enviado a ele.",
+  "media.error.replacementApprovalDetails":
+    "O b4dRoBot tentou enviar o pedido a {attemptedModel}. Você recusou o pedido pago para {replacementModel}, então nada foi enviado a ele.",
+  "media.error.auth_failed": "A chave é inválida ou expirou",
+  "media.error.billing": "Crédito insuficiente",
+  "media.error.network": "Não foi possível conectar ao serviço de imagem",
+  "media.error.rate_limited": "Pedidos demais. Tente mais tarde",
+  "media.error.quota_exhausted": "A cota de uso do modelo foi atingida",
+  "media.error.provider_error": "O serviço de imagem não concluiu o pedido",
+  "media.error.provider_overloaded": "O serviço de imagem está sobrecarregado",
+  "media.error.provider_rejected": "O serviço de imagem recusou o pedido",
   "media.error.aborted": "Parado",
+  "media.error.image_timeout": "O serviço de imagem demorou demais",
+  "media.error.image_url_unavailable": "O link da imagem é inválido ou não pôde ser baixado",
+  "media.error.image_unsupported": "O modelo não suporta este modo de imagem",
+  "media.error.no_model": "Nenhum modelo de imagem disponível",
   "errors.image_input_required":
     "Imagem para imagem precisa de pelo menos uma imagem de referência.",
   "errors.image_mode_mismatch":
@@ -611,419 +969,51 @@ export const part04: Partial<Record<TranslationKey, string>> = {
     "O serviço de imagem não respondeu em 5 minutos, então a espera parou. Se esta tentativa será cobrada depende do provedor.",
   "errors.image_url_unavailable":
     "O serviço de imagem devolveu um link que não pôde ser baixado ou não era uma imagem válida. Se esta tentativa será cobrada depende do provedor.",
+  "media.category": "Categoria do Bot",
+  "media.category.chat": "Bot de texto",
+  "media.category.image": "Bot de imagem",
+  "media.textBots": "Bots de texto",
+  "media.imageBots": "Bots de imagem",
   "media.groups": "Grupos",
+  "media.noGroups": "Nenhum grupo encontrado",
+  "media.categoryFixed":
+    "A categoria é fixa depois de criar. Cada pedido escolhe o modo conforme as imagens de referência.",
+  "media.mode": "Modo de imagem",
+  "media.mode.text-to-image": "Texto para imagem",
+  "media.mode.image-to-image": "Imagem para imagem",
+  "media.model": "Modelo de geração",
+  "media.noModels":
+    "Nenhum modelo configurado suporta este modo. Configure modelos e credenciais antes. Assinaturas ChatGPT mostram modelos de imagem só quando a conta tem a ferramenta de imagem da Responses; senão use a API OpenAI, Google AI ou Vertex AI.",
+  "media.defaults": "Uma imagem por padrão; os outros parâmetros usam o padrão do serviço.",
+  "media.experimental": "Compatibilidade experimental · disponibilidade não verificada",
+  "media.modeMismatch":
+    "O modelo atual não suporta esta entrada. Escolha um compatível; modelos nunca são trocados sozinhos.",
+  "media.coordinator":
+    "Bots de imagem podem ser membros. O coordenador precisa ser um Bot de texto.",
+  "media.imageOnly": "Pedidos de imagem aceitam só imagens de referência. Remova os outros anexos.",
   "media.referenceRequired": "Imagem para imagem precisa de pelo menos uma imagem de referência.",
-  "video.api.none": "Nenhum",
-  "video.recommended": "Sugerido",
-  "video.model": "Modelo de vídeo",
-  "audit.provider.video_model_changed": "A disponibilidade do modelo de vídeo mudou",
-  "facts.videoModel": "Modelo de vídeo",
-  "errors.video_approval_changed":
-    "Esta cotação ou modelo não está mais disponível. Escolha outro modelo ou recuse.",
-  "video.automatic": "Automático",
-  "attachments.playMedia": "Carregar player de {name}",
-  "attachments.mediaFailed": "Reprodução aqui indisponível. Abra o arquivo para tocar.",
-  "externalAgents.memory.share": "Enviar memórias sobre você a este agente",
-  "externalAgents.memory.note":
-    "Envia notas de memória sobre você, exceto as privadas de Bot, grupo e projeto, ao programa deste agente e depois ao provedor de modelo dele. Desligado por padrão.",
-  "externalAgents.category": "Agentes externos",
-  "externalAgents.categoryHint":
-    "Agentes externos são assistentes de código já instalados no seu computador, usados como Bots no b4dRoBot.",
-  "externalAgents.detectAgain": "Detectar de novo",
-  "externalAgents.detecting": "Verificando o que está instalado neste computador…",
-  "externalAgents.detectFailed":
-    "Não foi possível verificar os programas deste computador. Tente mais tarde.",
-  "externalAgents.retry": "Tentar de novo",
-  "externalAgents.privacyNote":
-    "O b4dRoBot verifica se estes programas estão instalados (só caminhos e versões) logo depois de iniciar e quando você abre esta categoria. Nunca lê contas nem conversas.",
-  "externalAgents.installed": "Instalado",
-  "externalAgents.notInstalled": "Não instalado",
-  "externalAgents.installHelp": "Como instalar",
-  "externalAgents.notFound": "Não encontrado neste computador",
-  "externalAgents.localProgram": "{vendor} · instalado {version}",
-  "externalAgents.localProgramNoVersion": "{vendor} · encontrado neste computador",
-  "externalAgents.custom": "Comando de inicialização próprio",
-  "externalAgents.customHint": "Qualquer agente que fale ACP",
-  "externalAgents.customFill": "Informe um comando",
-  "externalAgents.vendor.custom": "Personalizado",
-  "externalAgents.create.title": "Adicionar {name} como Bot",
-  "externalAgents.create.subtitle": "Usa o {program} instalado no seu computador",
-  "externalAgents.create.account": "Conta e cobrança",
-  "externalAgents.create.accountValue":
-    "Login próprio do {name}, cobrado por {vendor}; o b4dRoBot nunca lê nem guarda os tokens",
-  "externalAgents.create.accountValueCustom":
-    "Login e cobrança próprios; o b4dRoBot nunca lê nem guarda os tokens",
-  "externalAgents.create.trustd":
-    "serviço de certificados do sistema (trustd: busca certificados intermediários fora do isolamento nos endereços do certificado, que a lista de domínios acima não limita)",
-  "externalAgents.create.write": "Onde pode escrever",
-  "externalAgents.create.writeValue": "Só na pasta de trabalho do tópico",
-  "externalAgents.create.network": "Rede que pode acessar",
-  "externalAgents.create.networkNone": "Sem rede (um comando próprio pode listar domínios abaixo)",
-  "externalAgents.create.allow": "Também permitido",
-  "externalAgents.create.allowNone": "Nada",
-  "externalAgents.create.run": "Como roda",
-  "externalAgents.create.modeSandbox": "No isolamento do b4dRoBot",
-  "externalAgents.create.modeWindows": "Sem isolamento (Windows)",
-  "externalAgents.create.runSandbox":
-    "Dentro do isolamento do b4dRoBot; antes de agir ele pergunta com um cartão de aprovação; o que mudar aparece em Alterações. Os hooks, regras de permissão, ajustes de plugin e os hooks do .git do projeto são somente leitura lá",
-  "externalAgents.create.runWindows":
-    "O Windows não tem isolamento de comandos: roda direto neste computador, protegido só pelas próprias aprovações; ainda pergunta no b4dRoBot antes de agir",
-  "externalAgents.create.keychain": "arquivo do chaveiro (somente leitura)",
-  "externalAgents.create.readOnlyPath": "{path} (somente leitura)",
-  "externalAgents.create.dnsSocket":
-    "canal de DNS do sistema (ele resolve nomes sozinho; código no isolamento pode usar para consultar nomes)",
-  "externalAgents.create.localPorts":
-    "portas locais (ele fala consigo mesmo por uma porta local; código no isolamento também alcança outros serviços locais do computador)",
-  "externalAgents.create.pty":
-    "dispositivos de terminal (roda cada comando num pseudoterminal; código no isolamento também pode abrir os dispositivos de outras janelas de terminal)",
-  "externalAgents.codexCommandApprovals":
-    "No modo isolado do b4dRoBot, {name} envia os comandos para o b4dRoBot aprovar antes de rodar, a menos que uma regra do Codex já permita. Você pode permitir uma vez, permitir ações parecidas nesta rodada ou usar aprovação automática (YOLO) nos elegíveis.",
-  "externalAgents.create.adapter":
-    "No primeiro uso, baixa o adaptador ACP de {name} {package} {version} ({size}, versão fixa, verificado após baixar).",
-  "externalAgents.create.footnote":
-    "Você pode mudar o nome e o avatar depois; o avatar é o logo de {name} por padrão.",
-  "externalAgents.create.footnoteCustom": "Você pode mudar o nome e o avatar depois.",
-  "externalAgents.create.downloadAndCreate": "Baixar e criar",
-  "externalAgents.create.create": "Criar",
-  "externalAgents.create.confirmWindows": "Entendi, continuar",
-  "externalAgents.create.failed": "Não foi possível criar: {reason}",
-  "externalAgents.custom.title": "Comando de inicialização próprio",
-  "externalAgents.custom.name": "Nome",
-  "externalAgents.custom.command": "Programa",
-  "externalAgents.custom.commandHint":
-    "Caminho completo do programa, ou comando no PATH; sem shell",
-  "externalAgents.custom.args": "Argumentos",
-  "externalAgents.create.capabilities": "O que pode fazer",
-  "externalAgents.custom.addEntry": "Adicionar",
-  "externalAgents.custom.program": "Programa",
-  "externalAgents.custom.required": "Informe nome e programa.",
-  "externalAgents.custom.access": "O que pode acessar",
-  "externalAgents.custom.argsHint": "Um argumento por linha, por exemplo acp",
-  "externalAgents.custom.folders": "Pastas de dados próprias",
-  "externalAgents.custom.foldersHint":
-    "Uma por linha, relativa à sua pasta pessoal, por exemplo .config/goose; pastas protegidas não podem ser abertas",
-  "externalAgents.custom.domains": "Domínios que pode acessar",
-  "externalAgents.custom.domainsHint": "Um por linha, por exemplo api.example.com ou *.example.com",
-  "externalAgents.custom.invalid": "Confira nome, programa, pastas e domínios.",
-  "externalAgents.windows.title": "Rodar {name} sem isolamento no Windows?",
-  "externalAgents.windows.body":
-    "O b4dRoBot não tem isolamento de comandos no Windows. {name} vai ler e escrever arquivos e rodar comandos direto neste computador como você, protegido só pelas próprias aprovações.",
-  "externalAgents.windows.advice":
-    "Use só em pastas de projeto em que confia; ele ainda pergunta no b4dRoBot antes de agir.",
-  "externalAgents.windows.band":
-    "O Windows não tem isolamento: agentes externos rodam direto neste computador, protegidos só pelas próprias aprovações. Cada um precisa da sua confirmação antes do primeiro uso.",
-  "externalAgents.settings.added": "Adicionado",
-  "externalAgents.settings.available": "Também neste computador",
-  "externalAgents.settings.allowances": "Liberações do isolamento",
-  "externalAgents.settings.adapters": "Adaptadores ACP",
-  "externalAgents.settings.none": "Nenhum agente externo adicionado ainda.",
-  "externalAgents.settings.sandboxed": "Roda no isolamento",
-  "externalAgents.settings.unisolated": "Confirmado para rodar sem isolamento",
-  "externalAgents.settings.confirm": "Confirmar para usar",
-  "externalAgents.settings.revoke": "Revogar",
-  "externalAgents.settings.addAsBot": "Adicionar como Bot",
-  "externalAgents.settings.add": "Adicionar",
-  "externalAgents.settings.programLine": "{version} · adaptador {adapter}",
-  "externalAgents.settings.nativeAcp": "{version} · ACP nativo",
-  "externalAgents.settings.allowanceLine": "{paths} · {domains} domínios",
-  "externalAgents.settings.adapterInstalled": "Baixado e verificado",
-  "externalAgents.settings.adapterMissing": "Não baixado",
-  "externalAgents.settings.download": "Baixar",
-  "externalAgents.settings.remove": "Remover",
-  "externalAgents.settings.adapterNote":
-    "Adaptadores são baixados em versão fixa e verificados; uma atualização do b4dRoBot traz mais novos.",
-  "externalAgents.profile.kind": "Agente externo · {vendor}",
-  "externalAgents.profile.program": "Programa",
-  "externalAgents.profile.account": "Conta",
-  "externalAgents.profile.accountValue": "Login próprio do {name}",
-  "externalAgents.profile.accountNote": "Cobrado por {vendor}; o b4dRoBot nunca lê os tokens",
-  "externalAgents.profile.sandbox": "Isolamento",
-  "externalAgents.profile.canWrite": "Pode escrever",
-  "externalAgents.profile.canReach": "Pode acessar",
-  "externalAgents.profile.allowed": "Permitido",
-  "externalAgents.profile.reachCount": "{count} domínios",
-  "externalAgents.profile.programMissing": "Não encontrado neste computador",
-  "externalAgents.session.mode": "Modo",
-  "externalAgents.session.model": "Modelo",
-  "externalAgents.session.effort": "Esforço de raciocínio",
-  "externalAgents.session.speed": "Velocidade",
-  "externalAgents.session.fast": "Rápidos",
-  "externalAgents.session.title": "Ajustes do {name}",
-  "externalAgents.session.open": "Ajustes do agente: {summary}",
-  "externalAgents.session.empty": "Ajustes",
-  "externalAgents.session.topicHint":
-    "Muda este tópico e vira o padrão dos novos; com o agente trabalhando, vale a partir do próximo turno.",
-  "externalAgents.session.botHint":
-    "Tópicos novos começam com estes; os já iniciados mantêm as próprias escolhas.",
-  "externalAgents.session.none":
-    "{name} ainda não informou os ajustes; aparecem aqui após o primeiro turno.",
-  "externalAgents.session.failed": "Isso não mudou. Tente em instantes.",
-  "externalAgents.noAskMode.title": "Mudar para {mode}?",
-  "externalAgents.noAskMode.body":
-    "Neste modo {name} edita arquivos e roda comandos sem perguntar ao b4dRoBot, então as regras de permissão e cartões não o param mais. Comandos e edições continuam no log de auditoria.",
-  "externalAgents.noAskMode.sandbox":
-    "Ainda roda no isolamento do b4dRoBot: só escreve nas pastas permitidas e só acessa os sites permitidos.",
-  "externalAgents.noAskMode.windows":
-    "O Windows não tem isolamento: ele trabalha direto nos arquivos e programas deste computador como você, e nada o para.",
-  "externalAgents.noAskMode.undo": "Você pode voltar o modo aqui quando quiser.",
-  "externalAgents.noAskMode.confirm": "Entendo, mudar",
-  "externalAgents.noAskMode.reset":
-    "O modo sem perguntas escolhido antes para {name} precisa ser confirmado de novo; usando o modo padrão. Escolha acima para continuar com ele.",
-  "externalAgents.session.search": "Buscar {count}",
-  "externalAgents.session.customModel": "Outro ID de modelo",
-  "externalAgents.session.customModelHint":
-    "Para um modelo fora da lista, informe o ID; o agente decide se aceita.",
-  "externalAgents.session.customModelApply": "Usar",
-  "externalAgents.session.modelRefused": "{name} não aceita esse ID de modelo; mantém o anterior.",
-  "externalAgents.session.modelRefusedAtStart":
-    "{name} não aceitou o modelo {id} ao iniciar; está usando o padrão dele.",
-  "externalAgents.session.commands": "Comandos próprios",
-  "externalAgents.session.commandsHint": "Comece a mensagem com /nome e {name} executa.",
-  "externalAgents.profile.settings": "Ajustes do agente",
-  "externalAgents.status.login":
-    "{name} precisa que você entre de novo: rode {command} num terminal e verifique de novo.",
-  "externalAgents.status.quota":
-    "A cota ou o plano da conta do {name} acabou: faça upgrade, recarregue ou troque de conta e verifique de novo. Você também pode mudar o modelo no perfil.",
-  "externalAgents.status.loginBadge": "Precisa fazer login",
-  "externalAgents.status.quotaBadge": "Plano limitado",
-  "externalAgents.status.copy": "Copiar comando",
-  "externalAgents.status.profile": "Abrir perfil",
-  "externalAgents.status.check": "Verificar de novo",
-  "externalAgents.errors.launchDenied":
-    'As permissões deste Bot não permitem iniciar um agente externo: "executar comandos" ou "editar arquivos" está em Nunca. Mude nas permissões e tente de novo.',
-  "externalAgents.errors.agentSaid": "{name} disse: {detail}",
-  "externalAgents.panel.botDefaults": "Padrões deste Bot",
-  "externalAgents.panel.thisTopic": "Este tópico",
-  "externalAgents.panel.signIn": "Se não estiver conectado, rode {command} num terminal",
-  "externalAgents.panel.moved":
-    "Modelo, modo, programa e isolamento do {name} ficam na aba Agente.",
-  "externalAgents.session.fastOn": "Ligado",
-  "externalAgents.session.fastOff": "Desligado",
-  "externalAgents.session.modelValue": "Enviado como:",
-  "externalAgents.settings.update": "Atualizar",
-  "externalAgents.unisolated.badge": "Roda sem isolamento",
-  "externalAgents.unisolated.hint":
-    "O Windows não tem isolamento de comandos: roda direto neste computador, protegido só pelas próprias aprovações.",
-  "externalAgents.unisolated.note":
-    "Roda direto neste computador, fora do isolamento do b4dRoBot; você confirma antes do primeiro uso, e ele ainda pergunta no b4dRoBot antes de agir.",
-  "externalAgents.commands.title": "Comandos do {name}",
-  "externalAgents.commands.noMatch": "Nenhum comando do {name} corresponde a “{query}”",
-  "externalAgents.commands.none": "{name} ainda não listou os comandos",
-  "externalAgents.commands.noneHint":
-    "Os comandos dele aparecem aqui após o primeiro turno; você também pode digitar e enviar.",
-  "externalAgents.commands.hint": "Depois digite: {hint}",
-  "externalAgents.commands.more": "mais {count}; continue digitando para filtrar",
-  "externalAgents.receipt.notReported": "Não informado por {name}",
-  "externalAgents.receipt.outputNote":
-    "Saída como {name} informou; os últimos 600 caracteres são mantidos.",
-  "externalAgents.receipt.steps": "{count} etapas",
-  "externalAgents.receipt.steps.one": "{count} etapa",
-  "externalAgents.receipt.tokens": "{count} tokens",
-  "externalAgents.receipt.tokensMissing": "Tokens: não informados por {name}",
-  "externalAgents.receipt.costMissing": "Custo: não informado por {name}",
-  "externalAgents.receipt.sessionCost": "{cost} nesta sessão",
-  "externalAgents.receipt.title": "Informado por {name}",
-  "externalAgents.receipt.time": "Hora",
-  "externalAgents.receipt.stepsLabel": "Etapas",
-  "externalAgents.receipt.commands": "Comandos",
-  "externalAgents.receipt.edits": "Edições de arquivos",
-  "externalAgents.receipt.approvals": "Aprovações",
-  "externalAgents.receipt.approvalsValue":
-    "Pediu {asked} · permitidos {allowed} · negados {denied}",
-  "externalAgents.receipt.tokensLabel": "Tokens",
-  "externalAgents.receipt.tokenInput": "entrada",
-  "externalAgents.receipt.tokenOutput": "saída",
-  "externalAgents.receipt.tokenCachedRead": "leitura de cache",
-  "externalAgents.receipt.tokenCachedWrite": "escrita de cache",
-  "externalAgents.receipt.tokenThought": "raciocínio",
-  "externalAgents.receipt.tokenTotal": "total",
-  "externalAgents.receipt.turnCost": "Custo deste turno",
-  "externalAgents.receipt.sessionCostLabel": "Custo da sessão até agora",
-  "externalAgents.receipt.context": "Contexto usado",
-  "externalAgents.receipt.plan2": "Plano",
-  "externalAgents.receipt.thoughts": "Raciocínio",
-  "externalAgents.receipt.toolOutput": "Saída da etapa",
-  "externalAgents.receipt.locations": "Caminhos envolvidos",
-  "externalAgents.receipt.billing": "Cobrado na sua conta {name}",
-  "externalAgents.receipt.plan": "Plano do {name}",
-  "errors.agent_unavailable":
-    "Este agente externo não pode iniciar agora: o programa, adaptador ou sandbox está indisponível. Veja a aba Agente no painel deste Bot.",
-  "errors.agent_external_request":
-    "Este agente externo não consegue pedir aprovação a cada ação para um contato autorizado. Escolha um Bot comum ou peça ao dono para iniciá-lo no b4dRoBot.",
-  "errors.agent_group_task_required":
-    "Este turno de grupo não tinha tarefa atribuída. Mencione o agente externo no grupo ou peça ao coordenador para dar a ele uma etapa do plano.",
-  "errors.agent_folder_required":
-    "Escolha primeiro uma pasta de trabalho para este tópico; agentes externos só trabalham nas suas pastas.",
-  "errors.agent_login_required":
-    "Este agente externo não está conectado à conta. Rode o comando de login dele em um terminal (com sua conta ou chave de API) e envie de novo.",
-  "errors.agent_unconfirmed":
-    "No Windows, confirme primeiro que ele pode rodar sem isolamento, na aba Agente do painel deste Bot.",
-  "errors.agent_auth_failed":
-    "O login ou credencial do agente externo não vale mais. Rode o comando de login dele em um terminal (como opencode auth login, codex login, claude /login ou agy) e tente de novo.",
-  "errors.agent_quota":
-    "A cota ou o limite do plano da conta do agente externo acabou. Faça upgrade, adicione crédito ou troque de conta e tente de novo.",
-  "errors.agent_rate_limited":
-    "O agente externo está sendo limitado. Tente mais tarde; este turno não será reenviado sozinho.",
-  "errors.agent_model_unavailable":
-    "O agente externo não consegue usar o modelo escolhido agora. Escolha um disponível nos ajustes dele e tente de novo.",
-  "errors.agent_failed":
-    "O agente externo parou de repente. Você pode enviar de novo; se continuar, confira se ele roda em um terminal.",
-  "errors.agent_steer_unsupported":
-    "Agentes externos não aceitam acréscimos no meio do turno; envie de novo quando terminar.",
-  "errors.adapter_network":
-    "O conector não baixou (npm inacessível). Verifique a rede ou configure um proxy em Proxy de rede nos Ajustes e tente de novo.",
-  "errors.adapter_checksum":
-    "O conector baixado falhou na verificação e foi descartado. Tente de novo.",
-  "errors.adapter_archive":
-    "Não foi possível descompactar o conector baixado e ele foi descartado. Tente de novo.",
-  "errors.adapter_unsupported":
-    "O conector deste agente ainda não suporta o sistema ou o chip deste computador.",
-  "externalAgents.startupNotice": "Aviso de inicialização do {agent}: {text}",
-  "channels.title": "Apps de mensagem",
-  "channels.tab.devices": "Celulares e computadores",
-  "channels.tab.messaging": "Apps de mensagem",
-  "channels.lead":
-    "Fale com o RoBot nos apps de mensagem que você já usa. Envie /switch para trocar de Bot, ou escreva um nome, um espaço e a mensagem para falar com um por uma vez. Aprovações e avisos também chegam lá. Este computador precisa estar ligado.",
-  "channels.subtitle":
-    "Fale com o RoBot e outros Bots pelo Telegram, Feishu / Lark, DingTalk, WeCom, Slack e Discord.",
-  "channels.section.platforms": "Apps de mensagem",
-  "channels.section.platformsConnected": "Apps de mensagem · {count} conectados",
-  "channels.platform.telegram": "Telegram",
-  "channels.platform.feishu": "Feishu / Lark",
-  "channels.platform.dingtalk": "DingTalk",
-  "channels.platform.wecom": "WeCom",
-  "channels.platform.slack": "Slack",
-  "channels.platform.discord": "Discord",
-  "channels.tagline.telegram": "Crie um bot no @BotFather e cole o token",
-  "channels.tagline.feishu": "Cole o ID e o segredo do app e siga o guia de permissões",
-  "channels.tagline.dingtalk": "Cole o AppKey e o AppSecret do app",
-  "channels.tagline.wecom": "Bot inteligente: cole o ID e o segredo",
-  "channels.tagline.slack": "Cole dois tokens; o guia cria o app",
-  "channels.tagline.discord": "Cole o token do bot",
-  "channels.status.off": "Não conectado",
-  "channels.status.connecting": "Conectando",
-  "channels.status.connected": "Conectado",
-  "channels.status.error": "Problema de conexão",
-  "channels.status.ownerLabel": "Dono: {owner}",
-  "channels.status.waitingOwner":
-    "Mande uma mensagem ao RoBot no {platform} para se vincular como dono",
-  "channels.connect": "Conectar",
-  "channels.reconnect": "Reconectar",
-  "channels.disconnect": "Desconectar",
-  "channels.remove": "Remover",
-  "channels.removeConfirm":
-    "Remover a conexão com {platform}? Isso esquece credenciais, pessoas autorizadas e mapeamentos de grupo. Suas conversas no b4dRoBot continuam.",
-  "channels.manage": "Gerenciar",
-  "channels.edit": "Editar",
-  "channels.save": "Salvar",
-  "channels.cancel": "Cancelar",
-  "channels.close": "Fechar",
-  "channels.back": "Voltar",
-  "channels.next": "Próximo",
-  "channels.done": "Concluído",
-  "channels.loading": "Carregando apps de mensagem…",
-  "channels.loadFailed": "Não foi possível carregar os ajustes de apps de mensagem.",
-  "channels.connecting": "Verificando credenciais e conectando…",
-  "channels.connectedSuccess": "Conectado ao {platform}!",
-  "channels.connectedNext":
-    'Abra o {platform} e mande um "oi" ao RoBot. Sua primeira mensagem privada gera um código de pareamento — volte aqui e clique em Permitir para virar o dono.',
-  "channels.openProxy": "Verificar ajustes de proxy",
-  "channels.disclosure.title": "Antes de conectar",
-  "channels.disclosure.body":
-    "O que você diz ao RoBot no {platform}, as respostas e as notificações passam pelos servidores da {company}. O b4dRoBot só trata essas mensagens no seu computador. O RoBot não responde enquanto o computador dorme ou está desligado.",
-  "channels.disclosure.accept": "Entendi, continuar",
-  "channels.company.telegram": "Telegram",
-  "channels.company.feishu": "Feishu / Lark (ByteDance)",
-  "channels.company.dingtalk": "DingTalk (Alibaba)",
-  "channels.company.wecom": "WeCom (Tencent)",
-  "channels.company.slack": "Slack",
-  "channels.company.discord": "Discord",
-  "channels.wizard.title": "Conectar {platform}",
-  "channels.wizard.stepOf": "Passo {current} de {total}",
-  "channels.wizard.credentialsTitle": "Cole as credenciais",
-  "channels.wizard.credentialsNote":
-    "As credenciais ficam só no chaveiro deste computador. Nunca vão para logs nem para modelos.",
-  "channels.wizard.telegram.step1Title": "Crie um bot no Telegram",
-  "channels.wizard.telegram.step1Body":
-    "Abra o Telegram, procure @BotFather, envie /newbot e escolha um nome de exibição (como RoBot) e um usuário que termine em bot.",
-  "channels.wizard.telegram.step2Title": "Opcional: ativar tópicos e modo inline",
-  "channels.wizard.telegram.step2Body":
-    "Se quiser tópicos separados por Bot ou sugestões inline com o usuário do seu robô, ative Inline Mode e Topics no @BotFather. O /switch funciona sem eles.",
-  "channels.wizard.feishu.step1Title": "Crie um app interno no Feishu / Lark",
-  "channels.wizard.feishu.step1Body":
-    "Abra a plataforma aberta do Feishu (ou o Lark Developer Console), crie um app corporativo personalizado e ative a capacidade Bot.",
-  "channels.wizard.feishu.step2Title": "Ative conexão persistente e permissões de mensagem",
-  "channels.wizard.feishu.step2Body":
-    "Em Events & Callbacks, escolha conexão persistente e assine im.message.receive_v1. Conceda permissões de ler/enviar mensagens, de enviar e baixar imagens e arquivos e de obter informação básica de usuário (contact:user.base:readonly, para mostrar nomes), e publique uma versão.",
-  "channels.wizard.feishu.step3Title": "Opcional: adicionar um menu ao bot",
-  "channels.wizard.feishu.step3Body":
-    "Em Bot › Custom menu no console, adicione os três itens abaixo com seus Event Keys. Assine o evento de menu (application.bot.menu_v6) em Events & Callbacks e publique nova versão. Sem menu, dá para enviar “switch”, “back to RoBot” ou “commands”.",
-  "channels.wizard.feishu.menuSwitch": "Trocar de Bot",
-  "channels.wizard.feishu.menuPi": "Voltar ao RoBot",
-  "channels.wizard.feishu.menuHelp": "Comandos",
-  "channels.wizard.dingtalk.step1Title": "Crie um app corporativo no DingTalk",
-  "channels.wizard.dingtalk.step1Body":
-    "Abra a plataforma aberta do DingTalk, crie um app interno, adicione a capacidade Bot e selecione o modo Stream.",
-  "channels.wizard.dingtalk.step2Title": "Copie o AppKey e o AppSecret",
-  "channels.wizard.dingtalk.step2Body":
-    "Credentials & Basic Info mostra três valores: AgentId, AppKey e AppSecret. Copie só o AppKey e o AppSecret (Client ID e Client Secret nas páginas novas); o AgentId não é preciso. Depois publique o app.",
-  "channels.wizard.wecom.step1Title": "Crie um bot inteligente no WeCom",
-  "channels.wizard.wecom.step1Body":
-    "Abra o console de administração do WeCom, vá em Smart Bots, crie um bot e ative o modo de conexão persistente.",
-  "channels.wizard.wecom.step2Title": "Copie o Bot ID e o Secret",
-  "channels.wizard.wecom.step2Body":
-    "Copie o Bot ID e o Secret na página de detalhes. Só um computador pode se conectar a um bot por vez.",
-  "channels.wizard.slack.step1Title": "Crie um app do Slack com Socket Mode",
-  "channels.wizard.slack.step1Body":
-    "Abra api.slack.com/apps, crie um app, ative o Socket Mode e gere um App-Level Token (xapp-...) com connections:write.",
-  "channels.wizard.slack.step2Title": "Conceda permissões e instale no workspace",
-  "channels.wizard.slack.step2Body":
-    '① Em OAuth & Permissions › Bot Token Scopes adicione chat:write, im:history, app_mentions:read, files:read, files:write, users:read e commands; ② em Event Subscriptions ligue Enable Events e adicione os eventos message.im e app_mention (sem message.im, DMs não chegam); ③ em App Home marque "Allow users to send Slash commands and messages from the messages tab"; ④ em Slash Commands crie /robot e ligue Interactivity em Interactivity & Shortcuts. O Slack trata mensagens que começam com / como comandos dele, então escolha comandos com /pi. Depois instale o app (reinstale se mudar escopos ou eventos) e copie o Bot User OAuth Token (xoxb-...).',
-  "channels.wizard.discord.step1Title": "Crie um app no Discord Developer Portal",
-  "channels.wizard.discord.step1Body":
-    "Abra discord.com/developers/applications, crie um app, ligue Message Content Intent na página Bot e copie o Bot Token.",
-  "channels.wizard.discord.step2Title": "Convide o bot para seu servidor",
-  "channels.wizard.discord.step2Body":
-    "No OAuth2 URL Generator, selecione bot e applications.commands com permissões de mensagem, e abra o link para adicionar o bot.",
-  "channels.field.telegramToken": "Bot Token",
-  "channels.field.telegramTokenPlaceholder": "ex.: 123456:ABC-DEF...",
-  "channels.field.feishuAppId": "App ID",
-  "channels.field.feishuAppSecret": "App Secret",
-  "channels.field.feishuLark": "Usar o Lark internacional",
-  "channels.field.dingtalkClientId": "AppKey (Client ID)",
-  "channels.field.dingtalkClientSecret": "AppSecret (Client Secret)",
-  "channels.field.wecomBotId": "Bot ID",
-  "channels.field.wecomSecret": "Secret",
-  "channels.field.slackBotToken": "Bot Token (xoxb-)",
-  "channels.field.slackAppToken": "App-Level Token (xapp-)",
-  "channels.field.discordToken": "Bot Token",
-  "channels.failure.credentials_invalid":
-    "O ID ou o segredo está errado. Copie de novo no console da plataforma.",
-  "channels.failure.permission_missing":
-    "Falta uma permissão ao bot. Ative no console como o guia mostra e tente de novo.",
-  "channels.failure.app_not_published":
-    "O app ainda não tem versão publicada. Publique no console da plataforma e tente de novo.",
-  "channels.failure.network_unreachable":
-    "Não foi possível acessar os servidores do {platform}. Verifique a rede ou o proxy.",
-  "channels.failure.rate_limited":
-    "O {platform} está limitando a velocidade de envio. Normaliza sozinho.",
-  "channels.failure.taken_by_other_computer":
-    "Outro computador está conectado a este bot. Só um por vez.",
-  "channels.failure.session_expired": "A sessão expirou. Reconecte para continuar.",
-  "channels.failure.platform_unavailable":
-    "O {platform} está temporariamente indisponível. O b4dRoBot tenta de novo sozinho.",
-  "channels.failure.unsupported": "O adaptador do {platform} ainda não está ativado nesta versão.",
-  "channels.failure.secrets_unavailable":
-    "Não foi possível ler o chaveiro do sistema. Desbloqueie e tente de novo.",
-  "channels.failure.internal": "Algo deu errado na conexão. Tente de novo.",
-  "channels.retry": "Tentar de novo",
-  "channels.pairing.title": "Esperando você",
-  "channels.pairing.section": "Esperando você · {count}",
-  "channels.pairing.hint":
-    "Confira se o código é o mesmo que a pessoa recebeu no {platform} antes de permitir.",
-  "channels.pairing.detail":
-    "Código de pareamento {code} · válido por mais {minutes} minutos. Confira se é o mesmo que a pessoa recebeu.",
-  "channels.pairing.ownerNote":
-    "Pedido de dono · {platform} · todos os Bots e grupos, pode aprovar se permitido",
-  "channels.pairing.authorizedNote": "Pedido de acesso · {platform} · só o RoBot se permitido",
+  "media.switchEdit":
+    "Texto para imagem não aceita anexos de referência. Mude para imagem para imagem no perfil.",
+  "media.steerUnsupported":
+    "A geração de imagem não pode ser redirecionada. Seu rascunho foi mantido; coloque outra geração na fila.",
+  "media.next": "Próxima geração independente",
+  "media.nextHint": "Gera separadamente deste rascunho depois que a geração atual terminar.",
+  "media.imageApi": "API de imagem",
+  "media.imageApi.none": "Geração de imagem desativada",
+  "media.imageApi.openai-images": "Compatível com OpenAI Images",
+  "media.imageApi.google-images": "Compatível com Google Images",
+  "media.imageApi.openrouter-images": "Compatível com OpenRouter Images",
+  "media.imageApi.codex-images": "ChatGPT Images (assinatura)",
+  "media.imageApi.seedream-images": "Volcengine Ark Seedream",
+  "media.imageApi.dashscope-images": "Alibaba Cloud DashScope Images",
+  "media.imageApi.xai-images": "xAI Grok Imagine",
+  "media.imageApi.comfyui-images": "Fluxo ComfyUI",
+  "media.provider.seedream": "Volcengine Ark Seedream",
+  "media.provider.dashscope": "Alibaba Cloud DashScope Images",
+  "media.provider.xai": "xAI Grok Imagine",
+  "media.provider.comfyui": "Fluxos locais do ComfyUI",
+  "media.comfyHint":
+    "Importe um JSON confiável no formato API. As entradas dos nós podem usar {{prompt}}, {{seed}}, {{width}}, {{height}} e {{image}}. Fluxos com {{image}} exigem uma imagem de referência. Remova credenciais do fluxo antes de importar.",
+  "media.xaiEditHint":
+    "Grok Imagine Image 2.0 aceita até 5 imagens de referência. Modelos Imagine antigos editam uma só imagem. Edição com máscara não está disponível.",
 };

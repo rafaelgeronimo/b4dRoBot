@@ -1,6 +1,246 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part03: Partial<Record<TranslationKey, string>> = {
+  "knowledge.account.workspace": "Espaço de trabalho",
+  "knowledge.account.name": "Nome",
+  "knowledge.account.email": "E-mail",
+  "knowledge.account.loading": "Lendo a conta…",
+  "knowledge.account.unavailable": "Não foi possível ler a conta",
+  "knowledge.account.reason.no_bot":
+    "Escolha um Bot abaixo e os dados da sua conta do Notion carregam sozinhos.",
+  "knowledge.account.reason.signin": "Mostrado depois que você entrar no Notion.",
+  "knowledge.account.reason.tool_missing":
+    "Esta conexão do Notion não compartilha dados da conta (espaços de equipe podem não compartilhar); a conexão funciona.",
+  "knowledge.account.reason.denied":
+    "Suas permissões não deixam ler automaticamente; a conexão funciona.",
+  "knowledge.account.reason.failed": "O Notion não respondeu desta vez. Tente mais tarde.",
+  "knowledge.account.reason.unreadable": "A resposta do Notion não trouxe dados da conta.",
+  "knowledge.empty.addObsidian": "Adicionar um cofre do Obsidian",
+  "knowledge.empty.addFolder": "Adicionar uma pasta local de documentos",
+  "knowledge.empty.addNotion": "Conectar o Notion",
+  "knowledge.detected": "Cofres do Obsidian encontrados neste computador",
+  "knowledge.detected.note":
+    "Lidos da lista de cofres do Obsidian; só o caminho da pasta é adicionado, nunca suas notas.",
+  "knowledge.installed": "Instalado",
+  "knowledge.add": "Adicionar",
+  "knowledge.add.notion": "Notion",
+  "knowledge.add.notionHint":
+    "Entre com o Notion; somente leitura por padrão, a edição pode ser ligada nos detalhes",
+  "knowledge.add.obsidian": "Cofre do Obsidian",
+  "knowledge.add.obsidianHint":
+    "Escolha a pasta do cofre; somente leitura por padrão, a edição pode ser ligada nos detalhes",
+  "knowledge.add.folder": "Pasta local de documentos",
+  "knowledge.add.folderHint":
+    "Lê PDF, Word, TXT e Markdown; somente leitura por padrão, edição de Markdown pode ser ligada nos detalhes",
+  "knowledge.add.dialogTitle.obsidian": "Adicionar cofre do Obsidian",
+  "knowledge.add.dialogTitle.folder": "Adicionar pasta local",
+  "knowledge.add.dialogTitle.notion": "Conectar o Notion",
+  "knowledge.add.pickBots": "Quem pode usar",
+  "knowledge.add.pickBotsNote":
+    "Seu Bot principal vem selecionado. Escolha quem pode usar a nova fonte. Se a pasta já foi adicionada, o b4dRoBot abre os detalhes para revisar o acesso.",
+  "knowledge.add.alreadyAdded":
+    "Esta pasta já está em Conhecimento. Os Bots e grupos com acesso aparecem abaixo.",
+  "knowledge.add.confirmFolder": "Escolher pasta e adicionar",
+  "knowledge.add.confirmDetected": "Adicionar cofre",
+  "knowledge.add.confirmNotion": "Conectar o Notion",
+  "knowledge.picking": "Escolha a pasta na janela…",
+  "knowledge.origin": "Origem",
+  "knowledge.reselectFolder": "Escolher a pasta de novo",
+  "knowledge.vaultChangedTitle": "A pasta foi movida ou mudada por sincronização",
+  "knowledge.vaultChangedNote":
+    "A pasta pode ter sido movida, restaurada pela nuvem ou adicionada numa versão antiga. Escolha de novo e confirme quem pode acessar e editar.",
+  "knowledge.summary.scanning": "Analisando documentos da pasta…",
+  "knowledge.summary.allSupported":
+    "{supported} documentos reconhecidos (Markdown / TXT / PDF / Word)",
+  "knowledge.summary.withUnsupported":
+    "{supported} documentos reconhecidos; {unsupported} arquivos sem suporte pulados",
+  "knowledge.summary.empty": "Nenhum documento nesta pasta ainda (aceita Markdown, TXT, PDF, Word)",
+  "knowledge.summary.truncated": "A análise está incompleta. Pode haver mais arquivos.",
+  "knowledge.summary.unexamined": "{count} arquivos ainda a verificar",
+  "knowledge.summary.scannedPdf": "{count} PDF(s) só de imagem sem texto pesquisável",
+  "knowledge.summary.skippedLarge": "{count} arquivo(s) grandes demais pulados",
+  "knowledge.summary.skippedUnreadable": "{count} arquivo(s) ou pasta(s) ilegíveis pulados",
+  "knowledge.summary.timeout":
+    "Esta pasta está respondendo devagar; tente analisar de novo em instantes.",
+  "knowledge.summary.failed": "Não foi possível analisar os documentos desta pasta",
+  "knowledge.summary.denied":
+    "As permissões de leitura bloquearam a análise. Confira as do Bot atribuído e tente de novo.",
+  "knowledge.advancedNote": "Ver detalhes técnicos, como o caminho da pasta",
+  "knowledge.advancedPath": "Caminho da pasta",
+  "knowledge.assignPromptTitle": "Escolha um Bot para começar",
+  "knowledge.assignPromptNote":
+    "Nenhum Bot acessa esta biblioteca ainda. Clique em um abaixo para dar acesso.",
+  "knowledge.notionNote":
+    "Abre o navegador para entrar no Notion. As páginas lidas seguem o que você conceder ao b4dRoBot no Notion; só os Bots atribuídos abaixo consultam esta fonte.",
+  "knowledge.notionConnect": "Entrar no Notion",
+  "knowledge.notionConnectorMissing":
+    "A conexão do Notion desta biblioteca sumiu. Reconecte abaixo para restaurar sem perder as atribuições de Bots.",
+  "knowledge.notionReconnect": "Reconectar o Notion",
+  "knowledge.notionReauthPages": "Autorizar páginas do Notion de novo",
+  "knowledge.removed": "“{name}” desconectada",
+  "knowledge.kind.obsidian": "Cofre do Obsidian",
+  "knowledge.kind.folder": "Pasta local de documentos",
+  "knowledge.kind.notion": "Notion",
+  "knowledge.origin.obsidian": "Pasta: {path}",
+  "knowledge.origin.folder": "Pasta: {path}",
+  "knowledge.origin.notion": "Conexão do Notion",
+  "knowledge.lastUsed": "Último uso: {time}",
+  "knowledge.neverUsed": "Ainda não usado",
+  "knowledge.remove": "Desconectar",
+  "knowledge.removeNote":
+    "Remove só o registro; seus arquivos e páginas do Notion não são tocados.",
+  "knowledge.removeConfirm": "Desconectar “{name}”?",
+  "knowledge.readOnlyNote":
+    "Bibliotecas novas são somente leitura. Ative edições em Permissões de leitura e escrita nos detalhes.",
+  "knowledge.permissions": "Permissões de leitura e escrita",
+  "knowledge.writable": "Bots podem editar esta biblioteca",
+  "knowledge.writableNote":
+    "Em edições pelo Conhecimento, o b4dRoBot mostra as mudanças e pede confirmação toda vez.",
+  "knowledge.writableNote.local":
+    "Vale só para notas Markdown (.md) (PDF, Word e TXT ficam somente leitura). Antes de salvar, o b4dRoBot mostra o que muda e pede confirmação.",
+  "knowledge.writableConfirmTitle": "Permitir que os Bots editem esta biblioteca do Notion?",
+  "knowledge.writableConfirmNote":
+    "Os Bots podem {actions}. O b4dRoBot mostra as mudanças e pede confirmação em cada ação.",
+  "knowledge.writableConfirmAction": "Ativar edição",
+  "knowledge.notionWriteToolsMissing": "Algumas ações do Notion ainda precisam da sua confirmação.",
+  "knowledge.notionWriteToolsEnable": "Ativar permissões de escrita agora",
+  "knowledge.notionWriteToolsUnavailable":
+    "Esta conexão do Notion não oferece estas ações: {actions}.",
+  "knowledge.notionAction.create": "criar páginas",
+  "knowledge.notionAction.update": "atualizar páginas",
+  "knowledge.notionAction.delete": "apagar páginas",
+  "knowledge.notionReadUnavailable":
+    "A leitura de páginas está indisponível. O b4dRoBot precisa ler a página do Notion antes de mostrar as mudanças.",
+  "knowledge.notionEnableRead": "Ativar leitura de páginas",
+  "knowledge.notionAuthFailed": "O login no Notion não terminou. Tente de novo.",
+  "knowledge.notionReauthFailed":
+    "A autorização de páginas do Notion não terminou. Seu login continua valendo.",
+  "knowledge.notionReadOnlyBlocked":
+    "Esta conexão do Notion está em somente leitura, então a política bloqueia edições. Mude para Perguntar antes de escrever.",
+  "knowledge.notionSwitchToAskWrites": "Mudar para perguntar antes de escrever",
+  "knowledge.repointSuccess": "Pasta reconectada. Você pode abrir ou tentar de novo.",
+  "knowledge.repointConflict": "Esta pasta já é usada por “{name}”. Escolha outra.",
+  "knowledge.repointConfirmTitle": "Usar esta pasta para “{name}”?",
+  "knowledge.repointRecipients": "Acesso à pasta escolhida: {recipients}",
+  "knowledge.repointAllRecipients": "todos os Bots e grupos, inclusive os restaurados do arquivo",
+  "knowledge.repointGroupRecipient": "{name} (grupo)",
+  "knowledge.repointArchivedRecipient": "{name} (arquivado, o acesso volta ao restaurar)",
+  "knowledge.repointUnknownRecipient.bot": "Bot não reconhecido",
+  "knowledge.repointUnknownRecipient.group": "grupo não reconhecido",
+  "knowledge.repointUnknownAssignmentsKept":
+    "Confirmar também mantém as atribuições não reconhecidas.",
+  "knowledge.repointNoRecipients": "nenhum Bot ou grupo atribuído",
+  "knowledge.repointWritable":
+    "Os Bots atribuídos também podem editar notas Markdown desta pasta. O b4dRoBot pede confirmação em cada edição.",
+  "knowledge.repointReadOnly": "Os Bots atribuídos podem ler esta pasta.",
+  "knowledge.repointConfirmAction": "Confirmar pasta",
+  "knowledge.openKnowledge": "Abrir detalhes da biblioteca",
+  "knowledge.notionWriteRecovery": "Veja as ações disponíveis e o acesso às páginas nos detalhes.",
+  "knowledge.error.repoint_stale":
+    "A pasta ou o acesso mudou, ou a confirmação expirou. Escolha a pasta de novo.",
+  "knowledge.error.notion_write_consent_changed":
+    "A conexão do Notion ou as ações mudaram. Revise e confirme de novo.",
+  "knowledge.error.picker_unavailable":
+    "A janela de pastas não está disponível agora. Abra a janela do b4dRoBot e tente de novo.",
+  "knowledge.error.busy": "Outra fonte ainda está sendo tratada; tente em instantes.",
+  "knowledge.error.vault_not_detected":
+    "Esse cofre não está mais na lista do Obsidian. Busque de novo ou escolha a pasta.",
+  "knowledge.error.vault_missing": "Essa pasta sumiu ou está ilegível. Escolha de novo.",
+  "knowledge.error.vault_not_directory":
+    "Isso não é uma pasta. Escolha a pasta com seus documentos.",
+  "knowledge.error.vault_changed":
+    "A pasta da fonte mudou. Escolha de novo nos detalhes da biblioteca.",
+  "knowledge.error.vault_invalid": "Esse local não é uma pasta local válida. Escolha de novo.",
+  "knowledge.error.vault_unreadable":
+    "O b4dRoBot não tem permissão para ler essa pasta. Confira o acesso a arquivos no sistema e tente de novo.",
+  "knowledge.error.source_missing": "Essa fonte não existe mais; a lista foi atualizada.",
+  "knowledge.error.connector_missing": "A conexão desta fonte sumiu. Adicione de novo.",
+  "knowledge.error.notion_search_tool_missing":
+    "Esta conexão do Notion não tem ferramenta de busca utilizável.",
+  "knowledge.error.notion_read_tool_missing":
+    "Esta conexão do Notion não tem ferramenta de leitura utilizável.",
+  "knowledge.error.notion_query_empty": "Digite algo para buscar.",
+  "knowledge.error.notion_ref_empty": "Escolha uma página para ler.",
+  "knowledge.error.notion_read_only":
+    "Esta conexão do Notion está em somente leitura. Mude antes para Perguntar antes de escrever.",
+  "knowledge.error.notion_write_tools_missing":
+    "A conexão atual do Notion não oferece ações de edição. Veja o estado nos detalhes da biblioteca.",
+  "knowledge.openNote": "Abrir origem",
+  "knowledge.openingNote": "Abrindo…",
+  "knowledge.revealed.obsidian_unavailable":
+    "O Obsidian não foi encontrado; mostrei o arquivo no gerenciador de arquivos.",
+  "knowledge.revealed.duplicate_vault":
+    "Vários cofres do Obsidian têm este nome; mostrei o arquivo exato no gerenciador de arquivos.",
+  "knowledge.revealed.not_in_obsidian":
+    "Esta pasta não está na lista de cofres do Obsidian; mostrei o arquivo no gerenciador.",
+  "knowledge.revealed.document_file": "Documento mostrado no gerenciador de arquivos.",
+  "knowledge.error.reference_invalid":
+    "Esta referência não está na resposta, ou não é um link de conhecimento que abre.",
+  "knowledge.error.reference_ambiguous":
+    "Esta referência antiga pode apontar para mais de um cofre ou arquivo. Peça ao Bot para citar o arquivo de novo.",
+  "knowledge.error.reference_missing": "Resposta não encontrada; pode ter sido apagada.",
+  "knowledge.error.reference_changed": "A fonte ou a referência mudou. Atualize e clique de novo.",
+  "knowledge.error.reference_reselect":
+    "Esta fonte foi adicionada numa versão antiga. Escolha a pasta de novo em Conexões → Conhecimento e abra.",
+  "knowledge.error.reference_unsupported":
+    "Esta referência não pode ser aberta neste computador agora.",
+  "knowledge.error.reference_denied":
+    "Suas permissões de arquivo negam esta fonte, e clicar não passa por cima de uma negativa de leitura.",
+  "knowledge.error.reference_unknown":
+    "Foi entregue ao sistema para abrir, mas não dá para confirmar se abriu. Confira antes de clicar de novo.",
+  "connections.subtitle":
+    "Apps, servidores MCP e habilidades que seus Bots podem usar, tudo neste computador.",
+  "connections.fromPackage": "Pacote de plugin",
+  "connections.add": "Adicionar",
+  "connections.add.bringOver": "Trazer de outras ferramentas de IA",
+  "connections.add.mcp": "Adicionar MCP",
+  "connections.add.mcpHint": "Cole uma URL, comando ou configuração MCP",
+  "connections.add.plugin": "Importar um pacote de app de uma pasta",
+  "connections.add.pluginHint": "Escolha uma pasta ou zip",
+  "connections.add.linkHint": "Cole um repositório do GitHub ou link de zip",
+  "connections.add.skill": "Escrever uma habilidade",
+  "connections.add.skillHint": "Escreva os passos e escolha quem usa",
+  "connections.tab.apps": "Apps",
+  "connections.tab.plugins": "Plugins",
+  "connections.tab.mcp": "MCP",
+  "connections.tab.skills": "Habilidades",
+  "connections.tab.knowledge": "Conhecimento",
+  "connections.kind.apps": "apps",
+  "connections.kind.plugins": "plugins",
+  "connections.kind.mcp": "servidores MCP",
+  "connections.kind.skills": "habilidades",
+  "connections.tokens.title": "Tokens de acesso",
+  "connections.tokens.elsewhere.before": " Contas de sites ficam em",
+  "connections.tokens.passwords": "Ajustes › Permissões › Contas salvas",
+  "connections.tokens.elsewhere.middle": "; chaves de modelo ficam em",
+  "connections.tokens.models": "Ajustes › Modelos e chaves de API",
+  "connections.tokens.elsewhere.after": ".",
+  "connections.tokens.missing": "{connection} ainda precisa de {name} para funcionar",
+  "connections.tokens.fill": "Adicionar",
+  "connections.tokens.usedBy": "usado por {connection}",
+  "connections.tokens.from": "trazido de {tool}",
+  "connections.tokens.typed": "informado ao conectar",
+  "connections.tokens.follows": "Igual a {connection}",
+  "connections.tokens.replaceNote":
+    "Salvar reconecta {connection} com o novo valor. Quem pode usar este token segue {connection}.",
+  "connections.tokens.done": "Concluído",
+  "connections.appsFoot": "Os dados de agenda e contatos ficam neste computador.",
+  "connections.bringBar": "Ainda em {tools}, não trazido: {kind} ({count})",
+  "connections.bringAction": "Trazer",
+  "connections.empty.skills": "Habilidades criadas em outras ferramentas de IA podem vir junto",
+  "connections.empty.mcp": "Servidores MCP configurados em outras ferramentas podem vir junto",
+  "connections.empty.plugins": "Plugins instalados em outras ferramentas podem vir junto",
+  "connections.empty.body":
+    "O b4dRoBot vai olhar Claude Code, Codex, Cursor, pi e OpenCode neste computador. Ele lê só nomes e ajustes, nunca altera os arquivos deles e não envia nada.",
+  "connections.empty.look": "Ver o que há",
+  "connections.empty.writeSkill": "Escrever você mesmo",
+  "connections.empty.addMcp": "Adicionar você mesmo",
+  "connections.empty.importPlugin": "Importar você mesmo",
+  "connections.empty.nothing": "Nada para trazer. Você pode escrever ou adicionar um.",
+  "connections.looking": "Procurando…",
+  "connections.action.connect": "Conectar",
+  "connections.action.addKey": "Adicionar chave",
+  "connections.action.give": "Dar a um Bot",
   "connections.action.check": "Ver problema",
   "connections.faces.more": "mais {count}",
   "connections.faces.label": "Podem usar: {names}",
@@ -482,6 +722,7 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "execution.auditPause": "Execução do plano pausada; etapas incompletas mantidas",
   "execution.auditContinuationLimited": "Continuação automática parou depois de {used} rodadas",
   "execution.auditTask": "Status da subtarefa mudou",
+  "personalTodos.list": "Lista",
   "personalTodos.calendar": "Agenda",
   "personalTodos.previous": "Mês anterior",
   "personalTodos.next": "Próximo mês",
@@ -739,243 +980,6 @@ export const part03: Partial<Record<TranslationKey, string>> = {
     "O projeto e a pasta de recuperação estão em discos diferentes, então não dá para restaurar com segurança.",
   "errors.checkpoint_automatic_only":
     "O checkpoint automático de arquivos ainda não está disponível para esta execução.",
+  "managed.resources": "Espaços de trabalho e checkpoints",
   "managed.title": "Espaços separados",
-  "managed.detached": "Sem branch",
-  "managed.reviewAction": "Revisar",
-  "managed.moreFiles": "Carregar mais arquivos",
-  "managed.file.modified": "Modificado",
-  "managed.file.added": "Adicionado",
-  "managed.file.deleted": "Apagado",
-  "managed.view": "Ver alterações",
-  "managed.noChanges": "Nenhuma mudança sem commit",
-  "managed.confirm": "Confirmar",
-  "managed.cancel": "Cancelar",
-  "managed.refresh": "Atualizar",
-  "managed.more": "Carregar mais",
-  "managed.loading": "Carregando…",
-  "managed.state.ready": "Pronto",
-  "managed.state.removed": "Removido",
-  "checkpoint.title": "Checkpoints de arquivos",
-  "checkpoint.empty": "Nenhum checkpoint de arquivo ainda.",
-  "checkpoint.create": "Manter o checkpoint desta execução",
-  "checkpoint.otherRoot": "Este arquivo está em outra pasta. Selecione aquela pasta antes.",
-  "checkpoint.chooseRoot":
-    "Escolha uma pasta para reverter as mudanças deste turno (restaure cada pasta separadamente)",
-  "checkpoint.restore": "Reverter arquivos selecionados",
-  "checkpoint.confirmHint":
-    "Reverte só quando os arquivos atuais ainda batem com o conteúdo final da execução. Os originais ficam numa pasta de recuperação. Comandos, estado do Git e efeitos externos não são desfeitos.",
-  "checkpoint.coverage":
-    "Mudanças por comandos, registros antigos e arquivos sem snapshot completo são só visualização.",
-  "checkpoint.select": "Selecionar arquivos restauráveis",
-  "checkpoint.details": "Ver arquivos",
-  "checkpoint.partial": "Restaurável em parte",
-  "checkpoint.available": "Restaurável",
-  "checkpoint.expired": "Expirado",
-  "checkpoint.done": "Revertido",
-  "checkpoint.conflict": "Alguns arquivos não foram restaurados",
-  "checkpoint.interrupted": "Interrompido; veja o diário de recuperação",
-  "checkpoint.recover": "Ver diário de recuperação",
-  "checkpoint.resume": "Retomar reversão incompleta",
-  "checkpoint.operations": "Histórico de reversões",
-  "checkpoint.recoveryPath": "Arquivos originais guardados em",
-  "docker.title": "Docker local",
-  "docker.disabled": "Desligado",
-  "docker.risk":
-    "Alto privilégio: o Docker pode montar pastas do computador, ler e escrever fora do espaço de trabalho e usar redes fora da lista de domínios. Desligado por padrão.",
-  "docker.mac":
-    "Só o socket local escolhido é aberto para este comando em primeiro plano. Exige aprovação toda vez, mesmo com aprovação automática.",
-  "docker.linux":
-    "O cliente Docker roda direto por um canal dedicado, sem isolamento, sem abrir todos os sockets Unix nem executar um shell no computador. Exige aprovação toda vez. O Docker Engine usa o socket do sistema; endpoints rootless personalizados ainda não são suportados.",
-  "docker.windows":
-    "Atenção: comandos Docker não são isolados. Exigem aprovação toda vez, mesmo com aprovação automática; Nunca continua negando.",
-  "docker.lifecycle":
-    "Só um comando docker em primeiro plano com argumentos literais é suportado. Desligar o acesso bloqueia comandos futuros; não para contêineres existentes nem remove volumes.",
-  "docker.confirm":
-    "Entendo que o Docker pode ultrapassar os limites de isolamento do espaço de trabalho e da rede.",
-  "docker.enable": "Confirmar e ativar",
-  "facts.value.docker_access":
-    "O Docker acessa arquivos e redes do computador fora do espaço de trabalho; revogar não para contêineres nem remove volumes",
-  "facts.value.docker_unisolated":
-    "Este cliente Docker não é isolado; o canal dedicado roda o Docker direto, não um shell do computador",
-  "ssh.refresh": "Atualizar",
-  "ssh.status.ready": "Pronto",
-  "conversationImport.title": "Importar de outra IA",
-  "conversationImport.chooseSource":
-    "Escolha uma origem. A prévia e a importação rodam neste computador. Se ligar a destilação de memórias, o modelo mostrado na estimativa processa as conversas escolhidas.",
-  "conversationImport.sources": "Origens de importação",
-  "conversationImport.group.consumer": "Chats de IA populares",
-  "conversationImport.group.coding": "Ferramentas de código locais",
-  "conversationImport.group.codingSummary": "Claude Code, Codex, Cursor, OpenCode, Antigravity",
-  "conversationImport.source.chatgpt": "ChatGPT",
-  "conversationImport.source.claude": "Claude",
-  "conversationImport.source.claude-code": "Claude Code",
-  "conversationImport.source.codex": "Codex",
-  "conversationImport.source.cursor": "Cursor",
-  "conversationImport.source.opencode": "OpenCode",
-  "conversationImport.source.antigravity": "Antigravity",
-  "conversationImport.source.gemini": "Gemini",
-  "conversationImport.source.fixture": "Dados de teste",
-  "conversationImport.sourceNote.chatgpt":
-    "Conversas (.zip ou .json). ZIPs também podem ter memórias e instruções personalizadas.",
-  "conversationImport.sourceNote.claude":
-    "Conversas (.zip ou .json). ZIPs também podem ter projetos e memórias.",
-  "conversationImport.sourceNote.claude-code":
-    "Este computador · Conversas, memória, notas de projeto",
-  "conversationImport.sourceNote.codex": "Este computador · Conversas, memória, notas de projeto",
-  "conversationImport.sourceNote.cursor": "Este computador · Conversas e regras de projeto",
-  "conversationImport.sourceNote.opencode": "Este computador · Conversas, notas de projeto",
-  "conversationImport.sourceNote.antigravity": "Este computador · Conversas, notas de projeto",
-  "conversationImport.sourceNote.gemini": "Google Takeout (.zip ou .json) · Conversas",
-  "conversationImport.exportGuide.title": "Como exportar do {source}",
-  "conversationImport.exportGuide.chatgpt":
-    "1. Abra o ChatGPT na web → clique no seu perfil → Settings → Data controls → Export data.\n2. Baixe o .zip do e-mail (se o Safari descompactou, escolha o conversations.json direto; se a exportação veio em partes numeradas como conversations-000.json, importe uma de cada vez).",
-  "conversationImport.exportGuide.claude":
-    "1. Abra o Claude na web → clique no seu perfil → Settings → Privacy → Export data.\n2. Baixe o .zip do e-mail (se o Safari descompactou, escolha o conversations.json direto).",
-  "conversationImport.exportGuide.gemini":
-    "1. Abra o Google Takeout → clique em “Desmarcar tudo”, marque só “Minha atividade” → clique em “Todos os dados de atividade incluídos” e deixe só “Apps do Gemini”.\n2. Clique em “Vários formatos”, mude a atividade de HTML para JSON, depois crie e baixe a exportação.\n3. Escolha abaixo o .zip baixado ou o .json extraído.",
-  "conversationImport.exportGuide.openLink.chatgpt": "Abrir ChatGPT",
-  "conversationImport.exportGuide.openLink.claude": "Abrir Claude",
-  "conversationImport.exportGuide.openLink.gemini": "Abrir Google Takeout",
-  "conversationImport.exportGuide.openLinkError":
-    "Não foi possível abrir o navegador. Confira o navegador padrão e tente de novo.",
-  "conversationImport.localHintPlain":
-    "Clique em “Listar conversas” para escolher conversas, memórias ou notas de projeto do {source}, ou escolha um arquivo local.",
-  "conversationImport.localHintAdvancedToggle": "Avançado: locais comuns dos arquivos",
-  "conversationImport.exportFilter": "Arquivos exportados (ZIP, JSON)",
-  "conversationImport.pickExport": "Escolher arquivo exportado…",
-  "conversationImport.pickLocal": "Escolher arquivo local…",
-  "conversationImport.listConversations": "Listar conversas",
-  "conversationImport.listTitle": "Conversas do {source}",
-  "conversationImport.listIntro":
-    "Selecione conversas para importar (até {max}), ou inclua memória e regras de projeto.",
-  "conversationImport.listIntroMemoryOnly":
-    "Selecione conversas para importar (até {max}), ou inclua memória.",
-  "conversationImport.listIntroRulesOnly":
-    "Selecione conversas para importar (até {max}), ou inclua regras de projeto.",
-  "conversationImport.listIntroChatsOnly": "Selecione conversas para importar (até {max}).",
-  "conversationImport.listClaudePrivacy":
-    "Para listar conversas do Claude Code, o b4dRoBot lê o início dos arquivos neste computador. Procura a pasta de trabalho e usa uma linha das suas mensagens como título quando houver. A prévia lê as conversas selecionadas.",
-  "conversationImport.listSearch": "Buscar títulos ou projetos…",
-  "conversationImport.listEmpty": "Nenhuma conversa encontrada.",
-  "conversationImport.listNoMatch": "Nenhuma conversa correspondente.",
-  "conversationImport.listCount": "{total} conversas · {selected} / {max} selecionadas",
-  "conversationImport.listClear": "Limpar seleção",
-  "conversationImport.listInProgress": "Em andamento",
-  "conversationImport.listMore": "Carregar mais",
-  "conversationImport.listBack": "Voltar",
-  "conversationImport.listNext": "Pré-visualizar importação",
-  "conversationImport.includeLocalMemory": "Incluir memória do {source}",
-  "conversationImport.includeLocalMemoryNote":
-    "Revise o destino de cada item antes de importar (Sobre você, um projeto ou um Bot)",
-  "conversationImport.includeProjectRules": "Incluir regras de projeto",
-  "conversationImport.includeProjectRulesNote":
-    "Procura notas de projeto nas pastas de trabalho e mostra o que será escrito antes de importar",
-  "conversationImport.cannotExport.no_load_session":
-    "Este agente não exporta o conteúdo das conversas",
-  "conversationImport.cannotExport.agent_unavailable":
-    "O CLI do {source} não foi encontrado, então o conteúdo não pode ser exportado agora (você ainda importa regras de projeto ou escolhe um arquivo).",
-  "conversationImport.cannotExport.agent_unconfirmed":
-    "Confirme a execução do {source} nos ajustes de Agentes externos antes de exportar o conteúdo.",
-  "conversationImport.cannotExport.unsupported":
-    "Exportar conversas do {source} não é suportado neste dispositivo.",
-  "conversationImport.pickHint.claude-code":
-    "Clique em “Listar conversas” para escolher sessões, memória e CLAUDE.md, ou escolha uma sessão em {path}, o CLAUDE.md de um projeto ou {notes}.",
-  "conversationImport.pickHint.codex":
-    "Clique em “Listar conversas” para escolher sessões, memória e AGENTS.md, ou escolha uma sessão em {path}, ou o AGENTS.md de um projeto.",
-  "conversationImport.pickHint.cursor":
-    "Clique em “Listar conversas” para escolher chats e regras, ou escolha uma transcrição em {path}, o .cursorrules de um projeto ou {rule}.",
-  "conversationImport.pickHint.opencode":
-    "Clique em “Listar conversas” para escolher sessões do OpenCode e regras de projeto, ou escolha {path} ou o AGENTS.md de um projeto.",
-  "conversationImport.pickHint.antigravity":
-    "Clique em “Listar conversas” para escolher sessões do Antigravity e regras de projeto, ou escolha o GEMINI.md de um projeto.",
-  "conversationImport.preview": "Prévia da importação",
-  "conversationImport.topicSource": "Importado do {source}",
-  "conversationImport.importedTopic": "Conversa importada",
-  "conversationImport.emptyTopic": "Não há mensagens neste tópico importado.",
-  "conversationImport.dateRange": "{from} até {through}",
-  "conversationImport.sourceExport": "Exportação de dados do {source}",
-  "conversationImport.sourceLocal": "{source} · este computador",
-  "conversationImport.readLocally": "Prévia gerada neste computador",
-  "conversationImport.tab.projects": "Projetos",
-  "conversationImport.tab.memories": "Memórias",
-  "conversationImport.tab.chats": "Conversas",
-  "conversationImport.tab.role": "Papel",
-  "conversationImport.projectsHint": "Cada projeto ganha uma pasta de trabalho e um Bot",
-  "conversationImport.projectChats": "{count} conversas",
-  "conversationImport.projectKnowledge": "Arquivos de conhecimento: {count}",
-  "conversationImport.unnamedProject": "Projeto do ChatGPT {n}",
-  "conversationImport.unnamedProjectOther": "Projeto sem nome {n}",
-  "conversationImport.longMessages":
-    "{count} mensagens longas mantêm o começo no tópico; o texto completo é salvo como anexo.",
-  "conversationImport.folderHomeNote": "Nenhuma pasta nova e nenhuma nota de projeto escrita",
-  "conversationImport.agentsNeedsFolder": "Escolha uma pasta de trabalho para salvar as notas",
-  "conversationImport.history.title": "Importações anteriores",
-  "conversationImport.history.hint": "Importações concluídas podem ser desfeitas aqui",
-  "conversationImport.history.label": "{source} · {date}",
-  "conversationImport.history.files": "Notas de projeto: {count}",
-  "conversationImport.history.undo": "Desfazer",
-  "conversationImport.history.more": "Carregar mais",
-  "conversationImport.undoConfirm.title": "Desfazer importação?",
-  "conversationImport.undoConfirm.intro": "Isto vai desfazer o lote importado do {source}.",
-  "conversationImport.undoConfirm.chats":
-    "Remover {messages} mensagens importadas e anexos, e apagar tópicos importados que nunca foram continuados",
-  "conversationImport.undoConfirm.continued":
-    "Tópicos continuados mantêm as mensagens enviadas depois da importação.",
-  "conversationImport.undoConfirm.memories": "Remover memórias importadas ({count})",
-  "conversationImport.undoConfirm.notes":
-    "Remover notas importadas de {count} arquivos de notas (AGENTS.md), mantendo os que você editou",
-  "conversationImport.undoConfirm.folders":
-    "Remover as {count} pastas criadas por esta importação que ainda estiverem vazias",
-  "conversationImport.undoConfirm.role": "Restaurar o papel anterior do Bot",
-  "conversationImport.includeProject": "Importar o projeto “{name}”",
-  "conversationImport.projectBot": "Bot de “{name}”",
-  "conversationImport.into": "Para dentro de",
-  "conversationImport.to": "Para",
-  "conversationImport.folderMenu": "Escolher pasta de trabalho",
-  "conversationImport.folderNew": "Nova {path}",
-  "conversationImport.folderCreate": "Criada ao importar",
-  "conversationImport.folderExists": "Esta pasta já existe",
-  "conversationImport.folderSource": "Pasta do próprio projeto",
-  "conversationImport.folderUsed": "Pastas de trabalho em uso",
-  "conversationImport.folderPick": "Escolher outra pasta…",
-  "conversationImport.agentsNew": "Novas notas de projeto (AGENTS.md)",
-  "conversationImport.agentsAppend": "Adicionar {count} linhas às notas de projeto (AGENTS.md)",
-  "conversationImport.agentsUnchanged":
-    "Já está nas notas de projeto (AGENTS.md), nada a adicionar",
-  "conversationImport.agentsChecking": "Preparando notas de projeto…",
-  "conversationImport.agentsFailed": "Não foi possível preparar notas aqui; tente outra pasta",
-  "conversationImport.agentsConfirmed": "Confirmado, escrito ao importar",
-  "conversationImport.viewContent": "Ver",
-  "conversationImport.viewChanges": "Ver alterações",
-  "conversationImport.hideDiff": "Ocultar",
-  "conversationImport.create.folder": "pasta nova, criada também",
-  "conversationImport.create.file": "arquivo novo",
-  "conversationImport.confirmWrite": "Está certo, pode escrever",
-  "conversationImport.writeLogged": "A escrita é registrada no log de atividade",
-  "conversationImport.prefTitle": "Preferências e hábitos",
-  "conversationImport.layerSummary":
-    "Sempre ativas {resident} (vão em toda conversa) · Referência {reference} (usadas quando a conversa toca no assunto)",
-  "conversationImport.groupAboutYou": "Sobre você (todo Bot pode usar) · {count}",
-  "conversationImport.groupBot": "Para {name} · {count}",
-  "conversationImport.groupProject": "Projeto · {name} (qualquer Bot nesta pasta) · {count}",
-  "conversationImport.projectsMenu": "Projetos",
-  "conversationImport.projectMemoryNote":
-    "Memória do projeto: qualquer Bot que trabalhe nesta pasta pode usar",
-  "conversationImport.moveGroup": "Mover tudo para",
-  "conversationImport.moveGroupLabel": "Mover toda memória de “{target}” para outro lugar",
-  "conversationImport.groupSpace": "Restam: {resident} · {reference}",
-  "conversationImport.spaceResident": "{entries} sempre ativas",
-  "conversationImport.spaceResidentChars": "{entries} sempre ativas ({chars} caracteres restantes)",
-  "conversationImport.spaceReference": "{entries} de referência",
-  "conversationImport.spaceReferenceChars":
-    "{entries} de referência ({chars} caracteres restantes)",
-  "conversationImport.layerResident": "Sempre ativa",
-  "conversationImport.layerReference": "Referência",
-  "conversationImport.layerSwitch": "Sempre ativa ou referência",
-  "conversationImport.residentNoRoom":
-    "Não cabe na memória sempre ativa: {target} tem {entries} notas e {chars} caracteres restantes. Mova antes outra para referência.",
-  "conversationImport.movedToReference":
-    "Sem espaço em sempre ativas, então será salva como referência",
-  "conversationImport.referenceSkipped":
-    "A memória de referência também está cheia, então esta não será importada",
 };

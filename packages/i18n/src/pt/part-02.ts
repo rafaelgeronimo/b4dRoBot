@@ -1,6 +1,236 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "nativeMenu.minimize": "Minimizar",
+  "nativeMenu.zoom": "Zoom",
+  "nativeMenu.close": "Fechar janela",
+  "nativeMenu.developer": "Desenvolvimento",
+  "nativeMenu.devTools": "Ferramentas do desenvolvedor",
+  "appMenu.close": "Fechar",
+  "appMenu.title": "Perfil e menu do app",
+  "appMenu.profile": "Seu avatar",
+  "appMenu.editAvatar": "Trocar avatar",
+  "appMenu.aboutYou": "Sobre você",
+  "appMenu.uploadAvatar": "Enviar imagem",
+  "appMenu.restoreAvatar": "Restaurar padrão",
+  "appMenu.avatarHint":
+    "PNG, JPEG ou WebP, até 8 MB. Recortada ao centro em quadrado e guardada só neste computador.",
+  "appMenu.avatarError":
+    "Não foi possível processar ou salvar a imagem. Confira se é um PNG, JPEG ou WebP válido dentro do limite.",
+  "appMenu.website": "Site",
+  "appMenu.productName": "b4dRoBot",
+  "appMenu.about": "Sobre o b4dRoBot",
+  "appMenu.feedback": "Relatar um problema",
+  "appMenu.updates": "Procurar atualizações",
+  "appMenu.dependencies": "Dependências de terceiros e licenças · {count}",
+  "appMenu.searchDependencies": "Buscar dependências, versões ou licenças",
+  "appMenu.dependenciesUnavailable": "Este ambiente não fornece um manifesto de dependências.",
+  "appMenu.checking": "Procurando atualizações no site…",
+  "appMenu.updateUnavailable": "Não foi possível procurar atualizações. Tente mais tarde.",
+  "appMenu.update.available": "A versão {version} está disponível.",
+  "appMenu.update.current": "Você está na versão mais recente.",
+  "appMenu.update.not_ready":
+    "O serviço de atualização do site ainda não está pronto. Tente mais tarde.",
+  "appMenu.update.unavailable":
+    "Não foi possível obter informações válidas de atualização. Tente mais tarde.",
+  "appMenu.update.no_download":
+    "Há uma versão nova, mas ainda não há download para este sistema ou arquitetura.",
+  "appMenu.update.noticeLabel": "Atualização do app",
+  "appMenu.update.noticeTitle": "A versão {version} está disponível",
+  "appMenu.update.downloading": "Baixando {version}… {percent}%",
+  "appMenu.update.downloaded": "A nova versão foi baixada e termina de instalar ao reiniciar",
+  "appMenu.update.restartHint":
+    "Reiniciar agora fecha o b4dRoBot e o serviço em segundo plano, instala a atualização e reabre o b4dRoBot. Escolha Depois para instalar na próxima vez que encerrar o b4dRoBot.",
+  "appMenu.update.installing": "Fechando o b4dRoBot para instalar a atualização…",
+  "appMenu.update.error.network":
+    "Não foi possível procurar atualizações. Verifique a conexão e tente de novo.",
+  "appMenu.update.error.download": "A nova versão não terminou de baixar. Tente de novo.",
+  "appMenu.update.error.install":
+    "Não foi possível instalar esta atualização. Tente de novo ou baixe pelo site.",
+  "appMenu.update.reason.off":
+    "Esta versão não procura atualizações. Para atualizar, compile de novo a partir do código.",
+  "appMenu.update.reason.dev":
+    "Versões de desenvolvimento não se atualizam sozinhas. Baixe pelo site.",
+  "appMenu.update.reason.mac_unsigned":
+    "Esta versão não é assinada para atualização pelo app. Baixe a nova versão pelo site.",
+  "appMenu.update.reason.mac_location":
+    "Mova o b4dRoBot para a pasta Aplicativos para atualizar pelo app, ou baixe pelo site.",
+  "appMenu.update.reason.linux_format":
+    "Só o AppImage consegue se atualizar. Baixe a nova versão pelo site.",
+  "appMenu.update.reason.linux_deb":
+    "Baixe o novo .deb pelo site, ou atualize com apt se tiver o repositório do b4dRoBot configurado.",
+  "appMenu.update.update": "Atualizar",
+  "appMenu.update.later": "Depois",
+  "appMenu.update.restart": "Reiniciar agora",
+  "appMenu.update.cancel": "Cancelar download",
+  "appMenu.update.recheck": "Verificar de novo",
+  "appMenu.update.notes": "Novidades",
+  "appMenu.currentVersion": "Versão atual v{version}",
+  "appMenu.manualUpdates":
+    "Depois de iniciar e a cada poucas horas, o b4dRoBot pergunta ao servidor de atualização pela última versão. Só a informação de versão é lida; nenhum dado de identidade ou uso é enviado. Baixar e instalar sempre esperam por você.",
+  "appMenu.download": "Abrir download",
+  "appMenu.diagnostics": "Diagnóstico",
+  "appMenu.feedbackNote":
+    "Abre uma issue pré-preenchida no navegador. Você decide no GitHub se publica.",
+  "appMenu.problem": "O que deu errado",
+  "appMenu.problemHint": "O que você fez, o que esperava e o que aconteceu?",
+  "appMenu.feedbackPrivacy":
+    "Nada é enviado automaticamente. Remova chaves e dados privados antes de publicar. Os logs exportados têm dados ocultados e não contêm texto de conversas nem conteúdo de arquivos.",
+  "appMenu.copyFeedback": "Copiar relato",
+  "appMenu.copied": "Copiado. Nada foi enviado.",
+  "office.render.page": "Página {page}",
+  "office.open": "Aberto",
+  "preview.title": "Pré-visualizar",
+  "preview.zoom": "Zoom",
+  "preview.zoomIn": "Aproximar",
+  "preview.zoomOut": "Afastar",
+  "messages.retry": "Refazer a partir daqui",
+  "messages.retryHint":
+    "Cria um novo tópico e mantém o original intacto. O texto e os anexos selecionados viram um rascunho não enviado. A aprovação automática e as aprovações únicas não são herdadas.",
+  "messages.retryFiles":
+    "Restaurar {count} arquivos para antes desta mensagem. Alterações posteriores nesses arquivos no tópico original serão desfeitas.",
+  "messages.retryNoFiles":
+    "Esta nova tentativa só ramifica a conversa. Os arquivos da pasta ficam como estão.",
+  "messages.retryExternal":
+    "Checkpoints restauram só os arquivos capturados. Envios externos e outras ações no sistema não são desfeitos.",
+  "messages.retryUnavailable":
+    "Ainda não dá para tentar de novo com segurança. Espere as execuções terminarem, verifique a sessão e os checkpoints e reabra.",
+  "messages.retrySubmitted": "Pedido enviado. Verifique o status antes de criar outro tópico.",
+  "messages.retryFailed":
+    "Conclusão não confirmada. Verifique o status. Se falhou ou não existe, feche e pré-visualize de novo; revise os arquivos restaurados no painel de checkpoints.",
+  "messages.retryDraftFailed": "Não foi possível carregar o rascunho. O envio está pausado.",
+  "messages.retryDraftLoad": "Recarregar rascunho",
+  "messages.destination": "Encaminhar para",
+  "messages.chooseDestination": "Escolha um Bot ou grupo",
+  "messages.botDestinations": "Bots",
+  "messages.groupDestinations": "Grupos",
+  "messages.actions": "Ações da mensagem",
+  "messages.close": "Fechar",
+  "messages.copy": "Copiar",
+  "messages.copySelection": "Copiar texto selecionado",
+  "messages.copyFailed": "Não foi possível copiar. Tente de novo.",
+  "messages.translate": "Traduzir",
+  "messages.translation": "Tradução",
+  "messages.hideTranslation": "Ocultar tradução",
+  "messages.translating": "Traduzindo…",
+  "messages.translateFailed": "A tradução falhou. Verifique os ajustes do modelo e tente de novo.",
+  "messages.select": "Selecionar mensagens",
+  "messages.selected": "{count} selecionadas (até 50)",
+  "messages.forward": "Avançar",
+  "messages.forwardedTitle": "Conversa encaminhada",
+  "messages.createGroup": "Criar grupo a partir das mensagens",
+  "messages.preview": "Encaminhando {count} mensagens",
+  "messages.attachments": "Inclui {count} anexos",
+  "messages.search": "Buscar Bots ou grupos",
+  "messages.loadMore": "Carregar mais conversas",
+  "messages.groupMembers":
+    "Escolha pelo menos 2 Bots. Os Bots da conversa de origem já estão incluídos.",
+  "messages.groupName": "Nome do grupo (opcional)",
+  "messages.coordinator": "Coordenador",
+  "messages.note": "Contexto e instruções (opcional)",
+  "messages.handoff": "Gerar resumo de repasse",
+  "messages.regenerateHandoff": "Gerar resumo de novo",
+  "messages.removeHandoff": "Omitir resumo",
+  "messages.handoffHint":
+    "Usa o modelo atual para resumir até 100 mensagens de texto recentes deste tópico e as selecionadas. Isso chama o seu modelo. Os originais vão junto; o tópico de origem fica intacto.",
+  "messages.summarizing": "Preparando o resumo de repasse…",
+  "messages.handoffCount": "Resumo baseado em {count} mensagens. Revise antes de enviar.",
+  "messages.handoffLimited":
+    "Resumo baseado em {count} mensagens, limitado por intervalo ou tamanho. Veja se falta contexto.",
+  "messages.selectionFailed":
+    "Não foi possível ler as mensagens selecionadas. Volte e selecione de novo.",
+  "messages.selectionTooLarge":
+    "As mensagens selecionadas são longas demais. Selecione menos e encaminhe de novo.",
+  "messages.operationFailed":
+    "Não foi possível concluir a operação. Verifique o modelo, as mensagens ou o destino.",
+  "messages.pending":
+    "O encaminhamento está em andamento. Verifique o status em vez de enviar de novo.",
+  "messages.transferFailed":
+    "O encaminhamento não terminou. Se um grupo foi criado, abra para conferir. Nenhum grupo duplicado será criado.",
+  "messages.uncertain":
+    "Entrega não confirmada. Verifique o status ou o destino antes de enviar de novo.",
+  "messages.checkStatus": "Verificar status",
+  "messages.openDestination": "Abrir destino",
+  "messages.sending": "Enviando…",
+  "messages.send": "Enviar",
+  "messages.createAndSend": "Criar grupo e encaminhar",
+  "messages.forwardedCount": "{count} mensagens encaminhadas",
+  "messages.forwardedFrom": "de {chat}",
+  "messages.forwardedFromTopic": "de {chat} ({topic})",
+  "messages.forwardedAttachments": "Anexos: {names}",
+  "messages.forwardedSummary":
+    "Resumo de repasse (para referência; as mensagens originais prevalecem)",
+  "messages.forwardedTruncated":
+    "Algumas mensagens longas aparecem abreviadas aqui; o Bot as recebeu inteiras.",
+  "messages.forwardedExpand": "Mostrar mensagens encaminhadas",
+  "messages.forwardedCollapse": "Ocultar mensagens encaminhadas",
+  "draft.error.unavailable":
+    "Não foi possível identificar a conversa do rascunho. Abra pela conversa original.",
+  "approval.rememberConnector": "Permitir que este bot use esta conexão no futuro",
+  "audit.connector.draft": "O estado da confirmação de escrita mudou",
+  "audit.connector.read": "Chamada de ferramenta conectada somente leitura",
+  "draft.calendar.title": "Criar evento",
+  "draft.calendar.calendar": "Agenda",
+  "draft.calendar.default": "Agenda padrão do sistema",
+  "draft.calendar.unnamed": "Agenda selecionada (nome indisponível)",
+  "draft.calendar.confirmation": "Criar o evento exige que você revise agenda, horário e detalhes",
+  "draft.calendar.time": "Horário e fuso",
+  "draft.calendar.event": "Título",
+  "draft.calendar.notes": "Notas",
+  "draft.calendar.allDay": "Evento de dia inteiro",
+  "draft.calendar.location": "Local",
+  "draft.calendar.create": "Criar evento",
+  "draft.calendar.discard": "Não criar",
+  "draft.calendar.view": "Ver evento",
+  "draft.calendar.check": "Verificar resultado da criação",
+  "draft.calendar.status.pending": "Esperando confirmação",
+  "draft.calendar.status.sending": "Criando. Não repita a ação.",
+  "draft.calendar.status.sent": "Criado",
+  "draft.calendar.status.discarded": "Não criado",
+  "draft.calendar.status.expired":
+    "A confirmação do evento expirou. Peça ao Bot para preparar de novo.",
+  "draft.calendar.status.failed": "A criação falhou",
+  "draft.calendar.status.unknown":
+    "Resultado da criação desconhecido. Veja a Agenda antes; não vai repetir sozinho.",
+  "draft.calendar.error.unavailable":
+    "Não foi possível confirmar a conversa do evento. Reabra na conversa original.",
+  "draft.calendar.error.load": "Não foi possível ler o evento. Tente de novo.",
+  "draft.calendar.error.changed": "O evento ou a conexão mudou. Veja o resultado mais recente.",
+  "draft.calendar.error.invalid":
+    "Não foi possível confirmar todos os detalhes. Peça ao Bot para preparar de novo.",
+  "draft.calendar.error.denied": "As permissões atuais não permitem criar eventos.",
+  "draft.calendar.error.failed": "A criação falhou. Veja a Agenda antes de preparar de novo.",
+  "draft.calendar.error.uncertain":
+    "Não foi possível confirmar a criação. Veja a Agenda antes para não criar duas vezes.",
+  "draft.title": "Rascunho de envio",
+  "draft.target": "Para",
+  "draft.identity": "Identidade",
+  "draft.tool": "Ação",
+  "draft.user": "Sua conta",
+  "draft.bot": "Identidade do Bot",
+  "draft.userNote": "Isto age em seu nome. Confirme a operação.",
+  "draft.calendar.userNote": "Isto vai criar um evento na sua agenda “{name}”. Confirme.",
+  "draft.view": "Ver conteúdo",
+  "draft.reviewFirst": "Veja e revise o conteúdo antes de enviar.",
+  "draft.content": "Conteúdo do rascunho",
+  "draft.send": "Enviar",
+  "draft.edit": "Editar",
+  "draft.doneEdit": "Cancelar edições",
+  "draft.discard": "Descartar",
+  "draft.check": "Verificar resultado do envio",
+  "draft.remember": "Permitir que este Bot envie ao mesmo destino no futuro",
+  "draft.duplicateSkipped": "Envio duplicado pulado",
+  "draft.status.pending": "Esperando confirmação",
+  "draft.status.sending": "Enviando. Não repita a ação.",
+  "draft.status.sent": "Enviado",
+  "draft.status.discarded": "Descartado",
+  "draft.status.expired": "O rascunho expirou. Peça ao Bot um novo.",
+  "draft.status.failed": "O envio falhou",
+  "draft.status.unknown":
+    "Resultado do envio desconhecido. Confira o destino antes; não vai reenviar sozinho.",
+  "draft.error.load": "Não foi possível ler o rascunho. Tente de novo.",
+  "draft.error.changed": "O rascunho ou a conexão mudou. Veja o resultado mais recente.",
+  "draft.error.invalid": "O conteúdo tem no máximo 64 KiB. Encurte antes de enviar.",
   "draft.error.denied": "As permissões atuais não permitem enviar.",
   "draft.error.failed": "O envio falhou. Confira o destino antes de preparar um novo rascunho.",
   "draft.error.uncertain":
@@ -780,244 +1010,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "knowledge.added": "Adicionado",
   "knowledge.addTitle": "Adicionar fonte de conhecimento",
   "knowledge.account": "Conta",
-  "knowledge.account.workspace": "Espaço de trabalho",
-  "knowledge.account.name": "Nome",
-  "knowledge.account.email": "E-mail",
-  "knowledge.account.loading": "Lendo a conta…",
-  "knowledge.account.unavailable": "Não foi possível ler a conta",
-  "knowledge.account.reason.no_bot":
-    "Escolha um Bot abaixo e os dados da sua conta do Notion carregam sozinhos.",
-  "knowledge.account.reason.signin": "Mostrado depois que você entrar no Notion.",
-  "knowledge.account.reason.tool_missing":
-    "Esta conexão do Notion não compartilha dados da conta (espaços de equipe podem não compartilhar); a conexão funciona.",
-  "knowledge.account.reason.denied":
-    "Suas permissões não deixam ler automaticamente; a conexão funciona.",
-  "knowledge.account.reason.failed": "O Notion não respondeu desta vez. Tente mais tarde.",
-  "knowledge.account.reason.unreadable": "A resposta do Notion não trouxe dados da conta.",
-  "knowledge.empty.addObsidian": "Adicionar um cofre do Obsidian",
-  "knowledge.empty.addFolder": "Adicionar uma pasta local de documentos",
-  "knowledge.empty.addNotion": "Conectar o Notion",
-  "knowledge.detected": "Cofres do Obsidian encontrados neste computador",
-  "knowledge.detected.note":
-    "Lidos da lista de cofres do Obsidian; só o caminho da pasta é adicionado, nunca suas notas.",
-  "knowledge.installed": "Instalado",
-  "knowledge.add": "Adicionar",
-  "knowledge.add.notion": "Notion",
-  "knowledge.add.notionHint":
-    "Entre com o Notion; somente leitura por padrão, a edição pode ser ligada nos detalhes",
-  "knowledge.add.obsidian": "Cofre do Obsidian",
-  "knowledge.add.obsidianHint":
-    "Escolha a pasta do cofre; somente leitura por padrão, a edição pode ser ligada nos detalhes",
-  "knowledge.add.folder": "Pasta local de documentos",
-  "knowledge.add.folderHint":
-    "Lê PDF, Word, TXT e Markdown; somente leitura por padrão, edição de Markdown pode ser ligada nos detalhes",
-  "knowledge.add.dialogTitle.obsidian": "Adicionar cofre do Obsidian",
-  "knowledge.add.dialogTitle.folder": "Adicionar pasta local",
-  "knowledge.add.dialogTitle.notion": "Conectar o Notion",
-  "knowledge.add.pickBots": "Quem pode usar",
-  "knowledge.add.pickBotsNote":
-    "Seu Bot principal vem selecionado. Escolha quem pode usar a nova fonte. Se a pasta já foi adicionada, o b4dRoBot abre os detalhes para revisar o acesso.",
-  "knowledge.add.alreadyAdded":
-    "Esta pasta já está em Conhecimento. Os Bots e grupos com acesso aparecem abaixo.",
-  "knowledge.add.confirmFolder": "Escolher pasta e adicionar",
-  "knowledge.add.confirmDetected": "Adicionar cofre",
-  "knowledge.add.confirmNotion": "Conectar o Notion",
-  "knowledge.picking": "Escolha a pasta na janela…",
-  "knowledge.origin": "Origem",
-  "knowledge.reselectFolder": "Escolher a pasta de novo",
-  "knowledge.vaultChangedTitle": "A pasta foi movida ou mudada por sincronização",
-  "knowledge.vaultChangedNote":
-    "A pasta pode ter sido movida, restaurada pela nuvem ou adicionada numa versão antiga. Escolha de novo e confirme quem pode acessar e editar.",
-  "knowledge.summary.scanning": "Analisando documentos da pasta…",
-  "knowledge.summary.allSupported":
-    "{supported} documentos reconhecidos (Markdown / TXT / PDF / Word)",
-  "knowledge.summary.withUnsupported":
-    "{supported} documentos reconhecidos; {unsupported} arquivos sem suporte pulados",
-  "knowledge.summary.empty": "Nenhum documento nesta pasta ainda (aceita Markdown, TXT, PDF, Word)",
-  "knowledge.summary.truncated": "A análise está incompleta. Pode haver mais arquivos.",
-  "knowledge.summary.unexamined": "{count} arquivos ainda a verificar",
-  "knowledge.summary.scannedPdf": "{count} PDF(s) só de imagem sem texto pesquisável",
-  "knowledge.summary.skippedLarge": "{count} arquivo(s) grandes demais pulados",
-  "knowledge.summary.skippedUnreadable": "{count} arquivo(s) ou pasta(s) ilegíveis pulados",
-  "knowledge.summary.timeout":
-    "Esta pasta está respondendo devagar; tente analisar de novo em instantes.",
-  "knowledge.summary.failed": "Não foi possível analisar os documentos desta pasta",
-  "knowledge.summary.denied":
-    "As permissões de leitura bloquearam a análise. Confira as do Bot atribuído e tente de novo.",
-  "knowledge.advancedNote": "Ver detalhes técnicos, como o caminho da pasta",
-  "knowledge.advancedPath": "Caminho da pasta",
-  "knowledge.assignPromptTitle": "Escolha um Bot para começar",
-  "knowledge.assignPromptNote":
-    "Nenhum Bot acessa esta biblioteca ainda. Clique em um abaixo para dar acesso.",
-  "knowledge.notionNote":
-    "Abre o navegador para entrar no Notion. As páginas lidas seguem o que você conceder ao b4dRoBot no Notion; só os Bots atribuídos abaixo consultam esta fonte.",
-  "knowledge.notionConnect": "Entrar no Notion",
-  "knowledge.notionConnectorMissing":
-    "A conexão do Notion desta biblioteca sumiu. Reconecte abaixo para restaurar sem perder as atribuições de Bots.",
-  "knowledge.notionReconnect": "Reconectar o Notion",
-  "knowledge.notionReauthPages": "Autorizar páginas do Notion de novo",
-  "knowledge.removed": "“{name}” desconectada",
-  "knowledge.kind.obsidian": "Cofre do Obsidian",
-  "knowledge.kind.folder": "Pasta local de documentos",
-  "knowledge.kind.notion": "Notion",
-  "knowledge.origin.obsidian": "Pasta: {path}",
-  "knowledge.origin.folder": "Pasta: {path}",
-  "knowledge.origin.notion": "Conexão do Notion",
-  "knowledge.lastUsed": "Último uso: {time}",
-  "knowledge.neverUsed": "Ainda não usado",
-  "knowledge.remove": "Desconectar",
-  "knowledge.removeNote":
-    "Remove só o registro; seus arquivos e páginas do Notion não são tocados.",
-  "knowledge.removeConfirm": "Desconectar “{name}”?",
-  "knowledge.readOnlyNote":
-    "Bibliotecas novas são somente leitura. Ative edições em Permissões de leitura e escrita nos detalhes.",
-  "knowledge.permissions": "Permissões de leitura e escrita",
-  "knowledge.writable": "Bots podem editar esta biblioteca",
-  "knowledge.writableNote":
-    "Em edições pelo Conhecimento, o b4dRoBot mostra as mudanças e pede confirmação toda vez.",
-  "knowledge.writableNote.local":
-    "Vale só para notas Markdown (.md) (PDF, Word e TXT ficam somente leitura). Antes de salvar, o b4dRoBot mostra o que muda e pede confirmação.",
-  "knowledge.writableConfirmTitle": "Permitir que os Bots editem esta biblioteca do Notion?",
-  "knowledge.writableConfirmNote":
-    "Os Bots podem {actions}. O b4dRoBot mostra as mudanças e pede confirmação em cada ação.",
-  "knowledge.writableConfirmAction": "Ativar edição",
-  "knowledge.notionWriteToolsMissing": "Algumas ações do Notion ainda precisam da sua confirmação.",
-  "knowledge.notionWriteToolsEnable": "Ativar permissões de escrita agora",
-  "knowledge.notionWriteToolsUnavailable":
-    "Esta conexão do Notion não oferece estas ações: {actions}.",
-  "knowledge.notionAction.create": "criar páginas",
-  "knowledge.notionAction.update": "atualizar páginas",
-  "knowledge.notionAction.delete": "apagar páginas",
-  "knowledge.notionReadUnavailable":
-    "A leitura de páginas está indisponível. O b4dRoBot precisa ler a página do Notion antes de mostrar as mudanças.",
-  "knowledge.notionEnableRead": "Ativar leitura de páginas",
-  "knowledge.notionAuthFailed": "O login no Notion não terminou. Tente de novo.",
-  "knowledge.notionReauthFailed":
-    "A autorização de páginas do Notion não terminou. Seu login continua valendo.",
-  "knowledge.notionReadOnlyBlocked":
-    "Esta conexão do Notion está em somente leitura, então a política bloqueia edições. Mude para Perguntar antes de escrever.",
-  "knowledge.notionSwitchToAskWrites": "Mudar para perguntar antes de escrever",
-  "knowledge.repointSuccess": "Pasta reconectada. Você pode abrir ou tentar de novo.",
-  "knowledge.repointConflict": "Esta pasta já é usada por “{name}”. Escolha outra.",
-  "knowledge.repointConfirmTitle": "Usar esta pasta para “{name}”?",
-  "knowledge.repointRecipients": "Acesso à pasta escolhida: {recipients}",
-  "knowledge.repointAllRecipients": "todos os Bots e grupos, inclusive os restaurados do arquivo",
-  "knowledge.repointGroupRecipient": "{name} (grupo)",
-  "knowledge.repointArchivedRecipient": "{name} (arquivado, o acesso volta ao restaurar)",
-  "knowledge.repointUnknownRecipient.bot": "Bot não reconhecido",
-  "knowledge.repointUnknownRecipient.group": "grupo não reconhecido",
-  "knowledge.repointUnknownAssignmentsKept":
-    "Confirmar também mantém as atribuições não reconhecidas.",
-  "knowledge.repointNoRecipients": "nenhum Bot ou grupo atribuído",
-  "knowledge.repointWritable":
-    "Os Bots atribuídos também podem editar notas Markdown desta pasta. O b4dRoBot pede confirmação em cada edição.",
-  "knowledge.repointReadOnly": "Os Bots atribuídos podem ler esta pasta.",
-  "knowledge.repointConfirmAction": "Confirmar pasta",
-  "knowledge.openKnowledge": "Abrir detalhes da biblioteca",
-  "knowledge.notionWriteRecovery": "Veja as ações disponíveis e o acesso às páginas nos detalhes.",
-  "knowledge.error.repoint_stale":
-    "A pasta ou o acesso mudou, ou a confirmação expirou. Escolha a pasta de novo.",
-  "knowledge.error.notion_write_consent_changed":
-    "A conexão do Notion ou as ações mudaram. Revise e confirme de novo.",
-  "knowledge.error.picker_unavailable":
-    "A janela de pastas não está disponível agora. Abra a janela do b4dRoBot e tente de novo.",
-  "knowledge.error.busy": "Outra fonte ainda está sendo tratada; tente em instantes.",
-  "knowledge.error.vault_not_detected":
-    "Esse cofre não está mais na lista do Obsidian. Busque de novo ou escolha a pasta.",
-  "knowledge.error.vault_missing": "Essa pasta sumiu ou está ilegível. Escolha de novo.",
-  "knowledge.error.vault_not_directory":
-    "Isso não é uma pasta. Escolha a pasta com seus documentos.",
-  "knowledge.error.vault_changed":
-    "A pasta da fonte mudou. Escolha de novo nos detalhes da biblioteca.",
-  "knowledge.error.vault_invalid": "Esse local não é uma pasta local válida. Escolha de novo.",
-  "knowledge.error.vault_unreadable":
-    "O b4dRoBot não tem permissão para ler essa pasta. Confira o acesso a arquivos no sistema e tente de novo.",
-  "knowledge.error.source_missing": "Essa fonte não existe mais; a lista foi atualizada.",
-  "knowledge.error.connector_missing": "A conexão desta fonte sumiu. Adicione de novo.",
-  "knowledge.error.notion_search_tool_missing":
-    "Esta conexão do Notion não tem ferramenta de busca utilizável.",
-  "knowledge.error.notion_read_tool_missing":
-    "Esta conexão do Notion não tem ferramenta de leitura utilizável.",
-  "knowledge.error.notion_query_empty": "Digite algo para buscar.",
-  "knowledge.error.notion_ref_empty": "Escolha uma página para ler.",
-  "knowledge.error.notion_read_only":
-    "Esta conexão do Notion está em somente leitura. Mude antes para Perguntar antes de escrever.",
-  "knowledge.error.notion_write_tools_missing":
-    "A conexão atual do Notion não oferece ações de edição. Veja o estado nos detalhes da biblioteca.",
-  "knowledge.openNote": "Abrir origem",
-  "knowledge.openingNote": "Abrindo…",
-  "knowledge.revealed.obsidian_unavailable":
-    "O Obsidian não foi encontrado; mostrei o arquivo no gerenciador de arquivos.",
-  "knowledge.revealed.duplicate_vault":
-    "Vários cofres do Obsidian têm este nome; mostrei o arquivo exato no gerenciador de arquivos.",
-  "knowledge.revealed.not_in_obsidian":
-    "Esta pasta não está na lista de cofres do Obsidian; mostrei o arquivo no gerenciador.",
-  "knowledge.revealed.document_file": "Documento mostrado no gerenciador de arquivos.",
-  "knowledge.error.reference_invalid":
-    "Esta referência não está na resposta, ou não é um link de conhecimento que abre.",
-  "knowledge.error.reference_ambiguous":
-    "Esta referência antiga pode apontar para mais de um cofre ou arquivo. Peça ao Bot para citar o arquivo de novo.",
-  "knowledge.error.reference_missing": "Resposta não encontrada; pode ter sido apagada.",
-  "knowledge.error.reference_changed": "A fonte ou a referência mudou. Atualize e clique de novo.",
-  "knowledge.error.reference_reselect":
-    "Esta fonte foi adicionada numa versão antiga. Escolha a pasta de novo em Conexões → Conhecimento e abra.",
-  "knowledge.error.reference_unsupported":
-    "Esta referência não pode ser aberta neste computador agora.",
-  "knowledge.error.reference_denied":
-    "Suas permissões de arquivo negam esta fonte, e clicar não passa por cima de uma negativa de leitura.",
-  "knowledge.error.reference_unknown":
-    "Foi entregue ao sistema para abrir, mas não dá para confirmar se abriu. Confira antes de clicar de novo.",
-  "connections.subtitle":
-    "Apps, servidores MCP e habilidades que seus Bots podem usar, tudo neste computador.",
-  "connections.fromPackage": "Pacote de plugin",
-  "connections.add": "Adicionar",
-  "connections.add.bringOver": "Trazer de outras ferramentas de IA",
-  "connections.add.mcp": "Adicionar MCP",
-  "connections.add.mcpHint": "Cole uma URL, comando ou configuração MCP",
-  "connections.add.plugin": "Importar um pacote de app de uma pasta",
-  "connections.add.pluginHint": "Escolha uma pasta ou zip",
-  "connections.add.linkHint": "Cole um repositório do GitHub ou link de zip",
-  "connections.add.skill": "Escrever uma habilidade",
-  "connections.add.skillHint": "Escreva os passos e escolha quem usa",
-  "connections.tab.apps": "Apps",
-  "connections.tab.plugins": "Plugins",
-  "connections.tab.mcp": "MCP",
-  "connections.tab.skills": "Habilidades",
-  "connections.tab.knowledge": "Conhecimento",
-  "connections.kind.apps": "apps",
-  "connections.kind.plugins": "plugins",
-  "connections.kind.mcp": "servidores MCP",
-  "connections.kind.skills": "habilidades",
-  "connections.tokens.title": "Tokens de acesso",
-  "connections.tokens.elsewhere.before": " Contas de sites ficam em",
-  "connections.tokens.passwords": "Ajustes › Permissões › Contas salvas",
-  "connections.tokens.elsewhere.middle": "; chaves de modelo ficam em",
-  "connections.tokens.models": "Ajustes › Modelos e chaves de API",
-  "connections.tokens.elsewhere.after": ".",
-  "connections.tokens.missing": "{connection} ainda precisa de {name} para funcionar",
-  "connections.tokens.fill": "Adicionar",
-  "connections.tokens.usedBy": "usado por {connection}",
-  "connections.tokens.from": "trazido de {tool}",
-  "connections.tokens.typed": "informado ao conectar",
-  "connections.tokens.follows": "Igual a {connection}",
-  "connections.tokens.replaceNote":
-    "Salvar reconecta {connection} com o novo valor. Quem pode usar este token segue {connection}.",
-  "connections.tokens.done": "Concluído",
-  "connections.appsFoot": "Os dados de agenda e contatos ficam neste computador.",
-  "connections.bringBar": "Ainda em {tools}, não trazido: {kind} ({count})",
-  "connections.bringAction": "Trazer",
-  "connections.empty.skills": "Habilidades criadas em outras ferramentas de IA podem vir junto",
-  "connections.empty.mcp": "Servidores MCP configurados em outras ferramentas podem vir junto",
-  "connections.empty.plugins": "Plugins instalados em outras ferramentas podem vir junto",
-  "connections.empty.body":
-    "O b4dRoBot vai olhar Claude Code, Codex, Cursor, pi e OpenCode neste computador. Ele lê só nomes e ajustes, nunca altera os arquivos deles e não envia nada.",
-  "connections.empty.look": "Ver o que há",
-  "connections.empty.writeSkill": "Escrever você mesmo",
-  "connections.empty.addMcp": "Adicionar você mesmo",
-  "connections.empty.importPlugin": "Importar você mesmo",
-  "connections.empty.nothing": "Nada para trazer. Você pode escrever ou adicionar um.",
-  "connections.looking": "Procurando…",
-  "connections.action.connect": "Conectar",
-  "connections.action.addKey": "Adicionar chave",
-  "connections.action.give": "Dar a um Bot",
 };
