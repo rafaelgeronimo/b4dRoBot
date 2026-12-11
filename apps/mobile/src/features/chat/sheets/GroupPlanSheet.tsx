@@ -1,4 +1,4 @@
-import { localizedPlanStepTitle } from "@b4drobot/i18n";
+import { contentLanguage, localizedPlanStepTitle } from "@b4drobot/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import {
@@ -122,7 +122,8 @@ function GroupPlanContent({
     toast = useToast();
   const runtime = useRuntime();
   const language = useLanguage();
-  const title = (step: PlanStepView) => localizedPlanStepTitle(step.title, language);
+  const title = (step: PlanStepView) =>
+    localizedPlanStepTitle(step.title, contentLanguage(language));
   const plan = page.groupPlan;
   const view = plan.view;
   const [selected, setSelected] = useState<string>();

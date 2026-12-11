@@ -151,7 +151,9 @@ export function GrantsList({ botId }: { botId: string }) {
                 </strong>
                 <small>
                   <time dateTime={grant.createdAt}>
-                    {new Date(grant.createdAt).toLocaleString(language === "zh" ? "zh-CN" : "en")}
+                    {new Date(grant.createdAt).toLocaleString(
+                      language === "zh" ? "zh-CN" : language,
+                    )}
                   </time>
                 </small>
               </div>

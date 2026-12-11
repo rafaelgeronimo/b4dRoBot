@@ -1,7 +1,12 @@
 import { homedir, tmpdir } from "node:os";
 import { linuxIsolationRemedy } from "@b4drobot/execution";
 import { sandboxDiagnosticMarkdown, sandboxDoctor } from "@b4drobot/execution/sandbox-doctor";
-import { createTranslator, isolationReasonText, resolveLanguage } from "@b4drobot/i18n";
+import {
+  contentLanguage,
+  createTranslator,
+  isolationReasonText,
+  resolveLanguage,
+} from "@b4drobot/i18n";
 
 /** Print the host-side remedy because the doctor also runs without a graphical session. */
 function sandboxRepairText(
@@ -21,7 +26,7 @@ function sandboxRepairText(
       process.platform === "linux" && reason !== "sandbox_dependencies_or_runtime_unavailable"
         ? linuxIsolationRemedy(reason)
         : undefined;
-    const text = remedy?.[language] ?? isolationReasonText(reason, translate);
+    const text = remedy?.[contentLanguage(language)] ?? isolationReasonText(reason, translate);
     return text ? [`\n${language === "zh" ? "修复办法" : "Fix"} (${reason})\n${text}`] : [];
   });
   return repairs.length ? `${repairs.join("\n")}\n` : "";

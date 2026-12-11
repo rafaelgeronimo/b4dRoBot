@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { DeviceView } from "@b4drobot/remote-contract";
 import {
   SettingsLine,
@@ -135,7 +136,7 @@ function CapabilityRow({
   save(input: EndpointChange): Promise<boolean>;
 }) {
   const { t, language } = useSettings();
-  const name = row.name[language];
+  const name = row.name[contentLanguage(language)];
   const enabled = row.state !== "off";
   const available = row.online && row.availability === "available" && !missing;
   const saveChange = (nextEnabled: boolean, scope: Scope) =>
@@ -172,7 +173,7 @@ function CapabilityRow({
             {row.lastCalledAt
               ? t("remote.cap.lastCalled", {
                   time: new Date(row.lastCalledAt).toLocaleString(
-                    language === "zh" ? "zh-CN" : "en",
+                    language === "zh" ? "zh-CN" : language,
                   ),
                 })
               : t("remote.cap.neverCalled")}
@@ -293,8 +294,8 @@ export function EndpointCapabilities({
               <div className={styles.endpointCard} key={id}>
                 <h3>
                   {device?.name ??
-                    (first && first.endpointName[language] !== id
-                      ? first.endpointName[language]
+                    (first && first.endpointName[contentLanguage(language)] !== id
+                      ? first.endpointName[contentLanguage(language)]
                       : t(`remote.cap.device.${first?.endpointKind ?? device?.kind ?? "runner"}`))}
                 </h3>
                 {!first && (

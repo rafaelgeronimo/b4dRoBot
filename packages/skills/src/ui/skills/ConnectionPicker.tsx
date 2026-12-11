@@ -1,4 +1,5 @@
 import type { TranslationKey } from "@b4drobot/i18n";
+import { contentLanguage } from "@b4drobot/i18n";
 import { useNavigation, useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
 import { skillLabels } from "@b4drobot/skills-contract/full";
 import { Button } from "@b4drobot/ui";
@@ -156,7 +157,7 @@ export function ConnectionPicker({
         <PickList
           rows={skills.items.map((item) => {
             // Built-in skills are offered in the interface language.
-            const label = skillLabels(item, language);
+            const label = skillLabels(item, contentLanguage(language));
             return {
               id: item.key,
               name: label.name,

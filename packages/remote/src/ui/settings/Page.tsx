@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   DEFAULT_STUN_URL,
   RelayUrlSchema,
@@ -430,7 +431,11 @@ export function RemoteSettingsPage() {
                 <p className={styles.runnerNote}>{t("remote.runner.role")}</p>
                 <ol className={styles.runnerNote}>
                   <li>
-                    <a href={RUNNER_DOWNLOAD[language]} target="_blank" rel="noreferrer">
+                    <a
+                      href={RUNNER_DOWNLOAD[contentLanguage(language)]}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       {t("remote.runner.download")}
                     </a>
                   </li>

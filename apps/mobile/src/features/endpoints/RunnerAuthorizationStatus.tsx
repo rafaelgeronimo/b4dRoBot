@@ -71,7 +71,7 @@ export function RunnerAuthorizationStatus({
               ? t("offlineRunnerAuthorizationFailed")
               : expiry !== undefined && expiry > Date.now()
                 ? t("offlineRunnerAuthorizationUntil", {
-                    date: new Date(expiry).toLocaleString(language === "zh" ? "zh-CN" : "en"),
+                    date: new Date(expiry).toLocaleString(language === "zh" ? "zh-CN" : language),
                   })
                 : t("offlineRunnerNoAuthorization")
       }`}

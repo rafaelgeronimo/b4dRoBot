@@ -8,7 +8,7 @@ export function UnisolatedYoloRow({ disabled }: { disabled: boolean }) {
   if (window.b4drobot.platform !== "win32") return null;
   const consented = settings?.yoloUnisolatedCommands === true;
   const at = settings?.yoloUnisolatedCommandsAt;
-  const date = at ? new Date(at).toLocaleDateString(language === "zh" ? "zh-CN" : "en") : null;
+  const date = at ? new Date(at).toLocaleDateString(language === "zh" ? "zh-CN" : language) : null;
   const status = !settings
     ? t("common.loading")
     : consented

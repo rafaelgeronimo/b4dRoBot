@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Approval } from "@b4drobot/protocol";
 import { approvalStyles as styles, useComboboxText, useSettings } from "@b4drobot/renderer-kit";
 import { Combobox } from "@b4drobot/ui";
@@ -25,7 +26,7 @@ export function ConnectorApprovalScope({
         <dl className={styles.connectorFacts}>
           <div>
             <dt>{t("approval.connection")}</dt>
-            <dd>{display.name[language]}</dd>
+            <dd>{display.name[contentLanguage(language)]}</dd>
           </div>
           <div>
             <dt>{t("approval.connectedTool")}</dt>

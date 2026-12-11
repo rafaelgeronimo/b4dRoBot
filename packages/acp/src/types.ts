@@ -177,7 +177,7 @@ export interface AcpRuntimePort {
   groupSnapshot?(input: AcpGroupRunReceipt, signal: AbortSignal): Promise<AcpGroupSnapshot>;
   cancelGroup?(input: AcpGroupRunReceipt, signal: AbortSignal): Promise<AcpGroupSnapshot>;
   settings(signal: AbortSignal): Promise<{
-    language: "system" | "zh" | "en";
+    language: "system" | "zh" | "en" | "pt";
     acpDefaultBotId?: string | null;
     defaultModel?: AcpDefaultModel | null;
   }>;

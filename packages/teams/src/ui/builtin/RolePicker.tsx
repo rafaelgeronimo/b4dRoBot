@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 // Keep local and downloadable roles in the same approved selection flow.
 import { BuiltinRoleCategorySchema, type BuiltinRoleView } from "@b4drobot/protocol";
 import { useNavigation, useT } from "@b4drobot/renderer-kit";
@@ -140,7 +141,7 @@ export function RoleBrowser({
   const downloads = candidates.filter(
     (entry) =>
       (category === "all" || entry.category === category) &&
-      (catalogMatches(entry, cloud.language, query) || matchedIds.has(entry.id)),
+      (catalogMatches(entry, contentLanguage(cloud.language), query) || matchedIds.has(entry.id)),
   );
   const targetRole = target && availableRoles.find((role) => role.id === target.id);
   const targetReady = !!targetRole && targetRole.version >= target.version;

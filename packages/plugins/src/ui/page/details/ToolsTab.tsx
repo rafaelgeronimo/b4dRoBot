@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Connector, ConnectorTool } from "@b4drobot/plugins-contract/full";
 import { SettingsLine, SettingsRow, SettingsSection, useSettings } from "@b4drobot/renderer-kit";
 import { Chip, SegmentedControl, Switch } from "@b4drobot/ui";
@@ -17,8 +18,9 @@ export function useToolLabels(product: string, tools: readonly Pick<ConnectorToo
   const { t, language } = useSettings();
   const products = [product, sharedToolPrefix(tools.map((tool) => tool.tool))];
   return {
-    title: (tool: Pick<ConnectorTool, "tool" | "title">) => toolTitle(tool, language, t, products),
-    description: (tool: ConnectorTool) => toolDescription(tool, language),
+    title: (tool: Pick<ConnectorTool, "tool" | "title">) =>
+      toolTitle(tool, contentLanguage(language), t, products),
+    description: (tool: ConnectorTool) => toolDescription(tool, contentLanguage(language)),
   };
 }
 

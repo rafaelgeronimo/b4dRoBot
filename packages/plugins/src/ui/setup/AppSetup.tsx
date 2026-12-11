@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   type BuiltinApp,
   type Connector,
@@ -76,7 +77,7 @@ export function AppSetup({
   const local = app.category === "local";
   // Widened on purpose: the rows follow whatever the default becomes.
   const confirmation = newConnectionDefaults.confirmationMode as Connector["confirmationMode"];
-  const name = app.name[language];
+  const name = app.name[contentLanguage(language)];
   return (
     <ConnectorPanel
       title={t("connections.drawer.connectTitle", { name })}
@@ -100,7 +101,7 @@ export function AppSetup({
       <div className={styles.drawer}>
         <DrawerHero
           name={name}
-          note={app.description[language]}
+          note={app.description[contentLanguage(language)]}
           chips={
             <>
               <Chip>{t("connections.drawer.chip.builtin")}</Chip>
@@ -116,7 +117,7 @@ export function AppSetup({
         {app.outsideSandbox === "always" && (
           <SettingsSection title={t("connectors.outsideSandbox.alwaysTitle")}>
             <SettingsLine tone="warn" dot="warn" role="status">
-              {app.outsideSandboxNotice?.[language] ??
+              {app.outsideSandboxNotice?.[contentLanguage(language)] ??
                 t("connectors.outsideSandbox.alwaysFallback", { name })}
             </SettingsLine>
           </SettingsSection>
@@ -138,7 +139,7 @@ export function AppSetup({
             <div className={styles.prep}>
               <IconTile icon="file" tone="amber" size="lg" />
               <div className={styles.prepText}>
-                <span>{mode.help[language]}</span>
+                <span>{mode.help[contentLanguage(language)]}</span>
                 <a
                   className={styles.link}
                   href={mode.documentationUrl}
@@ -161,7 +162,7 @@ export function AppSetup({
                   value={modeId ?? ""}
                   options={app.modes.map((item) => ({
                     value: item.id,
-                    label: item.capability[language],
+                    label: item.capability[contentLanguage(language)],
                   }))}
                   disabled={action.disabled}
                   onValueChange={(value) => {
@@ -237,7 +238,7 @@ export function AppSetup({
             label={t("connections.drawer.run")}
             note={[
               t(local ? "connections.drawer.run.builtin" : "connections.drawer.chip.remote"),
-              mode?.capability[language],
+              mode?.capability[contentLanguage(language)],
             ]
               .filter(Boolean)
               .join(" · ")}

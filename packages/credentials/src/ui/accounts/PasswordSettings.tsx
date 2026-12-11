@@ -226,7 +226,7 @@ export function PasswordSettings({
                     {credential.lastUsedAt
                       ? t("credentials.lastUsed", {
                           time: new Date(credential.lastUsedAt).toLocaleString(
-                            language === "zh" ? "zh-CN" : "en",
+                            language === "zh" ? "zh-CN" : language,
                           ),
                         })
                       : t("credentials.neverUsed")}

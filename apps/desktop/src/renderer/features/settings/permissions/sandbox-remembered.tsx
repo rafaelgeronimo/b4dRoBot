@@ -66,7 +66,7 @@ export function SandboxRemembered({
     );
   // Embedded in Bot › Permissions: omit when empty so no orphaned "None yet" appears.
   if (folders && !count) return null;
-  const locale = language === "zh" ? "zh-CN" : "en";
+  const locale = language === "zh" ? "zh-CN" : language;
   return (
     <>
       {!count && <p>{note}</p>}

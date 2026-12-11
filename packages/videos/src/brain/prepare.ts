@@ -304,7 +304,7 @@ function costText(
   const text = videoApprovalText[lang];
   const { title, lead } = text;
   const { duration, label, estimate } = pricing;
-  const format = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
+  const format = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : lang, {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 4,

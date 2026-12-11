@@ -15,6 +15,7 @@ import {
 } from "@b4drobot/client-core";
 import { ComputerApprovalCard, ComputerApprovalResult } from "@b4drobot/computer-use/ui";
 import { LoginApprovalCard } from "@b4drobot/credentials/ui";
+import { contentLanguage } from "@b4drobot/i18n";
 import { type Approval, isPiManagerCategory, type ToolCallRecord } from "@b4drobot/protocol";
 import {
   ApprovalExplanation,
@@ -189,7 +190,7 @@ function StandardApprovalCard({
   const modelOption = paused
     ? undefined
     : approval.modelOptions?.find((option) => option.id === modelOptionId);
-  const text = modelOption?.localized[language] ?? originalText;
+  const text = modelOption?.localized[contentLanguage(language)] ?? originalText;
   const originalModel = originalText.facts.find((fact) => fact.labelKey === "videoModel");
   const modelOptions =
     originalModel && !paused && approval.modelOptions?.length

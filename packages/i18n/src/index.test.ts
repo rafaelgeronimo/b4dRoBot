@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTranslator, en, resolveLanguage, t, zh } from "./index.ts";
+import { createTranslator, en, pt, resolveLanguage, t, zh } from "./index.ts";
 
 describe("translations", () => {
   it("has exactly the same keys, nonempty text, and interpolation names", () => {
@@ -11,7 +11,18 @@ describe("translations", () => {
     }
   });
 
+  it("keeps Portuguese keys, text and interpolation names in step with English", () => {
+    expect(Object.keys(pt).sort()).toEqual(Object.keys(en).sort());
+    for (const key of Object.keys(en) as (keyof typeof en)[]) {
+      expect(pt[key].trim()).not.toBe("");
+      expect(pt[key].match(/\{\w+\}/g)?.sort()).toEqual(en[key].match(/\{\w+\}/g)?.sort());
+    }
+  });
+
   it.each([
+    ["system", "pt-BR", "pt"],
+    ["system", "PT_pt", "pt"],
+    ["pt", "zh-CN", "pt"],
     ["system", "zh-CN", "zh"],
     ["system", "zh-Hant-TW", "zh"],
     ["system", "ZH_hk", "zh"],

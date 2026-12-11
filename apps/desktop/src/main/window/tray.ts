@@ -39,7 +39,7 @@ export function createTray(options: {
   };
 }) {
   const t = createTranslator(options.language);
-  const locale = options.language === "zh" ? "zh-CN" : "en";
+  const locale = options.language === "zh" ? "zh-CN" : options.language;
   const image = () => {
     if (process.platform === "darwin") {
       const template = nativeImage.createFromPath(join(options.resourcesDir, "trayTemplate.png"));

@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Bot, Group } from "@b4drobot/plugins-contract/full";
 import { type Peer, useRpcEvent, useSettings, useWorkspace } from "@b4drobot/renderer-kit";
 import { type SkillCatalogItem, skillLabels } from "@b4drobot/skills-contract/full";
@@ -191,7 +192,7 @@ export function SkillsTab({
           }
           const item = entry.item;
           // A built-in skill reads in the interface language; other skills keep their one name.
-          const label = skillLabels(item, language);
+          const label = skillLabels(item, contentLanguage(language));
           const users = bots.filter((bot) => item.bots.includes(bot.id));
           const usedBy = groups.filter((group) => item.groups.includes(group.id));
           return (
@@ -273,7 +274,7 @@ function SkillPanel({
 }) {
   const { t, language } = useSettings();
   const action = useConnectorAction(changed);
-  const label = skillLabels(item, language);
+  const label = skillLabels(item, contentLanguage(language));
   const usedBy = groups.filter((group) => item.groups.includes(group.id));
   const [confirming, setConfirming] = useState(false);
   const [editing, setEditing] = useState(false);

@@ -1,4 +1,4 @@
-import { createTranslator, resolveLanguage } from "@b4drobot/i18n";
+import { contentLanguage, createTranslator, resolveLanguage } from "@b4drobot/i18n";
 import { useLocales } from "expo-localization";
 import { addNetworkStateListener, getIpAddressAsync, getNetworkStateAsync } from "expo-network";
 import {
@@ -11,8 +11,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import { AppState, Button, Platform, Text, View } from "react-native";
-import { en, formatText, type MobileKey, type TextVars, zh } from "../i18n/messages.ts";
-import { androidEn, androidZh } from "../i18n/sections/android.ts";
+import { en, formatText, type MobileKey, pt, type TextVars, zh } from "../i18n/messages.ts";
+import { androidEn, androidPt, androidZh } from "../i18n/sections/android.ts";
 import { useDisplay } from "../theme/display.tsx";
 import { useTheme } from "../theme/use-theme.ts";
 import { mobileOwner } from "./bootstrap.ts";
@@ -26,8 +26,9 @@ export function useLanguage() {
 }
 export function useText() {
   const language = useLanguage();
-  const android = Platform.OS === "android" ? (language === "zh" ? androidZh : androidEn) : {};
-  const table = language === "zh" ? zh : en;
+  const android =
+    Platform.OS === "android" ? { zh: androidZh, en: androidEn, pt: androidPt }[language] : {};
+  const table = { zh, en, pt }[language];
   return (key: MobileKey, vars?: TextVars) => formatText(android[key] ?? table[key], vars);
 }
 export function useStatusText() {
@@ -139,13 +140,13 @@ export function MobileProvider({ children }: { children: ReactNode }) {
       await mobileOwner.release();
     };
     const boot = async () => {
-      current = await mobileOwner.acquire(() => languageRef.current);
+      current = await mobileOwner.acquire(() => contentLanguage(languageRef.current));
       if (disposed) {
         await release();
         return;
       }
       await current.setForeground(AppState.currentState === "active");
-      current.setLanguage(languageRef.current);
+      current.setLanguage(contentLanguage(languageRef.current));
       if (!disposed) setRuntime(current);
       else await release();
     };
@@ -215,7 +216,7 @@ export function MobileProvider({ children }: { children: ReactNode }) {
     };
   }, [retry]);
   useEffect(() => {
-    runtime?.setLanguage(language);
+    runtime?.setLanguage(contentLanguage(language));
   }, [runtime, language]);
   if (!runtime)
     return (

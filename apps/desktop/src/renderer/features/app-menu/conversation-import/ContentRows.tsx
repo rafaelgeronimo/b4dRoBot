@@ -32,7 +32,7 @@ type MemoryGroup = { target: Destination; memories: PlanMemory[]; included: numb
 export function MemoryRows({ draft, plan, disabled }: Props & { plan: Plan }) {
   const t = useT();
   const { language } = useSettings();
-  const number = (value: number) => value.toLocaleString(language === "zh" ? "zh-CN" : "en");
+  const number = (value: number) => value.toLocaleString(language === "zh" ? "zh-CN" : language);
   const projectName = (target: string) =>
     draft.projectTargets.find((project) => project.target === target)?.name;
   const targetName = (target: string) =>
@@ -244,7 +244,7 @@ function MemoryRow({
 export function ChatRows({ draft, preview, disabled }: Props & { preview: Preview }) {
   const { t, language } = useSettings();
   const [quoteDetailsOpen, setQuoteDetailsOpen] = useState(false);
-  const locale = language === "zh" ? "zh-CN" : "en";
+  const locale = language === "zh" ? "zh-CN" : language;
   const projects = preview.projects ?? [];
   const projectChats = projects.reduce((sum, { topics }) => sum + topics, 0);
   const projectMessages = projects.reduce((sum, { messages }) => sum + messages, 0);

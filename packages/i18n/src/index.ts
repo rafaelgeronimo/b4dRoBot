@@ -2,14 +2,22 @@ export { localizedPlanStepTitle } from "@b4drobot/teams-contract/i18n";
 
 import { imageErrorKey } from "@b4drobot/images-contract/i18n";
 import { en } from "./en.ts";
+import { pt } from "./pt.ts";
 import { type TranslationKey, zh } from "./zh.ts";
 
 export type { ManagedResourceKey } from "@b4drobot/workspaces-contract/i18n";
 export { en } from "./en.ts";
 export { isolationReasonText } from "./isolation.ts";
+export { pt } from "./pt.ts";
 export { type TranslationKey, type TranslationTable, zh } from "./zh.ts";
 
-export type Language = "zh" | "en";
+/** The interface language. Text the brain writes for a Bot exists in zh and en only. */
+export type Language = "zh" | "en" | "pt";
+export type ContentLanguage = "zh" | "en";
+
+export function contentLanguage(language: Language): ContentLanguage {
+  return language === "zh" ? "zh" : "en";
+}
 export type LanguageSetting = Language | "system";
 export type TranslationVars = Readonly<Record<string, string | number>>;
 
@@ -17,7 +25,9 @@ export function resolveLanguage(setting: LanguageSetting, systemLocale: string):
   return setting === "system"
     ? systemLocale.toLowerCase().startsWith("zh")
       ? "zh"
-      : "en"
+      : systemLocale.toLowerCase().startsWith("pt")
+        ? "pt"
+        : "en"
     : setting;
 }
 
@@ -26,12 +36,12 @@ export function resolveLanguage(setting: LanguageSetting, systemLocale: string):
 function pluralCategory(language: Language, count: number): string {
   if (typeof Intl !== "undefined" && typeof Intl.PluralRules === "function")
     return new Intl.PluralRules(language).select(count);
-  return language === "en" && count === 1 ? "one" : "other";
+  return language !== "zh" && count === 1 ? "one" : "other";
 }
 
 // Renderer and tray menus can use different translators without shared mutable state.
 export function t(key: TranslationKey, vars?: TranslationVars, language: Language = "en"): string {
-  const table = { zh, en }[language];
+  const table = { zh, en, pt }[language];
   const pluralKey =
     typeof vars?.count === "number" && Object.hasOwn(table, `${key}.one`)
       ? `${key}.${pluralCategory(language, vars.count)}`

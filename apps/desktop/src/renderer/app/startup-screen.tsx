@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import { useEffect, useState } from "react";
 import {
   type StartupLabelKey,
@@ -15,7 +16,7 @@ import { useStartupTheme } from "./startup-theme.ts";
 // pulls the full translation tables and the shared schema chunk into the first paint. Text comes
 // from the label tables the GUI main process read from @b4drobot/i18n.
 
-type Language = "zh" | "en";
+type Language = "zh" | "en" | "pt";
 /** Same rule as @b4drobot/i18n resolveLanguage, kept local for the reason above. */
 export function resolveStartupLanguage(
   setting: "system" | Language,
@@ -24,7 +25,9 @@ export function resolveStartupLanguage(
   return setting === "system"
     ? systemLocale.toLowerCase().startsWith("zh")
       ? "zh"
-      : "en"
+      : systemLocale.toLowerCase().startsWith("pt")
+        ? "pt"
+        : "en"
     : setting;
 }
 
@@ -98,7 +101,7 @@ export function CachedStartupScreen({
 }) {
   const theme = useStartupTheme(snapshot.theme);
   const language = resolveStartupLanguage(snapshot.language, systemLocale ?? navigator.language);
-  const t = startupTranslator(labels[language]);
+  const t = startupTranslator(labels[contentLanguage(language)]);
   const phase = useStartupPhase();
   useEffect(() => {
     if (cachedTimingSent) return;

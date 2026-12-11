@@ -1,6 +1,6 @@
 import { activeToolLabel, toolTarget } from "@b4drobot/client-core";
 import type { GuardRenderState, GuardWindow } from "@b4drobot/computer-use/host";
-import { createTranslator, type Language } from "@b4drobot/i18n";
+import { contentLanguage, createTranslator, type Language } from "@b4drobot/i18n";
 import type { Logger } from "@b4drobot/observability";
 import {
   DEFAULT_LIVE_ISLAND_OPACITY,
@@ -29,7 +29,7 @@ function compactApprovalTitle(title: string, botName: string) {
 }
 
 function statusText(item: LiveActivityItem, language: Language, t: Translate) {
-  const title = item.localizedTitle?.[language] ?? item.title;
+  const title = item.localizedTitle?.[contentLanguage(language)] ?? item.title;
   if (item.kind === "waiting")
     return title
       ? t("liveIsland.status.waitingNamed", { title: compactApprovalTitle(title, item.botName) })

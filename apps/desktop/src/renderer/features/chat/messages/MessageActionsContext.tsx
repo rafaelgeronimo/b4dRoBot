@@ -1,4 +1,5 @@
 import { messageShownText } from "@b4drobot/client-core";
+import { contentLanguage } from "@b4drobot/i18n";
 import type { Message } from "@b4drobot/protocol";
 import { useRpc, useSettings, useT } from "@b4drobot/renderer-kit";
 import { Button, Icon } from "@b4drobot/ui";
@@ -66,11 +67,17 @@ export function MessageActionsProvider({ children }: { children: ReactNode }) {
     )
       return;
     if (translations.get(message.id)?.status === "loading") return;
-    setTranslations((old) => new Map(old).set(message.id, { status: "loading", language }));
+    setTranslations((old) =>
+      new Map(old).set(message.id, { status: "loading", language: contentLanguage(language) }),
+    );
     void peer
       .call(
         "messages.translate",
-        { conversationId: message.conversationId, messageId: message.id, language },
+        {
+          conversationId: message.conversationId,
+          messageId: message.id,
+          language: contentLanguage(language),
+        },
         { signal, timeoutMs: 95000 },
       )
       .then(

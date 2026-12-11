@@ -1,4 +1,5 @@
 import type { TranslationKey } from "@b4drobot/i18n";
+import { contentLanguage } from "@b4drobot/i18n";
 import { useAction, useNavigation, useRpc, useRpcEvent, useSettings } from "@b4drobot/renderer-kit";
 import { skillLabels } from "@b4drobot/skills-contract/full";
 import { Button, Icon } from "@b4drobot/ui";
@@ -63,7 +64,7 @@ export function SkillDetail({
   const document = data?.document;
   // A built-in skill reads in the interface language; its copy and prompt entry stay as
   // installed, so only the strings shown here come from the other shipped language.
-  const label = skillLabels(skill ?? { name: "", description: "" }, language);
+  const label = skillLabels(skill ?? { name: "", description: "" }, contentLanguage(language));
   return (
     <div className={styles.detail}>
       <Button variant="ghost" className={`${styles.mini} ${styles.back}`} onClick={back}>

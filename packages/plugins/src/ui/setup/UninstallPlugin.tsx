@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { BuiltinApp, PluginInstallation } from "@b4drobot/plugins-contract/full";
 import { type Peer, useSettings } from "@b4drobot/renderer-kit";
 import { Button } from "@b4drobot/ui";
@@ -71,7 +72,7 @@ export function UninstallPlugin({
         .filter((connector) => connector.pluginInstallationId === installation.id)
         .map((connector) => (
           <div className={styles.card} key={connector.id}>
-            <strong>{connectorName(connector, apps, language)}</strong>
+            <strong>{connectorName(connector, apps, contentLanguage(language))}</strong>
             <span>{t(`connectors.status.${connector.status}`)}</span>
           </div>
         ))}

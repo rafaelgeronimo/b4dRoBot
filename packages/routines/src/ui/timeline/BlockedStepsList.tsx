@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type { RoutineBlockedStep } from "@b4drobot/protocol";
 import { useRpc, useSettings } from "@b4drobot/renderer-kit";
 import { Button } from "@b4drobot/ui";
@@ -53,8 +54,8 @@ export function BlockedStepsList({
       </div>
       <ul className={styles.blockedList}>
         {steps.map((step) => {
-          const title = step.title[language];
-          const summary = step.summary[language];
+          const title = step.title[contentLanguage(language)];
+          const summary = step.summary[contentLanguage(language)];
           const canRemember = step.canPreauthorize && !!step.preauthorizeScope;
           const remember = rememberByStep[step.id] === true;
           return (

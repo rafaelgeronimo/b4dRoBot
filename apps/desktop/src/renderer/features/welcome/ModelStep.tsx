@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   ChatGPTSignIn,
   configuredTextModels,
@@ -109,7 +110,7 @@ export function ModelStep({
   const { peer } = useRpc();
   const t = useT();
   const { language } = useSettings();
-  const route = RECOMMENDED_ROUTES[language];
+  const route = RECOMMENDED_ROUTES[contentLanguage(language)];
   const recommendedValue = JSON.stringify([route.provider, route.model]);
   const [mode, setMode] = useState<Mode | undefined>(undefined);
   const [selection, setSelection] = useState<{ epoch: number; identity: string }>();

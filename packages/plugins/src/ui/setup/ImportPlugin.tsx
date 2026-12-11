@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import {
   CONNECTOR_IMPORT_MAX_BYTES,
   type ConnectorAccess,
@@ -483,7 +484,8 @@ export function ImportPlugin({
     !uncertain;
   const name =
     preview &&
-    (preview.plugin?.application?.name[language] || localText(preview.name[language], language));
+    (preview.plugin?.application?.name[contentLanguage(language)] ||
+      localText(preview.name[contentLanguage(language)], contentLanguage(language)));
   return (
     <ConnectorPanel
       title={

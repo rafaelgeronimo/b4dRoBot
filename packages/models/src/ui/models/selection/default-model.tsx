@@ -109,7 +109,7 @@ export function DefaultModelSettings({
     ? [
         selected.contextWindow > 0 &&
           t("models.contextShort", {
-            count: new Intl.NumberFormat(language === "zh" ? "zh-CN" : "en", {
+            count: new Intl.NumberFormat(language === "zh" ? "zh-CN" : language, {
               notation: "compact",
             }).format(selected.contextWindow),
           }),

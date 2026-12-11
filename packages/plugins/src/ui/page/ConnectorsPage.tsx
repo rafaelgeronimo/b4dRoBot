@@ -1,3 +1,4 @@
+import { contentLanguage } from "@b4drobot/i18n";
 import type {
   BringOverResult,
   BuiltinApp,
@@ -412,14 +413,18 @@ export function ConnectorsPage({
     (item) => {
       const summary = skillPackageById.get(item.installationId);
       if (!summary) return [];
-      const packageName = localText(summary.name[language], language);
+      const packageName = localText(
+        summary.name[contentLanguage(language)],
+        contentLanguage(language),
+      );
       return [
         {
           key: `${item.installationId}:${item.skill?.path ?? ""}`,
           installationId: item.installationId,
           name: item.skill?.name ?? packageName,
           description:
-            item.skill?.description ?? localText(summary.description[language], language),
+            item.skill?.description ??
+            localText(summary.description[contentLanguage(language)], contentLanguage(language)),
           ...(item.skill ? { path: item.skill.path } : {}),
           packageName,
         },
@@ -455,7 +460,7 @@ export function ConnectorsPage({
     if (installation)
       setUninstalling({
         installation,
-        name: localText(summary.name[language], language),
+        name: localText(summary.name[contentLanguage(language)], contentLanguage(language)),
         skillCount: summary.skillCount,
       });
   };
@@ -649,8 +654,8 @@ export function ConnectorsPage({
         card
         who={!!shownFaces}
         status={badges}
-        name={app.name[language]}
-        description={app.description[language]}
+        name={app.name[contentLanguage(language)]}
+        description={app.description[contentLanguage(language)]}
         open={
           connected && connector
             ? () => setManage(connector.id)
@@ -700,10 +705,10 @@ export function ConnectorsPage({
             <Chip tone={connectorTone(active)}>{t(`connectors.status.${active.status}`)}</Chip>
           ) : undefined
         }
-        name={localText(summary.name[language], language)}
+        name={localText(summary.name[contentLanguage(language)], contentLanguage(language))}
         description={[
           t("connections.fromPackage"),
-          localText(summary.description[language], language),
+          localText(summary.description[contentLanguage(language)], contentLanguage(language)),
         ]
           .filter(Boolean)
           .join(" · ")}
@@ -732,8 +737,11 @@ export function ConnectorsPage({
         </Button>
       ))
     );
-    const name = localText(summary.name[language], language);
-    const description = localText(summary.description[language], language);
+    const name = localText(summary.name[contentLanguage(language)], contentLanguage(language));
+    const description = localText(
+      summary.description[contentLanguage(language)],
+      contentLanguage(language),
+    );
     const outside = rows.some((connector) => runsOutsideSandbox(connector, hostPlatform()));
     return (
       <Row
