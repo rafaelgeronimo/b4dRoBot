@@ -40,6 +40,8 @@ export const phoneActionMethods = [
   "groups.workflow.resolve",
   "groups.plan.resolve",
   "groups.plan.choose",
+  "bots.create",
+  "builtin.createBot",
   "bots.update",
   "memory.remove",
   "skills.setEnabled",

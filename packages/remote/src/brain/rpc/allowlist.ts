@@ -165,6 +165,7 @@ const methodTable = Object.freeze(Object.fromEntries(phoneMethods.map((method) =
  * outbound sends).
  */
 const phoneReads = new Set<string>([
+  "builtin.catalog",
   "bots.list",
   "groups.list",
   "endpoints.list",

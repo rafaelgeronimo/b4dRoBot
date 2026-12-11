@@ -41,7 +41,8 @@ interface GuardOptions {
 }
 /**
  * Settings checks that need the computer's current state, run on the phone gateway before the
- * request reaches the kernel. A permission widening needs the phone's local-unlock mark; connector
+ * request reaches the kernel. A permission widening, and creating a Bot from a role (which brings
+ * the role's tool permissions), need the phone's local-unlock mark; connector
  * access may only shrink from the phone. Reads go through the same kernel wrapper as the request.
  */
 export function phoneSettingsGuard(options: GuardOptions) {
@@ -92,6 +93,16 @@ export function phoneSettingsGuard(options: GuardOptions) {
     if (wider && !unlocked) throw new RpcError(RpcErrorCodes.unsupported, "remote_unlock_required");
     return request;
   }
+  function roleBot(params: Record<string, unknown>) {
+    const { [PHONE_UNLOCK_KEY]: mark, ...request } = params;
+    if (mark === true) return request;
+    options.audit(
+      "builtin.createBot",
+      "unlock_required",
+      settingsWriteFacts("builtin.createBot", request),
+    );
+    throw new RpcError(RpcErrorCodes.unsupported, "remote_unlock_required");
+  }
   async function connectorAccess(params: Record<string, unknown>, signal: AbortSignal) {
     const input = Methods["connectors.update"].params.parse(params);
     if (!input.access && !input.confirmationMode) return params;
@@ -112,6 +123,7 @@ export function phoneSettingsGuard(options: GuardOptions) {
     signal.throwIfAborted();
     if (!params || typeof params !== "object") return params;
     if (method === "permissions.set") return permissions(params as Record<string, unknown>, signal);
+    if (method === "builtin.createBot") return roleBot(params as Record<string, unknown>);
     if (method === "connectors.update")
       return connectorAccess(params as Record<string, unknown>, signal);
     return params;

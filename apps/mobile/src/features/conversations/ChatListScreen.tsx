@@ -6,8 +6,16 @@ import { useOffline } from "../../offline/OfflineProvider.tsx";
 import { useLanguage, useMobileSelector, useRuntime, useText } from "../../runtime/context.tsx";
 import { space, type } from "../../theme/scale.ts";
 import { useColors } from "../../theme/use-theme.ts";
-import { Banner, EmptyState, ErrorLine, SearchField } from "../../ui/controls.tsx";
+import {
+  Banner,
+  EmptyState,
+  ErrorLine,
+  ListCard,
+  SearchField,
+  Separator,
+} from "../../ui/controls.tsx";
 import { ComputerStatus, HeaderPill, OfflineBanner, TabHeader } from "../../ui/headers.tsx";
+import { OptionRow, Sheet } from "../../ui/sheet.tsx";
 import { StatRow } from "../../ui/stats.tsx";
 import { useTabBarInset } from "../../ui/tab-bar.tsx";
 import { useApprovals } from "../approvals/approvals-context.tsx";
@@ -115,9 +123,15 @@ export function ChatListScreen() {
     offline = useOffline();
   const [query, setQuery] = useState("");
   const [offlineDetails, setOfflineDetails] = useState(false);
+  // The plus button asks what to add: a Bot or a group.
+  const [adding, setAdding] = useState(false);
   const opening = useRef(0);
   const tabInset = useTabBarInset();
   const online = mobile.status === "online";
+  const add = (path: "/settings/new-bot" | "/settings/new-group") => {
+    setAdding(false);
+    router.push(path);
+  };
   const connecting = mobile.status === "connecting";
   const canReplyOffline = offline.unreachable && offline.ready.length > 0;
   const computer = mobile.devices.find((d) => d.id === mobile.selectedId)?.name ?? "";
@@ -246,15 +260,22 @@ export function ChatListScreen() {
             <HeaderPill title={t("contacts")} onPress={() => router.push("/contacts")} />
             <HeaderPill
               icon="plus"
-              label={t("newGroup")}
+              label={t("newBot")}
               disabled={!online}
-              onPress={() => router.push("/settings/new-group")}
+              onPress={() => setAdding(true)}
             />
           </>
         }
       >
         <HomeSummary />
       </TabHeader>
+      <Sheet visible={adding} onClose={() => setAdding(false)}>
+        <ListCard flush>
+          <OptionRow title={t("newBot")} onPress={() => add("/settings/new-bot")} />
+          <Separator />
+          <OptionRow title={t("newGroup")} onPress={() => add("/settings/new-group")} />
+        </ListCard>
+      </Sheet>
       <OfflineDetailsSheet
         visible={offlineDetails}
         can={canReplyOffline ? t("offlineDetailsList") : undefined}

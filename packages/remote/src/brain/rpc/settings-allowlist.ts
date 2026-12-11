@@ -1,12 +1,15 @@
 import { IdSchema, type Methods, RpcError, RpcErrorCodes } from "@b4drobot/protocol";
 
 /**
- * Bot and group settings on the phone. The same brain methods the desktop
+ * Bot and group creation and settings on the phone. The same brain methods the desktop
  * profile and group panels call, so both sides stay in sync through the existing change events.
  * Secrets, credentials, providers, imports, duplicate/archive/delete, avatar upload, file open and
  * new folders stay desktop-only by not being listed here.
  */
 export const settingsPhoneMethods = [
+  "builtin.catalog",
+  "builtin.createBot",
+  "bots.create",
   "bots.profile",
   "bots.update",
   "models.list",
@@ -54,6 +57,10 @@ export const PHONE_UNLOCK_KEY = "phoneUnlock";
 // Every settings write names the keys it may carry. A key added to a desktop schema later stays
 // desktop-only until it is reviewed here, instead of silently reaching the phone.
 const writableKeys: Partial<Record<(typeof settingsPhoneMethods)[number], readonly string[]>> = {
+  // A phone describes a new Bot; its model, persona and tools are chosen by the computer.
+  "bots.create": ["name", "description", "avatarShape", "avatarColor"],
+  // A role arrives with its own tool permissions, so the gate asks for the unlock mark.
+  "builtin.createBot": ["roleId", "name", PHONE_UNLOCK_KEY],
   "bots.update": [
     "botId",
     "name",
@@ -113,7 +120,8 @@ export function restrictSettingsParams(method: string, input: Record<string, unk
   if (method === "bots.update" && input.norms !== undefined && input.expectedNorms === undefined)
     throw unavailable();
   const mark = input[PHONE_UNLOCK_KEY];
-  if (mark !== undefined && (method !== "permissions.set" || mark !== true)) throw unavailable();
+  const marked = method === "permissions.set" || method === "builtin.createBot";
+  if (mark !== undefined && (!marked || mark !== true)) throw unavailable();
 }
 
 const identity = new Set([
@@ -121,12 +129,15 @@ const identity = new Set([
   "groupId",
   "id",
   "skillId",
+  "roleId",
   "expectedNorms",
   "expectedVersion",
   "expectedRevision",
   PHONE_UNLOCK_KEY,
 ]);
 const writes = new Set<string>([
+  "bots.create",
+  "builtin.createBot",
   "bots.update",
   "memory.remove",
   "skills.setEnabled",

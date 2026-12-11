@@ -44,6 +44,8 @@ const phoneActions: Record<PhoneActionMethod, TranslationKey> = {
   "groups.workflow.resolve": "activity.phone.groupPlan",
   "groups.plan.resolve": "activity.phone.groupPlan",
   "groups.plan.choose": "activity.phone.groupPlan",
+  "bots.create": "activity.phone.settings",
+  "builtin.createBot": "activity.phone.settings",
   "bots.update": "activity.phone.settings",
   "memory.remove": "activity.phone.memory",
   "skills.setEnabled": "activity.phone.skill",

@@ -122,7 +122,7 @@ export const unlockRequired = (error: unknown) =>
 /**
  * Tightening goes straight through. The computer decides what counts as widening; only when it
  * answers `remote_unlock_required` does the phone run its local unlock and resend the same change
- * with the unlock mark. This function is the app's only sender of that mark.
+ * with the unlock mark.
  */
 export async function setPermissions(
   c: Caller,
@@ -141,6 +141,36 @@ export async function setPermissions(
   const marked = { botId, ...patch, phoneUnlock: true as const };
   return c.call("permissions.set", marked as MethodParams["permissions.set"], signal);
 }
+/** A Bot from a built-in role; the computer asks for the unlock because roles bring permissions. */
+export async function createRoleBot(
+  c: Caller,
+  roleId: string,
+  unlock: Unlock,
+  signal?: AbortSignal,
+) {
+  // Persona and skills are installed on the computer before it answers.
+  const send = (mark: { phoneUnlock?: true }) =>
+    c.call(
+      "builtin.createBot",
+      { roleId, ...mark } as MethodParams["builtin.createBot"],
+      signal,
+      120_000,
+    );
+  try {
+    return (await send({})).bot;
+  } catch (error) {
+    if (!unlockRequired(error)) throw error;
+  }
+  await unlock(signal);
+  signal?.throwIfAborted();
+  return (await send({ phoneUnlock: true })).bot;
+}
+/** A Bot from the person's own description; the computer picks the model and writes the persona. */
+export const createCustomBot = (
+  c: Caller,
+  params: Pick<MethodParams["bots.create"], "name" | "description" | "avatarShape" | "avatarColor">,
+  signal?: AbortSignal,
+) => c.call("bots.create", params as MethodParams["bots.create"], signal, 60_000);
 /**
  * Stops this Bot using a connector: removes it from a selected list, or turns "every Bot" into a
  * list of the others. The desktop gateway refuses anything that would give a Bot more access.
