@@ -1,6 +1,21 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part11: Partial<Record<TranslationKey, string>> = {
+  "workspace.inboxAction.send_out": "{name} quer enviar conteúdo",
+  "workspace.inboxAction.agent_delegation": "{name} quer passar trabalho a um agente externo",
+  "workspace.memoryMode": "Quando ele aprende algo novo",
+  "workspace.inboxNote": "Pendências das conversas dos seus Bots, reunidas aqui",
+  "workspace.inboxKinds": "Categoria",
+  "workspace.inboxPending": "Para tratar",
+  "workspace.inboxView": "Ver",
+  "workspace.inboxAll": "Todos",
+  "workspace.inboxConfirmation": "Precisa confirmar",
+  "workspace.inboxActionRequired": "Precisa de ação",
+  "workspace.inboxRoutines": "Rotinas",
+  "workspace.inboxDone": "Tudo nesta categoria está resolvido",
+  "workspace.inboxEmpty": "Tudo em dia",
+  "workspace.inboxEmptyNote":
+    "Quando um Bot precisar de aprovação, decisão ou login, aparece aqui.",
   "workspace.botUnknown": "Bot",
   "workspace.sourceDm": "Conversa privada",
   "workspace.sourceGroup": "Grupo",
@@ -972,26 +987,4 @@ export const part11: Partial<Record<TranslationKey, string>> = {
     "allowed-tools lista {tools}. Esses nomes não concedem nada; as permissões do b4dRoBot continuam valendo.",
   "skills.compatibility.tool_mapping":
     "{tool} pode corresponder ao {replacement} do b4dRoBot; confira argumentos e comportamento.",
-  "skills.compatibility.cli":
-    "Detectada dependência da CLI {tool}. O b4dRoBot não tem esse comando; adapte a habilidade.",
-  "skills.compatibility.slash_command":
-    "Detectado um /comando. O b4dRoBot não tem esse mecanismo; adapte a habilidade.",
-  "skills.compatibility.subagent":
-    "Detectado Task ou subagentes; eles não chamam subtarefas do b4dRoBot diretamente.",
-  "skills.compatibility.claude_environment":
-    "Detectada dependência de variáveis CLAUDE. O b4dRoBot não as fornece.",
-  "skills.compatibility.claude_path":
-    "Detectada dependência da pasta .claude. O b4dRoBot não a usa como pasta da habilidade.",
-  "skills.compatibility.interpreter":
-    "Os scripts podem exigir o interpretador {runtime}. A disponibilidade não foi verificada.",
-  "skills.compatibility.shell_windows":
-    "Há scripts shell sem alternativa PowerShell. O Windows pode exigir Bash ou adaptação.",
-  "skills.compatibility.files_unavailable":
-    "Não foi possível ler a lista de arquivos; a análise de scripts e plataforma pode estar incompleta.",
-  "skills.memoryTitle": "Memória",
-  "skills.teach": "Ensinar uma vez",
-  "skills.import": "Importar arquivo",
-  "skills.importFolder": "Importar pasta",
-  "skills.note": "Cite na conversa e ela é usada; desativadas ficam fora do prompt de {bot}.",
-  "skills.alsoEnabled": "Também ativei as habilidades das quais depende: {names}",
 };
