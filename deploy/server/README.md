@@ -125,9 +125,21 @@ sudo deploy/server/vault-share.sh --remove notes          # take it back
 
 In the app: Connections > Knowledge, then add the vault under the vaults found.
 
-The mount is read-only, so Bots cannot change or delete anything in the vault. It is visible to the
-whole service, though, including the commands a Bot runs: share only what may be sent to your model
-provider. The files must be readable by the `b4drobot` user; the script reports those that are not.
+To let Bots edit notes, add `--write`, then turn editing on for the source in the app:
+
+```bash
+sudo deploy/server/vault-share.sh --write /home/me/notes
+```
+
+It gives `b4drobot` an ACL on the vault; the files stay yours, so your sync keeps working.
+`.obsidian` and Syncthing's folders stay read-only. Turn on file versioning in your sync first: it
+is the way back from a bad edit. A folder that appears later without group write needs the command
+run again.
+
+Without `--write` the mount is read-only and Bots cannot change or delete anything. Either way the
+vault is visible to the whole service, including the commands a Bot runs: share only what may be
+sent to your model provider. The files must be readable by the `b4drobot` user; the script reports
+those that are not.
 
 ## Not covered yet
 
