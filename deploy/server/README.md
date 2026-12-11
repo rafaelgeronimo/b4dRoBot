@@ -111,6 +111,24 @@ your repository builds the installer (it is not code signed).
 Known limits: texts that say "this computer" mean the server; attaching and choosing folders from
 the computer is untested; keep the app and the server on the same commit.
 
+## Obsidian vaults
+
+The brain reads files on the server and cannot open a folder dialog there. The Knowledge tab offers
+every folder inside `/srv/b4drobot-vaults` (`B4DROBOT_SERVER_VAULTS` in `server.env` changes it).
+
+Get the vault onto the server with whatever you already use (Syncthing, git, …), then share it:
+
+```bash
+sudo deploy/server/vault-share.sh /home/me/notes          # read-only, restarts the service
+sudo deploy/server/vault-share.sh --remove notes          # take it back
+```
+
+In the app: Connections > Knowledge, then add the vault under the vaults found.
+
+The mount is read-only, so Bots cannot change or delete anything in the vault. It is visible to the
+whole service, though, including the commands a Bot runs: share only what may be sent to your model
+provider. The files must be readable by the `b4drobot` user; the script reports those that are not.
+
 ## Not covered yet
 
 - Command isolation (bubblewrap) needs unprivileged user namespaces; Ubuntu 24.04 restricts them

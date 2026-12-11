@@ -592,9 +592,9 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "knowledge.empty.addObsidian": "Adicionar um cofre do Obsidian",
   "knowledge.empty.addFolder": "Adicionar uma pasta local de documentos",
   "knowledge.empty.addNotion": "Conectar o Notion",
-  "knowledge.detected": "Cofres do Obsidian encontrados neste computador",
+  "knowledge.detected": "Cofres do Obsidian encontrados",
   "knowledge.detected.note":
-    "Lidos da lista de cofres do Obsidian; só o caminho da pasta é adicionado, nunca suas notas.",
+    "Vêm da lista do próprio Obsidian ou da pasta de cofres do servidor. Só o caminho da pasta é adicionado; nenhuma nota é lida.",
   "knowledge.installed": "Instalado",
   "knowledge.add": "Adicionar",
   "knowledge.add.notion": "Notion",
@@ -715,7 +715,7 @@ export const part03: Partial<Record<TranslationKey, string>> = {
   "knowledge.error.notion_write_consent_changed":
     "A conexão do Notion ou as ações mudaram. Revise e confirme de novo.",
   "knowledge.error.picker_unavailable":
-    "A janela de pastas não está disponível agora. Abra a janela do b4dRoBot e tente de novo.",
+    'Não dá para escolher pastas aqui. Com um servidor, libere o cofre na pasta de cofres dele e ele aparece em "Cofres do Obsidian encontrados".',
   "knowledge.error.busy": "Outra fonte ainda está sendo tratada; tente em instantes.",
   "knowledge.error.vault_not_detected":
     "Esse cofre não está mais na lista do Obsidian. Busque de novo ou escolha a pasta.",

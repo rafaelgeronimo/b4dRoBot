@@ -7,6 +7,7 @@ import { configureModel, targetBot } from "../run.ts";
 import { listenForDesktop } from "./desktop.ts";
 import { deviceRequest } from "./devices.ts";
 import { removeStaleClaim } from "./stale-claim.ts";
+import { serverVaults } from "./vaults.ts";
 
 export interface ServeConfig {
   /** The brain's data directory (inside the unit's state directory). */
@@ -16,6 +17,8 @@ export interface ServeConfig {
   /** A `wss://` address of the operator's own relay. Setting it is the consent to use it. */
   relayUrl: string;
   deviceName: string;
+  /** The folder whose subfolders the Knowledge tab offers as vaults. */
+  vaultsDir: string;
   socketPath: string;
   /** Loopback port for the desktop app; absent keeps that way in closed. */
   desktopPort?: number;
@@ -35,7 +38,10 @@ const send = (socket: Socket, message: object) => socket.write(`${JSON.stringify
  */
 export async function serve(config: ServeConfig): Promise<number> {
   if (await removeStaleClaim(config.dataDir)) config.log("removed_stale_claim");
-  const owner = createHeadless(config.dataDir, { secrets: config.secrets });
+  const owner = createHeadless(config.dataDir, {
+    secrets: config.secrets,
+    knowledge: serverVaults(config.vaultsDir),
+  });
   const { client } = owner;
   let pairing = false;
   let desktop: Awaited<ReturnType<typeof listenForDesktop>> | undefined;
