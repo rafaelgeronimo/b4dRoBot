@@ -6,6 +6,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "memoryGraph.all": "Todos os Bots",
   "memoryGraph.aboutYou": "Sobre você",
   "memoryGraph.revision": "Revisão",
+  "memoryGraph.reference": "Referência",
   "memoryGraph.type": "Tipo",
   "memoryGraph.archive": "Arquivar",
   "memoryGraph.rename": "Renomear grupo",
@@ -28,6 +29,7 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "memorySettings.archivedOwner": "Arquivado",
   "memorySettings.active": "Ativo",
   "memorySettings.archived": "Arquivado",
+  "memorySettings.reference": "Referência",
   "memorySettings.more": "Carregar mais",
   "memorySettings.previous": "Página anterior",
   "memorySettings.next": "Próxima página",
@@ -947,6 +949,4 @@ export const part01: Partial<Record<TranslationKey, string>> = {
   "connectors.useReason.draft_expired": "Não confirmado a tempo; não enviado",
   "connectors.useReason.draft_failed": "O envio falhou",
   "connectors.useReason.draft_unknown": "Resultado desconhecido; confira no serviço",
-  "connectors.use.receipt": "Ver recibo",
-  "connectors.use.hideReceipt": "Ocultar recibo",
 };

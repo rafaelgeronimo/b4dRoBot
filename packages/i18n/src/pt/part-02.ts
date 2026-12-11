@@ -1,6 +1,8 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part02: Partial<Record<TranslationKey, string>> = {
+  "connectors.use.receipt": "Ver recibo",
+  "connectors.use.hideReceipt": "Ocultar recibo",
   "connectors.destinations": "Para onde vão os dados",
   "connectors.destinationsNote":
     "O que esta conexão envia e para onde, conforme os ajustes. Só categorias; sem conteúdo, argumentos ou segredos.",
@@ -991,6 +993,4 @@ export const part02: Partial<Record<TranslationKey, string>> = {
   "connections.drawer.status.busy": "Trabalhando",
   "connections.drawer.keySaved": "Chave salva",
   "connections.drawer.keyMissing": "Falta a chave",
-  "connections.drawer.lastUsed": "Usado {time}",
-  "connections.drawer.neverUsed": "Ainda não usado",
 };

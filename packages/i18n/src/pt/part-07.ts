@@ -1,6 +1,336 @@
 import type { TranslationKey } from "../zh.ts";
 
 export const part07: Partial<Record<TranslationKey, string>> = {
+  "settings.browserExtensionStatus.separate_data_dir":
+    "A extensão pode ser registrada a partir do b4dRoBot instalado, usando a pasta de dados padrão.",
+  "settings.browserExtensionStatus.other_instance":
+    "A extensão está conectada a outro b4dRoBot. Escolha Conectar aqui para passá-la para este.",
+  "settings.browserExtensionInstall": "Abrir loja",
+  "settings.browserExtensionCheck": "Verificar conexão",
+  "settings.browserExtensionRetry": "Tentar conectar de novo",
+  "settings.browserExtensionEdgeHelp":
+    "Instale pela Chrome Web Store. Se o Edge pedir, permita extensões de outras lojas.",
+  "settings.browserExtensionSafariHelp":
+    "Não existe extensão do b4dRoBot para Safari. Os Bots usam o navegador embutido automaticamente. Instale a extensão no Chrome ou Firefox para aproveitar seus logins.",
+  "settings.browserExtensionStoreHelp":
+    "Se a Chrome Web Store estiver indisponível, verifique a rede ou o proxy do navegador. Você também pode instalar a extensão no Firefox ou continuar com o navegador de Bot embutido.",
+  "settings.browserExtensionCheckHelp":
+    "Abra a extensão do b4dRoBot na barra do navegador e escolha Verificar conexão de novo.",
+  "settings.browserExtensionStatus.registration_failed":
+    "O b4dRoBot não conseguiu preparar a conexão com o navegador. Escolha Tentar conectar de novo.",
+  "settings.browserExtensionConnectHere": "Conectar aqui",
+  "settings.browserPreference": "Usar navegador",
+  "settings.browserPreferenceUser": "Preferir o seu navegador (usa seu login)",
+  "settings.browserPreferenceBot": "Usar só o navegador de Bot embutido do b4dRoBot",
+  "settings.startup": "Inicialização",
+  "settings.openAtLogin": "Abrir ao fazer login",
+  "settings.openAtLoginNote":
+    "Inicia o b4dRoBot automaticamente quando você entra neste computador.",
+  "settings.showTrayIcon": "Mostrar ícone na bandeja",
+  "settings.showTrayIconNote":
+    "Depois de fechar a janela, o b4dRoBot continua em segundo plano; abra pela bandeja ou barra de menu. Para encerrar, use Sair por completo no menu da bandeja.",
+  "settings.about": "Sobre",
+  "settings.exportLogs": "Exportar logs",
+  "settings.exportLogsNote":
+    "O arquivo contém logs com dados ocultados, versão e idioma/fuso do sistema, estados de conexão e de permissões observados, e status/códigos de erro/tempos das últimas 50 execuções e 200 chamadas de ferramentas. Sem texto de conversas, conteúdo de arquivos, contatos ou segredos. Nada é enviado automaticamente. Permissões não observadas aparecem como desconhecidas.",
+  "settings.exportingLogs": "Exportando logs…",
+  "settings.logsExported": "Logs exportados",
+  "settings.logsExportError": "Não foi possível exportar os logs. Tente de novo.",
+  "settings.data": "Dados e armazenamento",
+  "settings.dataLocation": "Local dos dados",
+  "settings.dataLocationNote":
+    "A cópia no computador das conversas, anexos, logs e runtimes de habilidades fica nesta pasta (um celular pareado ainda vê o histórico quando conectado). Chaves de API e senhas salvas ficam criptografadas no banco local com a proteção do sistema, nunca em texto puro.",
+  "settings.dataLocationLoading": "Lendo o local da pasta de dados…",
+  "settings.dataLocationError": "Não foi possível ler o local da pasta de dados. Tente de novo.",
+  "settings.openDataDir.darwin": "Abrir no Finder",
+  "settings.openDataDir.win32": "Abrir no Explorador",
+  "settings.openDataDir.linux": "Abrir pasta de dados",
+  "settings.openDataDirError": "Não foi possível abrir a pasta de dados. Tente de novo.",
+  "settings.storageUsageLoading": "Verificando uso do disco…",
+  "settings.storageUsageError": "Não foi possível calcular o uso do disco. Tente de novo.",
+  "settings.storageUsageSummary":
+    "Cerca de {total} no total · Banco e arquivos de Bots {chats} · Habilidades e runtimes {runtimes} · Logs e cache {logs} · Outros arquivos {other}",
+  "settings.storageUsageTruncated": " (estimativa parcial)",
+  "settings.storageUsageRefresh": "Atualizar",
+  "settings.runCleanup": "Limpar registros antigos de tarefas e arquivos temporários",
+  "settings.runCleanupNote":
+    "Remove registros antigos de tarefas elegíveis e arquivos temporários sem uso. O histórico de conversas e as tarefas com registro de restauração são mantidos. Você perde a opção de desfazer alterações de arquivos das tarefas removidas. A limpeza também apaga a prévia de inicialização e remove arquivos de resultado sem uso parados há pelo menos 10 minutos. Registros de auditoria ficam por 90 dias.",
+  "settings.runCleanupEstimateLoading":
+    "Estimando a limpeza de registros de tarefas com mais de {days} dias…",
+  "settings.runCleanupEstimate":
+    "Cerca de {size} em {files} arquivos temporários e {runs} registros antigos de tarefas para limpar. O tamanho conta só os arquivos. A prévia de inicialização também é apagada.",
+  "settings.runCleanupEstimateEmpty":
+    "Nenhum registro elegível com mais de {days} dias nem arquivos temporários. A limpeza ainda apaga a prévia de inicialização.",
+  "settings.runCleanupEstimateError":
+    "Não foi possível estimar o espaço a recuperar agora. Tente estimar de novo ou limpe mesmo assim.",
+  "settings.runCleanupEstimateIncomplete":
+    "Esta estimativa conta só os arquivos que o b4dRoBot conseguiu verificar. Tente de novo para uma estimativa mais completa.",
+  "settings.runCleanupEstimateRetry": "Estimar de novo",
+  "settings.runCleanupDays": "Dias",
+  "settings.backgroundCommands": "Comandos em segundo plano",
+  "settings.backgroundLimit": "Limite de tempo total",
+  "settings.backgroundLimitNote":
+    "Padrão de 120 minutos a partir do início do comando. Mover para segundo plano não reinicia a contagem. Mudanças valem na hora para comandos em andamento.",
+  "settings.backgroundMinutes": "Minutos",
+  "settings.backgroundLimitInvalid": "Digite um número inteiro de 30 a 1440",
+  "settings.backgroundLimitSave": "Salvar",
+  "settings.runCleanupAction": "Limpar",
+  "settings.runCleanupConfirm": "Confirmar limpeza",
+  "settings.runCleaning": "Limpando…",
+  "settings.runCleanupInvalid": "Digite um número inteiro de 1 a 36500 dias.",
+  "settings.runCleanupError":
+    "Não foi possível terminar de limpar registros e arquivos temporários. Tente de novo.",
+  "settings.runCleanupDone":
+    "Limpos {runs} registros antigos de tarefas e {files} arquivos temporários ({size} desses arquivos). A prévia de inicialização também foi apagada. Suas conversas continuam disponíveis.",
+  "audit.runRetention.cleaned":
+    "Limpou registros de execução com mais de {days} dias: {runs} execuções, {events} eventos, {executions} registros e {files} arquivos",
+  "audit.commandLogs.requested": "Pediu limpeza dos logs de comandos ({count} arquivos)",
+  "audit.commandLogs.deleted":
+    "Apagou {count} logs de comandos conforme a retenção ({bytes} bytes)",
+  "audit.runRetention.requested": "Pediu limpeza de registros de execução com mais de {days} dias",
+  "settings.saveError": "Não foi possível salvar os ajustes. Tente de novo.",
+  "errors.import_format_chatgpt": "O formato de exportação do ChatGPT não foi reconhecido.",
+  "errors.import_format_claude": "O formato de exportação do Claude não foi reconhecido.",
+  "errors.no_model":
+    "Nenhum modelo disponível. Configure um provedor nos Ajustes e escolha um modelo para este Bot.",
+  "errors.secrets_unavailable":
+    "Não foi possível acessar as credenciais no cofre do sistema (pode ser preciso aprovar de novo após uma atualização). Tente de novo e aprove o aviso do sistema, ou encerre o b4dRoBot por completo e reabra.",
+  "errors.subscription_unsupported":
+    "O login por assinatura está temporariamente indisponível. Use uma chave de API.",
+  "errors.claude_subscription_unsupported":
+    "O login por assinatura do Claude não é mais suportado. Use uma chave de API.",
+  "errors.chatgpt_reconnect_required":
+    "O login por assinatura está temporariamente indisponível. Use uma chave de API.",
+  "errors.openai_approval_required":
+    "É preciso aprovação da OpenAI. O login está indisponível no momento. Você ainda pode usar uma chave de API da OpenAI.",
+  "errors.chatgpt_plan_denied":
+    "O plano ChatGPT recusou o pedido: o login expirou ou o plano não pode usar este modelo. Entre de novo em Ajustes › Modelos e chaves de API › Assinaturas › Plano ChatGPT, ou escolha outro modelo.",
+  "errors.chatgpt_plan_not_eligible":
+    'A OpenAI diz que esta conta ChatGPT não pode usar o plano em outros apps agora (restrição de conta, workspace ou política). Entrar de novo não muda isso. Mude para "ChatGPT (login do Codex)" em Ajustes › Modelos e chaves de API › Assinaturas, ou escolha outro modelo ou uma chave de API da OpenAI.',
+  "errors.auth_failed":
+    "A autenticação falhou. Confira se a chave de API está certa, válida e com acesso a este modelo.",
+  "errors.billing":
+    "Sua conta não tem crédito suficiente ou cota paga. Recarregue no provedor e tente de novo.",
+  "errors.network":
+    "Não foi possível conectar ao serviço do modelo. Verifique a rede (em algumas regiões Google, OpenAI e outros precisam de proxy, configurado nos Ajustes) ou veja se o serviço local está rodando, e tente de novo.",
+  "errors.rate_limited":
+    "O serviço do modelo está limitando os pedidos temporariamente. Tente mais tarde.",
+  "errors.provider_error":
+    "O provedor do modelo não conseguiu concluir o pedido. Tente mais tarde.",
+  "errors.provider_overloaded":
+    "O provedor do modelo está sobrecarregado ou temporariamente indisponível. Tente mais tarde ou troque de modelo.",
+  "errors.provider_rejected":
+    "O provedor do modelo recusou o pedido (nome do modelo ou parâmetros não suportados). Tentar de novo não ajuda — troque de modelo ou revise os ajustes.",
+  "errors.aborted": "A resposta foi interrompida. O texto gerado até aqui foi mantido.",
+  "errors.internal":
+    "Algo deu errado internamente. Tente de novo. Se continuar, exporte os logs e fale com o desenvolvedor.",
+  "tray.open": "Abrir o b4dRoBot",
+  "tray.quit": "Sair",
+  "tray.backgroundTitle": "O b4dRoBot continua rodando em segundo plano",
+  "tray.backgroundBody":
+    "Abra o b4dRoBot pela bandeja. Para encerrar de vez, escolha Sair por completo no menu da bandeja.",
+  "permissions.serviceTrust": "Avaliação de confiança de certificados",
+  "permissions.serviceDirectory": "Consulta de usuários e grupos",
+  "permissions.serviceNotification": "Notificações do sistema",
+  "permissions.serviceKeychain": "Chaveiro do sistema",
+  "permissions.servicePasteboard": "Área de transferência do sistema",
+  "permissions.serviceProcessList": "Lista de processos",
+  "permissions.serviceUnknown": "Outro serviço do sistema",
+  "permissions.serviceOther": "Serviço do sistema {service}",
+  "permissions.sandboxRemembered": "Permissões de isolamento lembradas",
+  "permissions.sandboxRememberedSummary":
+    "{count} itens · Caminhos de escrita {writes} · Serviços locais {local} · Serviços do sistema {system}",
+  "permissions.sandboxRememberedSummary.one":
+    "{count} item · Caminhos de escrita {writes} · Serviços locais {local} · Serviços do sistema {system}",
+  "permissions.sandboxWrites": "Caminhos de escrita",
+  "permissions.sandboxLocal": "Serviços locais",
+  "permissions.sandboxSystem": "Serviços do sistema",
+  "approval.sandboxRemember": "Permitir e não perguntar de novo nesta pasta",
+  "approval.allowTaskWeb": "Permitir leitura da web pública nesta tarefa",
+  "approval.taskWebsiteHint":
+    "Vale para os membros, tentativas e reatribuições desta tarefa ou plano de grupo; só leitura de páginas públicas. Não inclui o navegador do Bot, logins, formulários nem endereços privados. Expira ao fim da tarefa, no cancelamento, ao concluir o plano ou ao reiniciar.",
+  "approval.allowConversation": "Permitir este site nesta conversa",
+  "approval.conversationWebsiteHint":
+    "Só leitura de páginas públicas em {domain} e subdomínios; sem navegador, login, formulários ou redes privadas. Só para este Bot e conversa; expira ao reiniciar.",
+  "permissions.singleRootScope": "Só na pasta {root}",
+  "permissions.topicGrantScope":
+    "Tópico {topic} · Pastas graváveis atuais: {roots} (acompanha mudanças do tópico)",
+  "permissions.topicGrantUnavailable":
+    "Pastas de trabalho indisponíveis; verificadas de novo antes de executar",
+  "permissions.topicGrantNoRoots": "Nenhuma pasta gravável",
+  "permissions.yoloUnisolated": "A aprovação automática executa comandos direto no Windows",
+  "permissions.yoloWindowsConsentedAt":
+    "Consentido em {date}. Comandos comuns elegíveis do Windows podem rodar direto em toda conversa com aprovação automática ligada. Retirar volta a exigir aprovação individual deles em todas essas conversas.",
+  "permissions.yoloWindowsConsented":
+    "Consentido. Comandos comuns elegíveis do Windows podem rodar direto em toda conversa com aprovação automática ligada. Retirar volta a exigir aprovação individual deles em todas essas conversas.",
+  "permissions.yoloWindowsNotConsented":
+    "Consentimento não dado. Você pode confirmar ao ligar a aprovação automática.",
+  "permissions.yoloWindowsWithdraw": "Retirar",
+  "permissions.yoloWindowsWithdrawFailed":
+    "Não foi possível retirar o consentimento. Tente de novo.",
+  "permissions.strictSandbox": "Isolamento estrito",
+  "permissions.strictSandboxNote":
+    "Ligado, um comando bloqueado pelo isolamento só explica o motivo; rodá-lo uma vez fora do isolamento não é oferecido, e a lista abaixo é ignorada.",
+  "permissions.sandboxAutoOutside": "Salvo automaticamente por uma versão antiga · inativo",
+  "permissions.sandboxUserOutside": "Permissão ativa · permitida por você",
+  "permissions.sandboxUserOutsidePaused":
+    "O isolamento estrito está ligado · sua permissão está pausada",
+  "permissions.sandboxRememberedOutside": "Permissão de execução direta lembrada",
+  "permissions.sandboxAutoDelete": "Apagar",
+  "permissions.sandboxOutsideCommands": "Comandos que rodam direto (fora do isolamento)",
+  "permissions.sandboxOutsideCommandsNote":
+    "Uma entrada por linha, com o programa e argumentos fixos, opcionalmente terminando em * (por exemplo git *). Cada parte de um comando composto precisa corresponder. Comandos com redirecionamento, cd ou expansão de variável não correspondem. Entradas manuais exigem confirmação toda vez. Permissões lembradas valem só na pasta listada e seguem as permissões comuns em conversas diretas. Execuções diretas não têm isolamento de arquivos nem de rede.",
+  "permissions.sandboxOutsidePlaceholder": "ex.: git * (um por linha)",
+  "permissions.sandboxOutsideCommandsStrict":
+    "O isolamento estrito está ligado, então a lista não está em vigor.",
+  "permissions.sandboxOutsideCommandsInvalid":
+    "Entrada inválida: uma por linha, um programa e seus argumentos, * só no final, no máximo 32 entradas.",
+  "permissions.unisolated": "Roda direto (sem isolamento)",
+  "permissions.note.run_command.windows":
+    "O Windows não consegue isolar comandos, então eles rodam direto como você. Ações de leitura suportadas (como listar ou ler arquivos) rodam direto quando as permissões deixam.",
+  "permissions.info.run_command.windows":
+    "Não permitir bloqueia comandos. Ações de leitura suportadas rodam direto quando as permissões deixam. Os outros comandos perguntam toda vez, a menos que a aprovação automática esteja ligada na conversa e você tenha consentido com a execução direta.",
+  "permissions.windowsAlwaysUnavailable":
+    "O Windows não consegue isolar comandos, então Executar comandos não pode ser Sempre; ligue a aprovação automática em uma conversa separadamente",
+  "permissions.connectionsAndSending": "Conexões e envios",
+  "permissions.confirmEverySend": "Este Bot pergunta antes de todo envio",
+  "approval.connection": "App conectado",
+  "approval.connectedTool": "Esta operação",
+  "approval.connectionId": "ID da conexão",
+  "approval.toolId": "ID da ferramenta",
+  "approval.connectorDetails": "Detalhes da conexão e da ferramenta",
+  "approval.connectorHint.once":
+    "Permitir só esta chamada de leitura. Perguntar de novo da próxima vez.",
+  "approval.connectorHint.bot":
+    "Permitir que este Bot use a conexão. Permissões de ferramentas e confirmações de envio continuam valendo.",
+  "approval.connectorHint.all":
+    "Permitir que todos os Bots usem a conexão. Permissões de ferramentas e confirmações de envio continuam valendo.",
+  "approval.connectorAccess": "Acesso a esta conexão",
+  "approval.connectorOnce": "Só desta vez",
+  "approval.connectorBot": "Sempre permitir este Bot",
+  "approval.connectorAll": "Permitir todos os Bots",
+  "approval.connectorAllow": "Permitir",
+  "log.previous": "Anterior",
+  "log.next": "Próximo",
+  "log.wrap": "Quebrar linhas",
+  "log.close": "Fechar",
+  "log.more": "Carregar mais",
+  "permissions.adjust": "Ajustar permissões",
+  "permissions.scope": "Alcance da permissão",
+  "permissions.allBots": "Todos os bots",
+  "permissions.followGlobal": "Seguir os ajustes globais",
+  "permissions.ceiling": "Padrão global: {level}; este Bot pode escolher por conta própria.",
+  "permissions.custom": "Ajuste independente",
+  "audit.messages.read": "Leu {messages} mensagens e {conversations} conversas",
+  "audit.messages.count": "Mensagens / conversas",
+  "permissions.limited": "Os limites da pasta de trabalho e do sistema continuam valendo",
+  "permissions.effective": "Nível em vigor: {level}",
+  "permissions.globalNetwork":
+    "Os ajustes globais de rede são o padrão; este Bot pode escolher os próprios sites.",
+  "permissions.domainOutsideGlobal": "Digite um domínio de site válido.",
+  "permissions.domainLimited": "Sites: {domain}",
+  "permissions.note.computer":
+    "Cada tarefa pergunta antes com um cartão de concessão. Permissões do sistema e apps bloqueados ficam na página Uso do computador.",
+  "permissions.note.read_ai_config":
+    "Aprove cada leitura; valores sensíveis são removidos antes. A aprovação automática permite uma vez sem lembrar.",
+  "permissions.note.read_messages":
+    "Permitido por padrão. Lê os próprios tópicos e o histórico de grupo permitido; busca só nas conversas privadas deste Bot ou no grupo atual.",
+  "permissions.note.send_out":
+    "Mensagens e mudanças feitas por conexões. Enviar como você exige sua confirmação toda vez.",
+  "permissions.note.agent_delegation":
+    "Passa um trabalho para um agente externo que você adicionou (como o Codex); ele trabalha na pasta deste tópico com a própria conta. O trabalho é enviado a esse agente e ao provedor de modelo dele.",
+  "settings.permissions": "Permissões",
+  "sidebar.waiting": "Precisa da sua atenção",
+  "sidebar.waitingFor": "Esperando você: {title}",
+  "approval.label": "Aprovação de operação",
+  "approval.danger": "Operação perigosa: revise com cuidado. A permissão é pedida toda vez.",
+  "approval.dangerReview": "Operação perigosa. Revise com cuidado.",
+  "approval.deny": "Negar",
+  "approval.allowOnce": "Permitir desta vez",
+  "approval.allowRound": "Permitir nesta rodada",
+  "approval.windowsConsentAgree": "Concordar e executar direto",
+  "approval.windowsConsentTitle": "Executar comandos comuns direto neste computador?",
+  "approval.windowsConsentBody":
+    "O Windows não tem sandbox de comandos. Se você concordar, comandos comuns que um Bot roda na pasta de trabalho (como builds, testes, git e instalação de dependências) podem rodar sem perguntar toda vez. Eles rodam na sua conta do Windows, então podem ler e alterar arquivos que você acessa e usar a rede.",
+  "approval.windowsConsentStillAsks":
+    "O b4dRoBot ainda pergunta antes de apagar arquivos fora da pasta de trabalho ou que não consegue confirmar, usar direitos de administrador, gravar fora da pasta de trabalho, mexer em pastas de chaves ou credenciais ou mudar ajustes do sistema.",
+  "approval.windowsConsentScope":
+    "Isto vale só em conversas com aprovação automática ligada ou quando você escolheu “Permitir nesta rodada”; concordar também libera os comandos comuns desta rodada. Todo comando executado direto é registrado, e você pode retirar isso em Ajustes › Permissões.",
+  "approval.windowsCommandsAsk":
+    "Este computador não concordou em executar comandos comuns direto: com a aprovação automática ligada, os comandos comuns desta tarefa ainda perguntam toda vez.",
+  "approval.allowRoundHint":
+    "Não perguntar de novo sobre este tipo de ação até o fim desta rodada. Etapas arriscadas, pagas e enviadas em seu nome continuam perguntando. Nada fica lembrado.",
+  "approval.allowAlways": "Sempre permitir",
+  "approval.alwaysHint":
+    "“Sempre permitir”: {scope}. Você pode revogar na aba Permissões deste Bot.",
+  "approval.sandboxRememberHint":
+    "Sempre permitir: {scope}. Revogue em Ajustes › Permissões › Permissões de isolamento lembradas.",
+  "approval.routineRememberHint":
+    "{scope}. Você pode revogar quando quiser nas Permissões desta rotina.",
+  "approval.revokeServiceHint": "Revogar o acesso ao serviço nos Ajustes",
+  "approval.systemServiceDetails": "Mostrar identificador do serviço do sistema",
+  "approval.rememberPrograms":
+    "Não perguntar de novo para os mesmos programas ({programs}) nas pastas de trabalho, incluindo subpastas",
+  "approval.rememberWeb": "Não perguntar de novo para {scope} (sem subdomínios)",
+  "approval.rememberPrivateOrigin":
+    "Lembrar este endereço privado ({origin}) e não perguntar de novo (revogável em Permissões)",
+  "permissions.privateOriginScope": "Endereço privado · {origin}",
+  "approval.rememberSubmit":
+    "Não perguntar de novo antes de enviar formulários em {scope} (inclui subdomínios)",
+  "permissions.submitScope": "Enviar formulários · {site}",
+  "approval.rememberWebRead":
+    "Não perguntar de novo quando este Bot lê páginas públicas (só leitura; navegador do Bot, logins e envio de formulários continuam perguntando; endereços privados continuam bloqueados)",
+  "permissions.webReadScope": "Ler páginas públicas da web",
+  "approval.rememberPaidImage": "Não perguntar de novo para este Bot com este modelo ({model})",
+  "permissions.paidImageScope": "Geração de imagem paga · {model}",
+  "approval.rememberWrite":
+    "Não perguntar de novo para gravações nas pastas de trabalho, incluindo subpastas",
+  "approval.groupWriteHint":
+    "O ajuste de gravação de arquivos deste grupo exige aprovação. Lembrar o acesso de gravação nestas pastas cobre os membros do grupo, então etapas seguintes no mesmo local não perguntam de novo. Gravações fora destas pastas continuam exigindo aprovação toda vez.",
+  "approval.rememberFolder": "Não perguntar de novo para este tipo de operação nesta pasta",
+  "approval.chatCountdown": "Restam {time} · Pausa para sua decisão quando o tempo acabar",
+  "approval.countdown": "Restam {time} · Expira se não for respondido",
+  "approval.paused": "Pausado — esperando você",
+  "approval.awaitingExpiry": "Confirmando o resultado…",
+  "approval.row.command": "Comando",
+  "approval.row.tokens": "Tokens",
+  "approval.row.cwd": "Pasta",
+  "approval.tokensHidden": "{names} (o valor nunca é mostrado)",
+  "approval.tokenInjection":
+    "O cartão esconde o valor do token. Depois de aprovado, o programa recebe o valor original em uma variável de ambiente ao rodar.",
+  "approval.allowTokenAlways": "Sempre permitir este token",
+  "approval.allowTokensAlways": "Sempre permitir estes tokens",
+  "approval.allowFuture": "Sempre permitir",
+  "approval.whyAsk": "Por que estão me perguntando?",
+  "approval.yoloSkip":
+    "A aprovação automática está ligada, mas {reason}, então sempre precisa do seu OK.",
+  "approval.yoloSkip.danger": "esta etapa é arriscada",
+  "approval.yoloSkip.windows_delete_variable":
+    "o alvo da exclusão usa uma variável, então o b4dRoBot não sabe o que será removido",
+  "approval.yoloSkip.windows_delete_wildcard":
+    "o alvo da exclusão usa curingas (* ou ?) e pode remover vários arquivos",
+  "approval.yoloSkip.windows_delete_piped":
+    "o alvo da exclusão vem de um pipeline, então o b4dRoBot não sabe de antemão o que será removido",
+  "approval.yoloSkip.windows_delete_outside":
+    "o alvo da exclusão está fora da pasta de trabalho deste comando",
+  "approval.yoloSkip.windows_delete_protected":
+    "o alvo da exclusão está em uma pasta protegida (dados do b4dRoBot, pasta inicial de comandos, raiz somente leitura ou pasta do sistema)",
+  "approval.yoloSkip.windows_delete_workplace_root":
+    "a exclusão recursiva atinge a própria pasta de trabalho ou uma das pastas acima",
+  "approval.yoloSkip.windows_delete_dynamic":
+    "a exclusão está dentro de uma sintaxe dinâmica ou aninhada (como cmd /c, bloco de script, Invoke-Expression ou um alias)",
+  "approval.yoloSkip.windows_delete_unparsed":
+    "não foi possível resolver o caminho do alvo da exclusão",
+  "approval.yoloSkip.send": "esta etapa envia algo a outras pessoas em seu nome",
+  "approval.yoloSkip.paid": "esta etapa custa dinheiro",
+  "approval.yoloSkip.stop": "esta etapa interrompe um trabalho em andamento",
+  "approval.yoloSkip.unknownAgentAction":
+    "esta é uma ação de agente externo que o b4dRoBot não consegue identificar",
+  "approval.yoloSkip.windows": "esta etapa roda sem o isolamento de comandos do Windows",
+  "approval.yoloSkip.windowsConsent":
+    "A aprovação automática está ligada, mas este computador não concordou em executar comandos comuns direto. Revise esse consentimento na confirmação da aprovação automática da conversa.",
+  "approval.yoloSkip.windowsCommand":
+    "os efeitos deste comando do Windows não podem ser verificados",
   "approval.yoloSkip.windowsRead":
     "este comando do Windows lê arquivos fora das pastas de trabalho",
   "approval.yoloSkip.other": "este tipo de ação",
@@ -32,9 +362,32 @@ export const part07: Partial<Record<TranslationKey, string>> = {
   "approval.outsideWriteFolderHint":
     "Use o seletor do sistema para adicionar uma pasta gravável a este tópico. Adicionar invalida este pedido para o Bot tentar de novo. Você também pode adicionar pastas pelo menu de pasta do tópico.",
   "approval.addWritableFolder": "Adicionar esta pasta como gravável",
+  "commandProtection.title": "Proteção do sistema para comandos",
+  "commandProtection.blocked":
+    "Comandos de Bots que exigem proteção do sistema ficam bloqueados neste computador até ela ser restaurada.",
+  "commandProtection.ready":
+    "A proteção do sistema está pronta. Pode pedir ao Bot para tentar de novo.",
+  "commandProtection.checkFailed":
+    "O b4dRoBot não conseguiu verificar se a proteção está pronta. Verifique de novo.",
+  "commandProtection.installNote":
+    "O b4dRoBot vai instalar isto pelo instalador de software do sistema. O sistema pode pedir confirmação de administrador.",
+  "commandProtection.manualNote":
+    "Peça ao administrador para instalar o software necessário e verifique de novo.",
+  "commandProtection.outcome.installed":
+    "Instalação concluída. Espere alguns segundos e verifique a proteção de novo.",
+  "commandProtection.outcome.denied":
+    "O sistema não aprovou a instalação. Tente de novo ou copie o comando para o administrador.",
+  "commandProtection.outcome.failed":
+    "O instalador do sistema não terminou. Tente de novo ou copie o comando para o administrador.",
+  "commandProtection.outcome.busy":
+    "Já há uma instalação em andamento. Espere um momento e verifique de novo.",
   "commandProtection.advanced": "Avançado",
+  "commandProtection.apparmor":
+    "Peça ao administrador para ver o log de negativas do AppArmor do executável e perfil afetados. Se já houver um perfil bwrap que permite user namespaces mas ainda não carregado, ele pode usar o comando abaixo.",
+  "commandProtection.copy": "Copiar comando",
   "commandProtection.copied": "Copiado",
   "commandProtection.recheck": "Verificar de novo",
+  "commandProtection.install": "Instalar {dependency}",
   "isolation.available": "Ativada",
   "workplaces.remove": "Remover",
   "workplaces.removeNamed": "Remover {name}",
@@ -689,291 +1042,4 @@ export const part07: Partial<Record<TranslationKey, string>> = {
   "workspace.name": "Nome",
   "workspace.description": "O trabalho dele",
   "workspace.persona": "Personalidade",
-  "workspace.avatar": "Avatar",
-  "workspace.robots": "Robôs",
-  "workspace.shape": "Formato",
-  "workspace.color": "Cor",
-  "workspace.eyes": "Olhos",
-  "workspace.duplicate": "Fazer uma cópia",
-  "workspace.share": "Exportar como arquivo .b4drobot",
-  "workspace.topics": "Tópicos",
-  "workspace.newTopic": "Novo tópico",
-  "workspace.untitled": "Novo tópico",
-  "workspace.currentTopic": "Tópico atual",
-  "workspace.more": "Carregar mais",
-  "workspace.close": "Fechar",
-  "workspace.empty": "Nada aqui ainda",
-  "workspace.noMatch": "Nenhuma conversa encontrada",
-  "workspace.unavailable": "Este recurso ainda não está disponível. Tente mais tarde.",
-  "workspace.failed": "Não foi possível concluir a ação. Tente de novo.",
-  "workspace.nameTaken": "Já existe um Bot chamado “{name}”. Escolha outro nome.",
-  "workspace.sidebarLoadFailed": "Não foi possível atualizar a lista lateral. Tente de novo.",
-  "workspace.sidebarDetailsFailed":
-    "Não foi possível atualizar as informações extras da barra lateral. Tente de novo.",
-  "workspace.sidebarLookupFailed":
-    "Não foi possível confirmar o local da conversa. Tente abrir de novo.",
-  "workspace.sidebarOpenFailed":
-    "Não foi possível confirmar o estado da conversa na barra lateral. Tente abrir de novo.",
-  "workspace.sidebarOpenUncertain":
-    "A confirmação da barra lateral expirou e o resultado é desconhecido. Tente abrir de novo.",
-  "workspace.sidebarOpening": "Abrindo a conversa…",
-  "workspace.rerollAvatar": "Tentar outro",
-  "workspace.personaNorms": "Personalidade e diretrizes de trabalho",
-  "workspace.groupIdentity": "Nome do grupo e coordenador",
-  "workspace.groupMinimum": "Selecione pelo menos dois membros.",
-  "workspace.groupCoordinatorRequired": "Selecione um coordenador elegível.",
-  "workspace.groupBack": "Voltar",
-  "workspace.jobRequired": "Descreva o trabalho do Bot antes de criá-lo.",
-  "workspace.emptyPersona":
-    "A personalidade está vazia; este Bot usa as regras gerais e as normas de trabalho atuais.",
-  "workspace.saved": "Salvo",
-  "workspace.copied": "ID da conversa copiado",
-  "workspace.copyMissing": "Ainda não há ID de conversa. Comece uma conversa antes de copiar.",
-  "workspace.pin": "Fixar",
-  "workspace.pinned": "Fixado",
-  "workspace.unpin": "Desafixar",
-  "workspace.move": "Mover para grupo…",
-  "workspace.newSection": "Mover para um novo grupo",
-  "workspace.defaultSection": "Lista padrão",
-  "workspace.sectionName": "Nome do grupo",
-  "workspace.rename": "Renomear",
-  "workspace.renameGroup": "Renomear conversa de grupo",
-  "workspace.renameSection": "Renomear grupo",
-  "workspace.removeSection": "Apagar grupo",
-  "workspace.sectionMenu": "Menu do grupo",
-  "workspace.unread": "Marcar como não lida",
-  "workspace.read": "Marcar como lida",
-  "workspace.unreadLabel": "Não lidas",
-  "workspace.copyId": "Copiar ID da conversa",
-  "workspace.hide": "Ocultar da barra lateral",
-  "workspace.menu": "Menu da conversa",
-  "workspace.confirmBot":
-    "Arquivar e parar este Bot? Conversas e anexos ficam por 30 dias. Dá para restaurar em Arquivados, no fim da barra lateral, antes da limpeza automática.",
-  "workspace.confirmGroup": "Apagar este grupo, as tarefas e as mensagens? Não dá para desfazer.",
-  "workspace.confirmSection": "As conversas voltam para a lista padrão.",
-  "workspace.confirmClear":
-    "Limpar as memórias deste Bot? As memórias compartilhadas do usuário são mantidas.",
-  "workspace.memory": "Memória",
-  "workspace.auto": "Lembrar automaticamente",
-  "workspace.ask": "Perguntar antes",
-  "workspace.memoryNote":
-    "Memórias apagadas não são usadas em novas respostas; conversas anteriores podem manter o conteúdo antigo.",
-  "workspace.memoryEdit": "Editar memória",
-  "workspace.clear": "Limpar memória",
-  "workspace.proposal": "Quer lembrar",
-  "workspace.propose.add": "Pedido para adicionar uma memória",
-  "workspace.propose.update": "Pedido para atualizar uma memória",
-  "workspace.propose.remove": "Pedido para apagar uma memória",
-  "workspace.propose.move": "Pedido para mover uma memória",
-  "workspace.memoryTarget": "Memória alvo:",
-  "workspace.memoryRemoveTarget": "Memória a apagar:",
-  "workspace.memoryMoveTo": "Mover isto de Sobre você para {bot}:",
-  "workspace.memoryMoveMerged": "Depois de juntar:",
-  "workspace.memoryMoveKeep": "Não mover",
-  "workspace.memorySource": "Do tópico:",
-  "workspace.memorySourceOpen": "Abrir o tópico de origem",
-  "workspace.memoryExtraction": "Extrair memórias das conversas",
-  "workspace.memoryExtractionNote":
-    "Depois que um tópico se assenta, preferências e combinados são tirados dele e salvos como memórias.",
-  "workspace.memoryExtractionFailed": "A chave não foi salva. Tente de novo.",
-  "workspace.memoryReplacement": "Vai lembrar:",
-  "workspace.memoryCard.willRemember": "Vai lembrar: {text}",
-  "workspace.memoryCard.willUpdate": "Vai atualizar para: {text}",
-  "workspace.memoryCard.willRemove": "Vai remover: {text}",
-  "workspace.memoryCard.willMove": "Vai mover para {bot}: {text}",
-  "workspace.memoryCard.dest.project_agents_md":
-    "Gravado no AGENTS.md da pasta “{folder}”. Todo Bot, grupo e outra ferramenta de código que trabalhe nesta pasta pode ler",
-  "workspace.memoryCard.dest.project_db":
-    "Salvo na memória do projeto neste computador, legível por todo Bot e grupo que trabalha nesta pasta",
-  "workspace.memoryCard.dest.user":
-    "Salvo na sua memória pessoal (Sobre você), usada por todo Bot e grupo",
-  "workspace.memoryCard.dest.bot": "Salvo só na memória deste Bot; os outros Bots não veem",
-  "workspace.memoryCard.dest.group":
-    "Salvo na memória compartilhada deste grupo, legível por todos os membros",
-  "workspace.memoryCard.viewFileChanges": "Ver alterações do arquivo",
-  "workspace.memoryCard.hideFileChanges": "Ocultar alterações do arquivo",
-  "workspace.memoryCard.destWithUndo.project_agents_md":
-    "Gravado no AGENTS.md da pasta “{folder}”. Todo Bot, grupo e outra ferramenta de código nesta pasta pode ler; se não quiser mais, apague esta linha do arquivo.",
-  "workspace.memoryCard.from.project_agents_md":
-    "Removido do AGENTS.md da pasta “{folder}”, então Bots, grupos e ferramentas de código que trabalham aqui param de ler",
-  "workspace.memoryCard.from.project_db":
-    "Removido da memória do projeto neste computador, então Bots e grupos desta pasta param de ler",
-  "workspace.memoryCard.from.user":
-    "Removido da sua memória pessoal (Sobre você), então Bots e grupos param de usar",
-  "workspace.memoryCard.from.bot": "Removido da memória deste Bot",
-  "workspace.memoryCard.from.group":
-    "Removido da memória compartilhada deste grupo, então os membros param de ler",
-  "workspace.memoryCard.current": "Lembrado hoje:",
-  "workspace.memoryCard.changeTo": "Mudar para:",
-  "workspace.memoryCard.removing": "Esta nota será apagada:",
-  "workspace.memoryCard.heading.add.project": "Anotar algo sobre este projeto",
-  "workspace.memoryCard.heading.add.user": "Lembrar algo sobre você",
-  "workspace.memoryCard.heading.add.bot": "Lembrar algo",
-  "workspace.memoryCard.heading.add.group": "Salvar uma nota compartilhada do grupo",
-  "workspace.memoryCard.heading.conflict": "Possível conflito de memória",
-  "workspace.memoryCard.heading.duplicate": "Possível memória duplicada",
-  "workspace.memoryCard.ask.conflict": "{name} achou duas memórias que podem estar em conflito",
-  "workspace.memoryCard.ask.duplicate": "{name} achou duas memórias que podem ser duplicadas",
-  "workspace.memoryCard.otherMemory": "Outra memória",
-  "workspace.memoryCard.archiveDuplicate": "Arquivar esta memória",
-  "workspace.memoryCard.heading.update": "Mudar uma memória",
-  "workspace.memoryCard.heading.remove": "Apagar uma memória",
-  "workspace.memoryCard.heading.move": "Mover uma memória",
-  "workspace.memoryCard.ask.add.project": "{name} quer anotar algo sobre este projeto",
-  "workspace.memoryCard.ask.add.user": "{name} quer lembrar algo sobre você",
-  "workspace.memoryCard.ask.add.bot": "{name} quer lembrar algo",
-  "workspace.memoryCard.ask.add.group": "{name} quer salvar uma nota compartilhada do grupo",
-  "workspace.memoryCard.ask.update": "{name} quer mudar uma memória",
-  "workspace.memoryCard.ask.remove": "{name} quer apagar uma memória",
-  "workspace.memoryCard.ask.move": "{name} quer mover uma memória",
-  "workspace.memoryTargetUnavailable":
-    "Não foi possível ler esta memória agora. Selecione Tentar de novo.",
-  "workspace.memoryTargetGone":
-    "Esta memória não existe mais (pode ter sido apagada ou arquivada), então a sugestão não tem o que mudar.",
-  "workspace.memoryTargetDismiss": "Dispensar esta sugestão",
-  "workspace.confirmMemory.add": "Lembrar",
-  "workspace.confirmMemory.update": "Confirmar atualização",
-  "workspace.confirmMemory.remove": "Confirmar exclusão",
-  "workspace.confirmMemory.move": "Confirmar mudança de lugar",
-  "workspace.undoUnavailable":
-    "Esta mudança de memória não pode mais ser desfeita. Veja as memórias atuais.",
-  "workspace.undoDone": "Esta mudança de memória foi desfeita.",
-  "workspace.memoryUncertain":
-    "A operação de memória não está confirmada. Veja as memórias atuais antes de tentar de novo.",
-  "workspace.undoConflict":
-    "Esta memória mudou desde então e não pode ser desfeita. Veja as memórias atuais.",
-  "workspace.memoryApplied.add": "Lembrado",
-  "workspace.memoryApplied.update": "Memória atualizada",
-  "workspace.memoryApplied.remove": "Memória apagada",
-  "workspace.memoryApplied.move": "Memória movida",
-  "workspace.accept": "Aceitar",
-  "workspace.reject": "Recusar",
-  "workspace.undo": "Desfazer",
-  "workspace.remembered": "Lembrado",
-  "workspace.inbox": "Precisa de você",
-  "workspace.inboxShort": "Caixa de entrada",
-  "workspace.failedPreview": "Falhou: {reason}",
-  "workspace.routinesShort": "Rotinas",
-  "workspace.auditShort": "Log",
-  "workspace.approval": "Aprovação",
-  "workspace.reauth": "Entrar de novo",
-  "workspace.openChat": "Abrir conversa",
-  "workspace.search": "Buscar Bots, grupos e mensagens",
-  "workspace.running": "Executando",
-  "workspace.groupPaused": "Pausado",
-  "workspace.queued": "Na fila",
-  "workspace.idle": "Ocioso",
-  "workspace.active": "Cérebro pronto",
-  "workspace.permissions": "Permissões próprias",
-  "workspace.inherit": "Seguir o global",
-  "workspace.global": "Ajuste global: {level}",
-  "workspace.network": "Acesso à rede e concessões",
-  "workspace.secrets": "Chaves e gerenciador de senhas",
-  "workspace.createUncertain":
-    "Pode ter sido criado. Feche esta janela e veja suas conversas antes de criar de novo.",
-  "workspace.thinking": "Nível de raciocínio",
-  "workspace.model": "Modelo",
-  "workspace.edit": "Editar",
-  "workspace.deleteMemory": "Apagar memória",
-  "workspace.sectionActions": "Ações do grupo",
-  "workspace.invalid": "Confira os campos.",
-  "workspace.cancelCreation": "Parar de esperar",
-  "workspace.waitingNote":
-    "A criação ainda pode terminar. Depois de fechar, atualize a lista de conversas para ver o resultado.",
-  "workspace.pendingCount": "{count} itens precisam de você",
-  "workspace.searchNote": "Busca em todas as mensagens, das mais novas primeiro",
-  "workspace.searchOlder": "Buscar mensagens antigas",
-  "workspace.searchChats": "Conversas · {count}",
-  "workspace.searchMessages": "Mensagens · {count}",
-  "workspace.searchUnknownChat": "Conversa desconhecida",
-  "workspace.chatWith": "Conversa com {name}",
-  "workspace.refresh": "Atualizar conversas",
-  "botBrowser.title": "Navegador de {name}",
-  "botBrowser.live": "Ao vivo",
-  "botBrowser.youDrive": "Você está no controle",
-  "botBrowser.connecting": "Conectando",
-  "botBrowser.wide": "Largo",
-  "botBrowser.narrow": "Estreitar",
-  "botBrowser.close": "Ocultar",
-  "botBrowser.fullscreen": "Tela cheia",
-  "botBrowser.exitFullscreen": "Sair da tela cheia",
-  "botBrowser.escHint": "Esc para sair",
-  "botBrowser.tabs": "Abas",
-  "botBrowser.untitled": "Nova aba",
-  "botBrowser.address": "Endereço",
-  "botBrowser.addressEdit": "Digite um endereço e pressione Enter",
-  "botBrowser.back": "Voltar",
-  "botBrowser.reload": "Recarregar",
-  "botBrowser.loading": "Carregando",
-  "botBrowser.takeover": "Assumir controle",
-  "botBrowser.handBack": "Devolver para {name}",
-  "botBrowser.takeoverBanner":
-    "Você assumiu o navegador. Nada do que fizer é capturado nem enviado ao modelo; {name} está esperando você.",
-  "botBrowser.takeoverWindowBanner":
-    "A página está em janela própria. Use como qualquer navegador e depois escolha “Devolver para {name}”. Nada é enviado ao modelo.",
-  "botBrowser.showWindow": "Mostrar janela",
-  "googleCompat.turnOn": "Ligar",
-  "googleCompat.cancel": "Cancelar",
-  "botBrowser.googleSigninRefused":
-    "O Google não permite entrar em conta Google por navegadores embutidos como o do Bot. Não é a sua conta nem a senha, e tentar de novo não adianta. Para usar serviços Google, conecte depois pela conexão oficial Google do b4dRoBot; para entrar em outro site, use a conta do próprio site ou outra opção de login.",
-  "botBrowser.takeoverStatus": "Assumido por {time} · Os logins ficam no navegador de {name}",
-  "botBrowser.statusWorking": "{name} está usando o navegador",
-  "botBrowser.statusIdle":
-    "{name} terminou com o navegador · As páginas fecham após 10 minutos sem uso",
-  "botBrowser.statusSleeping":
-    "Páginas fechadas para poupar memória · Voltam quando {name} usar o navegador",
-  "botBrowser.statusRecording": "Gravando · Só este navegador; campos de senha nunca são gravados",
-  "botBrowser.footnote":
-    "Até 2 quadros por segundo na barra lateral, 5 ampliado ou assumido, nenhum quando oculto · Separado do seu navegador, sem seus logins",
-  "botBrowser.emptyTitle": "{name} não está usando o navegador agora.",
-  "botBrowser.emptyBody":
-    "Quando ele abrir uma página, aparece aqui ao vivo e você pode assumir a qualquer momento.",
-  "botBrowser.waitingFrame": "Obtendo a visão…",
-  "botBrowser.loadFailed":
-    "Esta página não carregou ({error}), então aparece uma página de erro em branco. Verifique a rede ou o proxy e recarregue.",
-  "botBrowser.loadBlocked":
-    "O b4dRoBot parou esta página ({error}), então aparece uma página de erro em branco. Recarregue; se não adiantar, veja os ajustes de rede.",
-  "botBrowser.reloadPage": "Recarregar",
-  "botBrowser.paused": "Visão pausada",
-  "botBrowser.unavailable": "A visão do navegador ainda não está disponível neste computador.",
-  "botBrowser.failed": "Não funcionou. Tente em instantes.",
-  "botBrowser.notTakenOver": "Assuma antes para usar a página.",
-  "botBrowser.invalidAddress": "Só dá para abrir endereços http e https.",
-  "botBrowser.view": "Visão do navegador de {name}",
-  "botBrowser.pill": "Navegador",
-  "botBrowser.audit.takeover": "Você assumiu o navegador por {minutes} min ({domain})",
-  "botBrowser.audit.handedBack": "Devolvido",
-  "botBrowser.audit.cleared": "Limpou os dados do navegador do Bot",
-  "botBrowser.audit.clearedResult": "Limpo",
-  "botBrowser.closeTab": "Fechar a aba “{title}”",
-  "botBrowser.closeTabRecording":
-    "Ensino em andamento: termine a gravação antes de fechar a última aba",
-  "botBrowser.audit.tabClosed": "Você fechou uma aba do navegador do Bot ({domain})",
-  "botBrowser.audit.tabClosedResult": "Fechada",
-  "botBrowser.audit.localOpened": "Você abriu o serviço local {target} no navegador do Bot",
-  "botBrowser.audit.localOpenedResult": "Aberto",
-  "botBrowser.audit.open": "Abrir no navegador do Bot",
-  "botBrowser.audit.userOpened": "Você abriu um endereço no navegador do Bot ({domain})",
-  "botBrowser.audit.userBrowser": "Abriu uma página no seu {browser} ({domain})",
-  "botBrowser.newTab": "Nova aba",
-  "botBrowser.sleeping": "Dormindo · clique para restaurar",
-  "botBrowser.sleepingBody":
-    "Páginas ociosas foram fechadas para poupar memória; as abas são lembradas. Clique, assuma ou deixe o Bot usar o navegador para trazê-las de volta.",
-  "botBrowser.sleepingTab": "Dormindo: {title}",
-  "botBrowser.waking": "Restaurando…",
-  "botBrowser.botActing": "{name} está usando esta aba; recarregue ou volte em instantes",
-  "botBrowser.openBlank": "Abrir nova aba",
-  "botBrowser.data.title": "Navegador de {name}",
-  "botBrowser.data.note":
-    "Dados de navegação separados do seu navegador e dos outros Bots. Limpar remove logins, cookies, armazenamento e cache.",
-  "botBrowser.data.clear": "Limpar dados de navegação",
-  "botBrowser.data.confirm":
-    "Limpar todos os logins e dados de sites no navegador de {name}? As páginas abertas fecham. Não dá para desfazer.",
-  "botBrowser.data.confirmButton": "Limpar",
-  "botBrowser.data.cancel": "Cancelar",
-  "botBrowser.data.cleared": "Limpo.",
-  "botBrowser.data.busy": "Assumido ou gravando; limpe depois que terminar.",
-  "botBrowser.notice.handBack": "{took} · Devolvido para {name}",
-  "botBrowser.notice.handBackSites": "{took} (visitou {sites}) · Devolvido para {name}",
-  "botBrowser.notice.handBackSignedIn": "{took} (entrou em {sites}) · Devolvido para {name}",
 };
