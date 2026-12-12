@@ -26,6 +26,7 @@ import {
 } from "../background/background-launch.ts";
 import type { prelaunchBackground } from "../background/background-prelaunch.ts";
 import { BackgroundStopError, drainBackgroundOwner } from "../background/background-stop.ts";
+import { readServerHost, reconnectServer } from "../background/server-link.ts";
 import { createStartupWake } from "../background/startup-wake.ts";
 import { createWindowsBackgroundSecurity } from "../background/windows-background-security.ts";
 import { createWindowFramePorts } from "../browser-frames/browser-frames-window.ts";
@@ -507,35 +508,47 @@ async function runGuiClient(
       let candidate: Awaited<ReturnType<typeof connectBackground>> | undefined;
       let accepted = false;
       let backoff = 100;
-      for (;;) {
-        try {
-          candidate = await connectBackground(
-            options.dataDir,
-            options.version,
-            receive,
-            () => {
-              if (accepted && candidate === connection) {
-                disconnected = true;
-                status = "stopped";
-                frames.reset();
-                business?.disconnected();
-                business?.statusChanged();
-                if (!quitting)
-                  void repair().catch(() => options.logger.warn("GUI reconnect unavailable"));
-              }
-            },
-            deadline,
-            windows,
-          );
-          break;
-        } catch (error) {
-          if (quitting || deadline.aborted) throw error;
-          const code = (error as NodeJS.ErrnoException).code;
-          if (code !== "ENOENT" && code !== "ECONNREFUSED") throw error;
-          await pause(backoff, deadline);
-          backoff = Math.min(backoff * 2, 2_000);
+      const closed = () => {
+        if (accepted && candidate === connection) {
+          disconnected = true;
+          status = "stopped";
+          frames.reset();
+          business?.disconnected();
+          business?.statusChanged();
+          if (!quitting)
+            void repair().catch(() => options.logger.warn("GUI reconnect unavailable"));
         }
-      }
+      };
+      // In server mode no owner exists on this computer: the way back is the SSH link.
+      const host = await readServerHost(options.dataDir, options.originalEnv);
+      if (host)
+        candidate = await reconnectServer({
+          host,
+          dataDir: options.dataDir,
+          receive,
+          closed,
+          signal: deadline,
+        });
+      else
+        for (;;) {
+          try {
+            candidate = await connectBackground(
+              options.dataDir,
+              options.version,
+              receive,
+              closed,
+              deadline,
+              windows,
+            );
+            break;
+          } catch (error) {
+            if (quitting || deadline.aborted) throw error;
+            const code = (error as NodeJS.ErrnoException).code;
+            if (code !== "ENOENT" && code !== "ECONNREFUSED") throw error;
+            await pause(backoff, deadline);
+            backoff = Math.min(backoff * 2, 2_000);
+          }
+        }
       try {
         connection = candidate;
         await candidate.control(attachControl(), deadline);

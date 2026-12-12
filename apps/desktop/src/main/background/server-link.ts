@@ -170,3 +170,25 @@ export async function connectServer(options: {
     throw error;
   }
 }
+
+const RETRY_CEILING_MS = 10_000;
+
+/**
+ * Reaches the server again after the link dropped. A restarting or unreachable server answers with
+ * errors for a minute or more, so every failure is retried until the caller gives up.
+ */
+export async function reconnectServer(
+  options: Parameters<typeof connectServer>[0] & { signal: AbortSignal; firstWaitMs?: number },
+) {
+  let wait = options.firstWaitMs ?? 500;
+  for (;;) {
+    try {
+      return await connectServer(options);
+    } catch {
+      // The reason is one of the fixed link errors, and the next attempt reports it again.
+      options.signal.throwIfAborted();
+      await delay(wait, undefined, { signal: options.signal });
+      wait = Math.min(wait * 2, RETRY_CEILING_MS);
+    }
+  }
+}

@@ -4,7 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { framedSocket } from "@b4drobot/sdk/node";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { connectServer, readServerHost, SERVER_LINK_FILE, type Ssh } from "./server-link.ts";
+import {
+  connectServer,
+  readServerHost,
+  reconnectServer,
+  SERVER_LINK_FILE,
+  type Ssh,
+} from "./server-link.ts";
 
 const closers: Array<() => unknown> = [];
 afterEach(async () => {
@@ -110,5 +116,50 @@ describe("server link", () => {
         ssh,
       }),
     ).rejects.toThrow("server_link_unavailable");
+  });
+});
+
+describe("reconnectServer", () => {
+  it("keeps trying while the server is restarting", async () => {
+    const server = await fakeServer();
+    let failures = 2;
+    const connection = await reconnectServer({
+      host: "my-server",
+      dataDir: await dataDir(),
+      receive: () => undefined,
+      closed: () => undefined,
+      signal: AbortSignal.timeout(10_000),
+      firstWaitMs: 1,
+      ssh: {
+        ...server.ssh,
+        async run(args, signal) {
+          if (failures-- > 0) throw new Error("connection refused");
+          return server.ssh.run(args, signal);
+        },
+      },
+    });
+    closers.push(() => connection.close());
+    expect(failures).toBeLessThan(0);
+  });
+
+  it("stops when the app gives up", async () => {
+    const controller = new AbortController();
+    await expect(
+      reconnectServer({
+        host: "my-server",
+        dataDir: await dataDir(),
+        receive: () => undefined,
+        closed: () => undefined,
+        signal: controller.signal,
+        firstWaitMs: 1,
+        ssh: {
+          async run() {
+            controller.abort();
+            throw new Error("connection refused");
+          },
+          tunnel: () => ({ kill: () => true, once: (() => undefined) as never }),
+        },
+      }),
+    ).rejects.toThrow();
   });
 });
