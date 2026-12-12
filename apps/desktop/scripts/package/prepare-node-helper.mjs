@@ -19,8 +19,9 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
+import { unzipSync } from "fflate";
 
 export const NODE_HELPER_VERSION = "26.11.1";
 const DIGESTS = {
@@ -33,6 +34,17 @@ const DIGESTS = {
 };
 const MAX_ARCHIVE = 200 * 1024 * 1024;
 const run = promisify(execFile);
+
+// Windows has no unzip of its own, and Git for Windows stopped shipping one.
+export async function unzipInto(bytes, directory) {
+  for (const [name, content] of Object.entries(unzipSync(bytes))) {
+    if (name.split("/").includes("..")) throw new Error(`Unsafe path in archive: ${name}`);
+    if (name.endsWith("/")) continue;
+    const target = join(directory, name);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content);
+  }
+}
 
 /**
  * Downloads (or reuses from .cache) and verifies the archive for one target, then writes the
@@ -75,7 +87,7 @@ export async function prepareNodeHelper(desktop, platform, arch, binDirectory) {
   if (downloaded) await writeFile(archive, bytes, { mode: 0o600 });
   const temporary = await mkdtemp(join(tmpdir(), "b4drobot-node-helper-"));
   try {
-    if (suffix === "zip") await run("unzip", ["-q", archive, "-d", temporary]);
+    if (suffix === "zip") await unzipInto(bytes, temporary);
     else await run("tar", ["-xzf", archive, "-C", temporary]);
     const root = join(temporary, name);
     const executable = platform === "win32" ? "node.exe" : "node";

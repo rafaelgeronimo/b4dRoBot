@@ -11,11 +11,10 @@
 // Official Git for Windows release, exact version, SHA-256 pinned here (the release notes' table
 // and GitHub's asset digest agree) and checked before anything is unpacked. Shipped unmodified
 // under GPLv2; the source link is in apps/desktop/resources/licenses/mingit.md.
-import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmod, copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { promisify } from "node:util";
+import { unzipSync } from "fflate";
 
 export const MINGIT_VERSION = "2.56.1";
 const RELEASE = "v2.56.1.windows.1";
@@ -30,7 +29,6 @@ export const MINGIT_DIGESTS = {
   ],
 };
 const MAX_ARCHIVE = 100 * 1024 * 1024;
-const run = promisify(execFile);
 
 /**
  * Downloads (or reuses from .cache) and verifies MinGit for one Windows architecture, then
@@ -67,14 +65,16 @@ export async function prepareMinGit(desktop, arch, binDirectory) {
   }
   if (downloaded) await writeFile(archive, bytes, { mode: 0o600 });
   // The launcher must be in the archive; the licence travels beside it as well as inside it.
-  const { stdout: listing } = await run("unzip", ["-Z1", archive], { maxBuffer: 4 * 1024 * 1024 });
-  const names = new Set(listing.split(/\r?\n/));
+  // Read in process: Git for Windows stopped shipping unzip, and Windows has none of its own.
+  const names = new Set();
+  const { "LICENSE.txt": licence } = unzipSync(bytes, {
+    filter: (entry) => {
+      names.add(entry.name);
+      return entry.name === "LICENSE.txt";
+    },
+  });
   if (!names.has("cmd/git.exe") || !names.has("LICENSE.txt"))
     throw new Error(`MinGit archive for win-${arch} lacks cmd/git.exe or LICENSE.txt`);
-  const { stdout: licence } = await run("unzip", ["-p", archive, "LICENSE.txt"], {
-    encoding: "buffer",
-    maxBuffer: 16 * 1024 * 1024,
-  });
   // Builds before the zip layout left the unpacked tree in the same output folder.
   await rm(join(binDirectory, "git"), { recursive: true, force: true });
   const target = join(binDirectory, "mingit");
