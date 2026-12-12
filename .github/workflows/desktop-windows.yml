@@ -30,7 +30,13 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm package:win
+      # The packaging scripts call unzip, which Git ships but the runner no longer has on PATH.
+      # Appended, so Git's find, sort and tar do not replace the Windows ones.
+      - name: pnpm package:win
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:PATH;C:\Program Files\Git\usr\bin"
+          pnpm package:win
       - uses: actions/upload-artifact@v4
         with:
           name: b4drobot-app-windows
